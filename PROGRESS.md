@@ -99,7 +99,7 @@ The plan says to record these (BUILD_PLAN §9). Found so far:
 | Current task | B2: budget ledger (`src/bima/llm/budget.py`), then B3 (finish T1) |
 | Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
 | Branches | `trackB/t1-docs` (drafts), `trackB/budget` (next) |
-| Last green commit on `main` from Track B | (first merge pending) |
+| Last green commit on `main` from Track B | `71b9629` (budget ledger) |
 
 ### How Track B merges
 
@@ -110,13 +110,46 @@ the files Track B's commits change, and git refuses it if Track A has
 uncommitted changes to any of them. Track B never runs any other git command in
 the main checkout.
 
+### Budget ledger merged at `71b9629`
+
+`src/bima/llm/budget.py`. **Every paid call, from either track, goes through
+it.** Usage:
+
+```python
+from bima.llm.budget import Ledger, estimate_usd
+ledger = Ledger()                      # always the main checkout's results/spend.jsonl
+est = estimate_usd(len(prompt), max_tokens, input_per_million=1.0, output_per_million=5.0)
+with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17", track="A") as c:
+    resp = client.complete(prompt, max_tokens=max_tokens)
+    c.settle(resp.cost_usd, prompt_tokens=resp.prompt_tokens, completion_tokens=resp.completion_tokens)
+```
+
+- Tasks and caps: `R5` $14, `V2V3` $5, `demo` $3, `reserve` $3 (needs
+  `approval="who, when, where recorded"`); $25 total. Anything else is refused.
+- Refusal raises `BudgetExceeded` **before** the call is sent. Stop and ask;
+  don't work around it (BUILD_PLAN 4.6).
+- Exiting the block without `settle` (exception, timeout, forgotten) charges
+  the full estimate; call `c.cancel()` if the request was never sent (e.g. a
+  cache hit). Cached responses should never touch the ledger.
+- `python -m bima.llm.budget` prints spend and headroom per task.
+- The live file `results/spend.jsonl` is gitignored (both worktrees write it
+  in the main checkout). **Copy it alongside the session-end `git bundle`**
+  until there is a remote, so the spend record exists in two places.
+
 ### Done
 
 - **B1 (read-only drafting), 13–14 Oct.** Read the plan, reports 00–08,
   `results/`, the source tree and the handoff zip. Drafted `docs/EXPLAINED.md`
   (sections 1–4, 8–10), `docs/INVENTORY.md` (+ `docs/INVENTORY_FILES.md`, the
   per-file hashes) and `reports/HEADLINE_NUMBERS.md` outside the repository.
-  Committed on `trackB/t1-docs` at `f265dee`.
+  Committed on `trackB/t1-docs` at `f265dee`; merged to `main` at `32a2680`.
+- **`verify_silent_bugs.py` restores byte-for-byte** (`32a2680`). It used
+  `write_text`, which on Windows turned LF into CRLF; with T0's
+  `.gitattributes` every harness run left ~15 files showing as modified in
+  whichever worktree ran it. Still 20/20 verified.
+- **B2 budget ledger** merged at `71b9629`: 553 passed, 8 skipped
+  (data-dependent tests skip in a worktree without `data/processed`),
+  ruff clean, 20/20 bug reverts caught.
 
 ### Findings (each is in the relevant document)
 
@@ -158,12 +191,9 @@ the main checkout.
 
 ### Next
 
-1. Merge `trackB/t1-docs`.
-2. `trackB/budget`: the ledger with tests (drafted and passing outside the
-   repo: 24 tests, including a 40-thread race for $3 of headroom); merge;
-   announce here.
-3. B3: finish `EXPLAINED.md` §5–7 and `PAPER_FACTS.md`; fix bug 21.
-4. B4: V1 step 1.
+1. B3: finish `EXPLAINED.md` §5–7 and `PAPER_FACTS.md`; fix bug 21.
+2. B4: V1 step 1.
+3. Produce the missing offline models if Track A answers `ok` (TASKS.md).
 
 ### RUNNING jobs
 
