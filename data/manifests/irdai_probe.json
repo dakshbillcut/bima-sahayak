@@ -1,0 +1,41 @@
+{
+  "hosts": [
+    {
+      "host": "https://old.irdai.gov.in/",
+      "error": "ConnectError"
+    },
+    {
+      "host": "https://irdai.gov.in/",
+      "status": 200,
+      "bytes": 363911
+    },
+    {
+      "host": "https://www.irdai.gov.in/",
+      "status": 200,
+      "bytes": 363911
+    },
+    {
+      "host": "https://policyholder.gov.in/",
+      "error": "ConnectError"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://irdai.gov.in/document-detail?documentId=",
+      "docs": 1,
+      "uins": 0,
+      "tables": 0,
+      "chars": 220256,
+      "sample_docs": [
+        "https://irdai.gov.in/documents/37343/620662/policyholder+complaints+registration+form29092021.pdf/5ff5e0af-a34e-6cba-91d2-fe053b076624?t=1633587167192"
+      ],
+      "sample_uins": []
+    }
+  ],
+  "robots": {
+    "https://old.irdai.gov.in/": "ConnectError",
+    "https://irdai.gov.in/": "User-Agent: * | Disallow: / |  | User-agent: Googlebot | Disallow: / |  | User-agent: semrush | Disallow: / |  | User-agent: dataforseo | Disallow: / |  | User-agent: dataforseo | Disallow: / |  | User-agent: bingbot | Disallow: / |  | User-agent: MSNBot | Disallow: / |  | User-agent: LinkedInBot | Disallow: / |  | User-agent: SiteAuditBot | Disallow: / |  | User-agent: SemrushBot | Disallow: / |  | User-agent: amazon-kendra-web-crawler-* | Disallow: / |  | User",
+    "https://www.irdai.gov.in/": "User-Agent: * | Disallow: / |  | User-agent: Googlebot | Disallow: / |  | User-agent: semrush | Disallow: / |  | User-agent: dataforseo | Disallow: / |  | User-agent: dataforseo | Disallow: / |  | User-agent: bingbot | Disallow: / |  | User-agent: MSNBot | Disallow: / |  | User-agent: LinkedInBot | Disallow: / |  | User-agent: SiteAuditBot | Disallow: / |  | User-agent: SemrushBot | Disallow: / |  | User-agent: amazon-kendra-web-crawler-* | Disallow: / |  | User",
+    "https://policyholder.gov.in/": "ConnectError"
+  }
+}

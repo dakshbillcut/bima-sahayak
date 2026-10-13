@@ -1,0 +1,132 @@
+[
+  {
+    "name": "contractnli",
+    "url": "https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip",
+    "bytes": 65362913,
+    "entries": 615,
+    "path": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\raw\\transfer\\contractnli",
+    "sample": [
+      "contract-nli/",
+      "contract-nli/LICENSE",
+      "contract-nli/TERMS",
+      "contract-nli/test.json",
+      "contract-nli/dev.json",
+      "contract-nli/README.md",
+      "contract-nli/train.json",
+      "contract-nli/raw/",
+      "contract-nli/raw/NDA%2009%20for%20website.pdf",
+      "contract-nli/raw/Non-Disclosure-Agreement_12.pdf",
+      "contract-nli/raw/NDA-ROI-Corporation.pdf",
+      "contract-nli/raw/stony_hill_buyer_nda.pdf"
+    ],
+    "contents": [
+      {
+        "file": "contract-nli\\dev.json",
+        "mb": 1.2,
+        "keys": [
+          "documents",
+          "labels"
+        ],
+        "len_documents": 61,
+        "documents_fields": [
+          "id",
+          "file_name",
+          "text",
+          "spans",
+          "annotation_sets",
+          "document_type",
+          "url"
+        ]
+      },
+      {
+        "file": "contract-nli\\test.json",
+        "mb": 2.3,
+        "keys": [
+          "documents",
+          "labels"
+        ],
+        "len_documents": 123,
+        "documents_fields": [
+          "id",
+          "file_name",
+          "text",
+          "spans",
+          "annotation_sets",
+          "document_type",
+          "url"
+        ]
+      },
+      {
+        "file": "contract-nli\\train.json",
+        "mb": 7.6,
+        "keys": [
+          "documents",
+          "labels"
+        ],
+        "len_documents": 423,
+        "documents_fields": [
+          "id",
+          "file_name",
+          "text",
+          "spans",
+          "annotation_sets",
+          "document_type",
+          "url"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cuad",
+    "url": "https://github.com/TheAtticusProject/cuad/raw/main/data.zip",
+    "bytes": 18309308,
+    "entries": 3,
+    "path": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\raw\\transfer\\cuad",
+    "sample": [
+      "CUADv1.json",
+      "test.json",
+      "train_separate_questions.json"
+    ],
+    "contents": [
+      {
+        "file": "CUADv1.json",
+        "mb": 40.1,
+        "keys": [
+          "version",
+          "data"
+        ],
+        "len_data": 510,
+        "data_fields": [
+          "title",
+          "paragraphs"
+        ]
+      },
+      {
+        "file": "test.json",
+        "mb": 7.4,
+        "keys": [
+          "version",
+          "data"
+        ],
+        "len_data": 102,
+        "data_fields": [
+          "title",
+          "paragraphs"
+        ]
+      },
+      {
+        "file": "train_separate_questions.json",
+        "mb": 35.1,
+        "keys": [
+          "version",
+          "data"
+        ],
+        "len_data": 408,
+        "data_fields": [
+          "title",
+          "paragraphs"
+        ]
+      }
+    ]
+  }
+]

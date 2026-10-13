@@ -1,0 +1,88 @@
+{
+  "datasets": [
+    {
+      "name": "contractnli",
+      "resolved": "nguha/legalbench",
+      "config": "contract_nli_confidentiality_of_agreement",
+      "splits": {
+        "train": 8,
+        "test": 82
+      },
+      "columns": [
+        "index",
+        "answer",
+        "text",
+        "document_name"
+      ],
+      "why": "The isomorphic task: hypothesis vs whole contract, with NotMentioned."
+    },
+    {
+      "name": "cuad",
+      "resolved": null,
+      "why": "Locate the governing clause in a long document. Stage one of adjudication.",
+      "error": "no candidate id resolved"
+    },
+    {
+      "name": "ledgar",
+      "resolved": "coastalcph/lex_glue",
+      "config": "ledgar",
+      "splits": {
+        "train": 60000,
+        "test": 10000,
+        "validation": 10000
+      },
+      "columns": [
+        "text",
+        "label"
+      ],
+      "why": "60k provisions, 100 classes. Largest clause-type signal."
+    },
+    {
+      "name": "legalbench_contract_nli",
+      "resolved": "nguha/legalbench",
+      "config": "contract_nli_explicit_identification",
+      "splits": {
+        "train": 8,
+        "test": 109
+      },
+      "columns": [
+        "index",
+        "answer",
+        "text",
+        "document_name"
+      ],
+      "why": "Held-out external generalisation probe."
+    }
+  ],
+  "models": [
+    {
+      "model": "law-ai/InLegalBERT",
+      "path": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\raw\\transfer\\models\\models--law-ai--InLegalBERT\\snapshots\\b5ecfed8ed6cf9d25a3cb8225a8c52f161f7401a",
+      "bytes": 223092,
+      "why": "Pretrained on 5.4M Indian SC/HC docs. MIT. The cheapest certain win."
+    },
+    {
+      "model": "nlpaueb/legal-bert-base-uncased",
+      "path": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\raw\\transfer\\models\\models--nlpaueb--legal-bert-base-uncased\\snapshots\\15b570cbf88259610b082a167dacc190124f60f6",
+      "bytes": 222970,
+      "why": "Legal register, non-Indian. Ladder rung."
+    },
+    {
+      "model": "bert-base-uncased",
+      "error": "HfHubHTTPError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/bert-base-uncased/xet-read-token/86b5e0934494bd15c9632b12f734a8a67f723594' (Request ID: Root=1-6a995ece-795b99dd67e64d66055f954a;4937af49-f571-4797-b343-bdf4af3175c7)\nFor more information check: https://developer",
+      "why": "The floor of the ladder."
+    },
+    {
+      "model": "answerdotai/ModernBERT-large",
+      "path": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\raw\\transfer\\models\\models--answerdotai--ModernBERT-large\\snapshots\\45bb4654a4d5aaff24dd11d4781fa46d39bf8c13",
+      "bytes": 1585700505,
+      "why": "Modern long-context encoder, top of the ladder."
+    },
+    {
+      "model": "BAAI/bge-m3",
+      "path": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\raw\\transfer\\models\\models--BAAI--bge-m3\\snapshots\\5617a9f61b028005a4858fdac845db406aefb181",
+      "bytes": 44324678,
+      "why": "B1 retrieval: multilingual, handles Hindi/code-mixed queries."
+    }
+  ]
+}

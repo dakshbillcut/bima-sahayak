@@ -1,0 +1,50 @@
+[
+  {
+    "method": "GET",
+    "path": "/services/report/report/getStateCommissionAndCircuitBench",
+    "status": 200,
+    "note": "json dict keys=['data', 'message', 'error', 'status'] data_len=54"
+  },
+  {
+    "method": "GET",
+    "path": "/services/report/report/getDistrictCommissionByStateId/1",
+    "status": 500,
+    "note": ""
+  },
+  {
+    "method": "GET",
+    "path": "/services/case/caseFilingService/v2/getStateCommissionAndCircuitBench",
+    "status": 401,
+    "note": ""
+  },
+  {
+    "method": "GET",
+    "path": "/services/master/master/getStateCommission",
+    "status": 401,
+    "note": ""
+  },
+  {
+    "method": "GET",
+    "path": "/services/master/master/v1/getState",
+    "status": 401,
+    "note": ""
+  },
+  {
+    "method": "GET",
+    "path": "/api/report/getStateCommissionAndCircuitBench",
+    "status": 200,
+    "note": "888B text/html"
+  },
+  {
+    "method": "POST",
+    "path": "/services/case/caseFilingService/v2/getCaseDetailsBySearchType",
+    "status": 400,
+    "note": "{\"message\":\"Search value  cannot be blank or empty.\",\"status\":400,\"data\":null,\"error\":\"true\"}"
+  },
+  {
+    "method": "POST",
+    "path": "/services/report/report/getCaseDetailsBySearchType",
+    "status": 500,
+    "note": "{\"data\":null,\"message\":\"Something went wrong.\",\"error\":\"True\",\"status\":500}"
+  }
+]
