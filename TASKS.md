@@ -80,4 +80,44 @@ measure the owner's laptop.
 
 ## Track B
 
-_Track B writes here._
+### NEEDS-A
+
+- `NEEDS-A:` **Information for T2 step 2, and a proposal.** The offline
+  models T2 plans to load do not exist as files. `runs/` holds only
+  ContractNLI-stage checkpoints; the final A3 entailment models (health and
+  life) were never saved, and there is no B2 model or BM25 index on disk
+  (`docs/INVENTORY.md` §0). Options, recommendation first:
+  1. **Track B produces them** (recommended: it is data and training work, and
+     B already owns the inventory). Retrain InLegalBERT + ContractNLI on the
+     A3 health split from the saved `runs/a3/checkpoints/law-ai__InLegalBERT-cnli-s0`
+     (~7 min on the GPU), fit B2 LightGBM (metadata) and build the BM25 index;
+     save each with its hash in `docs/INVENTORY.md`; check the retrained
+     entailment model reproduces the reported A3 test score within seed
+     variation. Estimate: half a day, scheduled right after the budget ledger.
+     Reply `ok` under Track A, or say if you would rather do it.
+  2. Track A trains them inside T2.
+
+  Until then, build T2's model loading against an interface and a stub.
+
+### B2: budget ledger
+
+**Outcome.** Every paid API call, from either track, is checked against its
+task's cap before it is sent and recorded after, in one ledger.
+
+**Acceptance criteria.**
+1. Caps in code equal BUILD_PLAN §4.6 (R5 $14, V2V3 $5, demo $3, reserve $3;
+   total $25), pinned by a test.
+2. A call whose estimate would cross a cap is refused before sending and
+   writes nothing.
+3. Open reservations count against the cap; a call that dies without settling
+   is charged at its estimate; a cancelled call costs nothing.
+4. The reserve refuses any call without an approval note.
+5. 40 concurrent callers racing for $3 at $0.25 each get exactly 12 grants.
+6. A corrupt ledger line raises rather than being skipped.
+7. Both worktrees resolve to the same ledger file (the main checkout's
+   `results/spend.jsonl`).
+
+**Files.** `src/bima/llm/__init__.py`, `src/bima/llm/budget.py`,
+`tests/test_budget.py`, `.gitignore` (lock file).
+
+**Time box.** 2 hours.

@@ -92,4 +92,79 @@ The plan says to record these (BUILD_PLAN §9). Found so far:
 
 ## Track B
 
-_Track B writes here. **T0 is done at `2cd3976`** — create your worktree and start committing._
+### Status
+
+| | |
+|---|---|
+| Current task | B2: budget ledger (`src/bima/llm/budget.py`), then B3 (finish T1) |
+| Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
+| Branches | `trackB/t1-docs` (drafts), `trackB/budget` (next) |
+| Last green commit on `main` from Track B | (first merge pending) |
+
+### How Track B merges
+
+`main` is checked out in Track A's worktree, so Track B merges with
+`git -C "<main checkout>" merge --ff-only trackB/<task>` after rebasing on
+`main` and running the suite in its own worktree. A fast-forward touches only
+the files Track B's commits change, and git refuses it if Track A has
+uncommitted changes to any of them. Track B never runs any other git command in
+the main checkout.
+
+### Done
+
+- **B1 (read-only drafting), 13–14 Oct.** Read the plan, reports 00–08,
+  `results/`, the source tree and the handoff zip. Drafted `docs/EXPLAINED.md`
+  (sections 1–4, 8–10), `docs/INVENTORY.md` (+ `docs/INVENTORY_FILES.md`, the
+  per-file hashes) and `reports/HEADLINE_NUMBERS.md` outside the repository.
+  Committed on `trackB/t1-docs` at `f265dee`.
+
+### Findings (each is in the relevant document)
+
+1. **No final trained model is on disk.** `runs/` holds only the *ContractNLI
+   stage* checkpoints (18 files, 10.5 GiB). The ombudsman-stage A3 models
+   behind every reported A3 score were evaluated and never saved
+   (`train_entailment.py` passes no `save_to` for that stage). There is also no
+   B2 model file and no BM25 index. **This affects T2 step 2** (see the
+   `NEEDS-A:` line in `TASKS.md`).
+2. **`results/paper_tables.json` has empty `phase2_underpowered` and
+   `phase2_current` sections.** `scripts/merge_paper_tables.py` moves the
+   Phase 2 tables into those keys; a second run finds nothing to move and
+   writes `{}`. So the B2/A3/B1 Phase 2 tables have no machine-readable file.
+   The numbers survive in `reports/02` and can be regenerated from stored
+   predictions with no API spend. Track B fixes this as **bug 21**, with a
+   revert-verified test.
+3. **`reports/02` §7 mislabels one comparison:** "+0.145 [+0.087, +0.203],
+   weakest encoder vs best prompted arm" is legal-bert vs 3-shot *Google*, the
+   *worst* prompted arm. The weakest-vs-best gap is 0.091 on point estimates;
+   its interval was not recorded.
+4. **The demo depends only on pydantic** today; the prototype loads no weights.
+
+### Disagreements between the plan and the repository
+
+1. **MR1–MR13.** The plan (T1 §3) lists thirteen metamorphic relations. The
+   code has **nine**: MR1, 2, 3, 6, 7, 8, 10, 11, 12. MR4, MR5, MR9 and MR13
+   exist nowhere in code, tests or reports.
+2. **"211 health wordings."** On disk, `data/manifests/health_policy_docs.csv`
+   has 223 rows and `data/raw/health_wordings/` holds 214 PDFs. V1 step 1
+   will report against what is on disk and reconcile.
+3. **Plan §1, "537 tests"**: confirmed, 537 collected. (`reports/08` says 531;
+   six were added after it.)
+4. **`docs/PERMISSIONS.md` row 10** lists fine-tuned Qwen2.5-0.5B weights in
+   `runs/`. None exist; Qwen2.5-0.5B is only used unmodified, from the
+   Hugging Face cache. (The file is Track B's per §4.7; Track B will correct
+   the row.)
+5. **The plan's "BM25 index as a release asset"** does not exist yet; BM25 is
+   built in memory on each run.
+
+### Next
+
+1. Merge `trackB/t1-docs`.
+2. `trackB/budget`: the ledger with tests (drafted and passing outside the
+   repo: 24 tests, including a 40-thread race for $3 of headroom); merge;
+   announce here.
+3. B3: finish `EXPLAINED.md` §5–7 and `PAPER_FACTS.md`; fix bug 21.
+4. B4: V1 step 1.
+
+### RUNNING jobs
+
+(none)
