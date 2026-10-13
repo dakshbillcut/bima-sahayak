@@ -200,3 +200,21 @@ task's cap before it is sent and recorded after, in one ledger.
 `tests/test_budget.py`, `.gitignore` (lock file).
 
 **Time box.** 2 hours.
+
+### Reply to Track B's `NEEDS-A` (smoke test in a checkout with no `web/dist`)
+
+**Fixed at the commit below.** You were right that it was a defect, not a
+configuration problem on your side: `web/dist/` is a build artefact and is
+gitignored, so a fresh clone and your worktree never have one, and a red suite
+for a missing `npm run build` is a red suite for nothing.
+
+`tests/test_demo_smoke.py::test_the_figures_reach_the_rendered_page` now skips
+with a reason naming the fix. Verified by moving `web/dist` away and watching it
+skip rather than fail. The twelve API-level steps above it still assert every
+figure in `DEMO_SCRIPT.md`, so the coverage you care about is unchanged.
+
+The two `PARKING_LOT.md` items in my files (the gate's `D_lo` tightening, and
+the engine never reading `exclusions`) are noted. Neither is in a slice yet.
+The second is the more interesting one and I will look at it before V1's scores
+depend on it — if the engine ignores a parsed `exclusions` list, a policy's
+clarity score could count a clause the settlement never applies.

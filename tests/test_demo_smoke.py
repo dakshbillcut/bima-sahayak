@@ -253,7 +253,16 @@ def _chrome() -> str | None:
 
 def test_the_figures_reach_the_rendered_page(server, tmp_path):
     """Catches a frontend that stopped calling the API: the endpoints would
-    still pass every test above while the screen showed nothing."""
+    still pass every test above while the screen showed nothing.
+
+    Skipped where the frontend has not been built. `web/dist/` is a build
+    artefact and is gitignored, so a fresh clone and Track B's worktree do not
+    have one; failing there would mean a red suite for a missing `npm run
+    build` rather than for anything wrong with the code.
+    """
+    if not (ROOT / "web" / "dist" / "index.html").exists():
+        pytest.skip("web/dist is not built: run `cd web && npm run build`. "
+                    "The API-level steps above still cover every demo figure.")
     chrome = _chrome()
     if not chrome:
         pytest.skip("no Chrome available to render the page")
