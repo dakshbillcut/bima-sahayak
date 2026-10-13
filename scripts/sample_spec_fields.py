@@ -47,13 +47,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=20261014)
+    ap.add_argument("--out", default="results/v1_field_sample.json")
     args = ap.parse_args()
     items = pool()
     sample = random.Random(args.seed).sample(items, min(args.n, len(items)))
     out = {"seed": args.seed, "pool_size": len(items), "n": len(sample),
            "reviewer": None, "labels": None,
            "items": [{"id": i, **it} for i, it in enumerate(sample, 1)]}
-    path = ROOT / "results" / "v1_field_sample.json"
+    path = ROOT / args.out
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     for it in out["items"]:

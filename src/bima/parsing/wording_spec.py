@@ -80,6 +80,13 @@ MOTOR_TERMS = re.compile(
     r"(?i)insured\s+declared\s+value|\bIDV\b|own\s+damage|private\s+car|two[\s-]*wheeler"
 )
 PA_TERMS = re.compile(r"(?i)accidental\s+death|permanent\s+total\s+disab")
+TRAVEL_TERMS = re.compile(r"(?i)travel|trip|overseas|passport|baggage")
+#: Fixed-benefit products pay a set amount on an event, not the bill, so the
+#: claims engine does not apply to them.
+BENEFIT_TERMS = re.compile(
+    r"(?i)critical\s+illness|hospital\s+(?:daily\s+)?cash|daily\s+cash|lump[\s-]*sum\s+benefit")
+HOSPITALISATION = re.compile(r"(?i)hospitali[sz]")
+INDEMNITY = re.compile(r"(?i)indemn")
 
 _SPACE = re.compile(r"\s+")
 
@@ -139,6 +146,21 @@ class Document:
         lo, hi = max(m.start() - window, p_lo), min(m.end() + window, p_hi)
         return m, self.page_of(m.start()), _clean(full[lo:hi])
 
+    def context(self, m: re.Match[str], before: int, after: int) -> str:
+        """Raw text around a match, clipped to its page (for condition checks)."""
+        lo, hi = self.page_span(m.start())
+        return self.full[max(m.start() - before, lo): min(m.end() + after, hi)]
+
+    def search_all(self, pattern: re.Pattern[str], *, window: int = 0, limit: int = 50):
+        """Every match, in document order, as (match, page, page-clipped quote)."""
+        full = self.full
+        for i, m in enumerate(pattern.finditer(full)):
+            if i >= limit:
+                break
+            p_lo, p_hi = self.page_span(m.start())
+            lo, hi = max(m.start() - window, p_lo), min(m.end() + window, p_hi)
+            yield m, self.page_of(m.start()), _clean(full[lo:hi])
+
 
 def read_pdf(path: Path, *, max_pages: int = 150) -> Document:
     import pymupdf
@@ -164,12 +186,19 @@ def classify(doc: Document) -> tuple[str, str]:
         "life": len(LIFE_TERMS.findall(full)),
         "motor": len(MOTOR_TERMS.findall(full)),
         "personal_accident": len(PA_TERMS.findall(full)),
+        "travel": len(TRAVEL_TERMS.findall(full)),
+        "fixed_benefit": len(BENEFIT_TERMS.findall(full)),
     }
-    evidence = ", ".join(f"{k} {v}" for k, v in counts.items())
-    if counts["health"] >= 5 and counts["health"] >= 2 * max(
-            counts["life"], counts["motor"], counts["personal_accident"]):
+    hosp, indem = len(HOSPITALISATION.findall(full)), len(INDEMNITY.findall(full))
+    evidence = ", ".join(f"{k} {v}" for k, v in counts.items()) +         f", hospitalisation {hosp}, indemnity {indem}"
+    others = max(v for k, v in counts.items() if k != "health")
+    if counts["health"] >= 5 and counts["health"] >= 2 * others:
         return "health", evidence
-    best = max(counts, key=counts.get)
+    # Short indemnity products (top-ups, small covers) state hospitalisation
+    # and indemnity without the room-rent vocabulary.
+    if hosp >= 5 and indem >= 2 and counts["health"] >= others:
+        return "health", evidence
+    best = max((k for k in counts if k != "health"), key=counts.get)
     if counts[best] >= 3:
         return best, evidence
     return "unclear", evidence
@@ -246,7 +275,8 @@ ROOM_PCT = re.compile(
 ROOM_ABS = re.compile(rf"(?is)room\s*(?:rent|charges).{{0,120}}?{_NUM}\s*(?:/-)?\s*per\s+day")
 ROOM_NO_CAP = re.compile(
     r"(?i)no\s+(?:capping|cap|limit|sub[\s-]*limit)s?\s+on\s+room|room\s+rent\s*[:\-]?\s*"
-    r"(?:no\s+(?:limit|capping)|up\s*to\s+sum\s+insured|actuals?)|any\s+room\s+category")
+    r"(?:no\s+(?:limit|capping)|up\s*to\s+sum\s+insured|(?:at\s+)?actuals\b)"
+    r"|room\s+rent\s*[:\-]?\s*at\s+actual\b|any\s+room\s+category")
 ROOM_CATEGORY = re.compile(
     r"(?i)(single\s+private\s+(?:a\.?c\.?\s+)?room|shared\s+room|twin\s+sharing|"
     r"general\s+ward|semi[\s-]*private\s+room)")
@@ -300,18 +330,28 @@ def room_limits(doc: Document) -> tuple[Hit | None, Hit | None, Hit | None]:
 CO_PAY = re.compile(r"(?is)co[\s-]*pay(?:ment)?\b.{0,160}?(\d{1,2})\s*%")
 NO_CO_PAY = re.compile(r"(?i)no\s+co[\s-]*pay(?:ment)?|co[\s-]*pay(?:ment)?\s*[:\-]?\s*(?:nil|not\s+applicable)")
 AGE_ABOVE = re.compile(r"(?i)(?:above|over|exceeding|more\s+than|aged)\s+(?:the\s+age\s+of\s+)?(\d{2})")
+#: "whose age at the time of entry is 61 years and above": N and above means
+#: older than N - 1, which is how the engine's threshold reads (age > threshold).
+AGE_AND_ABOVE = re.compile(
+    r"(?is)\bage\b.{0,60}?\b(\d{2})\s*(?:years?|yrs?)?\s*(?:and|or)\s+(?:above|older|more)")
+NETWORK_CONDITION = re.compile(
+    r"(?i)preferred\s+provider|non[\s-]*network|outside\s+(?:the\s+)?network"
+    r"|network\s+(?:hospital|provider)s?\b.{0,40}?(?:not|other\s+than)")
 ZONE = re.compile(r"(?i)\bzone\b")
 OPTIONAL = re.compile(r"(?i)\b(?:optional|opt(?:ed)?\s+(?:for|in)|voluntary|if\s+chosen|at\s+the\s+option)")
 
 
 def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
-    found = doc.search(CO_PAY, window=80)
+    found = doc.search(CO_PAY)
     if not found:
         none = doc.search(NO_CO_PAY, window=60)
         if none:
             return Hit(None, none[1], none[2]), "states no co-payment"
         return None, None
-    m, page, quote = found
+    m, page, _ = found
+    # The condition usually follows the percentage ("... for insured persons
+    # whose age at entry is 61 years and above"), so read well past it.
+    quote = _clean(doc.context(m, 80, 260), 420)
     percent = Decimal(m.group(1))
     if not 0 < percent <= 50:
         return None, f"co-pay clause with an implausible {percent}%: {quote[:80]!r}"
@@ -319,6 +359,14 @@ def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
         return None, "co-payment is optional (buyer's choice); not a product term"
     if ZONE.search(quote):
         return Hit(CoPay(percent=percent, applies_when="zone_mismatch"), page, quote), None
+    if NETWORK_CONDITION.search(quote):
+        return None, ("co-payment applies only to treatment outside the insurer's "
+                      "network; the engine cannot represent that condition")
+    and_above = AGE_AND_ABOVE.search(quote)
+    if and_above and 40 <= int(and_above.group(1)) <= 80:
+        threshold = int(and_above.group(1)) - 1
+        return Hit(CoPay(percent=percent, applies_when=f"age_above_{threshold}",
+                         age_threshold=threshold), page, quote), None
     age = AGE_ABOVE.search(quote)
     if age and 40 <= int(age.group(1)) <= 80:
         return Hit(CoPay(percent=percent, applies_when=f"age_above_{age.group(1)}",
@@ -330,10 +378,11 @@ DEDUCTIBLE = re.compile(rf"(?is)\bdeductible\b.{{0,120}}?{_NUM}")
 
 
 def deductible(doc: Document) -> tuple[Hit | None, str | None]:
-    found = doc.search(DEDUCTIBLE, window=80)
+    found = doc.search(DEDUCTIBLE)
     if not found:
         return None, None
-    m, page, quote = found
+    m, page, _ = found
+    quote = _clean(doc.context(m, 120, 160), 420)
     amount = _money(m.group(1))
     if amount is None or not 1_000 <= amount <= 2_500_000:
         return None, f"deductible clause without a plausible amount: {quote[:80]!r}"
@@ -342,12 +391,26 @@ def deductible(doc: Document) -> tuple[Hit | None, str | None]:
     return Hit(Money(amount=amount), page, quote), None
 
 
+ROOM_CONTEXT = re.compile(r"(?i)room|associated\s+medical\s+expenses")
+
+
 def proportionate(doc: Document) -> tuple[Hit | None, Hit | None]:
-    """(applies, exempt heads). Same rule as wording_parser, with pages."""
-    found = doc.search(PROPORTIONATE)
+    """(applies, exempt heads). Same rule as wording_parser, with pages.
+
+    A match counts only with a room (or "associated medical expenses") within
+    300 characters: "Booster sum insured will be proportionately reduced" is
+    not the room-rent rule.
+    """
+    found = None
+    for m, page, _ in doc.search_all(PROPORTIONATE):
+        lo, hi = doc.page_span(m.start())
+        near = doc.full[max(m.start() - 300, lo): min(m.end() + 300, hi)]
+        if ROOM_CONTEXT.search(near):
+            found = (m, page)
+            break
     if not found:
         return None, None
-    m, page, _ = found
+    m, page = found
     full = doc.full
     p_lo, p_hi = doc.page_span(m.start())
     window = full[max(m.start() - 500, p_lo): min(m.end() + 1_200, p_hi)]
@@ -362,8 +425,10 @@ def proportionate(doc: Document) -> tuple[Hit | None, Hit | None]:
     return applies, Hit(heads, page, _clean(tail))
 
 
-PRE_HOSP = re.compile(r"(?is)pre[\s-]*hospitali[sz]ation.{0,160}?(\d{2,3})\s*days")
-POST_HOSP = re.compile(r"(?is)post[\s-]*hospitali[sz]ation.{0,160}?(\d{2,3})\s*days")
+PRE_HOSP = re.compile(
+    r"(?is)pre[\s-]*hospitali[sz]ation(?:(?!post[\s-]*hospitali).){0,160}?(\d{2,3})\s*days")
+POST_HOSP = re.compile(
+    r"(?is)post[\s-]*hospitali[sz]ation(?:(?!pre[\s-]*hospitali).){0,160}?(\d{2,3})\s*days")
 BONUS = re.compile(r"(?is)(?:cumulative|no[\s-]*claim)\s+bonus.{0,200}?(\d{1,3})\s*%")
 DAY_CARE = re.compile(r"(?is)day\s*care\s+(?:procedures?|treatments?).{0,120}?(?:covered|payable|indemnif|shall\s+pay)")
 AYUSH = re.compile(r"(?is)\bAYUSH\b.{0,160}?(?:covered|payable|indemnif|shall\s+pay|up\s*to)")
@@ -397,6 +462,15 @@ def sub_limits(doc: Document) -> list[tuple[SubLimit, Hit]]:
         if not found:
             continue
         m, page, quote = found
+        # A flattened table names several procedures before one amount; the
+        # amount cannot be attributed to this procedure.
+        if sum(n in m.group(0).lower() for n in SUB_LIMIT_PROCEDURES) > 1 or len(
+                re.findall(r"(?i)\bup\s*to\s+rs", m.group(0))) > 1:
+            continue
+        others = [n for n in ("hernia", "hysterectomy", "prostat", "stone", "cataract",
+                              "piles", "gall") if n not in name and n in m.group(0).lower()]
+        if others:
+            continue
         if m.group(1):
             amount = _money(m.group(1))
             if not amount or not 5_000 <= amount <= 1_000_000:
@@ -489,7 +563,8 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
     excl = exclusions(doc)
     pre = _days(doc, PRE_HOSP, 15, 180)
     post = _days(doc, POST_HOSP, 15, 365)
-    bonus = doc.search(BONUS, window=60)
+    bonus = next((b for b in doc.search_all(BONUS, window=60)
+                  if not re.search(r"(?i)accidental\s+death|disablement", b[2])), None)
     for note in (cp_note, ded_note):
         if note:
             notes.append(note)
