@@ -1,0 +1,264 @@
+"""Revert-verify every silent bug: put it back, confirm the suite catches it.
+
+A regression test that has only ever been seen passing proves nothing. Every
+bug this project has hit was silent — it raised nothing and returned a
+plausible number — so the suite was green while each one was live, and a test
+written afterwards is an assertion about the past until something demonstrates
+it would have failed.
+
+For each of the twenty, this reintroduces the original defect in the production
+source, runs the tests that are supposed to notice, and restores the file. A
+bug is VERIFIED only when its tests fail with it reintroduced.
+
+    python scripts/verify_silent_bugs.py
+
+Exits non-zero if any bug is not caught, or if the suite is not green before
+and after. Source files are restored in a ``finally`` block, so an interrupted
+run leaves the tree as it found it.
+
+Adding a bug to the table is the price of claiming it is fixed.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+#: (label, file, the current correct text, the original bug, tests that must fail)
+REVERTS = [
+    (
+        "1. B2 accuracy 0.917 — a single held-out split of four documents",
+        "src/bima/models/outcome_prediction.py",
+        "    return list(GroupKFold(n_splits=max(min(n_splits, n_docs), 2))\n"
+        "                .split(np.zeros(len(y)), y, groups))",
+        "    docs = sorted(set(groups.tolist()))\n"
+        "    test_docs = set(docs[: max(len(docs) // 5, 1)])\n"
+        "    mask = np.array([g in test_docs for g in groups])\n"
+        "    return [(np.where(~mask)[0], np.where(mask)[0])]",
+        "tests/test_experiment_protocol.py -k fold",
+    ),
+    (
+        "2. B2 calibration ECE 0.0000 — isotonic fitted on its own eval set",
+        "src/bima/models/outcome_prediction.py",
+        "    tr_groups = groups[tr_idx]\n"
+        "    docs = sorted(set(tr_groups.tolist()))",
+        "    return tr_idx, tr_idx  # the bug: calibrate on the scored rows\n"
+        "    tr_groups = groups[tr_idx]\n"
+        "    docs = sorted(set(tr_groups.tolist()))",
+        "tests/test_experiment_protocol.py -k calibrat",
+    ),
+    (
+        "3. B2 majority baseline 0.812 — inverted, predicting the minority",
+        "src/bima/models/outcome_prediction.py",
+        "    return float(y_train.mean() >= 0.5)",
+        "    p = float(y_train.mean())\n"
+        "    return float(max(p, 1 - p) >= 0.5)",
+        "tests/test_experiment_protocol.py -k baseline",
+    ),
+    (
+        "4. B1 nDCG 0.72 — a proxy marking 52.7% of the corpus relevant",
+        "src/bima/models/retrieval.py",
+        "    if query.grounds == doc.grounds:\n"
+        "        return 2\n"
+        "    overlap = len(query.grounds & doc.grounds) / len(query.grounds | doc.grounds)\n"
+        "    return 1 if overlap >= JACCARD_THRESHOLD else 0",
+        "    return 1 if query.grounds & doc.grounds else 0",
+        "tests/test_experiment_protocol.py -k ground",
+    ),
+    (
+        "5. A3 ladder ordering — reported from inside its own seed variance",
+        "src/bima/eval/metrics.py",
+        "    repeated = {k: list(v) for k, v in scores_by_model.items() if len(v) > 1}",
+        "    repeated = {k: list(v) for k, v in scores_by_model.items()}",
+        "tests/test_experiment_protocol.py -k separat",
+    ),
+    (
+        "6. UIN empty across 3,499 documents — \\b defeated by %20",
+        "src/bima/acquisition/insurer_crawler.py",
+        "    decoded = unquote(full)\n    uin = UIN_PAT.search(decoded.upper())",
+        "    decoded = unquote(full)\n    uin = UIN_PAT.search(full.upper())",
+        "tests/test_acquisition_naming.py -k uin",
+    ),
+    (
+        "7. CIS haul 97 instead of 269 — \\b defeated by an underscore",
+        "src/bima/acquisition/insurer_crawler.py",
+        r'r"(?<![A-Za-z])cis(?![A-Za-z])|customer[\s_%-]*information[\s_%-]*sheet", re.I',
+        r'r"\bcis\b|customer[\s_%-]*information[\s_%-]*sheet", re.I',
+        "tests/test_acquisition_naming.py -k classification",
+    ),
+    (
+        "8. A 190-char filename aborting a 2,528-file download at file 2,387",
+        "src/bima/acquisition/download.py",
+        "    if len(name) <= MAX_NAME_CHARS:",
+        "    if True:",
+        "tests/test_download_naming.py",
+    ),
+    (
+        "9. Scanner-probe URLs corrupting 44,162 manifest rows to 28,308",
+        "scripts/harvest_insurer_docs_wayback.py",
+        "    if len(url) > 500:\n        return False\n    return not JUNK_URL.search(url)",
+        "    return True",
+        "tests/test_harvest_merge.py -k scanner",
+    ),
+    (
+        "10. Zero-for-unknown sum insured — over-deducting on 87% of real specs",
+        "src/bima/schemas/policy_spec.py",
+        "            if sum_insured is None:\n                return None",
+        "            if sum_insured is None:\n                sum_insured = Decimal(0)",
+        "tests/test_claims_engine.py -k sum_insured",
+    ),
+    (
+        "20. DEFINED_TERM could not read multi-level numbering, so 17 of "
+        "93 wordings extracted 0 definitions and counted every term undefined",
+        "src/bima/parsing/dispute_signals.py",
+        '    (?:\\d+(?:\\.\\d+)*[.)]?\\s*|\\([a-z0-9]+\\)\\s*|[-•]\\s*)?',
+        '    (?:\\d+[.)]\\s*|\\([a-z0-9]+\\)\\s*|[-•]\\s*)?',
+        "tests/test_dispute_signals.py -k multi_level",
+    ),
+    (
+        "18. build() made one example set per award ROW, and 2,622 of the "
+        "5,930 life rows are exact duplicates: a 738-row test set held 294",
+        "src/bima/eval/entailment.py",
+        "        if award_id in seen:",
+        "        if False:  # the bug: one example set per row, not per award",
+        "tests/test_entailment_dedup.py -k duplicated_award_row",
+    ),
+    (
+        "19. The negative sampler stepped by 7 modulo the unpleaded count, "
+        "so with exactly 7 left both negatives were the same ground",
+        "src/bima/eval/entailment.py",
+        '        for j in order[:negatives_per_award]:\n            out.append(make(unpleaded[j], Label.NOT_MENTIONED.value))',
+        '        for i in range(min(negatives_per_award, len(unpleaded))):\n            out.append(make(unpleaded[(seed + i * 7) % len(unpleaded)],\n                            Label.NOT_MENTIONED.value))',
+        "tests/test_entailment_dedup.py -k negatives_are_distinct",
+    ),
+    (
+        "17. The guided probe kept calling for half an hour after the account "
+        "ran out of credit, silently reporting n=82 of 120 with no reason",
+        "scripts/run_contamination.py",
+        "                if consecutive_failures >= MAX_CONSECUTIVE_FAILURES:",
+        "                if False:  # the bug: nothing stops a dead leg",
+        "tests/test_run_paths.py -k abandons_a_leg",
+    ),
+    (
+        "16. run_contamination.py --recency rewrote the whole results file "
+        "and deleted the guided-completion probe it did not run",
+        "scripts/run_contamination.py",
+        "    merge_json(OUT, out, script=__file__, seed=SEED,",
+        "    write_json(OUT, out, script=__file__, seed=SEED,",
+        "tests/test_run_paths.py -k contamination_runner_merges",
+    ),
+    (
+        "15. Two differently-configured A1 runs wrote to one results.json; "
+        "the second destroyed the first with no error",
+        "scripts/run_a1_scaled.py",
+        '''    stem = (f"n{args.claims}_r{args.repeats}_v{variants}_"
+            + "-".join(sorted(targets)))''',
+        '''    stem = "results"  # the bug: every run shares one path''',
+        "tests/test_run_paths.py -k naming_rule_in_the_runner",
+    ),
+    (
+        "14. 238 month-wise award PDFs (5 GB, 2018-2023) parsed to one award "
+        "— the splitter only knew the bound-book layout",
+        "src/bima/parsing/award_parser.py",
+        """    for match in PROCEEDINGS_HEADER.finditer(text):""",
+        """    for match in []:  # the bug: the 2017-Rules layout is invisible""",
+        "tests/test_award_parser.py -k rules_2017_award_is_recognised",
+    ),
+    (
+        "13. The verification gate was blind to under-payment at every "
+        "magnitude — upper bounds only, 0 of 704 perturbed claims caught",
+        "src/bima/eval/gate.py",
+        """        if candidate < p_lo - _tol(p_lo):
+            res.violations.append(
+                f"payable {candidate:,.2f} is below {p_lo:,.2f}, the least the "
+                f"policy can pay even with every deduction at its maximum")""",
+        """        if False:  # the bug: no lower bound, so under-payment is invisible
+            res.violations.append("unreachable")""",
+        "tests/test_gate.py -k under_payment",
+    ),
+    (
+        "12. A1 reported 144 calls and $0.06 for a run of 432 costing $0.70 "
+        "— the last provider's usage kept instead of the sum",
+        "src/bima/models/llm.py",
+        """        self.prompt_tokens += other.prompt_tokens
+        self.completion_tokens += other.completion_tokens
+        self.calls += other.calls
+        self.failures += other.failures
+        self.cost_usd += other.cost_usd""",
+        """        self.prompt_tokens = other.prompt_tokens
+        self.completion_tokens = other.completion_tokens
+        self.calls = other.calls
+        self.failures = other.failures
+        self.cost_usd = other.cost_usd""",
+        "tests/test_llm_extraction.py -k usage",
+    ),
+    (
+        "11. 76 specs written into 71 files — truncated stems colliding",
+        "scripts/bind_policy_schedules.py",
+        '    digest = hashlib.sha256(stem.encode()).hexdigest()[:8]\n'
+        '    return f"{stem[:60]}__{digest}{suffix}.json"',
+        '    return f"{stem[:60]}{suffix}.json"',
+        "tests/test_acquisition_naming.py -k sixty",
+    ),
+]
+
+
+def run_tests(selector: str) -> tuple[bool, str]:
+    cmd = [sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"]
+    cmd += selector.split()
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    tail = [ln for ln in proc.stdout.strip().splitlines() if ln.strip()]
+    return proc.returncode == 0, (tail[-1] if tail else "no output")
+
+
+def main() -> None:
+    print(f"root: {ROOT}\n")
+    print("Baseline — every test must pass before any bug is put back.")
+    ok, line = run_tests("tests/")
+    print(f"  {'PASS' if ok else 'FAIL'}  {line}\n")
+    if not ok:
+        sys.exit("baseline is not green; fix that before verifying reverts")
+
+    print("=" * 78)
+    print("Reintroducing each bug. A bug is VERIFIED when its tests fail.")
+    print("=" * 78)
+
+    verified, unverified = [], []
+    for label, rel, good, bug, selector in REVERTS:
+        path = ROOT / rel
+        original = path.read_text(encoding="utf-8")
+        if original.count(good) != 1:
+            print(f"\n  SKIP  {label}\n        anchor not found in {rel} "
+                  f"(count={original.count(good)})")
+            unverified.append((label, "anchor not found"))
+            continue
+        try:
+            path.write_text(original.replace(good, bug), encoding="utf-8")
+            passed, line = run_tests(selector)
+        finally:
+            path.write_text(original, encoding="utf-8")
+
+        if passed:
+            print(f"\n  NOT CAUGHT  {label}")
+            print(f"              tests still pass with the bug back: {line}")
+            unverified.append((label, line))
+        else:
+            print(f"\n  VERIFIED    {label}")
+            print(f"              {line}")
+            verified.append(label)
+
+    print("\n" + "=" * 78)
+    print(f"  {len(verified)} verified, {len(unverified)} not")
+    for label, why in unverified:
+        print(f"  NOT VERIFIED: {label} -- {why}")
+
+    print("\nRestoring and re-running the whole suite.")
+    ok, line = run_tests("tests/")
+    print(f"  {'PASS' if ok else 'FAIL'}  {line}")
+    sys.exit(0 if ok and not unverified else 1)
+
+
+if __name__ == "__main__":
+    main()
