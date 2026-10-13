@@ -1,0 +1,237 @@
+{
+  "A_seven_seeds_x80": {
+    "seeds": [
+      11,
+      404,
+      77,
+      1,
+      2,
+      3,
+      4
+    ],
+    "claims_per_seed": 80,
+    "claims": 560,
+    "false_alarms": 0,
+    "false_alarm_rate_wilson_95_upper": 0.00681,
+    "per_seed": {
+      "11": {
+        "claims": 80,
+        "payable": 69,
+        "repudiated": 11,
+        "false_alarms": 0
+      },
+      "404": {
+        "claims": 80,
+        "payable": 76,
+        "repudiated": 4,
+        "false_alarms": 0
+      },
+      "77": {
+        "claims": 80,
+        "payable": 74,
+        "repudiated": 6,
+        "false_alarms": 0
+      },
+      "1": {
+        "claims": 80,
+        "payable": 71,
+        "repudiated": 9,
+        "false_alarms": 0
+      },
+      "2": {
+        "claims": 80,
+        "payable": 69,
+        "repudiated": 11,
+        "false_alarms": 0
+      },
+      "3": {
+        "claims": 80,
+        "payable": 69,
+        "repudiated": 11,
+        "false_alarms": 0
+      },
+      "4": {
+        "claims": 80,
+        "payable": 74,
+        "repudiated": 6,
+        "false_alarms": 0
+      }
+    },
+    "first_false_alarms": []
+  },
+  "B_twenty_seeds_x200": {
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ],
+    "claims_per_seed": 200,
+    "claims": 4000,
+    "false_alarms": 0,
+    "false_alarm_rate_wilson_95_upper": 0.00096,
+    "per_seed": {
+      "1000": {
+        "claims": 200,
+        "payable": 185,
+        "repudiated": 15,
+        "false_alarms": 0
+      },
+      "1001": {
+        "claims": 200,
+        "payable": 185,
+        "repudiated": 15,
+        "false_alarms": 0
+      },
+      "1002": {
+        "claims": 200,
+        "payable": 185,
+        "repudiated": 15,
+        "false_alarms": 0
+      },
+      "1003": {
+        "claims": 200,
+        "payable": 185,
+        "repudiated": 15,
+        "false_alarms": 0
+      },
+      "1004": {
+        "claims": 200,
+        "payable": 179,
+        "repudiated": 21,
+        "false_alarms": 0
+      },
+      "1005": {
+        "claims": 200,
+        "payable": 180,
+        "repudiated": 20,
+        "false_alarms": 0
+      },
+      "1006": {
+        "claims": 200,
+        "payable": 181,
+        "repudiated": 19,
+        "false_alarms": 0
+      },
+      "1007": {
+        "claims": 200,
+        "payable": 178,
+        "repudiated": 22,
+        "false_alarms": 0
+      },
+      "1008": {
+        "claims": 200,
+        "payable": 183,
+        "repudiated": 17,
+        "false_alarms": 0
+      },
+      "1009": {
+        "claims": 200,
+        "payable": 183,
+        "repudiated": 17,
+        "false_alarms": 0
+      },
+      "1010": {
+        "claims": 200,
+        "payable": 178,
+        "repudiated": 22,
+        "false_alarms": 0
+      },
+      "1011": {
+        "claims": 200,
+        "payable": 174,
+        "repudiated": 26,
+        "false_alarms": 0
+      },
+      "1012": {
+        "claims": 200,
+        "payable": 182,
+        "repudiated": 18,
+        "false_alarms": 0
+      },
+      "1013": {
+        "claims": 200,
+        "payable": 187,
+        "repudiated": 13,
+        "false_alarms": 0
+      },
+      "1014": {
+        "claims": 200,
+        "payable": 180,
+        "repudiated": 20,
+        "false_alarms": 0
+      },
+      "1015": {
+        "claims": 200,
+        "payable": 179,
+        "repudiated": 21,
+        "false_alarms": 0
+      },
+      "1016": {
+        "claims": 200,
+        "payable": 181,
+        "repudiated": 19,
+        "false_alarms": 0
+      },
+      "1017": {
+        "claims": 200,
+        "payable": 179,
+        "repudiated": 21,
+        "false_alarms": 0
+      },
+      "1018": {
+        "claims": 200,
+        "payable": 176,
+        "repudiated": 24,
+        "false_alarms": 0
+      },
+      "1019": {
+        "claims": 200,
+        "payable": 183,
+        "repudiated": 17,
+        "false_alarms": 0
+      }
+    },
+    "first_false_alarms": []
+  },
+  "_provenance": {
+    "script": "scripts\\gate_soundness_sweep.py",
+    "argv": [],
+    "git": {
+      "commit": "524a3d3b5ab9",
+      "dirty": true,
+      "branch": "trackB/t1-finish"
+    },
+    "seed": null,
+    "utc": "2026-10-13T18:42:05+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
