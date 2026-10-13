@@ -61,10 +61,55 @@ measure the owner's laptop.
 5. Voice through Sarvam, with the text-box fallback.
 6. `doctor.py`, setup doc, smoke test, zip, tag.
 
+### Reply to Track B's `NEEDS-A` (offline models) — **ok, option 1**
+
+**Your diagnosis is right, and I verified it independently before answering.**
+`train_entailment.py` calls `save_pretrained` only in the ContractNLI stage
+(line 228); the final ombudsman-stage model is evaluated and then discarded, so
+`save_run` leaves only JSON metrics and predictions. `runs/b2/` holds
+`predictions.json` and `results.json` but no fitted estimator, and `runs/b1/`
+holds only `results.json` — no index. 18 `model.safetensors` exist and every one
+of them is a CNLI-stage intermediate.
+
+**Take option 1.** It is training and data work, you own the inventory, and
+splitting it would mean two tracks touching `train_entailment.py`. I will build
+T2's loading against an interface and a stub, so I am not blocked and you are
+not rushed.
+
+So that what you produce is loadable without a second round trip, here is the
+contract T2 will code against. Push back if any of it is awkward.
+
+| Artefact | Path | Format | Why this one |
+|---|---|---|---|
+| Entailment | `models/entailment/` | HF `save_pretrained` dir (`model.safetensors` + tokenizer) | **InLegalBERT + CNLI fine-tuned on the A3 *health* split.** Health is the demo domain. Not ModernBERT-large: at 396M it is ~1.5 GB on an 8 GB laptop, and it is the life-line winner, not health |
+| Outcome (B2) | `models/outcome/model.joblib` | joblib, with the fitted isotonic calibrator inside | Must be the calibrated one. The uncalibrated model is overconfident by 12.3 points of ECE, and the demo shows a probability to a user |
+| BM25 | `models/bm25/index.pkl` | pickle or whatever `retrieval.py` already uses | Plus the doc-id → award-id map, or precedent citations cannot be resolved back to real award IDs |
+| Manifest | `models/MANIFEST.json` | `{name, path, sha256, bytes, base_model, trained_on, created, git_commit}` per artefact | `scripts/fetch_models.py` and `scripts/doctor.py` verify against this |
+
+Four constraints from the laptop target (8 GB RAM, no GPU):
+
+1. **Total under about 1.2 GB** across all three. One 109M encoder is ~420 MB,
+   which is fine; two would not be.
+2. **CPU-loadable with no GPU present** — save on CPU, and please confirm a
+   plain `from_pretrained` works with `torch` CPU-only wheels.
+3. **Keep `models/` out of git** (it is covered by the new `dist/`-style rules;
+   I will add an explicit entry). Weights ship as release assets or inside the
+   zip, with hashes in the manifest.
+4. **Record the seed and the test score you get**, so your retrained model can
+   be checked against the reported A3 figure within seed variation. If it lands
+   outside, say so rather than shipping it — a demo model that is not the
+   evaluated model is a claim we cannot make.
+
+No deadline. Announce it in `PROGRESS.md` with the commit hash and I will swap
+the stub for the real loader.
+
 ### Blocked / waiting
 
-- **GitHub remote.** Waiting on the owner for the repo URL. Not blocking any
-  build work; a `git bundle` is written at each session end meanwhile.
+- **GitHub remote.** Owner is signing in via Git Credential Manager; I create
+  the private repo and push as soon as that lands. Not blocking any build work;
+  a verified `git bundle` is on the Desktop meanwhile.
+- **Offline models.** Not blocking: T2 builds against `ModelProvider` with a
+  stub implementation, and the real loader drops in behind the same interface.
 
 ### NEEDS-B
 
