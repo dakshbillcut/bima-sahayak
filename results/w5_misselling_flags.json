@@ -1,0 +1,497 @@
+{
+ "scope": "life awards in awards_recent.jsonl with a complaint-type field",
+ "life_awards_in_scope": 7450,
+ "groups": {
+  "mis_selling": 4248,
+  "other_life": 3202
+ },
+ "outcomes": {
+  "mis_selling": {
+   "allowed": 589,
+   "partially_allowed": 181,
+   "dismissed": 1384,
+   "settled": 41,
+   "unknown": 2053
+  },
+  "other_life": {
+   "allowed": 547,
+   "partially_allowed": 55,
+   "dismissed": 948,
+   "settled": 30,
+   "unknown": 1622
+  }
+ },
+ "red_flags": {
+  "guaranteed returns promised": {
+   "mis_selling": {
+    "mentions": 243,
+    "of": 4248,
+    "share": 0.0572,
+    "wilson95": [
+     0.0506,
+     0.0646
+    ]
+   },
+   "other_life": {
+    "mentions": 74,
+    "of": 3202,
+    "share": 0.0231,
+    "wilson95": [
+     0.0184,
+     0.0289
+    ]
+   },
+   "ratio": 2.48
+  },
+  "sold as a deposit or a one-time payment": {
+   "mis_selling": {
+    "mentions": 1827,
+    "of": 4248,
+    "share": 0.4301,
+    "wilson95": [
+     0.4153,
+     0.445
+    ]
+   },
+   "other_life": {
+    "mentions": 494,
+    "of": 3202,
+    "share": 0.1543,
+    "wilson95": [
+     0.1422,
+     0.1672
+    ]
+   },
+   "ratio": 2.79
+  },
+  "market-linked product (ULIP)": {
+   "mis_selling": {
+    "mentions": 471,
+    "of": 4248,
+    "share": 0.1109,
+    "wilson95": [
+     0.1018,
+     0.1207
+    ]
+   },
+   "other_life": {
+    "mentions": 384,
+    "of": 3202,
+    "share": 0.1199,
+    "wilson95": [
+     0.1091,
+     0.1316
+    ]
+   },
+   "ratio": 0.92
+  },
+  "buyer elderly or retired": {
+   "mis_selling": {
+    "mentions": 605,
+    "of": 4248,
+    "share": 0.1424,
+    "wilson95": [
+     0.1322,
+     0.1533
+    ]
+   },
+   "other_life": {
+    "mentions": 334,
+    "of": 3202,
+    "share": 0.1043,
+    "wilson95": [
+     0.0942,
+     0.1154
+    ]
+   },
+   "ratio": 1.37
+  },
+  "long premium term or lock-in": {
+   "mis_selling": {
+    "mentions": 1525,
+    "of": 4248,
+    "share": 0.359,
+    "wilson95": [
+     0.3447,
+     0.3735
+    ]
+   },
+   "other_life": {
+    "mentions": 714,
+    "of": 3202,
+    "share": 0.223,
+    "wilson95": [
+     0.2089,
+     0.2377
+    ]
+   },
+   "ratio": 1.61
+  },
+  "premium unaffordable for income": {
+   "mis_selling": {
+    "mentions": 1573,
+    "of": 4248,
+    "share": 0.3703,
+    "wilson95": [
+     0.3559,
+     0.3849
+    ]
+   },
+   "other_life": {
+    "mentions": 733,
+    "of": 3202,
+    "share": 0.2289,
+    "wilson95": [
+     0.2147,
+     0.2438
+    ]
+   },
+   "ratio": 1.62
+  },
+  "sold by a bank official": {
+   "mis_selling": {
+    "mentions": 134,
+    "of": 4248,
+    "share": 0.0315,
+    "wilson95": [
+     0.0267,
+     0.0372
+    ]
+   },
+   "other_life": {
+    "mentions": 75,
+    "of": 3202,
+    "share": 0.0234,
+    "wilson95": [
+     0.0187,
+     0.0293
+    ]
+   },
+   "ratio": 1.35
+  },
+  "life cover far below premium paid": {
+   "mis_selling": {
+    "mentions": 2,
+    "of": 4248,
+    "share": 0.0005,
+    "wilson95": [
+     0.0001,
+     0.0017
+    ]
+   },
+   "other_life": {
+    "mentions": 25,
+    "of": 3202,
+    "share": 0.0078,
+    "wilson95": [
+     0.0053,
+     0.0115
+    ]
+   },
+   "ratio": 0.06
+  }
+ },
+ "patterns": {
+  "guaranteed returns promised": "guarantee(?:d)?\\s+(?:return|bonus|income|amount|maturity)|assured\\s+return",
+  "sold as a deposit or a one-time payment": "fixed\\s+deposit|\\bFD\\b|one[\\s\\-]*time\\s+(?:payment|premium|investment)|single\\s+premium",
+  "market-linked product (ULIP)": "\\bULIP\\b|unit[\\s\\-]*linked|market[\\s\\-]*linked|\\bNAV\\b",
+  "buyer elderly or retired": "senior\\s+citizen|retired|retirement|pensioner|aged\\s+(?:6\\d|7\\d|8\\d)\\b|age\\s+of\\s+(?:6\\d|7\\d|8\\d)\\b",
+  "long premium term or lock-in": "lock[\\s\\-]*in|premium\\s+paying\\s+term|(?:1\\d|2\\d)\\s+years?\\s+(?:premium|term)",
+  "premium unaffordable for income": "\\bincome\\b|salary|afford|pension\\s+(?:of|is)",
+  "sold by a bank official": "bank\\s+(?:manager|official|staff|employee|officer)|bancassurance",
+  "life cover far below premium paid": "sum\\s+assured\\s+(?:is|was)?\\s*(?:only|very\\s+low|less)"
+ },
+ "filter_precision_sample": [
+  {
+   "award_id": "689b8133e763d6f0",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WESTERN U.P. AND UTTARAKHAND UNDER INSURANCE OMBUDSMAN RULES 2017 OMBUDSMAN – SH. C.S.PRASAD CASE OF SH. FAZARUDDIN V/S PNB MET LIFE INSURANCE COMPANY LIMITED COMPLAINT REF: NO: NOI-L-033-1920-0239 AWARD NO: 1. Name & Address of the Complainant Sh. Fazaruddin H.No.230, Sorkha, Jahidabad Gautam Budh Nagar, U.P.201304 2. Policy No: Type of Policy Duration of policy/Policy period 22424522 and 22424640 ------------Life Plan--------------------- - 12/12 12/12 3. Name of the insured Name of the policyholder Sh. Fazaruddin Sh. Fazaruddin 4. Name of the insurer PNB Met Life Insurance Company Limited 5. Date of Repudiation 3.2.2019 6. Reason for repudiation Cancellation beyond Free Look Period 7. Date of receipt of the Complaint 4.7.2019 8. Nature of complaint Mis-Selling 9. Amount of Claim RS.20,000/- plus RS.20,000/- 10. Date of Partial Settlement NIL 11. Amount of relief sought Rs.40,000/- 12. Complaint registered under IOB rules 13.1.d 13. Date of hearing/place On 29.1.2020 and on 6.2.2020 at Noida 14. Represen"
+  },
+  {
+   "award_id": "9f12b05faddd07ff",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE - THE INSURANCE OMBUDSMAN, STATE OF UP (UNDER RULE NO: 16(1)/17 OF THE INSURANCE OMBUDSMAN RULE2017) Mr. Ramanand Yadav………………..……....………………. Complainant V/S HDFC Standard Life Insurance Co. Ltd...…………………………………Respondent COMPLAINT NO:LCK-L-019-1718-0152 Order No. IO/LCK/A/LI/0032/2018-19 1. Name & Address of the Complainant Mr. Ramanand Yadav Vill - Belwa, PO- Brahmapur, Distt- Gorakhpur 2. Policy No: Type of Policy Duration of policy/DOC 16918809 HDFC Life Classic Assure Plus Plan 21.08.2014 3. Name of the insured Name of the policyholder Mr. Ramanand Yadav Mr. Ramanand Yadav 4. Name of the insurer HDFC Standard Life Insurance Co. Ltd 5. Date of Repudiation/Rejection 25.02.2016 6. Reason for repudiation/Rejection Beyond freelook period 7. Date of receipt of the Complaint 23.05.2017 8. Nature of complaint Mis-selling 9. Amount of Claim --- 10. Date of Partial Settlement --- 11. Amount of relief sought --- 12. Complaint registered under Rule Rule No. 13(1)(c) of Ins. Ombudsman Rule 2017 13. Date of hearing/place On 05.02.2019 at 11.00 am at Lucknow 14. Representation at the hearing"
+  },
+  {
+   "award_id": "f3df53f391167aa4",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATES OF WEST BENGAL, SIKKIM AND UT OF A & N ISLANDS (UNDER RULE NO: 16( 1)/17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN –P. K. Rath CASE OF MR. JAGANNATH DEY V/S BHARTI AXA LIFE INSURANCE COPANY LIMITED COMPLAINT REF: NO:KOL-L-008-1819-0061 AWARD NO: IO/KOL/A/LI/0268/2019-2020 1. Name & Address of the Complainant Mr. Jagannath Dey, S/o: Bhagyadhar Dey, Vill.- Khandaghosh (Tatipara), P.O.- Khandaghosh, Dist .- Burdwan, PIN- 713142, Mob. No.-9732246241. 2. Policy No: Type of Policy Duration of policy/Policy period Pol. Nos.- 5012119243, 5012646468 & 501264116. Monthly Income, 15/05,17/07 & 17/07 3. Name of the insured Name of the policyholder Mr. Jagannath Dey ----do---------------- 4. Name of the insurer Bharti Axa Life Insurance Co. Ltd. 5. Date of Repudiation N.A. 6. Reason for repudiation N.A. 7. Date of receipt of the Complaint 18.04.2018. 8. Nature of complaint Mis-selling 9. Amount of Claim Rs.121000/- (31000/- + 50000/- + 40000/-) 10. Date of Partial Settlement N.A. 11. Amount of relief sought Rs.121000/- 12. Complaint registered under IOR, 2017 13 (1) ( c"
+  },
+  {
+   "award_id": "d2623856df41bdf9",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Kirpal Singh Vs DHFL Pramerica Life Insurance Co. Ltd. CASE NO-CHD-L-013-1819-0857 1. Name & Address of the Complainant Mr. Kirpal Singh S/o Sh. Inder Singh, House No.- 226, Bhidi Gali, Near Railway Station, Village- Mahesari, Moga, Tehsil & Distt.- Moga, Punjab- 142001 2. Policy No: DOC Type of Policy Duration of policy/Policy period 000281038, 000297009, 000273155 & 000287923, 23-12-2013, 21-03-2014, 31-10-2013, 30-01-2014 Rs. 35000/-, Rs. 40000/-, Rs. 60000/-, Rs. 50000/- 3. Name of the insured Name of the policyholder Mr. Kirpal Singh, Ms. Gurmeet Kaur Mr. Kirpal Singh, Ms. Gurmeet Kaur 4. Name of the insurer DHFL Pramerica Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 19-11-2018 8. Nature of complaint Mis-Selling 9. Amount of Claim NA 10. Date of Partial Settlement NIL 11. Amount of relief sought Refund of premiums under the above policies 12. Complaint registered under Rule no: Insurance Ombudsman R"
+  },
+  {
+   "award_id": "95687bf1c507ff10",
+   "type_field": "mis selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WESTERN U.P. AND UTTARAKHAND UNDER INSURANCE OMBUDSMAN RULES 2017 OMBUDSMAN – SHRI C. S. PRASAD CASE OF MURARI SINGH V/S BHARTI AXA LIFE INSURANCE CO. LTD. COMPLAINT REF NO: NOI-L-008-2021-0808 AWARD NO: 1. Name & Address of the Complainant Mr. Murari Singh 94, Tarsi Post – Dhangram Mathura . UP 281005 M- 8979778225 2. Policy No: Type of Policy Duration of policy/Policy period 502-1722433( 99000), 502-2947989-(500000 , 502-2950868 – (49000 ) – by December 2019 LIFE 12/12 Years 3. Name of the insured Name of the policyholder Mr. Murari Singh Mr. Murari Singh 4. Name of the insurer Bharti Axa Life Insurance CO. 5. Date of Rejection No reply 6. Reason for rejection Free look period is over 7. Date of receipt of the Complaint 9-02-2021 8. Nature of complaint mis selling 9. Amount of Claim 1,98,000.00 10. Date of Partial Settlement Nil 11. Amount of relief sought 1,98,000.00 12. Complaint registered under IOB rules Yes 13. Date of hearing/place 31-03-2021/ NOIDA 14. Representation at the hearing a) For the Complainant Mr. Murari Singh b) For the insur"
+  },
+  {
+   "award_id": "64285f492baad584",
+   "type_field": "Mis-sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, PUNE (STATE OF MAHARASHTRA EXCEPT MUMBAI METRO) (UNDER RULE NO: 16 ( 1 ) /17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN - VINAY SAH Case of Mr Chetan Halmare V/S Bharti Axa Life Ins.Co. Ltd Complaint No: PUN-L-008-2122-0522 Award No:IO/PUN/A/LI/ /2021 -2022 1. Name & Address of the Complainant: Mr Chetan Halmare , Nagpur 2. Policy No & Details Pls refer to chart 3. Name of the Insurer: Bharti Axa Life Insurance Co.Ltd 4. Nature of complaint: Mis-sale 5. Relief sought: Cancelation of policy & refund of amount 6. Date of complaint Pls refer to chart 7. Date of Refusal by RI Pls refer to chart 8. Date of receipt of the Complaint at OIO: 24.09.21 An online hearing was held on 10.02.2022 through video conferencing where Mr.Chetan Halmare (hereinafter referred to as the complainant) and Mr. Pawankumar Dubey the representative from Bharti Axa Life Ins. Co. Ltd. (hereinafter referred to as the RI- Respondent Insurer) reiterated their earlier submissions. 1. Contentions of the Complainant: • The Complainant has stated that he was approached by the broker’s representa"
+  },
+  {
+   "award_id": "56ad580dfe98ff79",
+   "type_field": "Mis-sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, PUNE (STATE OF MAHARASHTRA EXCEPT MUMBAI METRO) (UNDER RULE NO: 16( 1 ) /17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN - VINAY SAH Case of Mr Suresh Phadnis V/S Bharti Axa Life Ins. Co. Ltd. Complaint No: PUN-L-008-2021-0120 Award No:IO/PUN/A/LI/ /2021-2022 1. Name & Address of the Complainant: Mr Suresh Phadnis, Thane 2. Policy No | Type of Policy: Refer Ann-1 for details 3. Dt of Com./Mode/PT-PPT/Premium 4. Insurance Intermediary M/S SMC. Ins. Brokers Pvt Ltd 5. Name of the Prop | LA Mr Suresh Phadnis | Mr. Omkar Phadnis 6. Name of the Insurer: Bharti Axa Life Ins. Co. Ltd. 7. Nature of complaint: Mis-sale 8. Relief sought: Cancellation of policy & refund of premium 9. Date of complaint Refer Ann-1 10. Date of Refusal by RI 11. Date of receipt of the Complaint at OIO: 01.09.2020 Prior to scheduling of an online hearing it is informed by Mr. Omkar Phadnis, son of the complainant that Sri Suresh Phadnis (hereinafter referred to as the complainant) expired recently on 22.04.2021. Hence, an online hearing held through video conferencing on 24.05."
+  },
+  {
+   "award_id": "d819c1a9a1b99408",
+   "type_field": "Mis- Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WESTERN U.P. AND UTTARAKHAND UNDER INSURANCE OMBUDSMAN RULES 2017 OMBUDSMAN – SHRI C. S. PRASAD CASE OF BALVINDER SINGH V/S SBI LIFE INSURANCE COMPANY LTD. COMPLAINT REF: NO: NOI-L-041-2122-0879 AWARD NO: 1. Name & Address of the Complainant Mr. Balvinder Singh C-122, Awas Vikas Colony Pilibhit, U.P. – 262001 Policy No: Type of Policy Duration of policy/Policy period 22333967706 LIFE 5/10 3. Name of the insured Name of the policyholder Mr. Balvinder Singh Mr. Balvinder Singh 4. Name of the insurer SBI Life Insurance Company LTD 5. Date of Rejection 16.01.2021 6. Reason for rejection Free look period is over 7. Date of receipt of the Complaint 26.03.2021 8. Nature of complaint Mis- Selling 9. Amount of Claim 1500000/ 10. Date of Partial Settlement Nil 11. Amount of relief sought 1500000/ 12. Complaint registered under IOB rules Yes 13. Date of hearing/place 14-03-2022/ NOIDA 14. Representation at the hearing For the Complainant SELF For the insurer MS. Anjali Chahar 15 Complaint how disposed Award 16 Date of Award/Order 23.03.2022 17 . Brie"
+  },
+  {
+   "award_id": "c57e3e009792be7b",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE - THE INSURANCE OMBUDSMAN, STATE OF UP (UNDER RULE NO: 16(1)/17 OF THE INSURANCE OMBUDSMAN RULE 2017) Mohd. Naimullah Faizi.…..…………....………………. Complainant V/S P.N.B.MET Life Insurance Company Limited...……………Respondent COMPLAINT NO: LCK-L-033-1718-0194 Order No. IO/LCK/A/LI/0025 /2018- 19 1. Name & Address of the Complainant Mohd. N. Faizi II Vishal Khand,Near-CMS School Gomti Nagar,Lucknow 2. Policy No: Type of Policy Duration of policy/DOC 20840756 Met Subidha participating 15.05.2012 3. Name of the insured Name of the policyholder Mohd. Naimullah Faizi Mohd. Naimullah Faizi 4. Name of the insurer P.N.B.METLife Ins. Co. Ltd. 5. Date of Repudiation/Rejection -- 6. Reason for repudiation/Rejection -- 7. Date of receipt of the Complaint 15.06.2017 8. Nature of complaint Mis-selling 9. Amount of Claim -- 10. Date of Partial Settlement -- 11. Amount of relief sought -- 12. Complaint registered under Rule Rule No. 13(1)(c) of Ins. Ombudsman Rule 2017 13. Date of hearing/place On 06.02.2019 at 11.00 am at Lucknow 14. Representation at the hearing a) For the Complainant Mrs. Soni K"
+  },
+  {
+   "award_id": "2e7576edddebdb8d",
+   "type_field": "Misselling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mrs. Prabha Gagneja Vs Birla Sun Life Insurance Co. Ltd. CASE NO-CHD-L-009-1920-0594 1. Name & Address of the Complainant Mrs. Prabha Gagneja House No.- 642, Sector- 16 D, Chandigarh-160016 Mobile No.- 9041064216 2. Policy No: DOC Type of Policy Duration of policy/Policy period 003111881, 003477926, 004460917, 004717283, 004868913, 005238336, 005568962, 005811497 / 20-10- 2010, 28-02-2011, 09-05-2011, 30-11-2011, 08-05-2012, 27-10-2012 Bachat Endowment Plan 3. Name of the insured Name of the policyholder Mrs. Anu Sood, Mrs. Anshu Mohan, Mrs. Mehek Sood, Mrs. Ansu Gagneja Mrs. Prabha Gagneja 4. Name of the insurer Birla Sun Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 04-07-2019 8. Nature of complaint Misselling 9. Amount of Claim Refund of premium 10. Date of Partial Settlement NA 11. Amount of relief sought Refund of premium 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13 1 ("
+  },
+  {
+   "award_id": "fffa5bf6b51d894a",
+   "type_field": "MIS-SELLING OF POLICY",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,Kolkata (States of West Bengal, Sikkim and Union Territories of Andaman & Nicobar Islands) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name: P.K.RATH CASE OF COMPLAINANT – PARABESH KUNDU VS RESPONDENT: KOTAK MAHINDRA LIFE INS. CO. COMPLAINT REF: NO: KOL-L-026-2021-1172 AWARD NO:IO/KOL/A/LI/0138/2021-22 1. Name & Address Of The Complainant MR. PARABESH KUNDU SUKANTAPALLY, GANGNAPUR, RANAGHAT, NADIA-741238, WEST BENGAL 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 09188349 2935702/ 25/03/2019 25/03/2076 25/03/2019 313499/ 57 years 10years 3. Name of insured- PARABESH KUNDU 4. Name of the insurer KOTAK MAHINDRA LIFE INS. CO. 5. Date of Repudiation 6. Reason for Repudiation 7. Date of receipt of the Complaint 15/03/2021 8. Nature of Complaint MIS-SELLING OF POLICY 9. Amount of Claim 10. Date of Partial Settlement 11. Amount of re"
+  },
+  {
+   "award_id": "9d300a84bae350b7",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Sadhu Singh Vs PNB Met Life India Insurance Co. Ltd. CASE NO-CHD-L-033-1920-417 1. Name & Address of the Complainant Mr. Sadhu Singh S/O Sh. Sucha Singh,Vill. Chatarpura, Teh. Amloh, Distt Fateh garh Sahib. Mobile No. 9465162245 2. Policy No: DOC Type of Policy Duration of policy/Policy period 22562949/17.05.2018 Metlife Smart Platinum 34(05) 3. Name of the insured Name of the policyholder Mr. Sadhu Singh do 4. Name of the insurer PNB Met Life India Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 01.05.2019 8. Nature of complaint Mis-Selling 9. Amount of Claim NA 10. Date of Partial Settlement NIL 11. Amount of relief sought Refund of Preium paid 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13.1.(c) 13. Date of hearing/place 14.11.2019/ Chandigarh 14. Representation at the hearing For the Complainant self For the insurer Mr. Rajiv Sharma, Sr. Manager Legal 15. Complaint how"
+  },
+  {
+   "award_id": "276fc98627cbee18",
+   "type_field": "Missale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, DELHI (Under Rule 13 of the Insurance Ombudsman Rules, 2017) OMBUDSMAN SH. SUDHIR KRISHNA Case of Mr. Ghanshyam Dass vs. HDFC Life Ins. Company Ltd Case No. 261/19 COMPLAINT REF NO: DEL-L-019-1920-0406 AWARD 1. Name & Address of the Complainant Mr. Ghanshyam Dass R-37, Private Colony, Sriniwaspuri, New Delhi, Delhi-110065 2. Policy No: Type of Policy Policy Term/Premium paying term 19607645, 19661368, 19747061, 19835914 Conventional 15/10, 15/10, 15/10, 10/7 3. Name of the insured Mr. Ghanshyam Dass 4. Name of the insurer HDFC 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 08.07.2019 8. Nature of complaint Missale 9. Amount of Claim 2 Lakh 10. Date of Partial Settlement NA 11. Amount of relief sought 2 Lakh 12. Complaint registered under Rule 13 (1) (d) of Ombudsman Rules 13. Date of hearing/place 06.11.2019, Delhi 14. Representation at the hearing a) For the Complainant Mr. Ghanshyam Dass b) For the insurer Mr. Kunal Aurora, DM Legal 15 Complaint how disposed Award passed 16 Date of Award/Order 06.11.2019"
+  },
+  {
+   "award_id": "4b907536cee63830",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE - THE INSURANCE OMBUDSMAN. STATE OF M.P. & C.G. (UNDER RULE NO: 19(11/17 OF THE INSURANCE OMBUDSMAN RULE 20171 OMBUDSMAN - RAVINDRA MOHAN SINGH Mr Vinod Kumar Patel Complainant v/s Bharti Axa Life Insurance Co. Ltd ........Respondent coMplArNTNo: BHP-L-008-2223-0276 ORDERNO:rOlBHP/R/Lll 12022-2023 1. Name & Address of the Complainant Mr Vinod Kumar Patel 20 Amli Para Ward 03, Kuruskela Post Susrasbandha, Gariyaband, Rajim Chhattisearh 493 885 2. Policy No: Type of Policy Duration of policv/Policv period 50x-xxx9674 BhartiAxa Elite Advantage Plan 31.03.2016 3. Name of the insured Name of the policyholder Mr Vinod Kumar Patel Mr Vinod Kumar Patel 4. Name of the insurer BhartiAxa Life Insurance Co. Ltd 5. Date of Repudiation/ Reiection t8.os.2022 5. Reason for Repudiation/ Rejection Beyond free look period 7. Date of receipt of the Complaint t5.46.2022 8. Nature of complaint Mis-selling 9. Amount of Claim 10. Date of Partial Settlement 11. Amount of relief sought Rs.50,000/- L2. Complaint registered under Rule Rule No. 13(11(d) Ins. Ombudsman Rule 2017 13. Date of hearins/place OL.O7.2022 at OIO Bhopal L4. Representation at the hearing al For the Complainant Mr Vin"
+  },
+  {
+   "award_id": "ab3c1fb768e464e9",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF CHANDIGARH (UNDER INSURNCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Dr. D K Verma Case of Sh. Mohinder Singh V/S Kotak Life Insurance Company Ltd. COMPLAINT REF: NO: CHD-L-026-1920-0393 1. Name & Address of the Complainant Sh. Mohinder Singh H No. 54, S. No. 1, Harpartap Colony, 33 ft Road, Mundian Kalan, Ludhiana, Punjab 2. Policy No: Type of Policy Duration of policy/Policy period 02325030 Kotak Assured savings Plan 15/10 years 3. Name of the insured Name of the policyholder Ms Mohinder Singh 4. Name of the insurer Kotak Life Insurance Company 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 10.06.2019 8. Nature of complaint Mis-selling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Refund of premium 12. Complaint registered under Rule no: 13.1(d) 13. Representation at the hearing For the Complainant Self For the insurer Sh. Aditya Singh, Chief Manager Legal Sh. Manish Mittal, Chief Manager 14 Complaint how disposed Dismissed 15 Date of hearing/place 21.11.2019 / Chandigarh 1"
+  },
+  {
+   "award_id": "3e696bb8d6518152",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,Noida (State of Uttarakhand & State of Uttar Pradesh (Districts of western part)) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name : BIMBADHAR PRADHAN CASE OF COMPLAINANT - VISHAL KUMAR GUPTA VS RESPONDENT: Bharti AXA Life Ins. Co. Ltd. COMPLAINT REF: NO: NOI-L-008-2223-1327 AWARD NO:IO/NOI/R/LI/0007/2023-2024 1. Name & Address Of The Complainant VISHAL KUMAR GUPTA S/O.LT.KUNWARPAL GUPTA, ASHOK NAGAR,CHADAUSI, DEWAR KHERA BANIA KHERA, 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 502-1827109 0 22-Sep-2020 0 3. Name of insured VISHAL GUPTA 4. Name of the insurer/broker Bharti AXA Life Ins. Co. Ltd. 5. Date of receipt of the Complaint 22-Mar-2023 6. Nature of Complaint Mis-selling 7. Amount of Claim 0.00 8. Date of Partial Settlement 9. Amount of relief sought 49999 10. Complaint registered under Insurance Ombudsman Rules 2017 Rule 13(1)(d)- Misrepresentation of policy terms and conditions at any time in the policy document or policy contract. 11. Date of hearing Place of hearing 13-Apr-2023 Noida 12. Representation at the hearing a)F"
+  },
+  {
+   "award_id": "a9590e77628dcf52",
+   "type_field": "Misselling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Harwinder Singh Vs Future Generali India Life Insurance Co. Ltd. CASE NO-CHD-L-017-1920-0735 1. Name & Address of the Complainant Mr. Harwinder Singh S/o Shir Kabal Singh, R/o Village- Dachar Dera Fatehgarh, Distt.- Karnal, Haryana-0 Mobile No.- 9996043706 2. Policy No: DOC Type of Policy Duration of policy/Policy period 01341161 30-03-2017 Assured Money Back Plan YLY – 99000/- 3. Name of the insured Name of the policyholder Mr. Harwinder Singh Mr. Harwinder Singh 4. Name of the insurer Future Generali India Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 14-08-2019 8. Nature of complaint Misselling 9. Amount of Claim Refund of premium 10. Date of Partial Settlement NA 11. Amount of relief sought Refund of premium Rs 2 lac + intt. 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13 1 (d) 13. Date of hearing/place 20-11-2019 / Chandigarh 14. Representation at the hearing For the Co"
+  },
+  {
+   "award_id": "7c32c40f4b1f6676",
+   "type_field": "Mis-selling & refund of premium",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, Kolkata (States of West Bengal, Sikkim and Union Territories of Andaman & Nicobar Islands) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name: P. K. RATH CASE OF COMPLAINANT– Anup Kumar Chakraborty VS RESPONDENT: Reliance Nippon Life Insurance Co. Ltd COMPLAINT REF: NO: KOL-L-036-2122-0005 AWARD NO: IO/KOL/A/LI/0211/2021-2022 1. Name & Address of The Complainant Anup Kumar Chakraborty Flat No. 1F, 3, Khelat Babu Lane, Kolkata - 700 037. 2. Type of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 53357168 582364 30.11.2018 30.11.2033 30.11.2018 71999 15/yly 10 3. Name of insured Anup Kumar Chakraborty 4. Name of the insurer Reliance Nippon Life Insurance Co. Ltd 5. Date of receipt of the Complaint 05.04.2021. 6. Nature of Complaint Mis-selling & refund of premium 7. Amount of Claim 0.00 8. Date of Partial Settlement NIL 9. Amount of relief sought Premium Amount."
+  },
+  {
+   "award_id": "71d242ad99660b1d",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF CHANDIGARH (UNDER INSURNCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Dr. D K Verma Case of Shri Gurwant Singh V/S Kotak Life Insurance Company Ltd. COMPLAINT REF: NO: CHD-L-026-1819-0671 1. Name & Address of the Complainant Shri Gurwant Singh H No. 69, Salaria Vihar, Urban Estate, Phase-I, PAatiala, Punjab-147002 2. Policy No: 01592164, 01592155, 02423257, 02673876 & Taking into account the facts & circumstances of the case and the submissions made by the Company during the course of hearing, there is no need for any interference and the complaint is dismissed. Hence, the complaint is treated as closed. Page 62 of 376 Type of Policy Duration of policy/Policy period 02702731 Kotak Endowment Plan 15/15, 10/5 years 3. Name of the insured Name of the policyholder Shri Gurwant Singh, Mrs Kuldeep Kaur 4. Name of the insurer Kotak Life Insurance Company 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 14.09.2018 8. Nature of complaint Mis-selling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Refund"
+  },
+  {
+   "award_id": "2dcbedb2ce553e1d",
+   "type_field": "Mis-sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, PUNE STATE OF MAHARASHTRA EXCEPT MUMBAI METRO UNDER RULE NO: 16( 1 ) /17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN - VINAY SAH Case ofMr.DnyaneshwarThotev/sExide Life Insurance Co. Ltd. Complaint No: PUN-L-025-2021-0076 Award No:IO/PUN/A/LI/ /2021-2022 1. Name and Location of complainant Mr.Dnyaneshwar S Thote, Bhandara 2. Policy No. & Type of Policy Refer chart for details 3. DOC & Term/PPT, Premium & Mode 4. Insurance Intermediary 5. Name of the Policyholder & Insured 6. Name of the Insurer Exide Life Ins. CO. Ltd. 7. Nature of complaint Mis-sale 8. Relief sought Cancellation of policies &Refund of premium 9. Date of First comp. Delay in complaint Date of rejection by Insurer 24.12.2018& 11.12.2019 2 to 2 &1/2 yrs 12.12.2019 10. Date of receipt of the Complaint 03.03.2020 An online hearing was held on 23.03.2021 where Sri DnyaneshwarThote (hereinafter referred to as the complainant) and Mr.Mukund Sharma&Ms.Pravalika Reddy, the representatives of Exide Life Ins. Co. Ltd. (hereinafter referred to as Respondent Insurer- RI) reiterated their earlier submissions. • The complainant has"
+  },
+  {
+   "award_id": "54f08515dede7051",
+   "type_field": "MIS-SELLING OF POLICIES",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, Kolkata (States of West Bengal, Sikkim and Union Territories of Andaman & Nicobar Islands) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name: P.K.RATH CASE OF COMPLAINANT – ASHWANI KUMAR JAIN VS RESPONDENT: BHARTI AXA LIFE INS. CO. LTD. COMPLAINT REF: NO: KOL-L-008-2021-1234 AWARD NO:IO/KOL/A/LI/0184/2021-22 1. Name & Address Of The Complainant MR. ASHWANI KUMAR JAIN 6/1A, MOIRA STREET, MANGALDEEP, FLAT NO. – 301, KOLKATA-700001 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 5021848840 136422/ 13/11/2020 13/11/2020 35000/ 20 10 3. Name of insured- ASHWANI KUMAR JAIN 4. Name of the insurer BHARTI AXA LIFE INS. CO. LTD. 5. Date of Repudiation 6. Reason for Repudiation 7. Date of receipt of the Complaint 24/03/2021 8. Nature of Complaint MIS-SELLING OF POLICIES 9. Amount of Claim 10. Date of Partial Settlement 11. Amount"
+  },
+  {
+   "award_id": "97a63fec4f467f41",
+   "type_field": "Misrepresentation of policy terms and",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, MUMBAI (MUMBAI METRO & GOA) (UNDER RULE NO. 16(1)17 OF THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – SHRI MILIND KHARAT Complaint No.: MUM-L-036-2021-0379 Award No: IO/MUM/A/LI/OO /2020-21 Complainant: Mr. NarsinhBarot Respondent: Reliance Nippon Life Insurance Company Ltd. Name and address of the complainant Mr. NarsinhBarot, Mumbai Policy No. 52320365 52288567 Name of Insured, DOB, Age at Proposal Mr. NarsinhBarot 12.05.1960 55 years Name of the Insurer Reliance Nippon Life Insurance Company Ltd. DOC of risk 12.8.2015 27.07.2015 respectively Policy term and Premium paying term 20 years and 10 years respectively for both pols Premium, Mode 112498.29 and 225015.21 respectively Annual mode for both Sum Assured 261140 and 522324 respectively Date of first complaint to GRO 5.4.2016 and again on 23.10.2018 Date of receipt of the complaint at OIO 13.06.2019 Nature of Complaint Misrepresentation of policy terms and conditions Rule of Insurance Ombudsman Rules, 2017 under which the complaint was registered 13(1) (d) Date of hearing/ place 15.1.2021 / Mumbai Repr"
+  },
+  {
+   "award_id": "0ffa4239aaa61d2a",
+   "type_field": "Mis sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, PUNE (STATE OF MAHARASHTRA EXCEPT MUMBAI METRO) UNDER SECTION 16(1)/17 OF THE INSURANCE OMBUDSMAN RULES-2017 OMBUDSMAN–VINAY SAH Case of Mr. Bharat Yanbhar v/s Bharti Axa Life Insurance Co Ltd. Complaint No PUN-L-008-2122- 0212 Award No: IO/PUN/A/LI/ /2021-22 1 Name&Address of Complainant Mr.Bharat Yanbhar, Pune 2 Policy No.| DOC | Premium 501-3982433 |25.02.2016 | Rs.100000/- 3 Insurance Intermediary Destimoney Securities 4 Name of Insured / Policy holder Mr.Bharat Yanbhar 5 Name of Insurer Bharti Axa Life Ins.Co.Ltd 6 Nature of Complaint Mis sale 7 Relief sought Refund of premium by cancellation of policy. 8 Date of First Complaint to Insurer Time Lag 25.09.2020 4Y 7M 9 Date of receipt of Complaint to OIO 15.12.2020 An online hearing was held on 12.10.2021 where Mr.Bharat Yanbhar (hereafter referred to as the complainant) and Mr. Pawankumar Dubey, representative from Bharti Axa Life Insurance Co. Ltd (hereafter referred to as the RI- Respondent Insurer) reiterated their earlier submissions. 1. Contentions of the Complainant: • The complainant has stated that he was"
+  },
+  {
+   "award_id": "394aa0da11fef148",
+   "type_field": "Mis sale of policies",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATES OF A.P., TELANGANA & YANAM (Under Rule 16(1)/17 of The Insurance Ombudsman Rules, 2017) OMBUDSMAN - Shri I. SURESH BABU Complaint Ref. No.HYD-L-008-2021-1024 & 1140. Award No. IO/HYD/A/LI/0275 & 0276/2020-21 1. Name & address of the complainant Mr A.K.Gautam Plot No. 119, Durga Niwas, Dwarakanagar Phase II, Gajularamaram Hyderabad- 500083 2. Policy No./Collection No. Type of Policy Policy term/Premium paying period 502-7195899 and 502-7203305 BhartAxaElite Advantage Plan. 12 Years/ 12 Years . 3. Name of the Policy holder Mr.A.K.Gautam and Ms. K.Hasita Gautam .K. Name of the insurer Bharati Axa life insurance Co Ltd. 5. Date of rejection 10/12/2020 6. Reason for Rejection As per conditions of policy. 7. Date of receipt of the Complaint 11/01/2021 8. Nature of complaint Mis sale of policies 9. Amount of Claim Rs.54,000/- and Rs.60,000/- 10. Date of Partial Settlement NIL 11. Amount of Relief sought Rs.54,000/- and Rs.60,000/-. 12. Complaint registered under Rule No 13.1. ( d) of Insurance Ombudsman Rules 13. Date of hearing/p"
+  },
+  {
+   "award_id": "70697bf6b5011165",
+   "type_field": "Mis-selling.",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WEST BENGAL, SIKKIM AND A & N ISLANDS (UNDER RULE NO: 16(1)/17 of THE INSURANCE OMBUDSMAN RULES) OMBUDSMAN –K. B. Saha CASE OF MRS. KAJARI GHOSH V/S PNB METLIFE INDIA INSURANCE COMPANY LIMITED COMPLAINT REF: NO: KOL-L-033-1718-0716 AWARD NO:IO/KOL/A/LI/0018/2019-2020 1. Name & Address of the Complainant Mrs. Kajari Ghosh, Flat No.-1A, Block-2, 115A/2, NSC Bose Road, Kolkata- 700040. Kolkata, West Bengal,1Mob. No.-9007944525. 2. Policy No: Type of Policy Duration of Policy/Policy Paying Period Pol. No.21607317 Met Smart Platinum 38/10 3. Name of the insured Name of the policyholder Mrs. Kajari Ghosh Mrs. Kajari Ghosh 4. Name of the insurer PNB METLIFE INDIA INSURANCE COMPANY LTD. 5. Date of Repudiation N.A. 6. Reason for repudiation N.A. 7. Date of receipt of the Complaint 01/08/2017 – at the office of Ombudsman. 8. Nature of complaint Mis-selling. 9. Amount of Claim Rs. 1,70,000/- 10. Date of Partial Settlement N.A. 11. Amount of relief sought Rs. 1,70,000/- plus Intt. as per P-Form. 12. Complaint registered under IOR, 2017 13 (1) (c ) 13. Date of hearing"
+  },
+  {
+   "award_id": "a4cef0e7172a1c30",
+   "type_field": "Mis-Selling.",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF ODISHA (UNDER RULE NO: 16(1)/17of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Shri Suresh Chandra Panda CASE OF (Jhuni Rani Samal vs Future Generali Life Insurance Co. Ltd.) COMPLAINT REF: NO: BHU-L-017-2122-0511 AWARD NO: IO/BHU/A/LI/ /2021-2022 1. Name & Address of the Complainant Jhuni Rani Samal C/O Ramakanta Samal, At- Keonjhar Colony, Kanika Chhaka, Tulasipur, Dt. Cuttack (753008) Odisha 2. Policy No: Type of Policy Duration of policy/Policy period 01692095 Life 30.11.2021 3. Name of the insured Name of the policyholder Jhuni Rani Samal. do 4. Name of the insurer Future Generali Life Insurance. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of admission of the Complaint 22.02.2022 8. Nature of complaint Mis-Selling. 9. Amount of Claim Rs 28,708 10. Date of Partial Settlement NA 11. Amount of relief sought Rs 28,708 12. Complaint registered under Rule no: of Insura"
+  },
+  {
+   "award_id": "508bf73ff3c9ac53",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATES OF WEST BENGAL, SIKKIM AND UT OF ANDAMAN & NICOBAR ISLANDS (UNDER RULE NO: 16(1)/17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN: – SHRI P.K.RATH CASE OF MR. SAHEB ALI MOLLA V/S RELIANCE NIPPON LIFE INSURANCE CO.LTD (MUMBAI) COMPLAINT REF: NO: KOL-L-036-1819-0420 AWARD NO: IO/KOL/A/LI/ 0473 /2019-2020 1. Name & Address of the Complainant Mr. Saheb Ali Molla Vill. Chalta Beria,Po. Murarisah, Ps. Hasnabad, North 24 Pgs. , West Bengal-743456 Mobile No. 9735227732. 2. Policy No: Type of Policy Duration of policy/Policy period Pol. No: 53210599 Details of the policy are given in the Table below. --do-- 3. Name of the insured Name of the policyholder Mr. Sheb Ali Molla --do-- 4. Name of the insurer Reliance Nippon Life Insurance Co. Ltd., Mumbai 5. Date of Repudiation N.A. 6. Reason for repudiation N.A. 7. Date of receipt of the Complaint 10-10-2018 at the office of Ins. Ombudsman 8. Nature of complaint Mis-selling 9. Amount of Claim N.A. 10. Date of Partial Settlement N.A. 11. Amount of relief sought Rs.10000/- (Refund of 1st Premium) as per Annexure-VIA 12. Comp"
+  },
+  {
+   "award_id": "5d5365dafed3298e",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE TIIE INSURANCE OMBlJDSMAN,Kolkata (States of West Bengal, Sikkim and Union Territories of Andaman & Nicobar Islands) ([INIDERRULE NO.16/17 OF TIIE INSURANCE OMBUDSMAN RLILES' 2017) Ombudsman Narne : Ms. Kiran Sahdev CASE OF COMPI-AINANT - Arati Halder vs RESPONDENT: Shriram Ufe Ins, Co. Ltd\" COMPLAINT REF: NOr KOLI-{143-22234626 AWARDNO: Arati Halder l. Name & Address otrhe Comnlainant D/o.- Ajit Halder' Ramlochonpur Bhuikumari, SriKrish:ranugar, Chateswar, Mathurapur - l. South 24 Pgs. - 743 336. Tlpe Of Policy: Life ,. Policy Details: Policy Nw$er Sum Assutd FlomDate To Date DOC hrnium Policy Term:Payiry Term NN012011060055 2870000 l3-Nov-2020 l3-Nov-2030 l3-Nov-2020 299915 l0 ).€adyly. l0 YEARS 3. Name ofinsured Arati Halder 4. Name of the insurer/broker Shrimm Life lns. Co. Ltd. 5. Date ofreceipt ofthe Complaint 29-Jrl-2022 6. Nature of Complaint Mis-selling 7. Amount of Claim 300000.00 7. Amount of Claim 300000.00 8. Date of Partial Settlement 9. Amount ofreliefsought 300000 10. 11. Complaint registered under Insurance Rule l3(l)(c) - any dispute in regard to premium paid a)For the Complainant b)For the Insurer 14. lDate ofAward 09-Dec-20"
+  },
+  {
+   "award_id": "5c0a50bd0ced3c8a",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WESTERN U.P. AND UTTRAKHAND UNDER THE INSURANCE OMBUDSMAN RULES, 2017 OMBUDSMAN – SMT. SANDHYA BALIGA CASE OF MR SUMIT ARORA V/S EXIDE LIFE INSURANCE COMPANY LIMITED COMPLAINT REF: NO :NOI-L-025-1819-0336 AWARD NO: 1. Name & Address of the Complainant Sh. Sumit Arora, 47, Ward No. 15, Shivpuri Punjabi Colony, Near Guru Dwara Kala Dungi Road, Haldwani-263139 2. Policy No: Type of Policy Duration of policy/Policy period 03527142, 03510336, 03143497 Exide Life Insurance Company Limited 15/07, 15/07, 24/12 years 3. Name of the insured Name of the policyholder Sonam Arora(wife) /Sumit Arora Sumit Arora 4. Name of the insurer Exide Life Insurance Company Limited 5. Date of Repudiation 30.5.2018 6. Reason for repudiation Cancellation applied after Free Look Period 7. Date of receipt of the Complaint 23.10.2018 8. Nature of complaint Mis-selling 9. Amount of Claim Rs.53022/- 10. Date of Partial Settlement Nil 11. Amount of relief sought Rs.53022/- 12. Complaint registered under Rule no: IOB rules.2017 Yes 13. Date of hearing/place 20.5.2019/Dehradun 14."
+  },
+  {
+   "award_id": "91f2d2f5e7afb847",
+   "type_field": "Mis-sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, PUNE (STATE OF MAHARASHTRA EXCEPT MUMBAI METRO) (UNDER RULE NO: 16( 1 ) /17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN - VINAY SAH Case of Mr Ashish Agrawal V/S Exide Life Ins Co Ltd Complaint No: PUN-L-0025-2021-0360 Award No: IO/PUN/A/LI/2021-2022 1. Name & Address of the Complainant: Mr. Ashish Agrawal, Pune 2. Policy No | Prem | DOC 03607522 | Rs. 30000/- | 09.08.2017 3. Name of the Prop &LA Mr. Ashish Agrawal 4. Name of Intermediary Individual Advisor 5. Name of the Insurer: Exide Life Ins Co Ltd 6. Nature of complaint: Mis-sale 7. Relief sought: Cancellation of policy & refund of amount 8. Date of 1stcomplaint Time Lag 22.06.2020 2 yrs10mths 9. Date of Refusal by RI 25.06.2020 10. Date of receipt of the Complaint at OIO: 18.12.2020 An online hearing was held on 11.08.2021 through video conferencing where Mr Ashish Agrawal (hereinafter referred to as the complainant) and Ms. Pravalika Reddy, representative from Exide Life Ins Co Ltd (hereinafter referred to as the RI- Respondent Insurer) reiterated their earlier submissions. 1. Contentions of the Complainant:"
+  },
+  {
+   "award_id": "6b368d711c913c6d",
+   "type_field": "Mis selling of policy",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, MUMBAI (MUMBAI METRO & GOA) (UNDER RULE NO. 16(1)17 OF THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – SHRI MILIND KHARAT Complaint No.: MUM-L-008-2021-0713 Award No: IO/MUM/A/LI/OO /2021-22 Complainant: MR. Muzaffar Ismail Shah Respondent: Bharti Axa Life Insurance Company Limited. Name and address of the complainant MR. Muzaffar Ismail Shah , Goa Policy No. 501-9982908 501- 9784296 Name of Insured, DOB, Age at Proposal Mr. Muzaffar Ismail Shah, 15.1.63, 56 yrs Name of the Insurer Bharti Axa Life Insurance Company Limited. DOC 20.9.2019 31.7.2019 Plan and term Elite Advantage plan, 12 yrs for both Premium, Mode 44999.79 28999.84 Name of Agent / Code NO. EDOCD Solutions pvt. Ltd. Dealmoney Securities Pvt. Ltd. Resply. Sum Assured 488176 314602 resply Date of first complaint to GRO 18.8.2020 Date of Reply by GRO 28.8.2020 Date of receipt of the complaint at OIO 25.1.2021 Nature of Complaint Mis selling of policy Amount of relief sought Refund of premium Rule of Insurance Ombudsman Rules, 2017 under which the complaint was registered Misrepresentation of policy term"
+  },
+  {
+   "award_id": "20211c69da038920",
+   "type_field": "Mis selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,Hyderabad (State of Andhra Pradesh,Telangana and Yanam which is part of Union Territory of Puducherry) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name : N. SANKARAN CASE OF COMPLAINANT - Amareswara Prasad Vadlamudi VS RESPONDENT: HDFC Life Insurance Co. Ltd. COMPLAINT REF: NO: HYD-L-019-2324-0023 AWARD NO:IO/HYD/R/LI/0008/2023-2024 1. Name & Address Of The Complainant Amareswara Prasad Vadlamudi Raja Mahal, Plot No.68 H.No.1-184, Snehapuri Colony Opp. Devinilayam Apartments St.o.6, Borabanda 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 18299154 833106 04-Mar-2016 04-Mar-2026 04-Mar-2016 92000 10 Yrs / Annual 10 Years 3. Name of insured Vadlamudi Uma Bhavani 4. Name of the insurer/broker HDFC Life Insurance Co. Ltd. 5. Date of receipt of the Complaint 02-Mar-2023 6. Nature of Complaint Mis selling 7. Amount of Claim 0.00 8. Date of Partial Settlement 9. Amount of relief sought 0 10. Complaint registered under Insurance Ombudsman Rules 2017 Rule 13(1)(d)- Misrepresentation of policy terms and conditions at any time in the policy docum"
+  },
+  {
+   "award_id": "6274f62bca022899",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Balwinder Singh Vs Birla Sun Life Insurance. Co. Ltd. CASE NO-CHD-L-009-1718-0608 1. Name & Address of the Complainant Mr. Balwinder Singh Kothi No.- 699, Phase- 6, Mohali, Punjab-0 Mobile No.- 9501594534 2. Policy No: DOC Type of Policy Duration of policy/Policy period 006163618 / 31-08-2013 BSLI Vision Plan Annual 3. Name of the insured Name of the policyholder Mr. Balwinder Singh Mr. Balwinder Singh 4. Name of the insurer Birla Sun Life Insurance Co. Ltd. 5. Date of Repudiation N.A 6. Reason for repudiation N.A 7. Date of receipt of the Complaint 11-07-2017 8. Nature of complaint Mis-Selling 9. Amount of Claim 10. Date of Partial Settlement N.A 11. Amount of relief sought Refund of premium 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13 [1][d] 13. Date of hearing/place 08-03-2019 / Chandigarh 14. Representation at the hearing For the Complainant Mr. Balwinder Singh [self] For the insurer Mr. Kaveesh, Senior- Legal Manager 15. Complaint"
+  },
+  {
+   "award_id": "995028dd1dc298a6",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Ms. Kamalpreet Kaur Vs Bharti AXA Life Insurance Co. Ltd. CASE NO-CHD-L-008-1819-0728 1. Name & Address of the Complainant Ms. Kamalpreet Kaur House No.- 4261, Sector- 68, Mohali, Punjab- 160062 Mobile No.- 9815121931 2. Policy No: DOC Type of Policy Duration of policy/Pol.period 501-3239362 / 25-06-2015 Secure Income Plan 3. Name of the insured Name of the policyholder Ms. Rajneet Kaur Ms. Kamalpreet Kaur 4. Name of the insurer Bharti AXA Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 01-10-2018 8. Nature of complaint Mis-Selling 9. Amount of Claim NA 10. Date of Partial Settlement NIL 11. Amount of relief sought Refund of premium 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13.1.(d) 13. Date of hearing/place 11-07-2019 / Chandigarh 14. Representation at the hearing For the Complainant Mr. Tej Singh Dhillon(Father of the complainant) For the insurer Mr. Rahul Gandhi (A.M.)"
+  },
+  {
+   "award_id": "c7c60cc93c8d6667",
+   "type_field": "Mis- selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Dr. D.K.Verma CASE OF Mr. Karnail Singh V/S Future Generali India Life Ins. Co. Ltd. COMPLAINT REF. No. CHD- L-017-1718-1237 1. Name & Address of the Complainant Mr. Karnail Singh S/O Sh. Ram Singh, VPO Amlala, Tehsil- Derabassi, Distt- S.A.S Nagar , Mohali, Punjab 2. Policy No: Type of Policy Term of policy 01332003 Traditional Non Participating Money Back Plan 18 years /PPT 12 years 3. Name of the insured Name of the policy holder Mr. Karnail Singh Mr. Karnail Singh 4. Name of the insurer Future Generali India Life Ins. Co. Ltd. (Mumbai). 5. Date of Repudiation NIL 6. Reason for repudiation NIL 7. Date of receipt of the Complaint 14.12.2017 8. Nature of complaint Mis- selling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Rs 49,000/= 12. Complaint registered under 13.1. (c) 13. Representation at the hearing For the Complainant Mr. Karnail Singh For the insurer Shri Jitendra Hotchandani, State Head, 14 Complaint how disposed Dismissed 15 Date & Place of Hea"
+  },
+  {
+   "award_id": "3ac1c00d5211fdae",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Dr. D K Verma Case of Ms Parminder Kaur V/S Reliance Nippon Life Insurance Co. Ltd. COMPLAINT REF: NO: CHD-L-036-1920-0319 1. Name & Address of the Complainant Ms Parminder Kaur Wd/O Sh Balbir Singh, H No. 59, Ward No. 17, Sarabha Nagar, Hamanyupur, Sirhind, Fatehgarh Sahib, Punjab-140406 2. Policy No: Type of Policy Duration of policy/Policy period 51591839 3. Name of the insured Name of the policyholder Ms Kulwinder kaur 4. Name of the insurer Reliance Life Insurance Company 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 27.05.2019 8. Nature of complaint Mis-selling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Rs 1150000/- + appreciation upto date 12. Complaint registered under Rule no: of RPG rules 13.1(d) 13. Representation at the hearing For the Complainant Complainant along with her brother-in-law For the insurer Shri G G Padmakar Tripathi, Manager Legal 14 Complaint how disposed Dismissed 15 Date and Pl"
+  },
+  {
+   "award_id": "5f7766b3ff053927",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Dr. D K Verma Case of Shri Satnam Singh V/S Reliance Nippon Life Insurance Co. Ltd. COMPLAINT REF: NO: CHD-L-036-1819-0880 1. Name & Address of the Complainant Shri Satnam Singh S/O Baldev Singh, R/O Near School Dadu Mohalla, VPO- Mallan, Distt- Muktsar, Punjab-152031 2. Policy No: Type of Policy Duration of policy/Policy period 52058400 Guaranteed Money Back, 15/7 years 3. Name of the insured Name of the policyholder Shri Satnam Singh 4. Name of the insurer Reliance Life Insurance Company 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 03.10.2018 8. Nature of complaint Mis-selling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Refund of premium 12. Complaint registered under Rule no: of RPG rules 12.1(c) 13. Representation at the hearing For the Complainant Self For the insurer Shri G Padmakar Tripathi, Manager Legal 14 Complaint how disposed Dismissed 15 Date of hearing/place 30.10.2019/Chandigarh 16) Brie"
+  },
+  {
+   "award_id": "44ad75154e357d8c",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WESTERN U.P. AND UTTRAKHAND UNDER THE INSURANCE OMBUDSMAN RULES, 2017 OMBUDSMAN – SMT. SANDHYA BALIGA CASE OF SHRI MUKESH KUMAR MITTAL V/S RELIANCE NIPPON LIFE INSURANCE COMPANY. COMPLAINT REF: NO:NOI-L-036-1819-0431 1. Name & Address of the Complainant Mr. Mukesh Kumar Mittal, G-237, Ist Floor, Govindpuram, Ghaziabad, U.P-201001 2. Policy No: Type of Policy Duration of policy/Policy period 53231143 Reliance Guaranteed Money Back Plan 10/15 years 3. Name of the insured Name of the policyholder Ms.Shelly Mittal Mr. Mukesh Kumar Mittal 4. Name of the insurer Reliance Nippon Life Insurance Co. Ltd 5. Date of Repudiation 27.8.2018 6. Reason for repudiation Cancellation applied after free look period 7. Date of receipt of the Complaint 19/12/2018 8. Nature of complaint Mis-Selling 9. Amount of Claim Rs 100000/- 10. Date of Partial Settlement Nil 11. Amount of relief sought Rs 100000/- 12. Complaint registered under IOB Rule , 2017 Yes 13. Date of hearing/place 16.5.2019/Noida 14. Representation at the hearing a) For the Complainant Sh. Mukesh Mittal b) For the"
+  },
+  {
+   "award_id": "d51d8326fffd0610",
+   "type_field": "Mis-selling of policy and refund of premium",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, Kolkata (States of West Bengal, Sikkim and Union Territories of Andaman & Nicobar Islands) (UNDERRULENO.16/17OFTHEINSURANCEOMBUDSMANRULES,2017) Ombudsman Name: P.K.RATH CASEOFCOMPLAINANT– MRS. CHHABI RANI PAUL VS RESPONDENT: KOTAK MAHINDRA LIFE INS. CO. LTD. COMPLAINT REF: NO: KOL-L-026-2122-0249 AWARD NO:IO/KOL/A/LI/0338/2021-2022 1. Name &Address of The Complainant MRS. CHHABI RANI PAUL Vill. Thana Colony, P.O. & P.S. Islampur, Uttar Dinajpur – 733202. W.B. 2. Type Of Policy: Life / Health / General :LIFE Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 74587047 18.03.2021 26642 29 15 3. Name of insured MRS. CHHABI RANI PAUL 4. Name of the insurer KOTAK MAHINDRA LIFE INS. CO. LTD. 5. Date of receipt of the Complaint 30-JUNE-2021 6. Nature of Complaint Mis-selling of policy and refund of premium thereof. 7. Amount of Claim 26642.00 8. Date of Partial Settlement 9. Amount of relief sought 33,791/"
+  },
+  {
+   "award_id": "43a786923f186171",
+   "type_field": "Misselling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Gulab Singh Vs Future Generali India Life Insurance Co. Ltd. CASE NO-CHD-L-017-1920-0761 1. Name & Address of the Complainant Mr. Gulab Singh S/o Sh. Jarnail Singh, Village- Ramuwala Delianwali, Gurudwara Sahib Jaiton, Faridkot, Punjab- 151202 Mobile No.- 9517491425 2. Policy No: DOC Type of Policy Duration of policy/Policy period 01410906 3. Name of the insured Name of the policyholder Mr. Gulab Singh 4. Name of the insurer Future Generali India Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 09-08-2019 8. Nature of complaint Misselling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Refund of premiums 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13 1 (d) 13. Date of hearing/place 23-12-2019 / Chandigarh 14. Representation at the hearing For the Complainant Self For the insurer Mr. Sunil Kumar Bedi, Senior BDM 15. Complaint how disposed"
+  },
+  {
+   "award_id": "75a97fc92a762b90",
+   "type_field": "Mis-sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF KARNATAKA (UNDER RULE NO: 16/17 of THE INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – NEERJA SHAH In the matter of Mrs CYNTHIA SWARNALATHA SRINIVAS V/s BHARTI AXA LIFE INSURANCE CO LTD Complaint No: BNG-L-008-1819-0185, 0186, 0187 & 0188 Award No: IO/BNG/A/LI/0290, 0291, 0292 & 0293/2018-2019 1. Name & Address of the Complainant Mrs Cynthia Swarnalatha Srinivas TP6, Harmony Homes 4/2, Hennur Road BENGALURU -560043 Mob:9740070162 Email Id: cynthiasrinivas@yahoo.com 2. Policy No Name of the Policy Commencement of Policy Policy Period Premium Paying Term 501- 3047716 501- 3686117 501- 3047765 501-3047724 Elite Advantage Elite Advantage Elite Advantage Elite Advantage 31.03.2015 30.10.2015 15.04.2015 15.04.2015 12 Years 12 Years 12 Years 12 Years 12 Years 12 Years 12 Years 12 Years 3. Name of the Insured Name of the Policyholder Mrs Cynthia Swarnalatha Srinivas Ms. Priyanka Srinivas (Daughter) Ms. Prithika Srinivas (Daughter) Ms. Priyanka Srinivas (Daughter) Mrs Cynthia Swarnalatha Srinivas Mrs Cynthia Swarnalath a Srinivas Mrs Cynthia Swarn"
+  },
+  {
+   "award_id": "d44aceca1c5016d1",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) OMBUDSMAN – Dr. D K Verma Case of Ms Shalini Aggarwal V/S HDFC Standard Life Insurance Co. Ltd. COMPLAINT REF: NO: CHD-L-019-1819-0307 1. Name & Address of the Complainant Ms Shalini Aggarwal H No. 286, MDC Sector 4, Panchkula, Haryana 2. Policy No: Type of Policy Duration of policy/Policy period 19852565 Classic Assure Plus 3. Name of the insured Name of the policyholder Ms Shalini Aggarwal 4. Name of the insurer HDFC Standard Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 21.06.2018 8. Nature of complaint Mis-selling 9. Amount of Claim NA 10. Date of Partial Settlement NA 11. Amount of relief sought Rs. 26850/= 12. Complaint registered under Rule no: 13.1(d) 13. Representation at the hearing For the Complainant Self For the insurer Shri Arpit Higgins, Manager(Legal&Comp) Shri Gurpreet Singh, Dy Manager(Legal) 14 Complaint how disposed Agreement 15 Date & Place of Hearing 03.07.2019/Chandigarh 16) Brie"
+  },
+  {
+   "award_id": "8d852a0233d78b81",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Jagdish Singh Vs Exide Life Insurance Co. Ltd. CASE NO-CHD-L-025-1718-1146 1. Name & Address of the Complainant Mr. Jagdish Singh S/o Shri Malkeet Singh, H. No.- 29550, St. No.- 9, Janta Nagar, Bathinda, Punjab- 8699290019 2. Policy No: DOC Type of Policy Duration of policy/Policy period 03428870 & 03414764 / 21-10-2016, 22-09-2016 Exide Life Guaranteed Income Insurance Plan 10/20 Yrs/Rs. 19275 & 07/15/Yrs Rs. 60717/- 3. Name of the insured Name of the policyholder Mr. Jagdish Singh Mr. Jagdish Singh 4. Name of the insurer Exide Life Insurance Co. Ltd. 5. Date of Repudiation NIL 6. Reason for repudiation NA 7. Date of receipt of the Complaint 12-12-2017 8. Nature of complaint Mis-Selling ORDER Taking into account the facts & circumstances of the case and the submissions made by the Company during the course of hearing, there is no need for any interference and the compliant is dismissed. Hence, the complaint is treated as closed."
+  },
+  {
+   "award_id": "60b8cd863eb019c7",
+   "type_field": "Mis sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,Pune (State of Maharashtra and areas of Navi Mumbai and Thane.) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name : SHRI SUNIL JAIN CASE OF COMPLAINANT - Sanjay Mokate VS RESPONDENT: IndiaFirst Life Insurance Co. Ltd., COMPLAINT REF: NO: PUN-L-024-2223-0484 AWARD NO:IO/PUN/A/LI/0029/2023-2024 1. Name & Address Of The Complainant Sanjay Mokate S.No/203/204,Ashok Plaza Flat No.2,Near Shivaji Maharaj Statue Kothrud 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 71477514 812000 11-Sep-2020 11-Sep-2035 11-Sep-2020 84854 15 / Y 8 3. Name of insured Sanjay Mokate 4. Name of the insurer/broker IndiaFirst Life Insurance Co. Ltd., 5. Date of receipt of the Complaint 12-Aug-2022 6. Nature of Complaint Mis sale 7. Amount of Claim 0.00 8. Date of Partial Settlement 9. Amount of relief sought 0 10. Complaint registered under Insurance Ombudsman Rules 2017 Rule 13(1)(d)- Misrepresentation of policy terms and conditions at any time in the policy document or policy contract. 11. Date of hearing Place of hearing 24-Apr-2023 Pune 12. Representation at t"
+  },
+  {
+   "award_id": "7694dedf8f0802d6",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Balkar Singh Vs PNB Metlife India Insurance Co. Ltd. CASE NO-CHD-L-033-1718-1182 1. Name & Address of the Complainant Mr. Balkar Singh S/o Sh. Jagir Singh, VPO- Haveli, Opposite- Gurudwara, Tehsil- Sadhora, Distt.- Yamunanagar, Haryana- 133204 Mobile No.- 9812620670 2. Policy No: DOC Type of Policy Duration of policy/Prem 00864290 Rs.20000/- x03 3. Name of the insured Name of the policyholder Mr. Balkar Singh 4. Name of the insurer PNB MetLife India Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 14-12-2017 8. Nature of complaint Mis-Selling 9. Amount of Claim NA 10. Date of Partial Settlement NIL 11. Amount of relief sought Refund of all premiums paid 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13.1.(c) 13. Date of hearing/place 18-03-2019 / Chandigarh 14. Representation at the hearing For the Complainant Mr. Balkar Singh"
+  },
+  {
+   "award_id": "47ac57771a66fbc8",
+   "type_field": "Mis-selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,STATE OF TAMILNADU & PUDUCHERRY (Under Rule No.17(1) of the Insurance Ombudsman Rules, 2017) COMPLAINT REF: NO: CHN-L-008-1920-0379 Smt. Jesse Rose Aruna.V Vs Bharti AXA Life Insurance Company Limited AWARD NO: IO/CHN/A/LI/00117/2019-20 1. Name & Address of the Complainant Ms. Jesse Rose Aruna, S1, II Floor, Lotus Apartment, Nallathambi Nagar, Natesan 2nd Street, Medavakkam, CHENNAI-600100 2. Policy No Sum Assured(SA) Date of Commencement (DOC) PolicyTerm/PremiumPaying Term Premium Mode Type of Policy 501-7522326 501-7782227 INR 6,18,893 INR 3,09,444 21.06.2018 14.08.2018 12 years/12 years 12 years/12 years INR 50,240.36 INR 24,999.98 Annual Annual Elite Advantage Elite Advantage Page 345 of 527 3. Name of the Insured Name of the Policy holder Smt. Jesse Rose Aruna Smt. Jesse Rose Aruna 4. Name of the insurer Bharti AXA Life Insurance Company Ltd 5. Date of Request to insurer 29.12.2018 6. Date of receipt of the Complaint 20.08.2019 7. Nature of complaint Mis-selling 8. Amount of Claim INR 75,240.34 plus interest 9. Date and amount of Partial Settlement Not appli"
+  },
+  {
+   "award_id": "5e802f53074fa41e",
+   "type_field": "Mis Sale",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,Pune (State of Maharashtra and areas of Navi Mumbai and Thane.) (UNDER RULE NO.16/17 OF THE INSURANCE OMBUDSMAN RULES, 2017) Ombudsman Name : SHRI SUNIL JAIN CASE OF COMPLAINANT - Anandrao Bankar VS RESPONDENT: IndiaFirst Life Insurance Co. Ltd., COMPLAINT REF: NO: PUN-L-024-2223-0480 AWARD NO:IO/PUN/A/LI/0031/2023-2024 1. Name & Address Of The Complainant Anandrao Bankar Plot No.65-A,Nagarjun Colony Near Sanket Colony,Tapovan Gate 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 10541226 79200 09-Dec-2019 09-Dec-2034 09-Dec-2019 98962 15 / Y 8 3. Name of insured Anandrao Bankar 4. Name of the insurer/broker IndiaFirst Life Insurance Co. Ltd., 5. Date of receipt of the Complaint 12-Aug-2022 6. Nature of Complaint Mis Sale 7. Amount of Claim 0.00 8. Date of Partial Settlement 9. Amount of relief sought 0 10. Complaint registered under Insurance Ombudsman Rules 2017 Rule 13(1)(d)- Misrepresentation of policy terms and conditions at any time in the policy document or policy contract. 11. Date of hearing Place of hearing 21-Apr-2023 Pune 12. Representation at the he"
+  },
+  {
+   "award_id": "b9cbbf32d1782a09",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, STATE OF WESTERN U.P. AND UTTARAKHAND UNDER INSURANCE OMBUDSMAN RULES 2017 OMBUDSMAN – SH. C.S.PRASAD CASE OF SH. KRISHAN KUMAR SHARMA V/S RELIANCE LIFE INSURANCE COMPANY COMPLAINT REF: NO: NOI-L-036-2021-0589 AWARD NO: 1. Name & Address of the Complainant Sh. Krishan Kumar Sharma H.No. 916/2, Shastri Nagar, Meerut Uttar Pradesh 250004 2. Policy No: Type of Policy Duration of policy/Policy period 53739685 Life Plan 15/15 3. Name of the insured Name of the policyholder Sh. Krishan Kumar Sharma Sh. Krishan Kumar Sharma 4. Name of the insurer Reliance Life Insurance Company 5. Date of Repudiation 26.11.2020 6. Reason for repudiation Beyond Free Look Period Page 129 of 2 7. Date of receipt of the Complaint 21.12.2020 8. Nature of complaint Mis-Selling 9. Amount of Claim Rs.25000/- 10. Date of Partial Settlement NIL 11. Amount of relief sought Rs.25000/- 12. Complaint registered under IOB rules 13.1.d 13. Date of hearing/place Online on 12.2.2020 14. Representation at the hearing a) For the Complainant Self b) For the insurer Ms. Priyanka Pritam, Manager Legal 1"
+  },
+  {
+   "award_id": "b1e8bbd9fe24ee3e",
+   "type_field": "Mis-selling of Insurance Policy",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN,Kolkata (StatesofWestBengal,SikkimandUnionTerritoriesofAndaman&NicobarIslands) (UNDERRULENO.16/17OFTHEINSURANCEOMBUDSMANRULES,2017) Ombudsman Name:P.K.RATH CASEOFCOMPLAINANT– Kajal Giri VS RESPONDENT: Max Life Ins. Co. Ltd. COMPLAINT REF: NO: KOL-L-032-2021-0889 AWARD NO:IO/KOL/A/Li/0066/2022-23 1. Name &Address OfThe Complainant Kajal Giri New Park, Bandel, Hooghly PIN-712123 Mob-9836496698 2. Type Of Policy: Life Policy Details: Policy Number Sum Assured From Date To Date DOC Premium Policy Term Paying Term 506280957 2886172.00 16.02.2018 16.02.2040 16.02.2018 209000.00 12 10 3. Name of insured Kajal Giri 4. Name of the insurer Max Life Ins. Co. Ltd. 5. Date of receipt of the Complaint 18-Jan-2021 6. Nature of Complaint Mis-selling of Insurance Policy 7. Amount of Claim 618000.00 8. Date of Partial Settlement 9. Amount of relief sought 10. Complaint registered under IOR’2017 Rule 1"
+  },
+  {
+   "award_id": "54106a2dfb237515",
+   "type_field": "Mis-Selling",
+   "context": "PROCEEDINGS BEFORE THE INSURANCE OMBUDSMAN, CHANDIGARH (UNDER INSURANCE OMBUDSMAN RULES, 2017) INSURANCE OMBUDSMAN-Dr. D.K. VERMA Case of Mr. Partap Singh Vs Aegon Life Insurance Co. Ltd. CASE NO-CHD-L-001-1819-0081 1. Name & Address of the Complainant Mr. Partap Singh S/o Sh. Hajara Singh, 22, Na, Na, Pnajori, Ambala, Naraingarh, Haryana- 134203 Mobile No.- 8053753211 2. Policy No: DOC Type of Policy Duration of policy/Policy period 110713173436 / 15-07-2011 Money back Plus Plan Rs. 30,063/- 3. Name of the insured Name of the policyholder Mr. Partap Singh Mr. Partap Singh 4. Name of the insurer Aegon Life Insurance Co. Ltd. 5. Date of Repudiation NA 6. Reason for repudiation NA 7. Date of receipt of the Complaint 03-05-2018 8. Nature of complaint Mis-Selling 9. Amount of Claim NA 10. Date of Partial Settlement NIL 11. Amount of relief sought Refund of premiums including renewal premium 12. Complaint registered under Rule no: Insurance Ombudsman Rules, 2017 13.1.(d) 13. Date of hearing/place 12-06-2019 / Chandigarh 14. Representation at the hearing For the Complainant Mr. Partap Singh For the insurer Ms."
+  }
+ ],
+ "filter_precision": {
+  "correct": 50,
+  "n": 50,
+  "point": 1.0,
+  "wilson95": [
+   0.929,
+   1.0
+  ],
+  "reviewer": "Claude (Track B agent), 14 Oct 2026: each sampled award's header was read; all 50 print a 'Nature of complaint' field naming mis-selling, mis-sale or misrepresentation. Not a human review.",
+  "caveat": "the field records how the complaint was registered, not what the Ombudsman found"
+ },
+ "_provenance": {
+  "script": "scripts\\w5_misselling_flags.py",
+  "argv": [],
+  "git": {
+   "commit": "5f2bf85dd582",
+   "dirty": true,
+   "branch": "trackB/r2-r3"
+  },
+  "seed": 20261014,
+  "utc": "2026-10-13T19:45:39+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {
+   "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards_recent.jsonl": {
+    "exists": true,
+    "bytes": 84389941,
+    "sha256": "17ce2a78bafd07a3"
+   }
+  }
+ }
+}
