@@ -109,6 +109,16 @@ bootstrap, 10,000 resamples, seed 20261014).
 | L-0 | Life split train/test overlap: **0** test premises in train | 415 | — | current | checked 14 Oct | `docs/PAPER_FACTS.md` item 3 |
 | L-w | "InLegalBERT + CNLI best at 0.719"; "109M beats 396M by 0.050"; 3,450 / 38 / 738 | — | — | **withdrawn** (bugs 18, 19) | `reports/07` §6 | — |
 
+## V1 step 1, policy documents to PolicySpecs
+
+| # | Number | n | Interval | Status | Source | Reproduce |
+|---|---|---|---|---|---|---|
+| V1-1 | Health documents: 214 PDFs → **205 distinct** → **133 parsed** (123 in-patient indemnity), **133 executable**, 107 informative | 205 | — | current | `results/v1_step1_parse.json` | `python scripts/parse_health_wordings.py` |
+| V1-2 | Not parsed: 69 not health indemnity (17 fixed-benefit, 12 PA, 10 travel, 6 motor, 2 life, 22 unclear), 3 no text | 72 | — | current | same | same |
+| V1-3 | Field precision, current extractor: **46 / 50 = 0.92** (fresh fixed-seed sample; Claude-reviewed, not human) | 50 fields | [0.81, 0.97] Wilson | current | `results/v1_field_sample_v3.json` | `python scripts/sample_spec_fields.py --seed 20261016` |
+| V1-4 | Field precision of earlier versions: 0.72 [0.58, 0.83], 0.76 [0.63, 0.86] | 50 each | | superseded (kept) | `results/v1_field_sample*.json` | |
+| V1-5 | Fill rates: waiting periods 69%, room cap 26%, co-pay 25%, ICU cap 13%, proportionate deduction 8%, sub-limits 5%, deductible 2%, exempt heads 1% | 133 | — | current | `results/v1_step1_parse.json` | |
+
 ## B1, precedent retrieval
 
 | # | Number | n | Interval | Status | Source | Reproduce |

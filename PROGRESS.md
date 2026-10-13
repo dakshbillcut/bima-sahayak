@@ -123,11 +123,32 @@ and BM25 all verify and run on CPU.
 
 | | |
 |---|---|
-| Current task | **B4: V1 step 1** (parse the health wordings into PolicySpecs) |
-| Done | B1, B2 (budget ledger), B3 (T1 docs), offline demo models, bug 21 |
+| Current task | **B5: R2 and R3** (background GPU jobs), then B6 (W1 scorecard) |
+| Done | B1, B2 (budget ledger), B3 (T1 docs), offline demo models, bug 21, **B4 (V1 step 1)** |
 | Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
 | Last green Track B merge on `main` | see `git log`: "REPORT_FOR_REVIEW (Track B report 1)…" (606 passed, 8 skipped; 21/21 reverts) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 1, with five questions for the owner |
+
+### V1 step 1 done at `cb52786` (handoff to Track A)
+
+**205 distinct health documents → 133 PolicySpecs parsed, 133 executable, 107
+informative.** 214 PDFs on disk (the plan's "211" was a case-sensitive count),
+9 duplicates by sha256; 69 not health indemnity by content (17 fixed-benefit,
+12 personal accident, 10 travel, 6 motor, 2 life, 22 unclear); 3 scanned
+without text. Of the 133, **10 are not in-patient indemnity products** (travel,
+PA, OPD-only, surrogacy; listed in the report): exclude them from coverage
+scores, leaving **123**.
+
+- Specs: `data/policy_specs/wordings/*.json` (committed; load with
+  `PolicySpec.model_validate_json`). Ledger with every document's status,
+  reason, insurer, UIN and fields found: `results/v1_step1_parse.json`.
+- Sum insured is **assumed** (₹5 lakh, confidence 0), as for the existing 76.
+- Field precision on a fresh fixed-seed sample of 50: **46/50 (0.92 [0.81,
+  0.97])**, after two rounds of fixes (0.72, then 0.76, both kept). Rare
+  engine fields are weaker (co-pay 5/7 in that sample); fill rates are low for
+  room cap (26%), co-pay (25%), proportionate deduction (8%), exempt heads (1%).
+- Report: `reports/V1_step1_parse.md`. Reproduce:
+  `python scripts/parse_health_wordings.py` (20 s, no API).
 
 ### How Track B merges
 
