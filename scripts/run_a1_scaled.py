@@ -272,9 +272,11 @@ def main() -> None:
     # results.json, and a follow-up variation study silently destroyed the
     # 150-claim two-provider run it was meant to complement.
     OUT.mkdir(parents=True, exist_ok=True)
-    stem = (f"n{args.claims}_r{args.repeats}_v{variants}"
-            + (f"from{offset}" if offset else "") + "_"
+    stem = (f"n{args.claims}_r{args.repeats}_v{variants}_"
             + "-".join(sorted(targets)))
+    if offset:
+        # Paraphrases v{offset}.. are a different experiment from v0..: own file.
+        stem += f"_from-v{offset}"
     out_path = OUT / f"{stem}.json"
     if out_path.exists() and not args.overwrite:
         print(f"\nREFUSING TO OVERWRITE {out_path.name}. "
