@@ -121,12 +121,51 @@ second copy but is no longer the only one.
 
 ### How Track B merges
 
-`main` is checked out in Track A's worktree, so Track B merges with
-`git -C "<main checkout>" merge --ff-only trackB/<task>` after rebasing on
-`main` and running the suite in its own worktree. A fast-forward touches only
-the files Track B's commits change, and git refuses it if Track A has
-uncommitted changes to any of them. Track B never runs any other git command in
-the main checkout.
+Rebase on `main`, run the suite, ruff and the bug harness in the Track B
+worktree, then advance `main` with `git push . trackB/<task>:main` (git refuses
+anything but a fast-forward) and `git push origin main`. This never touches the
+main checkout's working tree. (Until 14 Oct Track B ran `merge --ff-only` in
+the main checkout; that is unsafe once Track A works on a slice branch there,
+because the merge would target Track A's branch. One such attempt was refused
+by git and changed nothing; Track A's branch was checked and is intact.)
+
+### Offline demo models built: `ec1423f` (answers the NEEDS-A on models)
+
+Built by `scripts/build_demo_models.py` to Track A's artefact contract. Files
+are in **`C:\Users\dc163\Desktop\bima-trackB\models\`** (gitignored; copy the
+folder into the main checkout or point the loader at it).
+`models/MANIFEST.json` has path, sha256, bytes, base model, training data,
+creation time and commit for every file; `models/build_records/*.json` has the
+checks. **Total 421.7 MB** (contract: under ~1.2 GB).
+
+| Artefact | Path | Check against the reported number |
+|---|---|---|
+| Entailment | `models/entailment/` (HF dir, 418 MB) | InLegalBERT + CNLI, seed 0 fixed in advance. Test macro-F1 **0.8192** vs reported seed-0 0.8232 (seed range 0.815–0.847): inside seed variation. **Reloaded on CPU: 32/32 predictions agree** |
+| Outcome (B2) | `models/outcome/model.joblib` (0.5 MB) | `bima.models.outcome_artifact.OutcomePredictor`: features + LightGBM (metadata) + isotonic, one object. Call `.predict_facts(text, insurer=, centre=, year=, sum_insured=)`; show `p_allowed` (calibrated), never `p_allowed_uncalibrated`. Grouped 5-fold CV of this exact pipeline: accuracy 0.819 raw / 0.802 calibrated, ECE 0.100 → 0.092 |
+| BM25 | `models/bm25/index.pkl` (2.9 MB) | dict: `bm25` (rank_bm25.BM25Okapi), `awards` (citation fields per row, same order), `query_chars` 600, tokeniser `str.lower().split()`. 1,356 health awards. Reproduces B1's BM25 nDCG@10 at 0.3489 (reported 0.3497) |
+
+For `requirements-demo.txt`: torch (CPU), transformers, safetensors,
+tokenizers (entailment); lightgbm, scikit-learn, joblib, numpy (outcome);
+rank-bm25, numpy (BM25). Versions as in `docs/INVENTORY.md` §2.
+
+What the demo must not claim:
+
+1. **The entailment model's reported test score is inflated by leakage.** 212
+   of the 353 A3 health test examples have premises that are also in train (a
+   duplicate book). On the 141 clean examples this model scores **0.682
+   macro-F1** (0.794 accuracy). Quote the clean figure if the demo quotes one.
+2. **BM25 citations carry no names or text.** The corpus has complainant
+   names, addresses, phone numbers and policy numbers, and no redaction exists,
+   so the index stores only award id, case number, centre, insurer, year,
+   outcome and grounds. A snippet view needs a redaction pass first (Track B
+   can do it on request).
+3. The entailment record carries commit `44aaa15`: it was trained from the
+   working tree just before `ec1423f`, whose `build_entailment()` is unchanged.
+   Not retrained to fix the stamp, because GPU nondeterminism would change the
+   weights.
+
+**Release assets:** publishing a GitHub Release is on the plan's §7 ask-first
+list, so I have not done it; it is in my questions for the owner.
 
 ### Budget ledger merged at `71b9629`
 
