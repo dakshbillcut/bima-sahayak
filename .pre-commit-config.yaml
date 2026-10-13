@@ -1,0 +1,12 @@
+# For anyone who uses the `pre-commit` tool. The repository does not depend on
+# it: .githooks/pre-commit runs the same checks with no extra install, and is
+# active via core.hooksPath.
+repos:
+  - repo: local
+    hooks:
+      - id: bima-staged-checks
+        name: ruff + secret scan over staged files
+        entry: python scripts/pre_commit_check.py
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,34 @@
+#!/bin/sh
+# Lint and secret-scan whatever is staged. See scripts/pre_commit_check.py.
+# Active because core.hooksPath=.githooks (set in T0, version-controlled).
+#
+# Finding python is not trivial here: in Git Bash on Windows, plain `python`
+# can resolve to the Microsoft Store stub, which exits "Access is denied" and
+# would block every commit rather than only bad ones. So try candidates and
+# keep the first that can actually execute.
+
+run_py() {
+  "$1" -c "import sys; sys.exit(0)" >/dev/null 2>&1 || return 1
+  "$1" scripts/pre_commit_check.py
+}
+
+for candidate in \
+  "$BIMA_PYTHON" \
+  "$HOME/.conda/envs/bima/python.exe" \
+  "$HOME/miniconda3/envs/bima/python.exe" \
+  "$HOME/anaconda3/envs/bima/python.exe" \
+  ".venv/Scripts/python.exe" \
+  ".venv/bin/python" \
+  python3 \
+  python
+do
+  [ -n "$candidate" ] || continue
+  if "$candidate" -c "import sys" >/dev/null 2>&1; then
+    run_py "$candidate"
+    exit $?
+  fi
+done
+
+echo "pre-commit: no working python found; skipping lint and secret scan." >&2
+echo "            set BIMA_PYTHON to your interpreter to re-enable it." >&2
+exit 0
