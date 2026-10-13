@@ -439,15 +439,30 @@ cannot be computed**: the study never passes per-head working to the gate.
 CSV files in `results/figures/` (written by `scripts/make_paper_figures.py`;
 see `results/figures/README.md` for columns, sources and n):
 `b2_reliability.csv`, `gate_detection.csv`, `gate_interval_width.csv`,
-`a1_by_complexity.csv`, `b4_ladder.csv`. *(Status at the time of writing:
-being generated; see the README for what was produced and any gaps.)*
+`a1_by_complexity.csv` (Gemini, n = 150, prompt v0: the Claude per-claim
+records were lost to bug 15), `a1_n12_by_complexity.csv`, `b4_ladder.csv`,
+`b4_ladder_per_claim.csv`. Checks against reported numbers all match (B2 ECE
+0.1227 → 0.0719; the 0.8–0.9 bin, which is an equal-*width* bin, 82
+predictions at 0.849 confidence, 50.0% right; all 8 gate perturbations; gate
+widths; A1 and B4 exact rates), except two figures in `reports/05` that cannot
+be reproduced (item 15). Findings in the data: no LLM method settles any of
+the 19 PED-repudiated claims correctly; CoT is right on 66/76 two-step claims
+but 21/51 four-step ones; structured and direct answers get 0 of 52
+proportionate-deduction claims right; raw ECE is lowest for logistic
+regression (0.039), which isotonic calibration makes worse (0.084).
 
 ### 15. Concrete failure examples
 
 `results/failure_examples.md`: an LLM settlement that is wrong and why, an
 LLM judge approving a wrong answer, a line-item answer contradicting its own
 working, and a bill mis-transcription, each with file references. Bill
-transcription (B3) has no data: no real bills were obtained.
+transcription (B3) has no data: no real bills were obtained. Two `reports/05`
+figures are **not reproducible** from stored files, because
+`run_b4_scaled.py` keeps only the first three gate violations per claim and no
+console log survives: the "₹16,970" contradiction (the stated ₹41,555 is in the
+file; the ₹58,525 heads sum is not) and "mis-transcribed by ₹20–870 on nearly
+every claim" (the recorded gaps run ₹10–₹4,89,840, median ₹1,000, over 96
+claims).
 
 ### 16. Withdrawn and reversed results
 

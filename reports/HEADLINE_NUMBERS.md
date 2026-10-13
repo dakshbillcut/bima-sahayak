@@ -16,15 +16,17 @@ lesson), **withdrawn** (must not be claimed).
   file, not reconstructed. API-calling commands cost money and use the budget
   ledger; the cost is given.
 
-Last updated: 13 October 2026 (draft from the 9 October handoff).
+Last updated: 14 October 2026.
 
-> **Known gap:** `results/paper_tables.json` has empty `phase2_underpowered` and
-> `phase2_current` sections. Re-running `scripts/merge_paper_tables.py` wipes
-> them (see `docs/EXPLAINED.md` §8, "found during drafting"). The B2, A3 and B1
-> rows below whose source is `reports/02` therefore have **no machine-readable
-> file behind them** until `scripts/analyse_phase2.py` regenerates them. That
-> script reads stored predictions and makes no API calls. This is being fixed
-> as bug 21.
+> **Read first.** (1) The A3 health test set overlaps train: 212 of 353 test
+> examples have premises that are in train. The A3 rows give both the reported
+> figure (now **superseded**) and the clean-subset figure (**current**).
+> (2) The B4 gate rows measure flag-and-replace with the engine's answer, which
+> is the answer key; quote them with that sentence. (3) All LLM experiments use
+> one nested seed-11 claim sequence with no held-out tuning set.
+> The Phase 2 B2/A3/B1 tables, lost from `results/paper_tables.json` (bug 21),
+> were regenerated on 14 Oct into `results/phase2_tables.json` and merged back;
+> B2 reproduces exactly.
 
 ## Engine and gate (no API, synthetic claims)
 
@@ -35,9 +37,9 @@ Last updated: 13 October 2026 (draft from the 9 October handoff).
 | E3 | Gate interval on the room-upgrade example: **[₹1,48,274.50, ₹2,12,850.50]**, width **24.7%** of bill | 1 scenario | — | current | prototype gate output | as E2 |
 | G1 | Under-payment caught, old gate → new gate: **0 / 704 → 704 / 704** | 176 payable claims × 4 magnitudes | new: [99.5%, 100%] Wilson on 704 (computed here, not in file) | current | `results/gate_study.json` → `perturbation` | `python scripts/run_gate_study.py --claims 200` (seed 11) |
 | G2 | Over-payment caught by new gate at +1 / +10 / +50 / +100%: **105, 109, 161, 171 of 176** | 176 | — | current | same | same |
-| G3 | False alarms on the engine's own answer: **0** (200 claims, study) and **0** (560 claims, 7 seeds, tests) | 200; 560 | 0 of 560: [0%, 0.68%] Wilson (computed here) | current | `results/gate_study.json` → `false_alarms`; `tests/test_gate.py` | as G1; `pytest tests/test_gate.py` |
+| G3 | False alarms on the engine's own answer: **0 of 560** (7 seeds × 80) and **0 of 4,000** (20 seeds × 200); also 0/200 in the study | 560; 4,000 | Wilson upper 0.68%; 0.096% | current (the "560" was cited before 14 Oct with no test behind it) | `results/gate_soundness.json` | `python scripts/gate_soundness_sweep.py` (2 s) |
 | G4 | Payable pinned to within paise: **105 / 176 (60%)** | 176 | — | current | `results/gate_study.json` → `interval_width.pinned_within_paise` | as G1 |
-| G5 | Interval width as share of bill: median **0.0000**, mean **0.0716**, max **0.4281**, worst-decile mean **0.3100** | 176 | — | current | `results/gate_study.json` → `interval_width` | as G1 |
+| G5 | Interval width as share of bill: median **0.0000** (0.0000118), IQR **0.140**, mean **0.0716**, max **0.4281**, worst-decile mean **0.3100**; bimodal: 104 non-breach claims all pinned, 72 room-breach claims median 0.153 | 176 | — | current | `results/gate_study.json`; `docs/PAPER_FACTS.md` item 12 | as G1 |
 | G6 | Metamorphic relations passed: **9 of 9** relations, every checked case (MR8 41/41, MR10 176/176, MR11 81/81, others 200/200) | 200 claims | — | current | `results/gate_study.json` → `metamorphic` | as G1 |
 | G7 | Defect classes caught by metamorphic relations but not by bound checks: **6** | 6 mutants | — | current | `reports/03` §4.2; `tests/test_metamorphic.py` | `pytest tests/test_metamorphic.py` |
 | G8 | Silent bugs revert-verified: **20 / 20** | 20 | — | current | `scripts/verify_silent_bugs.py` | `python scripts/verify_silent_bugs.py` |
@@ -70,29 +72,41 @@ Last updated: 13 October 2026 (draft from the 9 October handoff).
 
 ## A3, clause-denial entailment, health
 
+Source for clean-subset rows: `results/a3_leakage_audit.json`, reproduce with
+`python scripts/audit_a3_leakage.py` (no training, no API; award-clustered
+bootstrap, 10,000 resamples, seed 20261014).
+
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
-| A3-1 | ModernBERT-large macro-F1 **0.839** | 353 ex / 99 awards | [0.764, 0.878] cluster | current | `reports/02` §4 (paper_tables gap) | `python scripts/analyse_phase2.py` (no API) |
-| A3-2 | InLegalBERT + ContractNLI **0.828** | 353 | [0.755, 0.884] | current | same | same |
-| A3-3 | InLegalBERT **0.794**; bert-base **0.774**; legal-bert **0.774** | 353 | [0.744, 0.870]; [0.681, 0.812]; [0.701, 0.833] | current | same | same |
-| A3-4 | Prompted: 3-shot Anthropic **0.683**, zero-shot Anthropic **0.670**, zero-shot Google **0.608**, 3-shot Google **0.557** | 353 | [0.609, 0.754]; [0.602, 0.737]; [0.545, 0.673]; [0.496, 0.617] | current | same | same |
-| A3-5 | ModernBERT − 3-shot Anthropic **+0.110** | 353, paired | [+0.064, +0.156] | current | same | same |
-| A3-6 | ModernBERT vs InLegalBERT+CNLI: significant on **0 of 3 seeds** | 3 seeds | McNemar p 1.00, 0.43, 0.84 | current | `reports/02` §4 | same |
-| A3-7 | Latency: encoder **4.5 ms/example** (109M) vs **1,111 ms** (3-shot Anthropic) | — | — | current | `reports/02` §4 compute table | — |
-| A3-8 | Comparisons surviving BH: **25 of 36** | 36 | — | current | `reports/02` §4 | same |
-| A3-w | Few-shot helps (+0.020 Anthropic) / hurts (−0.051 Google) | — | span zero | **withdrawn** | `reports/02` §4 | — |
+| A3-0 | Test examples whose premise is in train: **212 of 353** (60 of 99 awards); exact triple copies **122** | 353 | — | current | `results/a3_leakage_audit.json` | `python scripts/audit_a3_leakage.py` |
+| A3-1c | Clean subset macro-F1: ModernBERT **0.755**, InLegalBERT+CNLI **0.727**, bert-base **0.702**, legal-bert **0.675**, InLegalBERT **0.668** | 141 ex / 39 awards | [0.672, 0.824]; [0.656, 0.788]; [0.620, 0.780]; [0.587, 0.759]; [0.594, 0.737] | **current** | same | same |
+| A3-2c | Clean subset, prompted: zero-shot Claude **0.705**, 3-shot Claude **0.669**, zero-shot Gemini **0.565**, 3-shot Gemini **0.498** | 141 | [0.601, 0.801]; [0.557, 0.781]; [0.469, 0.659]; [0.420, 0.574] | **current** | same | same |
+| A3-3c | Encoders vs Claude prompting on clean: **0 of 10** differences exclude zero (e.g. ModernBERT − zero-shot Claude +0.050 [−0.063, +0.159]) | 141, paired | as stated | **current** | same | same |
+| A3-4c | Encoders vs Gemini prompting on clean: **9 of 10** exclude zero (e.g. ModernBERT − 3-shot Gemini +0.257 [+0.152, +0.351]) | 141, paired | | **current** | same | same |
+| A3-5c | InLegalBERT + CNLI − InLegalBERT on clean: **+0.059** | 141, paired | [+0.009, +0.109] | **current** | same | same |
+| A3-1 | ModernBERT-large macro-F1 **0.839** (full 353) | 353 / 99 awards | [0.764, 0.878] | superseded (leaked test) | `results/phase2_tables.json` → A3 | `python scripts/analyse_phase2.py` (no API) |
+| A3-2 | InLegalBERT + ContractNLI **0.828** (full) | 353 | [0.755, 0.884] | superseded | same | same |
+| A3-3 | InLegalBERT **0.794**; bert-base **0.774**; legal-bert **0.774** (full) | 353 | [0.744, 0.870]; [0.681, 0.812]; [0.701, 0.833] | superseded | same | same |
+| A3-4 | Prompted (full): 3-shot Claude **0.683**, zero-shot Claude **0.670**, zero-shot Gemini **0.608**, 3-shot Gemini **0.557** | 353 | [0.609, 0.754]; [0.602, 0.737]; [0.545, 0.673]; [0.496, 0.617] | superseded | same | same |
+| A3-5 | ModernBERT − 3-shot Claude **+0.110** (full) | 353, paired | [+0.064, +0.156] | superseded (not significant on clean) | same | same |
+| A3-6 | ModernBERT vs InLegalBERT+CNLI: significant on **0 of 3 seeds** | 3 seeds | McNemar p 1.00, 0.43, 0.84 | current (null) | `reports/02` §4 | same |
+| A3-7 | Latency: encoder **4.5 ms/example** (109M) vs **1,111 ms** (3-shot Claude) | — | — | current | `reports/02` §4 | — |
+| A3-8 | InLegalBERT+CNLI − InLegalBERT, full set: accuracy +0.021 [+0.008, +0.035], BH-adjusted McNemar p **0.18** | 353 | | current (not significant on full) | `results/phase2_tables.json` | same |
+| A3-w | "Fine-tuning beats prompting decisively"; few-shot helps / hurts | — | — | **withdrawn** (clean subset; intervals) | `docs/EXPLAINED.md` §4 | — |
+| A3-d | Demo model (retrained 14 Oct, seed 0): full test **0.8192** (reported seed 0: 0.8232), clean **0.6818** | 353; 141 | — | current | `models/build_records/entailment.json` | `python scripts/build_demo_models.py entailment` (GPU, 2 min) |
 
 ## A3-life, Phase 7
 
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
 | L1 | Dataset **2,314 examples** from **3,308 distinct** life awards; split 1,870 / 29 / 415 | — | — | current | `data/processed/a3_life_entailment/manifest.json`; `reports/07` §1 | `python scripts/build_life_entailment.py` |
-| L2 | Best arm ModernBERT-large + CNLI macro-F1 **0.676 ± 0.006** (seed sd), accuracy **0.820** | 415 | per-arm CI: see PAPER_FACTS Q3 | current | `results/a3_life.json` | `python scripts/analyse_a3_life.py` (no API) |
+| L2 | Best arm ModernBERT-large + CNLI macro-F1 **0.676** (seed sd 0.006), accuracy **0.820** | 415 / 134 awards | [0.622, 0.729]; [0.791, 0.850] award-clustered | current | `results/a3_life.json`; `docs/PAPER_FACTS.md` Q3 | `python scripts/analyse_a3_life.py` (no API) |
 | L3 | ContractNLI raises macro-F1 on **4 of 4** encoders, +0.021 to +0.043; no single interval clears zero | 415, paired | e.g. bert-base +0.043 [−0.020, +0.127] | current | `results/a3_life.json`; `reports/07` §3 | same |
-| L4 | ContractNLI raises accuracy significantly on **3 of 4** encoders, BH-adjusted **p = 0.0062** | 415, family 8 | — | current | same | same |
+| L4 | ContractNLI raises accuracy on **3 of 4** encoders, BH-adjusted **p = 0.0062**, but with the three seeds **pooled as n = 1,245** (the same 415 items three times); each is significant on only 1 of 3 seeds individually | 415, family 8 | — | current, **quote with the pooling caveat** | same | same |
 | L5 | ContractNLI lowers seed sd on 3 of 4 (ModernBERT **0.021 → 0.006**) | 3 seeds | — | current | `reports/07` §4 | same |
 | L6 | InLegalBERT − legal-bert: **−0.004** plain, **+0.002** with CNLI; McNemar p 0.63, 0.42 | 415 | [−0.074, +0.073]; [−0.061, +0.060] | current (null) | same | same |
 | L7 | CONTRADICTED F1, best arm: **0.411** | 51 test examples | not recorded | current | `reports/07` §5 | same |
+| L-0 | Life split train/test overlap: **0** test premises in train | 415 | — | current | checked 14 Oct | `docs/PAPER_FACTS.md` item 3 |
 | L-w | "InLegalBERT + CNLI best at 0.719"; "109M beats 396M by 0.050"; 3,450 / 38 / 738 | — | — | **withdrawn** (bugs 18, 19) | `reports/07` §6 | — |
 
 ## B1, precedent retrieval
@@ -100,23 +114,25 @@ Last updated: 13 October 2026 (draft from the 9 October handoff).
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
 | B1-1 | nDCG@10: random **0.2875**, BM25 **0.3497**, BGE-M3 **0.4585**, RRF **0.4353** | 200 queries, 4 documents | see differences | current | `runs/b1/results.json`; `docs/STATUS_REPORT.md` §3 | see PAPER_FACTS item 8 |
-| B1-2 | BGE-M3 − random **+0.171** | 200 | [+0.136, +0.206] (queries treated as independent: a lower bound on width) | current | `reports/02` §6 | `python scripts/analyse_phase2.py` |
+| B1-2 | BGE-M3 − random **+0.171** | 200 | [+0.136, +0.206] (queries treated as independent: a lower bound on width) | current | `results/phase2_tables.json` → B1 | `python scripts/analyse_phase2.py` |
 | B1-3 | BM25 − random **+0.062** | 200 | [+0.031, +0.094] | current | same | same |
 | B1-4 | BGE-M3 − RRF **+0.023**, not established | 200 | [−0.003, +0.050] | current (null) | same | same |
-| B1-5 | Relevance-proxy density **41.2%**; 70% of awards plead one ground | — | — | current | `docs/MODELS.md` B1 | — |
+| B1-5 | Relevance-proxy density **41.2%**; 70% of awards plead one ground; proxy **never validated by a person** | — | — | current | `docs/MODELS.md` B1; `docs/PAPER_FACTS.md` Q4 | — |
+| B1-d | Demo BM25 index reproduces the B1 BM25 arm at nDCG@10 **0.3489** (reported 0.3497) | 200 | — | current | `models/build_records/bm25.json` | `python scripts/build_demo_models.py bm25` |
 | B1-w | nDCG 0.72 (bug 4); "hybrid worse than dense" | — | — | **withdrawn** | | |
 
 ## B2, outcome prediction and calibration
 
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
-| B2-1 | LightGBM + TF-IDF accuracy **0.847** | 2,308 awards / 20 docs | [0.757, 0.911] cluster | current | `runs/b2/predictions.json`; `reports/02` §3 | `python scripts/analyse_phase2.py` |
+| B2-1 | LightGBM + TF-IDF accuracy **0.847** | 2,308 awards / 20 docs (19 distinct PDFs) | [0.757, 0.911] cluster | current, read with B2-dup | `results/phase2_tables.json` → B2 (regenerated 14 Oct, matches `reports/02`) | `python scripts/analyse_phase2.py` |
 | B2-2 | LightGBM **0.834**; logreg **0.789**; majority **0.466** | 2,308 | [0.739, 0.899]; [0.675, 0.866]; [0.313, 0.588] | current | same | same |
 | B2-3 | Models beat majority by **+0.323 to +0.381** | paired | e.g. +0.381 [+0.246, +0.542] | current | same | same |
 | B2-4 | LightGBM+TF-IDF − LightGBM **+0.013**, not established | paired | [−0.012, +0.046] | current (null) | same | same |
 | B2-5 | Design effect **21 to 30**; effective n **≈ 111** | — | — | current | same | same |
 | B2-6 | ECE raw **0.1227** → isotonic **0.0719** (10 equal-mass bins) | 2,308 | [0.075, 0.194] → [0.034, 0.136] | current | same | same |
 | B2-7 | 0.8–0.9 confidence bin: **82** predictions, mean confidence **0.849**, accuracy **50.0%** | 82 | Wilson [39.4%, 60.6%] (computed here) | current | `reports/01` §5 | same |
+| B2-dup | 276 examples are a duplicated book in folds 3 and 4; LightGBM arms **99.6–100%** on them. Excluding them: LightGBM+TF-IDF **0.827**, LightGBM **0.812** (point); deduplicated 5-fold re-run of LightGBM (metadata): **0.819** | 2,032; 2,170 | not computed | current | `runs/b2/predictions.json`; `models/build_records/outcome.json` | `python scripts/build_demo_models.py outcome` |
 | B2-s | n = 2,209 results (0.852 etc.) | — | — | **superseded** (corpus state not on disk) | `reports/01` §5 | — |
 | B2-w | 0.917 (bug 1), ECE 0.0000 (bug 2), majority 0.812 (bug 3); "TF-IDF beats metadata" | — | — | **withdrawn** | | |
 
@@ -124,12 +140,15 @@ Last updated: 13 October 2026 (draft from the 9 October handoff).
 
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
-| B4-1 | Deterministic gate: Δ exact **+42.0** (Google drafts), **+38.0** (Anthropic) | 100 claims, paired | [+32, +52]; [+29, +47] | current | `runs/b4_scaled/results.json`; `reports/05` §4 | `python scripts/run_b4_scaled.py --claims 100 --providers anthropic,google --workers 8 --budget 4.5` (seed 11, $3.38) |
+| B4-1 | Deterministic gate: Δ exact **+42.0** (Google drafts), **+38.0** (Anthropic). **Flagged drafts are replaced by the engine's answer, which is the answer key**: this measures how often the gate flags wrong drafts (never right ones) | 100 claims, paired | [+32, +52]; [+28, +48] (seed 0; `reports/05` used seed 11: [+29, +47]) | current, quote with the caveat | `runs/b4_scaled/results.json`; `reports/05` §4 | `python scripts/run_b4_scaled.py --claims 100 --providers anthropic,google --workers 8 --budget 4.5` (seed 11, $3.38) |
 | B4-2 | Deterministic gate false alarms **0%** (0 of 200 checks) | 200 | [0%, 1.9%] Wilson (computed here) | current | same | same |
 | B4-3 | Claude-Haiku judge: Δ **0.0**; flagged **0 / 100** own-family, **1 / 100** other; miss rate **100%** [93, 100] and **98%** [89, 100] | 100 | as stated | current | same | same |
-| B4-4 | Gemini judge: Δ **−27.0** (Anthropic drafts), **−29.0** (Google) | 100 | [−36, −18]; [−38, −20] | current | same | same |
+| B4-4 | Gemini judge: Δ **−27.0** (Anthropic drafts), **−29.0** (Google) | 100 | [−36, −18]; [−38, −20] | current ("adjusted p < 0.0001" in `reports/05` has no artefact) | same | same |
+| B4-c | Calls: **1,600 made, 1,500 counted** (100 Claude-judge calls on Google drafts never merged into the counter); their cost is not recorded | — | — | current | `docs/PAPER_FACTS.md` item 7 | — |
 | B4-5 | Line-item reconciliation succeeds: Anthropic **43 / 100**, Google **0 / 98** | 100; 98 | — | current | same | same |
-| B4-6 | Models mis-transcribe the bill by **₹20 to ₹870** on nearly every claim; stated total contradicts own working by up to **₹16,970** | 100 | — | current | `reports/05` §4 | same |
+| B4-6 | Line-item answers mis-copy the bill on **96** recorded claims (Claude 21, Gemini 75), by ₹10 to ₹4,89,840 (median ₹1,000), a lower bound (runner kept 3 violations per claim); largest recorded total-vs-working contradiction: stated ₹5,96,300.91, heads sum ₹1,09,090.91 | 100 per generator | — | current; `reports/05`'s "₹20–870" and "₹16,970" are **not reproducible** from stored files | `results/failure_examples.md`; `results/figures/b4_ladder_per_claim.csv` | `python scripts/make_paper_figures.py` |
+| B4-7a | No LLM settles any repudiated claim correctly: **0 of 19** PED-repudiated claims, every method (Gemini, n = 150, prompt v0) | 19 | — | current | `results/figures/a1_by_complexity.csv` | same |
+| B4-7b | Accuracy falls with complexity: CoT **66/76** on 2-step claims vs **21/51** on 4-step; with proportionate deduction CoT 0.69 → 0.42, PAL 0.43 → 0.35; structured and direct **0 of 52** proportionate claims | 150 | — | current (Gemini only; Claude per-claim records lost, bug 15) | same | same |
 | B4-7 | Self-consistency (+6, +10) and CoVe (+8, −9): not established | 100 | all span zero | current (null) | same | same |
 | B4-8 | Minimum detectable effect **10.7 pts** (was 23.0 at n = 26) | — | — | current | `B4_scaled.mde_at_n` | — |
 | B4-x | "Line-item gate +48 pts" | — | — | **must not be claimed** (98–100% false alarms) | `reports/05` §4 | — |
@@ -167,17 +186,20 @@ Last updated: 13 October 2026 (draft from the 9 October handoff).
 
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
-| K1 | Awards, distinct: **15,814** (awards.jsonl 7,203 + awards_recent 8,612); rows 18,444 | — | — | current | `reports/08` §6 | count distinct ids in both files |
+| K1 | Awards, distinct ids: **15,814** (7,203 + 8,612 − 1 shared); rows 18,444; distinct texts **15,307** | — | — | current | `results/corpus_counts.json` | `python scripts/corpus_counts.py` |
+| K1b | Life distinct **11,556** (not 11,557); health **3,638** | — | — | current | same | same |
 | K2 | Life award rows that are exact duplicates: **2,622 of 5,930 (44%)**; health **0 of 3,525** | — | — | current | same | same |
 | K3 | Recent corpus: **8,612** awards, **3,527** dated 2018+; 8,249 life, 113 health | — | — | current | `reports/04` §4; `reports/08` §6 | `python scripts/<award re-parse>` (see PAPER_FACTS item 1) |
 | K4 | Outcome determined on **67.8%** of awards.jsonl | 9,832 rows | — | current | `docs/STATUS_REPORT.md` §2 | `python scripts/reclassify_outcomes.py` (dry run by default) |
 | K5 | e-Jagriti consumer judgments: **1,242** across 54 commissions | — | — | current | same | — |
 
-## Spend
+## Spend and compute
 
 | # | Number | Status | Source |
 |---|---|---|---|
-| S1 | API spend to 25 Sept: $4.76 (to Phase 1) + $10.46 (Phase 5) + $2.04 (Phase 4 re-runs); see PAPER_FACTS item 9 for the reconciled total | to reconcile | `reports/00` §4, `reports/05` §1, `reports/04` |
+| S1 | API spend recorded through 25 Sep: **$18.00** (last OpenRouter ledger reading $17.79 + $0.21); attributable to result files $7.34; with A1 console log and B4 drafts $13.32 | current | `docs/PAPER_FACTS.md` item 9 |
+| S2 | Spend since the $25 top-up: **$0.00** | current | `results/spend.jsonl` (empty); `python -m bima.llm.budget` |
+| S3 | GPU hours: **4.78** (3.56 excluding discarded runs), RTX A4000 | current | `docs/PAPER_FACTS.md` item 9 |
 
 ## Pending from the build plan (filled as each lands)
 
