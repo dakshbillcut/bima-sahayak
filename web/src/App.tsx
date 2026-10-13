@@ -1,20 +1,36 @@
 import { useEffect, useState } from "react";
 import { AdjudicateScreen } from "./features/adjudicate/AdjudicateScreen";
+import { EstimateScreen } from "./features/estimate/EstimateScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
- * The shell: header, offline banner, and whichever feature screen is active.
- * Track B's screens register here (see TASKS.md NEEDS-A).
+ * The shell: header, offline banner, navigation, and the active screen.
+ *
+ * Track B's screens register in SCREENS (see TASKS.md NEEDS-A); adding one is
+ * a single line here plus its own folder under src/features/.
  */
+const SCREENS = [
+  { id: "estimate", label: "Before admission", render: () => <EstimateScreen /> },
+  { id: "claim", label: "After the bill", render: (offline: boolean) =>
+      <AdjudicateScreen offline={offline} /> },
+] as const;
+
 export function App() {
   const [health, setHealth] = useState<Health | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  const [screen, setScreen] = useState<string>(() => {
+    // A bare #anchor is the only thing that survives into the artifact's
+    // location.hash, so deep links use one token and nothing else.
+    const h = window.location.hash.replace("#", "");
+    return SCREENS.some((s) => s.id === h) ? h : "claim";
+  });
 
   useEffect(() => {
     getHealth().then(setHealth).catch((e) => setFailed(String(e)));
   }, []);
 
   const offline = health ? health.capabilities.mode === "offline" : true;
+  const active = SCREENS.find((s) => s.id === screen) ?? SCREENS[1];
 
   return (
     <div className="wrap">
@@ -27,6 +43,7 @@ export function App() {
           Why a ₹2,61,000 hospital bill becomes a ₹1,48,275 settlement — every
           rupee attributed to the clause that removed it.
         </p>
+
         {failed && (
           <div className="banner stop">
             Cannot reach the backend. Start it with
@@ -44,14 +61,24 @@ export function App() {
             {health.capabilities.reason && ` · ${health.capabilities.reason}`}
             {health.models.missing.length > 0 && (
               <> · trained models not loaded ({health.models.missing.join(", ")}),
-                which affects nothing on this screen: the engine and the gate are
-                deterministic code.</>
+                which changes nothing on these screens: the engine and the gate
+                are deterministic code.</>
             )}
           </div>
         )}
+
+        <nav className="nav">
+          {SCREENS.map((s) => (
+            <button key={s.id} className={s.id === screen ? "on" : ""}
+                    aria-current={s.id === screen ? "page" : undefined}
+                    onClick={() => { setScreen(s.id); window.location.hash = s.id; }}>
+              {s.label}
+            </button>
+          ))}
+        </nav>
       </header>
 
-      <AdjudicateScreen offline={offline} />
+      {active.render(offline)}
 
       <footer>
         Engine <code>bima.engine.claims.adjudicate</code> · Gate{" "}

@@ -18,6 +18,8 @@ from pathlib import Path
 
 from .adjudication import BadRequest
 from .adjudication import run as run_adjudication
+from .estimate import estimate as run_estimate
+from .estimate import search
 from .models import PROVIDER
 from .settings import SETTINGS
 from .voice import LANGUAGES, transcribe
@@ -93,6 +95,18 @@ def precedents(payload: dict) -> tuple[int, dict]:
     return 200, PROVIDER.precedents(query, k).as_dict()
 
 
+def procedures_search(payload: dict) -> tuple[int, dict]:
+    """Search the published CGHS and PMJAY schedules. No fuzzy matching: a
+    near-miss here becomes a wrong cost estimate."""
+    return 200, {"results": search(str(payload.get("query") or ""),
+                                   int(payload.get("limit") or 20))}
+
+
+def estimate_before_admission(payload: dict) -> tuple[int, dict]:
+    """V0: what the policy pays and what you pay, for each room choice."""
+    return 200, run_estimate(payload)
+
+
 def voice(payload: dict) -> tuple[int, dict]:
     """Base64 audio in, transcript out. Degrades to a reason, never an error."""
     import base64
@@ -121,6 +135,8 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/entailment"): entailment,
     ("POST", "/api/outcome"): outcome,
     ("POST", "/api/precedents"): precedents,
+    ("POST", "/api/procedures"): procedures_search,
+    ("POST", "/api/estimate"): estimate_before_admission,
     ("POST", "/api/voice"): voice,
 }
 

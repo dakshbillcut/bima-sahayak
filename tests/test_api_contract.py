@@ -120,7 +120,7 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     recorded = {p.stem for p in FIXTURES.glob("*.json")} if FIXTURES.exists() else set()
     if not recorded:
         pytest.skip("no fixtures recorded yet")
-    expected = ({"health", "scenarios", "languages"}
+    expected = ({"health", "scenarios", "languages", "procedures", "estimate"}
                 | {f"adjudicate_{s['id']}" for s in SCENARIOS})
     known_routes = {p for _, p in ROUTES}
     # Endpoints whose response depends on a trained model are deliberately
@@ -130,7 +130,7 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     MODEL_BACKED = {"/api/entailment", "/api/outcome", "/api/precedents",
                     "/api/voice"}
     fixtured_routes = known_routes - MODEL_BACKED
-    assert len(fixtured_routes) == 4, (
+    assert len(fixtured_routes) == 6, (
         f"fixtured routes changed to {sorted(fixtured_routes)}; add fixtures "
         f"in scripts/make_fixtures.py and update this count")
     assert expected <= recorded, f"missing fixtures: {sorted(expected - recorded)}"

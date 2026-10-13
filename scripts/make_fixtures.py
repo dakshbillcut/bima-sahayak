@@ -69,6 +69,22 @@ def main() -> None:
         assert status == 200, body
         write(f"adjudicate_{s['id']}", body)
 
+    # V0: the pre-admission estimate.
+    status, procs = dispatch("POST", "/api/procedures",
+                             {"query": "cataract", "limit": 12})
+    assert status == 200, procs
+    write("procedures", procs)
+
+    status, est = dispatch("POST", "/api/estimate", {
+        "policy": {"sum_insured": 500000, "room_cap_pct": 1, "copay_pct": 10,
+                   "deductible": 0, "proportionate": True,
+                   "exclude_pharmacy": True, "exclude_consumables": True,
+                   "exclude_implant": True},
+        "procedure_cost": 150000, "procedure_name": "Appendicectomy",
+        "city_tier": "tier1", "days": 4})
+    assert status == 200, est
+    write("estimate", est)
+
     (OUT / "_PROVENANCE.json").write_text(
         json.dumps({"_provenance": stamp(script=__file__, seed=None,
                                          inputs=[ROOT / "prototype" / "scenarios.json"]),

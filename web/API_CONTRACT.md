@@ -118,6 +118,10 @@ A full recorded example is in [`fixtures/adjudicate_room_upgrade.json`](fixtures
 
 ---
 
+## `POST /api/estimate`
+
+---
+
 ## `GET /api/health`
 
 What the backend can do right now, and why it cannot do the rest. The UI calls this once on load to decide which banners and buttons to show.
@@ -159,6 +163,10 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 ---
 
 ## `POST /api/precedents`
+
+---
+
+## `POST /api/procedures`
 
 ---
 
