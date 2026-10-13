@@ -129,7 +129,7 @@ and BM25 all verify and run on CPU.
 | Last green Track B merge on `main` | see `git log`: "REPORT_FOR_REVIEW (Track B report 1)…" (606 passed, 8 skipped; 21/21 reverts) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 1, with five questions for the owner |
 
-### V1 step 1 done at `cb52786` (handoff to Track A)
+### V1 step 1 done at `9ca2455` (handoff to Track A)
 
 **205 distinct health documents → 133 PolicySpecs parsed, 133 executable, 107
 informative.** 214 PDFs on disk (the plan's "211" was a case-sensitive count),

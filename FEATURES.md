@@ -12,7 +12,7 @@ Last updated: 14 October 2026, after T2.
 | # | Feature | Status | Planned as | Tag | Tests | Evaluation | Demo step |
 |---|---|---|---|---|---|---|---|
 | 1 | Vernacular voice input | **in progress** | T2 + V3 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
-| 2 | Read the policy | **in progress** — V1 step 1 done (`cb52786`): 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; W3 upload path is Track A's | V1 step 1, W3 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
+| 2 | Read the policy | **in progress** — V1 step 1 done (`9ca2455`): 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; W3 upload path is Track A's | V1 step 1, W3 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
 | 3 | Read the bill | **not started** | R7 (synthetic only) | — | — | — | — |
 | 4 | Predict deductions before admission | **not started** | V0 | — | — | — | — |
 | 5 | Faster cashless pre-authorisation | **not started** | W2 (pack, not NHCX) | — | — | — | — |
