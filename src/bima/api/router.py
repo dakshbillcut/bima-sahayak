@@ -1,0 +1,87 @@
+"""The HTTP surface: one router, standard library only.
+
+A framework was considered and not adopted. The demo must start on a laptop
+where the owner has just installed Python, and every dependency is one more way
+for that to fail in a room with no internet. `http.server` plus the routing
+table below is about sixty lines and has no install step. If this grows past a
+dozen endpoints with real auth, revisit it and record why.
+
+Every handler returns `(status, body)`; the server does the writing. That keeps
+the handlers testable without sockets, which is what `tests/test_api_*.py` uses.
+"""
+from __future__ import annotations
+
+import json
+import traceback
+from collections.abc import Callable
+from pathlib import Path
+
+from .adjudication import BadRequest
+from .adjudication import run as run_adjudication
+from .models import PROVIDER
+from .settings import SETTINGS
+
+ROOT = Path(__file__).resolve().parents[3]
+SCENARIOS = ROOT / "prototype" / "scenarios.json"
+
+Handler = Callable[[dict], tuple[int, dict]]
+
+#: Bumped when a response shape changes in a way the frontend must follow.
+#: `web/API_CONTRACT.md` records what changed.
+API_VERSION = "1"
+
+
+def health(_: dict) -> tuple[int, dict]:
+    """Everything the UI needs to decide what to show, in one call.
+
+    Deliberately includes *why* a capability is off. "Voice unavailable" with no
+    reason sends someone hunting through code; "no SARVAM_API_KEY set" does not.
+    """
+    return 200, {
+        "ok": True,
+        "api_version": API_VERSION,
+        "capabilities": SETTINGS.capabilities(),
+        "models": PROVIDER.status(),
+        "engine": "bima.engine.claims.adjudicate",
+        "gate": "bima.eval.gate.gate",
+    }
+
+
+def scenarios(_: dict) -> tuple[int, dict]:
+    if not SCENARIOS.exists():
+        return 500, {"error": "scenarios.json is missing from prototype/"}
+    return 200, {"scenarios": json.loads(SCENARIOS.read_text(encoding="utf-8"))}
+
+
+def adjudicate(payload: dict) -> tuple[int, dict]:
+    return 200, run_adjudication(payload)
+
+
+ROUTES: dict[tuple[str, str], Handler] = {
+    ("GET", "/api/health"): health,
+    ("GET", "/api/scenarios"): scenarios,
+    ("POST", "/api/adjudicate"): adjudicate,
+}
+
+
+def dispatch(method: str, path: str, payload: dict | None = None
+             ) -> tuple[int, dict]:
+    """Route one request. Never raises: every failure becomes a JSON body.
+
+    The demo must not show a traceback to an audience, and must not die on one
+    bad request either.
+    """
+    handler = ROUTES.get((method, path))
+    if handler is None:
+        return 404, {"error": f"no route for {method} {path}",
+                     "routes": sorted(f"{m} {p}" for m, p in ROUTES)}
+    try:
+        return handler(payload or {})
+    except BadRequest as exc:
+        return 400, {"error": str(exc), "kind": "bad_request"}
+    except Exception as exc:                                  # noqa: BLE001
+        # Logged in full server-side, trimmed in the response: enough for the
+        # owner to paste into a message, not a wall of text on screen.
+        return 500, {"error": f"{type(exc).__name__}: {exc}",
+                     "kind": "server_error",
+                     "traceback": traceback.format_exc()[-1500:]}
