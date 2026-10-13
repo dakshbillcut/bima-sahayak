@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bima-sahayak"
+version = "0.1.0"
+description = "Grounded claim adjudication for Indian health insurance"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",
+    # str+Enum is deliberate, not legacy. Pydantic serialises these to plain
+    # strings in the JSONL corpus exports; enum.StrEnum would work too but
+    # changing them now would rewrite every value already in awards.jsonl.
+    "UP042",
+]
