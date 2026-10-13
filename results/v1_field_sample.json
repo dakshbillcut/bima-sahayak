@@ -1,0 +1,852 @@
+{
+ "seed": 20261014,
+ "pool_size": 642,
+ "n": 50,
+ "reviewer": "Claude (Track B agent), 14 Oct 2026: each value judged against its quoted span, and against the full page text where the quote was truncated (#20, #44). Not a human review.",
+ "labels": [
+  {
+   "id": 1,
+   "correct": true,
+   "why": "correct for the Silver plan; plan-specific"
+  },
+  {
+   "id": 2,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 3,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 4,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 5,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 6,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 7,
+   "correct": false,
+   "why": "'proportionately reduced' refers to Booster sum insured, not room-rent proportionate deduction"
+  },
+  {
+   "id": 8,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 9,
+   "correct": false,
+   "why": "'Room Rent actually incurred' (proportionate formula) misread as no room-rent limit"
+  },
+  {
+   "id": 10,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 11,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 12,
+   "correct": false,
+   "why": "same: 'Room Rent actually incurred' misread as no limit"
+  },
+  {
+   "id": 13,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 14,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 15,
+   "correct": false,
+   "why": "cumulative bonus quoted is for the accidental death / PTD section, not the health sum insured"
+  },
+  {
+   "id": 16,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 17,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 18,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 19,
+   "correct": false,
+   "why": "post-hospitalisation value taken from the adjacent pre-hospitalisation clause (30 is the pre figure)"
+  },
+  {
+   "id": 20,
+   "correct": false,
+   "why": "co-pay applies only to insured persons aged 61+ at entry; recorded as 'always'"
+  },
+  {
+   "id": 21,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 22,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 23,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 24,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 25,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 26,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 27,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 28,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 29,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 30,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 31,
+   "correct": false,
+   "why": "'Room Rent actually incurred' misread as no limit"
+  },
+  {
+   "id": 32,
+   "correct": false,
+   "why": "sub-limit read from a flattened multi-procedure table; the amount varies by sum insured band"
+  },
+  {
+   "id": 33,
+   "correct": false,
+   "why": "same as #7 (Booster sum insured proportionately reduced)"
+  },
+  {
+   "id": 34,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 35,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 36,
+   "correct": false,
+   "why": "'Room Rent actually incurred' misread as no limit"
+  },
+  {
+   "id": 37,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 38,
+   "correct": false,
+   "why": "co-pay applies only outside the preferred provider network; recorded as 'always'"
+  },
+  {
+   "id": 39,
+   "correct": true,
+   "why": "correct; maternity is an optional cover"
+  },
+  {
+   "id": 40,
+   "correct": false,
+   "why": "'Room Rent actually incurred' misread as no limit"
+  },
+  {
+   "id": 41,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 42,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 43,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 44,
+   "correct": false,
+   "why": "co-pay applies only to insured persons aged 61+ at entry; recorded as 'always'"
+  },
+  {
+   "id": 45,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 46,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 47,
+   "correct": false,
+   "why": "'Room Rent actually incurred' misread as no limit"
+  },
+  {
+   "id": 48,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 49,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 50,
+   "correct": true,
+   "why": null
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "spec": "star_health__CIS-Star-Super-Surplus-Floater-V-2-ffe04a3d40__dee7ad7164961f85.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 6,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases A. \u0007Applicable for Silver Plan: Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 2,
+   "spec": "care_health__cms-public-uploads-download-center-senior-health-a__2ad1216c9c81bd7d.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 9,
+   "clause": "post_hospitalisation_days",
+   "quote": "ed before the Policy Start Date; and (II) Under Post-hospitalization Medical Expenses, for a period of 90 days immediately after the Insured Person's date of"
+  },
+  {
+   "id": 3,
+   "spec": "care_health__cms-public-uploads-download-center-group-global-ca__63e1172bbb1a8131.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 13,
+   "clause": "post_hospitalisation_days",
+   "quote": "efore the Cover Start Date; and (ii) Under Relevant Post-hospitalization Medical Expenses, for a period of 60 days immediately after the Insured Member's date of discharge fr"
+  },
+  {
+   "id": 4,
+   "spec": "star_health__CIS-Star-Cardiac-Care-Insurance-Policy-Platinum-V-__370410981cd3f512.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 1,
+   "clause": "post_hospitalisation_days",
+   "quote": "up to 30 days prior to the date of hospitalization (E) 4. \u0007Post-Hospitalization : Medical Expenses incurred up to 60 days from the date of discharge from the hospital (F) CUSTOMER I"
+  },
+  {
+   "id": 5,
+   "spec": "star_health__Policy-Wordings-Star-Net-Plus-1c55f132fa__a8c45d23cf55f1c0.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 7,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first policy commencement"
+  },
+  {
+   "id": 6,
+   "spec": "star_health__CIS-Star-Health-Assure-Insurance-Policy-V-2-380ce4__9b577e1226bbfde5.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 8,
+   "clause": "Excl02",
+   "quote": "Specified disease/procedure waiting period A. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 7,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-reassure-2-0-ReAssure-2-0__ea422d346f408aef.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 7,
+   "clause": "proportionate_deduction",
+   "quote": "ried forward to the split policies, provided the Base Sum Insured is not reduced. • If you reduce the Base Sum Insured, Booster+ Sum Insured will be proportionately reduced. Let’s say if you reduce the current INR 10 lakh Sum Insured to INR 5 lakh, your Booster+ Sum Insured will be halved. • You can"
+  },
+  {
+   "id": 8,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-updated-policy-wording-he__fa31237705cf9f6a.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 8,
+   "clause": "pre_hospitalisation_days",
+   "quote": "3.1 (Inpatient Care) above. b. We will not be liable to pay Pre-hospitalization Medical Expenses for more than 30 days immediately preceding the Insured Person's admission to Ho"
+  },
+  {
+   "id": 9,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__b54af2ed017bbeda.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "page": 9,
+   "clause": "room_rent",
+   "quote": ") as per the following formula: (Eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses Associated"
+  },
+  {
+   "id": 10,
+   "spec": "star_health__CIS-Star-Micro-Rural-And-Farmers-Care-V-2-723fa1ad__fc7bc8757c2eed81.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 7,
+   "clause": "co_pay",
+   "quote": "re Unique Identification No.: SHAHMIP22038V032122 CIS / SMRF / V.3 / 2025 ii) \u0007Co- payment (It is a specified amount/ percentage of the admissible claim amount to be paid by policy holder/ insured) This policy is subject to co-payment of 20% of each and every admissible claim amount, for fresh as we"
+  },
+  {
+   "id": 11,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__cb42f5537482f39d.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 9,
+   "clause": "Excl01",
+   "quote": "Pre-existing Diseases (Code–Excl01): a. Expenses related to the treatment of a Pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 12,
+   "spec": "care_health__cms-public-uploads-download-center-group-global-ca__63e1172bbb1a8131.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "page": 13,
+   "clause": "room_rent",
+   "quote": "thereon) in the proportion of the difference between the Room Rent actually incurred and the Room Rent of the entitled Room Category"
+  },
+  {
+   "id": 13,
+   "spec": "star_health__CIS-Family-Health-Optima-Insurance-Plan-V-2-b5d9cd__5527cb614c86736c.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 3,
+   "clause": "post_hospitalisation_days",
+   "quote": "xceeding 60 days prior to the date of hospitalization II(6) Post-Hospitalization: Medical expenses incurred for a period of 90 days from the date of discharge from the hospital II(7) Road Amb"
+  },
+  {
+   "id": 14,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__32629c317b812672.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 29,
+   "clause": "Excl02",
+   "quote": "listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 15,
+   "spec": "star_health__CIS-FHO-Accident-Care-Policy-V-2-e899275903__67ada442f20928c8.json",
+   "field": "cumulative_bonus_pct",
+   "value": "5",
+   "page": 4,
+   "clause": "cumulative_bonus",
+   "quote": "dant at residence after discharge from hospital IV(b) 26. \u0007Cumulative Bonus: (Applicable for Section II): Payable for Accidental Death or Permanent total disablement 5% in respect of each completed year during which the policy s"
+  },
+  {
+   "id": 16,
+   "spec": "star_health__CIS-Diabetes-Safe-Insurance-Policy-V-2-78af1f2302__c583f97c060d7211.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 6,
+   "clause": "Excl02",
+   "quote": "Specified disease/procedure waiting period Applicable for Section 1 under Plan B A. \u0007Expenses related to the treatment of following listed systems shall be excluded until the expiry of 12 months of continuous coverage"
+  },
+  {
+   "id": 17,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Health-Companion-health-c__b286733a0907e98c.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 13,
+   "clause": "Excl02",
+   "quote": "listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 18,
+   "spec": "niva_bupa__content-dam-maxbupa-PDF-Heart-Beat-Heartbeat-Polic__65fa88838c14c193.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 2,
+   "clause": "pre_hospitalisation_days",
+   "quote": "een incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 60 days immediately preceding the Insured Person’s admission for I"
+  },
+  {
+   "id": 19,
+   "spec": "care_health__cms-public-uploads-download-center-arogya-sanjeeva__a284044647d63264.json",
+   "field": "post_hospitalisation_days",
+   "value": 30,
+   "page": 2,
+   "clause": "post_hospitalisation_days",
+   "quote": "r Policy Year. 4. Pre-Hospitalization Medical Expenses and Post- Hospitalization Medical Expenses – Pre-hospitalization - treatment prior to admission in hospital of 30 days, covered up to Sum insured. Post-hospitalization - treatmen"
+  },
+  {
+   "id": 20,
+   "spec": "star_health__CIS-Medi-Classic-Insurance-Policy-Individual-V-2-c__1037793484539a87.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "10",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 13,
+   "clause": "co_pay",
+   "quote": "dual) | UIN : SHAHLIP26047V092526 | CIS / MCI / V.5 / 2026 12 / 17 ii. \u0007Co-payment (It is a specified amount/ percentage of the admissible claim amount to be paid by policy holder/ insured This policy is subject to co-payment of 10% of each and every claim amount, for fresh as well as for the polici"
+  },
+  {
+   "id": 21,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__b54af2ed017bbeda.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 10,
+   "clause": "pre_hospitalisation_days",
+   "quote": "s been incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 60 days immediately preceding the Insured Person’s admission for In"
+  },
+  {
+   "id": 22,
+   "spec": "star_health__CIS-Star-Health-Assure-Insurance-Policy-V-2-380ce4__9b577e1226bbfde5.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "10",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 13,
+   "clause": "co_pay",
+   "quote": "uff partial tear and peri arthritis shoulder pain 65,000/- 75,000/- B(26) ii. \u0007Co-payment (It is specified amount / Percentage of the admissible claim amount to be paid by policyholder / insured) Co-payment: 10% of each and every claim amount for fresh as well as renewal policies for insur"
+  },
+  {
+   "id": 23,
+   "spec": "star_health__Star-Group-OPD-Care-Policy-Wording-27-9-2024-40f8a__88228777c86faaa7.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 23,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first policy commencement"
+  },
+  {
+   "id": 24,
+   "spec": "star_health__Group-Arogya-Sanjeevani-CIS-e751e0905d__3610740bdcdccc5c.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 2,
+   "clause": "pre_hospitalisation_days",
+   "quote": "041V022122 Page 2 of 10 Pre-Hospitalization: Medical Expenses incurred up to 30 days prior to the date of hospitalization 4.4 Post–Hospitaliza"
+  },
+  {
+   "id": 25,
+   "spec": "star_health__Star-Group-OPD-Care-Policy-Wording-27-9-2024-40f8a__88228777c86faaa7.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 5,
+   "clause": "proportionate_deduction",
+   "quote": "whilst undergoing treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do no"
+  },
+  {
+   "id": 26,
+   "spec": "oriental__OSSSP-POLICY-WORDING-1df44ca74f__9dcb37dbebc9e6d6.json",
+   "field": "cumulative_bonus_pct",
+   "value": "10",
+   "page": 16,
+   "clause": "cumulative_bonus",
+   "quote": "ents only) xxviii NCB (Refer to clause 3.1.20) Option 1: Cumulative Bonus Cumulative Bonus: 10% per annum upto 100% of Sum insured Cumulative Bonus: 20"
+  },
+  {
+   "id": 27,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__b54af2ed017bbeda.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 10,
+   "clause": "post_hospitalisation_days",
+   "quote": "eatments claim has been incurred. Sub-limit: a. We will pay Post-hospitalization Medical Expenses only for up to 90 days immediately following the Insured Person’s discharge from H"
+  },
+  {
+   "id": 28,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-GoActive-goactive-policy-__d3730667111a0c9e.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "zone_mismatch",
+    "age_threshold": null
+   },
+   "page": 29,
+   "clause": "co_pay",
+   "quote": "nes are available: • Zone 1: All India coverage • Zone 2: All India coverage (Co-payment applicable for Mumbai, Delhi NCR, Kolkata & Gujarat State) If You select Zone 2, then 20% Co-payment will apply for Inpatient treatment in Mumbai, Delhi NCR, Kolkata &"
+  },
+  {
+   "id": 29,
+   "spec": "star_health__CIS-Arogya-Sanjeevani-Insurance-Policy-V-2-54bfcb3__f222f8ea5d6b4074.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "5",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 8,
+   "clause": "co_pay",
+   "quote": "holder/ insured) Each and every claim under the Policy shall be subject to a co-payment of 5% applicable to claim amount admissible and payable as per the terms and condit"
+  },
+  {
+   "id": 30,
+   "spec": "star_health__CIS-Young-Star-Insurance-Policy-V-2-090b7cbb41__f61f51ba13fe8a0e.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 6,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage"
+  },
+  {
+   "id": 31,
+   "spec": "care_health__cms-public-uploads-download-center-supreme-enhance__f7c50e9fa20abaf2.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "page": 11,
+   "clause": "room_rent",
+   "quote": "10 difference between the Room Rent actually incurred and the Room Rent specified in the Policy Sched"
+  },
+  {
+   "id": 32,
+   "spec": "care_health__cms-public-uploads-download-center-care-classic-ci__e694b13914542855.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "hysterectomy",
+    "limit": {
+     "basis": "absolute",
+     "amount": "50000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 4,
+   "clause": "hysterectomy",
+   "quote": "eatment of all types of Hernia b. Hysterectomy c. Surgeries for Benign Prostate Hypertrophy (BPH) d. Surgical treatment of stones of renal system Up to Rs.50,000 Up to Rs.65,000 Treatment for each and"
+  },
+  {
+   "id": 33,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-reassure-2-0-ReAssure-2-0__f187fca7e07842df.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 7,
+   "clause": "proportionate_deduction",
+   "quote": "ried forward to the split policies, provided the Base Sum Insured is not reduced. • If you reduce the Base Sum Insured, Booster+ Sum Insured will be proportionately reduced. Let’s say if you reduce the current INR 10 lakh Sum Insured to INR 5 lakh, your Booster+ Sum Insured will be halved. • You can"
+  },
+  {
+   "id": 34,
+   "spec": "care_health__cms-public-uploads-download-center-ultimate-joy-po__28c0b6b96e4dc26e.json",
+   "field": "post_hospitalisation_days",
+   "value": 180,
+   "page": 22,
+   "clause": "post_hospitalisation_days",
+   "quote": "incurred during the Policy Year; (ii) Under Post-hospitalization Medical Expenses, for a period of 180 days immediately after the Insured Person’s date of dis"
+  },
+  {
+   "id": 35,
+   "spec": "care_health__cms-public-uploads-download-center-care-saksham-ci__dc2b372e19c7246d.json",
+   "field": "room_rent.icu",
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "page": 4,
+   "clause": "icu",
+   "quote": "Home up to 1% of the sum insured per day. ICU charges: Intensive Care Unit (ICU) charges/ Intensive Cardiac Care Unit (ICCU) charges all-inclusive as provided by the Hospital / Nursing Home up to 2% of the sum insured per day. Waiting Period · Time period during which specifi"
+  },
+  {
+   "id": 36,
+   "spec": "niva_bupa__pages-doc-policy-wording-ReAssure-2-0-Policy-Wordi__bd00c98a432db2c3.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "page": 26,
+   "clause": "room_rent",
+   "quote": ") as per the following formula: (Eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses Associated"
+  },
+  {
+   "id": 37,
+   "spec": "care_health__cms-public-uploads-download-center-care-plus-polic__a8d3fe2acd658891.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 8,
+   "clause": "pre_hospitalisation_days",
+   "quote": "subject to the conditions specified below: (i) Under Pre-hospitalization Medical Expenses, for a period of 60 days immediately prior to the Insured Person’s date of adm"
+  },
+  {
+   "id": 38,
+   "spec": "aditya_birla_health__healthinsurance-assets-pdf-active-one-VIPplus-prod__233881d6a4361174.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "10",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 35,
+   "clause": "co_pay",
+   "quote": "ed Provider Network”, then the Policyholder / Insured Person shall bear a Co-Payment of 10% on each and every claim arising in such regard. ii. The updated list of Hospi"
+  },
+  {
+   "id": 39,
+   "spec": "aditya_birla_health__healthinsurance-assets-pdf-policy-wording-form__c9baf8e38cb5b530.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "maternity",
+    "months": 48,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   },
+   "page": 50,
+   "clause": "Excl18",
+   "quote": "Maternity Expenses i. Maternity Expenses: What is covered Where Maternity Expenses is opted as an Optional Cover under this Policy, We will cover Maternity Expenses up to the Maternity Sum Insured speciﬁed in the Policy Schedule after a waiting period of 48 months"
+  },
+  {
+   "id": 40,
+   "spec": "niva_bupa__pages-doc-policy-wording-Aspire-Policy-Wordings__e970f2d6593535b5.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "page": 28,
+   "clause": "room_rent",
+   "quote": ") as per the following formula: (Eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses Associated"
+  },
+  {
+   "id": 41,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-health-premia-Health-prem__15126ef2694a65ce.json",
+   "field": "pre_hospitalisation_days",
+   "value": 90,
+   "page": 10,
+   "clause": "pre_hospitalisation_days",
+   "quote": "been incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 90 days immediately preceding the Insured Person’s admission for I"
+  },
+  {
+   "id": 42,
+   "spec": "niva_bupa__pages-doc-policy-wording-ReAssure30-Policy-Wording__e33a168ae932ad5b.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 31,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first Policy commencement"
+  },
+  {
+   "id": 43,
+   "spec": "care_health__cms-public-uploads-download-center-domestic-staff-__dbccb1db5b93e966.json",
+   "field": "pre_hospitalisation_days",
+   "value": 15,
+   "page": 2,
+   "clause": "pre_hospitalisation_days",
+   "quote": "ent taken for AYUSH Treatment covered up to Sum insured. 2. Pre-Hospitalization Medical Expenses and Post-Hospitalization Medical Expenses : Pre-hospitalization - treatment prior to admission in hospital of 15 days, covered up to Sum insured. Post-hospitalization - treatmen"
+  },
+  {
+   "id": 44,
+   "spec": "star_health__CIS-Family-Health-Optima-Insurance-Plan-V-2-b5d9cd__5527cb614c86736c.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 12,
+   "clause": "co_pay",
+   "quote": "the admissible claim amount to be paid by policy holder/ insured) Mandatory Co-payment: This policy is subject to co-payment of 20% of each and every claim amount for fresh as well as renewal policies for Insur"
+  },
+  {
+   "id": 45,
+   "spec": "care_health__cms-public-uploads-download-center-care-heart-poli__c7129fd19a356f30.json",
+   "field": "room_rent.icu",
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "page": 11,
+   "clause": "icu",
+   "quote": "ges applicable for the Insured Person under the Policy. The ICU Charges available under this Policy are as follows: 1) If the Policy Schedule states 'up to 2% of the Sum Insured per day' as eligible ICU Charges per day of Hospitalizatio"
+  },
+  {
+   "id": 46,
+   "spec": "care_health__cms-public-uploads-download-center-en-ultimate-car__9adc5eb689f0c9da.json",
+   "field": "cumulative_bonus_pct",
+   "value": "50",
+   "page": 26,
+   "clause": "cumulative_bonus",
+   "quote": "health condition. Additional Base Benefits 3.1.10 Cumulative Bonus (Applicable to Plan Value, Value+, Insta- Value): At the end of each Policy Year, the Company will enhance the Sum Insured by 50% flat, on a cumulative basis for each completed and c"
+  },
+  {
+   "id": 47,
+   "spec": "care_health__cms-public-uploads-download-center-group-care-360-__25b83dc373e9eabd.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "page": 21,
+   "clause": "room_rent",
+   "quote": "proportion of the difference between the Room Rent actually incurred and the Room Rent specified in"
+  },
+  {
+   "id": 48,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-health-companion-policy-w__052681bab2688ccb.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 8,
+   "clause": "pre_hospitalisation_days",
+   "quote": "3.1 (Inpatient Care) above. b. We will not be liable to pay Pre-hospitalization Medical Expenses for more than 30 days immediately preceding the Insured Person's admission to Ho"
+  },
+  {
+   "id": 49,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-updated-policy-wording-NB__5af2c7d73d1da155.json",
+   "field": "pre_hospitalisation_days",
+   "value": 90,
+   "page": 9,
+   "clause": "pre_hospitalisation_days",
+   "quote": "or Modern Treatments claim. b. We will not be liable to pay Pre-hospitalization Medical Expenses for more than 90 days immediately preceding the Insured Person's admission for I"
+  },
+  {
+   "id": 50,
+   "spec": "aditya_birla_health__healthinsurance-hindi-assets-pdf-active-one-VIP-pr__0d5808eb960a557b.json",
+   "field": "post_hospitalisation_days",
+   "value": 30,
+   "page": 20,
+   "clause": "post_hospitalisation_days",
+   "quote": "Treatment or Pre Hospitalization Expenses Reimbursement of Post Hospitalization Expenses Within 30 days of date of discharge from Hospital. Within 15 days from co"
+  }
+ ],
+ "extractor_version": "v1 (first run, before any fix)",
+ "precision": {
+  "correct": 36,
+  "n": 50,
+  "point": 0.72,
+  "wilson95": [
+   0.583,
+   0.825
+  ]
+ }
+}
