@@ -1,0 +1,354 @@
+"""Deterministic claims engine.
+
+The control experiment for A1. Given a PolicySpec and a ClaimInput this
+computes the settled amount by executing the policy's rules in the order an
+Indian TPA applies them, and records every step.
+
+The order below is not arbitrary and is not interchangeable. Applying co-pay
+before the sum-insured cap, or the deductible after co-pay, changes the answer
+by thousands of rupees. Getting the order wrong is one of the most common
+failure modes we expect to see in the LLM arms of the experiment, so the order
+is stated once, here, and tested.
+
+    1.  admissibility gates      waiting periods and exclusions; may repudiate
+    2.  non-payable items        IRDAI 145-item list and policy exclusions
+    3.  room rent cap            excess room charge itself
+    4.  proportionate deduction  scale associated heads by eligible/charged
+    5.  sub-limits               per-procedure caps
+    6.  sum insured cap          net of prior utilisation in the policy year
+    7.  deductible               flat amount borne by the insured
+    8.  co-pay                   percentage of what remains
+
+Every quantisation is to two decimal places, ROUND_HALF_UP, because that is
+what insurers do and matching them exactly is the metric.
+"""
+from __future__ import annotations
+
+from decimal import ROUND_HALF_UP, Decimal
+
+from ..schemas.claim import (
+    Adjudication,
+    ChargeHead,
+    ClaimInput,
+    DeductionStep,
+    Outcome,
+)
+from ..schemas.policy_spec import LimitBasis, PolicySpec
+
+TWO_DP = Decimal("0.01")
+
+#: Non-payable items are disallowed on the regulator's authority rather than
+#: on any clause of the policy, so the audit trail cites the circular.
+NON_PAYABLE_AUTHORITY = "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I"
+
+
+def r2(value: Decimal) -> Decimal:
+    """Round to paise, half-up. Insurers do not use banker's rounding."""
+    return Decimal(value).quantize(TWO_DP, rounding=ROUND_HALF_UP)
+
+
+class _Trail:
+    """Accumulates deduction steps and the running total."""
+
+    def __init__(self, opening: Decimal) -> None:
+        self.total = r2(opening)
+        self.steps: list[DeductionStep] = []
+
+    def deduct(
+        self,
+        rule_id: str,
+        label: str,
+        amount: Decimal,
+        explanation: str,
+        clause_id: str | None = None,
+        page: int | None = None,
+    ) -> None:
+        """Record a deduction. Zero-rupee steps are dropped to keep the trail readable."""
+        amount = r2(amount)
+        if amount == 0:
+            return
+        self.total = r2(self.total - amount)
+        self.steps.append(
+            DeductionStep(
+                order=len(self.steps) + 1,
+                rule_id=rule_id,
+                label=label,
+                amount=amount,
+                running_total=self.total,
+                clause_id=clause_id,
+                page=page,
+                explanation=explanation,
+            )
+        )
+
+
+def _first_evidence(sourced) -> tuple[str | None, int | None]:
+    """Pull (clause_id, page) off a Sourced field for the audit trail."""
+    if sourced is None or not getattr(sourced, "evidence", None):
+        return None, None
+    ev = sourced.evidence[0]
+    return ev.clause_id, ev.page
+
+
+def check_admissibility(spec: PolicySpec, claim: ClaimInput) -> list[str]:
+    """Return repudiation grounds. Empty means the claim passes the gates.
+
+    Accidents are exempt from the 30-day initial waiting period (Excl03) and
+    from specified-disease waiting periods (Excl02); that carve-out is why
+    ``is_accident`` is a required part of the claim input.
+    """
+    grounds: list[str] = []
+    months = claim.months_since_inception
+
+    for wp in spec.waiting_periods.value:
+        if wp.kind == "initial" and months < wp.months and not claim.is_accident:
+            grounds.append(
+                f"Excl03: admission {months} month(s) after inception, "
+                f"within the {wp.months}-month initial waiting period"
+            )
+        elif wp.kind == "ped" and claim.is_pre_existing and months < wp.months:
+            grounds.append(
+                f"Excl01: pre-existing condition, {months} of {wp.months} "
+                f"months of the PED waiting period elapsed"
+            )
+        elif wp.kind == "specific_disease" and months < wp.months and not claim.is_accident:
+            diag = (claim.diagnosis or "").lower()
+            if any(cond.lower() in diag for cond in wp.applies_to):
+                grounds.append(
+                    f"Excl02: '{claim.diagnosis}' is within the "
+                    f"{wp.months}-month specified-disease waiting period"
+                )
+        elif wp.kind == "maternity" and months < wp.months:
+            diag = (claim.diagnosis or "").lower()
+            if any(k in diag for k in ("maternity", "delivery", "caesarean", "childbirth")):
+                grounds.append(
+                    f"Excl18: maternity within the {wp.months}-month waiting period"
+                )
+    return grounds
+
+
+def _sum_insured(spec: PolicySpec) -> Decimal | None:
+    """The sum insured, or None when no schedule supplied one.
+
+    None rather than zero, deliberately. Zero is a real cap that deducts
+    everything; an unknown sum insured must leave percent-of-SI caps
+    unresolved instead.
+    """
+    if spec.sum_insured is None or spec.sum_insured.is_missing:
+        return None
+    return spec.sum_insured.value.amount
+
+
+def _eligible_room_rate(spec: PolicySpec, claim: ClaimInput) -> Decimal | None:
+    """Per-day room entitlement in rupees, or None when uncapped."""
+    limit_field = spec.room_rent.icu if claim.icu_days > 0 else spec.room_rent.normal_room
+    if limit_field is None or limit_field.is_missing:
+        return None
+    return limit_field.value.resolve(_sum_insured(spec))
+
+
+def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
+    """Compute the payable amount, with a full deduction trail."""
+    gross = r2(claim.gross_amount)
+    warnings: list[str] = []
+
+    # ---- 1. admissibility gates -----------------------------------------
+    grounds = check_admissibility(spec, claim)
+    if grounds:
+        return Adjudication(
+            claim_id=claim.claim_id,
+            outcome=Outcome.REPUDIATED,
+            gross_amount=gross,
+            admissible_amount=Decimal(0),
+            payable_amount=Decimal(0),
+            steps=[],
+            repudiation_grounds=grounds,
+        )
+
+    trail = _Trail(gross)
+
+    # ---- 2. non-payable items -------------------------------------------
+    non_payable = sum((ln.amount for ln in claim.lines if ln.is_non_payable), Decimal(0))
+    if non_payable:
+        excluded = [ln for ln in claim.lines if ln.is_non_payable]
+        reasons = {ln.non_payable_reason for ln in excluded if ln.non_payable_reason}
+        # The authority for these is the IRDAI circular, not a policy clause,
+        # so cite the circular. A step with no citation at all would be the
+        # one unexplained number in an otherwise fully traceable trail.
+        trail.deduct(
+            "non_payable_items", "Non-payable items", non_payable,
+            "Items disallowed under the IRDAI non-payable list or the policy wording ("
+            + "; ".join(f"{ln.description}: {ln.amount:,.2f}" for ln in excluded[:8])
+            + (f"; and {len(excluded) - 8} more" if len(excluded) > 8 else "")
+            + "). Grounds: "
+            + (", ".join(sorted(r for r in reasons if r)) or "unspecified"),
+            clause_id=NON_PAYABLE_AUTHORITY,
+        )
+
+    payable_lines = [ln for ln in claim.lines if not ln.is_non_payable]
+
+    # ---- 3. room rent cap -------------------------------------------------
+    eligible_rate = _eligible_room_rate(spec, claim)
+    _room_limit = spec.room_rent.icu if claim.icu_days > 0 else spec.room_rent.normal_room
+    if (eligible_rate is None and _sum_insured(spec) is None
+            and _room_limit is not None and not _room_limit.is_missing
+            and _room_limit.value.basis is LimitBasis.PCT_SUM_INSURED):
+        warnings.append(
+            "room rent is capped at a percent of the sum insured, but no sum "
+            "insured was available; the room cap and any proportionate "
+            "deduction were skipped. The payable figure is therefore an upper "
+            "bound, not the amount an insurer would pay."
+        )
+    charged_rate = claim.room_rate_charged
+    room_ratio: Decimal | None = None
+    clause, page = _first_evidence(
+        spec.room_rent.icu if claim.icu_days > 0 else spec.room_rent.normal_room
+    )
+
+    if eligible_rate is not None and charged_rate and charged_rate > eligible_rate:
+        days = claim.length_of_stay_days
+        room_excess = (charged_rate - eligible_rate) * days
+        trail.deduct(
+            "room_rent_cap", "Room rent excess", room_excess,
+            f"Room charged at {charged_rate:,.2f}/day against an entitlement of "
+            f"{eligible_rate:,.2f}/day for {days} day(s)",
+            clause, page,
+        )
+        room_ratio = (eligible_rate / charged_rate).quantize(Decimal("0.000001"))
+
+    # ---- 4. proportionate deduction --------------------------------------
+    prop = spec.room_rent.proportionate_deduction_applies
+    prop_applies = prop is not None and not prop.is_missing and bool(prop.value)
+
+    if room_ratio is not None and prop_applies:
+        exempt_field = spec.room_rent.proportionate_deduction_excluded_heads
+        if exempt_field is None or exempt_field.is_missing:
+            exempt = ChargeHead.default_proportionate_exempt()
+            warnings.append(
+                "policy does not state which heads are exempt from proportionate "
+                "deduction; applied the common default (pharmacy, consumables, "
+                "implants, ambulance). This assumption is worth checking, it is "
+                "frequently the disputed point in ombudsman awards."
+            )
+        else:
+            exempt = set()
+            for name in exempt_field.value or []:
+                try:
+                    exempt.add(ChargeHead(name))
+                except ValueError:
+                    warnings.append(f"unrecognised exempt charge head in policy: {name!r}")
+
+        # Room and ICU are already capped at step 3, so scaling them again
+        # would double-count.
+        scalable = [
+            ln for ln in payable_lines
+            if ln.head not in exempt and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)
+        ]
+        base = sum((ln.amount for ln in scalable), Decimal(0))
+        prop_cut = base * (Decimal(1) - room_ratio)
+        p_clause, p_page = _first_evidence(prop)
+        trail.deduct(
+            "room_rent_proportionate", "Proportionate deduction", prop_cut,
+            f"Associated charges scaled by {room_ratio:.4f} "
+            f"(entitled rate / charged rate) across "
+            f"{', '.join(sorted({ln.head.value for ln in scalable})) or 'no heads'}; "
+            f"exempt: {', '.join(sorted(h.value for h in exempt)) or 'none'}",
+            p_clause, p_page,
+        )
+
+    # ---- 5. sub-limits ----------------------------------------------------
+    si_value = _sum_insured(spec)
+    diag = (claim.diagnosis or "").lower()
+    for sub in spec.sub_limits.value:
+        if sub.name.lower() not in diag:
+            continue
+        cap = sub.limit.resolve(si_value, trail.total)
+        if cap is None and si_value is None and sub.limit.basis is LimitBasis.PCT_SUM_INSURED:
+            warnings.append(
+                f"the {sub.name} sub-limit is a percent of the sum insured, "
+                f"which was not available; the sub-limit was not applied"
+            )
+        if cap is not None and trail.total > cap:
+            trail.deduct(
+                f"sub_limit:{sub.name}", f"Sub-limit ({sub.name})", trail.total - cap,
+                f"Capped at {cap:,.2f} under the {sub.name} sub-limit",
+            )
+
+    admissible = trail.total
+
+    # ---- 6. sum insured cap -----------------------------------------------
+    if si_value is not None and si_value > 0:
+        bonus_field = spec.cumulative_bonus_pct
+        bonus_pct = (
+            bonus_field.value
+            if bonus_field is not None and not bonus_field.is_missing
+            else Decimal(0)
+        )
+        available = si_value * (Decimal(1) + bonus_pct / Decimal(100)) - claim.sum_insured_already_used
+        available = max(r2(available), Decimal(0))
+        if trail.total > available:
+            si_clause, si_page = _first_evidence(spec.sum_insured)
+            trail.deduct(
+                "sum_insured_cap", "Sum insured cap", trail.total - available,
+                f"Balance sum insured {available:,.2f} "
+                f"(base {si_value:,.2f}, bonus {bonus_pct}%, "
+                f"already utilised {claim.sum_insured_already_used:,.2f})",
+                si_clause, si_page,
+            )
+    else:
+        warnings.append("sum insured not extracted; no sum-insured cap applied")
+
+    # ---- 7. deductible ----------------------------------------------------
+    ded = spec.deductible
+    if ded is not None and not ded.is_missing and ded.value.amount > 0:
+        cut = min(ded.value.amount, trail.total)
+        d_clause, d_page = _first_evidence(ded)
+        trail.deduct(
+            "deductible", "Deductible", cut,
+            f"Policy deductible of {ded.value.amount:,.2f} borne by the insured",
+            d_clause, d_page,
+        )
+
+    # ---- 8. co-pay --------------------------------------------------------
+    cop = spec.co_pay
+    if cop is not None and not cop.is_missing and cop.value.percent > 0:
+        rule = cop.value
+        applies = True
+        if rule.applies_when.startswith("age_above") and rule.age_threshold is not None:
+            applies = claim.insured_age is not None and claim.insured_age > rule.age_threshold
+        elif rule.applies_when == "zone_mismatch":
+            zone_field = spec.zone
+            policy_zone = (
+                zone_field.value
+                if zone_field is not None and not zone_field.is_missing
+                else None
+            )
+            applies = bool(policy_zone and claim.zone and policy_zone != claim.zone)
+
+        if applies:
+            cut = trail.total * rule.percent / Decimal(100)
+            c_clause, c_page = _first_evidence(cop)
+            trail.deduct(
+                "co_pay", f"Co-pay ({rule.percent}%)", cut,
+                f"{rule.percent}% co-payment applied on the balance "
+                f"({rule.applies_when})",
+                c_clause, c_page,
+            )
+
+    payable = max(trail.total, Decimal(0))
+    if payable == gross:
+        outcome = Outcome.PAYABLE
+    elif payable > 0:
+        outcome = Outcome.PARTIALLY_PAYABLE
+    else:
+        outcome = Outcome.REPUDIATED
+
+    return Adjudication(
+        claim_id=claim.claim_id,
+        outcome=outcome,
+        gross_amount=gross,
+        admissible_amount=r2(admissible),
+        payable_amount=r2(payable),
+        steps=trail.steps,
+        warnings=warnings,
+    )

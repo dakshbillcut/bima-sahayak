@@ -1,0 +1,278 @@
+"""PolicySpec v1.
+
+The machine-readable form of a health policy. This is the interface between
+document understanding (hard, error-prone) and claim adjudication
+(deterministic, provably correct). Everything the claims engine needs must be
+here, and nothing here may exist without provenance.
+
+A PolicySpec is assembled from **two** documents, not one. This was measured,
+not assumed (see docs/STATUS.md):
+
+    CIS / wording      the RULES. Room cap basis ("1% of sum insured per
+                       day"), co-pay percentage, waiting periods,
+                       proportionate-deduction clause, exclusions.
+    Policy Schedule /  the INSTANCE VALUES. Sum insured, policy period,
+    Certificate of     insured members, the deductible actually chosen.
+    Insurance
+
+The IRDAI-mandated Customer Information Sheet is still the right first parse
+target for the rules: it is a fixed tabular template and parses far more
+reliably than a 66-page wording. But it is a *product* template, issued per
+product with placeholders, not a *policy* document. Across 77 real health CIS
+its sum-insured row most often reads "Kindly refer to Your Policy schedule" or
+leaves "Individual Sum Insured (SI): Rs. ____" blank.
+
+So ``sum_insured`` being absent from a CIS-derived spec is correct behaviour,
+not an extraction failure, and the two cases must not be conflated. The
+schedule is also the document a real claimant actually holds.
+"""
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from enum import Enum
+from typing import ClassVar
+
+from pydantic import BaseModel, Field
+
+from .provenance import Sourced
+
+
+class Money(BaseModel):
+    """Rupee amount. Decimal, never float: this is money."""
+
+    amount: Decimal = Field(..., ge=0)
+    currency: str = "INR"
+
+    model_config = {"frozen": True}
+
+    def __str__(self) -> str:
+        return f"INR {self.amount:,.2f}"
+
+
+class LimitBasis(str, Enum):
+    """How a monetary cap is expressed."""
+
+    ABSOLUTE = "absolute"                # flat rupee cap
+    PCT_SUM_INSURED = "pct_sum_insured"  # e.g. 1% of SI per day
+    PCT_CLAIM = "pct_claim"
+    NO_LIMIT = "no_limit"
+
+
+class Limit(BaseModel):
+    """A monetary cap, per-day or per-event."""
+
+    basis: LimitBasis
+    amount: Decimal | None = Field(None, ge=0, description="Rupees when basis is ABSOLUTE")
+    percent: Decimal | None = Field(None, ge=0, le=100, description="Percent when basis is PCT_*")
+    per: str = Field("day", description="day | event | policy_year | hospitalisation")
+
+    def resolve(
+        self, sum_insured: Decimal | None, claim_amount: Decimal | None = None
+    ) -> Decimal | None:
+        """Return the rupee cap, or None when uncapped or unresolvable.
+
+        ``sum_insured=None`` means the schedule that would state it was not
+        available. A percent-of-SI cap is then *unresolvable*, which is not the
+        same as a cap of zero — passing Decimal(0) here used to yield a room
+        entitlement of INR 0, deducting the entire room charge and scaling
+        every associated head to nothing. Returning None leaves the cap
+        unapplied, which the caller is expected to warn about.
+        """
+        if self.basis is LimitBasis.NO_LIMIT:
+            return None
+        if self.basis is LimitBasis.ABSOLUTE:
+            return self.amount
+        if self.basis is LimitBasis.PCT_SUM_INSURED and self.percent is not None:
+            if sum_insured is None:
+                return None
+            return (sum_insured * self.percent / Decimal(100)).quantize(Decimal("0.01"))
+        if self.basis is LimitBasis.PCT_CLAIM and self.percent is not None and claim_amount:
+            return (claim_amount * self.percent / Decimal(100)).quantize(Decimal("0.01"))
+        return None
+
+
+class RoomRentRule(BaseModel):
+    """Room rent entitlement, and what happens when it is breached.
+
+    The proportionate-deduction clause here is the single largest source of
+    disputed rupees in Indian health claims: exceed the room cap by one
+    category and the insurer scales down every associated charge, not just the
+    room charge. Whether that scaling is legitimate, and which heads it may be
+    applied to, is exactly what the ombudsman awards argue about.
+    """
+
+    normal_room: Sourced[Limit | None] = Field(..., description="Per-day cap on normal room")
+    icu: Sourced[Limit | None] = Field(..., description="Per-day cap on ICU/ITU")
+    room_category: Sourced[str | None] = Field(
+        ..., description="Entitled category as worded, e.g. Single Private AC Room"
+    )
+    proportionate_deduction_applies: Sourced[bool | None] = Field(
+        ..., description="Whether breaching the room cap scales other charges"
+    )
+    proportionate_deduction_excluded_heads: Sourced[list[str] | None] = Field(
+        ...,
+        description=(
+            "Heads the wording exempts from scaling, typically pharmacy, "
+            "consumables and implants. Getting this list right moves the "
+            "settled amount by tens of thousands of rupees."
+        ),
+    )
+
+
+class CoPay(BaseModel):
+    """Percentage of the admissible claim the insured bears."""
+
+    percent: Decimal = Field(..., ge=0, le=100)
+    applies_when: str = Field(
+        "always", description="always | age_above_N | zone_mismatch | voluntary"
+    )
+    age_threshold: int | None = None
+
+
+class WaitingPeriod(BaseModel):
+    """A time bar on cover."""
+
+    kind: str = Field(..., description="initial | specific_disease | ped | maternity")
+    months: int = Field(..., ge=0)
+    applies_to: list[str] = Field(
+        default_factory=list, description="Named conditions/procedures; empty means all"
+    )
+    exclusion_code: str | None = Field(
+        None, description="IRDAI standard code where applicable: Excl01, Excl02, Excl03"
+    )
+
+
+class SubLimit(BaseModel):
+    """A per-procedure or per-condition cap (cataract, hernia, maternity, ...)."""
+
+    name: str
+    limit: Limit
+    applies_to_codes: list[str] = Field(
+        default_factory=list, description="PMJAY HBP or CGHS procedure codes, when mappable"
+    )
+
+
+class Exclusion(BaseModel):
+    """One exclusion. Standard ones carry their IRDAI code."""
+
+    code: str | None = Field(None, description="Excl01..Excl18 for IRDAI standard exclusions")
+    title: str
+    text: str
+    is_standard: bool = False
+    permanent: bool = True
+
+
+class ClaimsProcedure(BaseModel):
+    """Deadlines the insured must meet. Breaching these is a common denial ground."""
+
+    cashless_preauth_hours: Sourced[int | None]
+    emergency_intimation_hours: Sourced[int | None]
+    planned_intimation_hours: Sourced[int | None]
+    document_submission_days: Sourced[int | None]
+
+
+class PolicySpec(BaseModel):
+    """A health policy, in the form the claims engine can execute."""
+
+    # ---- identity --------------------------------------------------------
+    insurer: str
+    product_name: str
+    uin: str | None = Field(None, description="IRDAI Unique Identification Number")
+    doc_id: str = Field(..., description="sha256 prefix of the source PDF")
+    source_kind: str = Field("cis", description="cis | wording | merged")
+    wording_version: str | None = None
+    extracted_at: date | None = None
+
+    # ---- financial core --------------------------------------------------
+    sum_insured: Sourced[Money | None]
+    cumulative_bonus_pct: Sourced[Decimal | None]
+    restoration_available: Sourced[bool | None]
+    deductible: Sourced[Money | None]
+    co_pay: Sourced[CoPay | None]
+
+    # ---- hospitalisation limits -----------------------------------------
+    room_rent: RoomRentRule
+    sub_limits: Sourced[list[SubLimit]]
+    pre_hospitalisation_days: Sourced[int | None]
+    post_hospitalisation_days: Sourced[int | None]
+    day_care_covered: Sourced[bool | None]
+    ayush_covered: Sourced[bool | None]
+    domiciliary_covered: Sourced[bool | None]
+
+    # ---- time bars and exclusions ---------------------------------------
+    waiting_periods: Sourced[list[WaitingPeriod]]
+    exclusions: Sourced[list[Exclusion]]
+
+    # ---- process ---------------------------------------------------------
+    claims_procedure: ClaimsProcedure
+    zone: Sourced[str | None] | None = Field(
+        None, description="Tier/zone affecting co-pay or package rates"
+    )
+
+    # ---- convenience -----------------------------------------------------
+    #: Fields a CIS or wording can state, because they are properties of the
+    #: product. These are what document understanding is scored on.
+    #: ClassVar, or pydantic treats them as model fields.
+    RULE_FIELDS: ClassVar[tuple[str, ...]] = (
+        "co_pay", "room_rent.normal_room", "room_rent.icu",
+        "room_rent.proportionate_deduction_applies",
+        "pre_hospitalisation_days", "post_hospitalisation_days",
+        "day_care_covered", "ayush_covered",
+    )
+
+    #: Fields only the policy schedule carries, because they are per-customer.
+    #: Scoring a CIS on these measures nothing about the extractor.
+    INSTANCE_FIELDS: ClassVar[tuple[str, ...]] = ("sum_insured", "deductible")
+
+    def _present(self, dotted: str) -> bool:
+        obj = self
+        for part in dotted.split("."):
+            obj = getattr(obj, part)
+        return obj is not None and not obj.is_missing
+
+    @property
+    def rule_completeness(self) -> float:
+        """Fraction of product-rule fields filled.
+
+        This is the honest extraction metric. Scoring a CIS-derived spec on
+        sum insured penalises it for not containing something it structurally
+        cannot contain.
+        """
+        return sum(self._present(f) for f in self.RULE_FIELDS) / len(self.RULE_FIELDS)
+
+    @property
+    def instance_completeness(self) -> float:
+        """Fraction of per-customer fields filled. Expected to be 0 from a CIS."""
+        return sum(self._present(f) for f in self.INSTANCE_FIELDS) / len(self.INSTANCE_FIELDS)
+
+    @property
+    def completeness(self) -> float:
+        """Fraction of all core fields filled, rules and instance together.
+
+        Kept because the claims engine needs both kinds to run: a spec with
+        perfect rules and no sum insured still cannot adjudicate. Use
+        ``rule_completeness`` to score an extractor, and this to judge whether
+        a spec is executable.
+        """
+        fields = (*self.RULE_FIELDS, *self.INSTANCE_FIELDS)
+        return sum(self._present(f) for f in fields) / len(fields)
+
+    @property
+    def is_executable(self) -> bool:
+        """Whether the claims engine can produce a meaningful number from this.
+
+        Without a sum insured there is no cap and every percent-of-SI limit is
+        unresolvable, so the engine warns and leaves those caps unapplied. The
+        figure it returns is then an upper bound, not a settlement.
+
+        This docstring used to claim the engine would "under-deduct", which was
+        wrong in the dangerous direction: the caller passed Decimal(0) for an
+        absent sum insured, a 1%-of-SI room cap resolved to INR 0, and the
+        engine deducted the entire room charge plus every associated head. See
+        ``test_pct_of_si_room_limit_is_skipped_when_sum_insured_is_unknown``.
+        """
+        return self._present("sum_insured")
+
+    def standard_exclusion_codes(self) -> set[str]:
+        return {e.code for e in self.exclusions.value if e.code}
