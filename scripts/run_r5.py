@@ -8,6 +8,7 @@ before running).
 
     python scripts/run_r5.py paraphrase     # ~2,400 calls, est. $10.3
     python scripts/run_r5.py guided         # ~400 calls,  est. $1.1
+    python scripts/run_r5.py control        # 150 calls,   est. ~$0.5 (post-hoc)
 """
 from __future__ import annotations
 
@@ -31,6 +32,13 @@ JOBS = {
     # Gemini ran at n = 200 in Phase 4; Claude's null rested on n = 115.
     "guided": ("run_contamination.py",
                ["--guided", "200", "--providers", "anthropic", "--budget", "1.5"]),
+    # Post-hoc drift control (design amendment, reports/R5_design.md §3):
+    # v0 "direct" again, because v1-v4 direct scored 51-60% against 2.0% for
+    # v0 in Phase 5.
+    "control": ("run_a1_scaled.py",
+                ["--claims", "150", "--repeats", "1", "--variants", "1",
+                 "--methods", "llm_direct", "--providers", "anthropic",
+                 "--workers", "8", "--budget", "1.0", "--yes"]),
 }
 
 

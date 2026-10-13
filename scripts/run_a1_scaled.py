@@ -277,6 +277,9 @@ def main() -> None:
     if offset:
         # Paraphrases v{offset}.. are a different experiment from v0..: own file.
         stem += f"_from-v{offset}"
+    if methods != METHODS:
+        # A subset of methods is a different experiment too.
+        stem += "_" + "-".join(m.removeprefix("llm_") for m in methods)
     out_path = OUT / f"{stem}.json"
     if out_path.exists() and not args.overwrite:
         print(f"\nREFUSING TO OVERWRITE {out_path.name}. "

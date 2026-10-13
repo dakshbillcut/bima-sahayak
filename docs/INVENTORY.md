@@ -101,6 +101,14 @@ column, not by hand.
 | ruff | 0.16.5 | >=0.7 | lint | no (dev) |
 | pytest-cov | 7.1.0 | >=5.0 | coverage plugin | no (dev) |
 
+### Vendored for R7 only (`vendor/r7`, gitignored, not in the conda env)
+
+`pip install --target vendor/r7 --no-deps`: rapidocr-onnxruntime 1.4.4,
+onnxruntime 1.20.1, pyclipper 1.3.0.post6, shapely 2.0.6. They are used only by
+`scripts/r7_synthetic_bill_reading.py`, which also imports pillow (listed
+below as never imported, which is no longer true). Reinstall with the same
+command; nothing in `src/` depends on them.
+
 ### Declared in `requirements.txt` but never imported
 
 python-dotenv 1.2.3, typer 0.27.2, rich 15.0.0, pyyaml 6.0.3, tenacity 9.1.4,

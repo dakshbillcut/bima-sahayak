@@ -42,3 +42,14 @@ bug 16 fix). ~400 calls, estimate ~$1.1.
 
 Run order: paraphrase study, then guided completion. If the ledger refuses a
 call, the run stops spending and the partial result is reported as partial.
+
+## 3. Amendment, 14 October (post-hoc, after v1–v4 "direct" results were seen)
+
+v1–v4 "direct" on Claude scored 51–60% exact, against 2.0% for v0 in Phase 5.
+A 50-point gap from rewording alone is far larger than anything Gemini
+showed, so before it is reported as prompt sensitivity, v0 "direct" is run
+again on the same 150 claims (`run_r5.py control`, 150 calls, ~$0.5, under
+the R5 cap). If v0 now scores near v1–v4, the Phase 5 2.0% is stale (model
+update or a since-fixed parsing problem) and the range is reported with the
+re-run v0, with both figures shown. If v0 still scores ~2%, the gap is a
+wording effect. This control was added after seeing results and is labelled so.

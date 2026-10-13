@@ -67,3 +67,7 @@ results/spend.jsonl.lock
 # somewhere to write.
 models/*
 !models/.gitkeep
+
+# Third-party packages installed for one research task (R7 OCR), kept out of
+# the shared environment and out of git; versions in docs/INVENTORY.md.
+/vendor/
