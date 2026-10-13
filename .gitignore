@@ -60,6 +60,10 @@ playwright-report/
 results/spend.jsonl
 results/spend.jsonl.lock
 
-# Offline demo models (scripts/build_demo_models.py): shipped as release
-# assets with hashes in models/MANIFEST.json, never committed.
-/models/
+# --- trained model artefacts ------------------------------------------------
+# Built by scripts/build_demo_models.py (Track B); shipped as release assets or
+# inside the demo zip, with hashes in models/MANIFEST.json. Never committed.
+# .gitkeep is kept so the directory survives a clone and fetch_models.py has
+# somewhere to write.
+models/*
+!models/.gitkeep
