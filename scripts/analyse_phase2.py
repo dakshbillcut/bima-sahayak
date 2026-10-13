@@ -24,6 +24,7 @@ from "there is no effect", and the MDE column is what distinguishes them.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -49,8 +50,13 @@ from bima.eval.stats import (  # noqa: E402
 )
 from bima.runprov import write_json  # noqa: E402
 
-RUNS = ROOT / "runs"
-OUT_JSON = ROOT / "results" / "paper_tables.json"
+#: runs/ and data/processed/ are gitignored, so a second worktree has neither;
+#: BIMA_DATA_ROOT points at the checkout that does. Output stays in this one.
+DATA_ROOT = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
+RUNS = DATA_ROOT / "runs"
+#: Its own file, never paper_tables.json: writing the merged file wholesale
+#: was half of silent bug 21. merge_paper_tables.py reads this file.
+OUT_JSON = ROOT / "results" / "phase2_tables.json"
 SEED = 20260924
 A3_LABELS = ["ENTAILED", "CONTRADICTED", "NOT_MENTIONED"]
 
@@ -361,7 +367,7 @@ def analyse_b2() -> dict:
 # =========================================================== A3
 def analyse_a3() -> dict:
     test = [json.loads(line) for line in
-            (ROOT / "data/processed/a3_entailment/test.jsonl").open(encoding="utf-8")]
+            (DATA_ROOT / "data/processed/a3_entailment/test.jsonl").open(encoding="utf-8")]
     award_of = {r["example_id"]: r["award_id"] for r in test}
 
     runs = defaultdict(list)

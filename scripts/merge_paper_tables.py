@@ -9,6 +9,7 @@ a reader should be able to see that A1's 12-claim exact rate was 75% and its
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -18,35 +19,38 @@ sys.path.insert(0, str(ROOT / "src"))
 from bima.runprov import write_json  # noqa: E402
 
 RESULTS = ROOT / "results"
-RUNS = ROOT / "runs"
+#: runs/ is gitignored, so a second worktree has none; BIMA_DATA_ROOT points
+#: at the checkout that does.
+RUNS = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "runs"
 OUT = RESULTS / "paper_tables.json"
+#: Written by scripts/analyse_phase2.py. Silent bug 21: this script used to
+#: read Phase 2's tables out of its own previous output, so a second run found
+#: them already moved and wrote both Phase 2 blocks as {}. It now reads only
+#: inputs it never writes, so running it any number of times gives one answer.
+PHASE2 = "phase2_tables.json"
 
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def main() -> None:
-    tables = load(OUT) or {}
-    # Phase 2's tables stay, relabelled as the underpowered originals.
-    superseded = {}
-    for key in ("A1", "B4"):
-        if key in tables:
-            superseded[key] = tables.pop(key)
-
+def build(results: Path = RESULTS, runs: Path = RUNS) -> dict:
+    """Every table the paper is regenerated from, from inputs only."""
+    tables = load(results / PHASE2) or {}
+    tables.pop("_provenance", None)
     merged: dict = {
-        "phase2_underpowered": superseded,
-        "phase2_current": {k: v for k, v in tables.items()
-                           if k in ("B2", "A3", "B1")},
+        # Phase 2's A1 and B4 tables stay, relabelled as underpowered originals.
+        "phase2_underpowered": {k: tables[k] for k in ("A1", "B4") if k in tables},
+        "phase2_current": {k: tables[k] for k in ("B2", "A3", "B1") if k in tables},
     }
 
-    a1_variation = load(RUNS / "a1_scaled" / "n150_r1_v5_google.json")
-    b4 = load(RUNS / "b4_scaled" / "results.json")
-    gate = load(RESULTS / "gate_study.json")
-    contamination = load(RESULTS / "contamination.json")
-    exchangeability = load(RESULTS / "exchangeability.json")
-    dispute = load(RESULTS / "dispute_signals.json")
-    audit = load(RESULTS / "phase1_audit.json")
+    a1_variation = load(runs / "a1_scaled" / "n150_r1_v5_google.json")
+    b4 = load(runs / "b4_scaled" / "results.json")
+    gate = load(results / "gate_study.json")
+    contamination = load(results / "contamination.json")
+    exchangeability = load(results / "exchangeability.json")
+    dispute = load(results / "dispute_signals.json")
+    audit = load(results / "phase1_audit.json")
 
     # The 150-claim A1 run's results file was destroyed by the variation study
     # (silent bug 15). Its figures are transcribed from the preserved console
@@ -149,7 +153,7 @@ def main() -> None:
     # Phase 7's table comes from `scripts/analyse_a3_life.py`, which runs the
     # paired tests. Re-deriving it here from the run files would mean two
     # places computing the same figures, and they would drift.
-    life = load(RESULTS / "a3_life.json")
+    life = load(results / "a3_life.json")
     if life:
         merged["A3_life"] = {k: v for k, v in life.items()
                              if k != "_provenance"}
@@ -165,6 +169,24 @@ def main() -> None:
                      "A3": "award", "B1": "source_doc (4 only - unusable)"},
     }
 
+    soundness = load(results / "gate_soundness.json")
+    if soundness:
+        merged["gate_soundness"] = {k: v for k, v in soundness.items()
+                                    if k != "_provenance"}
+    leakage = load(results / "a3_leakage_audit.json")
+    if leakage:
+        merged["A3_leakage_audit"] = {k: v for k, v in leakage.items()
+                                      if k != "_provenance"}
+        if "A3" in merged["phase2_current"]:
+            merged["phase2_current"]["A3"]["caveat"] = (
+                "212 of the 353 test examples have a premise that is also in "
+                "train (a casing-variant duplicate of MediClaim-Book14); see "
+                "A3_leakage_audit for every arm re-scored on the clean 141")
+    return merged
+
+
+def main() -> None:
+    merged = build()
     write_json(OUT, merged, script=__file__, seed=None, inputs=[])
     print(f"-> {OUT}")
     for key in merged:
