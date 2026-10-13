@@ -1,0 +1,49 @@
+"""R5: the Claude prompt-paraphrase study and Claude guided completion at n = 200.
+
+Both runners are the published ones, unchanged except that every LLM call
+goes through the spend ledger under task ``R5`` (cap $14): the ledgered client
+is installed before either runner is imported, so a call that would cross the
+cap is refused before it is sent. Design: ``reports/R5_design.md`` (committed
+before running).
+
+    python scripts/run_r5.py paraphrase     # ~2,400 calls, est. $10.3
+    python scripts/run_r5.py guided         # ~400 calls,  est. $1.1
+"""
+from __future__ import annotations
+
+import os
+import runpy
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import bima.models.llm as llm  # noqa: E402
+from bima.llm.ledgered import ledgered_client  # noqa: E402
+
+JOBS = {
+    # v1-v4 only: v0 (the original prompt) ran on Claude at n = 150 in Phase 5.
+    "paraphrase": ("run_a1_scaled.py",
+                   ["--claims", "150", "--repeats", "1", "--variants", "4",
+                    "--variant-offset", "1", "--providers", "anthropic",
+                    "--workers", "8", "--budget", "12.5", "--yes"]),
+    # Gemini ran at n = 200 in Phase 4; Claude's null rested on n = 115.
+    "guided": ("run_contamination.py",
+               ["--guided", "200", "--providers", "anthropic", "--budget", "1.5"]),
+}
+
+
+def main() -> None:
+    job = sys.argv[1] if len(sys.argv) > 1 else ""
+    if job not in JOBS:
+        sys.exit(f"usage: run_r5.py {{{'|'.join(JOBS)}}}")
+    script, argv = JOBS[job]
+    os.environ["BIMA_LEDGER_PURPOSE"] = f"R5 {job}"
+    llm.LlmClient = ledgered_client("R5", track="B")
+    sys.argv = [script, *argv]
+    runpy.run_path(str(ROOT / "scripts" / script), run_name="__main__")
+
+
+if __name__ == "__main__":
+    main()

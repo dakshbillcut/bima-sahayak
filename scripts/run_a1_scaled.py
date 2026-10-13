@@ -76,6 +76,8 @@ def main() -> None:
     ap.add_argument("--repeats", type=int, default=2)
     ap.add_argument("--variants", type=int, default=1,
                     help=f"prompt paraphrases per method, max {N_VARIANTS}")
+    ap.add_argument("--variant-offset", type=int, default=0,
+                    help="first paraphrase to run (R5 runs v1-v4: v0 ran already)")
     ap.add_argument("--methods", default=",".join(METHODS))
     ap.add_argument("--providers", default="anthropic,google")
     ap.add_argument("--workers", type=int, default=8)
@@ -87,7 +89,8 @@ def main() -> None:
     args = ap.parse_args()
 
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
-    variants = max(1, min(args.variants, N_VARIANTS))
+    offset = max(0, min(args.variant_offset, N_VARIANTS - 1))
+    variants = max(1, min(args.variants, N_VARIANTS - offset))
     wanted = {p.strip() for p in args.providers.split(",") if p.strip()}
     targets = {k: v for k, v in resolve_provider_models().items() if k in wanted}
 
@@ -141,7 +144,7 @@ def main() -> None:
     for provider, model_id in targets.items():
         with LlmClient(model=model_id) as client:
             for method in methods:
-                for variant in range(variants):
+                for variant in range(offset, offset + variants):
                     tasks = [(spec, claim, truth)
                              for _ in range(args.repeats)
                              for spec, claim, truth in cases]
@@ -171,7 +174,7 @@ def main() -> None:
                             latency=elapsed * 1000 / max(len(prompts), 1),
                             raw=response.text))
 
-                    label = (f"{method}@{provider}" if variants == 1
+                    label = (f"{method}@{provider}" if variants == 1 and offset == 0
                              else f"{method}@{provider}#v{variant}")
                     all_results[label] = rows
                     s = summarise(label, rows)
@@ -209,7 +212,7 @@ def main() -> None:
               f"{s.parse_failure_rate:>8.0%}")
 
     # ---- the prompt-variation study --------------------------------------
-    if variants > 1:
+    if variants > 1 or offset:
         print(f"\n{'method@provider':<28} {'median':>8} {'min':>8} {'max':>8} "
               f"{'range':>8}")
         print("-" * 64)
@@ -269,7 +272,8 @@ def main() -> None:
     # results.json, and a follow-up variation study silently destroyed the
     # 150-claim two-provider run it was meant to complement.
     OUT.mkdir(parents=True, exist_ok=True)
-    stem = (f"n{args.claims}_r{args.repeats}_v{variants}_"
+    stem = (f"n{args.claims}_r{args.repeats}_v{variants}"
+            + (f"from{offset}" if offset else "") + "_"
             + "-".join(sorted(targets)))
     out_path = OUT / f"{stem}.json"
     if out_path.exists() and not args.overwrite:
