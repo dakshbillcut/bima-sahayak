@@ -42,9 +42,23 @@ mislead, e.g. motor add-ons and life contracts filed as health):
 | Life contracts (3 ABSLI files labelled "Aditya Birla Health"; 1 of them unclear) | 2 |
 | Unclear: customs duty, surety bond, parametric, one-page stubs, and a few short covers with too little health vocabulary | 22 |
 
-Known misclassification seen while reviewing: the Hindi "Activ One VIP" product
-information sheet is an indemnity policy but was classified fixed-benefit
-(it mentions cash benefits as add-ons). Classification was not tuned further.
+Known misclassifications, found by reviewing names after the run
+(classification was not tuned further):
+
+- **Rejected but should be parsed:** the Hindi "Activ One VIP" product
+  information sheet is an indemnity policy but was classified fixed-benefit (it
+  mentions cash benefits as add-ons).
+- **Parsed but are not in-patient indemnity products** (10 of the 133): travel
+  — `star_health__Group-Domestic-Travel-Insurance-CIS…`,
+  `care_health__…student-explore…` (2); personal accident —
+  `niva_bupa__…standard-pa-Saral-Suraksh…`,
+  `star_health__CIS-Accident-Trauma-Care…`; outpatient-only (the in-patient
+  claim basket does not apply) — `care_health__…care-opd…`,
+  `star_health__CIS-Star-Out-Patient-Care…`, `star_health__Star-Group-OPD-Care…`
+  (CIS and wording); surrogacy / oocyte donor cover —
+  `care_health__…surrogacy-and-o…`. V1's coverage score should exclude these.
+  (`star_health__CIS-FHO-Accident-Care…` is a combined CIS whose Family Health
+  Optima section is in-patient indemnity, and is correctly parsed.)
 
 By insurer (parsed, of which informative): Star Health 41 (37), Care Health 40
 (27), Niva Bupa 32 (29), Aditya Birla Health 15 (9), Oriental 4 (4), Manipal
@@ -136,6 +150,8 @@ it is quoted again.
 - Load every spec in `data/policy_specs/wordings/` with
   `PolicySpec.model_validate_json`. The ledger maps each to its PDF, insurer,
   URL, UIN (125 of 133) and the engine-relevant fields found.
+- **Exclude the 10 non-in-patient products listed under Counts** from the
+  coverage score and ranking.
 - **Coverage score:** all 133 execute, but 26 contribute nothing beyond the
   assumed sum insured. A score on those measures the engine's defaults, not the
   policy; consider reporting "not enough terms read" below a threshold of
