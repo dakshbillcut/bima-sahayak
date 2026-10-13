@@ -1,0 +1,413 @@
+{
+ "insurer": "star_health",
+ "product_name": "Policy-Wordings-Star-Net-Plus-1c55f132fa",
+ "uin": "SHAHLGP21267V022021",
+ "doc_id": "a8c45d23cf55f1c0",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "a8c45d23cf55f1c0",
+     "page": 4,
+     "clause_id": "room_rent",
+     "quote": "insured in aggregate mentioned in the schedule hereto. 1. Room, Boarding Expenses as provided by the Hospital / Nursing Home at 2% of the sum insured. 2. Nursing expenses. 3. Surgeon, Anaesthetist, Medical",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "a8c45d23cf55f1c0",
+     "page": 3,
+     "clause_id": "proportionate_deduction",
+     "quote": "whilst undergoing treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do no",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 5,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ue Identification No.: SHAHLGP21267V022021 5 6. Relevant Pre-Hospitalization medical expenses incurred for a period not exceeding 30 days prior to the date of Hospitalisation, on the disease/illne",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 5,
+    "clause_id": "ayush",
+    "quote": "ant for haematological conditions 9. AYUSH: In patient Hospitalizations Expenses incurred for treatment of diseases / illness / accidental injuries by system of medicines other than allopathic is payable up to 25% of sum insured. Where packa",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases - Code Excl 01: A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 6,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period – Code Excl 02: A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl 01: A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insur",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02: A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 A. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered B. This exclusion shall not, h",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl 04 a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded 5.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl 05: Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl 06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions; A. Surgery to be conducted is upon the advice of the Doctor B. The surgery/Procedure conducted should be supported by clinica",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl 07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Cosmetic or plastic Surgery – Code Excl 08: Expenses for cosmetic or plastic surgery or any",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl 08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl 09: Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racin",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl 14 11. Refractive Error – Code Excl 15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. 12. Maternity – Code Excl 18: a. Medical treatment expenses traceable to childbi",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl 15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. 12. Maternity – Code Excl 18: a. Medical treatment expenses traceable to childbirth (including complicated deliveries",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl 18: a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accide",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Excl 01: A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insur",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 6,
+    "clause_id": "Excl02",
+    "quote": "Excl 02: A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 A. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered B. This exclusion shall not, h",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl04",
+    "quote": "Excl 04 a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded 5.",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl05",
+    "quote": "Excl 05: Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl06",
+    "quote": "Excl 06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions; A. Surgery to be conducted is upon the advice of the Doctor B. The surgery/Procedure conducted should be supported by clinica",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl07",
+    "quote": "Excl 07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Cosmetic or plastic Surgery – Code Excl 08: Expenses for cosmetic or plastic surgery or any",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl08",
+    "quote": "Excl 08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 7,
+    "clause_id": "Excl09",
+    "quote": "Excl 09: Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racin",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 8,
+    "clause_id": "Excl14",
+    "quote": "Excl 14 11. Refractive Error – Code Excl 15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. 12. Maternity – Code Excl 18: a. Medical treatment expenses traceable to childbi",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 8,
+    "clause_id": "Excl15",
+    "quote": "Excl 15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. 12. Maternity – Code Excl 18: a. Medical treatment expenses traceable to childbirth (including complicated deliveries",
+    "bbox": null
+   },
+   {
+    "doc_id": "a8c45d23cf55f1c0",
+    "page": 8,
+    "clause_id": "Excl18",
+    "quote": "Excl 18: a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accide",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

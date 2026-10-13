@@ -255,7 +255,9 @@ def waiting_periods(doc: Document) -> list[tuple[WaitingPeriod, Hit]]:
     if found:
         m, page, quote = found
         days = int(m.group(1))
-        if 15 <= days <= 120:
+        # The engine counts waiting periods in whole months; a 15-day wait
+        # cannot be stated without overstating it.
+        if 15 <= days <= 120 and days % 30 == 0:
             out.append((WaitingPeriod(kind="initial", months=max(round(days / 30), 1),
                                       exclusion_code="Excl03"), Hit(days, page, quote)))
     found = doc.search(MATERNITY_WAIT)
@@ -286,13 +288,30 @@ ICU_PCT = re.compile(
 ICU_ABS = re.compile(rf"(?is)(?:\bICU\b|intensive\s+care).{{0,120}}?{_NUM}\s*(?:/-)?\s*per\s+day")
 
 
-def room_limits(doc: Document) -> tuple[Hit | None, Hit | None, Hit | None]:
+#: "2% of the sum insured subject to a maximum of Rs 5,000 per day": the
+#: engine's Limit holds one basis, so such a cap cannot be stated faithfully.
+RUPEE_MAXIMUM = re.compile(
+    r"(?i)^.{0,60}?(?:subject\s+to\s+(?:a\s+)?)?max(?:imum)?\.?\s+(?:of\s+|up\s*to\s+)?"
+    r"(?:Rs\.?|INR|₹)")
+
+
+def room_limits(doc: Document, notes: list[str] | None = None
+                ) -> tuple[Hit | None, Hit | None, Hit | None]:
     """(normal room Limit, ICU Limit, room category text)."""
+    notes = notes if notes is not None else []
     normal = icu = category = None
     pct = doc.search(ROOM_PCT, window=60)
     absolute = doc.search(ROOM_ABS, window=60)
     no_cap = doc.search(ROOM_NO_CAP, window=60)
     candidates = []
+    if pct and RUPEE_MAXIMUM.search(doc.context(pct[0], 0, 80)[len(pct[0].group(0)):]):
+        notes.append("room cap is a % of sum insured with a rupee maximum; "
+                     "not representable as one limit")
+        # The rupee maximum in the same clause is half of the rule, not a cap
+        # on its own.
+        if absolute and absolute[0].start() <= pct[0].end() + 120:
+            absolute = None
+        pct = None
     if pct and 0 < Decimal(pct[0].group(1)) <= 5:
         candidates.append((pct[0].start(), Hit(
             Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=Decimal(pct[0].group(1)), per="day"),
@@ -314,6 +333,10 @@ def room_limits(doc: Document) -> tuple[Hit | None, Hit | None, Hit | None]:
     if cat:
         category = Hit(_clean(cat[0].group(1), 60), cat[1], cat[2])
     ipct = doc.search(ICU_PCT, window=60)
+    if ipct and RUPEE_MAXIMUM.search(doc.context(ipct[0], 0, 80)[len(ipct[0].group(0)):]):
+        notes.append("ICU cap is a % of sum insured with a rupee maximum; "
+                     "not representable as one limit")
+        return normal, None, category
     if ipct and 0 < Decimal(ipct[0].group(1)) <= 10:
         icu = Hit(Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=Decimal(ipct[0].group(1)),
                         per="day"), ipct[1], ipct[2])
@@ -338,7 +361,13 @@ NETWORK_CONDITION = re.compile(
     r"(?i)preferred\s+provider|non[\s-]*network|outside\s+(?:the\s+)?network"
     r"|network\s+(?:hospital|provider)s?\b.{0,40}?(?:not|other\s+than)")
 ZONE = re.compile(r"(?i)\bzone\b")
-OPTIONAL = re.compile(r"(?i)\b(?:optional|opt(?:ed)?\s+(?:for|in)|voluntary|if\s+chosen|at\s+the\s+option)")
+OPTIONAL = re.compile(
+    r"(?i)\b(?:optional|opt(?:ed)?\s+(?:for|in)|voluntary|if\s+chosen|at\s+the\s+option"
+    r"|options?\b|discount)")
+#: A co-pay that applies only in some circumstance the engine cannot see.
+CO_PAY_CONDITION = re.compile(
+    r"(?i)instead\s+of\s+cashless|reimbursement|consultation|\bif\b|\bwhere\b|in\s+case"
+    r"|\bopted\b|\bselect")
 
 
 def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
@@ -371,6 +400,11 @@ def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
     if age and 40 <= int(age.group(1)) <= 80:
         return Hit(CoPay(percent=percent, applies_when=f"age_above_{age.group(1)}",
                          age_threshold=int(age.group(1))), page, quote), None
+    # Only the clause itself decides: the sentence holding the percentage.
+    clause = doc.context(m, 120, 120)
+    if CO_PAY_CONDITION.search(clause):
+        return None, ("co-payment applies only in a stated circumstance "
+                      f"(not representable): {_clean(clause, 120)!r}")
     return Hit(CoPay(percent=percent, applies_when="always"), page, quote), None
 
 
@@ -425,22 +459,73 @@ def proportionate(doc: Document) -> tuple[Hit | None, Hit | None]:
     return applies, Hit(heads, page, _clean(tail))
 
 
-PRE_HOSP = re.compile(
-    r"(?is)pre[\s-]*hospitali[sz]ation(?:(?!post[\s-]*hospitali).){0,160}?(\d{2,3})\s*days")
-POST_HOSP = re.compile(
-    r"(?is)post[\s-]*hospitali[sz]ation(?:(?!pre[\s-]*hospitali).){0,160}?(\d{2,3})\s*days")
+#: Anchors only: _days scans every number after the anchor and judges each by
+#: the direction words that follow it ("before"/"after") and by deadline words.
+PRE_HOSP = re.compile(r"(?i)pre[\s-]*hospitali[sz]ation")
+POST_HOSP = re.compile(r"(?i)post[\s-]*hospitali[sz]ation")
 BONUS = re.compile(r"(?is)(?:cumulative|no[\s-]*claim)\s+bonus.{0,200}?(\d{1,3})\s*%")
 DAY_CARE = re.compile(r"(?is)day\s*care\s+(?:procedures?|treatments?).{0,120}?(?:covered|payable|indemnif|shall\s+pay)")
 AYUSH = re.compile(r"(?is)\bAYUSH\b.{0,160}?(?:covered|payable|indemnif|shall\s+pay|up\s*to)")
 RESTORE = re.compile(r"(?is)(?:restor(?:ation|e)|recharge|refill|reinstatement)\s+(?:of\s+)?(?:the\s+)?sum\s+insured")
 
 
-def _days(doc: Document, pattern: re.Pattern[str], lo: int, hi: int) -> Hit | None:
-    found = doc.search(pattern, window=60)
-    if not found:
-        return None
-    days = int(found[0].group(1))
-    return Hit(days, found[1], found[2]) if lo <= days <= hi else None
+#: Claim-submission deadlines share the vocabulary ("reimbursement of post
+#: hospitalisation within 15 days of discharge"); they are not cover periods.
+DEADLINE = re.compile(r"(?i)reimburs|submi|notif|intimat|\bwithin\b")
+
+
+DAYS = re.compile(r"(?i)(\d{2,3})\s*days")
+_BEFORE_WORDS = r"(?:before|prior|preceding)"
+_AFTER_WORDS = r"(?:after|following|discharge)"
+#: Direction words immediately after the number ("30 days immediately before")
+#: or shortly before it ("treatment prior to admission of 30 days").
+DIRECTION = {
+    "pre": (re.compile(rf"(?i)^\s*(?:days?\s+)?(?:immediately\s+)?{_BEFORE_WORDS}"),
+            re.compile(rf"(?i){_BEFORE_WORDS}[^.]{{0,40}}$")),
+    "post": (re.compile(rf"(?i)^\s*(?:days?\s+)?(?:immediately\s+)?(?:{_AFTER_WORDS}|from\s+the\s+date\s+of\s+discharge)"),
+             re.compile(rf"(?i){_AFTER_WORDS}[^.]{{0,40}}$")),
+}
+
+
+def _days(doc: Document, which: str, lo: int, hi: int) -> Hit | None:
+    """First cover period after a pre- or post-hospitalisation anchor.
+
+    Scans every number after the anchor. A number is rejected when it is a
+    claim-submission deadline, or when the direction words around it belong
+    to the other period; once the other period's anchor has appeared, a number
+    is accepted only with its own direction stated.
+    """
+    own_after, own_before = DIRECTION[which]
+    other = "post" if which == "pre" else "pre"
+    wrong_after, wrong_before = DIRECTION[other]
+    anchor_pat = PRE_HOSP if which == "pre" else POST_HOSP
+    other_pat = POST_HOSP if which == "pre" else PRE_HOSP
+    full = doc.full
+    for anchor in anchor_pat.finditer(full):
+        lo_page, hi_page = doc.page_span(anchor.start())
+        start = anchor.start()
+        span = full[start: min(start + 240, hi_page)]
+        for d in DAYS.finditer(span):
+            prefix, suffix = span[: d.start()], span[d.end(1):]
+            if DEADLINE.search(prefix[-60:]):
+                continue
+            # The words right after the number are the strongest evidence of
+            # its direction; words before it are weaker and only count when
+            # the words after say nothing.
+            if wrong_after.search(suffix):
+                continue
+            if not own_after.search(suffix):
+                if wrong_before.search(prefix[-50:]):
+                    continue
+                stated = own_before.search(prefix[-50:])
+                if other_pat.search(prefix[len(anchor.group(0)):]) and not stated:
+                    continue
+            days = int(d.group(1))
+            if lo <= days <= hi:
+                q_lo = max(start - 60, lo_page)
+                return Hit(days, doc.page_of(start),
+                           _clean(full[q_lo: min(start + d.end() + 60, hi_page)]))
+    return None
 
 
 #: Procedure sub-limits that are written per procedure: "Cataract ... Rs 40,000
@@ -466,6 +551,9 @@ def sub_limits(doc: Document) -> list[tuple[SubLimit, Hit]]:
         # amount cannot be attributed to this procedure.
         if sum(n in m.group(0).lower() for n in SUB_LIMIT_PROCEDURES) > 1 or len(
                 re.findall(r"(?i)\bup\s*to\s+rs", m.group(0))) > 1:
+            continue
+        if re.search(r"(?i)\bcategory\b|\bplan\b|\bSI\s*\d|up\s*to\s+SI\b|sum\s+insured\s+"
+                     r"(?:of|up\s*to)\s+(?:Rs|\d)", doc.context(m, 0, 80)):
             continue
         others = [n for n in ("hernia", "hysterectomy", "prostat", "stone", "cataract",
                               "piles", "gall") if n not in name and n in m.group(0).lower()]
@@ -554,17 +642,20 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
     found = result.fields_found
     notes = result.notes
 
-    normal, icu, category = room_limits(doc)
+    normal, icu, category = room_limits(doc, notes)
     applies, exempt = proportionate(doc)
     cp, cp_note = co_pay(doc)
     ded, ded_note = deductible(doc)
     waits = waiting_periods(doc)
     subs = sub_limits(doc)
     excl = exclusions(doc)
-    pre = _days(doc, PRE_HOSP, 15, 180)
-    post = _days(doc, POST_HOSP, 15, 365)
+    pre = _days(doc, "pre", 15, 180)
+    post = _days(doc, "post", 15, 365)
     bonus = next((b for b in doc.search_all(BONUS, window=60)
-                  if not re.search(r"(?i)accidental\s+death|disablement", b[2])), None)
+                  if not re.search(r"(?i)accidental\s+death|disablement", b[2])
+                  and not re.search(r"(?i)(?:not\s+exceed|maximum|max\.?|up\s*to|upto|"
+                                    r"ceiling|limited\s+to)\s*(?:of\s+)?$",
+                                    b[0].group(0)[: -len(b[0].group(1)) - 1])), None)
     for note in (cp_note, ded_note):
         if note:
             notes.append(note)

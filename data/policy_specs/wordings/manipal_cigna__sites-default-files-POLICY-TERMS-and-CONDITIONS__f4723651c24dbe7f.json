@@ -1,0 +1,236 @@
+{
+ "insurer": "manipal_cigna",
+ "product_name": "sites-default-files-POLICY-TERMS-and-CONDITIONS",
+ "uin": null,
+ "doc_id": "f4723651c24dbe7f",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": "y a Specialist) Available once during the Policy Year III.2 Cumulative Bonus (for a Claim Free Policy) 5% Increase in Sum Insured, maximum upto 50% 10% Increase in",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "restoration",
+    "quote": "Sum Insured once in a Policy Year II.8 Restoration of Sum Insured (when opted Sum Insured is insufficie",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Shared Room",
+   "evidence": [
+    {
+     "doc_id": "f4723651c24dbe7f",
+     "page": 2,
+     "clause_id": "room_category",
+     "quote": "ach cover Inpatient Hospitalisation (When you are hospitalized) Covered upto Shared Room Covered upto Single Private Room Covered upto Single Private Room Covered u",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ingle Private Room Covered upto Single Private Room II.1 Pre-hospitalization Medical Expenses Covered up to 60 days before date of hospitalisation II.2 Post - hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 180,
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "s Covered up to 60 days before date of hospitalisation II.2 Post - hospitalization Medical Expenses Covered up to 180 days post discharge from hospital II.3 Medical Expenses Covere",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "90 days post discharge from hospital Day Care Treatment Covered up to the limit of Sum Insured opted II",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "maternity",
+    "months": 48,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "Excl18",
+    "quote": "Maternity Expenses Not Available Covered upto ` 15,000 for normal delivery and ` 25,000 for C- Section per event, after a Waiting Period of 48 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

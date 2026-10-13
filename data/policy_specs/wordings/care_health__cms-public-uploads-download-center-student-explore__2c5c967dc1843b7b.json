@@ -1,0 +1,373 @@
+{
+ "insurer": "care_health",
+ "product_name": "cms-public-uploads-download-center-student-explore-health-unlimited-policy-terms",
+ "uin": "CHITIOP24111V012324",
+ "doc_id": "2c5c967dc1843b7b",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "2c5c967dc1843b7b",
+     "page": 7,
+     "clause_id": "room_category",
+     "quote": "he Policy Period End Date as specified in the Policy Schedule; 48. Single Private Room means an air conditioned room in a Hospital where a single patient along with t",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 9,
+    "clause_id": "day_care",
+    "quote": "· Kidney dialysis (ii) Benefit: Day Care Treatment: The Company will indemnify the Insured Person for Medical Expense",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions. 4.1 Standard Exclusions: 26. Internat",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or p",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) 8. Excluded Providers: (Code- Excl11) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. Expenses incu",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. Expenses incurred towards treatment in any hospital or b",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) Note: Refer Annexure – II of the Policy Terms & Conditions for list of excluded hospitals. 1) Surgery to be conducted is upon the advice of the Doctor iii. Severe Sleep Apnea 3) The member has to be 18 ye",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 5. Cosmetic or plastic Surgery: (Code- Excl08) a) Expenses related to any",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: ii. Any services for people who are terminally ill to address physical, social, emotio",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl06) Expenses related to the surgical treatment of obesity that does not fulfill all the below conditions: Student Explore Health Unlimited - CHITIOP24111V012324",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) 7. Charges incurred in connection with ear examinations,dentures, artificial teeth and all other similar external appliances and / or devices whether for diagnosis or treatment. 10. Dietary supplements and sub",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) We define vegetative state as a condition of profound non-responsiveness with no sign of B) Permanent Exclusions Any Claim in respect of any Insured Person for, arising out of or directly or indirectly due to an",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) a. traveling against the advice of a Medical Practitioner; or (iii) Gestational Surrogacy 2. The Company shall not admit any Claim in respect of an Insured Person which involves treatment/consulta",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) 4.2 Specific Exclusions d. travelling for the purpose of obtaining medical treatment; or 5. Any dental treatment or surgery unless necessitated due to an Injury. 6. Treatment taken from anyone who is not a Me",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 30,
+    "clause_id": "Excl04",
+    "quote": "Excl04) Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions. 4.1 Standard Exclusions: 26. Internat",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl10",
+    "quote": "Excl10) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or p",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl13",
+    "quote": "Excl13) 8. Excluded Providers: (Code- Excl11) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. Expenses incu",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl11",
+    "quote": "Excl11) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. Expenses incurred towards treatment in any hospital or b",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl09",
+    "quote": "Excl09) Note: Refer Annexure – II of the Policy Terms & Conditions for list of excluded hospitals. 1) Surgery to be conducted is upon the advice of the Doctor iii. Severe Sleep Apnea 3) The member has to be 18 ye",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl07",
+    "quote": "Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 5. Cosmetic or plastic Surgery: (Code- Excl08) a) Expenses related to any",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl08",
+    "quote": "Excl08) a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: ii. Any services for people who are terminally ill to address physical, social, emotio",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl05",
+    "quote": "Excl05) i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 31,
+    "clause_id": "Excl06",
+    "quote": "Excl06) Expenses related to the surgical treatment of obesity that does not fulfill all the below conditions: Student Explore Health Unlimited - CHITIOP24111V012324",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 32,
+    "clause_id": "Excl16",
+    "quote": "Excl16) 7. Charges incurred in connection with ear examinations,dentures, artificial teeth and all other similar external appliances and / or devices whether for diagnosis or treatment. 10. Dietary supplements and sub",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 32,
+    "clause_id": "Excl14",
+    "quote": "Excl14) We define vegetative state as a condition of profound non-responsiveness with no sign of B) Permanent Exclusions Any Claim in respect of any Insured Person for, arising out of or directly or indirectly due to an",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 32,
+    "clause_id": "Excl15",
+    "quote": "Excl15) a. traveling against the advice of a Medical Practitioner; or (iii) Gestational Surrogacy 2. The Company shall not admit any Claim in respect of an Insured Person which involves treatment/consulta",
+    "bbox": null
+   },
+   {
+    "doc_id": "2c5c967dc1843b7b",
+    "page": 32,
+    "clause_id": "Excl17",
+    "quote": "Excl17) 4.2 Specific Exclusions d. travelling for the purpose of obtaining medical treatment; or 5. Any dental treatment or surgery unless necessitated due to an Injury. 6. Treatment taken from anyone who is not a Me",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

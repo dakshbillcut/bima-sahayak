@@ -1,0 +1,247 @@
+{
+ "insurer": "care_health",
+ "product_name": "cms-public-uploads-download-center-ultimate-care-customer-information-sheet",
+ "uin": "CHIHLIP26058V022526",
+ "doc_id": "b6d9630a263af9f1",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": "50",
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": "an emergency situation covered up to Sum Insured. 3. Cumulative Bonus 50% of base Sum Insured per year irrespective of claim, m",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 're any benefits are payable by the Company and is on aggregate basis for all claims in a policy year 3.2.2 8 29. Co-Paym'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "absolute",
+    "amount": "3000",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "b6d9630a263af9f1",
+     "page": 8,
+     "clause_id": "room_rent",
+     "quote": "on reimbursement basis instead of cashless. 3.2.2 3 24. Room Rent Modification:Room Rent / Room Category limit gets modified to General Ward max. up to Rs. 3000 per day/ General ward/ Twin Sharing Room / Single Private Roo",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "absolute",
+    "amount": "3000",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "b6d9630a263af9f1",
+     "page": 19,
+     "clause_id": "icu",
+     "quote": "costs(Expenses exceeding the following Sub-limits): Room/ICU charges : No limit ICU: No limit (Option to modify the room category as General Ward max. up to Rs. 3000 per day/ General ward/Twin Sharing Room /Single Private Room",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": "General Ward",
+   "evidence": [
+    {
+     "doc_id": "b6d9630a263af9f1",
+     "page": 8,
+     "clause_id": "room_category",
+     "quote": "24. Room Rent Modification:Room Rent / Room Category limit gets modified to General Ward max. up to Rs. 3000 per day/ General ward/ Twin Sharing Room / Single Privat",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 3,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "2 Ultimate Care - UIN : CHIHLIP26058V022526 iv. Pre-hospitalization Medical Expenses (treatment prior to admission in hospital) of 60 days, covered up to Sum insured. v. Post-hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "nsured. ii. Day-Care Treatments- All Day Care treatments are covered up to Sum insured. iii. Advance",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 3,
+    "clause_id": "ayush",
+    "quote": "covered up to Sum insured. vi. AYUSH Treatment- In-patient Care taken for Ayurveda, Yoga, Naturopathy, Sidha, Unani and Homeopathy, covered up to Sum insured. vii. Domicil",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b6d9630a263af9f1",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

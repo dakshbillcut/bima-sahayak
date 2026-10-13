@@ -1,0 +1,491 @@
+{
+ "insurer": "aditya_birla_health",
+ "product_name": "healthinsurance-assets-pdf-policy-wording-form",
+ "uin": "ADIHLIP24102V052324",
+ "doc_id": "c9baf8e38cb5b530",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "10",
+   "applies_when": "zone_mismatch",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 20,
+    "clause_id": "co_pay",
+    "quote": "icable Zone Zone II Zone III Zone III Treatment taken at Zone I Zone II Zone I Co-payment applicable 10% 15% 25% Product Name: Activ Health, Product UIN: ADIHLIP24102V052324.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Shared Room",
+   "evidence": [
+    {
+     "doc_id": "c9baf8e38cb5b530",
+     "page": 7,
+     "clause_id": "room_category",
+     "quote": "ll Beneﬁts during a Policy Year in respect of any and all Insured Persons. 73. Shared Room means a basic (cheapest) category of Shared Room in a Hospital with / without a",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "c9baf8e38cb5b530",
+     "page": 12,
+     "clause_id": "proportionate_deduction",
+     "quote": "ted Medical Expenses” does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics. • Proportionate deductions are not applicable for ICU charges. • Such proportionate deductions, if any, will not be applied in respect of the Hospitals which do not ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 13,
+    "clause_id": "day_care",
+    "quote": "ion to the same Illness / Injury. (4) Day Care Treatment: What is covered We shall cover the Medical Expenses i",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 15,
+    "clause_id": "ayush",
+    "quote": "ard to any subsequent Policy Year. (10) Ayush Cover: What is covered We shall cover up to the limits as sp",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "maternity",
+    "months": 48,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 54,
+    "clause_id": "Excl02",
+    "quote": "listed Conditions, surgeries / treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 50,
+    "clause_id": "Excl18",
+    "quote": "Maternity Expenses i. Maternity Expenses: What is covered Where Maternity Expenses is opted as an Optional Cover under this Policy, We will cover Maternity Expenses up to the Maternity Sum Insured speciﬁed in the Policy Schedule after a waiting period of 48 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl01) (Not applicable for Section C.IV.32 and Section C.V.34 – Personal Accident Cover (AD, PTD) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until t",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl02) (Not applicable for Section C.IV.32 and Section C.V.34 - (Personal Accident Cover (AD, PTD), Section C.IV.33 and Section C.V.35 (Critical Illness cover) a) Expenses related to the treatment of the listed Conditions, su",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl03) (Not applicable for Section C.IV.32 and Section C.V.34 - (Personal Accident) Section C.IV.33 and Section C.V.35 (Critical Illness cover) i. Expenses related to the treatment of any illness within 30 days from the ﬁrst polic",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are exclu",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with acti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl06) Expenses related to the surgical treatment of obesity that does not fulﬁl all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery / Procedure conducted should",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Cosmetic or plastic Surgery: (Code- Excl08) Expenses for cosmetic or plastic su",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) - Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, ho",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) - Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. 11. Excluded Providers: (Code- Excl11) Expenses incurred towar",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider speciﬁcally excluded by the Insurer as per Annexure IV of this policy and as disclosed in website (www.adityabirlahe",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12). 13. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for d",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) 14. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) 15. Refractive Error:(Code- Excl15) - Expenses related to the treatment for correction of eye sight due to refractive error less than 7 .5 dioptres. 16. Unproven Treatments:(Code- Excl16) Expenses related to any unpro",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) - Expenses related to the treatment for correction of eye sight due to refractive error less than 7 .5 dioptres. 16. Unproven Treatments:(Code- Excl16) Expenses related to any unproven treatment, services and supplies fo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack signiﬁcant medical documentation to support the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) Expenses related to sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artiﬁcial insemination and advanced reproductive technologie",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl18): i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 54,
+    "clause_id": "Excl01",
+    "quote": "Excl01) (Not applicable for Section C.IV.32 and Section C.V.34 – Personal Accident Cover (AD, PTD) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until t",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 54,
+    "clause_id": "Excl02",
+    "quote": "Excl02) (Not applicable for Section C.IV.32 and Section C.V.34 - (Personal Accident Cover (AD, PTD), Section C.IV.33 and Section C.V.35 (Critical Illness cover) a) Expenses related to the treatment of the listed Conditions, su",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 56,
+    "clause_id": "Excl03",
+    "quote": "Excl03) (Not applicable for Section C.IV.32 and Section C.V.34 - (Personal Accident) Section C.IV.33 and Section C.V.35 (Critical Illness cover) i. Expenses related to the treatment of any illness within 30 days from the ﬁrst polic",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 56,
+    "clause_id": "Excl04",
+    "quote": "Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are exclu",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 56,
+    "clause_id": "Excl05",
+    "quote": "Excl05) a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with acti",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 56,
+    "clause_id": "Excl06",
+    "quote": "Excl06) Expenses related to the surgical treatment of obesity that does not fulﬁl all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery / Procedure conducted should",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl07",
+    "quote": "Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Cosmetic or plastic Surgery: (Code- Excl08) Expenses for cosmetic or plastic su",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl08",
+    "quote": "Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl09",
+    "quote": "Excl09) - Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, ho",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl10",
+    "quote": "Excl10) - Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. 11. Excluded Providers: (Code- Excl11) Expenses incurred towar",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl11",
+    "quote": "Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider speciﬁcally excluded by the Insurer as per Annexure IV of this policy and as disclosed in website (www.adityabirlahe",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl12",
+    "quote": "Excl12). 13. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for d",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl13",
+    "quote": "Excl13) 14. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl14",
+    "quote": "Excl14) 15. Refractive Error:(Code- Excl15) - Expenses related to the treatment for correction of eye sight due to refractive error less than 7 .5 dioptres. 16. Unproven Treatments:(Code- Excl16) Expenses related to any unpro",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl15",
+    "quote": "Excl15) - Expenses related to the treatment for correction of eye sight due to refractive error less than 7 .5 dioptres. 16. Unproven Treatments:(Code- Excl16) Expenses related to any unproven treatment, services and supplies fo",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl16",
+    "quote": "Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack signiﬁcant medical documentation to support the",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl17",
+    "quote": "Excl17) Expenses related to sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artiﬁcial insemination and advanced reproductive technologie",
+    "bbox": null
+   },
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 57,
+    "clause_id": "Excl18",
+    "quote": "Excl18): i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

@@ -1,0 +1,847 @@
+{
+ "seed": 20261016,
+ "pool_size": 502,
+ "n": 50,
+ "reviewer": "Claude (Track B agent), 14 Oct 2026: each value judged against its quoted span. Not a human review.",
+ "labels": [
+  {
+   "id": 1,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 2,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 3,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 4,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 5,
+   "correct": true,
+   "why": "correct for the Family Health Optima section of a combined CIS"
+  },
+  {
+   "id": 6,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 7,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 8,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 9,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 10,
+   "correct": true,
+   "why": "90-day initial wait for this product; correct"
+  },
+  {
+   "id": 11,
+   "correct": false,
+   "why": "'aged 61 years or above' should give threshold 60 (age > 60); recorded 61"
+  },
+  {
+   "id": 12,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 13,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 14,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 15,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 16,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 17,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 18,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 19,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 20,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 21,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 22,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 23,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 24,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 25,
+   "correct": false,
+   "why": "the clause lists heads proportionate deduction APPLIES to; only ICU is exempt"
+  },
+  {
+   "id": 26,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 27,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 28,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 29,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 30,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 31,
+   "correct": false,
+   "why": "'additional co-payment of 10%' belongs to one benefit (follows a 90-day home-care limit); recorded as 'always'"
+  },
+  {
+   "id": 32,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 33,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 34,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 35,
+   "correct": false,
+   "why": "cataract limit is for sum insured up to 4 lakh only (band-dependent)"
+  },
+  {
+   "id": 36,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 37,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 38,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 39,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 40,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 41,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 42,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 43,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 44,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 45,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 46,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 47,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 48,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 49,
+   "correct": true,
+   "why": null
+  },
+  {
+   "id": 50,
+   "correct": true,
+   "why": null
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "spec": "care_health__cms-public-uploads-download-center-en-ultimate-car__34cb88caaf8847a7.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 3,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Hospitalization, covered up to Sum insured. iv. Pre-hospitalization Medical Expenses (treatment prior to admission in hospital) of 60 days, covered up to Sum insured. v. Post-hospitalization"
+  },
+  {
+   "id": 2,
+   "spec": "star_health__CIS-Special-Care-Gold-V-2-2abd0e38d3__d6b8e0206cd1e4a6.json",
+   "field": "room_rent.icu",
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "page": 5,
+   "clause": "icu",
+   "quote": "d in the policy schedule or actuals whichever is less. 2. \u0007Intensive Care Unit (ICU) charges / Intensive Cardiac Care Unit (ICCU) charges: all inclusive as provided by the Hospital/Nursing home upto maximum of 2% of the sum insured per day 2(A) 2(B)"
+  },
+  {
+   "id": 3,
+   "spec": "niva_bupa__pages-doc-policy-wording-ReAssure-2-0-Policy-Wordi__bd00c98a432db2c3.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 15,
+   "clause": "Excl02",
+   "quote": "Specified disease/procedure waiting period (Code- Excl02) a. Expenses related to the treatment of the listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 4,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__a86704a75bcddc54.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 7,
+   "clause": "Excl01",
+   "quote": "Pre-existing Diseases (Code-Excl01): a. Expenses related to the treatment of a Pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 5,
+   "spec": "star_health__CIS-FHO-Accident-Care-Policy-V-2-e899275903__67ada442f20928c8.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "age_above_60",
+    "age_threshold": 60
+   },
+   "page": 13,
+   "clause": "co_pay",
+   "quote": "er the policy This amount is payable in addition to the sum insured IV(a) ii. \u0007Co- payment (It is specified amount / Percentage of the admissible claim amount to be paid by policy holder / insured) • \u0007Family Health Optima: 20% of each and every claim amount for fresh as well as renewal policies for insured persons whose age at the time of entry is 61 years and above. AA • For Accident care: NIL"
+  },
+  {
+   "id": 6,
+   "spec": "star_health__CIS-Medi-Classic-Insurance-Policy-Individual-V-2-c__1037793484539a87.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 3,
+   "clause": "post_hospitalisation_days",
+   "quote": "d up to 30 days prior to the date of hospitalization II(6) Post-hospitalization: Medical Expenses incurred up to 60 days from the date of discharge from the hospital, 7% of the ho"
+  },
+  {
+   "id": 7,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-health-premia-NB-Health-P__d6663ee769bc5edd.json",
+   "field": "pre_hospitalisation_days",
+   "value": 90,
+   "page": 10,
+   "clause": "pre_hospitalisation_days",
+   "quote": "s been incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 90 days immediately preceding the Insured Person's admission for I"
+  },
+  {
+   "id": 8,
+   "spec": "niva_bupa__pages-doc-policy-wording-Health-Companion-Variant2__f0d9e3ddc037784a.json",
+   "field": "post_hospitalisation_days",
+   "value": 180,
+   "page": 5,
+   "clause": "post_hospitalisation_days",
+   "quote": "ng) 3.3. Expenses before and after hospitalization (Pre & Post hospitalization) We will pay expenses incurred on consultations, medicines, physiotherapy, diagnostic tests 60 days before date of admission and 180 days after date of discharge IF these are related to the conditi"
+  },
+  {
+   "id": 9,
+   "spec": "manipal_cigna__sites-default-files-POLICY-TERMS-and-CONDITIONS__f4723651c24dbe7f.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 2,
+   "clause": "pre_hospitalisation_days",
+   "quote": "ingle Private Room Covered upto Single Private Room II.1 Pre-hospitalization Medical Expenses Covered up to 60 days before date of hospitalisation II.2 Post - hospitalization"
+  },
+  {
+   "id": 10,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__32629c317b812672.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 3,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 27,
+   "clause": "Excl03",
+   "quote": "within 90 days from the first Policy commencement"
+  },
+  {
+   "id": 11,
+   "spec": "care_health__cms-public-uploads-download-center-joy-customer-in__3094729709966717.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "age_above_61",
+    "age_threshold": 61
+   },
+   "page": 6,
+   "clause": "co_pay",
+   "quote": "ceeding the following Sub-limits) : Room/ICU charges : Single Private A.C Room Co-payment : 20% on each claim, If Insured Person / Eldest member is aged 61 Years or above 4.1(a) Waiting Period · Time period during which specified diseases/treatments are not covered · It is counted from the beginning of the policy coverage. 4.2(a) Financial li"
+  },
+  {
+   "id": 12,
+   "spec": "care_health__cms-public-uploads-download-center-care-plus-polic__a8d3fe2acd658891.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 17,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases: Code- Excl01 a. Expenses related to the treatment of a pre- existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 13,
+   "spec": "star_health__CIS-Smart-Health-Pro-V-2-fe6b42155e__31a00d0ec8e49011.json",
+   "field": "cumulative_bonus_pct",
+   "value": "50",
+   "page": 3,
+   "clause": "cumulative_bonus",
+   "quote": "ation No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 15. Cumulative Bonus Booster: The insured person will be eligible for Cumulative bonus calculated at 50% of sum insured for each claim free year and maximum up to"
+  },
+  {
+   "id": 14,
+   "spec": "niva_bupa__pages-doc-policy-wording-Rise-Policy-Wordings__c8a55619e1003300.json",
+   "field": "post_hospitalisation_days",
+   "value": 180,
+   "page": 6,
+   "clause": "post_hospitalisation_days",
+   "quote": "nts 4.1.3. Expenses before and after hospitalization (Pre & Post hospitalization) We will pay expenses incurred on consultations, medicines, physiotherapy, diagnostic tests for 60 days before the date of admission and 180 days after date of discharge IF these are related to the conditi"
+  },
+  {
+   "id": 15,
+   "spec": "star_health__SGHI-Gold-for-Bank-Customers-CIS-27-9-2024-47df3f0__ee9fb17e9ff7051b.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 5,
+   "clause": "Excl02",
+   "quote": "Specified Diseases/ Procedure Waiting Period A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage"
+  },
+  {
+   "id": 16,
+   "spec": "star_health__CIS-Star-Super-Surplus-Floater-V-2-ffe04a3d40__dee7ad7164961f85.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 1,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Treatment: Admission in Hospital beyond 24 hours II(A) 2. \u0007Pre-Hospitalisation: Medical Expenses incurred up to 30 days prior to the date of hospitalisation II(C) 3. \u0007Post-Hospita"
+  },
+  {
+   "id": 17,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__cb42f5537482f39d.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 10,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first Policy commencement"
+  },
+  {
+   "id": 18,
+   "spec": "care_health__cms-public-uploads-download-center-super-mediclaim__a52f33cc10034bfe.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 3,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 19,
+   "clause": "Excl03",
+   "quote": "within 90 days from the first policy commencement"
+  },
+  {
+   "id": 19,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-updated-policy-wording-he__fa31237705cf9f6a.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 8,
+   "clause": "post_hospitalisation_days",
+   "quote": "3.1 (Inpatient Care) above. b. We will not be liable to pay Post-hospitalization Medical Expenses for more than 60 days immediately following the Insured Person's discharge from"
+  },
+  {
+   "id": 20,
+   "spec": "care_health__cms-public-uploads-download-center-ultimate-joy-ci__1665b0351ab8635e.json",
+   "field": "post_hospitalisation_days",
+   "value": 180,
+   "page": 3,
+   "clause": "post_hospitalisation_days",
+   "quote": "7060V012627 2. Pre-hospitalization Medical Expenses and Post-hospitalization Medical Expenses: Pre-hospitalization - treatment prior to 60 days of admission in hospital, covered up to Sum insured. Post-hospitalization - treatment post 180 days from the date of discharge, covered up to Sum insured"
+  },
+  {
+   "id": 21,
+   "spec": "care_health__cms-public-uploads-download-center-care-classic-ci__e694b13914542855.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 2,
+   "clause": "pre_hospitalisation_days",
+   "quote": "ethods – Listed methods covered up to specified limits Pre-hospitalization Medical (treatment prior to admission in hospital) of 60 days, covered up to Sum insured. Post-hospitalization Medical"
+  },
+  {
+   "id": 22,
+   "spec": "care_health__cms-public-uploads-download-center-group-global-ca__63e1172bbb1a8131.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 13,
+   "clause": "pre_hospitalisation_days",
+   "quote": "ct to the conditions specified below: (i) Under Relevant Pre-hospitalization Medical Expenses, for a period of 30 days immediately prior to the Insured Member's date of admission"
+  },
+  {
+   "id": 23,
+   "spec": "star_health__CIS-Star-Comprehensive-Insurance-Policy-V-2-69c15a__afe91f7446ed4dfc.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 3,
+   "clause": "pre_hospitalisation_days",
+   "quote": "odern Treatments: Payable up to the specified limits II(4) Pre-Hospitalization: Medical Expenses incurred up to 60 days prior to the date of hospitalization II(5) Post-Hospitaliza"
+  },
+  {
+   "id": 24,
+   "spec": "star_health__CIS-Star-Health-Premier-Insurance-Policy-V-2-f232a__12a4b013d4e975a8.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 4,
+   "clause": "Excl02",
+   "quote": "Specified disease/Procedure waiting period: Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 25,
+   "spec": "oriental__Policy-Wording-fd7f1f93a8__8bb4bb302e23536c.json",
+   "field": "room_rent.proportionate_deduction_excluded_heads",
+   "value": "doctor",
+   "page": 5,
+   "clause": "proportionate_exempt_heads",
+   "quote": "shall not be applied on ICU charges. Proportionate deduction shall be applied on the following Associated medical expenses:  Doctor’s fees / Consultant fees/RMO fees  Nursing expenses including administration charges/ transfusion charges/ injection charges  Surgeon fees / Asst Surgeon fees  Anes"
+  },
+  {
+   "id": 26,
+   "spec": "star_health__CIS-Star-Cardiac-Care-Insurance-Policy-Platinum-V-__370410981cd3f512.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 5,
+   "clause": "Excl02",
+   "quote": "Specified disease / procedure waiting period - Code Excl 02 (Applicable for Section 1) A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 27,
+   "spec": "star_health__CIS-Star-Comprehensive-Insurance-Policy-V-2-69c15a__afe91f7446ed4dfc.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 3,
+   "clause": "post_hospitalisation_days",
+   "quote": "d up to 60 days prior to the date of hospitalization II(5) Post-Hospitalization: Medical expenses incurred for a period of 90 days from the date of discharge from the hospital II(6) Road Amb"
+  },
+  {
+   "id": 28,
+   "spec": "star_health__CIS-Arogya-Sanjeevani-Insurance-Policy-V-2-54bfcb3__f222f8ea5d6b4074.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "5",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 8,
+   "clause": "co_pay",
+   "quote": "holder/ insured) Each and every claim under the Policy shall be subject to a co-payment of 5% applicable to claim amount admissible and payable as per the terms and conditions of the Policy. 4(9)"
+  },
+  {
+   "id": 29,
+   "spec": "star_health__CIS-Diabetes-Safe-Insurance-Policy-V-2-78af1f2302__c583f97c060d7211.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 1,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Ambulance: Up to Rs. 2,000/- per policy period II(a)(D) 3. Pre-Hospitalisation: Medical Expenses incurred up to 30 days prior to the date of hospitalisation II(a)(E) CUSTOMER INFO"
+  },
+  {
+   "id": 30,
+   "spec": "star_health__CIS-Family-Health-Optima-Insurance-Plan-V-2-b5d9cd__5527cb614c86736c.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 3,
+   "clause": "post_hospitalisation_days",
+   "quote": "xceeding 60 days prior to the date of hospitalization II(6) Post-Hospitalization: Medical expenses incurred for a period of 90 days from the date of discharge from the hospital II(7) Road Amb"
+  },
+  {
+   "id": 31,
+   "spec": "care_health__cms-public-uploads-download-center-care-customer-i__7377ec73b8a13a54.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "10",
+    "applies_when": "always",
+    "age_threshold": null
+   },
+   "page": 5,
+   "clause": "co_pay",
+   "quote": "maximum 90 days on a cumulative basis in a Policy Year). Note – An additional Co- Payment of 10% per Claim is applicable. Annual Health Check- up – Up on the Insured Person's request, the Company shall arrange for health check-up at our Network Provider or other Service Providers specifically empanelled with us to provide the services, for each"
+  },
+  {
+   "id": 32,
+   "spec": "star_health__CIS-Medi-Classic-Insurance-Policy-Individual-V-2-c__1037793484539a87.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 7,
+   "clause": "Excl02",
+   "quote": "specified disease/ procedures A. \u0007Expenses related to the treatment of the following listed Conditions, surgeries/ treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 33,
+   "spec": "aditya_birla_health__healthinsurance-assets-pdf-active-one-NXT-product-__83bc85d8b8c0b095.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 10,
+   "clause": "Excl02",
+   "quote": "listed Conditions, surgeries / treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 34,
+   "spec": "star_health__CIS-Young-Star-Insurance-Policy-V-2-090b7cbb41__f61f51ba13fe8a0e.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 2,
+   "clause": "post_hospitalisation_days",
+   "quote": "to 60 days prior to the date of hospitalization II(5) 6. Post-Hospitalization: Medical Expenses incurred up to 90 days from the date of discharge from the hospital II(6) 7. Road"
+  },
+  {
+   "id": 35,
+   "spec": "oriental__OSSSP-POLICY-WORDING-1df44ca74f__9dcb37dbebc9e6d6.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "30000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 11,
+   "clause": "cataract",
+   "quote": "Page 11 of 64 vi Cataract Limit Upto 4 Lakhs Sum Insured: Upto ₹ 30,000/- (PER EYE) or actuals whichever is l"
+  },
+  {
+   "id": 36,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-policy-wording__10c99ba09f666f6d.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 31,
+   "clause": "Excl02",
+   "quote": "listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 37,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-GoActive-goactive-policy-__d3730667111a0c9e.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "zone_mismatch",
+    "age_threshold": null
+   },
+   "page": 29,
+   "clause": "co_pay",
+   "quote": "nes are available: • Zone 1: All India coverage • Zone 2: All India coverage (Co-payment applicable for Mumbai, Delhi NCR, Kolkata & Gujarat State) If You select Zone 2, then 20% Co-payment will apply for Inpatient treatment in Mumbai, Delhi NCR, Kolkata & Gujarat State. This Zone-wise Co-payment shall not be applicable on OPD Consultation, Emergency Ambulance, Health Checkup / Diagnostic Tests, Second Medical Opinio"
+  },
+  {
+   "id": 38,
+   "spec": "niva_bupa__pages-doc-policy-wording-ReAssure-2-0-Policy-Wordi__bd00c98a432db2c3.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 15,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first Policy commencement"
+  },
+  {
+   "id": 39,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-health-premia-NB-Health-P__d6663ee769bc5edd.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "zone_mismatch",
+    "age_threshold": null
+   },
+   "page": 51,
+   "clause": "co_pay",
+   "quote": "zones are available: • Zone 1: All India coverage • Zone 2: All India coverage (Co-payment applicable for Mumbai (including Navi Mumbai & Thane), Delhi NCR, Kolkata & Gujarat State) If You select Zone 2, then 20% Co-payment will apply for treatment in Mumbai (including Navi Mumbai & Thane), Delhi NCR, Kolkata & Gujarat State. This Zone-wise Co-payment shall not be applicable to any claim under Section 3.9 (e-Consulta"
+  },
+  {
+   "id": 40,
+   "spec": "star_health__CIS-FHO-Accident-Care-Policy-V-2-e899275903__67ada442f20928c8.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 2,
+   "clause": "pre_hospitalisation_days",
+   "quote": "f the Sum Insured during the entire policy period 2(G) 6. \u0007Pre-Hospitalization: Medical Expenses incurred up to 60 days prior to hospitalization 2(H) 7. \u0007Post-Hospitalization: Me"
+  },
+  {
+   "id": 41,
+   "spec": "star_health__CIS-Arogya-Sanjeevani-Insurance-Policy-V-2-54bfcb3__f222f8ea5d6b4074.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 7,
+   "clause": "Excl01",
+   "quote": "Pre-existing diseases: A. Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 42,
+   "spec": "star_health__SGHI-Gold-for-Bank-Customers-CIS-27-9-2024-47df3f0__ee9fb17e9ff7051b.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 6,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 43,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-GoActive-goactive-policy-__d3730667111a0c9e.json",
+   "field": "pre_hospitalisation_days",
+   "value": 90,
+   "page": 9,
+   "clause": "pre_hospitalisation_days",
+   "quote": "or Modern Treatments claim. b. We will not be liable to pay Pre-hospitalization Medical Expenses for more than 90 days immediately preceding the Insured Person's admission for I"
+  },
+  {
+   "id": 44,
+   "spec": "niva_bupa__pages-doc-policy-wording-Rise-Policy-Wordings__c8a55619e1003300.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 15,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first Policy commencement"
+  },
+  {
+   "id": 45,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-health-premia-Health-Prem__4cac748cb130ac53.json",
+   "field": "co_pay",
+   "value": {
+    "percent": "20",
+    "applies_when": "zone_mismatch",
+    "age_threshold": null
+   },
+   "page": 57,
+   "clause": "co_pay",
+   "quote": "nes are available: • Zone 1: All India coverage • Zone 2: All India coverage (Co-payment applicable for Mumbai (including Navi Mumbai & Thane), Delhi NCR, Kolkata & Gujarat State) If You select Zone 2, then 20% Co-payment will apply for treatment in Mumbai (including Navi Mumbai & Thane), Delhi NCR, Kolkata & Gujarat State. This Zone-wise Co-payment shall not be applicable to any claim under Section 3.9 (e-Consultati"
+  },
+  {
+   "id": 46,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-policy-wording__10c99ba09f666f6d.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 10,
+   "clause": "pre_hospitalisation_days",
+   "quote": "s been incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 60 days immediately preceding the Insured Person's admission for I"
+  },
+  {
+   "id": 47,
+   "spec": "care_health__cms-public-uploads-download-center-care-supreme-cu__0ee0258712855b18.json",
+   "field": "cumulative_bonus_pct",
+   "value": "50",
+   "page": 3,
+   "clause": "cumulative_bonus",
+   "quote": "on covered up to the amount based on Sum Insured opted. .3. Cumulative Bonus: 50% of Sum Insured per year, maximum up to 100% of Sum Insure"
+  },
+  {
+   "id": 48,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Health-Recharge-Health-Re__be42ae78d6ae4433.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 3,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 18,
+   "clause": "Excl03",
+   "quote": "within 90 days from the first Policy commencement"
+  },
+  {
+   "id": 49,
+   "spec": "star_health__CIS-Arogya-Sanjeevani-Insurance-Policy-V-2-54bfcb3__f222f8ea5d6b4074.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 3,
+   "clause": "pre_hospitalisation_days",
+   "quote": "eatment: Expenses incurred towards Cataract Treatment 4(3) Pre-hospitalization: Medical Expenses incurred up to 30 days prior to the date of hospitalization 4(4) Post-hospitalizat"
+  },
+  {
+   "id": 50,
+   "spec": "niva_bupa__content-dam-nivabupa-PDF-Health-Recharge-Health-Re__be42ae78d6ae4433.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 6,
+   "clause": "pre_hospitalisation_days",
+   "quote": "been incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 60 days immediately preceding the Insured Person’s admission for I"
+  }
+ ],
+ "extractor_version": "v3 (after fixing round-2 classes; fresh seed). Final: not iterated further.",
+ "precision": {
+  "correct": 46,
+  "n": 50,
+  "point": 0.92,
+  "wilson95": [
+   0.812,
+   0.968
+  ]
+ }
+}

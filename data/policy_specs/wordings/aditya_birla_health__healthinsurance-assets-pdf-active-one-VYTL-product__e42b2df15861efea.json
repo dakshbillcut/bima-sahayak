@@ -1,0 +1,385 @@
+{
+ "insurer": "aditya_birla_health",
+ "product_name": "healthinsurance-assets-pdf-active-one-VYTL-product-information-customer-informat",
+ "uin": "ADIHLIP27048V022627",
+ "doc_id": "e42b2df15861efea",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) 2. Rest Cure, rehabilitation and respite care (Code- Excl05) 3. Obesity/ Weight Control (Code- Excl06) 4. Change-of-Gender treatments: (Code- Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports:",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) 3. Obesity/ Weight Control (Code- Excl06) 4. Change-of-Gender treatments: (Code- Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl06) 4. Change-of-Gender treatments: (Code- Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment fo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or an",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12). 10. Treatments received in he",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12). 10. Treatments received in heath hydros, nature cure clinics,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12). 10. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or priv",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12). 10. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) 11. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitaliza",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) 12. Refractive Error:(Code- Excl15) 13. Unproven Treatments:(Code- Excl16) 14. Sterility and Infertility: (Code- Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclu",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) 13. Unproven Treatments:(Code- Excl16) 14. Sterility and Infertility: (Code- Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Pro",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) 14. Sterility and Infertility: (Code- Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Prosthesis and Devices 5. Non-Medical exp",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Prosthesis and Devices 5. Non-Medical expenses 6. Speciﬁc treatment Exclusion 7. Acti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Prosthesis and Devices 5. Non-Medical expenses 6. Speciﬁc treatment Exclusion 7. Activities and Profession Exclusions 8. Geo",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Excl04) 2. Rest Cure, rehabilitation and respite care (Code- Excl05) 3. Obesity/ Weight Control (Code- Excl06) 4. Change-of-Gender treatments: (Code- Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports:",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Excl05) 3. Obesity/ Weight Control (Code- Excl06) 4. Change-of-Gender treatments: (Code- Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Excl06) 4. Change-of-Gender treatments: (Code- Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment fo",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Excl07) 5. Cosmetic or plastic Surgery: (Code- Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or an",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Excl08) 6. Hazardous or Adventure sports: (Code- Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Excl09) -. 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12). 10. Treatments received in he",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12). 10. Treatments received in heath hydros, nature cure clinics,",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12). 10. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or priv",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Excl12). 10. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "Excl13) 11. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitaliza",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Excl14) 12. Refractive Error:(Code- Excl15) 13. Unproven Treatments:(Code- Excl16) 14. Sterility and Infertility: (Code- Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclu",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Excl15) 13. Unproven Treatments:(Code- Excl16) 14. Sterility and Infertility: (Code- Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Pro",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "Excl16) 14. Sterility and Infertility: (Code- Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Prosthesis and Devices 5. Non-Medical exp",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl17",
+    "quote": "Excl17) 15. Maternity Expenses (Code - Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Prosthesis and Devices 5. Non-Medical expenses 6. Speciﬁc treatment Exclusion 7. Acti",
+    "bbox": null
+   },
+   {
+    "doc_id": "e42b2df15861efea",
+    "page": 2,
+    "clause_id": "Excl18",
+    "quote": "Excl18) Speciﬁc Exclusions: 1. Circumstantial Exclusion 2. Behavioural Exclusions 3. Medical Exclusions 4. Prosthesis and Devices 5. Non-Medical expenses 6. Speciﬁc treatment Exclusion 7. Activities and Profession Exclusions 8. Geo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

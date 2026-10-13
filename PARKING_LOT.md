@@ -44,3 +44,17 @@ Items for **Track B** (later):
    answer on deduplication).
 8. The synthetic generator's prices are uncited constants while CGHS/PMJAY
    tables sit unused in `data/reference/`; V0 could use them.
+9. **V1 step 1 extractor, errors left from sample 3** (`reports/V1_step1_parse.md`):
+   "aged 61 years or above" → threshold 61 (should be 60); a list of heads
+   proportionate deduction *applies* to read as exempt heads; an "additional
+   co-payment" tied to one benefit read as unconditional; "Upto 4 Lakhs Sum
+   Insured" sub-limits not recognised as band-dependent. Fix with a regression
+   test each, then measure on a fresh sample.
+10. `wording_parser.EXEMPTION_CUE` misses "shall not be applied"; the published
+    "9 of 38 wordings name exempt heads" (`docs/MODELS.md`,
+    `data/reference/proportionate_deduction_exemptions.csv`) should be
+    re-measured with the corrected cue before it is quoted again.
+11. **Engine/schema (Track A):** `Limit` holds one basis, so "2% of SI subject
+    to a maximum of ₹5,000" and conditional co-pays (reimbursement only,
+    outside network) cannot be represented; the extractor leaves them absent
+    with a reason. A `max_amount` on `Limit` would recover the commonest case.

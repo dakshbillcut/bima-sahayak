@@ -1,0 +1,484 @@
+{
+ "insurer": "star_health",
+ "product_name": "CIS-Star-Super-Surplus-Floater-V-2-ffe04a3d40",
+ "uin": "SHAHLIP22034V062122",
+ "doc_id": "dee7ad7164961f85",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "Treatment: Admission in Hospital beyond 24 hours II(A) 2. \u0007Pre-Hospitalisation: Medical Expenses incurred up to 30 days prior to the date of hospitalisation II(C) 3. \u0007Post-Hospita",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "p to 30 days prior to the date of hospitalisation II(C) 3. \u0007Post-Hospitalisation: Medical Expenses incurred up to 60 days from the date of discharge from the hospital II(D) 4. Moder",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "nd Homeopathy systems of medicines in a AYUSH Hospital is payable up to the sum insured. II(F) Expenses i",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases A. \u0007Applicable for Silver Plan: Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "Specified disease / procedure waiting period A. \u0007\u0007Applicable for Silver Plan: Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl 04 2. Rest Cure, rehabilitation and respite care Excl 05 3. Obesity/ Weight Control Excl 06 4. Change-of-Gender treatments Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl 05 3. Obesity/ Weight Control Excl 06 4. Change-of-Gender treatments Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl 06 4. Change-of-Gender treatments Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl 10 8. Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl 12 10. \u0007Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domesti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl 13 11. \u0007Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl 14 12. Refractive Error Excl 15 13. Unproven Treatments Excl 16 14. Sterility and Infertility Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless neces",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl 15 13. Unproven Treatments Excl 16 14. Sterility and Infertility Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disea",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl 16 14. Sterility and Infertility Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disease not excluded under this polic",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disease not excluded under this policy or necessitated due to an accident),",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disease not excluded under this policy or necessitated due to an accident), Preputioplasty, Frenuloplasty, Preputial Dilatation and Removal of SMEGMA Excl",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 • Specified disease / procedure waiting period A. \u0007\u0007Applicable for Silver Plan: Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl 01 Coverage – Silver Plan Room, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home: Covered upto maximum of Rs.4,000/- per day Note: Hospitalisation expenses which vary based on the room rent occupied by the insu",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Excl 04 2. Rest Cure, rehabilitation and respite care Excl 05 3. Obesity/ Weight Control Excl 06 4. Change-of-Gender treatments Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Excl 05 3. Obesity/ Weight Control Excl 06 4. Change-of-Gender treatments Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Excl 06 4. Change-of-Gender treatments Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Excl 07 5. Cosmetic or plastic Surgery Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Excl 08 6. Hazardous or Adventure sports Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Excl 09 7. Breach of law Excl 10 8. Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Excl 10 8. Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl12",
+    "quote": "Excl 12 10. \u0007Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domesti",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "Excl 13 11. \u0007Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Excl 14 12. Refractive Error Excl 15 13. Unproven Treatments Excl 16 14. Sterility and Infertility Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless neces",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Excl 15 13. Unproven Treatments Excl 16 14. Sterility and Infertility Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disea",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Excl 16 14. Sterility and Infertility Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disease not excluded under this polic",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Excl 17 15. \u0007Maternity - (except to the extent covered under “III Coverage H”) Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disease not excluded under this policy or necessitated due to an accident),",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Excl 18 Specific Exclusions 16. \u0007Circumcision (unless necessary for treatment of a disease not excluded under this policy or necessitated due to an accident), Preputioplasty, Frenuloplasty, Preputial Dilatation and Removal of SMEGMA Excl",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 • Specified disease / procedure waiting period A. \u0007\u0007Applicable for Silver Plan: Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuo",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "Excl 02",
+    "bbox": null
+   },
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Excl 01 Coverage – Silver Plan Room, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home: Covered upto maximum of Rs.4,000/- per day Note: Hospitalisation expenses which vary based on the room rent occupied by the insu",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

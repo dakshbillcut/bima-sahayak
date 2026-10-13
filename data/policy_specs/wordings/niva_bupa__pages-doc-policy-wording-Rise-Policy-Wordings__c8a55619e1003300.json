@@ -1,0 +1,448 @@
+{
+ "insurer": "niva_bupa",
+ "product_name": "pages-doc-policy-wording-Rise-Policy-Wordings",
+ "uin": "NBHHLIP25041V012425",
+ "doc_id": "c8a55619e1003300",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Twin Sharing",
+   "evidence": [
+    {
+     "doc_id": "c8a55619e1003300",
+     "page": 5,
+     "clause_id": "room_category",
+     "quote": "AYUSH treatment in a AYUSH Hospital) • We will pay for expenses incurred in a Twin Sharing Room (which means any room with minimum 2 beds), without any Co-Payment. Admis",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": 180,
+  "evidence": [
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 6,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "nts 4.1.3. Expenses before and after hospitalization (Pre & Post hospitalization) We will pay expenses incurred on consultations, medicines, physiotherapy, diagnostic tests for 60 days before the date of admission and 180 days after date of discharge IF these are related to the conditi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 14,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases (Code–Excl01): a. Expenses related to the treatment of a Pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 14,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period (Code- Excl02) a. Expenses related to the treatment of the listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first Policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl01): a. Expenses related to the treatment of a Pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first Policy. b. In cas",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl02) a. Expenses related to the treatment of the listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Policy. This exclusion shall not b",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered. b. This exclusion shall not,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded. 7.1",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: a. Custodial care either at home or in a nursing facility for personal care such as help with activities of dail",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: a. Surgery to be conducted is upon the advice of the Doctor. b. The surgery/Procedure conducted should be supported by clinical p",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health r",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) Expenses incurred towards treatment in any Hospital or by any Medical Practitioner or any other provider specifically excluded by Us and disclosed in Our website / notified to the Policyholders are not admissible. However, in case",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12) 7.1.12. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for dome",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) 7.1.13. Refractive Error (Code-Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Note: Less than 7.5 Diopter means a power of eye either >7.5 Dioptre for Hypermetr",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Note: Less than 7.5 Diopter means a power of eye either >7.5 Dioptre for Hypermetropia or far sightedness (say +7.75 Diopt",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effe",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) Expenses related to sterility and infertility. This includes: a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIF",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl18) a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during Hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an Accident)",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 14,
+    "clause_id": "Excl01",
+    "quote": "Excl01): a. Expenses related to the treatment of a Pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first Policy. b. In cas",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 14,
+    "clause_id": "Excl02",
+    "quote": "Excl02) a. Expenses related to the treatment of the listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Policy. This exclusion shall not b",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl03",
+    "quote": "Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered. b. This exclusion shall not,",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl04",
+    "quote": "Excl04) a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded. 7.1",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl05",
+    "quote": "Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: a. Custodial care either at home or in a nursing facility for personal care such as help with activities of dail",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl06",
+    "quote": "Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: a. Surgery to be conducted is upon the advice of the Doctor. b. The surgery/Procedure conducted should be supported by clinical p",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl08",
+    "quote": "Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health r",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl09",
+    "quote": "Excl09) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 15,
+    "clause_id": "Excl10",
+    "quote": "Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl11",
+    "quote": "Excl11) Expenses incurred towards treatment in any Hospital or by any Medical Practitioner or any other provider specifically excluded by Us and disclosed in Our website / notified to the Policyholders are not admissible. However, in case",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl12",
+    "quote": "Excl12) 7.1.12. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for dome",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl13",
+    "quote": "Excl13) 7.1.13. Refractive Error (Code-Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Note: Less than 7.5 Diopter means a power of eye either >7.5 Dioptre for Hypermetr",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl15",
+    "quote": "Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Note: Less than 7.5 Diopter means a power of eye either >7.5 Dioptre for Hypermetropia or far sightedness (say +7.75 Diopt",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl16",
+    "quote": "Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effe",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl17",
+    "quote": "Excl17) Expenses related to sterility and infertility. This includes: a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIF",
+    "bbox": null
+   },
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 16,
+    "clause_id": "Excl18",
+    "quote": "Excl18) a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during Hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an Accident)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

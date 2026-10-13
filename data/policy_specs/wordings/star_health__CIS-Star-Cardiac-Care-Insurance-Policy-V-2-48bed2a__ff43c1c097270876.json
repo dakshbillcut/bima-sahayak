@@ -1,0 +1,496 @@
+{
+ "insurer": "star_health",
+ "product_name": "CIS-Star-Cardiac-Care-Insurance-Policy-V-2-48bed2a044",
+ "uin": "SHAHLIP22032V052122",
+ "doc_id": "ff43c1c097270876",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "10",
+   "applies_when": "age_above_60",
+   "age_threshold": 60
+  },
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 8,
+    "clause_id": "co_pay",
+    "quote": "policy period. This benefit forms part of the Sum Insured. 2 Section 3 ii) \u0007Co- payment (It is a specified amount/ percentage of the admissible claim amount to be paid by policy holder/ insured) This policy is subject to Co-payment of 10% of each and every claim amount for fresh as well as renewal policies for insured persons whose age at the time of entry is 61years and above",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "rvice from one hospital to another hospital 2.Section 1(D) Pre-hospitalization: Medical Expenses incurred up to 30 days prior to the date of hospitalisation 2.Section 1(E) Post-h",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "0 days prior to the date of hospitalisation 2.Section 1(E) Post-hospitalization: Medical Expenses incurred up to 60 days from the date of discharge from the hospital 2.Section 1(F",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "ayush",
+    "quote": "nd Homeopathy systems of medicines in a AYUSH Hospital is payable up to the sum insured. 2 Section 1(H)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing diseases: (Applicable for Section 1 for both plans) A. \u0007Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 5,
+    "clause_id": "Excl02",
+    "quote": "Specified disease / procedure waiting period A \u0007Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl 04 Rest Cure, rehabilitation and respite care Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Provi",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or subst",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condi",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydro",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydros, nature cure clinics, spas or simi",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic r",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl 13 Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl 14 Refractive Error: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl 16 Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. \u0007Assisted Reproduction services including artificial insemination and advanced reproductive te",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl 17 Maternity i. \u0007Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy ii. \u0007Expenses towards miscarriage (unless due to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl 18 Specific Exclusions Circumcision (unless necessary for treatment of a disease not excluded under this policy or necessitated due to an accident), Preputioplasty, Frenuloplasty, Preputial Dilatation and Removal of SMEGMA Excl 19 C",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl 01 Any claim arising out of Accidents that the Insured Person has caused a. Intentional self injury / suicide or attempted suicide or b. Whilst under the influence of intoxicating liquor or drugs or c. \u0007Self endangerment unless in se",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02 Any claim arising out of suicide or attempted suicide self inflicted injuries, or sexually transmitted conditions, anxiety, stress, depression, venereal disease (Other than HIV) Excl 03 Insured Person engaging in Air Travel unless",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 Insured Person engaging in Air Travel unless he/she flies as a fare-paying passenger on an aircraft properly licensed to carry passengers. For the purpose of this exclusion Air Travel means being in or on or boarding an aircraft",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Excl 04 Rest Cure, rehabilitation and respite care Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Provi",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or subst",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condi",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydro",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Excl 09 Breach of law Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydros, nature cure clinics, spas or simi",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Excl 10 Excluded Providers Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excl 11 Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic r",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "Excl 13 Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Excl 14 Refractive Error: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Excl 16 Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. \u0007Assisted Reproduction services including artificial insemination and advanced reproductive te",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Excl 17 Maternity i. \u0007Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy ii. \u0007Expenses towards miscarriage (unless due to",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Excl 18 Specific Exclusions Circumcision (unless necessary for treatment of a disease not excluded under this policy or necessitated due to an accident), Preputioplasty, Frenuloplasty, Preputial Dilatation and Removal of SMEGMA Excl 19 C",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 4,
+    "clause_id": "Excl01",
+    "quote": "Excl 01 Any claim arising out of Accidents that the Insured Person has caused a. Intentional self injury / suicide or attempted suicide or b. Whilst under the influence of intoxicating liquor or drugs or c. \u0007Self endangerment unless in se",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "Excl 02 Any claim arising out of suicide or attempted suicide self inflicted injuries, or sexually transmitted conditions, anxiety, stress, depression, venereal disease (Other than HIV) Excl 03 Insured Person engaging in Air Travel unless",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff43c1c097270876",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 Insured Person engaging in Air Travel unless he/she flies as a fare-paying passenger on an aircraft properly licensed to carry passengers. For the purpose of this exclusion Air Travel means being in or on or boarding an aircraft",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

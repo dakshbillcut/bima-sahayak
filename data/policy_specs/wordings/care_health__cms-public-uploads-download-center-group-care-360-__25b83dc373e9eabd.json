@@ -1,0 +1,458 @@
+{
+ "insurer": "care_health",
+ "product_name": "cms-public-uploads-download-center-group-care-360-policy-terms-and-conditions-ef",
+ "uin": "CHIHLGP26057V032526",
+ "doc_id": "25b83dc373e9eabd",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "25b83dc373e9eabd",
+     "page": 16,
+     "clause_id": "room_category",
+     "quote": "ition in which he was in, prior to such medical condition occurring. 1.2.47 Single Private Room means an air conditioned room in a Hospital where a single patient is accomm",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 20,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ch are necessarily incurred. (i) Under Relevant Pre-hospitalization Medical Expenses, for a period of 30 days immediately prior to the Insured Member's date of ad",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 20,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "applicable to a Claim, then: (ii) Under Relevant Post-hospitalization Medical Expenses, for a period of 60 days immediately after the Insured Member's date of disch",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 19,
+    "clause_id": "day_care",
+    "quote": "hat: (c) Road Ambulance Cover (b) Day Care Treatment The company will indemnify for the reasonable and C u s t o",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 24,
+    "clause_id": "ayush",
+    "quote": "Policies 1.6 Optional Extension 6: AYUSH Treatment (iii) The Company indemnifies for transplantation of kidneys,",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 48,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases: (i) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 47,
+    "clause_id": "Excl02",
+    "quote": "specific diseases/ procedures: (i) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 47,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) b) greater than or equal to 35 in conjunction with any of the following severe co- morbidities following failure of less invasive methods of weight loss: 4. Change-o",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl06) e. If Coverage for Benefits or Optional Extensions is added afresh at the time of renewal, the Wait Periods as defined above in Clauses 5.1(a), 5.1(b) and 5.1(c) shall be applicable afresh to the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) a) E x p e n s e s r e l a t e d t o a n y admission primarily for enforced bed rest and not for receiving treatment. This also includes: 3) The member has to be 18 years of age or older an",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl07) 5. Cosmetic or plastic Surgery:(Code- Excl08) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Exclu",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Excluded Providers: (Code- Excl11) 6. Hazardous or Adventu",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) 6. Hazardous or Adventuresports: (Code-Excl09) 14. Sterility and Infertility: (Code- Excl17) (iii) Gestational Surrogacy 15. Maternity: (Code Excl18) b. E x p e n s e s t o w a r d s",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) 14. Sterility and Infertility: (Code- Excl17) (iii) Gestational Surrogacy 15. Maternity: (Code Excl18) b. E x p e n s e s t o w a r d s miscarriage (unless due to an accident) a",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) (iii) Gestational Surrogacy 15. Maternity: (Code Excl18) b. E x p e n s e s t o w a r d s miscarriage (unless due to an accident) and lawful medical termination of pregnancy",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl18) b. E x p e n s e s t o w a r d s miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 11. Dietary supplements and subst",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) 12. Refractive Error: (Code- Excl15) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant med",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12) 13. Unproven Treatments: (Code- Excl16) (i) Any type of contraception, sterilization 7. Breach of law: (Code- Excl10) Expenses related to sterility and infertility. This includes:",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) (i) Any type of contraception, sterilization 7. Breach of law: (Code- Excl10) Expenses related to sterility and infertility. This includes: Expenses for treatment directly arising from",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) Expenses related to sterility and infertility. This includes: Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iv) Reversal of sterilization a.",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 48,
+    "clause_id": "Excl05",
+    "quote": "Excl05) b) greater than or equal to 35 in conjunction with any of the following severe co- morbidities following failure of less invasive methods of weight loss: 4. Change-o",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 48,
+    "clause_id": "Excl06",
+    "quote": "Excl06) e. If Coverage for Benefits or Optional Extensions is added afresh at the time of renewal, the Wait Periods as defined above in Clauses 5.1(a), 5.1(b) and 5.1(c) shall be applicable afresh to the",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 48,
+    "clause_id": "Excl04",
+    "quote": "Excl04) a) E x p e n s e s r e l a t e d t o a n y admission primarily for enforced bed rest and not for receiving treatment. This also includes: 3) The member has to be 18 years of age or older an",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl07",
+    "quote": "Excl07) 5. Cosmetic or plastic Surgery:(Code- Excl08) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Exclu",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl08",
+    "quote": "Excl08) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 8. Excluded Providers: (Code- Excl11) 6. Hazardous or Adventu",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl11",
+    "quote": "Excl11) 6. Hazardous or Adventuresports: (Code-Excl09) 14. Sterility and Infertility: (Code- Excl17) (iii) Gestational Surrogacy 15. Maternity: (Code Excl18) b. E x p e n s e s t o w a r d s",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl09",
+    "quote": "Excl09) 14. Sterility and Infertility: (Code- Excl17) (iii) Gestational Surrogacy 15. Maternity: (Code Excl18) b. E x p e n s e s t o w a r d s miscarriage (unless due to an accident) a",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl17",
+    "quote": "Excl17) (iii) Gestational Surrogacy 15. Maternity: (Code Excl18) b. E x p e n s e s t o w a r d s miscarriage (unless due to an accident) and lawful medical termination of pregnancy",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl18",
+    "quote": "Excl18) b. E x p e n s e s t o w a r d s miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 11. Dietary supplements and subst",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl14",
+    "quote": "Excl14) 12. Refractive Error: (Code- Excl15) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl15",
+    "quote": "Excl15) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant med",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl12",
+    "quote": "Excl12) 13. Unproven Treatments: (Code- Excl16) (i) Any type of contraception, sterilization 7. Breach of law: (Code- Excl10) Expenses related to sterility and infertility. This includes:",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl16",
+    "quote": "Excl16) (i) Any type of contraception, sterilization 7. Breach of law: (Code- Excl10) Expenses related to sterility and infertility. This includes: Expenses for treatment directly arising from",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl10",
+    "quote": "Excl10) Expenses related to sterility and infertility. This includes: Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of",
+    "bbox": null
+   },
+   {
+    "doc_id": "25b83dc373e9eabd",
+    "page": 49,
+    "clause_id": "Excl13",
+    "quote": "Excl13) (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iv) Reversal of sterilization a.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

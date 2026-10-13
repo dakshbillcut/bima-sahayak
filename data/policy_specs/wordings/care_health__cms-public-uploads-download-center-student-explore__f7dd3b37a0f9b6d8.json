@@ -1,0 +1,365 @@
+{
+ "insurer": "care_health",
+ "product_name": "cms-public-uploads-download-center-student-explore-health-unlimited-customer-inf",
+ "uin": "CHITIOP24111V012324",
+ "doc_id": "f7dd3b37a0f9b6d8",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "f7dd3b37a0f9b6d8",
+     "page": 2,
+     "clause_id": "room_category",
+     "quote": "350 NA NA In-patient and Day- Care treatment Benefits Hospital Room & Board – Single Private Room 80% 60% 100% 90% 60% 100% 90% 70% 100% 70% 50% 100% 2.1 Policy Deductible",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) 13. Sterility and Infertility: (Code- Excl17) 11. Refractive Error: (Code- Excl15) 10. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organi",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) 11. Refractive Error: (Code- Excl15) 10. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medica",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) 10. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospit",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) Standard Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions. 1. Investigation & Evaluation",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) 2. Rest Cure, rehabilitation and respite care: (Code- Excl05) 4. Change-of-Gender treatments: (Code- Excl07) 6. Hazardous or Adventure sports: (Code- Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plasti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) 4. Change-of-Gender treatments: (Code- Excl07) 6. Hazardous or Adventure sports: (Code- Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl07) 6. Hazardous or Adventure sports: (Code- Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatme",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or privat",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where ad",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) Exclusions (What the policy does not cover ) Clause- 4",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl16",
+    "quote": "Excl16) 13. Sterility and Infertility: (Code- Excl17) 11. Refractive Error: (Code- Excl15) 10. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organi",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl17",
+    "quote": "Excl17) 11. Refractive Error: (Code- Excl15) 10. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medica",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl15",
+    "quote": "Excl15) 10. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospit",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl14",
+    "quote": "Excl14) Standard Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions. 1. Investigation & Evaluation",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl04",
+    "quote": "Excl04) 2. Rest Cure, rehabilitation and respite care: (Code- Excl05) 4. Change-of-Gender treatments: (Code- Excl07) 6. Hazardous or Adventure sports: (Code- Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plasti",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl05",
+    "quote": "Excl05) 4. Change-of-Gender treatments: (Code- Excl07) 6. Hazardous or Adventure sports: (Code- Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8.",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl07",
+    "quote": "Excl07) 6. Hazardous or Adventure sports: (Code- Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatme",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl09",
+    "quote": "Excl09) 3. Obesity/ Weight Control: (Code- Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics,",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl06",
+    "quote": "Excl06) 5. Cosmetic or plastic Surgery: (Code- Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or privat",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl08",
+    "quote": "Excl08) 7. Breach of law: (Code- Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl10",
+    "quote": "Excl10) 8. Excluded Providers: (Code- Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where ad",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl11",
+    "quote": "Excl11) 9. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for",
+    "bbox": null
+   },
+   {
+    "doc_id": "f7dd3b37a0f9b6d8",
+    "page": 9,
+    "clause_id": "Excl13",
+    "quote": "Excl13) Exclusions (What the policy does not cover ) Clause- 4",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

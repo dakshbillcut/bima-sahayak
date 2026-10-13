@@ -1,0 +1,240 @@
+{
+ "insurer": "care_health",
+ "product_name": "cms-public-uploads-download-center-care-plus-cis",
+ "uin": "CHIHLIP22047V012122",
+ "doc_id": "203610da16d1069e",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": "50",
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": "ed or Rs. 5 Lacs per Policy Year (whichever is lower) 11. No Claim Bonus Protect: Increase in 50% of Sum Insured for every claim free year, maximum up to 20",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "age_above_60",
+   "age_threshold": 60
+  },
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 4,
+    "clause_id": "co_pay",
+    "quote": "by the Company and is on aggregate basis for all claims in a policy year. 6. Co-Payment: 20% Co-payment of the admissible claim amount shall bear by the Insured whose entry age is 61 years or above. 7. Room Rent Modification : Room Rent / Room Category limit gets modified to Single Private AC room and ICU charges to no limit (only for SI <",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private AC room",
+   "evidence": [
+    {
+     "doc_id": "203610da16d1069e",
+     "page": 4,
+     "clause_id": "room_category",
+     "quote": ". Room Rent Modification : Room Rent / Room Category limit gets modified to Single Private AC room and ICU charges to no limit (only for SI < 5 L) Standard Exclusions: Any Cl",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "'Hospitalization expenses', covered up to Sum insured. 2. Pre-hospitalization Medical Expenses and Post- hospitalization Medical Expenses – Pre-hospitalization - treatment prior to admission in hospital) of 60 days, covered up to Sum Insured. Post-hospitalization - treatmen",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 3,
+    "clause_id": "day_care",
+    "quote": "9. Ayush Treatment - In-patient Care/ Day Care Treatment taken for Ayurveda, Sidha , Unani and Homeopathy, covered up to Sum insured. 10. Air Ambulance",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 3,
+    "clause_id": "ayush",
+    "quote": "imes for unrelated or same illness. 9. Ayush Treatment - In-patient Care/ Day Care Treatment taken for Ayurveda, Sidha , Unani and Homeopathy, covered up to Sum insured. 10. Air Ambulance",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "maternity",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 4,
+    "clause_id": "Excl18",
+    "quote": "Maternity & New Born Cover: Medical Expenses for Hospitalization of Insured Person (aged 18 Years or above) for the delivery of a child and for the New Born Baby, covered up to specified amount. Available only under Floater combination of 2A & 2A1C and after Waiting period of 24 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "203610da16d1069e",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

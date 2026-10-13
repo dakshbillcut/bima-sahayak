@@ -1,0 +1,478 @@
+{
+ "insurer": "star_health",
+ "product_name": "CIS-Arogya-Sanjeevani-Insurance-Policy-V-2-54bfcb3b5e",
+ "uin": "SHAHLIP26045V042526",
+ "doc_id": "f222f8ea5d6b4074",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": ") Coverage for Modern Treatment: Up to specified limit 4(6) Cumulative Bonus: Cumulative Bonus will be increased by 5% in respect of each claim free Policy Year subject to maxim",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "5",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 8,
+    "clause_id": "co_pay",
+    "quote": "holder/ insured) Each and every claim under the Policy shall be subject to a co-payment of 5% applicable to claim amount admissible and payable as per the terms and conditions of the Policy. 4(9)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "eatment: Expenses incurred towards Cataract Treatment 4(3) Pre-hospitalization: Medical Expenses incurred up to 30 days prior to the date of hospitalization 4(4) Post-hospitalizat",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ed up to 30 days prior to the date of hospitalization 4(4) Post-hospitalization: Medical Expenses incurred up to 60 days from the date of discharge from the hospital 4(5) Coverage",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "ayush",
+    "quote": "nses incurred on hospitalization under AYUSH Treatment 4(2) Cataract Treatment: Expenses incurred towards Cataract Treatment 4(3) Pre-hospitalization: Medical Expenses incurred up to 30 days prior to the date of hospitali",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing diseases: A. Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl 04 Rest Cure, rehabilitation and respite care Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Provi",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl 10 Excluded Providers Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl 11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl 13 Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim o",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl 14 Refractive Error: Expenses related to the treatment for correction of eye sight due to refractive error less than 7. 5 dioptres Excl 15 Unproven Treatments: Expenses related to any unproven treatment, services and supplies for or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl 15 Unproven Treatments: Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentati",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl 16 Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductiv",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl 17 Maternity i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy ii. Expenses towards miscarriage (unless due to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl 18",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 Specific waiting periods (Not applicable for claims arising due to an accident) A. \u0007Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24/36 months o",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl 01 8 Financial limits of coverage i. \u0007Sub- limit (It is a pre- defined limit and the insurance company will not pay any amount in excess of this limit) The Policy will pay only up to the limits specified hereunder for the",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "Excl 04 Rest Cure, rehabilitation and respite care Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Provi",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Excl 05 Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl06",
+    "quote": "Excl 06 Change-of-Gender treatments Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Excl 07 Cosmetic or plastic Surgery Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl08",
+    "quote": "Excl 08 Hazardous or Adventure sport Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl09",
+    "quote": "Excl 09 Breach of law Excl 10 Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl10",
+    "quote": "Excl 10 Excluded Providers Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excl 11",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl12",
+    "quote": "Excl 12 Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl13",
+    "quote": "Excl 13 Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim o",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl14",
+    "quote": "Excl 14 Refractive Error: Expenses related to the treatment for correction of eye sight due to refractive error less than 7. 5 dioptres Excl 15 Unproven Treatments: Expenses related to any unproven treatment, services and supplies for or",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl15",
+    "quote": "Excl 15 Unproven Treatments: Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentati",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl16",
+    "quote": "Excl 16 Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductiv",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl17",
+    "quote": "Excl 17 Maternity i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy ii. Expenses towards miscarriage (unless due to",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 4,
+    "clause_id": "Excl18",
+    "quote": "Excl 18",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 Specific waiting periods (Not applicable for claims arising due to an accident) A. \u0007Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24/36 months o",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 5,
+    "clause_id": "Excl02",
+    "quote": "Excl 02",
+    "bbox": null
+   },
+   {
+    "doc_id": "f222f8ea5d6b4074",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Excl 01 8 Financial limits of coverage i. \u0007Sub- limit (It is a pre- defined limit and the insurance company will not pay any amount in excess of this limit) The Policy will pay only up to the limits specified hereunder for the",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

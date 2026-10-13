@@ -1,0 +1,254 @@
+{
+ "insurer": "niva_bupa",
+ "product_name": "content-dam-maxbupa-PDF-health-premia-Health-Premia-Policy-Wording",
+ "uin": "MAXHLIP20056V011920",
+ "doc_id": "1faddea2d287db36",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 5,
+    "clause_id": "cumulative_bonus",
+    "quote": "licable), We will provide Loyalty Additions in the form of Cumulative Bonus by increasing the Sum Insured applicable under the Policy by 10% of the Base Sum Insured of the immediately preceding Polic",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "zone_mismatch",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 30,
+    "clause_id": "co_pay",
+    "quote": "nes are available: • Zone 1: All India coverage • Zone 2: All India coverage (Co-payment applicable for Mumbai (including Navi Mumbai & Thane), Delhi NCR, Kolkata & Gujarat State) If You select Zone 2, then 20% Co-payment will apply for treatment in Mumbai (including Navi Mumbai & Thane), Delhi NCR, Kolkata & Gujarat State. This Zone-wise Co-payment shall not be applicable to any claim under Section 3.9 (e-Consultati",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "absolute",
+    "amount": "3000",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "1faddea2d287db36",
+     "page": 43,
+     "clause_id": "room_rent",
+     "quote": "r others) Benefits Inpatient care Covered up to Sum Insured Room rent Option 1: Rs 3,000 per day or Shared Room; whichever is lower Option 2: Rs 5,000 per",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "1faddea2d287db36",
+     "page": 34,
+     "clause_id": "room_category",
+     "quote": "ared accommodation means a Hospital room with two or more patient beds. 11.76 Single Private Room means an air conditioned room in a Hospital where a single patient is accommod",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "been incurred. Sub-limit: a. We will pay above mentioned Pre-hospitalization Medical Expenses only for period up to 90 days immediately preceding the Insured Person’s admission for I",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 180,
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ization claim has been incurred. Sub-limit: a. We will pay Post-hospitalization Medical Expenses only for period up to 180 days immediately following the Insured Person’s discharge from",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "erson’s admission for Inpatient Care or Day Care Treatment or Domiciliary Hospitalization. 3.3 Post-hospitalization Medical Expenses What is covered: We will indemnify, on Reimbursement ba",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 10,
+    "clause_id": "ayush",
+    "quote": "ayurveda, homeopathy, unani or sidha (AYUSH), expenses are covered only if taken in a government Hospital",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1faddea2d287db36",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

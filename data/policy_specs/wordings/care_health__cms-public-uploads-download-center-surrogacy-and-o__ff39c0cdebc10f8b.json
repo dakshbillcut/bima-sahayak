@@ -1,0 +1,375 @@
+{
+ "insurer": "care_health",
+ "product_name": "cms-public-uploads-download-center-surrogacy-and-oocyte-care-cis",
+ "uin": "CHIHLIP24136V012324",
+ "doc_id": "ff39c0cdebc10f8b",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "ff39c0cdebc10f8b",
+     "page": 2,
+     "clause_id": "room_category",
+     "quote": ". Room Rent Modification - Room Rent / Room Category limit gets modified to Single Private Room , if opted. Optional Covers 3.1.2 3.2 1 Surrogacy and Oocyte Care - CHIHLIP2413",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "uring Hospitalization, covered up to Sum insured. - Pre-Hospitalization Medical Expenses and Post-Hospitalization Medical Expenses - Pre-Hospitalization expense cover for 30 days prior to hospitalization & Post-Hospitalization expens",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "o Sum insured. - Pre-Hospitalization Medical Expenses and Post-Hospitalization Medical Expenses - Pre-Hospitalization expense cover for 30 days prior to hospitalization & Post-Hospitalization expense cover for 60 days after discharge; Covered up to Sum Insured. - Home C",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "rs, covered up to Sum Insured. - Day Care Treatments - All Day Care procedures requiring less than 24 hours of hospitalization (day care).covered up to Sum Insured. - Advance Technolo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) 2. Rest Cure, rehabilitation and respite care: (Code- Excl05) 3. Change-of-Gender treatments: (Code- Excl07) 4. Hazardous or Adventure sports: (Code- Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) 3. Change-of-Gender treatments: (Code- Excl07) 4. Hazardous or Adventure sports: (Code- Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Excl07) 4. Hazardous or Adventure sports: (Code- Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) 8. Treatments received in heath h",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) 8. Treatments received in heath hydros, nature cure clinics, spas o",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) 8. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12) 8. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for d",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) 9. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalizatio",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) 10. Unproven Treatments: (Code- Excl16) 11. Sterility and Infertility: (Code- Excl17) 12. Maternity: (Code Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Excl16) 11. Sterility and Infertility: (Code- Excl17) 12. Maternity: (Code Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Excl17) 12. Maternity: (Code Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions. 1. Any item or condition or",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "Excl04) 2. Rest Cure, rehabilitation and respite care: (Code- Excl05) 3. Change-of-Gender treatments: (Code- Excl07) 4. Hazardous or Adventure sports: (Code- Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Excl05) 3. Change-of-Gender treatments: (Code- Excl07) 4. Hazardous or Adventure sports: (Code- Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Excl07) 4. Hazardous or Adventure sports: (Code- Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl09",
+    "quote": "Excl09) 5. Breach of law: (Code- Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) 8. Treatments received in heath h",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl10",
+    "quote": "Excl10) 6. Excluded Providers: (Code- Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) 8. Treatments received in heath hydros, nature cure clinics, spas o",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excl11) 7. Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) 8. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl12",
+    "quote": "Excl12) 8. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for d",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "Excl13) 9. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalizatio",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Excl14) 10. Unproven Treatments: (Code- Excl16) 11. Sterility and Infertility: (Code- Excl17) 12. Maternity: (Code Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Excl16) 11. Sterility and Infertility: (Code- Excl17) 12. Maternity: (Code Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Excl17) 12. Maternity: (Code Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions.",
+    "bbox": null
+   },
+   {
+    "doc_id": "ff39c0cdebc10f8b",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Excl18) (b) Specific Exclusions: Any Claim of an Insured Person arising due to any of the following shall not be admissible unless expressly stated to the contrary elsewhere in the Policy Terms and conditions. 1. Any item or condition or",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}
