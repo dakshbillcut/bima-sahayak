@@ -122,3 +122,12 @@ def test_standard_exclusion_form_of_the_enhanced_si_rule():
     text = NIVA_CLAUSE + ("Excl01 ... In case of enhancement of sum insured the exclusion "
                           "shall apply afresh to the extent of sum insured increase. ")
     assert read_terms(_doc(text)).enhanced_si_restarts.value is True
+
+
+def test_credit_sentence_naming_nothing_is_not_an_empty_list():
+    text = STAR_CLAUSE.split("B. The")[0] + (
+        "B. The Policyholder is entitled to transfer the credits gained from the existing "
+        "Insurer. ")
+    t = read_terms(_doc(text))
+    assert t.credits is None
+    assert any("names no recognised credit" in n for n in t.notes)

@@ -4,7 +4,7 @@ IRDAI's portability rules reach the policyholder through a clause every
 health wording must carry. irdai.gov.in disallows automated access in its
 robots.txt, so the primary source used here is that clause in the policy's own
 contract, quoted with its page. Across the 133 parsed wordings it comes in two
-versions: 46 say apply "at least 30 days before, but not earlier than 60 days
+versions: 45 say apply "at least 30 days before, but not earlier than 60 days
 from the policy renewal date" and 23 say "at least 45 days before"; the
 advisor therefore always uses the window **this** policy states, never a
 remembered rule.
@@ -100,7 +100,10 @@ def read_terms(doc: Document) -> PortabilityTerms:
         listed = [k for k, pat in CREDIT_ITEMS.items() if re.search(pat, c.group(0), re.I)]
         if "waiting_periods_generally" in listed and len(listed) > 1:
             listed.remove("waiting_periods_generally")
-        terms.credits = Quoted(listed, page, _clean(c.group(0), 420))
+        if listed:
+            terms.credits = Quoted(listed, page, _clean(c.group(0), 420))
+        else:
+            terms.notes.append("credit sentence found but it names no recognised credit")
     else:
         terms.notes.append("no list of transferable credits in the clause")
 
