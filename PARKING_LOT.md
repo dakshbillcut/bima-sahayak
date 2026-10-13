@@ -1,0 +1,46 @@
+# Parking lot
+
+Things worth fixing that are outside the current slice. Each track writes under
+its own heading; the owning track decides.
+
+---
+
+## Track A
+
+_Track A writes here._
+
+---
+
+## Track B
+
+Items for **Track A** (files Track A owns):
+
+1. **Gate: tighten D_lo when proportionate deduction is determined.** When the
+   policy states both that proportionate deduction applies and which heads are
+   exempt, the deduction is fixed by the contract, so D_lo could include it.
+   That would shrink the 72 room-breach claims' intervals (median width 0.15)
+   to near zero and catch over-payment on them. Check soundness with
+   `scripts/gate_soundness_sweep.py` before and after. (`src/bima/eval/gate.py`)
+2. **Engine never reads `spec.exclusions`.** Stage 1 checks waiting periods
+   only; the module docstring says it applies exclusions. Either implement or
+   correct the docstring. (`src/bima/engine/claims.py`)
+3. **`tests/test_demo_smoke.py` fails when `web/dist/` is not built** (any
+   fresh clone or second worktree): `71,750 is not on the rendered page`. It
+   passes once `web/dist` exists. Skip with a reason, or build first.
+
+Items for **Track B** (later):
+
+4. `scripts/run_b4_scaled.py` keeps only the first three gate violations per
+   claim, which made two `reports/05` figures irreproducible. Keep them all on
+   any re-run.
+5. `scripts/analyse_a3_life.py` pools three seeds as n = 1,245 in McNemar and
+   resamples examples rather than awards; report per-seed or seed-averaged
+   tests clustered by award.
+6. `docs/MODELS.md` is stale on B1 (says BGE-M3 is pending); the B1 module
+   docstring says relevance uses outcome at ~9% density (code ignores outcome;
+   41.2%).
+7. `scripts/build_award_db.py` parses `cio_books/` and `cio_awards/`, which
+   share 70 files; deduplicate by sha256 before parsing (pending the owner's
+   answer on deduplication).
+8. The synthetic generator's prices are uncited constants while CGHS/PMJAY
+   tables sit unused in `data/reference/`; V0 could use them.
