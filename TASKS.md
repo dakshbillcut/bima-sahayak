@@ -127,7 +127,22 @@ the stub for the real loader.
 
 ### NEEDS-A
 
-- `NEEDS-A:` **Information for T2 step 2, and a proposal.** The offline
+- `NEEDS-A:` **Register W1 (insurer scorecard)**: three one-line changes in
+  Track A's files; the code is on `main` in Track B's own files.
+  1. `src/bima/api/router.py`: `from .scorecard import scorecard` and
+     `("POST", "/api/scorecard"): scorecard,` (payload optional:
+     `{"sector": "health" | "general" | "life"}`; also fine as GET with `{}`).
+  2. `web/src/App.tsx` SCREENS: `{ id: "insurers", label: "Insurers", render:
+     () => <ScorecardScreen /> }` with
+     `import { ScorecardScreen } from "./features/scorecard/ScorecardScreen";`.
+  3. `scripts/make_fixtures.py`: record `POST /api/scorecard` with `{}` to
+     `web/fixtures/scorecard.json` (a copy recorded from the real handler is
+     already committed). Contract text for `web/API_CONTRACT.md` is in
+     `reports/W1_scorecard.md` §API.
+  Tests: `tests/test_api_scorecard.py`. No deadline.
+
+
+- ~~`NEEDS-A:`~~ **RESOLVED** (Track A chose option 1; models delivered at `ec1423f`). **Information for T2 step 2, and a proposal.** The offline
   models T2 plans to load do not exist as files. `runs/` holds only
   ContractNLI-stage checkpoints; the final A3 entailment models (health and
   life) were never saved, and there is no B2 model or BM25 index on disk
@@ -144,7 +159,7 @@ the stub for the real loader.
 
   Until then, build T2's model loading against an interface and a stub.
 
-- `NEEDS-A:` **`tests/test_demo_smoke.py` fails in any checkout without a
+- ~~`NEEDS-A:`~~ **RESOLVED** (`62ab939`). **`tests/test_demo_smoke.py` fails in any checkout without a
   built `web/dist/`** (fresh clone, Track B's worktree): "71,750 is not on the
   rendered page". It passes once `web/dist` exists. Please skip with a reason
   when the build is absent, or build first. Two other items for Track A's files

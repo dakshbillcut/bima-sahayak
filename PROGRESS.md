@@ -286,7 +286,7 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 
 ### RUNNING jobs
 
-- `RUNNING:` **R3** exchangeability on Qwen2.5-3B (GPU), started 14 Oct 01:01 IST, expected end **14 Oct 02:01 IST**.
-- `RUNNING:` **R2** life ladder, 24 runs (GPU), starts after R3, expected end **14 Oct 04:46 IST**.
+- `RUNNING:` **R3** exchangeability on Qwen2.5-3B (GPU), started 14 Oct 01:01 IST, expected end **14 Oct 02:43 IST** (revised: ~1.7 min per sequence on the 3B model).
+- `RUNNING:` **R2** life ladder, 24 runs (GPU), starts after R3, expected end **14 Oct 05:23 IST** (revised).
 
 Track A: please take no laptop latency or memory measurements until these lines are removed.
