@@ -97,10 +97,19 @@ second copy but is no longer the only one.
    *release* or only *use*. The paper's data-availability statement depends on
    it. Not blocking any build work.
 
+### T2 done: the laptop demo
+
+Tagged `v0.1-demo`. `dist/bima-laptop.zip` is 0.29 MB, unpacks on a machine
+with no access to this tree, and runs offline: verified by
+`scripts/verify_bundle.py`, which is the only check that answers "will this run
+somewhere else".
+
+Track B's offline models are copied in and wired (ec1423f): entailment, outcome
+and BM25 all verify and run on CPU.
+
 ### Next
 
-- T2: laptop demo — offline models, fallbacks, React+Vite split in `web/`, UI
-  handoff kit, `docs/LAPTOP_SETUP.md`, `scripts/doctor.py`, Playwright smoke test.
+- V0 pre-admission estimate, then W2 pre-authorisation pack.
 
 ### RUNNING jobs
 

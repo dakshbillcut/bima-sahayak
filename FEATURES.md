@@ -1,24 +1,87 @@
-# Features: completion contract (BUILD_PLAN §10)
+# FEATURES — the completion contract
 
-Every feature of the original brief ends as **built**, **built (workaround
-version)**, or **out of scope** with an agreed reason. Each track keeps the rows
-it owns current, under its own heading.
+Every feature from the original brief, with its status. Nothing is dropped
+silently: a row ends as **built**, **built (workaround)**, or **out of scope**
+with a written reason that the reviewer has agreed.
 
----
+Statuses: `built` · `built (workaround)` · `in progress` · `not started` ·
+`out of scope`
 
-## Track A
+Last updated: 14 October 2026, after T2.
 
-_Track A writes here (rows 1, 4, 5, 6–12, 14, 16, 17, 18, 20, 21)._
-
----
-
-## Track B
-
-| # | Feature from the original brief | Planned as | Status | Tag | Test file | Evaluation report | Demo step |
+| # | Feature | Status | Planned as | Tag | Tests | Evaluation | Demo step |
 |---|---|---|---|---|---|---|---|
-| 2 | Read the policy | V1 step 1 (parse the health wordings into PolicySpecs) | not started | — | — | — | — |
-| 3 | Read the bill | R7, synthetic bills only | not started | — | — | — | — |
-| 13 | Rebroking | W4: switching and porting advisor, no sale | not started | — | — | — | — |
-| 15 | Insurer scorecard | W1: from published data | not started | — | — | — | — |
-| 19 | Our own benchmarks | Existing experiments, packaged with R1 | in progress: `reports/HEADLINE_NUMBERS.md`, `results/figures/`, `docs/PAPER_FACTS.md` current at 14 Oct | — | `tests/test_paper_tables.py` | `reports/HEADLINE_NUMBERS.md` | — |
-| 6 (models) | Fight denials: entailment, win chance, precedents | Offline models for Track A's V2/T2 | **models built** `ec1423f` (entailment, calibrated outcome, BM25) | — | `tests/test_outcome_artifact.py` | `models/build_records/` | Track A |
+| 1 | Vernacular voice input | **in progress** | T2 + V3 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
+| 2 | Read the policy | **not started** | V1 step 1, W3 | — | — | — | — |
+| 3 | Read the bill | **not started** | R7 (synthetic only) | — | — | — | — |
+| 4 | Predict deductions before admission | **not started** | V0 | — | — | — | — |
+| 5 | Faster cashless pre-authorisation | **not started** | W2 (pack, not NHCX) | — | — | — | — |
+| 6 | Fight denials: entailment, win chance, precedents | **in progress** | existing A3/B2/B1, surfaced in V2 | — | `test_api_models.py` | A3, B2, B1 in `reports/` | — |
+| 7 | Appeal letters up to the Ombudsman | **not started** | V2 | — | — | — | — |
+| 8 | Audit the bill, catch proportionate deduction | **built** | existing engine + gate | `v0.1-demo` | `test_api_adjudicate.py`, `test_demo_smoke.py` | `reports/03_verification.md` | §1, §4 |
+| 9 | Underinsurance check | **not started** | W3 | — | — | — | — |
+| 10 | ULIP / endowment mis-selling and true cost | **not started** | V4 + W5 | — | — | — | — |
+| 11 | Insurance Q&A copilot | **not started** | V3 | — | — | — | — |
+| 12 | Portfolio dashboard | **not started** | W3 | — | — | — | — |
+| 13 | Rebroking | **not started** | W4 (advisor, no sale) | — | — | — | — |
+| 14 | Comparison from AA / ABHA data | **not started** | W3 (upload); AA and ABHA themselves out of scope | — | — | — | — |
+| 15 | Insurer scorecard | **not started** | W1 (published data) | — | — | — | — |
+| 16 | Problem clauses in policy wordings | **not started** | V1 | — | — | `reports/06_disputeproneness.md` (detectors exist) | — |
+| 17 | Score for every policy | **not started** | V1 | — | — | — | — |
+| 18 | Synthetic hospital bills | **built** | `bima.synth.bills` | `v0.1-demo` | `test_wording_and_synth.py` | — | — |
+| 19 | Our own benchmarks | **built** | A1, A2, A3, B1, B2, B4, phases 4/6/7 | `v0.1-demo` | across the suite | `reports/00`–`08` | — |
+| 20 | Deterministic engine and verification gate | **built** | `bima.engine.claims`, `bima.eval.gate` | `v0.1-demo` | `test_claims_engine.py`, `test_gate.py`, `test_metamorphic.py` | `reports/03_verification.md` | §1, §4 |
+| 21 | Bima Sugam integration | **out of scope** | no public API exists | — | — | — | — |
+
+---
+
+## Not in the numbered list, but delivered
+
+| Item | Status | Where |
+|---|---|---|
+| Laptop demo: one unzip, one command, works offline | **built** | `dist/bima-laptop.zip`, verified by `scripts/verify_bundle.py` |
+| React + Vite frontend the owner can redesign | **built** | `web/`, with `UI_BRIEF.md`, `API_CONTRACT.md`, fixtures |
+| Offline trained models on CPU | **built** | `models/`, hash-verified; entailment, outcome, BM25 |
+| Setup guide for a non-technical reader | **built** | `docs/LAPTOP_SETUP.md` |
+| `doctor.py`: diagnose and fix | **built** | `scripts/doctor.py` |
+| Demo script with asserted figures | **built** | `DEMO_SCRIPT.md`, asserted by `tests/test_demo_smoke.py` |
+| Permissions and licence record | **built** | `docs/PERMISSIONS.md` — **incomplete by design**, see below |
+
+---
+
+## Rows at risk, flagged early as the plan requires
+
+**None yet.** T2 came in on its 4-day box. The queue from here is V0 (1d),
+W2 (1.5d), V1 steps 2–4 (4d), V2 (5d), V3 (4d), W3 (2d), V4+W5 (3d). The two
+that could slip are V2 and V3, both of which depend on the budget ledger for
+their live-LLM paths; both have a template path that works without it, so the
+risk is to quality rather than to existence.
+
+**Will be flagged the moment it is visible**, not at the end.
+
+---
+
+## Out of scope, with reasons
+
+| Feature | Why |
+|---|---|
+| Bima Sugam integration (#21) | No public API exists. The input layer is kept pluggable so one can be added without rework. |
+| NHCX cashless pre-auth (inside #5) | NHCX connects hospitals, insurers and TPAs — not patient-facing apps. W2 builds the pack a patient hands over instead. |
+| Account Aggregator data (inside #14) | Only a regulated Financial Information User may receive AA data. W3 takes uploads instead. |
+| ABHA / ABDM records (inside #14) | Needs ABDM registration, NHA approval and a security audit; hospital bills are not a standard ABDM record type. W3 takes uploads instead. |
+| Rebroking with a sale (inside #13) | Needs an IRDAI broker or agent licence. W4 advises and never sells. |
+| Insurer cashless speed and rejection reasons (inside #15) | Not published by IRDAI or by insurers (Lok Sabha reply, 24 July 2026). W1 shows what *is* published and labels the rest "not published". |
+| Lapse and mis-selling prediction with ML (inside #10) | No labelled Indian dataset exists. W5 uses sourced rules instead, each with its regulation. |
+| Real hospital bill reading (#3) | Zero real bills, and D8 says synthetic only. R7 runs on synthetic bills and every mention will say so. |
+
+---
+
+## A note on `docs/PERMISSIONS.md`
+
+It is deliberately **incomplete**, and that is its current correct state. D7
+records that the professor obtained permission, but no written artefact exists
+yet, and permission to *use* is not permission to *redistribute* — a university
+cannot grant that over IRDAI's or an insurer's copyright. The file has a blank
+confirmation block, and a release checklist where nothing is ticked.
+
+It blocks no build work. It blocks publishing the corpus, which is correct.
