@@ -1,0 +1,151 @@
+/**
+ * The only place the frontend talks to the backend.
+ *
+ * Two rules the redesign must keep:
+ *
+ * 1. **The frontend never computes money, scores or dates.** Every rupee
+ *    figure on screen is a number the engine returned, rendered as-is. If a
+ *    value you need is not in the response, add it to the API -- do not derive
+ *    it here, because a derived figure can disagree with the audit trail, and
+ *    the audit trail is the point.
+ * 2. **Fixture mode must stay working.** `npm run dev:fixtures` serves the
+ *    recorded responses in `web/fixtures/` with no backend running.
+ */
+
+export type GateInfo = {
+  checked: number;
+  is_engine_answer: boolean;
+  flagged: boolean;
+  violations: string[];
+  p_lo: number | null;
+  p_hi: number | null;
+  relative_width: number | null;
+  engine_answer_flagged: boolean;
+  repudiated: boolean;
+  grounds: string[];
+};
+
+export type Step = {
+  label: string;
+  amount: number;
+  running_total: number;
+  clause_id: string | null;
+  rule: string;
+  because: string;
+};
+
+export type BillLine = {
+  description: string;
+  head: string;
+  amount: number;
+  non_payable: boolean;
+  reason: string | null;
+};
+
+export type Adjudication = {
+  claim_id: string;
+  outcome: string;
+  gross: number;
+  admissible: number;
+  payable: number;
+  total_deducted: number;
+  steps: Step[];
+  repudiation_grounds: string[];
+  warnings: string[];
+  lines: BillLine[];
+  explain: string;
+  eligible_room_per_day: number;
+  room_charged_per_day: number;
+  length_of_stay_days: number;
+  gate: GateInfo;
+};
+
+export type Capabilities = {
+  mode: "offline" | "online";
+  requested_mode: string;
+  llm: boolean;
+  voice: boolean;
+  explanations: "model" | "template";
+  reason: string;
+};
+
+export type Health = {
+  ok: boolean;
+  api_version: string;
+  capabilities: Capabilities;
+  models: { loaded: string[]; missing: string[]; reason: string };
+  engine: string;
+  gate: string;
+};
+
+export type Scenario = {
+  id: string;
+  name: string;
+  blurb: string;
+  policy: Record<string, number | boolean>;
+  claim: Record<string, unknown>;
+};
+
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number, readonly kind?: string) {
+    super(message);
+  }
+}
+
+async function fixture<T>(name: string): Promise<T> {
+  const r = await fetch(`./fixtures/${name}.json`);
+  if (!r.ok) throw new ApiError(`fixture ${name} missing`, r.status);
+  return (await r.json()) as T;
+}
+
+async function call<T>(path: string, body?: unknown): Promise<T> {
+  const r = await fetch(path, {
+    method: body === undefined ? "GET" : "POST",
+    headers: body === undefined ? {} : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await r.text();
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new ApiError(`${path} returned non-JSON (${r.status})`, r.status);
+  }
+  if (!r.ok) {
+    const e = parsed as { error?: string; kind?: string };
+    throw new ApiError(e.error ?? `${path} failed`, r.status, e.kind);
+  }
+  return parsed as T;
+}
+
+export async function getHealth(): Promise<Health> {
+  if (__USE_FIXTURES__) return fixture<Health>("health");
+  return call<Health>("/api/health");
+}
+
+export async function getScenarios(): Promise<Scenario[]> {
+  if (__USE_FIXTURES__) {
+    const f = await fixture<{ scenarios: Scenario[] }>("scenarios");
+    return f.scenarios;
+  }
+  const f = await call<{ scenarios: Scenario[] }>("/api/scenarios");
+  return f.scenarios;
+}
+
+export async function adjudicate(payload: {
+  policy: Record<string, unknown>;
+  claim: Record<string, unknown>;
+  candidate?: number;
+}): Promise<Adjudication> {
+  if (__USE_FIXTURES__) {
+    // Fixtures are recorded per scenario; the slider is disabled in this mode
+    // because recomputing a settlement is the backend's job, never the UI's.
+    const id = (payload.claim as { _fixture?: string })._fixture ?? "room_upgrade";
+    return fixture<Adjudication>(`adjudicate_${id}`);
+  }
+  return call<Adjudication>("/api/adjudicate", payload);
+}
+
+/** Indian digit grouping, for display only. Never used to compute. */
+export const inr = (n: number): string =>
+  "₹" + Math.round(n).toLocaleString("en-IN");
