@@ -144,7 +144,41 @@ the stub for the real loader.
 
   Until then, build T2's model loading against an interface and a stub.
 
-### B2: budget ledger
+- `NEEDS-A:` **`tests/test_demo_smoke.py` fails in any checkout without a
+  built `web/dist/`** (fresh clone, Track B's worktree): "71,750 is not on the
+  rendered page". It passes once `web/dist` exists. Please skip with a reason
+  when the build is absent, or build first. Two other items for Track A's files
+  are in `PARKING_LOT.md` (gate D_lo tightening; engine never reads
+  `exclusions`). No deadline.
+
+### B2: budget ledger — DONE (`71b9629`)
+
+### B4: V1 step 1 — parse the health wordings into PolicySpecs
+
+**Outcome.** Every health policy document on disk is either a PolicySpec
+(executable or not, with the reason) or a recorded failure with its reason,
+and Track A builds V1's scores on the result.
+
+**Acceptance criteria.**
+1. Every PDF in `data/raw/health_wordings/` is accounted for: parsed,
+   duplicate (by sha256), not health (with evidence), or failed (with reason).
+2. No hand-patching of individual policies.
+3. Every extracted field carries an Evidence span (clause, page) or is marked
+   absent; assumed values are labelled as assumed.
+4. Executability is verified by running each spec through the engine on the
+   standard basket, not by reading a flag.
+5. Counts announced in `PROGRESS.md` with a commit hash.
+
+**Files.** `src/bima/parsing/**` (new wording-to-spec code), a runner in
+`scripts/`, tests in `tests/`, outputs in `data/processed/policy_specs_wordings/`
+(gitignored) plus a committed summary in `results/`.
+
+**Measure.** Parse / executable / failure counts by insurer; field fill rate;
+a hand-checked sample of fields against the PDF (precision with Wilson CI).
+
+**Time box.** 2 days.
+
+### B2 (plan)
 
 **Outcome.** Every paid API call, from either track, is checked against its
 task's cap before it is sent and recorded after, in one ledger.

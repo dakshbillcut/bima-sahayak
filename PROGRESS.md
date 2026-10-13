@@ -114,10 +114,11 @@ second copy but is no longer the only one.
 
 | | |
 |---|---|
-| Current task | B2: budget ledger (`src/bima/llm/budget.py`), then B3 (finish T1) |
+| Current task | **B4: V1 step 1** (parse the health wordings into PolicySpecs) |
+| Done | B1, B2 (budget ledger), B3 (T1 docs), offline demo models, bug 21 |
 | Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
-| Branches | `trackB/t1-docs` (drafts), `trackB/budget` (next) |
-| Last green commit on `main` from Track B | `71b9629` (budget ledger) |
+| Last green Track B merge on `main` | see `git log`: "REPORT_FOR_REVIEW (Track B report 1)…" (606 passed, 8 skipped; 21/21 reverts) |
+| Report | `REPORT_FOR_REVIEW.md` → Track B → Report 1, with five questions for the owner |
 
 ### How Track B merges
 
@@ -195,39 +196,36 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 
 ### Done
 
-- **B1 (read-only drafting), 13–14 Oct.** Read the plan, reports 00–08,
-  `results/`, the source tree and the handoff zip. Drafted `docs/EXPLAINED.md`
-  (sections 1–4, 8–10), `docs/INVENTORY.md` (+ `docs/INVENTORY_FILES.md`, the
-  per-file hashes) and `reports/HEADLINE_NUMBERS.md` outside the repository.
-  Committed on `trackB/t1-docs` at `f265dee`; merged to `main` at `32a2680`.
-- **`verify_silent_bugs.py` restores byte-for-byte** (`32a2680`). It used
-  `write_text`, which on Windows turned LF into CRLF; with T0's
-  `.gitattributes` every harness run left ~15 files showing as modified in
-  whichever worktree ran it. Still 20/20 verified.
-- **B2 budget ledger** merged at `71b9629`: 553 passed, 8 skipped
-  (data-dependent tests skip in a worktree without `data/processed`),
-  ruff clean, 20/20 bug reverts caught.
+- **B1** read-only drafting (13–14 Oct).
+- **Harness** restores files byte-for-byte (`32a2680`).
+- **B2** budget ledger (`71b9629`).
+- **A3 leakage audit** (`524a3d3`), **gate soundness sweep** (`9eca2cf`),
+  **bug 21** fixed and Phase 2 regenerated (`44aaa15`).
+- **Offline demo models** (`ec1423f`).
+- **B3 / T1 complete**: `docs/EXPLAINED.md`, `docs/INVENTORY.md`,
+  `docs/PAPER_FACTS.md` (+ `docs/prompts/`), `reports/HEADLINE_NUMBERS.md`,
+  `results/figures/`, `results/failure_examples.md`,
+  `results/corpus_counts.json`; `docs/PERMISSIONS.md` row 10 corrected.
 
 ### Findings (each is in the relevant document)
 
-1. **No final trained model is on disk.** `runs/` holds only the *ContractNLI
-   stage* checkpoints (18 files, 10.5 GiB). The ombudsman-stage A3 models
-   behind every reported A3 score were evaluated and never saved
-   (`train_entailment.py` passes no `save_to` for that stage). There is also no
-   B2 model file and no BM25 index. **This affects T2 step 2** (see the
-   `NEEDS-A:` line in `TASKS.md`).
-2. **`results/paper_tables.json` has empty `phase2_underpowered` and
-   `phase2_current` sections.** `scripts/merge_paper_tables.py` moves the
-   Phase 2 tables into those keys; a second run finds nothing to move and
-   writes `{}`. So the B2/A3/B1 Phase 2 tables have no machine-readable file.
-   The numbers survive in `reports/02` and can be regenerated from stored
-   predictions with no API spend. Track B fixes this as **bug 21**, with a
-   revert-verified test.
-3. **`reports/02` §7 mislabels one comparison:** "+0.145 [+0.087, +0.203],
-   weakest encoder vs best prompted arm" is legal-bert vs 3-shot *Google*, the
-   *worst* prompted arm. The weakest-vs-best gap is 0.091 on point estimates;
-   its interval was not recorded.
-4. **The demo depends only on pydantic** today; the prototype loads no weights.
+1. **A3 health test overlaps train**: 212 of 353 test examples (a duplicated
+   book under different casing). On the clean 141, encoders do not beat
+   Claude prompting. Life split clean. `results/a3_leakage_audit.json`.
+2. **B2** has the same duplicate across folds 3 and 4 (0.847 → 0.827 without
+   it); calibration finding unchanged.
+3. **B4's gate effect substitutes the engine's answer** (the answer key).
+4. **All LLM experiments share one nested seed-11 claim sequence**; no
+   held-out tuning set.
+5. **No evaluated model was ever saved**; demo models rebuilt and checked.
+6. **Bug 21**: `paper_tables.json` had lost its Phase 2 tables; fixed.
+7. The "560 claims over seven seeds" gate test did not exist; now measured
+   (0/560, 0/4,000).
+8. `reports/05`'s "₹16,970" and "₹20–870" are not reproducible from stored
+   files; B4 scaled made 1,600 calls but counted 1,500.
+9. Engine never reads `exclusions`; synthetic claims never exercise ICU.
+10. The corpus carries names, addresses, phone and policy numbers; no
+    redaction exists.
 
 ### Disagreements between the plan and the repository
 
@@ -248,9 +246,13 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 
 ### Next
 
-1. B3: finish `EXPLAINED.md` §5–7 and `PAPER_FACTS.md`; fix bug 21.
-2. B4: V1 step 1.
-3. Produce the missing offline models if Track A answers `ok` (TASKS.md).
+1. **B4: V1 step 1** — parse the health wordings (on disk: 214 PDFs, 205
+   distinct, 3 of them life contracts) into PolicySpecs; announce counts
+   (parsed / executable / failed with reasons) with a commit hash.
+2. B5: R2 (recent life awards into Phase 7) and R3 (larger exchangeability
+   model) as background GPU jobs, with `RUNNING:` lines.
+3. B6: W1 insurer scorecard; B7: R5 (budget) and R4; B8: R8 and the W5
+   research add-on; B9: W4; B10: R7; B11: R6 after the demo; B12 final.
 
 ### RUNNING jobs
 
