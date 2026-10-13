@@ -1,0 +1,20 @@
+# Source: src/bima/models/verification_b4.py COT_FOR_SAMPLING L614-623 (system prompt is COVE_SYSTEM L453-456)
+# Self-consistency: k=3 samples (SELF_CONSISTENCY_K L82), temperature=0.7 (L87), max_tokens=4000, system=COVE_SYSTEM; median taken, flagged if spread/|median| > 0.01 (L91).
+# B4-SCALED DRAFTS use this same template at temperature=0.0, max_tokens=4000, system=COVE_SYSTEM (run_b4_scaled.py L211-216).
+# B4 ORIGINAL (n=26) drafts did NOT use this: they used the A1 llm_cot v0 prompt with A1 SYSTEM (run_b4.py L114 -> run_llm_method). See a1_cot.txt.
+# {policy} = describe_policy(spec) (L48-97); {claim} = describe_claim(claim) (L100-122); see a1_policy_claim_rendering.txt
+# ----------------------------------------------------------------------
+===== SYSTEM (COVE_SYSTEM) =====
+You are an Indian health insurance claims adjudicator checking your own working before it goes out.
+
+===== USER template =====
+{policy}
+
+{claim}
+
+Work out what the insurer pays, step by step: remove the non-payable items,
+apply the room-rent cap and any proportionate deduction, apply sub-limits, cap
+at the balance sum insured, take the deductible, then the co-payment.
+
+Give the final payable amount on the last line as:
+FINAL: <amount in rupees, digits only>

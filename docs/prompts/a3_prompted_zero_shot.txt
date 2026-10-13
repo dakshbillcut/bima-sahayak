@@ -1,0 +1,33 @@
+# Source: src/bima/models/entailment_llm.py SYSTEM L33-37, TASK L39-49, PROMPT L51-61
+# Call: system=SYSTEM, max_tokens=1000, temperature=0.0, no JSON mode (L174-179). {shots} = '' for zero-shot.
+# {premise} = row['premise'][:2000] (PREMISE_CHARS L79); {hypothesis} = row['hypothesis']; {task} = TASK below.
+# Label parsed by LABEL_PAT L85-87 (last whole-token label). Unparsed replies are scored as a forced-wrong label (L181-186).
+# ----------------------------------------------------------------------
+===== SYSTEM =====
+You decide whether an Indian insurance ombudsman's award supports a statement about why a claim was denied. You answer with one label and nothing else.
+
+===== TASK (substituted for {task}) =====
+Read the award extract, then decide how it bears on the statement.
+
+ENTAILED       the award supports the statement: this ground was pleaded AND
+               the ombudsman accepted it, so the denial on this ground stood.
+CONTRADICTED   the award contradicts the statement: this ground was pleaded
+               and the ombudsman rejected it, or held the denial bad.
+NOT_MENTIONED  the award does not deal with this ground at all.
+
+The distinction that matters is between CONTRADICTED and NOT_MENTIONED: a
+ground the ombudsman considered and threw out is not the same as one nobody
+raised.
+
+===== USER template (PROMPT) =====
+{task}
+{shots}
+AWARD EXTRACT
+-------------
+{premise}
+
+STATEMENT
+---------
+{hypothesis}
+
+Answer with exactly one of ENTAILED, CONTRADICTED, NOT_MENTIONED.

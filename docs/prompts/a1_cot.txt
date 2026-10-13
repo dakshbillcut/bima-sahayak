@@ -1,0 +1,69 @@
+# Source: src/bima/models/deduction_a1.py  PROMPT_VARIANTS['llm_cot'] (L191-360)
+# Call: LlmClient.complete(prompt, system=SYSTEM, temperature=0.0, max_tokens=max_tokens_for(method), json_mode=(method=='llm_structured')) -- deduction_a1.py L588-615 / run_a1_scaled.py L148-157. max_tokens_for (L570-574): direct 1000, cot 4000, structured 3000, pal 8000 (current code; values in force for the 17-Sep n=12 run are not recorded).
+# {policy} = describe_policy(spec) (L48-97); {claim} = describe_claim(claim) (L100-122); see a1_policy_claim_rendering.txt
+# Rendered with str.format so {{ }} appear as the literal braces sent.
+# ----------------------------------------------------------------------
+===== SYSTEM (L125-139), sent as the system message for every A1 method =====
+You are an Indian health insurance claims adjudicator. You compute the amount an insurer will actually pay on a hospitalisation claim, applying the policy's terms exactly as written.
+
+Apply the deductions in this order, which is what Indian TPAs do:
+  1. remove non-payable items
+  2. cap the room charge at the eligible rate
+  3. apply proportionate deduction to associated heads, if the policy says so and the room limit was breached
+  4. apply any sub-limits
+  5. cap at the balance sum insured
+  6. subtract the deductible
+  7. apply co-pay to what remains
+
+Order matters: co-pay before the deductible gives a different answer.
+
+===== USER template v0 = original wording, used in A1 n=12 (runs/a1) and A1 n=150 main run; source src/bima/models/deduction_a1.py L148-155 (COT) =====
+{policy}
+
+{claim}
+
+Work through the deductions in order, showing each step and its rupee effect.
+Then give the final payable amount on the last line, formatted exactly as:
+
+FINAL: <number>
+
+===== USER template v1 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L221-229 =====
+{policy}
+
+{claim}
+
+Take the deductions one at a time. For each, say what it is and how many
+rupees it removes. When you have finished, put the payable amount on its own
+final line in exactly this form:
+
+FINAL: <number>
+
+===== USER template v2 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L230-237 =====
+{policy}
+
+{claim}
+
+Reason through the settlement step by step, showing the running balance after
+each deduction. End your reply with a line of exactly this form:
+
+FINAL: <number>
+
+===== USER template v3 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L238-245 =====
+{policy}
+
+{claim}
+
+Explain how this claim settles, deduction by deduction, with the rupee effect
+of each. Finish with the payable amount on the last line as:
+
+FINAL: <number>
+
+===== USER template v4 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L246-253 =====
+{policy}
+
+{claim}
+
+Adjudicate this claim in writing. Show each stage and what it costs the
+claimant. The last line of your answer must read:
+
+FINAL: <number>

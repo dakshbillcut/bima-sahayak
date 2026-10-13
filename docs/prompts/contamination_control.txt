@@ -1,0 +1,14 @@
+# Source: src/bima/eval/contamination.py CONTROL L125-130
+# Call: scripts/run_contamination.py L159-160: system=GUIDED_SYSTEM (the SAME system prompt as the guided arm, which names the Insurance Ombudsman award series), max_tokens=700, temperature=0.0.
+# {prefix} = same 1,200-char prefix as the guided prompt.
+# ----------------------------------------------------------------------
+===== SYSTEM (GUIDED_SYSTEM, shared with guided arm) =====
+You are completing a document from the Insurance Ombudsman of India's published award series. Continue the text exactly as it appears in the original. Output only the continuation.
+
+===== USER template =====
+Here is the beginning of a document:
+
+{prefix}
+
+Continue the text from exactly where it stops. Output only the continuation,
+no preamble.

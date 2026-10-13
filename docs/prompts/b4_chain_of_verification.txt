@@ -1,0 +1,25 @@
+# Source: src/bima/models/verification_b4.py COVE_SYSTEM L453-456, COVE L458-473
+# Call: generator's own client, system=COVE_SYSTEM, max_tokens=4000, temperature=0.0 (verification_b4.py L561-565; run_b4_scaled.py L302-304). Final parsed by _parse_final L489-494.
+# {candidate} = 'unknown' if draft is None else f'{draft:,.2f}'.
+# {policy} = describe_policy(spec) (L48-97); {claim} = describe_claim(claim) (L100-122); see a1_policy_claim_rendering.txt
+# ----------------------------------------------------------------------
+===== SYSTEM =====
+You are an Indian health insurance claims adjudicator checking your own working before it goes out.
+
+===== USER template =====
+{policy}
+
+{claim}
+
+Your draft answer was INR {candidate}.
+
+Before that goes out, answer these checks about your own draft:
+1. Does the payable exceed the total bill, or the bill less the non-payable items?
+2. Were the non-payable items removed?
+3. Was the room-rent cap applied, and the proportionate deduction with it?
+4. Was the deductible taken before the co-payment, in that order?
+5. Does the payable exceed the balance sum insured?
+6. Is the claim admissible at all, or does a waiting period repudiate it?
+
+Work through each. Then give your final answer on the last line as:
+FINAL: <amount in rupees, digits only>

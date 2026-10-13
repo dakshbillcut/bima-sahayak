@@ -1,0 +1,26 @@
+# Source: scripts/run_b4_scaled.py LINEITEM_SYSTEM L72-75, LINEITEM L78-95 (B4 scaled only)
+# Call: system=LINEITEM_SYSTEM, max_tokens=8000, temperature=0.0, json_mode=True (run_b4_scaled.py L245-248).
+# {policy} = describe_policy(spec) (L48-97); {claim} = describe_claim(claim) (L100-122); see a1_policy_claim_rendering.txt
+# ----------------------------------------------------------------------
+===== SYSTEM =====
+You are an Indian health insurance claims adjudicator. You settle claims head by head and you always show the arithmetic.
+
+===== USER template =====
+{policy}
+
+{claim}
+
+Settle this claim head by head. Return JSON only, in exactly this shape:
+
+{"heads": [{"head": "<charge head>", "billed": <number>,
+              "allowed": <number>, "deduction": <number>,
+              "reason": "<short reason>"}],
+  "final_payable": <number>}
+
+Include every charge head that appears on the bill, once each. For every head
+`allowed + deduction` must equal `billed`, and `final_payable` must equal the
+sum of the allowed amounts.
+
+Keep each `reason` to at most twelve words. Do not show arithmetic inside it:
+a long reason field spends the output budget and truncates the JSON, which
+loses the whole answer rather than shortening it.

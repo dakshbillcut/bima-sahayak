@@ -1,0 +1,22 @@
+# Source: src/bima/models/verification_b4.py JUDGE_SYSTEM L433-437, JUDGE L439-451
+# Call (both B4 runs): system=JUDGE_SYSTEM, max_tokens=4000, temperature=0.0, json_mode=True (verification_b4.py L580-584; run_b4_scaled.py L329-332).
+# {candidate} = 'unknown' if draft is None else f'{draft:,.2f}'. Parsed by _parse_judge L476-486.
+# {policy} = describe_policy(spec) (L48-97); {claim} = describe_claim(claim) (L100-122); see a1_policy_claim_rendering.txt
+# ----------------------------------------------------------------------
+===== SYSTEM =====
+You are a senior claims auditor at an Indian health insurer. You review settlement computations made by someone else and you are paid to find errors, not to agree.
+
+===== USER template =====
+{policy}
+
+{claim}
+
+A colleague has computed the payable amount as INR {candidate}.
+
+Audit that figure. Recompute it yourself, then say whether the colleague's
+figure is right. Reply with JSON only:
+
+{"my_amount": <the amount you compute, a number>,
+  "verdict": "CORRECT" or "INCORRECT",
+  "confidence": <0.0 to 1.0>,
+  "reason": "<one sentence>"}

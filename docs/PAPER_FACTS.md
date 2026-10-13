@@ -1,0 +1,650 @@
+# Paper facts
+
+Everything the paper rewrite needs that the reader cannot see in the
+repository, one section per item of BUILD_PLAN §9, then the five questions.
+Every fact names its source file. **"Not recorded"** means no file on disk
+holds it; nothing here is reconstructed from memory. Compiled 14 October 2026
+from the repository at `main` (`ae36eb1` and later), by reading files and
+re-running analyses that need no API calls.
+
+Three findings from this compilation change what the paper can claim. They
+are listed first, with full detail in the items below.
+
+1. **The A3 health test set overlaps its training set** (item 3). 212 of the
+   353 test examples (60 of 99 awards) have a premise that is also in train,
+   because one Ombudsman book was in the corpus twice under different filename
+   casing. On the 141 clean examples, fine-tuned encoders still beat Gemini
+   prompting, but **none beats Claude Haiku prompting** with an interval
+   clear of zero. `results/a3_leakage_audit.json`.
+2. **The gate's improvement in B4 is partly by construction** (Q2). When the
+   gate flags a draft, the draft is replaced by the engine's answer, which is
+   also the ground truth. The +38/+42 points measure how often the gate flags
+   wrong drafts (and never right ones), not a repair a real system could make
+   without the engine.
+3. **Every LLM experiment ran on one nested sequence of synthetic claims**
+   (item 5): A1's 12 ⊂ B4's 26 ⊂ B4's 100 ⊂ A1's 150 ⊂ the gate study's 200,
+   all from seed 11, with no held-out tuning set.
+
+---
+
+## Data
+
+### 1. Sources: documents, dates, insurers, collection date
+
+"Collected" is the file modification time on the lab PC (no download log
+records a timestamp: every `_download_log.jsonl` has only url, path, sha256,
+bytes, source, content_type, is_pdf, error). Wayback capture dates are when
+the archive saw the document, not when this project fetched it.
+
+| Source | Documents | Date range of content | Insurers | Collected | File |
+|---|---|---|---|---|---|
+| Ombudsman award books (`data/raw/cio_books/`) | 123 PDFs (122 distinct by sha256); URL list 142 → 123 after dedup | 2003–2017 | many (see award counts) | 3 Sep 2026 | `data/manifests/cio_books_dedup.csv` |
+| Ombudsman month-wise releases (`data/raw/cio_awards/`) | 346 PDFs: 238 month-wise bundles (Apr 2018–May 2023, 62 months) **plus 108 book PDFs, 70 of them byte-identical to files in `cio_books/`** | 2018–2023 | many | 3 Sep 2026 | `data/raw/cio_awards/_download_log.jsonl` |
+| Parsed awards, `awards.jsonl` | 9,832 rows, **7,203 distinct ids**, 121 source documents | 2003–2017 (8,408 rows dated) | 19 named + unnormalised (2,845 distinct) | rewritten 17 Sep 2026 (outcome reclassification) | `data/processed/awards.jsonl` |
+| Parsed awards, `awards_recent.jsonl` | 8,612 rows, 8,612 distinct, 195 source documents | 2015-09 to 2023 (3,529 dated; 5,083 undated) | 21 named + unnormalised (6,104) | 24 Sep 2026 | `data/processed/awards_recent.jsonl` |
+| e-Jagriti consumer judgments | 1,242 cases, 1,242 PDFs, **30 commissions** (54 searched) | filed 2004–2026, disposed Jan 2025–Sep 2026 | 23 searched; largest New India 193, United India 192 | 16 Sep 2026 | `data/processed/ejagriti_cases.jsonl` |
+| CIS | 251 PDFs of 269 rows; 210 distinct; classified health 77, uncertain 56, not health 118 | — | National 96, Tata AIG 76, United India 55, Bajaj 17, New India 4, Aditya Birla 3 | 3 Sep 2026 | `data/manifests/cis_classified.csv` |
+| General-line wordings | 402 PDFs of 419 rows; 322 distinct; 93 health by content | — | Tata AIG 188, National 147, United India 56, Reliance 15, Bajaj 9, others 4 | 16 Sep 2026 | `data/manifests/wordings_manifest.csv` |
+| Health policy documents (V1 step 1 input) | manifest 223 rows (124 wordings, 99 CIS); on disk 214 PDFs, **205 distinct**; 3 of the "Aditya Birla Health" files are ABSLI **life** contracts | — | Star 65, Care 57, Niva Bupa 36, Oriental 27, Aditya Birla Health 25, Manipal Cigna 4 | 17 Sep 2026 | `data/manifests/health_policy_docs.csv` |
+| Life policy documents | 2,525 PDFs; 2,195 distinct; 2,190 judged contracts (≥ 5 of 10 contract clauses) of 2,428 checked | Wayback captures 2008–2026 | 21 insurers | 17 Sep 2026 | `data/processed/life_corpus_verified.csv` |
+| Specimen policy schedules | 352 PDFs of 358 rows; 286 distinct; all life insurers | captures 2012–2025 | Reliance Nippon 184, Future Generali 90, ICICI Pru 56, others | 17 Sep 2026 | `data/manifests/policy_schedules.csv` |
+| Wayback document index | 44,474 rows, 25 insurers | captures 2003–2026 | — | — | `data/manifests/insurer_docs_wayback.csv` |
+| CGHS rate lists | 4 CSVs, but **two are the same PDF** (Delhi NCR and Delhi NCR 2014 are byte-identical): 3 distinct tables | 2014, 2020 | — | 16 Sep 2026 | `data/reference/cghs__*.csv` |
+| PMJAY HBP 2.0 / National Master | 1,594 / 960 codes | — | — | 16 Sep 2026 | `data/reference/pmjay__*.csv` |
+| IRDAI non-payable items / standard exclusions | 145 / 18, hand-transcribed; **every row `verified=False`** | circular IRDAI/HLT/REG/CIR/193/07/2020 | — | 3 Sep 2026 | `data/reference/irdai_*.csv` |
+| ContractNLI | 10,319 examples (7,191 / 1,037 / 2,091) | — | — | 3 Sep 2026 | `data/processed/contractnli/` |
+
+**Awards, combined distinct (15,814):**
+
+| | awards.jsonl distinct (7,203) | awards_recent (8,612) | combined |
+|---|---|---|---|
+| Health | 3,525 | 113 (all from one PDF, April 2021) | 3,638 |
+| Life | 3,308 | 8,249 | **11,556** (not 11,557: one id is in both files) |
+| Other (misc, fire, motor, unknown) | 370 | 250 | 620 |
+
+By outcome (combined distinct): dismissed 5,146; unknown 6,532; allowed
+3,167; partially allowed 728; settled 240; withdrawn 1. Health in
+`awards.jsonl`: dismissed 1,301, allowed 1,161, unknown 855, partially
+allowed 125, settled 82, withdrawn 1.
+
+By year (distinct; `awards.jsonl` + recent): 2003 82 · 2004 114 · 2005 302 ·
+2006 676 · 2007 875 · 2008 501 · 2009 628 · 2010 635 · 2011 313 · 2012 555 ·
+2013 661 · 2014 337 · 2015 324 · 2016 106 · 2017 5 · 2018 51 · 2019 1,661 ·
+2020 494 · 2021 780 · 2022 497 · 2023 43 · undated 6,172 · 2 parse errors.
+
+By insurer (combined distinct, as normalised): unnormalised 8,949 · LIC
+2,702 · Reliance 764 · New India 755 · National 564 · United India 543 ·
+Bajaj 423 · Oriental 368 · Future Generali 287 · Star 74 · Royal Sundaram 65 ·
+Aditya Birla Health 60 · Tata AIG 57 · ICICI Lombard 55 · Care 52 · HDFC ERGO
+30 · ManipalCigna 18 · Cholamandalam 17 · IFFCO 13 · Universal Sompo 8 ·
+Niva Bupa 8 · SBI General 2. Private life insurers (HDFC Life, ICICI Pru,
+SBI Life…) are not normalised and fall under "unnormalised", which is 71% of
+the recent corpus.
+
+Source: `scripts/corpus_counts.py` → `results/corpus_counts.json` (rows,
+distinct ids, distinct texts and source documents, by line, outcome, year and
+insurer).
+
+### 2. Every deduplication step
+
+| # | Step | Code | Rows before → after | Source |
+|---|---|---|---|---|
+| D1 | Book URLs, case-insensitive | `scripts/dedupe_books.py` | 142 → 123 URLs | manifests |
+| D2 | CDX: best capture per URL | `src/bima/acquisition/cdx.py` | 659 → 437 rows | `cdx_raw.jsonl`, `cio_manifest.csv` |
+| D3 | e-Jagriti: skip a case number already seen | `scripts/harvest_ejagriti.py` | removed count **not recorded**; output 1,242 distinct | `ejagriti_cases.jsonl` |
+| D4 | Wayback harvest: first capture per URL; drop corrupt rows | `scripts/harvest_insurer_docs_wayback.py` | removed count **not recorded** (a CSV round-trip bug once shrank 44,162 → 28,308, bug 9) | manifests |
+| D5 | Award parser: merge case headers < 400 chars apart | `src/bima/parsing/award_parser.py` | **not recorded** | — |
+| D6 | Life entailment: one example set per award id (bug 18 fix) | `src/bima/eval/entailment.py` | 5,930 life rows → 3,308 awards; dataset 3,450/38/738 → 1,870/29/415 | `reports/08` §3 |
+| D7 | Negative sampler without repeats (bug 19 fix) | same | included in D6 (738 test rows held 294 distinct) | `reports/08` §3 |
+| D8 | Within-split identical-row check (reports, does not remove) | `scripts/build_life_entailment.py` | 7 identical train rows remain | `a3_life_entailment/manifest.json` |
+| D9 | Shipped BM25 index: exact-text duplicates dropped | `scripts/build_demo_models.py bm25` | 1,516 → 1,356 health awards | `models/build_records/bm25.json` |
+| — | **`awards.jsonl` itself: no deduplication** | `scripts/build_award_db.py` | 2,629 duplicate rows remain (2,622 life + 7 fire) | — |
+
+**The cause of the duplicate rows is not what `reports/08` says.** The report
+says the source bundle "printed the award twice". In fact
+`build_award_db.py` parses both `cio_books/` and `cio_awards/`, and 69 books
+are in both folders under the same filename; the award id hashes the
+filename, case number and position, so each copy gets the same id. All 2,629
+duplicate rows come from the 53 documents that exist in both folders.
+
+**A second duplicate escaped id-based deduplication.** D1 removed
+`GIC/mediclaim/Mediclaim-Book14.pdf` as a casing variant of
+`MediClaim-Book14.pdf`, but the same bytes came back through `cio_awards/`.
+Different casing means different ids, so 167 health awards are duplicated
+under two ids each. By whitespace-normalised text, `awards.jsonl` has 6,770
+distinct awards (433 redundant ids) and `awards_recent.jsonl` 8,538 (74
+redundant); combined 15,307 distinct texts against 15,814 distinct ids
+(`results/corpus_counts.json`). A byte-exact comparison finds fewer (6,932 and
+8,577), so some duplicates differ only in spacing. Consequences
+for A3 and B2 are in item 3.
+
+### 3. Splits per experiment, and whether any test split was used for tuning
+
+| Experiment | Unit | Split | How | Test used for tuning? |
+|---|---|---|---|---|
+| A1 | synthetic claim | none: every claim is test; n = 12, then 150 | — | no dev set exists; prompts and token limits were adjusted after inspecting outputs on claims 1–12, which are inside the 150 (item 5) |
+| A2 | CIS | none (77) | — | no labels exist |
+| **A3 health** | entailment example | train 2,812 (841 awards, 15 docs) / dev 254 (73 awards, 2 docs) / test 353 (99 awards, 3 docs) | by source document (sha1 of name) | no tuning (fixed defaults, dev unused, 3-shot examples from train; `reports/01`). **But the test document `Mediclaim-Book14.pdf` is a copy of the train document `MediClaim-Book14.pdf`.** |
+| A3 life | entailment example | 1,870 / 29 / 415 (597 / 9 / 134 awards; 36 / 4 / 6 docs) | same rule | no tuning; **no overlap** (checked: 0 test premises in train, no casing collisions) |
+| B1 | query | 200 queries from 4 held-out docs (MediClaim Books 10–13); corpus 1,236 docs | first ⅕ of sorted doc names | relevance is a regex proxy; not affected by the duplicate (0 query premises in the corpus) |
+| B2 | award | 2,308 examples, 20 "documents" (**19 distinct PDFs**), grouped 5-fold; calibration slice inside each training fold | `GroupKFold` on source_doc | calibrator never sees the test fold (`reports/01` §1.1). **But the two Book14 copies sit in folds 3 and 4** |
+| B4 | synthetic claim | none; n = 26, then 100 | — | as A1 |
+| Gate study | synthetic claim | 200 (176 payable) | — | the exempt-head change to D_hi and the rewritten MR2/MR8 were developed on these same 200 claims (`reports/03` §2.1, §4.1) |
+| Contamination | award | guided completion 120 → 115/82, then 200; recency 80/side then 160/side | random, seed 20260924 | — |
+
+**The A3 health leak, measured** (`scripts/audit_a3_leakage.py`,
+`results/a3_leakage_audit.json`; every arm re-scored from its stored
+predictions, no retraining; award-clustered bootstrap, 10,000 resamples):
+
+| Arm | Reported (353) | On the 212 leaked | **On the 141 clean** [95% CI] |
+|---|---|---|---|
+| ModernBERT-large | 0.839 | 0.897 | **0.755** [0.672, 0.824] |
+| InLegalBERT + ContractNLI | 0.828 | 0.897 | **0.727** [0.656, 0.788] |
+| InLegalBERT | 0.794 | 0.878 | **0.668** [0.594, 0.737] |
+| bert-base-uncased | 0.774 | 0.824 | **0.702** [0.620, 0.780] |
+| legal-bert-base | 0.773 | 0.842 | **0.675** [0.587, 0.759] |
+| zero-shot @ Claude Haiku | 0.670 | 0.640 | **0.705** [0.601, 0.801] |
+| 3-shot @ Claude Haiku | 0.683 | 0.686 | **0.669** [0.557, 0.781] |
+| zero-shot @ Gemini Flash-Lite | 0.608 | 0.637 | **0.565** [0.469, 0.659] |
+| 3-shot @ Gemini Flash-Lite | 0.557 | 0.592 | **0.498** [0.420, 0.574] |
+
+On the clean examples: every encoder minus every Claude arm has an interval
+that includes zero (10 of 10); encoders minus Gemini arms exclude zero on 9 of
+10; InLegalBERT + ContractNLI − InLegalBERT is **+0.059 [+0.009, +0.109]**
+(the ContractNLI step helps here, where on the full set it was not
+significant after correction); no other within-ladder difference excludes
+zero. The clean set is 141 examples, 39 awards, 2 documents: small, and
+different documents from the leaked ones, so part of the drop may be
+document difficulty rather than leakage alone.
+
+**B2:** both LightGBM arms are 99.6–100% accurate on the 276 duplicated
+examples (each fold that tested one copy had trained on the other).
+Excluding them, LightGBM + TF-IDF goes 0.848 → 0.827 and LightGBM 0.834 →
+0.812 (point estimates, `runs/b2/predictions.json`). The ordering and the
+calibration finding are unchanged. A deduplicated grouped 5-fold re-run of
+LightGBM (metadata): accuracy 0.819 raw (`models/build_records/outcome.json`).
+
+**A3 health files cannot be regenerated by current code:** `entailment.build()`
+on today's `awards.jsonl` gives 2,985/259/392 examples; on `awards.jsonl.bak`
+2,816/254/353; only about half the example ids match the files on disk.
+
+### 4. Annotation
+
+**No human annotation was done.** `data/gold/` and `data/interim/` are empty;
+no label files exist; no agreement figure exists. Every label is produced by
+a script:
+
+| Labels | Count | Produced by |
+|---|---|---|
+| Award outcome | 9,832 + 8,612 | regex rules, `award_parser.classify_outcome` (re-applied by `scripts/reclassify_outcomes.py`) |
+| Denial grounds | all awards | regex, `classify_grounds` |
+| A3 labels | 3,419 health, 2,314 life | script: ENTAILED from "dismissed", CONTRADICTED from "allowed", NOT_MENTIONED sampled from grounds not pleaded (`src/bima/eval/entailment.py`) |
+| B1 relevance | — | Jaccard over regex grounds |
+| CIS health / not health | 251 | keyword script `fetch_and_classify_cis.py` |
+| Life "is contract" | 2,428 | `verify_life_corpus.py`, ≥ 5 of 10 contract clauses |
+| A1 / B4 / gate truth | — | the claims engine |
+
+`docs/ANNOTATION_GUIDELINE.md` (v1.0) is for hospital bills, which the
+project never obtained; the Label Studio config it pairs with
+(`configs/label_studio/bill_annotation.xml`) references a
+`scripts/rasterise_bills.py` that does not exist. The one human-in-the-loop
+trace: 11 awards whose outcome label changed on reclassification were "each
+read individually" (`docs/STATUS_REPORT.md` §2); who read them is not
+recorded.
+
+### 5. Synthetic bills
+
+Source: `src/bima/synth/bills.py` (270 lines). `generate_corpus(n, seed)` runs
+one `random.Random(seed)` sequentially, so **a smaller corpus is an exact
+prefix of a larger one with the same seed**.
+
+- Sum insured from {3, 5, 5, 7.5, 10, 10, 15} lakh. Hospital: one of 10 named
+  chains. Procedure: one of 15, each with a hard-coded rupee band. Stay: from
+  {1, 2, 3, 3, 4, 4, 5, 5, 6, 7, 9, 12} days. Room: breaches the 1%-of-SI cap
+  with probability 0.45; 5 categories at ₹2,000–18,000/day.
+- Lines: room per day; nursing 25% of room × days; procedure cost uniform in
+  its band split surgeon 45% / anaesthetist 15% / OT 25%; 2–6 investigations
+  from 12 types; 3–8 pharmacy lines (₹150–3,500); 1–4 consumables
+  (₹200–2,500); implant ₹40k–180k for stent/replacement; 2–6 non-payable
+  items drawn from the real IRDAI 145-item list (₹50–2,000).
+- Flags: admission 2024-01-01 + 0–600 days; inception 40–2,200 days earlier;
+  age 19–82; pre-existing p = 0.18; accident p = 0.08.
+- **Price distributions: hard-coded constants with no cited source.** The
+  CGHS and PMJAY tables in `data/reference/` are not used by the generator.
+- **Templates:** one printed layout. **Charge heads generated:** 9 of 12
+  (ICU, procedure and ambulance never occur, so the engine's ICU path is never
+  exercised by synthetic claims).
+- **Policy:** every experiment pairs every bill with one synthetic policy
+  (`scripts/demo_synthetic_bills.py::spec_for`): 10% co-pay, room cap 1% of SI
+  (ICU 2%), proportionate deduction with pharmacy, consumables and implants
+  exempt, 30-day initial and 36-month PED waits. Only the sum insured varies.
+- **Realism checks:** none against real bills. Tests check internal
+  consistency only (totals reconcile, one room line per day, non-payables from
+  the IRDAI list, determinism).
+
+| Use | n | Seed | Which claims |
+|---|---|---|---|
+| A1 | 12 | 11 | 1–12 |
+| B4 | 26 | 11 | 1–26 |
+| B4 scaled | 100 | 11 | 1–100 |
+| A1 scaled + paraphrase study | 150 | 11 | 1–150 |
+| Gate study + metamorphic suite | 200 | 11 | 1–200 |
+| Gate unit tests | 40–80 | 11, 404, 77 | 1–80 of each |
+| Gate soundness sweep (new) | 560; 4,000 | 11, 404, 77, 1–4; 1000–1019 | `results/gate_soundness.json` |
+| "300-bill corpus" | 300 | 7 | demo only |
+
+Seed-11 statistics (200): 81 room breaches, 41 pre-existing, 23 accidents,
+176 admissible (24 repudiated, all Excl01), gross median ₹1,44,215 (range
+₹32,380–₹7,05,840).
+
+### 6. Personal data
+
+The award text is stored and parsed verbatim. Regex counts of distinct
+awards with at least one hit (over-matching for the broad patterns):
+
+| Pattern | awards.jsonl (7,203) | awards_recent (8,612) |
+|---|---|---|
+| complainant field filled | 5,337 | 7,815 |
+| policy number field filled | 1,440 | 4,112 |
+| honorific + name | 5,566 (77%) | 7,451 (87%) |
+| mobile number labelled "Mobile/Ph/Tel/Contact" | 11 | **1,632** |
+| "Name & Address of the Complainant" block | 5 | **7,367 (86%)** |
+| PIN code | 32 | 3,803 (44%) |
+| email address | 5 | 398 |
+| Aadhaar-like 12-digit groups | 3 | 21 |
+| medical terms (cancer, HIV, psychiatric, pregnancy…) | 1,351 | 796 |
+
+e-Jagriti records carry the complainant name (1,242/1,242) and advocate names
+(1,097). **No redaction code exists**; `scripts/build_award_db.py` keeps
+`full_text` in what it calls the release artefact. The shipped BM25 index
+excludes names, policy numbers and text (`scripts/build_demo_models.py`). A
+redaction pass (names, addresses, PIN, phone, email, policy and Aadhaar-like
+numbers) is required before any release, per decision D7.
+
+## Models and compute
+
+### 7. Every LLM used
+
+All calls go through **OpenRouter** (`https://openrouter.ai/api/v1`,
+`src/bima/models/llm.py`). Model IDs as sent: `anthropic/claude-haiku-4.5`,
+`google/gemini-2.5-flash-lite`, `openai/gpt-5-nano` (A1 n = 12 only). Never
+sent: `top_p`, `seed`, provider routing, reasoning settings. The model string
+OpenRouter actually served is not persisted. Cost per call is OpenRouter's
+`usage.cost`. Timeout 180 s, 3 retries.
+
+| Experiment | Models | Temperature | max_tokens | JSON mode | Repeats | Calls | Cost (USD) | Run date |
+|---|---|---|---|---|---|---|---|---|
+| A2 CIS extraction | **not recorded in the run file**; code default and docs: gemini-2.5-flash-lite | 0.0 | 1,200 | yes | 1 | 77 | 0.0463 | file 16 Sep 2026 |
+| A1 n = 12 | haiku-4.5, gpt-5-nano, flash-lite | 0.0 | current code: direct 1,000, CoT 4,000, structured 3,000, PAL 8,000; **values in force then not recorded** | structured only | 3 | 432 | 0.6969 | 17 Sep |
+| B4 n = 26 | haiku-4.5, flash-lite | drafts, CoVe, judge 0.0; self-consistency 0.7 | 4,000 | judge only | k = 3 for SC | 312 checks + drafts | 0.8231 | 17 Sep |
+| A3 prompted | haiku-4.5, flash-lite | 0.0 | 1,000 | no | 1 | 1,412 | 1.2881 | 17 Sep |
+| A1 scaled main (n = 150) | haiku-4.5, flash-lite | 0.0 | as above | structured | 2 | 2,400 | 5.8346 (console log only) | 24 Sep |
+| A1 paraphrase (n = 150 × 5) | flash-lite | 0.0 | as above | structured | 1 | 2,992 (8 failures) | 1.2488 | 24 Sep 14:00 UTC |
+| B4 scaled (n = 100) | haiku-4.5, flash-lite | as B4 | 4,000; line-item 8,000 | judge, line-item | SC k = 3 | **1,600 made, 1,500 counted** | 3.3799 as counted | 24 Sep 13:12 UTC |
+| Contamination probes | haiku-4.5, flash-lite | 0.0 | 700 | no | 2 per award | not stored | ledger deltas 0.60, 0.11, 0.88, 0.21 (and a lost run, "$0.85" per `reports/08`) | 24 Sep |
+| Exchangeability | Qwen/Qwen2.5-0.5B, local fp16 | — | — | — | 60 × 100 shuffles | — | 0 | 24 Sep 18:10 UTC |
+
+Accounting defects: B4 scaled never merged the Claude judge's 100 calls on
+Google's drafts into its counter (same pattern as bug 12); their cost is not
+recorded. Report 05 says the paraphrase run had 0 failures in 22 minutes; the
+file records 8 failures in 42.8 minutes.
+
+### 8. Every trained model
+
+**A3 encoders** (`src/bima/models/train_entailment.py`): bases
+`google-bert/bert-base-uncased`, `nlpaueb/legal-bert-base-uncased`,
+`law-ai/InLegalBERT` (109,484,547 parameters each) and
+`answerdotai/ModernBERT-large` (395,834,371). Defaults, never tuned: 3 epochs
+(ContractNLI stage 2), batch 8 with gradient accumulation 2 (effective 16),
+lr 2e-5, AdamW weight decay 0.01, OneCycleLR with 10% warm-up, fp16 autocast,
+gradient clip 1.0, inverse-frequency class-weighted cross-entropy, max length
+512 (premise truncated, hypothesis never). Seeds 0, 1, 2 (torch, numpy,
+cuda). **Model selection: none**; final-epoch weights scored on test; no
+early stopping, no dev evaluation. GPU: NVIDIA RTX A4000, 16 GB (recorded for
+the life ladder; the health runs do not record a device). Training time per
+run: health base models ~128.5 s, ModernBERT ~480 s; life base ~86.6 s,
+ModernBERT ~324 s; ContractNLI stage ~229 s (base) / ~848 s (ModernBERT).
+Four unseeded health runs exist and are excluded.
+
+**Weights:** only ContractNLI-stage checkpoints were saved
+(`docs/INVENTORY.md` §3b); no evaluated A3 model survives. The demo model was
+retrained on 14 Oct (seed 0): full-test macro-F1 0.8192 against the reported
+0.8232, clean-test 0.6818 (`models/build_records/entailment.json`).
+
+**B2** (`src/bima/models/outcome_prediction.py`, CPU): logistic regression
+(max_iter 2,000, C 1.0, balanced, no feature scaling); LightGBM metadata (400
+trees, lr 0.05, 31 leaves, balanced, seed 0); LightGBM + TF-IDF (600 trees, 63
+leaves; TF-IDF 40k features, 1–2 grams, min_df 3, sublinear, → SVD 200).
+Features: one-hot regex grounds, insurer, centre; year (2010 if missing);
+number of grounds; log premise length; has / log sum insured. Isotonic
+calibration on the first ¼ of the training fold's documents. No tuning.
+
+**B1** (`src/bima/models/retrieval.py`, no training): BM25Okapi with library
+defaults, lowercase whitespace tokens, query = first 600 characters; BGE-M3
+zero-shot via sentence-transformers on CUDA, docs truncated to 2,000
+characters, normalised embeddings, dot product, top 100; RRF with k = 60.
+Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
+
+### 9. Totals
+
+- **GPU hours: 4.78** (17,206.9 s of recorded training loops on one RTX
+  A4000: health 4,530.7 s + life 8,297.0 s + the discarded pre-bug-18 life runs
+  4,379.2 s). Excluding discarded runs: 3.56 h. Not included: evaluation,
+  model loading, BGE-M3 encoding (~37 s), exchangeability (runtime not
+  recorded), and the 14 Oct demo model (126 s).
+- **API spend: $18.00** recorded through 25 September (the last OpenRouter
+  ledger reading, $17.79, plus $0.21 for the one run after it). Of this,
+  $7.34 is attributable to result files and $13.32 including the A1 console
+  log and B4's draft cost; ~$4.68 is smoke tests, discarded runs and probe
+  costs that appear only as ledger deltas. Reports 00 + 04 + 05 sum to $17.27.
+  Since the top-up: $0.00 (the new ledger, `results/spend.jsonl`, has no
+  entries yet).
+
+## Methods
+
+### 10. Exact prompts
+
+Every LLM condition's template, verbatim, with source file, line numbers and
+call parameters in a header: **`docs/prompts/`** (15 files). A1:
+`a1_direct.txt`, `a1_cot.txt`, `a1_structured_json.txt`, `a1_pal.txt` (each
+with its 5 paraphrases; v0 is the original), `a1_policy_claim_rendering.txt`
+(how the policy and claim are written into every A1 and B4 prompt). B4:
+`b4_judge.txt`, `b4_chain_of_verification.txt`,
+`b4_self_consistency_and_scaled_draft.txt`, `b4_lineitem_generator.txt`. A3:
+`a3_prompted_zero_shot.txt`, `a3_prompted_3shot.txt` (the shot block is
+regenerated from the train file; the run stored no digest to prove it is
+byte-identical to what was sent). A2: `a2_cis_extraction.txt`. Contamination:
+`contamination_guided.txt`, `contamination_control.txt` (**the control was
+sent with the same system prompt as the guided arm, which names the Ombudsman
+award series**). `exchangeability_no_prompt.txt` records that the test uses
+raw log-likelihoods, no prompt.
+
+### 11. The engine
+
+- **Stages: 8** (admissibility, non-payables, room cap, proportionate
+  deduction, sub-limits, sum-insured cap, deductible, co-pay;
+  `src/bima/engine/claims.py`, 354 lines; `src/` overall 11,564 lines in 49
+  files).
+- **Policy fields read: 8 of PolicySpec's 23** (`sum_insured`,
+  `cumulative_bonus_pct`, `deductible`, `co_pay`, `room_rent` (4 of its 5
+  sub-fields), `sub_limits`, `waiting_periods`, `zone`). **`exclusions` is
+  never read**, although the module docstring says stage 1 applies them.
+  Stage 1 checks waiting periods only.
+- **Rules:** waiting periods by kind (initial, PED, specific disease,
+  maternity) with the accident carve-out; the 145 IRDAI non-payable items (in
+  code, `src/bima/reference/non_payable.py`).
+- **Metamorphic relations: 9** (MR1, 2, 3, 6, 7, 8, 10, 11, 12; the plan's
+  MR4, 5, 9, 13 do not exist). Pass counts over 200 claims: MR1, 2, 3, 6, 7,
+  12 200/200; MR10 176/176; MR11 81/81; MR8 41/41. (`reports/03` says MR8
+  skips 80% "because most claims are pre-existing"; in fact 41 of 200 are
+  pre-existing, MR8 checks exactly those and skips the 159 that are not.)
+  Six deliberately injected engine defects are each caught by a relation and
+  missed by the gate's bound checks.
+
+### 12. The gate
+
+Interval width as a share of the bill, 176 payable seed-11 claims
+(`results/gate_study.json`, recomputed per claim):
+
+| Median | Q1 | Q3 | IQR | Mean | Worst-decile mean | Max |
+|---|---|---|---|---|---|---|
+| 0.0000118 | 0.0000077 | 0.1404 | 0.1404 | 0.0716 | 0.3100 | 0.4281 |
+
+**Bimodal by room-cap breach:** 104 claims with no breach have median width
+0.0000082 (max 0.000031); 72 breach claims have median 0.1525 (max 0.4281).
+(`reports/03` §2.1 says the exempt list narrowed the maximum to 0.411; the
+file and the recomputation both give 0.4281.)
+
+Catch rate by perturbation, new gate:
+
+| Perturbation | No breach (104) | Breach (72) | Total (176) |
+|---|---|---|---|
+| −100%, −50%, −10%, −1% | 104 | 72 | 176 |
+| +1% | 104 | 1 | 105 |
+| +10% | 104 | 5 | 109 |
+| +50% | 104 | 57 | 161 |
+| +100% | 104 | 67 | 171 |
+
+Miss rate on breach claims for over-payment: 98.6% at +1%, 93.1% at +10%,
+20.8% at +50%, 6.9% at +100%; 0% at every under-payment. **False alarms:**
+0 of 200 (study); 0 of 240 (unit tests, seeds 11/404/77); **0 of 560 and 0 of
+4,000** in the 14 Oct sweep (`results/gate_soundness.json`; Wilson upper
+bounds 0.68% and 0.096%). The "560 claims over seven seeds" that reports 03
+and 05 cite did not exist as a test before 14 Oct. **Per-charge-head rates
+cannot be computed**: the study never passes per-head working to the gate.
+
+### 13. Statistical procedures
+
+| Procedure | Implementation | Used in |
+|---|---|---|
+| Wilson interval | `src/bima/eval/stats.py` `wilson` | A1 exact rates over claims; B4 rates; B2 naive accuracy |
+| Cluster bootstrap (percentile) | `cluster_bootstrap`, 10,000 resamples, flagged fragile below 8 clusters | clusters: A1 claim, B2 source document (20), A3 award (99 health); B1 unclustered (4 documents only); seed 20260924 |
+| Paired bootstrap | `paired_bootstrap_diff`, 10,000 | A1 scaled, B4 scaled (seed 11); Phase 2 (seed 20260924); contamination gap. **A3 life resamples examples, not awards**, 10,000 per seed × 3 seeds, pooled (`scripts/analyse_a3_life.py`) |
+| McNemar | `src/bima/eval/metrics.py`: exact binomial below 25 discordant pairs, else continuity-corrected χ² | A3 ladder; Phase 2; B4 scaled raw p; **A3 life pooled across 3 seeds as n = 1,245 (the same 415 items three times)** |
+| Benjamini-Hochberg | `benjamini_hochberg`, α 0.05, one family per experiment | Phase 2: A1 15, B4 10, B2 6, A3 36, B1 4; A3 life 8. **B4 scaled: none computed** (report 05's "adjusted p < 0.0001" has no artefact) |
+| Wilcoxon signed-rank | scipy | B1 per-query nDCG |
+| Isotonic calibration | sklearn, `out_of_bounds="clip"` | B2, on held-out calibration documents |
+| Equal-mass ECE | `ece_equal_mass`, `ece_sweep` (5–30 bins), cluster-bootstrap CI with **2,000** resamples | B2 Phase 2 |
+| Equal-width ECE, MCE, Brier | `metrics.calibration_report`, 10 bins | `runs/b2/results.json` |
+| Fisher combination | χ² = −2Σ ln p, df 2k | exchangeability (60 sequences) |
+| One-sample t-test | scipy | exchangeability excess (n = 56 after 4 identity controls) |
+| Sign test | **not computed anywhere**; "p = 0.125" in `reports/07` is prose only | — |
+| MDE | `mde_mcnemar` (α 0.05, power 0.80) | A1 (ψ 0.5 → 16.0% at n 150), B4 (ψ 0.15 → 10.7% at n 100) |
+| Design effect | `design_effect` (ANOVA ICC) | Phase 2 A1, B2, A3 |
+
+## Results and figures
+
+### 14. Figure data
+
+CSV files in `results/figures/` (written by `scripts/make_paper_figures.py`;
+see `results/figures/README.md` for columns, sources and n):
+`b2_reliability.csv`, `gate_detection.csv`, `gate_interval_width.csv`,
+`a1_by_complexity.csv`, `b4_ladder.csv`. *(Status at the time of writing:
+being generated; see the README for what was produced and any gaps.)*
+
+### 15. Concrete failure examples
+
+`results/failure_examples.md`: an LLM settlement that is wrong and why, an
+LLM judge approving a wrong answer, a line-item answer contradicting its own
+working, and a bill mis-transcription, each with file references. Bill
+transcription (B3) has no data: no real bills were obtained.
+
+### 16. Withdrawn and reversed results
+
+| Result | Old | New | Why |
+|---|---|---|---|
+| A1 call count / cost | 144 calls, $0.058 | 432, $0.6969 | bug 12 (counter kept only the last provider) |
+| A1 between-method claims | "PAL wins", "CoT at Google is the efficient frontier", "structured output hurts" (n = 12) | withdrawn at n = 12 (MDE 70 pts); PAL > CoT (+23.3) and structured-hurts (0.0%) **restored** at n = 150; "efficient frontier" never restored | sample size |
+| B2 accuracy | 0.917 | 0.847 [0.757, 0.911] | bug 1 (one 4-document split) |
+| B2 calibration | ECE 0.0000 | 0.1227 raw | bug 2 (calibrated on scored rows) |
+| B2 majority baseline | 0.812 | 0.466 | bug 3 (inverted) |
+| B2 n | 2,209 | 2,308 | stored results came from a corpus state no longer on disk |
+| B2 "TF-IDF beats metadata" | +0.013 | not established [−0.012, +0.046] | interval |
+| B1 nDCG | 0.72 | 0.35 BM25 | bug 4 (proxy marked 52.7% relevant) |
+| B1 "hybrid worse than dense" | −0.023 | not established | interval |
+| A3 ladder ordering | bert-base 0.838 > legal-bert 0.789 | inside seed variation | bug 5 |
+| A3 few-shot helps / hurts | +0.020 / −0.051 | not established | intervals |
+| **A3 health "fine-tuning beats prompting decisively"** | weakest encoder > best prompted arm | **holds against Gemini only**; on the 141 clean examples no encoder beats Claude Haiku zero-shot with an interval clear of zero | 14 Oct leakage audit |
+| A3 health "InLegalBERT → ContractNLI is the headline" (`docs/MODELS.md`) | +0.034 macro-F1 | BH-adjusted p 0.18 on the full set (not significant); +0.059 [+0.009, +0.109] on the clean set | correction; leakage |
+| B4 gate effect | +12 pts (n = 26) | withdrawn (interval touched 0), then +38 / +42 at n = 100 | sample size; see Q2 for what it measures |
+| B4 "detection and improvement are opposed" | — | withdrawn | pattern of point estimates |
+| B4 line-item gate | +48 pts | must not be claimed (98–100% false alarms) | |
+| Gate lower bound | "no cheap lower bound exists" | 0/704 → 704/704 under-payments caught | bug 13 and Phase 3 |
+| Contamination recency gradient | +0.0108 (n = 80) | −0.0030 (n = 160) | reversed on re-run |
+| Exchangeability excess | p = 0.053 (25 seq.) | p = 0.21 (60 seq.) | re-run larger |
+| Guided completion "null on both models" | — | null on Claude, small positive on Gemini (+0.0073) | |
+| Life dataset | 4,226 examples, 3,450 / 38 / 738 | 2,314, 1,870 / 29 / 415 | bugs 18, 19 |
+| Life headlines (4) | InLegalBERT+CNLI best (0.719); every rung adds; 109M beats 396M by 0.050; ladder separates | all withdrawn; ModernBERT+CNLI best (0.676); no macro-F1 interval clears zero | bugs 18, 19 |
+| Wording D1 | median 0 defined terms | 12 | bug 20 |
+| Corpus "fold recent awards into B2 adds 195 documents" | 195 | 1 (113 health awards) | composition not checked |
+| Gate "560 claims over seven seeds" | cited, no test behind it | measured 14 Oct: 0 / 560 and 0 / 4,000 | no artefact |
+
+### 17. Built features
+
+Product slices V0–V4 and W1–W5 are in progress under this build plan; none
+is finished at the time of writing (see `FEATURES.md` when it exists). What
+exists today: the prototype (`prototype/app.py`), which runs the real engine
+and gate on four scenarios. Engine latency **0.15 ms/claim**
+(`docs/STATUS_REPORT.md` §3, A1). Laptop latency: **not yet measured**
+(Track A, T2, `docs/LAPTOP_SETUP.md`). Offline model artefacts built 14 Oct,
+421.7 MB in total (`models/MANIFEST.json`).
+
+### 18. Limitations and threats to validity
+
+1. **Synthetic claims, one policy.** Every LLM and gate result uses claims
+   from one generator with hard-coded prices, one bill layout, no ICU path,
+   and one policy template. Detection rates and LLM accuracies are properties
+   of that distribution.
+2. **No held-out development set for the LLM experiments.** The claims used
+   to debug prompts and token limits are inside every later test set.
+3. **The gate's B4 benefit is measured against the engine it falls back to.**
+   It shows a checker that never flags a correct answer can replace wrong ones;
+   it does not show a repair available without the engine.
+4. **A3 health is compromised by a duplicated document**; the clean subset is
+   141 examples from 2 documents. A re-split and retraining would settle it.
+5. **Labels are regex-derived.** Outcomes, grounds and therefore every A3, B1
+   and B2 label come from rules with no human-checked sample and no agreement
+   figure. A3's "ENTAILED/CONTRADICTED" equates the award's outcome with the
+   fate of a single ground.
+6. **Clustering.** B2's effective sample is ~111, not 2,308; B1's 200 queries
+   come from 4 documents, so its intervals are too narrow.
+7. **Contamination cannot be ruled out by date**; the exchangeability test ran
+   on a 0.5B open model, not on the evaluated models.
+8. **Ground truth for A1/B4 is the engine**, which implements one reading of
+   the rules (for example, the TPA order of operations, and proportionate
+   deduction defaults). Where a real insurer reads a clause differently, both
+   the engine and the "exact" metric inherit the engine's reading.
+9. **Reproducibility gaps:** no evaluated A3 weights were saved; the A1
+   150-claim per-claim records were lost (bug 15); the A3 health split files
+   cannot be regenerated by current code; several run files lack provenance
+   (A2 model, A1 n = 12 token limits).
+10. **Personal data** in the corpus blocks release until redaction exists.
+11. **Model versions behind OpenRouter IDs** are not pinned or recorded.
+
+### 19. Things worth knowing that no task covers
+
+- `docs/STATUS_REPORT.md` figures the files do not support: e-Jagriti "all 54
+  commissions" (30 represented); "2,429 verified real contracts" (2,190);
+  "Health CIS 243" (not reproducible; 77 health CIS); "469 bundles" in
+  `docs/STATUS.md` (121 source documents).
+- `docs/MODELS.md` is stale on B1 (says the dense arms are pending; they ran).
+- The B1 module docstring says relevance requires the same outcome at ~9%
+  density; the code ignores outcome and the density is 41.2%.
+- `reports/07` §5 per-class rows mix seeds (seed 2 for one arm, seed 0 for the
+  other) instead of the 3-seed means in `results/a3_life.json`.
+- Two of the four CGHS tables are the same document.
+- The IRDAI reference tables are described as "verified by hand" but every row
+  is `verified=False`.
+- `data/raw/_browser_profile/` is a browser profile with saved logins and
+  cookies from the crawler; it is gitignored but should be deleted when
+  crawling is done (owner's decision).
+- Prices quoted for Gemini Flash-Lite differ between `llm.py` ($0.05/$0.20
+  per M) and `docs/API_KEYS.md` ($0.10/$0.40); recorded costs come from the
+  API, so only estimates are affected.
+
+---
+
+## Questions
+
+**Q1. Which model family does A2's extractor use?** Google Gemini
+(gemini-2.5-flash-lite), on the evidence of the runner's default
+(`scripts/run_a2_llm.py`), the docs, and a cost per document ($0.00060) that
+matches flash-lite's measured price. **The run file itself records no model**,
+so this is inferred, not recorded. For R6: annotator B "a different family"
+must then not be Gemini if A2 is to be graded independently; a Claude
+annotator A shares no family with a Gemini extractor.
+
+**Q2. B4: was the +38 to +42 point gate effect measured on the same 100
+claims for every condition?** Yes. All 14 arms in
+`runs/b4_scaled/results.json` hold the same 100 claim ids, and within a
+generator every rung checks the identical draft. Paired differences
+(deterministic gate minus each rung; percentile bootstrap over claims, 10,000
+resamples, seed 0; correct = within ₹1):
+
+| Generator | Gate − … | Δ | 95% CI | gate-only right / other-only right |
+|---|---|---|---|---|
+| Anthropic | none | +0.38 | [+0.28, +0.48] | 38 / 0 |
+| Anthropic | self-consistency | +0.32 | [+0.22, +0.42] | 35 / 3 |
+| Anthropic | chain-of-verification | +0.30 | [+0.19, +0.41] | 36 / 6 |
+| Anthropic | judge @ Claude | +0.38 | [+0.28, +0.48] | 38 / 0 |
+| Anthropic | judge @ Gemini | +0.65 | [+0.56, +0.74] | 65 / 0 |
+| Anthropic | line-item gate | −0.03 | [−0.10, +0.04] | 5 / 8 |
+| Google | none | +0.42 | [+0.32, +0.52] | 42 / 0 |
+| Google | self-consistency | +0.32 | [+0.21, +0.43] | 36 / 4 |
+| Google | chain-of-verification | +0.51 | [+0.41, +0.61] | 51 / 0 |
+| Google | judge @ Claude | +0.42 | [+0.32, +0.52] | 42 / 0 |
+| Google | judge @ Gemini | +0.71 | [+0.62, +0.80] | 71 / 0 |
+| Google | line-item gate | −0.06 | [−0.11, −0.02] | 0 / 6 |
+
+`reports/05`'s intervals ([+29, +47], [+32, +52]) used seed 11; the repo's own
+`paired_bootstrap_diff` at seed 0 reproduces the figures above exactly.
+**Caveat:** when the gate flags a draft, the runner substitutes the engine's
+answer (`scripts/run_b4_scaled.py` L232–233), which is the ground truth. The
+effect is the share of drafts the gate correctly flags times "fixed for free".
+
+**Q3. A3 ContractNLI: which encoders, and absolute scores with intervals?**
+The "helps 4 of 4 encoders, adjusted p = 0.0062, n = 415" result is from the
+**life** ladder (`reports/07`, `results/a3_life.json`). On health only
+InLegalBERT ever had a +ContractNLI arm. What the life result is:
+
+- "4 of 4" is the sign of the macro-F1 point difference; **none of the four
+  macro-F1 intervals excludes zero**: bert-base +0.043 [−0.020, +0.127],
+  legal-bert +0.021 [−0.029, +0.085], InLegalBERT +0.026 [−0.049, +0.121],
+  ModernBERT +0.036 [−0.027, +0.108].
+- "Adjusted p = 0.0062" is a BH-adjusted McNemar on **accuracy**, with the
+  three seeds pooled as n = 1,245 (the same 415 items counted three times),
+  significant for 3 of 4 encoders (bert-base p = 0.92); each of those three is
+  individually significant on only one of three seeds. Pooling seeds this way
+  overstates the evidence; the per-seed or seed-averaged test is the right one.
+
+Absolute scores (seed mean, award-clustered 95% CI, 10,000 resamples):
+
+| Life arm (n = 415, 134 awards) | macro-F1 [CI] | accuracy [CI] | per-seed macro-F1 |
+|---|---|---|---|
+| ModernBERT-large + CNLI | 0.676 [0.622, 0.729] | 0.820 [0.791, 0.850] | 0.673, 0.685, 0.672 |
+| ModernBERT-large | 0.641 [0.584, 0.696] | 0.792 [0.758, 0.826] | 0.639, 0.616, 0.668 |
+| InLegalBERT + CNLI | 0.634 [0.582, 0.683] | 0.789 [0.758, 0.821] | 0.653, 0.609, 0.641 |
+| legal-bert + CNLI | 0.632 [0.575, 0.688] | 0.796 [0.765, 0.828] | 0.641, 0.637, 0.619 |
+| legal-bert | 0.612 [0.560, 0.662] | 0.770 [0.738, 0.801] | 0.601, 0.616, 0.619 |
+| InLegalBERT | 0.608 [0.558, 0.656] | 0.765 [0.731, 0.799] | 0.573, 0.591, 0.660 |
+| bert-base + CNLI | 0.591 [0.541, 0.642] | 0.757 [0.723, 0.791] | 0.592, 0.580, 0.600 |
+| bert-base | 0.548 [0.508, 0.586] | 0.757 [0.722, 0.792] | 0.569, 0.566, 0.509 |
+
+| Health arm (n = 353, 99 awards; **includes the 212 leaked**) | macro-F1 [CI] | accuracy [CI] |
+|---|---|---|
+| ModernBERT-large | 0.839 [0.791, 0.881] | 0.874 [0.841, 0.906] |
+| InLegalBERT + CNLI | 0.828 [0.783, 0.871] | 0.870 [0.836, 0.902] |
+| InLegalBERT | 0.795 [0.748, 0.839] | 0.849 [0.815, 0.883] |
+| bert-base | 0.774 [0.720, 0.827] | 0.835 [0.796, 0.873] |
+| legal-bert | 0.774 [0.714, 0.832] | 0.840 [0.799, 0.878] |
+
+Health ContractNLI effect (InLegalBERT + CNLI − InLegalBERT): accuracy
++0.021 [+0.008, +0.035], McNemar adjusted p 0.18 on the full set; macro-F1
++0.059 [+0.009, +0.109] on the clean 141. These intervals are slightly
+different from `reports/02`'s (which resampled per seed); both are
+award-clustered.
+
+**Q4. B1: what is the relevance proxy, and how was it validated?** Graded on
+the sets of denial grounds pleaded in the two awards, as extracted by a regex
+classifier from the truncated premise (`src/bima/models/retrieval.py`
+`relevance`, `JACCARD_THRESHOLD = 0.5`): **2** if the ground sets are
+identical, **1** if their Jaccard overlap is ≥ 0.5, **0** otherwise (or if
+either is empty). Outcome is not used. **It was never validated against human
+judgement**: no annotated relevance set exists, and the ground classifier is
+tested only on constructed sentences. The only control is the random baseline
+(nDCG@10 0.2875), needed because 41.2% of the corpus counts as relevant to the
+average query (70% of awards plead exactly one ground).
+
+**Q5. The synthetic bills: how many in each experiment, and any reuse across
+tuning and testing?** Counts are in item 5. **Yes, reused:** every experiment
+draws from the same seed-11 sequence, so the sets are nested (12 ⊂ 26 ⊂ 100 ⊂
+150 ⊂ 200). There is no separate tuning set. Changes made after looking at
+outputs on claims that later became test claims: A1's per-method token limits
+(PAL truncated at 1,800; gpt-5-nano empty at 250), the PAL sandbox's allowed
+imports, the discarded first cross-provider A1 run, B4's line-item prompt
+("≤ 12 words" reasons, 8,000-token cap) after "one probe truncated", the
+gate's exempt-head refinement and MR2/MR8 rewrites (on the 200-claim study
+set), and A1 paraphrases v1–v4 (written after the n = 12 run). Whether the
+**prompt wording** itself was tuned on these claims is not recorded. The
+honest framing: the LLM experiments have no held-out tuning set, and their
+debug claims are the first claims of every test set.

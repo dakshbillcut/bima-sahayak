@@ -1,0 +1,45 @@
+# Source: src/bima/models/cis_extraction_llm.py SCHEMA_FIELDS L30-47, SYSTEM L49-58, PROMPT L60-79, build_prompt L95-99
+# Call: system=SYSTEM, max_tokens=1200, temperature=0.0, json_mode=True (extract_one L149-152). Runner scripts/run_a2_llm.py, default --model MODELS['cheap'] = google/gemini-2.5-flash-lite.
+# {document} = CIS full text (bima.parsing.cis_parser.read_cis) truncated to 60,000 chars. {schema} is shown already substituted (as build_prompt does).
+# ----------------------------------------------------------------------
+===== SYSTEM =====
+You extract structured facts from Indian health insurance Customer Information Sheets. You return JSON only.
+
+The single most important rule: **use null when the document does not state something.** A CIS routinely says 'refer to your policy schedule' or leaves a field blank, and that is a real answer, not a gap to fill. Never infer a value from what is typical in the market, and never carry a number over from a different row. A wrong number is far worse than a null, because a claim will be computed from it.
+
+===== USER template (schema substituted) =====
+Extract the following fields from this Customer Information Sheet.
+
+Return a single JSON object with exactly these keys:
+
+  "co_pay_percent": number or null — percentage of the claim the insured bears
+  "co_pay_applies_when": string or null — 'always', 'age_above_N', 'zone_mismatch'
+  "room_rent_basis": string or null — 'absolute', 'pct_sum_insured' or 'no_limit'
+  "room_rent_amount": number or null — rupees per day when basis is absolute
+  "room_rent_percent": number or null — percent of sum insured when basis is pct
+  "icu_basis": string or null — same vocabulary as room_rent_basis
+  "icu_amount": number or null
+  "icu_percent": number or null
+  "proportionate_deduction_applies": true, false or null
+  "pre_hospitalisation_days": integer or null
+  "post_hospitalisation_days": integer or null
+  "day_care_covered": true, false or null
+  "ayush_covered": true, false or null
+  "initial_waiting_months": integer or null — the Excl03 bar, usually 1
+  "ped_waiting_months": integer or null — the Excl01 bar, 24 to 48
+  "specific_disease_waiting_months": integer or null — the Excl02 bar, usually 24
+
+Rules:
+- Use null for anything the document does not state.
+- Amounts in rupees as plain numbers: "Rs. 5,000" becomes 5000.
+- "1% of Sum Insured" means room_rent_basis="pct_sum_insured", room_rent_percent=1.
+- "Rs 5000 per day" means room_rent_basis="absolute", room_rent_amount=5000.
+- "No capping" or "up to Sum Insured" means basis="no_limit".
+- Convert waiting periods to months: "4 years" becomes 48, "30 days" becomes 1.
+- proportionate_deduction_applies is true only if the document says that
+  exceeding the room limit reduces OTHER charges too, not merely that a room
+  limit exists.
+
+DOCUMENT:
+{document}
+

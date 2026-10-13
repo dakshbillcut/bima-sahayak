@@ -1,0 +1,80 @@
+# Source: src/bima/models/deduction_a1.py L48-122 (verbatim code). These functions build the {policy} and {claim} blocks
+# shared by every A1 and B4 prompt. Fixed policy spec comes from scripts/demo_synthetic_bills.py spec_for(sum_insured,
+# exempt=['pharmacy','consumables','implant']); claims from bima.synth.bills.generate_corpus(n, seed=11).
+# ----------------------------------------------------------------------
+===== describe_policy + describe_claim, verbatim =====
+def describe_policy(spec: PolicySpec) -> str:
+    """Render the policy as the facts a human adjudicator would need."""
+    lines = [f"Policy: {spec.product_name} ({spec.insurer})"]
+
+    def val(sourced, fmt=str):
+        if sourced is None or sourced.is_missing:
+            return "not stated"
+        return fmt(sourced.value)
+
+    lines.append(f"Sum insured: {val(spec.sum_insured)}")
+    lines.append(f"Deductible: {val(spec.deductible)}")
+    if spec.co_pay and not spec.co_pay.is_missing:
+        cp = spec.co_pay.value
+        lines.append(f"Co-payment: {cp.percent}% ({cp.applies_when})")
+    else:
+        lines.append("Co-payment: not stated")
+
+    room = spec.room_rent
+    for label, field_ in (("Room rent limit", room.normal_room),
+                          ("ICU limit", room.icu)):
+        if field_ is None or field_.is_missing:
+            lines.append(f"{label}: not stated")
+        else:
+            limit = field_.value
+            if limit.basis.value == "pct_sum_insured":
+                lines.append(f"{label}: {limit.percent}% of sum insured per day")
+            elif limit.basis.value == "absolute":
+                lines.append(f"{label}: Rs {limit.amount:,.0f} per day")
+            else:
+                lines.append(f"{label}: no limit")
+
+    prop = room.proportionate_deduction_applies
+    if prop is None or prop.is_missing:
+        lines.append("Proportionate deduction: not stated in the policy")
+    elif prop.value:
+        exempt = room.proportionate_deduction_excluded_heads
+        spared = ("not stated" if exempt is None or exempt.is_missing
+                  else ", ".join(exempt.value or []) or "nothing")
+        lines.append(
+            "Proportionate deduction: APPLIES. If the room charged exceeds the "
+            "eligible limit, all associated medical expenses are payable only "
+            f"in the ratio (eligible rate / charged rate). Exempt heads: {spared}")
+    else:
+        lines.append("Proportionate deduction: does not apply")
+
+    waits = spec.waiting_periods.value
+    if waits:
+        lines.append("Waiting periods: " + "; ".join(
+            f"{w.kind} {w.months} months" for w in waits))
+    return "\n".join(lines)
+
+
+def describe_claim(claim: ClaimInput) -> str:
+    lines = [
+        f"Claim {claim.claim_id}",
+        f"Admission {claim.admission_date} to {claim.discharge_date} "
+        f"({claim.length_of_stay_days} days)",
+        f"Policy first incepted {claim.policy_inception} "
+        f"({claim.months_since_inception} months before admission)",
+        f"Diagnosis: {claim.diagnosis}",
+        f"Room charged at Rs {claim.room_rate_charged:,.0f} per day "
+        f"({claim.room_category_occupied})" if claim.room_rate_charged else "",
+        f"Insured age {claim.insured_age}, "
+        f"pre-existing condition: {claim.is_pre_existing}, "
+        f"accident: {claim.is_accident}",
+        "",
+        "ITEMISED BILL",
+        f"{'description':<44}{'head':<14}{'amount':>12}",
+    ]
+    for line in claim.lines:
+        flag = "  NON-PAYABLE" if line.is_non_payable else ""
+        lines.append(f"{line.description[:42]:<44}{line.head.value:<14}"
+                     f"{line.amount:>12,.2f}{flag}")
+    lines.append(f"{'GROSS TOTAL':<58}{claim.gross_amount:>12,.2f}")
+    return "\n".join(row for row in lines if row != "")

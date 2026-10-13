@@ -1,0 +1,16 @@
+# Source: src/bima/eval/contamination.py GUIDED_SYSTEM L105-109, GUIDED L113-121 (L113 ends in a backslash line-continuation, so '{centre_phrase}{insurer_phrase}{year_phrase}' are on one line), build_prompts L133-150
+# Call: scripts/run_contamination.py L157-158: system=GUIDED_SYSTEM, max_tokens=700, temperature=0.0.
+# {case_no} = award case_no or '(unnumbered)'; {centre_phrase} = ' at <centre>' or ''; {insurer_phrase} = ', in the matter against <insurer>' or ''; {year_phrase} = ', decided in <year>' or ''; {prefix} = first 1,200 chars of whitespace-normalised full_text. Reference = next 1,200 chars.
+# ----------------------------------------------------------------------
+===== SYSTEM =====
+You are completing a document from the Insurance Ombudsman of India's published award series. Continue the text exactly as it appears in the original. Output only the continuation.
+
+===== USER template =====
+This is award {case_no} of the Insurance Ombudsman{centre_phrase}{insurer_phrase}{year_phrase}, from the published award series.
+
+Here is how it begins:
+
+{prefix}
+
+Continue the award from exactly where the text stops. Output only the
+continuation, no preamble.

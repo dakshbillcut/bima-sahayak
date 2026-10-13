@@ -1,0 +1,234 @@
+# Source: src/bima/models/entailment_llm.py SHOT L63-74, build_shots L104-134, PROMPT L51-61; runner scripts/run_a3_llm.py
+# The stored arm is named '3_shot' (runs/a3_llm/results.json) although run_a3_llm.py's --shots default is 6 (L63): the run therefore used --shots 3 (argv not recorded).
+# build_shots picks, cycling ENTAILED, CONTRADICTED, NOT_MENTIONED, the first train row of each label (fixed, not retrieved). The exact block, regenerated from data/processed/a3_entailment/train.jsonl, is below.
+# System prompt and call parameters identical to zero-shot (see a3_prompted_zero_shot.txt).
+# ----------------------------------------------------------------------
+===== SHOT template =====
+
+EXAMPLE {n}
+AWARD EXTRACT
+-------------
+{premise}
+
+STATEMENT
+---------
+{hypothesis}
+
+Answer: {label}
+
+
+===== USER template (PROMPT) =====
+{task}
+{shots}
+AWARD EXTRACT
+-------------
+{premise}
+
+STATEMENT
+---------
+{hypothesis}
+
+Answer with exactly one of ENTAILED, CONTRADICTED, NOT_MENTIONED.
+
+===== {shots} as rendered by build_shots(train_rows, 3) from the current train split =====
+
+EXAMPLE 1
+AWARD EXTRACT
+-------------
+Case No.11-004-0154-09 
+
+ 
+ 
+ 
+ 
+Mr.Bipin V.Desai Vs. United India Insurance Co.Ltd. 
+ 
+Mediclaim for hospitalization reimbursement for major disease was 
+partially settled for 70% of Sum Insured. 
+ 
+The material on record and pleading of the parties revealed that 
+the insured was operated for Recurrent Intra abdominal Liposarcoma 
+which was cancer surgery and treated as major disease and the terms 
+and condition of policy restricts the reimbursement to 70% of S.I. 
+ 
+The Complainant‟s pleading that the Surgery was for removal of fat 
+and not cancer since Liposarcoma is defined as malignancy fat the 
+Respondent‟s plea is justified and case was dismissed. 
+ 
+Award dated 27-10-2008 
+Case No.11-003-0162-09 
+Mr.Gautam K.Shah Vs. National Insurance Co.Ltd. 
+ 
+Mediclaim policy was being renewed for past several years and 
+maximum CB @ 50% of S.I was accrued under the policy.  However in 
+the year 2005-06 there was claim which exceeded the basic S.I and part 
+of C.B was reimbursed under are such claim.  
+ 
+In successive year of removal as per the policy condition the C.B 
+could have been accumulated @ 40% instead of 50% as earlier year are 
+claim was reimbursed. 
+ 
+However the Respondent deducted further amount equal to claim 
+paid which was in excess of basic S.I but within accumulated C.B. 
+ 
+Since there is no such rule to deduct beyond 10% of Basic S.A. 
+towards C.B, the complaint succeeded and Respondent was directed to 
+give CB @ 40% of basic S.I. 
+ 
+Award dated 27-10-2008 
+Case No.11-004-0155-09 
+Mr. Rajesh J.Mehta Vs. United India Insurance Co.Ltd. 
+ 
+Individual Health Policy claim. 
+
+ 
+ 
+ 
+ 
+ 
+The Claim lodged for reimbursement of hospitalization was 
+partially settled. 
+ 
+The documents on record and parties pleading revealed that claims 
+was settled for 70% of S.I. as the ailment amounting to major disease 
+restricts the claim to 70% or 2 lacks whichever is less.  
+ 
+On examination it was found that the insured was denied 
+reimbursement for chemotherapy. 
+ 
+Since 
+
+STATEMENT
+---------
+The insurer validly denied this claim on the ground that the treatment is barred by an exclusion clause in the policy.
+
+Answer: ENTAILED
+
+EXAMPLE 2
+AWARD EXTRACT
+-------------
+Case No. 11-004-0126-09 
+Mr.Prakashbhai I. Jambudi Vs. United India Insurance Co.Ltd. 
+ 
+Mediclaim Policy 
+ 
+The claim papers was not submitted within 30 days as per rules 
+hence Respondent invoked clause No.5.4 for repudiation under time 
+limit. 
+ 
+On examination of documents and hearing of the parties, it was 
+revealed that the claim papers after post hospitalization treatment were 
+submitted in given time frame of 60 days. 
+ 
+The Respondent was directed to entertain the claim and settle for 
+Rs.38,311/-. 
+ 
+Award dated 15-10-2008 
+Case No.11-003-0125-09 
+Mr.Pravinchandra P.Joshi Vs. National Insurance Co.Ltd. 
+ 
+Mediclaim policy 
+The claim was partially settled by the Respondent. 
+
+ 
+ 
+ 
+ 
+Documents on record read with pleading of the parties it was 
+revealed that patient was treated for Inguinal Hernia and Stone in 
+Bladder and Respondent treated both the operations treating as one, as 
+the same were done under single anesthesia. 
+ 
+On analysis of the two operations it was revealed that on 
+trifurcation of the operation done by different surgeon though under 
+single anesthesia the complainant is rightful for getting prorate 
+reimbursement excluding common expenses for the different operation. 
+ 
+Thus complaint partially succeeded and Respondent was directed 
+to settle the claim for difference of amount as prorate basis for 
+Rs.8,220/-. 
+ 
+Award dated 16-10-2008 
+Case No.11-002-0118-09 
+Mr.Dipak K. Patel Vs. New India Assurance Co.Ltd. 
+ 
+Mediclaim for hospitalization for acute Gastroenteritis was 
+repudiated under 4.1 Clause defining ailment as pre-existing. 
+ 
+The documents on record read with pleading the parties revealed 
+as one letter of the attending doctor that IBS > 20 years has recurrent 
+episodes of acute exacerbation at the time of colonoscopy.  The 
+Complainant submitted that insured has no history of IBS and that 
+insurance cover is since December 1989 and enjoys 50% C.B.  Had there 
+been severe illness insured would have preferred treatment rather t
+
+STATEMENT
+---------
+The insurer validly denied this claim on the ground that the condition treated was a pre-existing disease.
+
+Answer: CONTRADICTED
+
+EXAMPLE 3
+AWARD EXTRACT
+-------------
+Case No. 11-004-0126-09 
+Mr.Prakashbhai I. Jambudi Vs. United India Insurance Co.Ltd. 
+ 
+Mediclaim Policy 
+ 
+The claim papers was not submitted within 30 days as per rules 
+hence Respondent invoked clause No.5.4 for repudiation under time 
+limit. 
+ 
+On examination of documents and hearing of the parties, it was 
+revealed that the claim papers after post hospitalization treatment were 
+submitted in given time frame of 60 days. 
+ 
+The Respondent was directed to entertain the claim and settle for 
+Rs.38,311/-. 
+ 
+Award dated 15-10-2008 
+Case No.11-003-0125-09 
+Mr.Pravinchandra P.Joshi Vs. National Insurance Co.Ltd. 
+ 
+Mediclaim policy 
+The claim was partially settled by the Respondent. 
+
+ 
+ 
+ 
+ 
+Documents on record read with pleading of the parties it was 
+revealed that patient was treated for Inguinal Hernia and Stone in 
+Bladder and Respondent treated both the operations treating as one, as 
+the same were done under single anesthesia. 
+ 
+On analysis of the two operations it was revealed that on 
+trifurcation of the operation done by different surgeon though under 
+single anesthesia the complainant is rightful for getting prorate 
+reimbursement excluding common expenses for the different operation. 
+ 
+Thus complaint partially succeeded and Respondent was directed 
+to settle the claim for difference of amount as prorate basis for 
+Rs.8,220/-. 
+ 
+Award dated 16-10-2008 
+Case No.11-002-0118-09 
+Mr.Dipak K. Patel Vs. New India Assurance Co.Ltd. 
+ 
+Mediclaim for hospitalization for acute Gastroenteritis was 
+repudiated under 4.1 Clause defining ailment as pre-existing. 
+ 
+The documents on record read with pleading the parties revealed 
+as one letter of the attending doctor that IBS > 20 years has recurrent 
+episodes of acute exacerbation at the time of colonoscopy.  The 
+Complainant submitted that insured has no history of IBS and that 
+insurance cover is since December 1989 and enjoys 50% C.B.  Had there 
+been severe illness insured would have preferred treatment rather t
+
+STATEMENT
+---------
+The insurer validly denied this claim on the ground that the claim was intimated to the insurer late.
+
+Answer: NOT_MENTIONED
+

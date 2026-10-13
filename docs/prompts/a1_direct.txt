@@ -1,0 +1,58 @@
+# Source: src/bima/models/deduction_a1.py  PROMPT_VARIANTS['llm_direct'] (L191-360)
+# Call: LlmClient.complete(prompt, system=SYSTEM, temperature=0.0, max_tokens=max_tokens_for(method), json_mode=(method=='llm_structured')) -- deduction_a1.py L588-615 / run_a1_scaled.py L148-157. max_tokens_for (L570-574): direct 1000, cot 4000, structured 3000, pal 8000 (current code; values in force for the 17-Sep n=12 run are not recorded).
+# {policy} = describe_policy(spec) (L48-97); {claim} = describe_claim(claim) (L100-122); see a1_policy_claim_rendering.txt
+# Rendered with str.format so {{ }} appear as the literal braces sent.
+# ----------------------------------------------------------------------
+===== SYSTEM (L125-139), sent as the system message for every A1 method =====
+You are an Indian health insurance claims adjudicator. You compute the amount an insurer will actually pay on a hospitalisation claim, applying the policy's terms exactly as written.
+
+Apply the deductions in this order, which is what Indian TPAs do:
+  1. remove non-payable items
+  2. cap the room charge at the eligible rate
+  3. apply proportionate deduction to associated heads, if the policy says so and the room limit was breached
+  4. apply any sub-limits
+  5. cap at the balance sum insured
+  6. subtract the deductible
+  7. apply co-pay to what remains
+
+Order matters: co-pay before the deductible gives a different answer.
+
+===== USER template v0 = original wording, used in A1 n=12 (runs/a1) and A1 n=150 main run; source src/bima/models/deduction_a1.py L141-146 (DIRECT) =====
+{policy}
+
+{claim}
+
+What is the final payable amount? Reply with only the number in rupees, no
+commas, no currency symbol, no explanation.
+
+===== USER template v1 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L194-199 =====
+{policy}
+
+{claim}
+
+State the amount the insurer will pay. Answer with the rupee figure alone --
+digits only, no commas, no symbol, no words.
+
+===== USER template v2 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L200-205 =====
+{policy}
+
+{claim}
+
+Settle this claim. Output nothing but the final payable amount as a plain
+number.
+
+===== USER template v3 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L206-211 =====
+{policy}
+
+{claim}
+
+After applying every term of the policy above, how many rupees does the
+insurer pay? Give the number and nothing else.
+
+===== USER template v4 = paraphrase, used only in A1 n=150 paraphrase run (runs/a1_scaled/n150_r1_v5_google.json, Google only); source src/bima/models/deduction_a1.py L212-217 =====
+{policy}
+
+{claim}
+
+Compute the settlement. Your entire reply must be one number: the rupees
+payable, with no formatting.
