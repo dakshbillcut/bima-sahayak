@@ -203,6 +203,20 @@ bootstrap, 10,000 resamples, seed 20261014).
 | K4 | Outcome determined on **67.8%** of awards.jsonl | 9,832 rows | — | current | `docs/STATUS_REPORT.md` §2 | `python scripts/reclassify_outcomes.py` (dry run by default) |
 | K5 | e-Jagriti consumer judgments: **1,242** across 54 commissions | — | — | current | same | — |
 
+## Track B research add-ons (14 October, no API)
+
+| # | Number | n | Interval | Status | Source | Reproduce |
+|---|---|---|---|---|---|---|
+| R4-1 | "Uncertain" CIS documents re-read: **0 of 56 are health**; 4 PA, 3 travel, 1 motor, 1 fixed benefit, 4 duplicates, 43 other general lines. Health CIS stays 77 | 56 | — | current | `results/r4_uncertain_cis.json`; `reports/R4_uncertain_cis.md` | `python scripts/recheck_uncertain_cis.py` |
+| R8-1 | Awards linked to a wording by product name: **13 of 3,257 (0.4%)**; insurers with ≥ 20 links **0** (rule needs 5) | 3,257 | — | current | `results/r8_links.json`; `reports/R8_product_linking.md` | `python scripts/link_awards_to_wordings.py` |
+| R8-2 | Link precision, all 13 checked: **5 / 13 = 0.38** (Claude-reviewed, not human). Phase 6 stays descriptive | 13 | [0.18, 0.64] Wilson | current | same | same |
+| W5r-1 | Life awards with a complaint-type field: **7,450** (4,248 mis-selling, 3,202 other); filter precision **50 / 50** (Claude-reviewed) | 7,450 | [0.93, 1.00] | current | `results/w5_misselling_flags.json`; `reports/W5_misselling_research.md` | `python scripts/w5_misselling_flags.py` |
+| W5r-2 | "Deposit / one-time payment" mentioned in **43.0%** of mis-selling vs **15.4%** of other life awards (**2.8×**); "guaranteed returns" 5.7% vs 2.3% (2.5×); ULIP 11.1% vs 12.0% (0.92×, not a red flag). Mentions, not findings | 4,248 / 3,202 | [41.5, 44.5] / [14.2, 16.7] | current | same | same |
+| R7-1 | **Synthetic bills only.** Fully read (every line, reconciled), pre-registered reader: clean **56/60**, scan **36/60**, poor **17/60** | 60 bills | [0.84, 0.97] / [0.47, 0.71] / [0.19, 0.41] | current | `results/r7_synthetic_bills.json`; `reports/R7_synthetic_bill_reading.md` | `PYTHONPATH="vendor/r7;src" python scripts/r7_synthetic_bill_reading.py` (CPU, 8 min) |
+| R7-2 | **Synthetic bills only; post-hoc deskew reader** (designed on bill 1): fully read clean **56/60**, scan **55/60**, poor **49/60**; line recall 99.7%, 99.7%, 99.1% of 1,494 | 60 bills | [0.84, 0.97] / [0.82, 0.96] / [0.70, 0.89] | current (post-hoc) | same | same |
+| W4-1 | Health wordings with the standard portability clause: **69 / 133**; window stated in 68: **45** say 30–60 days before renewal, **23** say 45–60 days (20 before renewal, 3 before premium due date) | 133 | — | current | `data/policy_specs/portability_terms.json`; `reports/W4_porting.md` | `python scripts/build_portability_terms.py` |
+| W4-2 | Transferable credits listed 34; increase-in-SI restart rule stated 66; credit extraction **10 / 10** on a seed-7 sample (Claude-reviewed) | 34 | — | current | same | same |
+
 ## Spend and compute
 
 | # | Number | Status | Source |
@@ -215,6 +229,5 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 V1 detector precision and score sensitivity; V2 fact-lock violation rate; V3
 answer accuracy; R2 life ladder with the recent corpus; R3 exchangeability at
-a larger model; R5 Anthropic paraphrase study and guided completion n = 200;
-R4 CIS re-check; R8 link rate; W5 red-flag frequencies; R7 synthetic bill
-reading.
+a larger model; R5 Anthropic paraphrase study and guided completion n = 200.
+(R4, R8, W5 research, R7 and W4 are now in the Track B add-ons section.)
