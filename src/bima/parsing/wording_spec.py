@@ -1,0 +1,596 @@
+"""Turn a health policy wording (or CIS) into a PolicySpec, deterministically.
+
+V1 step 1. The CIS parser reads the mandated table; a wording is prose, so
+this module mines it with anchored patterns instead. Two facts make that
+workable:
+
+* Since IRDAI's 2020 standardisation the waiting-period exclusions use fixed
+  sentences: Excl01 "... excluded until the expiry of 36 months of continuous
+  coverage", Excl02 the same for listed conditions, Excl03 "within 30 days from
+  the first policy commencement date". Those sentences are the anchors here,
+  so a number is read only where the regulation's own wording puts it.
+* Every value keeps the page and the verbatim span it came from, so a reader
+  can check it against the PDF in seconds, and a field the document does not
+  state stays ``absent`` with a reason instead of becoming a default.
+
+No language model, no per-policy patches. A document this cannot read is
+reported with the reason, never filled by hand.
+
+The sum insured is chosen by the buyer and printed only on the policy
+schedule, which insurers do not publish for health products. It is therefore
+**assumed** (₹5 lakh, the convention ``scripts/bind_policy_schedules.py``
+uses for the existing 76 specs), labelled as an assumption with confidence 0.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import re
+from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from ..schemas.build import absent, sourced
+from ..schemas.policy_spec import (
+    ClaimsProcedure,
+    CoPay,
+    Exclusion,
+    Limit,
+    LimitBasis,
+    Money,
+    PolicySpec,
+    RoomRentRule,
+    SubLimit,
+    WaitingPeriod,
+)
+from ..schemas.provenance import Evidence, Sourced
+from .cis_parser import UIN
+from .wording_parser import (
+    HEAD_SYNONYMS,
+    PROPORTIONATE,
+    STANDARD_EXCLUSION_CODE,
+)
+
+#: wording_parser.EXEMPTION_CUE plus "shall not be applied", which that cue
+#: misses ("appl(?:y|icable)" does not match "applied"). Kept separate so the
+#: published wording_parser figures do not move silently (PARKING_LOT.md).
+EXEMPTION_CUE = re.compile(
+    r"(?i)(shall\s+not\s+(?:be\s+)?appl(?:y|ied|icable)"
+    r"|not\s+(?:be\s+)?subject\s+to"
+    r"|excluding|except(?:ing)?\s+(?:for\s+)?"
+    r"|other\s+than"
+    r"|shall\s+be\s+excluded\s+from"
+    r"|no\s+proportionate\s+deduction)"
+)
+
+ASSUMED_SI = Decimal(500_000)
+EXTRACTOR = "wording-regex"
+
+#: Health indemnity machinery. A document needs several of these to be read as
+#: a hospitalisation policy: motor add-ons and life contracts share the folder.
+HEALTH_TERMS = re.compile(
+    r"(?i)room\s*rent|pre[\s-]*hospitali[sz]ation|post[\s-]*hospitali[sz]ation"
+    r"|day\s*care\s*(?:procedure|treatment)|\bAYUSH\b|cashless"
+    r"|in[\s-]*patient\s+(?:care|treatment|hospitali[sz]ation)"
+)
+LIFE_TERMS = re.compile(
+    r"(?i)death\s+benefit|maturity\s+benefit|surrender\s+value|sum\s+assured\s+on\s+death"
+)
+MOTOR_TERMS = re.compile(
+    r"(?i)insured\s+declared\s+value|\bIDV\b|own\s+damage|private\s+car|two[\s-]*wheeler"
+)
+PA_TERMS = re.compile(r"(?i)accidental\s+death|permanent\s+total\s+disab")
+
+_SPACE = re.compile(r"\s+")
+
+
+def _clean(text: str, limit: int = 300) -> str:
+    return _SPACE.sub(" ", text).strip()[:limit]
+
+
+@dataclass
+class Hit:
+    """A value, the page it was read from, and the span that says so."""
+
+    value: object
+    page: int
+    quote: str
+
+
+@dataclass
+class Document:
+    path: Path
+    doc_id: str
+    pages: list[str]
+
+    @property
+    def full(self) -> str:
+        return "\n".join(self.pages)
+
+    def page_of(self, offset: int) -> int:
+        running = 0
+        for i, page in enumerate(self.pages, 1):
+            running += len(page) + 1
+            if running > offset:
+                return i
+        return len(self.pages) or 1
+
+    def page_span(self, offset: int) -> tuple[int, int]:
+        """(start, end) offsets in ``full`` of the page holding ``offset``."""
+        start = 0
+        for page in self.pages:
+            end = start + len(page)
+            if offset <= end:
+                return start, end
+            start = end + 1
+        return start, len(self.full)
+
+    def search(self, pattern: re.Pattern[str], *, window: int = 0):
+        """First match, with its page and a quote of the surrounding text.
+
+        The quote never crosses a page boundary, so it can always be found on
+        the page the evidence names.
+        """
+        full = self.full
+        m = pattern.search(full)
+        if not m:
+            return None
+        p_lo, p_hi = self.page_span(m.start())
+        lo, hi = max(m.start() - window, p_lo), min(m.end() + window, p_hi)
+        return m, self.page_of(m.start()), _clean(full[lo:hi])
+
+
+def read_pdf(path: Path, *, max_pages: int = 150) -> Document:
+    import pymupdf
+
+    data = path.read_bytes()
+    doc = pymupdf.open(stream=data, filetype="pdf")
+    pages = [doc[i].get_text("text") for i in range(min(doc.page_count, max_pages))]
+    doc.close()
+    return Document(path=path, doc_id=hashlib.sha256(data).hexdigest()[:16], pages=pages)
+
+
+# ------------------------------------------------------------ classification
+
+
+def classify(doc: Document) -> tuple[str, str]:
+    """(line, evidence). Line is health | life | motor | personal_accident |
+    unclear | no_text. Decided by content: filenames in this folder lie."""
+    full = doc.full
+    if len(full.strip()) < 500:
+        return "no_text", f"{len(full.strip())} characters of text (scanned or empty)"
+    counts = {
+        "health": len(HEALTH_TERMS.findall(full)),
+        "life": len(LIFE_TERMS.findall(full)),
+        "motor": len(MOTOR_TERMS.findall(full)),
+        "personal_accident": len(PA_TERMS.findall(full)),
+    }
+    evidence = ", ".join(f"{k} {v}" for k, v in counts.items())
+    if counts["health"] >= 5 and counts["health"] >= 2 * max(
+            counts["life"], counts["motor"], counts["personal_accident"]):
+        return "health", evidence
+    best = max(counts, key=counts.get)
+    if counts[best] >= 3:
+        return best, evidence
+    return "unclear", evidence
+
+
+# --------------------------------------------------------------- the miners
+
+_NUM = r"(?:Rs\.?|INR|₹)\s*([\d][\d,]*(?:\.\d{1,2})?)"
+
+
+def _money(text: str) -> Decimal | None:
+    try:
+        return Decimal(text.replace(",", ""))
+    except InvalidOperation:
+        return None
+
+
+#: IRDAI standard exclusion sentences (2020 master circular wording).
+EXCL01 = re.compile(
+    r"(?is)pre[\s-]*existing\s+disease.{0,250}?(?:expiry|completion)\s+of\s+(\d{1,2})\s*"
+    r"(months|years)\s+of\s+continuous\s+coverage")
+EXCL02 = re.compile(
+    r"(?is)(?:listed|specified|specific)\s+(?:conditions?|diseases?|illness(?:es)?),?\s*"
+    r"(?:surger(?:y|ies)\s*/\s*treatments?\s*)?.{0,200}?(?:expiry|completion)\s+of\s+"
+    r"(\d{1,2})\s*(months|years)\s+of\s+continuous\s+coverage")
+EXCL03 = re.compile(
+    r"(?is)(?:within|during\s+the\s+first)\s+(\d{1,3})\s*days\s+(?:from|of)\s+the\s+"
+    r"(?:first\s+)?policy\s+(?:commencement|inception|start)")
+MATERNITY_WAIT = re.compile(
+    r"(?is)maternity.{0,300}?waiting\s+period\s+of\s+(\d{1,2})\s*(months|years)"
+    r"|maternity.{0,200}?(?:after|completion\s+of)\s+(\d{1,2})\s*(months|years)\s+of\s+"
+    r"continuous\s+coverage")
+
+
+def _months(number: str, unit: str) -> int:
+    n = int(number)
+    return n * 12 if unit.lower().startswith("year") else n
+
+
+def waiting_periods(doc: Document) -> list[tuple[WaitingPeriod, Hit]]:
+    out: list[tuple[WaitingPeriod, Hit]] = []
+    for kind, code, pattern, lo, hi in (
+        ("ped", "Excl01", EXCL01, 12, 60),
+        ("specific_disease", "Excl02", EXCL02, 6, 48),
+    ):
+        found = doc.search(pattern)
+        if found:
+            m, page, quote = found
+            months = _months(m.group(1), m.group(2))
+            if lo <= months <= hi:
+                out.append((WaitingPeriod(kind=kind, months=months, exclusion_code=code),
+                            Hit(months, page, quote)))
+    found = doc.search(EXCL03)
+    if found:
+        m, page, quote = found
+        days = int(m.group(1))
+        if 15 <= days <= 120:
+            out.append((WaitingPeriod(kind="initial", months=max(round(days / 30), 1),
+                                      exclusion_code="Excl03"), Hit(days, page, quote)))
+    found = doc.search(MATERNITY_WAIT)
+    if found:
+        m, page, quote = found
+        number, unit = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        months = _months(number, unit)
+        if 9 <= months <= 72:
+            out.append((WaitingPeriod(kind="maternity", months=months, exclusion_code="Excl18"),
+                        Hit(months, page, quote)))
+    return out
+
+
+ROOM_PCT = re.compile(
+    r"(?is)room\s*(?:rent|charges|,\s*boarding).{0,160}?(\d{1,2}(?:\.\d+)?)\s*%\s*of\s+"
+    r"(?:the\s+)?sum\s+insured")
+ROOM_ABS = re.compile(rf"(?is)room\s*(?:rent|charges).{{0,120}}?{_NUM}\s*(?:/-)?\s*per\s+day")
+ROOM_NO_CAP = re.compile(
+    r"(?i)no\s+(?:capping|cap|limit|sub[\s-]*limit)s?\s+on\s+room|room\s+rent\s*[:\-]?\s*"
+    r"(?:no\s+(?:limit|capping)|up\s*to\s+sum\s+insured|actuals?)|any\s+room\s+category")
+ROOM_CATEGORY = re.compile(
+    r"(?i)(single\s+private\s+(?:a\.?c\.?\s+)?room|shared\s+room|twin\s+sharing|"
+    r"general\s+ward|semi[\s-]*private\s+room)")
+ICU_PCT = re.compile(
+    r"(?is)(?:\bICU\b|intensive\s+care(?:\s+unit)?).{0,140}?(\d{1,2}(?:\.\d+)?)\s*%\s*of\s+"
+    r"(?:the\s+)?sum\s+insured")
+ICU_ABS = re.compile(rf"(?is)(?:\bICU\b|intensive\s+care).{{0,120}}?{_NUM}\s*(?:/-)?\s*per\s+day")
+
+
+def room_limits(doc: Document) -> tuple[Hit | None, Hit | None, Hit | None]:
+    """(normal room Limit, ICU Limit, room category text)."""
+    normal = icu = category = None
+    pct = doc.search(ROOM_PCT, window=60)
+    absolute = doc.search(ROOM_ABS, window=60)
+    no_cap = doc.search(ROOM_NO_CAP, window=60)
+    candidates = []
+    if pct and 0 < Decimal(pct[0].group(1)) <= 5:
+        candidates.append((pct[0].start(), Hit(
+            Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=Decimal(pct[0].group(1)), per="day"),
+            pct[1], pct[2])))
+    if absolute:
+        amount = _money(absolute[0].group(1))
+        if amount and 500 <= amount <= 100_000:
+            candidates.append((absolute[0].start(), Hit(
+                Limit(basis=LimitBasis.ABSOLUTE, amount=amount, per="day"),
+                absolute[1], absolute[2])))
+    if no_cap:
+        candidates.append((no_cap[0].start(), Hit(
+            Limit(basis=LimitBasis.NO_LIMIT, per="day"), no_cap[1], no_cap[2])))
+    if candidates:
+        # The earliest statement in the document is the benefit clause; later
+        # mentions are usually plan tables or definitions repeating it.
+        normal = min(candidates, key=lambda c: c[0])[1]
+    cat = doc.search(ROOM_CATEGORY, window=80)
+    if cat:
+        category = Hit(_clean(cat[0].group(1), 60), cat[1], cat[2])
+    ipct = doc.search(ICU_PCT, window=60)
+    if ipct and 0 < Decimal(ipct[0].group(1)) <= 10:
+        icu = Hit(Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=Decimal(ipct[0].group(1)),
+                        per="day"), ipct[1], ipct[2])
+    else:
+        iabs = doc.search(ICU_ABS, window=60)
+        if iabs:
+            amount = _money(iabs[0].group(1))
+            if amount and 1_000 <= amount <= 200_000:
+                icu = Hit(Limit(basis=LimitBasis.ABSOLUTE, amount=amount, per="day"),
+                          iabs[1], iabs[2])
+    return normal, icu, category
+
+
+CO_PAY = re.compile(r"(?is)co[\s-]*pay(?:ment)?\b.{0,160}?(\d{1,2})\s*%")
+NO_CO_PAY = re.compile(r"(?i)no\s+co[\s-]*pay(?:ment)?|co[\s-]*pay(?:ment)?\s*[:\-]?\s*(?:nil|not\s+applicable)")
+AGE_ABOVE = re.compile(r"(?i)(?:above|over|exceeding|more\s+than|aged)\s+(?:the\s+age\s+of\s+)?(\d{2})")
+ZONE = re.compile(r"(?i)\bzone\b")
+OPTIONAL = re.compile(r"(?i)\b(?:optional|opt(?:ed)?\s+(?:for|in)|voluntary|if\s+chosen|at\s+the\s+option)")
+
+
+def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
+    found = doc.search(CO_PAY, window=80)
+    if not found:
+        none = doc.search(NO_CO_PAY, window=60)
+        if none:
+            return Hit(None, none[1], none[2]), "states no co-payment"
+        return None, None
+    m, page, quote = found
+    percent = Decimal(m.group(1))
+    if not 0 < percent <= 50:
+        return None, f"co-pay clause with an implausible {percent}%: {quote[:80]!r}"
+    if OPTIONAL.search(quote):
+        return None, "co-payment is optional (buyer's choice); not a product term"
+    if ZONE.search(quote):
+        return Hit(CoPay(percent=percent, applies_when="zone_mismatch"), page, quote), None
+    age = AGE_ABOVE.search(quote)
+    if age and 40 <= int(age.group(1)) <= 80:
+        return Hit(CoPay(percent=percent, applies_when=f"age_above_{age.group(1)}",
+                         age_threshold=int(age.group(1))), page, quote), None
+    return Hit(CoPay(percent=percent, applies_when="always"), page, quote), None
+
+
+DEDUCTIBLE = re.compile(rf"(?is)\bdeductible\b.{{0,120}}?{_NUM}")
+
+
+def deductible(doc: Document) -> tuple[Hit | None, str | None]:
+    found = doc.search(DEDUCTIBLE, window=80)
+    if not found:
+        return None, None
+    m, page, quote = found
+    amount = _money(m.group(1))
+    if amount is None or not 1_000 <= amount <= 2_500_000:
+        return None, f"deductible clause without a plausible amount: {quote[:80]!r}"
+    if OPTIONAL.search(quote):
+        return None, "deductible is optional (buyer's choice); not a product term"
+    return Hit(Money(amount=amount), page, quote), None
+
+
+def proportionate(doc: Document) -> tuple[Hit | None, Hit | None]:
+    """(applies, exempt heads). Same rule as wording_parser, with pages."""
+    found = doc.search(PROPORTIONATE)
+    if not found:
+        return None, None
+    m, page, _ = found
+    full = doc.full
+    p_lo, p_hi = doc.page_span(m.start())
+    window = full[max(m.start() - 500, p_lo): min(m.end() + 1_200, p_hi)]
+    applies = Hit(True, page, _clean(full[max(m.start() - 150, p_lo): min(m.end() + 250, p_hi)]))
+    cue = EXEMPTION_CUE.search(window)
+    if not cue:
+        return applies, None
+    tail = window[cue.start(): cue.start() + 400]
+    heads = [h.value for h, pat in HEAD_SYNONYMS.items() if pat.search(tail)]
+    if not heads:
+        return applies, None
+    return applies, Hit(heads, page, _clean(tail))
+
+
+PRE_HOSP = re.compile(r"(?is)pre[\s-]*hospitali[sz]ation.{0,160}?(\d{2,3})\s*days")
+POST_HOSP = re.compile(r"(?is)post[\s-]*hospitali[sz]ation.{0,160}?(\d{2,3})\s*days")
+BONUS = re.compile(r"(?is)(?:cumulative|no[\s-]*claim)\s+bonus.{0,200}?(\d{1,3})\s*%")
+DAY_CARE = re.compile(r"(?is)day\s*care\s+(?:procedures?|treatments?).{0,120}?(?:covered|payable|indemnif|shall\s+pay)")
+AYUSH = re.compile(r"(?is)\bAYUSH\b.{0,160}?(?:covered|payable|indemnif|shall\s+pay|up\s*to)")
+RESTORE = re.compile(r"(?is)(?:restor(?:ation|e)|recharge|refill|reinstatement)\s+(?:of\s+)?(?:the\s+)?sum\s+insured")
+
+
+def _days(doc: Document, pattern: re.Pattern[str], lo: int, hi: int) -> Hit | None:
+    found = doc.search(pattern, window=60)
+    if not found:
+        return None
+    days = int(found[0].group(1))
+    return Hit(days, found[1], found[2]) if lo <= days <= hi else None
+
+
+#: Procedure sub-limits that are written per procedure: "Cataract ... Rs 40,000
+#: per eye" or "... 10% of sum insured". The name is what the engine matches
+#: against a claim's diagnosis.
+SUB_LIMIT_PROCEDURES = ["cataract", "hernia", "hysterectomy", "knee replacement",
+                        "hip replacement", "joint replacement", "piles",
+                        "kidney stone", "gall bladder", "tonsillectomy"]
+
+
+def sub_limits(doc: Document) -> list[tuple[SubLimit, Hit]]:
+    out = []
+    for name in SUB_LIMIT_PROCEDURES:
+        pat = re.compile(
+            rf"(?is)\b{re.escape(name)}\w*\b.{{0,140}}?(?:sub[\s-]*limit|limited\s+to|"
+            rf"maximum\s+of|up\s*to|capped\s+at|restricted\s+to)\s*(?:of\s*)?"
+            rf"(?:{_NUM}|(\d{{1,2}})\s*%\s*of\s+(?:the\s+)?sum\s+insured)")
+        found = doc.search(pat, window=40)
+        if not found:
+            continue
+        m, page, quote = found
+        if m.group(1):
+            amount = _money(m.group(1))
+            if not amount or not 5_000 <= amount <= 1_000_000:
+                continue
+            limit = Limit(basis=LimitBasis.ABSOLUTE, amount=amount, per="event")
+        else:
+            pct = Decimal(m.group(2))
+            if not 0 < pct <= 50:
+                continue
+            limit = Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=pct, per="event")
+        out.append((SubLimit(name=name, limit=limit), Hit(name, page, quote)))
+    return out
+
+
+def _standard_titles() -> dict[str, str]:
+    path = Path(__file__).resolve().parents[3] / "data" / "reference" / "irdai_standard_exclusions.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    code_key = next((k for k in rows[0] if "code" in k.lower()), None) if rows else None
+    title_key = next((k for k in rows[0] if "title" in k.lower() or "name" in k.lower()), None) if rows else None
+    if not code_key or not title_key:
+        return {}
+    return {r[code_key].strip(): r[title_key].strip() for r in rows}
+
+
+def exclusions(doc: Document) -> list[tuple[Exclusion, Hit]]:
+    titles = _standard_titles()
+    full = doc.full
+    seen, out = set(), []
+    for m in STANDARD_EXCLUSION_CODE.finditer(full):
+        code = f"Excl{int(m.group(1)):02d}"
+        if code in seen or not 1 <= int(code[-2:]) <= 18:
+            continue
+        seen.add(code)
+        page = doc.page_of(m.start())
+        quote = _clean(full[m.start(): min(m.start() + 240, doc.page_span(m.start())[1])])
+        out.append((Exclusion(code=code, title=titles.get(code, code), text=quote,
+                              is_standard=True), Hit(code, page, quote)))
+    return out
+
+
+# ------------------------------------------------------------- the PolicySpec
+
+
+@dataclass
+class ParseResult:
+    spec: PolicySpec | None
+    line: str
+    line_evidence: str
+    fields_found: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    failure: str | None = None
+
+
+def _src(doc: Document, hit: Hit, clause: str | None, value=None) -> Sourced:
+    return sourced(hit.value if value is None else value, doc_id=doc.doc_id,
+                   page=hit.page, quote=hit.quote or clause or "?", clause_id=clause,
+                   extractor=EXTRACTOR)
+
+
+def assumed_sum_insured() -> Sourced:
+    return Sourced(
+        value=Money(amount=ASSUMED_SI),
+        evidence=[Evidence(doc_id="assumption:retail-si-band", page=1,
+                           quote="sum insured is chosen by the buyer and printed only "
+                                 "on the policy schedule, which is not published; "
+                                 "assumed Rs 5,00,000")],
+        confidence=0.0, extractor="assumed:policy-schedule-not-available")
+
+
+def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
+               source_kind: str = "wording") -> ParseResult:
+    line, evidence = classify(doc)
+    result = ParseResult(spec=None, line=line, line_evidence=evidence)
+    if line != "health":
+        result.failure = f"not a health indemnity document ({line}: {evidence})"
+        return result
+
+    found = result.fields_found
+    notes = result.notes
+
+    normal, icu, category = room_limits(doc)
+    applies, exempt = proportionate(doc)
+    cp, cp_note = co_pay(doc)
+    ded, ded_note = deductible(doc)
+    waits = waiting_periods(doc)
+    subs = sub_limits(doc)
+    excl = exclusions(doc)
+    pre = _days(doc, PRE_HOSP, 15, 180)
+    post = _days(doc, POST_HOSP, 15, 365)
+    bonus = doc.search(BONUS, window=60)
+    for note in (cp_note, ded_note):
+        if note:
+            notes.append(note)
+
+    def opt(hit: Hit | None, clause: str, reason: str = "not stated in document"):
+        if hit is None or hit.value is None:
+            return absent(reason)
+        found.append(clause)
+        return _src(doc, hit, clause)
+
+    co_pay_field = absent(cp_note or "not stated in document")
+    if cp is not None and cp.value is not None:
+        found.append("co_pay")
+        co_pay_field = _src(doc, cp, "co_pay")
+    elif cp is not None:
+        # The document says there is no co-payment: a stated zero, with its span.
+        found.append("co_pay")
+        co_pay_field = _src(doc, cp, "co_pay", value=CoPay(percent=Decimal(0), applies_when="always"))
+
+    bonus_field = absent()
+    if bonus:
+        pct = Decimal(bonus[0].group(1))
+        if 0 < pct <= 100:
+            found.append("cumulative_bonus_pct")
+            bonus_field = sourced(pct, doc_id=doc.doc_id, page=bonus[1], quote=bonus[2],
+                                  clause_id="cumulative_bonus", extractor=EXTRACTOR)
+
+    def presence(pattern: re.Pattern[str], clause: str):
+        hit = doc.search(pattern, window=40)
+        if not hit:
+            return absent()
+        found.append(clause)
+        return sourced(True, doc_id=doc.doc_id, page=hit[1], quote=hit[2],
+                       clause_id=clause, extractor=EXTRACTOR)
+
+    if waits:
+        found.append("waiting_periods")
+        wait_field = Sourced(
+            value=[w for w, _ in waits],
+            evidence=[Evidence(doc_id=doc.doc_id, page=h.page, clause_id=w.exclusion_code,
+                               quote=h.quote or w.kind) for w, h in waits],
+            confidence=1.0, extractor=EXTRACTOR)
+    else:
+        wait_field = sourced([], doc_id=doc.doc_id, page=1,
+                             quote="no standard waiting-period sentence found",
+                             extractor=EXTRACTOR)
+        notes.append("no Excl01/02/03 waiting-period sentence found")
+
+    sub_field = (Sourced(value=[s for s, _ in subs],
+                         evidence=[Evidence(doc_id=doc.doc_id, page=h.page, clause_id=s.name,
+                                            quote=h.quote) for s, h in subs],
+                         confidence=1.0, extractor=EXTRACTOR)
+                 if subs else sourced([], doc_id=doc.doc_id, page=1,
+                                      quote="no per-procedure sub-limit found",
+                                      extractor=EXTRACTOR))
+    if subs:
+        found.append("sub_limits")
+    excl_field = (Sourced(value=[e for e, _ in excl],
+                          evidence=[Evidence(doc_id=doc.doc_id, page=h.page, clause_id=e.code,
+                                             quote=h.quote) for e, h in excl],
+                          confidence=1.0, extractor=EXTRACTOR)
+                  if excl else sourced([], doc_id=doc.doc_id, page=1,
+                                       quote="no IRDAI standard exclusion code cited",
+                                       extractor=EXTRACTOR))
+    if excl:
+        found.append("exclusions")
+
+    uin = UIN.search(doc.full.upper())
+    exempt_field = (opt(exempt, "proportionate_exempt_heads") if exempt
+                    else absent("wording does not name heads exempt from "
+                                "proportionate deduction" if applies else
+                                "not stated in document"))
+    spec = PolicySpec(
+        insurer=insurer,
+        product_name=product_name or doc.path.stem,
+        uin=uin.group(1) if uin else None,
+        doc_id=doc.doc_id,
+        source_kind=source_kind,
+        sum_insured=assumed_sum_insured(),
+        cumulative_bonus_pct=bonus_field,
+        restoration_available=presence(RESTORE, "restoration"),
+        deductible=opt(ded, "deductible", ded_note or "not stated in document"),
+        co_pay=co_pay_field,
+        room_rent=RoomRentRule(
+            normal_room=opt(normal, "room_rent"),
+            icu=opt(icu, "icu"),
+            room_category=opt(category, "room_category"),
+            proportionate_deduction_applies=opt(applies, "proportionate_deduction"),
+            proportionate_deduction_excluded_heads=exempt_field,
+        ),
+        sub_limits=sub_field,
+        pre_hospitalisation_days=opt(pre, "pre_hospitalisation_days"),
+        post_hospitalisation_days=opt(post, "post_hospitalisation_days"),
+        day_care_covered=presence(DAY_CARE, "day_care"),
+        ayush_covered=presence(AYUSH, "ayush"),
+        domiciliary_covered=absent(),
+        waiting_periods=wait_field,
+        exclusions=excl_field,
+        claims_procedure=ClaimsProcedure(
+            cashless_preauth_hours=absent(), emergency_intimation_hours=absent(),
+            planned_intimation_hours=absent(), document_submission_days=absent()),
+    )
+    result.spec = spec
+    return result
