@@ -1,0 +1,363 @@
+{
+  "scenarios": [
+    {
+      "id": "room_upgrade",
+      "name": "The room upgrade",
+      "blurb": "A \u20b92,61,000 bill, four days, one room category above entitlement. Almost none of the shortfall is the room charge itself.",
+      "policy": {
+        "sum_insured": 500000,
+        "room_cap_pct": 1,
+        "copay_pct": 10,
+        "deductible": 0,
+        "proportionate": true,
+        "exclude_pharmacy": true,
+        "exclude_consumables": true,
+        "exclude_implant": true
+      },
+      "claim": {
+        "admission_date": "2024-06-10",
+        "discharge_date": "2024-06-14",
+        "diagnosis": "Acute appendicitis",
+        "is_pre_existing": false,
+        "is_icu": false,
+        "room_occupied": "Deluxe Room",
+        "room_charged_per_day": 10000,
+        "lines": [
+          {
+            "description": "Room Rent - Deluxe Room (day 1)",
+            "head": "room",
+            "amount": 10000
+          },
+          {
+            "description": "Room Rent - Deluxe Room (day 2)",
+            "head": "room",
+            "amount": 10000
+          },
+          {
+            "description": "Room Rent - Deluxe Room (day 3)",
+            "head": "room",
+            "amount": 10000
+          },
+          {
+            "description": "Room Rent - Deluxe Room (day 4)",
+            "head": "room",
+            "amount": 10000
+          },
+          {
+            "description": "Surgeon fees",
+            "head": "doctor",
+            "amount": 65000
+          },
+          {
+            "description": "Anaesthetist charges",
+            "head": "doctor",
+            "amount": 18000
+          },
+          {
+            "description": "Operation theatre charges",
+            "head": "ot",
+            "amount": 28000
+          },
+          {
+            "description": "MRI Brain with contrast",
+            "head": "investigation",
+            "amount": 14000
+          },
+          {
+            "description": "Pathology - CBC, LFT, KFT",
+            "head": "investigation",
+            "amount": 6500
+          },
+          {
+            "description": "Nursing charges",
+            "head": "nursing",
+            "amount": 12000
+          },
+          {
+            "description": "Pharmacy - inpatient drugs",
+            "head": "pharmacy",
+            "amount": 31000
+          },
+          {
+            "description": "Implant - titanium mesh",
+            "head": "implant",
+            "amount": 42000
+          },
+          {
+            "description": "Gloves (sterile)",
+            "head": "consumables",
+            "amount": 1800
+          },
+          {
+            "description": "Admission charges",
+            "head": "other",
+            "amount": 500
+          },
+          {
+            "description": "Telephone charges",
+            "head": "other",
+            "amount": 300
+          },
+          {
+            "description": "Attendant charges",
+            "head": "other",
+            "amount": 1200
+          },
+          {
+            "description": "Documentation charges",
+            "head": "other",
+            "amount": 700
+          }
+        ]
+      }
+    },
+    {
+      "id": "within_entitlement",
+      "name": "Same bill, eligible room",
+      "blurb": "The identical treatment in a room within entitlement. The difference between this and the first scenario is the whole argument.",
+      "policy": {
+        "sum_insured": 500000,
+        "room_cap_pct": 1,
+        "copay_pct": 10,
+        "deductible": 0,
+        "proportionate": true,
+        "exclude_pharmacy": true,
+        "exclude_consumables": true,
+        "exclude_implant": true
+      },
+      "claim": {
+        "admission_date": "2024-06-10",
+        "discharge_date": "2024-06-14",
+        "diagnosis": "Acute appendicitis",
+        "is_pre_existing": false,
+        "is_icu": false,
+        "room_occupied": "Single Private AC Room",
+        "room_charged_per_day": 5000,
+        "lines": [
+          {
+            "description": "Room Rent - Single Private AC (day 1)",
+            "head": "room",
+            "amount": 5000
+          },
+          {
+            "description": "Room Rent - Single Private AC (day 2)",
+            "head": "room",
+            "amount": 5000
+          },
+          {
+            "description": "Room Rent - Single Private AC (day 3)",
+            "head": "room",
+            "amount": 5000
+          },
+          {
+            "description": "Room Rent - Single Private AC (day 4)",
+            "head": "room",
+            "amount": 5000
+          },
+          {
+            "description": "Surgeon fees",
+            "head": "doctor",
+            "amount": 65000
+          },
+          {
+            "description": "Anaesthetist charges",
+            "head": "doctor",
+            "amount": 18000
+          },
+          {
+            "description": "Operation theatre charges",
+            "head": "ot",
+            "amount": 28000
+          },
+          {
+            "description": "MRI Brain with contrast",
+            "head": "investigation",
+            "amount": 14000
+          },
+          {
+            "description": "Pathology - CBC, LFT, KFT",
+            "head": "investigation",
+            "amount": 6500
+          },
+          {
+            "description": "Nursing charges",
+            "head": "nursing",
+            "amount": 12000
+          },
+          {
+            "description": "Pharmacy - inpatient drugs",
+            "head": "pharmacy",
+            "amount": 31000
+          },
+          {
+            "description": "Implant - titanium mesh",
+            "head": "implant",
+            "amount": 42000
+          },
+          {
+            "description": "Gloves (sterile)",
+            "head": "consumables",
+            "amount": 1800
+          },
+          {
+            "description": "Admission charges",
+            "head": "other",
+            "amount": 500
+          },
+          {
+            "description": "Telephone charges",
+            "head": "other",
+            "amount": 300
+          },
+          {
+            "description": "Attendant charges",
+            "head": "other",
+            "amount": 1200
+          },
+          {
+            "description": "Documentation charges",
+            "head": "other",
+            "amount": 700
+          }
+        ]
+      }
+    },
+    {
+      "id": "ped_repudiation",
+      "name": "Pre-existing, inside the waiting period",
+      "blurb": "Declared pre-existing condition, admitted 26 months in against a 36-month PED waiting period. Repudiated, with the clause.",
+      "policy": {
+        "sum_insured": 500000,
+        "room_cap_pct": 1,
+        "copay_pct": 10,
+        "deductible": 0,
+        "proportionate": true,
+        "exclude_pharmacy": true,
+        "exclude_consumables": true,
+        "exclude_implant": true
+      },
+      "claim": {
+        "admission_date": "2022-06-10",
+        "discharge_date": "2022-06-14",
+        "diagnosis": "Diabetic nephropathy",
+        "is_pre_existing": true,
+        "is_icu": false,
+        "room_occupied": "Single Private AC Room",
+        "room_charged_per_day": 5000,
+        "lines": [
+          {
+            "description": "Room Rent - Single Private AC (day 1)",
+            "head": "room",
+            "amount": 5000
+          },
+          {
+            "description": "Room Rent - Single Private AC (day 2)",
+            "head": "room",
+            "amount": 5000
+          },
+          {
+            "description": "Nephrologist fees",
+            "head": "doctor",
+            "amount": 22000
+          },
+          {
+            "description": "Dialysis charges",
+            "head": "ot",
+            "amount": 18000
+          },
+          {
+            "description": "Pathology - renal panel",
+            "head": "investigation",
+            "amount": 7500
+          },
+          {
+            "description": "Pharmacy - inpatient drugs",
+            "head": "pharmacy",
+            "amount": 14000
+          }
+        ]
+      }
+    },
+    {
+      "id": "icu_high_value",
+      "name": "ICU, high value, deductible",
+      "blurb": "A \u20b96,20,000 ICU claim against a \u20b95,00,000 sum insured with a \u20b925,000 deductible. The sum-insured cap binds.",
+      "policy": {
+        "sum_insured": 500000,
+        "room_cap_pct": 1,
+        "copay_pct": 10,
+        "deductible": 25000,
+        "proportionate": true,
+        "exclude_pharmacy": true,
+        "exclude_consumables": true,
+        "exclude_implant": true
+      },
+      "claim": {
+        "admission_date": "2024-02-01",
+        "discharge_date": "2024-02-11",
+        "diagnosis": "Septic shock with multi-organ dysfunction",
+        "is_pre_existing": false,
+        "is_icu": true,
+        "room_occupied": "ICU",
+        "room_charged_per_day": 11000,
+        "lines": [
+          {
+            "description": "ICU charges (10 days)",
+            "head": "room",
+            "amount": 110000
+          },
+          {
+            "description": "Intensivist fees",
+            "head": "doctor",
+            "amount": 95000
+          },
+          {
+            "description": "Ventilator support",
+            "head": "ot",
+            "amount": 72000
+          },
+          {
+            "description": "Imaging - CT thorax, abdomen",
+            "head": "investigation",
+            "amount": 38000
+          },
+          {
+            "description": "Pathology - cultures, ABG serial",
+            "head": "investigation",
+            "amount": 44000
+          },
+          {
+            "description": "Nursing charges",
+            "head": "nursing",
+            "amount": 46000
+          },
+          {
+            "description": "Pharmacy - antibiotics, inotropes",
+            "head": "pharmacy",
+            "amount": 168000
+          },
+          {
+            "description": "Central line kit",
+            "head": "consumables",
+            "amount": 24000
+          },
+          {
+            "description": "Gloves (sterile)",
+            "head": "consumables",
+            "amount": 2600
+          },
+          {
+            "description": "Attendant charges",
+            "head": "other",
+            "amount": 1800
+          },
+          {
+            "description": "Telephone charges",
+            "head": "other",
+            "amount": 400
+          }
+        ]
+      }
+    }
+  ]
+}

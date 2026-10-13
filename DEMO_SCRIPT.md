@@ -1,0 +1,174 @@
+# Demo script — 8 minutes
+
+**Before you start:** set `BIMA_MODE=offline` in `.env` (or have no `.env` at
+all). Run the demo offline even if the wifi works. Nothing on this script needs
+the internet, and a dropped connection mid-sentence is the only thing that can
+go wrong.
+
+```
+python scripts/doctor.py        # should end "The demo will run."
+python prototype/app.py         # opens http://127.0.0.1:8000
+```
+
+The figures below are what should appear on screen. They are asserted by
+`tests/test_demo_smoke.py`, so if one differs, the test is failing too and the
+engine changed.
+
+---
+
+## 0 · The opening line (30 seconds)
+
+> A family is handed a hospital bill for ₹2,61,000. They have a ₹5,00,000
+> policy. They expect to get most of it back. They get ₹1,48,275 — and the
+> single biggest reason is a clause almost nobody has heard of.
+
+Point at the banner: **Offline mode**. Say it plainly:
+
+> Nothing here is calling a language model. Every rupee comes from deterministic
+> code with the clause that authorised it.
+
+---
+
+## 1 · The room upgrade (2 minutes) — the heart of the demo
+
+Already selected on load. Point at the four figures across the top:
+
+| | |
+|---|---|
+| Billed | **₹2,61,000** |
+| Deducted | **₹1,12,725** |
+| Payable | **₹1,48,275** |
+| Recovered | **57%** |
+
+Now the waterfall. Walk down it, and land on the third row:
+
+| Step | Amount | Clause |
+|---|---|---|
+| Non-payable items | −₹4,500 | IRDAI Annexure I |
+| Room rent excess | −₹20,000 | CIS.5 |
+| **Proportionate deduction** | **−₹71,750** | **4.3** |
+| Co-pay (10%) | −₹16,475 | CIS.6 |
+
+> The family took a room one category above what the policy allows. They were
+> charged ₹10,000 a night against an entitlement of ₹5,000. They expect to argue
+> about that ₹20,000 of extra room rent.
+>
+> **The room charge is not the problem. ₹71,750 is.** Because the room was above
+> entitlement, clause 4.3 re-prices *every other line of the bill* — the
+> surgeon, the theatre, the scans, the nursing — in the ratio of eligible rent
+> to charged rent. Half. That is three and a half times the charge they thought
+> they were arguing about.
+
+Point at the clause chip `4.3` beside it:
+
+> And it says which clause did it. That is the difference between an accusation
+> and an explanation.
+
+---
+
+## 2 · The counterfactual (1 minute)
+
+Click **Same bill, eligible room**.
+
+| | |
+|---|---|
+| Billed | **₹2,41,000** |
+| Payable | **₹2,12,850** |
+
+> Identical treatment. Identical surgeon. The only difference is the room. The
+> gap between these two screens is the entire argument for this product: that
+> number was knowable *before* admission, and nobody told them.
+
+Optionally go back to scenario 1 and set **Room cap** to `0.5`:
+
+> Halve the entitlement and the proportionate deduction grows. You can see the
+> clause working.
+
+---
+
+## 3 · Repudiation (45 seconds)
+
+Click **Pre-existing, inside the waiting period**.
+
+> Nothing payable. Admitted 26 months in, against a 36-month waiting period for
+> pre-existing conditions. The screen does not just say "rejected" — it names
+> the ground and the clause, which is what a complaint to the ombudsman has to
+> contain.
+
+---
+
+## 4 · The verification gate (2 minutes) — the strongest result
+
+Back to **The room upgrade**. Scroll to the gate.
+
+> This is the part I would defend in a viva. Independently of the engine, this
+> proves bounds on what the payable *must* be, from the policy and the bill
+> alone. It makes no model calls. It would run on a calculator.
+
+**Drag the slider down to about −50%.** It turns red and lists the violation.
+
+> A settlement of about ₹74,000 is caught immediately — it is below the least
+> the policy can pay even with every deduction at its maximum.
+>
+> The earlier version of this gate only enforced upper bounds. A settlement that
+> was too *low* satisfied every check it made: it caught **0 of 704**
+> under-payments in our test. The two-sided version catches **704 of 704**, at
+> no extra cost, with zero false alarms across 560 claims on seven seeds.
+
+**Now drag it to +10%.** It stays green.
+
+> And here is what it cannot do. The proven window on this claim is 24.7% of the
+> bill wide, so a settlement 10% above the engine's answer is genuinely inside
+> it and the gate cannot rule it out. The screen prints that width rather than
+> showing a tick.
+>
+> A gate that proves "between zero and the bill" has proved nothing. We report
+> the width so you can see when that is happening.
+
+Return the slider to 100%.
+
+---
+
+## 5 · The audit trail and the bill (1 minute)
+
+Scroll to **Audit trail**:
+
+> That is exactly what the engine returns. Not a rendering of it — the text
+> itself. It is what a claimant would attach to a complaint.
+
+Scroll to **The bill**. Point at the IRDAI status column:
+
+> Gloves, admission charges, telephone, attendant, documentation — marked not
+> payable against the IRDAI Annexure I list, matched from the description text.
+> The caller cannot declare an item payable; the table decides.
+
+Edit a line amount and watch everything recompute.
+
+---
+
+## 6 · The prepared question (30 seconds)
+
+**"What if the language model gets it wrong?"**
+
+> It cannot, on anything that matters, because no language model produces any
+> number you have seen. The settlement, the deductions, the eligibility and the
+> interval are deterministic code. A model's only job here is to phrase an
+> explanation, and the demo is running with that switched off entirely.
+>
+> And when a model *does* propose a settlement — which is the experiment behind
+> this — the gate checks it. That is where 0 of 704 became 704 of 704.
+
+---
+
+## If something goes wrong
+
+| | |
+|---|---|
+| Page will not load | Check the terminal is still running. Restart: `python prototype/app.py` |
+| Port busy | `python prototype/app.py 8080`, then open `127.0.0.1:8080` |
+| Figures look wrong | `python scripts/doctor.py` — it checks the demo claim end to end |
+| Browser shows a stale page | Ctrl+Shift+R |
+
+**Fallback:** if the server will not start at all, `web/fixtures/` holds the
+recorded responses and `prototype/index.html` opens as a single file. You lose
+interactivity, not the figures.

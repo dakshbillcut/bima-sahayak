@@ -1,0 +1,146 @@
+"""The API contract: live responses must keep the shape their fixtures have.
+
+The owner redesigns the frontend with their own coding agent, against the
+fixtures in `web/fixtures/`. Two failure modes follow, and this file catches
+both:
+
+- the **API drifts** and the redesigned UI breaks on data it has never seen;
+- the **fixtures go stale** and the UI is built against a shape the backend no
+  longer returns.
+
+Shape, not value. A settlement figure changing is the engine's business and
+`test_api_adjudicate.py` pins those; a *field* appearing, vanishing or changing
+type is a contract break, and that is what is checked here.
+
+If one fails legitimately: `python scripts/make_fixtures.py`, then read the diff
+before committing it. Regenerating without reading is how a contract test stops
+testing anything.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from bima.api.router import ROUTES, dispatch  # noqa: E402
+
+FIXTURES = ROOT / "web" / "fixtures"
+SCENARIOS = json.loads(
+    (ROOT / "prototype" / "scenarios.json").read_text(encoding="utf-8"))
+
+
+def load(name: str) -> dict:
+    path = FIXTURES / f"{name}.json"
+    if not path.exists():
+        pytest.skip(f"{path.name} not recorded; run scripts/make_fixtures.py")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def shape(value, path: str = "") -> dict[str, str]:
+    """Flatten to {json path: type name}.
+
+    Lists are described by their *first* element, because these responses are
+    homogeneous lists (steps, lines, scenarios) and comparing every element
+    would make the test fail on a scenario having one more bill line.
+    """
+    out: dict[str, str] = {}
+    if isinstance(value, dict):
+        for k, v in value.items():
+            out.update(shape(v, f"{path}.{k}" if path else k))
+    elif isinstance(value, list):
+        out[path] = "list"
+        if value:
+            out.update(shape(value[0], f"{path}[]"))
+    else:
+        # int and float are interchangeable in JSON; None is its own case
+        # because "a field that can be null" is part of the contract.
+        name = {bool: "bool", int: "number", float: "number",
+                str: "string", type(None): "null"}.get(type(value), "unknown")
+        out[path] = name
+    return out
+
+
+def compare(live: dict, fixture: dict, label: str) -> None:
+    live_shape, fix_shape = shape(live), shape(fixture)
+
+    missing = sorted(set(fix_shape) - set(live_shape))
+    added = sorted(set(live_shape) - set(fix_shape))
+    changed = sorted(
+        f"{k}: fixture {fix_shape[k]} -> live {live_shape[k]}"
+        for k in set(fix_shape) & set(live_shape)
+        # null is compatible with anything: a nullable field legitimately
+        # carries a value in one recording and null in another.
+        if fix_shape[k] != live_shape[k]
+        and "null" not in (fix_shape[k], live_shape[k]))
+
+    problems = []
+    if missing:
+        problems.append(f"fields the UI expects but the API no longer returns: {missing}")
+    if changed:
+        problems.append(f"fields whose type changed: {changed}")
+    if added:
+        problems.append(f"new fields not in the fixture: {added}")
+    if problems:
+        pytest.fail(
+            f"{label} no longer matches its fixture.\n  "
+            + "\n  ".join(problems)
+            + "\n\nIf this is intended: python scripts/make_fixtures.py, then "
+              "read the diff and update web/API_CONTRACT.md.")
+
+
+def test_health_matches_its_fixture():
+    status, live = dispatch("GET", "/api/health")
+    assert status == 200
+    compare(live, load("health"), "/api/health")
+
+
+def test_scenarios_matches_its_fixture():
+    status, live = dispatch("GET", "/api/scenarios")
+    assert status == 200
+    compare(live, load("scenarios"), "/api/scenarios")
+
+
+@pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s["id"])
+def test_adjudicate_matches_its_fixture(scenario):
+    status, live = dispatch(
+        "POST", "/api/adjudicate",
+        {"policy": scenario["policy"], "claim": scenario["claim"]})
+    assert status == 200
+    compare(live, load(f"adjudicate_{scenario['id']}"),
+            f"/api/adjudicate [{scenario['id']}]")
+
+
+def test_every_route_has_a_fixture_or_is_deliberately_exempt():
+    """A new endpoint with no fixture is a screen the owner cannot redesign."""
+    recorded = {p.stem for p in FIXTURES.glob("*.json")} if FIXTURES.exists() else set()
+    if not recorded:
+        pytest.skip("no fixtures recorded yet")
+    expected = {"health", "scenarios"} | {f"adjudicate_{s['id']}" for s in SCENARIOS}
+    known_routes = {p for _, p in ROUTES}
+    assert len(known_routes) == 3, (
+        f"routes changed to {sorted(known_routes)}; add fixtures for the new "
+        f"ones in scripts/make_fixtures.py and update this count")
+    assert expected <= recorded, f"missing fixtures: {sorted(expected - recorded)}"
+
+
+def test_fixtures_report_offline_so_the_ui_renders_the_harder_case():
+    """Fixture mode must not depend on whoever recorded it having keys set."""
+    health = load("health")
+    assert health["capabilities"]["mode"] == "offline"
+    assert health["capabilities"]["explanations"] == "template"
+
+
+def test_money_fields_are_numbers_not_preformatted_strings():
+    """If the API ever returns "₹1,48,275" the frontend starts parsing money,
+    and a parser is a place for the UI to disagree with the engine."""
+    body = load("adjudicate_room_upgrade")
+    for key in ("gross", "payable", "admissible", "total_deducted"):
+        assert isinstance(body[key], (int, float)), f"{key} must stay numeric"
+    for step in body["steps"]:
+        assert isinstance(step["amount"], (int, float))
+        assert isinstance(step["running_total"], (int, float))

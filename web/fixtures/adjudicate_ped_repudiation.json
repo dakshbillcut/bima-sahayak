@@ -1,0 +1,75 @@
+{
+  "claim_id": "DEMO-0001",
+  "outcome": "repudiated",
+  "gross": 71500.0,
+  "admissible": 0.0,
+  "payable": 0.0,
+  "total_deducted": 71500.0,
+  "steps": [],
+  "repudiation_grounds": [
+    "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
+  ],
+  "warnings": [],
+  "lines": [
+    {
+      "description": "Room Rent - Single Private AC (day 1)",
+      "head": "room",
+      "amount": 5000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Room Rent - Single Private AC (day 2)",
+      "head": "room",
+      "amount": 5000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Nephrologist fees",
+      "head": "doctor",
+      "amount": 22000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Dialysis charges",
+      "head": "ot",
+      "amount": 18000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Pathology - renal panel",
+      "head": "investigation",
+      "amount": 7500.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Pharmacy - inpatient drugs",
+      "head": "pharmacy",
+      "amount": 14000.0,
+      "non_payable": false,
+      "reason": null
+    }
+  ],
+  "explain": "Claim DEMO-0001: repudiated\n  Gross billed                 71,500.00\n  Payable                           0.00\n  Repudiated on: Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed",
+  "eligible_room_per_day": 5000.0,
+  "room_charged_per_day": 5000.0,
+  "length_of_stay_days": 4,
+  "gate": {
+    "checked": 0.0,
+    "is_engine_answer": true,
+    "flagged": false,
+    "violations": [],
+    "p_lo": 64349.5,
+    "p_hi": 64350.5,
+    "relative_width": 1.3986013986013986e-05,
+    "engine_answer_flagged": false,
+    "repudiated": true,
+    "grounds": [
+      "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
+    ]
+  }
+}

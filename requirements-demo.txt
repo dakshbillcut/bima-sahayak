@@ -1,0 +1,19 @@
+# What the LAPTOP DEMO needs. Not the research pipeline.
+#
+# The engine and the verification gate -- every rupee figure in the demo --
+# need exactly one package. Everything else is for screens that use a trained
+# model, and the demo degrades honestly without them rather than failing.
+#
+#     pip install -r requirements-demo.txt
+#
+# Keep this CPU-only: the owner's laptop has no GPU, and the CUDA build of
+# torch is ~2.5 GB against ~200 MB for the CPU wheel.
+
+# ---- required -------------------------------------------------------------
+pydantic==2.13.0          # policy and claim schemas; the engine validates with these
+
+# ---- optional, for the model-backed screens -------------------------------
+# Install with:
+#   pip install -r requirements-demo.txt -r requirements-demo-models.txt
+# and get the CPU wheel explicitly:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu

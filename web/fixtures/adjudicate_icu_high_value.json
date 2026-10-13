@@ -1,0 +1,155 @@
+{
+  "claim_id": "DEMO-0001",
+  "outcome": "partially_payable",
+  "gross": 601800.0,
+  "admissible": 560181.84,
+  "payable": 427500.0,
+  "total_deducted": 174300.0,
+  "steps": [
+    {
+      "label": "Non-payable items",
+      "amount": 4800.0,
+      "running_total": 597000.0,
+      "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+      "rule": "non_payable_items",
+      "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Gloves (sterile): 2,600.00; Attendant charges: 1,800.00; Telephone charges: 400.00). Grounds: IRDAI Annexure I List I: not payable"
+    },
+    {
+      "label": "Room rent excess",
+      "amount": 10000.0,
+      "running_total": 587000.0,
+      "clause_id": "CIS.5",
+      "rule": "room_rent_cap",
+      "because": "Room charged at 11,000.00/day against an entitlement of 10,000.00/day for 10 day(s)"
+    },
+    {
+      "label": "Proportionate deduction",
+      "amount": 26818.16,
+      "running_total": 560181.84,
+      "clause_id": "4.3",
+      "rule": "room_rent_proportionate",
+      "because": "Associated charges scaled by 0.9091 (entitled rate / charged rate) across doctor, investigation, nursing, ot; exempt: consumables, implant, pharmacy"
+    },
+    {
+      "label": "Sum insured cap",
+      "amount": 60181.84,
+      "running_total": 500000.0,
+      "clause_id": "CIS.3",
+      "rule": "sum_insured_cap",
+      "because": "Balance sum insured 500,000.00 (base 500,000.00, bonus 0%, already utilised 0.00)"
+    },
+    {
+      "label": "Deductible",
+      "amount": 25000.0,
+      "running_total": 475000.0,
+      "clause_id": "CIS.4",
+      "rule": "deductible",
+      "because": "Policy deductible of 25,000.00 borne by the insured"
+    },
+    {
+      "label": "Co-pay (10%)",
+      "amount": 47500.0,
+      "running_total": 427500.0,
+      "clause_id": "CIS.6",
+      "rule": "co_pay",
+      "because": "10% co-payment applied on the balance (always)"
+    }
+  ],
+  "repudiation_grounds": [],
+  "warnings": [],
+  "lines": [
+    {
+      "description": "ICU charges (10 days)",
+      "head": "room",
+      "amount": 110000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Intensivist fees",
+      "head": "doctor",
+      "amount": 95000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Ventilator support",
+      "head": "ot",
+      "amount": 72000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Imaging - CT thorax, abdomen",
+      "head": "investigation",
+      "amount": 38000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Pathology - cultures, ABG serial",
+      "head": "investigation",
+      "amount": 44000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Nursing charges",
+      "head": "nursing",
+      "amount": 46000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Pharmacy - antibiotics, inotropes",
+      "head": "pharmacy",
+      "amount": 168000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Central line kit",
+      "head": "consumables",
+      "amount": 24000.0,
+      "non_payable": false,
+      "reason": null
+    },
+    {
+      "description": "Gloves (sterile)",
+      "head": "consumables",
+      "amount": 2600.0,
+      "non_payable": true,
+      "reason": "IRDAI Annexure I List I: not payable"
+    },
+    {
+      "description": "Attendant charges",
+      "head": "other",
+      "amount": 1800.0,
+      "non_payable": true,
+      "reason": "IRDAI Annexure I List I: not payable"
+    },
+    {
+      "description": "Telephone charges",
+      "head": "other",
+      "amount": 400.0,
+      "non_payable": true,
+      "reason": "IRDAI Annexure I List I: not payable"
+    }
+  ],
+  "explain": "Claim DEMO-0001: partially_payable\n  Gross billed                601,800.00\n  Non-payable items            -4,800.00   ->   597,000.00 [IRDAI/HLT/REG/CIR/193/07/2020 Annexure I]\n  Room rent excess            -10,000.00   ->   587,000.00 [CIS.5]\n  Proportionate deduction      -26,818.16   ->   560,181.84 [4.3]\n  Sum insured cap             -60,181.84   ->   500,000.00 [CIS.3]\n  Deductible                  -25,000.00   ->   475,000.00 [CIS.4]\n  Co-pay (10%)                -47,500.00   ->   427,500.00 [CIS.6]\n  Payable                     427,500.00",
+  "eligible_room_per_day": 5000.0,
+  "room_charged_per_day": 11000.0,
+  "length_of_stay_days": 10,
+  "gate": {
+    "checked": 427500.0,
+    "is_engine_answer": true,
+    "flagged": false,
+    "violations": [],
+    "p_lo": 427499.5,
+    "p_hi": 427500.5,
+    "relative_width": 1.661681621801263e-06,
+    "engine_answer_flagged": false,
+    "repudiated": false,
+    "grounds": []
+  }
+}
