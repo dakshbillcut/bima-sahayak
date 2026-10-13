@@ -14,8 +14,8 @@ Keep this current enough that a fresh session can resume from it alone.
 | Current task | T0 complete; starting T2 (laptop demo) |
 | Last green commit on `main` | see "T0 done" below |
 | Branch | `main` (slice branches from here on) |
-| Remote | **not yet connected** — waiting on the owner to create the private repo |
-| Backup | git bundle written at each session end until the remote exists |
+| Remote | **`https://github.com/dakshbillcut/bima-sahayak` — private, pushed** |
+| Backup | `~/Desktop/bima-backup-20261014.bundle`, verified restorable |
 
 ### T0 done at `2cd3976`
 
@@ -69,15 +69,33 @@ The plan says to record these (BUILD_PLAN §9). Found so far:
    in a browser and I add the remote and push.
 3. **The repository was on branch `master`, not `main`.** Renamed.
 
+### GitHub connected — 14 October
+
+The owner signed in through Git Credential Manager; the repository was created
+through the GitHub API (`gh` cannot be installed here, see disagreement 2) and
+pushed.
+
+```
+repo       https://github.com/dakshbillcut/bima-sahayak
+owner      dakshbillcut
+private    true          <- verified via GET /repos/{owner}/{repo}
+default    main
+```
+
+The token was read from Git Credential Manager for the one API call that
+created the repository, and the temporary file holding it was wiped
+immediately. It was never written to the repository, a log, or any file that is
+tracked. Pushes from here on use the credential manager directly.
+
+**Both tracks: push after every merge to `main`.** The Desktop bundle stays as a
+second copy but is no longer the only one.
+
 ### Open questions for the owner
 
-1. **GitHub.** Create an empty private repo (no README, no .gitignore, no
-   licence) at <https://github.com/new> and paste me the URL. I will add the
-   remote and push 11 commits. Git Credential Manager is installed, so the first
-   push opens a browser sign-in once.
-2. **Permissions.** The blank block in `docs/PERMISSIONS.md` §1 needs the
+1. **Permissions.** The blank block in `docs/PERMISSIONS.md` §1 needs the
    professor's written confirmation, and specifically whether it covers
-   *release* or only *use*. The paper's data-availability statement depends on it.
+   *release* or only *use*. The paper's data-availability statement depends on
+   it. Not blocking any build work.
 
 ### Next
 
