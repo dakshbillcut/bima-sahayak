@@ -228,17 +228,23 @@ def main() -> None:
     verified, unverified = [], []
     for label, rel, good, bug, selector in REVERTS:
         path = ROOT / rel
-        original = path.read_text(encoding="utf-8")
+        # Restore the exact bytes, not re-encoded text. On Windows,
+        # write_text turns every LF into CRLF, and with .gitattributes
+        # requiring LF each run left ~15 files showing as modified.
+        original_bytes = path.read_bytes()
+        newline = "\r\n" if b"\r\n" in original_bytes else "\n"
+        original = original_bytes.decode("utf-8").replace("\r\n", "\n")
         if original.count(good) != 1:
             print(f"\n  SKIP  {label}\n        anchor not found in {rel} "
                   f"(count={original.count(good)})")
             unverified.append((label, "anchor not found"))
             continue
         try:
-            path.write_text(original.replace(good, bug), encoding="utf-8")
+            mutated = original.replace(good, bug).replace("\n", newline)
+            path.write_bytes(mutated.encode("utf-8"))
             passed, line = run_tests(selector)
         finally:
-            path.write_text(original, encoding="utf-8")
+            path.write_bytes(original_bytes)
 
         if passed:
             print(f"\n  NOT CAUGHT  {label}")
