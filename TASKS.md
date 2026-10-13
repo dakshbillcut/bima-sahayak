@@ -140,6 +140,17 @@ the stub for the real loader.
      already committed). Contract text for `web/API_CONTRACT.md` is in
      `reports/W1_scorecard.md` §API.
   Tests: `tests/test_api_scorecard.py`. No deadline.
+- `NEEDS-A:` **Register W4 (porting advisor)**, same pattern:
+  1. router: `from .porting import policies as porting_policies, porting` and
+     `("POST", "/api/porting"): porting,` `("POST", "/api/porting/policies"): porting_policies,`
+  2. App.tsx SCREENS: `{ id: "switch", label: "Switching policy", render: () =>
+     <PortingScreen /> }` with `import { PortingScreen } from
+     "./features/porting/PortingScreen";`
+  3. make_fixtures: `porting_policies.json` (`{}`) and `porting_example.json`
+     (the payload in `tests/test_api_porting.py::test_end_to_end_with_real_policies`);
+     recorded copies are committed.
+  Tests: `tests/test_api_porting.py`. When V1 scores exist, W4 adds them to
+  the comparison; please tell Track B the scores file path.
 
 
 - ~~`NEEDS-A:`~~ **RESOLVED** (Track A chose option 1; models delivered at `ec1423f`). **Information for T2 step 2, and a proposal.** The offline
