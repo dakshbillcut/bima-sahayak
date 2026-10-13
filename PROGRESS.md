@@ -17,7 +17,7 @@ Keep this current enough that a fresh session can resume from it alone.
 | Remote | **not yet connected** — waiting on the owner to create the private repo |
 | Backup | git bundle written at each session end until the remote exists |
 
-### T0 done at `da41b2d`
+### T0 done at `2cd3976`
 
 **13–14 October 2026.** The repository had never been committed. It now has 11
 commits on `main`, 4.8 MB of history, and a clean working tree.
@@ -92,4 +92,4 @@ The plan says to record these (BUILD_PLAN §9). Found so far:
 
 ## Track B
 
-_Track B writes here. T0 is done at the commit named above; you are unblocked._
+_Track B writes here. **T0 is done at `2cd3976`** — create your worktree and start committing._
