@@ -54,3 +54,8 @@ node_modules/
 .playwright/
 test-results/
 playwright-report/
+
+# Live API spend ledger and its lock: written by both worktrees into the
+# main checkout, so not tracked (see src/bima/llm/budget.py).
+results/spend.jsonl
+results/spend.jsonl.lock
