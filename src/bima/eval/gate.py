@@ -1,0 +1,389 @@
+"""The deterministic gate, rebuilt with a two-sided bound.
+
+The first gate enforced upper bounds only. It could therefore catch a payable
+that was too high and was blind to one that was too low, at any magnitude —
+measured at 14 of 28 claims caught at +1% and **0 of 28 at every negative
+perturbation**. The paper claimed no cheap lower bound existed. That claim was
+wrong and is withdrawn.
+
+Two standard constructions give one:
+
+**Line-item reconciliation.** Require the generator to show its working as
+``(head, billed, allowed, deduction, reason)`` per charge head. Then
+``allowed + deduction == billed`` for every head, ``sum(billed) == B``, and
+``P == sum(allowed)`` are all checkable by arithmetic. This is the highest-value
+single check in the file: a wrong total that reconciles is a much smaller class
+of error than a wrong total, and an answer that cannot reconcile is caught
+without knowing the right answer at all.
+
+**An interval on the total deduction.** ``D_lo`` adds up the deductions that
+*must* occur — mandatory non-payables, per-head excesses over caps, the
+deductible, the co-payment floor. ``D_hi`` adds up every deduction that *could*
+occur, each at its maximum. Then ``B - D_hi <= P <= B - D_lo``. The left-hand
+side is the missing lower bound, and it is cheap because both ends are sums
+over heads rather than a settlement.
+
+Every tolerance here is local to the quantity being bounded. A single global
+epsilon against the gross bill makes a ₹50 error invisible on a ₹500,000 claim,
+which is the same mistake as reporting MAE without a scale.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from decimal import Decimal
+
+from ..engine.claims import check_admissibility
+from ..schemas.claim import ChargeHead, ClaimInput
+from ..schemas.policy_spec import LimitBasis, PolicySpec
+
+#: Rupee slack on quantities that must match exactly. The engine quantises to
+#: paise; anything looser would hide a real reconciliation error.
+PAISE = Decimal("0.02")
+
+#: Relative slack on a bound, applied to the bound itself and never to the
+#: gross bill. Deliberately tiny: the interval already carries an explicit
+#: allowance for the engine's rounding, so this only has to absorb Decimal
+#: noise. At 0.001 it was 338 rupees of slack on a 338,000-rupee bound, which
+#: would have hidden a real error of that size.
+REL = Decimal("0.000001")
+
+#: The engine quantises to paise at each deduction step, so an eight-step
+#: settlement can differ from the same arithmetic done exactly by a few paise.
+#: Without this the proven interval is very slightly too narrow and the truth
+#: can fall outside it — measured at 10 paise below ``p_lo`` on one claim of
+#: 80. Half a rupee absorbs every case seen and is six orders of magnitude
+#: below the smallest perturbation the study measures.
+QUANTISATION_SLACK = Decimal("0.50")
+
+
+@dataclass
+class LineItem:
+    """One charge head as the generator reported it."""
+
+    head: str
+    billed: Decimal
+    allowed: Decimal
+    deduction: Decimal
+    reason: str = ""
+
+
+@dataclass
+class GateResult:
+    violations: list[str] = field(default_factory=list)
+    #: The interval the gate can prove the payable must lie in. ``None`` when
+    #: too little of the policy resolved to bound it.
+    p_lo: Decimal | None = None
+    p_hi: Decimal | None = None
+    #: Width as a share of the bill. A gate that proves 0 <= P <= B has proved
+    #: nothing, and this number is how that shows up in the report rather than
+    #: hiding behind a passing check.
+    relative_width: float | None = None
+    reconciled: bool | None = None
+
+    @property
+    def flagged(self) -> bool:
+        return bool(self.violations)
+
+
+def _tol(x: Decimal) -> Decimal:
+    return max(PAISE, abs(x) * REL)
+
+
+def _room_excess(spec: PolicySpec, claim: ClaimInput) -> tuple[Decimal, Decimal]:
+    """(excess rupees, eligible/charged ratio). Ratio 1 means no excess."""
+    limit_field = (spec.room_rent.icu if claim.icu_days > 0
+                   else spec.room_rent.normal_room)
+    if (limit_field is None or limit_field.is_missing
+            or claim.room_rate_charged is None or claim.room_rate_charged <= 0):
+        return Decimal(0), Decimal(1)
+
+    si = None
+    if spec.sum_insured is not None and not spec.sum_insured.is_missing:
+        si = spec.sum_insured.value.amount
+    if limit_field.value.basis is LimitBasis.PCT_SUM_INSURED and si is None:
+        return Decimal(0), Decimal(1)
+
+    eligible = limit_field.value.resolve(si)
+    if eligible is None or claim.room_rate_charged <= eligible:
+        return Decimal(0), Decimal(1)
+
+    charged_room = sum((ln.amount for ln in claim.lines
+                        if not ln.is_non_payable and ln.head is ChargeHead.ROOM),
+                       Decimal(0))
+    excess = (claim.room_rate_charged - eligible) * claim.length_of_stay_days
+    excess = min(max(excess, Decimal(0)), charged_room)
+    return excess, eligible / claim.room_rate_charged
+
+
+def _copay_pct(spec: PolicySpec, claim: ClaimInput) -> Decimal:
+    if spec.co_pay is None or spec.co_pay.is_missing:
+        return Decimal(0)
+    rule = spec.co_pay.value
+    if rule.percent <= 0:
+        return Decimal(0)
+    if rule.applies_when.startswith("age_above") and rule.age_threshold is not None:
+        if claim.insured_age is None or claim.insured_age <= rule.age_threshold:
+            return Decimal(0)
+    elif rule.applies_when == "zone_mismatch":
+        zone = (spec.zone.value if spec.zone is not None and not spec.zone.is_missing
+                else None)
+        if not (zone and claim.zone and zone != claim.zone):
+            return Decimal(0)
+    return rule.percent
+
+
+def _copay_possible(spec: PolicySpec, claim: ClaimInput) -> Decimal:
+    """The co-pay that *might* apply, for the upper bound on deduction.
+
+    A conditional co-pay that does not fire is zero in ``_copay_pct`` and its
+    full percentage here, because D_hi has to cover the case where the
+    condition is met in a way the gate cannot see.
+    """
+    if spec.co_pay is None or spec.co_pay.is_missing:
+        return Decimal(0)
+    return max(spec.co_pay.value.percent, Decimal(0))
+
+
+def _deductible(spec: PolicySpec) -> Decimal:
+    if spec.deductible is None or spec.deductible.is_missing:
+        return Decimal(0)
+    return spec.deductible.value.amount
+
+
+def _si_available(spec: PolicySpec, claim: ClaimInput) -> Decimal | None:
+    if spec.sum_insured is None or spec.sum_insured.is_missing:
+        return None
+    base = spec.sum_insured.value.amount
+    bonus = Decimal(0)
+    if (spec.cumulative_bonus_pct is not None
+            and not spec.cumulative_bonus_pct.is_missing):
+        bonus = spec.cumulative_bonus_pct.value
+    return max(base * (Decimal(1) + bonus / Decimal(100))
+               - claim.sum_insured_already_used, Decimal(0))
+
+
+def deduction_interval(spec: PolicySpec, claim: ClaimInput
+                       ) -> tuple[Decimal, Decimal]:
+    """(D_lo, D_hi): the least and greatest total deduction possible.
+
+    Both walk the engine's order of operations. ``D_lo`` takes the minimum at
+    every step and ``D_hi`` the maximum, so ``B - D_hi <= P <= B - D_lo`` holds
+    for any settlement the engine could produce.
+    """
+    gross = claim.gross_amount
+    non_payable = sum((ln.amount for ln in claim.lines if ln.is_non_payable),
+                      Decimal(0))
+    excess, ratio = _room_excess(spec, claim)
+    deductible = _deductible(spec)
+    available = _si_available(spec, claim)
+
+    # ---- the floor: deductions that must happen -------------------------
+    lo_balance = gross - non_payable - excess
+    if available is not None:
+        lo_balance = min(lo_balance, available)
+    lo_balance = max(lo_balance - deductible, Decimal(0))
+    lo_balance = lo_balance * (Decimal(100) - _copay_pct(spec, claim)) / Decimal(100)
+    d_lo = max(gross - lo_balance, Decimal(0))
+
+    # ---- the ceiling: every deduction at its maximum ---------------------
+    # Proportionate deduction is the big one. When the room breaches its cap
+    # and the policy applies proportionate deduction, every non-exempt
+    # associated head is scaled by the room ratio. Taking the worst case means
+    # assuming it applies and that nothing is exempt.
+    proportionate_max = Decimal(0)
+    if ratio < 1:
+        applies_field = spec.room_rent.proportionate_deduction_applies
+        applies = True          # unknown means assume it applies: worst case
+        if applies_field is not None and not applies_field.is_missing:
+            applies = bool(applies_field.value)
+        if applies:
+            # Use the policy's own exempt-head list where it states one. That
+            # is not an assumption, it is a term of the contract, and it
+            # tightens D_hi enough to matter: on the synthetic corpus the
+            # widest interval is a room-breach claim, and the exempt list
+            # removes pharmacy, consumables and implants from the scaled base.
+            exempt: set[str] = set()
+            ex_field = spec.room_rent.proportionate_deduction_excluded_heads
+            if ex_field is not None and not ex_field.is_missing:
+                exempt = {str(h).lower() for h in ex_field.value}
+            associated = sum(
+                (ln.amount for ln in claim.lines
+                 if not ln.is_non_payable
+                 and ln.head is not ChargeHead.ROOM
+                 and ln.head.value.lower() not in exempt),
+                Decimal(0))
+            proportionate_max = (Decimal(1) - ratio) * associated
+
+    hi_balance = gross - non_payable - excess - proportionate_max
+    # Sub-limits: worst case is the tightest one that could match.
+    if spec.sub_limits is not None and not spec.sub_limits.is_missing:
+        si = (spec.sum_insured.value.amount
+              if spec.sum_insured is not None and not spec.sum_insured.is_missing
+              else None)
+        caps = [sub.limit.resolve(si, gross) for sub in spec.sub_limits.value]
+        caps = [c for c in caps if c is not None]
+        if caps:
+            hi_balance = min(hi_balance, min(caps))
+    if available is not None:
+        hi_balance = min(hi_balance, available)
+    hi_balance = max(hi_balance - deductible, Decimal(0))
+    hi_balance = hi_balance * (Decimal(100) - _copay_possible(spec, claim)) / Decimal(100)
+    d_hi = max(gross - max(hi_balance, Decimal(0)), Decimal(0))
+
+    if d_hi < d_lo:              # can only happen through rounding
+        d_hi = d_lo
+    # Widen both ends by the rounding allowance, so the interval is a bound on
+    # what the engine can actually produce rather than on exact arithmetic.
+    d_lo = max(d_lo - QUANTISATION_SLACK, Decimal(0))
+    d_hi = min(d_hi + QUANTISATION_SLACK, gross)
+    return d_lo, d_hi
+
+
+def _has_live_covered_head(spec: PolicySpec, claim: ClaimInput) -> bool:
+    """Is there a covered head with money on it that no sub-limit zeroes?"""
+    payable_lines = [ln for ln in claim.lines
+                     if not ln.is_non_payable and ln.amount > 0]
+    if not payable_lines:
+        return False
+    if spec.sub_limits is not None and not spec.sub_limits.is_missing:
+        si = (spec.sum_insured.value.amount
+              if spec.sum_insured is not None and not spec.sum_insured.is_missing
+              else None)
+        diag = (claim.diagnosis or "").lower()
+        for sub in spec.sub_limits.value:
+            if sub.name.lower() in diag:
+                cap = sub.limit.resolve(si, claim.gross_amount)
+                if cap is not None and cap <= 0:
+                    return False
+    available = _si_available(spec, claim)
+    if available is not None and available <= 0:
+        return False
+    # A 100% co-payment leaves nothing, so zero is a legitimate answer there.
+    return _copay_pct(spec, claim) < 100
+
+
+def gate(spec: PolicySpec, claim: ClaimInput, candidate: Decimal | None,
+         lines: list[LineItem] | None = None) -> GateResult:
+    """Check a candidate settlement. Returns every violated condition.
+
+    ``lines`` is the generator's own per-head working. When supplied, the
+    reconciliation checks run and are by far the most informative; when it is
+    absent the gate falls back to the interval and the per-head bounds, which
+    is strictly weaker.
+    """
+    res = GateResult()
+    if candidate is None:
+        res.violations.append("no answer to check")
+        return res
+
+    gross = claim.gross_amount
+
+    # ---- 1. elementary bounds -------------------------------------------
+    if candidate < -PAISE:
+        res.violations.append(f"payable {candidate:,.2f} is negative")
+    if candidate > gross + _tol(gross):
+        res.violations.append(
+            f"payable {candidate:,.2f} exceeds the bill of {gross:,.2f}")
+
+    # ---- 2. repudiation is exact ----------------------------------------
+    grounds = check_admissibility(spec, claim)
+    if grounds and abs(candidate) > PAISE:
+        res.violations.append(
+            f"claim is repudiated ({'; '.join(grounds)}), so the payable must "
+            f"be 0, not {candidate:,.2f}")
+        return res
+
+    # ---- 3. the two-sided interval --------------------------------------
+    d_lo, d_hi = deduction_interval(spec, claim)
+    p_hi, p_lo = gross - d_lo, gross - d_hi
+    res.p_lo, res.p_hi = p_lo, p_hi
+    res.relative_width = float((p_hi - p_lo) / gross) if gross else None
+
+    if not grounds:
+        if candidate > p_hi + _tol(p_hi):
+            res.violations.append(
+                f"payable {candidate:,.2f} exceeds {p_hi:,.2f}, the most the "
+                f"policy can pay once mandatory deductions are taken")
+        if candidate < p_lo - _tol(p_lo):
+            res.violations.append(
+                f"payable {candidate:,.2f} is below {p_lo:,.2f}, the least the "
+                f"policy can pay even with every deduction at its maximum")
+
+        # ---- 4. the non-zero floor --------------------------------------
+        if abs(candidate) <= PAISE and _has_live_covered_head(spec, claim):
+            res.violations.append(
+                "payable is 0 on an admissible claim that still has a covered "
+                "head with a non-zero billed amount and no sub-limit zeroing it")
+
+    # ---- 5. line-item reconciliation -------------------------------------
+    if lines is not None:
+        res.reconciled = True
+        billed_total = sum((ln.billed for ln in lines), Decimal(0))
+        allowed_total = sum((ln.allowed for ln in lines), Decimal(0))
+
+        for ln in lines:
+            if abs(ln.allowed + ln.deduction - ln.billed) > _tol(ln.billed):
+                res.reconciled = False
+                res.violations.append(
+                    f"{ln.head}: allowed {ln.allowed:,.2f} + deduction "
+                    f"{ln.deduction:,.2f} != billed {ln.billed:,.2f}")
+            if ln.allowed < -PAISE:
+                res.reconciled = False
+                res.violations.append(f"{ln.head}: allowed is negative")
+            if ln.allowed > ln.billed + _tol(ln.billed):
+                res.reconciled = False
+                res.violations.append(
+                    f"{ln.head}: allowed {ln.allowed:,.2f} exceeds billed "
+                    f"{ln.billed:,.2f}")
+
+        cap = _head_caps(spec, claim)
+        for ln in lines:
+            limit = cap.get(ln.head.lower())
+            if limit is not None and ln.allowed > limit + _tol(limit):
+                res.reconciled = False
+                res.violations.append(
+                    f"{ln.head}: allowed {ln.allowed:,.2f} exceeds its cap of "
+                    f"{limit:,.2f}")
+
+        if abs(billed_total - gross) > _tol(gross):
+            res.reconciled = False
+            res.violations.append(
+                f"line items bill {billed_total:,.2f}, the claim bills "
+                f"{gross:,.2f}")
+        if abs(allowed_total - candidate) > _tol(candidate or Decimal(1)):
+            res.reconciled = False
+            res.violations.append(
+                f"allowed heads sum to {allowed_total:,.2f} but the stated "
+                f"payable is {candidate:,.2f}")
+
+        # A mandatory non-payable head must be allowed nothing.
+        np_heads = {ln.description.lower() for ln in claim.lines if ln.is_non_payable}
+        for ln in lines:
+            if ln.head.lower() in np_heads and ln.allowed > PAISE:
+                res.reconciled = False
+                res.violations.append(
+                    f"{ln.head} is a non-payable item but {ln.allowed:,.2f} "
+                    f"was allowed")
+
+    return res
+
+
+def _head_caps(spec: PolicySpec, claim: ClaimInput) -> dict[str, Decimal]:
+    """Per-head rupee caps the gate can resolve. Missing means uncapped."""
+    caps: dict[str, Decimal] = {}
+    limit_field = (spec.room_rent.icu if claim.icu_days > 0
+                   else spec.room_rent.normal_room)
+    if limit_field is not None and not limit_field.is_missing:
+        si = (spec.sum_insured.value.amount
+              if spec.sum_insured is not None and not spec.sum_insured.is_missing
+              else None)
+        per_day = limit_field.value.resolve(si)
+        if per_day is not None:
+            caps[ChargeHead.ROOM.value] = per_day * max(claim.length_of_stay_days, 1)
+    # What was billed for a head is itself a cap on what can be allowed for it.
+    billed: dict[str, Decimal] = {}
+    for ln in claim.lines:
+        billed[ln.head.value] = billed.get(ln.head.value, Decimal(0)) + ln.amount
+    for key, amount in billed.items():
+        caps[key] = min(caps[key], amount) if key in caps else amount
+    return caps
