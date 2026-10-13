@@ -1,0 +1,94 @@
+{
+  "recent_life_awards": 8249,
+  "recent_after_dedup": 8179,
+  "dropped": {
+    "same text as an earlier award": 69,
+    "award id already in awards.jsonl": 1
+  },
+  "recent_awards_yielding_examples": 998,
+  "recent_documents": 115,
+  "recent_documents_already_in_old_split": 0,
+  "splits": {
+    "train": {
+      "examples": 4387,
+      "awards": 1395,
+      "documents": 123,
+      "labels": {
+        "ENTAILED": 1110,
+        "NOT_MENTIONED": 2790,
+        "CONTRADICTED": 487
+      }
+    },
+    "dev": {
+      "examples": 226,
+      "awards": 73,
+      "documents": 15,
+      "labels": {
+        "CONTRADICTED": 26,
+        "NOT_MENTIONED": 146,
+        "ENTAILED": 54
+      }
+    },
+    "test_old": {
+      "examples": 415,
+      "awards": 134,
+      "documents": 6,
+      "labels": {
+        "ENTAILED": 96,
+        "NOT_MENTIONED": 268,
+        "CONTRADICTED": 51
+      }
+    },
+    "test_recent": {
+      "examples": 431,
+      "awards": 136,
+      "documents": 17,
+      "labels": {
+        "ENTAILED": 108,
+        "NOT_MENTIONED": 272,
+        "CONTRADICTED": 51
+      }
+    }
+  },
+  "phase7_for_comparison": {
+    "train": 1870,
+    "dev": 29,
+    "test": 415
+  },
+  "integrity_problems": [],
+  "_provenance": {
+    "script": "scripts\\build_life_entailment_r2.py",
+    "argv": [],
+    "git": {
+      "commit": "f47da82e8519",
+      "dirty": true,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": 0,
+    "utc": "2026-10-13T19:29:36+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 57423320,
+        "sha256": "34647c33651b26ea"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards_recent.jsonl": {
+        "exists": true,
+        "bytes": 84389941,
+        "sha256": "17ce2a78bafd07a3"
+      }
+    }
+  }
+}

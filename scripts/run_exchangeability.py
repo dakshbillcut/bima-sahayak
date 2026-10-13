@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -34,9 +35,22 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from bima.runprov import write_json  # noqa: E402
 
-AWARDS = ROOT / "data" / "processed" / "awards.jsonl"
-OUT = ROOT / "results" / "exchangeability.json"
+#: data/processed is gitignored; BIMA_DATA_ROOT points at the checkout with it.
+AWARDS = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed" / "awards.jsonl"
 SEED = 20260924
+DEFAULT_MODEL = "Qwen/Qwen2.5-0.5B"
+
+
+def out_path(model: str) -> Path:
+    """One results file per model, so a second model can never replace the first.
+
+    The 0.5B result keeps its original path; any other model gets its own.
+    (A fixed path here would repeat silent bugs 15 and 16.)
+    """
+    if model == DEFAULT_MODEL:
+        return ROOT / "results" / "exchangeability.json"
+    slug = "".join(c if c.isalnum() else "-" for c in model).strip("-")
+    return ROOT / "results" / f"exchangeability__{slug}.json"
 
 
 def load_sequences(n_sequences: int, run_length: int, excerpt_chars: int,
@@ -100,12 +114,17 @@ def main() -> None:
     sys.stdout.reconfigure(line_buffering=True)
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--overwrite", action="store_true",
+                    help="replace an existing results file for this model")
     ap.add_argument("--sequences", type=int, default=25)
     ap.add_argument("--run-length", type=int, default=12)
     ap.add_argument("--excerpt-chars", type=int, default=600)
     ap.add_argument("--shuffles", type=int, default=50)
     args = ap.parse_args()
+    OUT = out_path(args.model)
+    if OUT.exists() and not args.overwrite:
+        sys.exit(f"{OUT} exists; pass --overwrite to replace it")
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
