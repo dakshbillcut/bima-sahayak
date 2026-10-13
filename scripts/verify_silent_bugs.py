@@ -6,7 +6,7 @@ plausible number — so the suite was green while each one was live, and a test
 written afterwards is an assertion about the past until something demonstrates
 it would have failed.
 
-For each of the twenty, this reintroduces the original defect in the production
+For each bug, this reintroduces the original defect in the production
 source, runs the tests that are supposed to notice, and restores the file. A
 bug is VERIFIED only when its tests fail with it reintroduced.
 
@@ -201,6 +201,14 @@ REVERTS = [
         '    return f"{stem[:60]}__{digest}{suffix}.json"',
         '    return f"{stem[:60]}{suffix}.json"',
         "tests/test_acquisition_naming.py -k sixty",
+    ),
+    (
+        "21. merge_paper_tables.py read Phase 2 from its own output, so a "
+        "second run wrote the B2/A3/B1 tables as {}",
+        "scripts/merge_paper_tables.py",
+        "    tables = load(results / PHASE2) or {}",
+        '    tables = load(results / "paper_tables.json") or {}',
+        "tests/test_paper_tables.py",
     ),
 ]
 

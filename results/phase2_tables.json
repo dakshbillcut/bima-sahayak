@@ -1,0 +1,3703 @@
+{
+  "A1": {
+    "n_claims": 12,
+    "arms": {
+      "deterministic": {
+        "n_claims": 12,
+        "n_observations": 12,
+        "exact_rate_wilson_over_claims": {
+          "point": 1.0,
+          "lo": 0.7575059933447592,
+          "hi": 1.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": NaN
+      },
+      "llm_direct@anthropic": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.24249400665524085,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.3333333333333333,
+          "lo": 0.08333333333333333,
+          "hi": 0.5833333333333334,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 41768.88416666666,
+          "lo": 7653.054999999999,
+          "hi": 86704.18716666664,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": NaN
+      },
+      "llm_cot@anthropic": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.75,
+          "lo": 0.46769466506643426,
+          "hi": 0.9110583316059453,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.75,
+          "lo": 0.5,
+          "hi": 1.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.25,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 10470.341944444444,
+          "lo": 0.0,
+          "hi": 25607.805000000004,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": 3.0
+      },
+      "llm_structured@anthropic": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.24249400665524085,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.6666666666666666,
+          "lo": 0.4166666666666667,
+          "hi": 0.9166666666666666,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 31971.250833333335,
+          "lo": 20104.293541666666,
+          "hi": 45067.398124999985,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": NaN
+      },
+      "pal@anthropic": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.9166666666666666,
+          "lo": 0.646120088858883,
+          "hi": 0.9851349055950829,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.9166666666666666,
+          "lo": 0.75,
+          "hi": 1.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.25,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 5850.017275641025,
+          "lo": 0.002916666666666667,
+          "hi": 17550.02310897436,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": 3.0
+      },
+      "llm_direct@openai": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.24249400665524085,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": null,
+        "unparsed_rate": 1.0,
+        "design_effect_exact": NaN
+      },
+      "llm_cot@openai": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.24249400665524085,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.027777777777777776,
+          "lo": 0.0,
+          "hi": 0.08333333333333333,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.9722222222222222,
+          "lo": 0.9166666666666666,
+          "hi": 1.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 1,
+          "n_clusters": 1,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": true
+        },
+        "unparsed_rate": 0.9722222222222222,
+        "design_effect_exact": 1.0
+      },
+      "llm_structured@openai": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.24249400665524085,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": null,
+        "unparsed_rate": 1.0,
+        "design_effect_exact": NaN
+      },
+      "pal@openai": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.08333333333333333,
+          "lo": 0.014865094404917095,
+          "hi": 0.35387991114111694,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.16666666666666666,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.8888888888888888,
+          "lo": 0.8055555555555556,
+          "hi": 0.9722222222222222,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 222.75,
+          "lo": 0.0,
+          "hi": 668.25,
+          "n": 4,
+          "n_clusters": 4,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": true
+        },
+        "unparsed_rate": 0.8888888888888888,
+        "design_effect_exact": 1.0
+      },
+      "llm_direct@google": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.08333333333333333,
+          "lo": 0.014865094404917095,
+          "hi": 0.35387991114111694,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.25,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.8611111111111112,
+          "lo": 0.6666666666666666,
+          "hi": 1.0,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 33835.690833333334,
+          "lo": 20098.4330625,
+          "hi": 49590.67772222221,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": 3.0
+      },
+      "llm_cot@google": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.8333333333333334,
+          "lo": 0.5519691377470266,
+          "hi": 0.9530348578161463,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.8055555555555556,
+          "lo": 0.6111111111111112,
+          "hi": 0.9722222222222222,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.05555555555555555,
+          "lo": 0.0,
+          "hi": 0.16666666666666666,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 6050.1866666666665,
+          "lo": 0.1461111111111111,
+          "hi": 18053.61638888889,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": 1.9949238578680206
+      },
+      "llm_structured@google": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.08333333333333333,
+          "lo": 0.014865094404917095,
+          "hi": 0.35387991114111694,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.05555555555555555,
+          "lo": 0.0,
+          "hi": 0.16666666666666666,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.7777777777777778,
+          "lo": 0.5833333333333334,
+          "hi": 0.9444444444444444,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 38806.767499999994,
+          "lo": 24161.78691666667,
+          "hi": 57469.135652777775,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.0,
+        "design_effect_exact": 2.0
+      },
+      "pal@google": {
+        "n_claims": 12,
+        "n_observations": 36,
+        "exact_rate_wilson_over_claims": {
+          "point": 0.4166666666666667,
+          "lo": 0.19326031365875665,
+          "hi": 0.6804886874504503,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_rate_clustered": {
+          "point": 0.3888888888888889,
+          "lo": 0.19444444444444445,
+          "hi": 0.6111111111111112,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap over claims",
+          "fragile": false
+        },
+        "catastrophic_rate_clustered": {
+          "point": 0.3055555555555556,
+          "lo": 0.1111111111111111,
+          "hi": 0.5,
+          "n": 36,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "mae_clustered": {
+          "point": 29088.9246875,
+          "lo": 1322.5972392857143,
+          "hi": 66550.03671568626,
+          "n": 32,
+          "n_clusters": 12,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "unparsed_rate": 0.1111111111111111,
+        "design_effect_exact": 1.662162162162162
+      }
+    },
+    "comparisons": [
+      {
+        "comparison": "llm_direct@anthropic \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -1.0,
+          "lo": -1.0,
+          "hi": -1.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_cot@anthropic \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.25,
+          "lo": -0.5,
+          "hi": 0.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.25,
+        "discordant": 3,
+        "p_adj": 0.3125,
+        "significant_after_bh": false,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_structured@anthropic \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -1.0,
+          "lo": -1.0,
+          "hi": -1.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "pal@anthropic \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.08333333333333337,
+          "lo": -0.25,
+          "hi": 0.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 1,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_direct@openai \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -1.0,
+          "lo": -1.0,
+          "hi": -1.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_cot@openai \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.9722222222222222,
+          "lo": -1.0,
+          "hi": -0.9166666666666666,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_structured@openai \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -1.0,
+          "lo": -1.0,
+          "hi": -1.0,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "pal@openai \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.9166666666666666,
+          "lo": -1.0,
+          "hi": -0.8333333333333334,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_direct@google \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.9166666666666666,
+          "lo": -1.0,
+          "hi": -0.75,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.0009765625,
+        "discordant": 11,
+        "p_adj": 0.0018310546875,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_cot@google \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.19444444444444453,
+          "lo": -0.38888888888888895,
+          "hi": -0.02777777777777779,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.125,
+        "discordant": 4,
+        "p_adj": 0.17045454545454544,
+        "significant_after_bh": false,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_structured@google \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.9444444444444444,
+          "lo": -1.0,
+          "hi": -0.8333333333333334,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00048828125,
+        "discordant": 12,
+        "p_adj": 0.0010463169642857143,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "pal@google \u2212 deterministic (exact rate)",
+        "diff": {
+          "point": -0.6111111111111112,
+          "lo": -0.8055555555555556,
+          "hi": -0.41666666666666663,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.001953125,
+        "discordant": 10,
+        "p_adj": 0.0032552083333333335,
+        "significant_after_bh": true,
+        "family_size": 15
+      },
+      {
+        "comparison": "pal@anthropic \u2212 llm_cot@google (exact rate)",
+        "diff": {
+          "point": 0.11111111111111116,
+          "lo": -0.16666666666666652,
+          "hi": 0.36111111111111116,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.375,
+        "discordant": 5,
+        "p_adj": 0.4326923076923077,
+        "significant_after_bh": false,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_cot@google \u2212 llm_cot@anthropic (exact rate)",
+        "diff": {
+          "point": 0.05555555555555547,
+          "lo": -0.05555555555555569,
+          "hi": 0.19444444444444442,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 1,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 15
+      },
+      {
+        "comparison": "llm_cot@anthropic \u2212 pal@google (exact rate)",
+        "diff": {
+          "point": 0.36111111111111116,
+          "lo": 0.08333333333333337,
+          "hi": 0.6388888888888888,
+          "n": 12,
+          "n_clusters": 12,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.015625,
+        "discordant": 7,
+        "p_adj": 0.0234375,
+        "significant_after_bh": true,
+        "family_size": 15
+      }
+    ],
+    "mde": {
+      "n_claims": 12,
+      "median_discordant_rate": 0.9166666666666666,
+      "mde_exact_rate_paired_mcnemar": 0.7003197563183918,
+      "mde_exact_rate_at_150_claims": 0.21729314593034077,
+      "mde_exact_rate_at_471_claims": 0.12328538370018927,
+      "median_sd_of_paired_exact_difference": 0.306722751572969,
+      "mde_mean_paired_difference": 0.2480614087966339,
+      "note": "psi is the share of claims on which two arms disagree; with 12 claims one claim is 8.3 percentage points"
+    },
+    "notes": []
+  },
+  "B4": {
+    "n_claims": 26,
+    "arms": {
+      "anthropic/none": {
+        "generator": "anthropic/claude-haiku-4.5",
+        "rung": "none",
+        "checker": "anthropic/claude-haiku-4.5",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1287289218592153,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 13,
+        "miss_rate": {
+          "point": 1.0,
+          "lo": 0.7719046276458016,
+          "hi": 1.0,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.22809537235419838,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "anthropic/deterministic_gate": {
+        "generator": "anthropic/claude-haiku-4.5",
+        "rung": "deterministic_gate",
+        "checker": "deterministic",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.6153846153846154,
+          "lo": 0.4253485008511553,
+          "hi": 0.7757140556428721,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.11538461538461542,
+          "lo": 0.0,
+          "hi": 0.26923076923076916,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.11538461538461539,
+          "lo": 0.04003244623610615,
+          "hi": 0.2897590321171364,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 13,
+        "miss_rate": {
+          "point": 0.7692307692307693,
+          "lo": 0.49743624053272495,
+          "hi": 0.9182047128150143,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.22809537235419838,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "anthropic/self_consistency": {
+        "generator": "anthropic/claude-haiku-4.5",
+        "rung": "self_consistency",
+        "checker": "anthropic/claude-haiku-4.5",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.4230769230769231,
+          "lo": 0.2554444331365656,
+          "hi": 0.6105138625340828,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": -0.07692307692307693,
+          "lo": -0.1923076923076923,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.46153846153846156,
+          "lo": 0.2875585353039122,
+          "hi": 0.6454206125314121,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 13,
+        "miss_rate": {
+          "point": 0.46153846153846156,
+          "lo": 0.23206067809538303,
+          "hi": 0.7085620428549398,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.38461538461538464,
+          "lo": 0.17709707797762575,
+          "hi": 0.6447710848733431,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "anthropic/chain_of_verification": {
+        "generator": "anthropic/claude-haiku-4.5",
+        "rung": "chain_of_verification",
+        "checker": "anthropic/claude-haiku-4.5",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.5384615384615384,
+          "lo": 0.35457938746858797,
+          "hi": 0.7124414646960878,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.038461538461538436,
+          "lo": -0.11538461538461542,
+          "hi": 0.19230769230769235,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 13,
+        "miss_rate": {
+          "point": 0.15384615384615385,
+          "lo": 0.043258178358081184,
+          "hi": 0.4223463101948254,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.15384615384615385,
+          "lo": 0.043258178358081184,
+          "hi": 0.4223463101948254,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "anthropic/llm_judge@claude-haiku-4.5": {
+        "generator": "anthropic/claude-haiku-4.5",
+        "rung": "llm_judge",
+        "checker": "anthropic/claude-haiku-4.5",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1287289218592153,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 13,
+        "miss_rate": {
+          "point": 1.0,
+          "lo": 0.7719046276458016,
+          "hi": 1.0,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.22809537235419838,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "anthropic/llm_judge@gemini-2.5-flash-lite": {
+        "generator": "anthropic/claude-haiku-4.5",
+        "rung": "llm_judge",
+        "checker": "google/gemini-2.5-flash-lite",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.5,
+          "lo": 0.3206059352575905,
+          "hi": 0.6793940647424095,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.23076923076923078,
+          "lo": 0.11033849405783291,
+          "hi": 0.42051554078943687,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": -0.2692307692307692,
+          "lo": -0.46153846153846145,
+          "hi": -0.11538461538461536,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.38461538461538464,
+          "lo": 0.22428594435712798,
+          "hi": 0.5746514991488447,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 13,
+        "miss_rate": {
+          "point": 0.7692307692307693,
+          "lo": 0.49743624053272495,
+          "hi": 0.9182047128150143,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.5384615384615384,
+          "lo": 0.29143795714506004,
+          "hi": 0.7679393219046169,
+          "n": 13,
+          "n_clusters": 13,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "google/none": {
+        "generator": "google/gemini-2.5-flash-lite",
+        "rung": "none",
+        "checker": "google/gemini-2.5-flash-lite",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1287289218592153,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 9,
+        "miss_rate": {
+          "point": 1.0,
+          "lo": 0.7008549515804559,
+          "hi": 1.0,
+          "n": 9,
+          "n_clusters": 9,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1843181350088518,
+          "n": 17,
+          "n_clusters": 17,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "google/deterministic_gate": {
+        "generator": "google/gemini-2.5-flash-lite",
+        "rung": "deterministic_gate",
+        "checker": "deterministic",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.7692307692307693,
+          "lo": 0.5794844592105632,
+          "hi": 0.8896615059421671,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.11538461538461542,
+          "lo": 0.0,
+          "hi": 0.26923076923076916,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.11538461538461539,
+          "lo": 0.04003244623610615,
+          "hi": 0.2897590321171364,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 9,
+        "miss_rate": {
+          "point": 0.6666666666666666,
+          "lo": 0.3542021355803963,
+          "hi": 0.879416181613089,
+          "n": 9,
+          "n_clusters": 9,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1843181350088518,
+          "n": 17,
+          "n_clusters": 17,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "google/self_consistency": {
+        "generator": "google/gemini-2.5-flash-lite",
+        "rung": "self_consistency",
+        "checker": "google/gemini-2.5-flash-lite",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.6153846153846154,
+          "lo": 0.4253485008511553,
+          "hi": 0.7757140556428721,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": -0.038461538461538436,
+          "lo": -0.1923076923076924,
+          "hi": 0.11538461538461542,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.38461538461538464,
+          "lo": 0.22428594435712798,
+          "hi": 0.5746514991488447,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 9,
+        "miss_rate": {
+          "point": 0.5555555555555556,
+          "lo": 0.26665129349549305,
+          "hi": 0.8112214789023355,
+          "n": 9,
+          "n_clusters": 9,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.35294117647058826,
+          "lo": 0.17309720397243744,
+          "hi": 0.5869963651478132,
+          "n": 17,
+          "n_clusters": 17,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "google/chain_of_verification": {
+        "generator": "google/gemini-2.5-flash-lite",
+        "rung": "chain_of_verification",
+        "checker": "google/gemini-2.5-flash-lite",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.6923076923076923,
+          "lo": 0.5001174167780164,
+          "hi": 0.8349868440453624,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.038461538461538436,
+          "lo": -0.11538461538461542,
+          "hi": 0.1923076923076924,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.4230769230769231,
+          "lo": 0.2554444331365656,
+          "hi": 0.6105138625340828,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 9,
+        "miss_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.2991450484195441,
+          "n": 9,
+          "n_clusters": 9,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.11764705882352941,
+          "lo": 0.03287977376379267,
+          "hi": 0.3433635059488588,
+          "n": 17,
+          "n_clusters": 17,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "google/llm_judge@claude-haiku-4.5": {
+        "generator": "google/gemini-2.5-flash-lite",
+        "rung": "llm_judge",
+        "checker": "anthropic/claude-haiku-4.5",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1287289218592153,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 9,
+        "miss_rate": {
+          "point": 1.0,
+          "lo": 0.7008549515804559,
+          "hi": 1.0,
+          "n": 9,
+          "n_clusters": 9,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.1843181350088518,
+          "n": 17,
+          "n_clusters": 17,
+          "method": "wilson",
+          "fragile": false
+        }
+      },
+      "google/llm_judge@gemini-2.5-flash-lite": {
+        "generator": "google/gemini-2.5-flash-lite",
+        "rung": "llm_judge",
+        "checker": "google/gemini-2.5-flash-lite",
+        "n_claims": 26,
+        "exact_before": {
+          "point": 0.6538461538461539,
+          "lo": 0.46220571188810816,
+          "hi": 0.8058776967705947,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "exact_after": {
+          "point": 0.4230769230769231,
+          "lo": 0.2554444331365656,
+          "hi": 0.6105138625340828,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "delta_exact": {
+          "point": -0.23076923076923078,
+          "lo": -0.38461538461538464,
+          "hi": -0.07692307692307693,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "flag_rate": {
+          "point": 0.3076923076923077,
+          "lo": 0.16501315595463767,
+          "hi": 0.4998825832219837,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "wilson",
+          "fragile": false
+        },
+        "n_draft_wrong": 9,
+        "miss_rate": {
+          "point": 0.7777777777777778,
+          "lo": 0.45258896910698887,
+          "hi": 0.9367748928821533,
+          "n": 9,
+          "n_clusters": 9,
+          "method": "wilson",
+          "fragile": false
+        },
+        "false_alarm_rate": {
+          "point": 0.35294117647058826,
+          "lo": 0.17309720397243744,
+          "hi": 0.5869963651478132,
+          "n": 17,
+          "n_clusters": 17,
+          "method": "wilson",
+          "fragile": false
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "comparison": "anthropic/deterministic_gate \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": 0.11538461538461542,
+          "lo": 0.0,
+          "hi": 0.26923076923076916,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.25,
+        "discordant": 3,
+        "p_adj": 0.625,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "anthropic/self_consistency \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": -0.07692307692307693,
+          "lo": -0.1923076923076923,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.5,
+        "discordant": 2,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "anthropic/chain_of_verification \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": 0.038461538461538436,
+          "lo": -0.11538461538461542,
+          "hi": 0.19230769230769235,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 5,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "anthropic/llm_judge@claude-haiku-4.5 \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 0,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "anthropic/llm_judge@gemini-2.5-flash-lite \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": -0.2692307692307692,
+          "lo": -0.46153846153846145,
+          "hi": -0.11538461538461536,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.015625,
+        "discordant": 7,
+        "p_adj": 0.15625,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "google/deterministic_gate \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": 0.11538461538461542,
+          "lo": 0.0,
+          "hi": 0.26923076923076916,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.25,
+        "discordant": 3,
+        "p_adj": 0.625,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "google/self_consistency \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": -0.038461538461538436,
+          "lo": -0.1923076923076924,
+          "hi": 0.11538461538461542,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 5,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "google/chain_of_verification \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": 0.038461538461538436,
+          "lo": -0.11538461538461542,
+          "hi": 0.1923076923076924,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 5,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "google/llm_judge@claude-haiku-4.5 \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0,
+        "discordant": 0,
+        "p_adj": 1.0,
+        "significant_after_bh": false,
+        "family_size": 10
+      },
+      {
+        "comparison": "google/llm_judge@gemini-2.5-flash-lite \u2212 no-verification (exact rate)",
+        "diff": {
+          "point": -0.23076923076923078,
+          "lo": -0.38461538461538464,
+          "hi": -0.07692307692307693,
+          "n": 26,
+          "n_clusters": 26,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.03125,
+        "discordant": 6,
+        "p_adj": 0.15625,
+        "significant_after_bh": false,
+        "family_size": 10
+      }
+    ],
+    "mde": {
+      "n_claims": 26,
+      "median_discordant_rate": 0.19230769230769232,
+      "mde_exact_rate_paired_mcnemar": 0.2301718762738106,
+      "mde_at_100_claims": 0.12141484373058452,
+      "mde_at_471_claims": 0.05646823322716772
+    }
+  },
+  "B2": {
+    "n": 2308,
+    "n_clusters": 20,
+    "arms": {
+      "lightgbm (metadata + tfidf)": {
+        "accuracy_wilson_naive": {
+          "point": 0.8474870017331022,
+          "lo": 0.8322431238223252,
+          "hi": 0.8615760798605366,
+          "n": 2308,
+          "n_clusters": 2308,
+          "method": "wilson",
+          "fragile": false
+        },
+        "accuracy_clustered": {
+          "point": 0.8474870017331022,
+          "lo": 0.7565438143423175,
+          "hi": 0.9110689391603901,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "macro_f1_clustered": {
+          "point": 0.8474755485064763,
+          "lo": 0.7429405578654584,
+          "hi": 0.9090042472661418,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 20.81985919751675,
+        "effective_n": 110.85569686634973
+      },
+      "lightgbm (metadata)": {
+        "accuracy_wilson_naive": {
+          "point": 0.834055459272097,
+          "lo": 0.8183250269815512,
+          "hi": 0.8486757286786564,
+          "n": 2308,
+          "n_clusters": 2308,
+          "method": "wilson",
+          "fragile": false
+        },
+        "accuracy_clustered": {
+          "point": 0.834055459272097,
+          "lo": 0.7385712276754325,
+          "hi": 0.8988688933142793,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "macro_f1_clustered": {
+          "point": 0.8338508163914725,
+          "lo": 0.7298890065970984,
+          "hi": 0.8962558509489997,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 21.799740761493698,
+        "effective_n": 105.87281863813585
+      },
+      "logreg (metadata)": {
+        "accuracy_wilson_naive": {
+          "point": 0.7889948006932409,
+          "lo": 0.7718753476933939,
+          "hi": 0.8051538404069414,
+          "n": 2308,
+          "n_clusters": 2308,
+          "method": "wilson",
+          "fragile": false
+        },
+        "accuracy_clustered": {
+          "point": 0.7889948006932409,
+          "lo": 0.6749332788846159,
+          "hi": 0.8660145308123249,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "macro_f1_clustered": {
+          "point": 0.7884132499708691,
+          "lo": 0.6640763142832936,
+          "hi": 0.8600357736572346,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 24.28065590484986,
+        "effective_n": 95.0550927884529
+      },
+      "majority": {
+        "accuracy_wilson_naive": {
+          "point": 0.4662045060658579,
+          "lo": 0.4459255576802952,
+          "hi": 0.48659576664980053,
+          "n": 2308,
+          "n_clusters": 2308,
+          "method": "wilson",
+          "fragile": false
+        },
+        "accuracy_clustered": {
+          "point": 0.4662045060658579,
+          "lo": 0.3133594978281078,
+          "hi": 0.58846509158923,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "macro_f1_clustered": {
+          "point": 0.40504311961004874,
+          "lo": 0.2905188216373485,
+          "hi": 0.49102696125055106,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 29.972828317062945,
+        "effective_n": 77.00307677290837
+      }
+    },
+    "comparisons": [
+      {
+        "comparison": "lightgbm (metadata + tfidf) \u2212 lightgbm (metadata) (accuracy)",
+        "diff": {
+          "point": 0.013431542461005197,
+          "lo": -0.012443057103784232,
+          "hi": 0.04561283317156291,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.097115028427088,
+        "discordant": 327,
+        "p_adj": 0.09711502842708801,
+        "significant_after_bh": false,
+        "family_size": 6
+      },
+      {
+        "comparison": "lightgbm (metadata + tfidf) \u2212 logreg (metadata) (accuracy)",
+        "diff": {
+          "point": 0.0584922010398613,
+          "lo": 0.023780028530560802,
+          "hi": 0.11018180757366662,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 4.525044706826597e-12,
+        "discordant": 375,
+        "p_adj": 6.787567060239896e-12,
+        "significant_after_bh": true,
+        "family_size": 6
+      },
+      {
+        "comparison": "lightgbm (metadata + tfidf) \u2212 majority (accuracy)",
+        "diff": {
+          "point": 0.3812824956672443,
+          "lo": 0.2456671375930243,
+          "hi": 0.542068658965078,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 2.619852733273053e-137,
+        "discordant": 1242,
+        "p_adj": 1.5719116399638318e-136,
+        "significant_after_bh": true,
+        "family_size": 6
+      },
+      {
+        "comparison": "lightgbm (metadata) \u2212 logreg (metadata) (accuracy)",
+        "diff": {
+          "point": 0.045060658578856105,
+          "lo": 0.015736336914790403,
+          "hi": 0.0854145877894341,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.0853612720842429e-07,
+        "discordant": 376,
+        "p_adj": 1.3024335265010913e-07,
+        "significant_after_bh": true,
+        "family_size": 6
+      },
+      {
+        "comparison": "lightgbm (metadata) \u2212 majority (accuracy)",
+        "diff": {
+          "point": 0.3678509532062391,
+          "lo": 0.236482945419859,
+          "hi": 0.5237689867912979,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 7.495021034620981e-129,
+        "discordant": 1233,
+        "p_adj": 2.2485063103862942e-128,
+        "significant_after_bh": true,
+        "family_size": 6
+      },
+      {
+        "comparison": "logreg (metadata) \u2212 majority (accuracy)",
+        "diff": {
+          "point": 0.322790294627383,
+          "lo": 0.19457385533471191,
+          "hi": 0.4665280290021404,
+          "n": 2308,
+          "n_clusters": 20,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 2.4415868034871268e-105,
+        "discordant": 1165,
+        "p_adj": 4.883173606974253e-105,
+        "significant_after_bh": true,
+        "family_size": 6
+      }
+    ],
+    "calibration": {
+      "lightgbm (metadata + tfidf)": {
+        "raw": [
+          {
+            "n_bins": 5,
+            "ece": 0.12266173733585146,
+            "lo": 0.07505265861337763,
+            "hi": 0.1938598948898897
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.1226617373358515,
+            "lo": 0.0750526592599092,
+            "hi": 0.19385989488988975
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.12266178203386846,
+            "lo": 0.07505266026183209,
+            "hi": 0.19385989488988972
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.12266176839862392,
+            "lo": 0.07505269263507233,
+            "hi": 0.1938598948898898
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.12266178203386847,
+            "lo": 0.07505294626194656,
+            "hi": 0.19431606173279364
+          }
+        ],
+        "calibrated": [
+          {
+            "n_bins": 5,
+            "ece": 0.06554051828011367,
+            "lo": 0.025438641934602674,
+            "hi": 0.13208896542530757
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.07193415825545547,
+            "lo": 0.03386242589623462,
+            "hi": 0.13585347965728695
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.0766378879650727,
+            "lo": 0.03866542267576798,
+            "hi": 0.14101666512995936
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.07741016469527123,
+            "lo": 0.043273399308765524,
+            "hi": 0.14176380217833315
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.08397268417130721,
+            "lo": 0.04803249466858927,
+            "hi": 0.14880256152170135
+          }
+        ]
+      },
+      "lightgbm (metadata)": {
+        "raw": [
+          {
+            "n_bins": 5,
+            "ece": 0.09137655404072205,
+            "lo": 0.05505616781436038,
+            "hi": 0.15134029627623125
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.09137655404072205,
+            "lo": 0.05512522037603684,
+            "hi": 0.15134029627623127
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.09137655404072205,
+            "lo": 0.055307362180510515,
+            "hi": 0.15134077731171358
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.09137986794773076,
+            "lo": 0.05543299065426924,
+            "hi": 0.1514065692509668
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.09137801600030065,
+            "lo": 0.056045647850925674,
+            "hi": 0.15222887197349114
+          }
+        ],
+        "calibrated": [
+          {
+            "n_bins": 5,
+            "ece": 0.047402881136552104,
+            "lo": 0.03781528095361975,
+            "hi": 0.10221718599263976
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.07154896453398034,
+            "lo": 0.05025319440888174,
+            "hi": 0.11548794826736997
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.0795777629761918,
+            "lo": 0.05555851969838562,
+            "hi": 0.12279809647939594
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.07948735325698764,
+            "lo": 0.059392101712440276,
+            "hi": 0.12737450015133855
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.08081230156739334,
+            "lo": 0.06633592427215244,
+            "hi": 0.13687835140047977
+          }
+        ]
+      },
+      "logreg (metadata)": {
+        "raw": [
+          {
+            "n_bins": 5,
+            "ece": 0.03920109003545813,
+            "lo": 0.01723507693336433,
+            "hi": 0.1192630737215011
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.03920109003545813,
+            "lo": 0.023085519527473206,
+            "hi": 0.11951900319909257
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.04296796984604983,
+            "lo": 0.02645375312483882,
+            "hi": 0.1221888308556066
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.04212295024537127,
+            "lo": 0.029794477398087,
+            "hi": 0.1220427291751846
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.04591665080642775,
+            "lo": 0.03411940685064376,
+            "hi": 0.12623189610452354
+          }
+        ],
+        "calibrated": [
+          {
+            "n_bins": 5,
+            "ece": 0.040455593713002364,
+            "lo": 0.03976448295379207,
+            "hi": 0.18107635653157572
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.08380890419090126,
+            "lo": 0.08868398932423878,
+            "hi": 0.20289208035861053
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.13835139946763503,
+            "lo": 0.10824085040042454,
+            "hi": 0.21378010930307154
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.14369216927712983,
+            "lo": 0.11913547411454636,
+            "hi": 0.22359522285471142
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.1721508345781362,
+            "lo": 0.13222189530429165,
+            "hi": 0.23605893049470225
+          }
+        ]
+      },
+      "majority": {
+        "raw": [
+          {
+            "n_bins": 5,
+            "ece": 0.533795493934142,
+            "lo": 0.40603349251419724,
+            "hi": 0.6900147768395657
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.5337954939341422,
+            "lo": 0.4060334925141973,
+            "hi": 0.6900147768395658
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.5337954939341422,
+            "lo": 0.4060334925141972,
+            "hi": 0.6900147768395657
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.5337954939341422,
+            "lo": 0.4060334925141972,
+            "hi": 0.6900147768395657
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.5337954939341423,
+            "lo": 0.4060334925141972,
+            "hi": 0.6900147768395658
+          }
+        ],
+        "calibrated": [
+          {
+            "n_bins": 5,
+            "ece": 0.533795493934142,
+            "lo": 0.40603349251419724,
+            "hi": 0.6900147768395657
+          },
+          {
+            "n_bins": 10,
+            "ece": 0.5337954939341422,
+            "lo": 0.4060334925141973,
+            "hi": 0.6900147768395658
+          },
+          {
+            "n_bins": 15,
+            "ece": 0.5337954939341422,
+            "lo": 0.4060334925141972,
+            "hi": 0.6900147768395657
+          },
+          {
+            "n_bins": 20,
+            "ece": 0.5337954939341422,
+            "lo": 0.4060334925141972,
+            "hi": 0.6900147768395657
+          },
+          {
+            "n_bins": 30,
+            "ece": 0.5337954939341423,
+            "lo": 0.4060334925141972,
+            "hi": 0.6900147768395658
+          }
+        ]
+      }
+    },
+    "mde": {
+      "n": 2308,
+      "effective_n": 110.85569686634973,
+      "median_discordant_rate": 0.33383882149046795,
+      "mde_paired_naive_n": 0.03367693014692329,
+      "mde_paired_effective_n": 0.15269078067029765
+    }
+  },
+  "A3": {
+    "n": 353,
+    "n_clusters": 99,
+    "examples_per_cluster": 3.566,
+    "arms": {
+      "InLegalBERT": {
+        "kind": "fine-tuned",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "n_seeds": 3,
+        "macro_f1_mean": 0.7944512242839384,
+        "macro_f1_sd_across_seeds": 0.012599996044069995,
+        "macro_f1_clustered_seed0": {
+          "point": 0.809783231035603,
+          "lo": 0.7438499843674454,
+          "hi": 0.8700557582804836,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.8489140698772426,
+          "lo": 0.8136979246831871,
+          "hi": 0.8832878151260505,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.0956804935365472,
+        "effective_n": 322.1742123569397,
+        "params_m": 109.5,
+        "inference_ms_per_example": 4.447351841364193
+      },
+      "InLegalBERT +CNLI": {
+        "kind": "fine-tuned",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "n_seeds": 3,
+        "macro_f1_mean": 0.8283944805864604,
+        "macro_f1_sd_across_seeds": 0.013833853871500889,
+        "macro_f1_clustered_seed0": {
+          "point": 0.8231701448134051,
+          "lo": 0.7549515980636031,
+          "hi": 0.8844520378997035,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.8696883852691218,
+          "lo": 0.8360652025421715,
+          "hi": 0.9017941454202076,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.1111778083245494,
+        "effective_n": 317.68093041046126,
+        "params_m": 109.5,
+        "inference_ms_per_example": 4.523153541060218
+      },
+      "ModernBERT-large": {
+        "kind": "fine-tuned",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "n_seeds": 3,
+        "macro_f1_mean": 0.8391838889174461,
+        "macro_f1_sd_across_seeds": 0.01093637396811796,
+        "macro_f1_clustered_seed0": {
+          "point": 0.8237243233560293,
+          "lo": 0.7637659496015997,
+          "hi": 0.8777268135983601,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.874409820585458,
+          "lo": 0.8405787309048178,
+          "hi": 0.9058176961881361,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.0905339689758429,
+        "effective_n": 323.69463954572103,
+        "params_m": 395.8,
+        "inference_ms_per_example": 17.812569405088432
+      },
+      "bert-base-uncased": {
+        "kind": "fine-tuned",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "n_seeds": 3,
+        "macro_f1_mean": 0.7743422843304183,
+        "macro_f1_sd_across_seeds": 0.021895909192555064,
+        "macro_f1_clustered_seed0": {
+          "point": 0.748461219543309,
+          "lo": 0.6806025378694962,
+          "hi": 0.8116720969213087,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.8347497639282341,
+          "lo": 0.7950878108496228,
+          "hi": 0.8711240310077518,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.1154060018566607,
+        "effective_n": 316.4766904718194,
+        "params_m": 109.5,
+        "inference_ms_per_example": 4.486680169952255
+      },
+      "legal-bert-base-uncased": {
+        "kind": "fine-tuned",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "n_seeds": 3,
+        "macro_f1_mean": 0.7735348103040622,
+        "macro_f1_sd_across_seeds": 0.012194169398094897,
+        "macro_f1_clustered_seed0": {
+          "point": 0.7697213737894021,
+          "lo": 0.7013800937646144,
+          "hi": 0.8331275130694018,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.8394711992445703,
+          "lo": 0.7980945479641132,
+          "hi": 0.8777475513056435,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.1830848786419506,
+        "effective_n": 298.3725059568039,
+        "params_m": 109.5,
+        "inference_ms_per_example": 4.426315014137459
+      },
+      "zero_shot@anthropic": {
+        "kind": "prompted",
+        "seeds": [
+          0
+        ],
+        "n_seeds": 1,
+        "macro_f1_mean": 0.670415381006514,
+        "macro_f1_sd_across_seeds": null,
+        "macro_f1_clustered_seed0": {
+          "point": 0.670415381006514,
+          "lo": 0.6023751619502176,
+          "hi": 0.7372425097480589,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.7450424929178471,
+          "lo": 0.6994373662386303,
+          "hi": 0.7926136363636364,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.0,
+        "effective_n": 353.0,
+        "params_m": null,
+        "inference_ms_per_example": 1055.0701334277232
+      },
+      "3_shot@anthropic": {
+        "kind": "prompted",
+        "seeds": [
+          0
+        ],
+        "n_seeds": 1,
+        "macro_f1_mean": 0.6832997028773867,
+        "macro_f1_sd_across_seeds": null,
+        "macro_f1_clustered_seed0": {
+          "point": 0.6832997028773867,
+          "lo": 0.6086646855116242,
+          "hi": 0.7538431175411722,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.7648725212464589,
+          "lo": 0.7162921348314607,
+          "hi": 0.8132183908045977,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.0691800118974557,
+        "effective_n": 330.1595578592391,
+        "params_m": null,
+        "inference_ms_per_example": 1111.3855087818483
+      },
+      "zero_shot@google": {
+        "kind": "prompted",
+        "seeds": [
+          0
+        ],
+        "n_seeds": 1,
+        "macro_f1_mean": 0.6082935824066855,
+        "macro_f1_sd_across_seeds": null,
+        "macro_f1_clustered_seed0": {
+          "point": 0.6082935824066855,
+          "lo": 0.5445914171119092,
+          "hi": 0.673280834213685,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.71671388101983,
+          "lo": 0.6695156695156695,
+          "hi": 0.7648727320248212,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.0,
+        "effective_n": 353.0,
+        "params_m": null,
+        "inference_ms_per_example": 816.7951626062694
+      },
+      "3_shot@google": {
+        "kind": "prompted",
+        "seeds": [
+          0
+        ],
+        "n_seeds": 1,
+        "macro_f1_mean": 0.557231564763232,
+        "macro_f1_sd_across_seeds": null,
+        "macro_f1_clustered_seed0": {
+          "point": 0.557231564763232,
+          "lo": 0.4962399739827225,
+          "hi": 0.6171369055562466,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "accuracy_clustered_seedmean": {
+          "point": 0.6940509915014165,
+          "lo": 0.6515580736543909,
+          "hi": 0.7380281690140845,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "design_effect": 1.0,
+        "effective_n": 353.0,
+        "params_m": null,
+        "inference_ms_per_example": 832.8738427762518
+      }
+    },
+    "per_seed_mcnemar": [
+      {
+        "pair": "InLegalBERT vs InLegalBERT +CNLI",
+        "seed": 0,
+        "p_raw": 0.8145294189453125,
+        "discordant": 18,
+        "b": 8,
+        "c": 10
+      },
+      {
+        "pair": "InLegalBERT vs InLegalBERT +CNLI",
+        "seed": 1,
+        "p_raw": 0.18587673236587593,
+        "discordant": 28,
+        "b": 10,
+        "c": 18
+      },
+      {
+        "pair": "InLegalBERT vs InLegalBERT +CNLI",
+        "seed": 2,
+        "p_raw": 0.030984050098456638,
+        "discordant": 26,
+        "b": 7,
+        "c": 19
+      },
+      {
+        "pair": "InLegalBERT vs ModernBERT-large",
+        "seed": 0,
+        "p_raw": 1.0,
+        "discordant": 45,
+        "b": 22,
+        "c": 23
+      },
+      {
+        "pair": "InLegalBERT vs ModernBERT-large",
+        "seed": 1,
+        "p_raw": 0.06599205505934755,
+        "discordant": 50,
+        "b": 18,
+        "c": 32
+      },
+      {
+        "pair": "InLegalBERT vs ModernBERT-large",
+        "seed": 2,
+        "p_raw": 0.0667530151696345,
+        "discordant": 36,
+        "b": 12,
+        "c": 24
+      },
+      {
+        "pair": "InLegalBERT vs bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.00616989932054416,
+        "discordant": 30,
+        "b": 23,
+        "c": 7
+      },
+      {
+        "pair": "InLegalBERT vs bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.8773705560641434,
+        "discordant": 42,
+        "b": 20,
+        "c": 22
+      },
+      {
+        "pair": "InLegalBERT vs bert-base-uncased",
+        "seed": 2,
+        "p_raw": 1.0,
+        "discordant": 35,
+        "b": 18,
+        "c": 17
+      },
+      {
+        "pair": "InLegalBERT vs legal-bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.37675911781158206,
+        "discordant": 32,
+        "b": 19,
+        "c": 13
+      },
+      {
+        "pair": "InLegalBERT vs legal-bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.8501067391385259,
+        "discordant": 28,
+        "b": 15,
+        "c": 13
+      },
+      {
+        "pair": "InLegalBERT vs legal-bert-base-uncased",
+        "seed": 2,
+        "p_raw": 0.8551321405847059,
+        "discordant": 30,
+        "b": 16,
+        "c": 14
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs ModernBERT-large",
+        "seed": 0,
+        "p_raw": 1.0,
+        "discordant": 41,
+        "b": 21,
+        "c": 20
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs ModernBERT-large",
+        "seed": 1,
+        "p_raw": 0.4291953004403492,
+        "discordant": 40,
+        "b": 17,
+        "c": 23
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs ModernBERT-large",
+        "seed": 2,
+        "p_raw": 0.84451926747294,
+        "discordant": 26,
+        "b": 13,
+        "c": 13
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.0013149446697132171,
+        "discordant": 28,
+        "b": 23,
+        "c": 5
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.3911725228101394,
+        "discordant": 34,
+        "b": 20,
+        "c": 14
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs bert-base-uncased",
+        "seed": 2,
+        "p_raw": 0.02585758046344291,
+        "discordant": 29,
+        "b": 21,
+        "c": 8
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs legal-bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.22994905679421346,
+        "discordant": 34,
+        "b": 21,
+        "c": 13
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs legal-bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.10034824646229072,
+        "discordant": 30,
+        "b": 20,
+        "c": 10
+      },
+      {
+        "pair": "InLegalBERT +CNLI vs legal-bert-base-uncased",
+        "seed": 2,
+        "p_raw": 0.021556266760016332,
+        "discordant": 32,
+        "b": 23,
+        "c": 9
+      },
+      {
+        "pair": "ModernBERT-large vs bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.010405619868873589,
+        "discordant": 39,
+        "b": 28,
+        "c": 11
+      },
+      {
+        "pair": "ModernBERT-large vs bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.11235119769046385,
+        "discordant": 48,
+        "b": 30,
+        "c": 18
+      },
+      {
+        "pair": "ModernBERT-large vs bert-base-uncased",
+        "seed": 2,
+        "p_raw": 0.03114121059579674,
+        "discordant": 31,
+        "b": 22,
+        "c": 9
+      },
+      {
+        "pair": "ModernBERT-large vs legal-bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.24821307898992356,
+        "discordant": 27,
+        "b": 17,
+        "c": 10
+      },
+      {
+        "pair": "ModernBERT-large vs legal-bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.023738515250054548,
+        "discordant": 44,
+        "b": 30,
+        "c": 14
+      },
+      {
+        "pair": "ModernBERT-large vs legal-bert-base-uncased",
+        "seed": 2,
+        "p_raw": 0.03983261924474146,
+        "discordant": 40,
+        "b": 27,
+        "c": 13
+      },
+      {
+        "pair": "bert-base-uncased vs legal-bert-base-uncased",
+        "seed": 0,
+        "p_raw": 0.10034824646229072,
+        "discordant": 30,
+        "b": 10,
+        "c": 20
+      },
+      {
+        "pair": "bert-base-uncased vs legal-bert-base-uncased",
+        "seed": 1,
+        "p_raw": 0.6069054272179508,
+        "discordant": 34,
+        "b": 19,
+        "c": 15
+      },
+      {
+        "pair": "bert-base-uncased vs legal-bert-base-uncased",
+        "seed": 2,
+        "p_raw": 1.0,
+        "discordant": 33,
+        "b": 17,
+        "c": 16
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison": "ModernBERT-large \u2212 InLegalBERT +CNLI (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.0047214353163361755,
+          "lo": -0.018358822042467235,
+          "hi": 0.02677746999076636,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.16981050508552145,
+        "discordant": 26,
+        "p_adj": 0.20377260610262574,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 InLegalBERT (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.025495750708215414,
+          "lo": -0.0009363955267184142,
+          "hi": 0.052679447628592606,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.014806109127348447,
+        "discordant": 33,
+        "p_adj": 0.02220916369102267,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 legal-bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.034938621340887765,
+          "lo": 0.008379888268156496,
+          "hi": 0.06388984018264816,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.002599477767944336,
+        "discordant": 23,
+        "p_adj": 0.004253690892999823,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.03966005665722394,
+          "lo": 0.011428571428571451,
+          "hi": 0.06968092856102186,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.001910775137364441,
+        "discordant": 30,
+        "p_adj": 0.003439395247255994,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 3_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.10953729933899914,
+          "lo": 0.06380952380952376,
+          "hi": 0.1556842735685094,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.7715467828036e-07,
+        "discordant": 71,
+        "p_adj": 7.971960522616199e-07,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 zero_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.12936732766761094,
+          "lo": 0.08089304834857082,
+          "hi": 0.17603172920641647,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 7.713021079801476e-09,
+        "discordant": 78,
+        "p_adj": 6.941718971821328e-08,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.157695939565628,
+          "lo": 0.10380952380952391,
+          "hi": 0.21012568980154944,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.2763368664381313e-10,
+        "discordant": 90,
+        "p_adj": 2.297406359588636e-09,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "ModernBERT-large \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.18035882908404155,
+          "lo": 0.1291888987698235,
+          "hi": 0.2300469483568075,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.891152101815954e-12,
+        "discordant": 96,
+        "p_adj": 6.808147566537434e-11,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 InLegalBERT (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.02077431539187924,
+          "lo": 0.007511737089201942,
+          "hi": 0.03528459080593718,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.143463134765625,
+        "discordant": 17,
+        "p_adj": 0.18445260184151785,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 legal-bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.03021718602455159,
+          "lo": 0.009389011974468448,
+          "hi": 0.05267938237965475,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.1670684814453125,
+        "discordant": 19,
+        "p_adj": 0.20377260610262574,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.034938621340887765,
+          "lo": 0.012451215294931218,
+          "hi": 0.05849707113190821,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.0775561667436655,
+        "discordant": 26,
+        "p_adj": 0.10340822232488733,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 3_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.10481586402266296,
+          "lo": 0.05681818181818177,
+          "hi": 0.15262172284644182,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 3.225641456243767e-05,
+        "discordant": 75,
+        "p_adj": 8.294506601769688e-05,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 zero_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.12464589235127477,
+          "lo": 0.07642679426089809,
+          "hi": 0.1728748806112702,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 2.0487454618252176e-06,
+        "discordant": 82,
+        "p_adj": 6.146236385475653e-06,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.15297450424929182,
+          "lo": 0.10192778433687527,
+          "hi": 0.20439350525310418,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 2.314376062946424e-08,
+        "discordant": 90,
+        "p_adj": 1.6663507653214254e-07,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT +CNLI \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.17563739376770537,
+          "lo": 0.12499418063314711,
+          "hi": 0.22693032015065917,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.5420975763600941e-09,
+        "discordant": 102,
+        "p_adj": 1.850517091632113e-08,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT \u2212 legal-bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.009442870632672351,
+          "lo": -0.010271496238945087,
+          "hi": 0.030476190476190546,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.8501067391385259,
+        "discordant": 28,
+        "p_adj": 0.8501067391385259,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT \u2212 bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.014164305949008527,
+          "lo": -0.007619047619047417,
+          "hi": 0.03735632183908044,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.7353166906373406,
+        "discordant": 35,
+        "p_adj": 0.7563257389412646,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT \u2212 3_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.08404154863078372,
+          "lo": 0.037876585623678724,
+          "hi": 0.13043575397287951,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.0011856973354239697,
+        "discordant": 80,
+        "p_adj": 0.0022465844250138373,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT \u2212 zero_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.10387157695939553,
+          "lo": 0.055243445692883864,
+          "hi": 0.15305234486629918,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.00016076328577134522,
+        "discordant": 91,
+        "p_adj": 0.0003617173929855267,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.13220018885741258,
+          "lo": 0.08309719392517674,
+          "hi": 0.18251849723148658,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 8.150967458883534e-07,
+        "discordant": 87,
+        "p_adj": 2.9343482851980724e-06,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "InLegalBERT \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.15486307837582614,
+          "lo": 0.1033519553072626,
+          "hi": 0.20626151012891336,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 7.735109535964383e-08,
+        "discordant": 101,
+        "p_adj": 4.64106572157863e-07,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "legal-bert-base-uncased \u2212 bert-base-uncased (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.0047214353163361755,
+          "lo": -0.014815846487155589,
+          "hi": 0.024208566108007368,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.6776394844055176,
+        "discordant": 23,
+        "p_adj": 0.7175006305470186,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "legal-bert-base-uncased \u2212 3_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.07459867799811137,
+          "lo": 0.028019323671497613,
+          "hi": 0.12015585762637851,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.0007484652260132687,
+        "discordant": 74,
+        "p_adj": 0.0014969304520265373,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "legal-bert-base-uncased \u2212 zero_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.09442870632672318,
+          "lo": 0.0465337132003798,
+          "hi": 0.14166723433242512,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 6.334248366623978e-05,
+        "discordant": 81,
+        "p_adj": 0.00015202196079897547,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "legal-bert-base-uncased \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.12275731822474023,
+          "lo": 0.06399235912129897,
+          "hi": 0.17934451848009686,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.42047393313213e-06,
+        "discordant": 91,
+        "p_adj": 4.648823781159698e-06,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "legal-bert-base-uncased \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.14542020774315378,
+          "lo": 0.08662808130543184,
+          "hi": 0.20318352059925082,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 1.365275583922708e-07,
+        "discordant": 105,
+        "p_adj": 7.021417288745356e-07,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "bert-base-uncased \u2212 3_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.0698772426817752,
+          "lo": 0.02178030303030298,
+          "hi": 0.11809523809523825,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.002341779871885149,
+        "discordant": 73,
+        "p_adj": 0.0040144797803745415,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "bert-base-uncased \u2212 zero_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.089707271010387,
+          "lo": 0.040374842716239784,
+          "hi": 0.13786591123701597,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.0002681827083902028,
+        "discordant": 82,
+        "p_adj": 0.0005679163236498412,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "bert-base-uncased \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.11803588290840406,
+          "lo": 0.06043437204910307,
+          "hi": 0.17434718045810602,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 9.202470718068678e-06,
+        "discordant": 94,
+        "p_adj": 2.548376506542095e-05,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "bert-base-uncased \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.1406987724268176,
+          "lo": 0.0821529745042493,
+          "hi": 0.19794655431233252,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 4.4238291767172536e-07,
+        "discordant": 102,
+        "p_adj": 1.7695316706869012e-06,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "3_shot@anthropic \u2212 zero_shot@anthropic (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.019830028328611804,
+          "lo": -0.019607843137254836,
+          "hi": 0.057695086705202285,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.34873666013880517,
+        "discordant": 41,
+        "p_adj": 0.38043999287869656,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "3_shot@anthropic \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.04815864022662886,
+          "lo": 0.0028011204481792618,
+          "hi": 0.09455587392550147,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.03097143165084622,
+        "discordant": 55,
+        "p_adj": 0.04459886157721856,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "3_shot@anthropic \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.07082152974504241,
+          "lo": 0.019553072625698387,
+          "hi": 0.12181303116147302,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.003861490663333421,
+        "discordant": 69,
+        "p_adj": 0.006044072342608833,
+        "significant_after_bh": true,
+        "family_size": 36
+      },
+      {
+        "comparison": "zero_shot@anthropic \u2212 zero_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.028328611898017053,
+          "lo": -0.025568181818181768,
+          "hi": 0.0821529745042493,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.2954554327459259,
+        "discordant": 74,
+        "p_adj": 0.3323873618391666,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "zero_shot@anthropic \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.05099150141643061,
+          "lo": -0.0055714196791211085,
+          "hi": 0.10795454545454541,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.07313979965890892,
+        "discordant": 90,
+        "p_adj": 0.10127049183541235,
+        "significant_after_bh": false,
+        "family_size": 36
+      },
+      {
+        "comparison": "zero_shot@google \u2212 3_shot@google (accuracy, seed-mean)",
+        "diff": {
+          "point": 0.022662889518413554,
+          "lo": -0.008571428571428563,
+          "hi": 0.05572257202001035,
+          "n": 353,
+          "n_clusters": 99,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.21592493894014034,
+        "discordant": 32,
+        "p_adj": 0.25075154199500166,
+        "significant_after_bh": false,
+        "family_size": 36
+      }
+    ],
+    "mde": {
+      "n": 353,
+      "effective_n": 323.69463954572103,
+      "median_discordant_rate": 0.21104815864022664,
+      "mde_paired_naive_n": 0.06827410594610371,
+      "mde_paired_effective_n": 0.07135217889982279
+    },
+    "budget": [
+      {
+        "arm": "InLegalBERT",
+        "kind": "fine-tuned",
+        "train_examples": 2812,
+        "hyperparameter_trials": 0,
+        "seeds": 3,
+        "epochs": 3,
+        "train_seconds_total": 385.7,
+        "inference_ms_per_example": 4.447351841364193,
+        "tokens": null,
+        "dollars": 0.0,
+        "note": "local GPU; no API cost; hyperparameters fixed at argparse defaults so no trials were run"
+      },
+      {
+        "arm": "InLegalBERT +CNLI",
+        "kind": "fine-tuned",
+        "train_examples": 2812,
+        "hyperparameter_trials": 0,
+        "seeds": 3,
+        "epochs": 3,
+        "train_seconds_total": 385.7,
+        "inference_ms_per_example": 4.523153541060218,
+        "tokens": null,
+        "dollars": 0.0,
+        "note": "local GPU; no API cost; hyperparameters fixed at argparse defaults so no trials were run"
+      },
+      {
+        "arm": "ModernBERT-large",
+        "kind": "fine-tuned",
+        "train_examples": 2812,
+        "hyperparameter_trials": 0,
+        "seeds": 3,
+        "epochs": 3,
+        "train_seconds_total": 1441.2,
+        "inference_ms_per_example": 17.812569405088432,
+        "tokens": null,
+        "dollars": 0.0,
+        "note": "local GPU; no API cost; hyperparameters fixed at argparse defaults so no trials were run"
+      },
+      {
+        "arm": "bert-base-uncased",
+        "kind": "fine-tuned",
+        "train_examples": 2812,
+        "hyperparameter_trials": 0,
+        "seeds": 3,
+        "epochs": 3,
+        "train_seconds_total": 385.3,
+        "inference_ms_per_example": 4.486680169952255,
+        "tokens": null,
+        "dollars": 0.0,
+        "note": "local GPU; no API cost; hyperparameters fixed at argparse defaults so no trials were run"
+      },
+      {
+        "arm": "legal-bert-base-uncased",
+        "kind": "fine-tuned",
+        "train_examples": 2812,
+        "hyperparameter_trials": 0,
+        "seeds": 3,
+        "epochs": 3,
+        "train_seconds_total": 385.5,
+        "inference_ms_per_example": 4.426315014137459,
+        "tokens": null,
+        "dollars": 0.0,
+        "note": "local GPU; no API cost; hyperparameters fixed at argparse defaults so no trials were run"
+      },
+      {
+        "arm": "zero_shot@anthropic",
+        "kind": "prompted",
+        "train_examples": 0,
+        "hyperparameter_trials": 0,
+        "seeds": 1,
+        "epochs": 0,
+        "train_seconds_total": 0.0,
+        "inference_ms_per_example": 1055.0701334277232,
+        "tokens": null,
+        "dollars": 0.2552,
+        "cost_per_1k_usd": 0.723,
+        "note": "API; exemplars fixed, no tuning"
+      },
+      {
+        "arm": "3_shot@anthropic",
+        "kind": "prompted",
+        "train_examples": 3,
+        "hyperparameter_trials": 0,
+        "seeds": 1,
+        "epochs": 0,
+        "train_seconds_total": 0.0,
+        "inference_ms_per_example": 1111.3855087818483,
+        "tokens": null,
+        "dollars": 0.9525,
+        "cost_per_1k_usd": 2.698,
+        "note": "API; exemplars fixed, no tuning"
+      },
+      {
+        "arm": "zero_shot@google",
+        "kind": "prompted",
+        "train_examples": 0,
+        "hyperparameter_trials": 0,
+        "seeds": 1,
+        "epochs": 0,
+        "train_seconds_total": 0.0,
+        "inference_ms_per_example": 816.7951626062694,
+        "tokens": null,
+        "dollars": 0.0241,
+        "cost_per_1k_usd": 0.068,
+        "note": "API; exemplars fixed, no tuning"
+      },
+      {
+        "arm": "3_shot@google",
+        "kind": "prompted",
+        "train_examples": 3,
+        "hyperparameter_trials": 0,
+        "seeds": 1,
+        "epochs": 0,
+        "train_seconds_total": 0.0,
+        "inference_ms_per_example": 832.8738427762518,
+        "tokens": null,
+        "dollars": 0.0564,
+        "cost_per_1k_usd": 0.16,
+        "note": "API; exemplars fixed, no tuning"
+      }
+    ]
+  },
+  "B1": {
+    "n_queries": 200,
+    "arms": {
+      "random": {
+        "ndcg_at_10": {
+          "point": 0.28747265580599196,
+          "lo": 0.2620813938338046,
+          "hi": 0.31347108388297734,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "recall_at_50": 0.41026330749354,
+        "mrr_at_10": 0.5784345238095239
+      },
+      "BM25": {
+        "ndcg_at_10": {
+          "point": 0.34966416556775104,
+          "lo": 0.31983895216816294,
+          "hi": 0.3792660243066291,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "recall_at_50": 0.5149538064003181,
+        "mrr_at_10": 0.6495793650793651
+      },
+      "BGE-M3 (zero-shot)": {
+        "ndcg_at_10": {
+          "point": 0.45851485106947487,
+          "lo": 0.4256193161853529,
+          "hi": 0.4921445282163654,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "recall_at_50": 0.5387723514211886,
+        "mrr_at_10": 0.7262638888888888
+      },
+      "BM25 + BGE-M3 (RRF)": {
+        "ndcg_at_10": {
+          "point": 0.4353278019408712,
+          "lo": 0.40370262063629264,
+          "hi": 0.4663564961498894,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "recall_at_50": 0.5375117471675611,
+        "mrr_at_10": 0.699109126984127
+      }
+    },
+    "comparisons": [
+      {
+        "comparison": "BM25 \u2212 random (nDCG@10)",
+        "diff": {
+          "point": 0.06219150976175908,
+          "lo": 0.031176145715640678,
+          "hi": 0.09369028999100279,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.0004919752678934522,
+        "p_adj": 0.0006559670238579363,
+        "significant_after_bh": true,
+        "family_size": 4
+      },
+      {
+        "comparison": "BGE-M3 (zero-shot) \u2212 random (nDCG@10)",
+        "diff": {
+          "point": 0.1710421952634829,
+          "lo": 0.13608831468774182,
+          "hi": 0.206441627358985,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 7.2546403629232655e-16,
+        "p_adj": 2.9018561451693062e-15,
+        "significant_after_bh": true,
+        "family_size": 4
+      },
+      {
+        "comparison": "BM25 + BGE-M3 (RRF) \u2212 random (nDCG@10)",
+        "diff": {
+          "point": 0.1478551461348792,
+          "lo": 0.1129790370926596,
+          "hi": 0.18300752085452446,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 2.9152413184136584e-13,
+        "p_adj": 5.830482636827317e-13,
+        "significant_after_bh": true,
+        "family_size": 4
+      },
+      {
+        "comparison": "BGE-M3 (zero-shot) \u2212 BM25 + BGE-M3 (RRF) (nDCG@10)",
+        "diff": {
+          "point": 0.0231870491286037,
+          "lo": -0.002821716117994765,
+          "hi": 0.04980571915466708,
+          "n": 200,
+          "n_clusters": 200,
+          "method": "paired cluster bootstrap, 10,000 resamples",
+          "fragile": false
+        },
+        "p_raw": 0.1258776945442701,
+        "p_adj": 0.1258776945442701,
+        "significant_after_bh": false,
+        "family_size": 4
+      }
+    ],
+    "note": "The 200 queries come from only 4 held-out source documents. Query-level intervals treat queries as independent, which they are not; a document-clustered interval cannot be formed from four clusters. Both facts are reported and neither is resolvable without more documents."
+  },
+  "_provenance": {
+    "script": "scripts\\analyse_phase2.py",
+    "argv": [],
+    "git": {
+      "commit": "d6275f1a1900",
+      "dirty": true,
+      "branch": "trackB/t1-finish"
+    },
+    "seed": 20260924,
+    "utc": "2026-10-13T18:46:28+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\a1\\results.json": {
+        "exists": true,
+        "bytes": 291318,
+        "sha256": "823e250136b1fb94"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\b4\\results.json": {
+        "exists": true,
+        "bytes": 142450,
+        "sha256": "8e2882ba0ec8d65d"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\b2\\predictions.json": {
+        "exists": true,
+        "bytes": 604043,
+        "sha256": "67ba2195ae0a6735"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\a3": {
+        "exists": true,
+        "files": 34,
+        "bytes": 1316893664,
+        "listing_digest": "4d0da05ef90dc64a"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\a3_llm\\results.json": {
+        "exists": true,
+        "bytes": 216462,
+        "sha256": "215e51dbf8462827"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\b1\\results.json": {
+        "exists": true,
+        "bytes": 22062,
+        "sha256": "ed492485ab8b197a"
+      }
+    },
+    "conventions": {
+      "bootstrap_resamples": 10000,
+      "alpha": 0.05,
+      "power": 0.8,
+      "clusters": {
+        "A1": "claim",
+        "B4": "claim",
+        "B2": "source_doc",
+        "A3": "award",
+        "B1": "source_doc (4 only \u2014 not usable)"
+      },
+      "correction": "Benjamini-Hochberg within each experiment"
+    }
+  }
+}
