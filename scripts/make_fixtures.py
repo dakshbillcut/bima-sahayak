@@ -57,6 +57,11 @@ def main() -> None:
     assert status == 200, scen
     write("scenarios", scen)
 
+    status, langs = dispatch("GET", "/api/languages")
+    assert status == 200, langs
+    langs["available"] = False      # fixture mode is always offline
+    write("languages", langs)
+
     for s in SCENARIOS:
         status, body = dispatch(
             "POST", "/api/adjudicate",

@@ -114,6 +114,10 @@ A full recorded example is in [`fixtures/adjudicate_room_upgrade.json`](fixtures
 
 ---
 
+## `POST /api/entailment`
+
+---
+
 ## `GET /api/health`
 
 What the backend can do right now, and why it cannot do the rest. The UI calls this once on load to decide which banners and buttons to show.
@@ -133,16 +137,28 @@ Every disabled capability carries a `reason`. `BIMA_MODE=online` with no keys re
       explanations: string
       reason: string
   models:
-      loaded: list
-      missing:
+      loaded:
         string
           ... (list)
+      missing: list
       reason: string
   engine: string
   gate: string
 ```
 
 A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
+
+---
+
+## `GET /api/languages`
+
+---
+
+## `POST /api/outcome`
+
+---
+
+## `POST /api/precedents`
 
 ---
 
@@ -183,6 +199,10 @@ The prepared demo cases, read from `prototype/scenarios.json`. Each carries a co
 ```
 
 A full recorded example is in [`fixtures/scenarios.json`](fixtures/scenarios.json).
+
+---
+
+## `POST /api/voice`
 
 ---
 

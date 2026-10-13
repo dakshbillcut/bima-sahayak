@@ -20,6 +20,7 @@ from .adjudication import BadRequest
 from .adjudication import run as run_adjudication
 from .models import PROVIDER
 from .settings import SETTINGS
+from .voice import LANGUAGES, transcribe
 
 ROOT = Path(__file__).resolve().parents[3]
 SCENARIOS = ROOT / "prototype" / "scenarios.json"
@@ -57,10 +58,70 @@ def adjudicate(payload: dict) -> tuple[int, dict]:
     return 200, run_adjudication(payload)
 
 
+def entailment(payload: dict) -> tuple[int, dict]:
+    """Does this award's text support this hypothesis about the denial ground?
+
+    Returns `available: false` with a reason rather than a guess when the model
+    is not on the machine.
+    """
+    premise = str(payload.get("premise") or "").strip()
+    hypothesis = str(payload.get("hypothesis") or "").strip()
+    if not premise or not hypothesis:
+        raise BadRequest("premise and hypothesis are both required")
+    return 200, PROVIDER.entailment(premise, hypothesis).as_dict()
+
+
+def outcome(payload: dict) -> tuple[int, dict]:
+    """How often has the ombudsman allowed complaints that look like this one?
+
+    This is a base rate from past awards, not a forecast about one case, and
+    the response says so in `note`.
+    """
+    if not str(payload.get("facts") or "").strip():
+        raise BadRequest("facts: a description of the dispute is required")
+    return 200, PROVIDER.outcome(payload).as_dict()
+
+
+def precedents(payload: dict) -> tuple[int, dict]:
+    """Real award ids from the corpus, ranked by BM25. Never generated."""
+    query = str(payload.get("query") or "").strip()
+    if not query:
+        raise BadRequest("query: must not be empty")
+    k = payload.get("k", 5)
+    if not isinstance(k, int) or not 1 <= k <= 25:
+        raise BadRequest("k: must be a whole number between 1 and 25")
+    return 200, PROVIDER.precedents(query, k).as_dict()
+
+
+def voice(payload: dict) -> tuple[int, dict]:
+    """Base64 audio in, transcript out. Degrades to a reason, never an error."""
+    import base64
+    import binascii
+
+    raw = payload.get("audio_base64") or ""
+    if not raw:
+        raise BadRequest("audio_base64: no audio was sent")
+    try:
+        audio = base64.b64decode(raw, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise BadRequest("audio_base64: not valid base64") from exc
+    return 200, transcribe(audio, str(payload.get("language") or "en-IN")).as_dict()
+
+
+def languages(_: dict) -> tuple[int, dict]:
+    return 200, {"languages": LANGUAGES,
+                 "available": SETTINGS.voice_available}
+
+
 ROUTES: dict[tuple[str, str], Handler] = {
     ("GET", "/api/health"): health,
     ("GET", "/api/scenarios"): scenarios,
+    ("GET", "/api/languages"): languages,
     ("POST", "/api/adjudicate"): adjudicate,
+    ("POST", "/api/entailment"): entailment,
+    ("POST", "/api/outcome"): outcome,
+    ("POST", "/api/precedents"): precedents,
+    ("POST", "/api/voice"): voice,
 }
 
 

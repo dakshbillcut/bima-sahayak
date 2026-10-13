@@ -10,13 +10,13 @@
     "reason": "fixture mode: recorded responses, no backend running."
   },
   "models": {
-    "loaded": [],
-    "missing": [
+    "loaded": [
       "entailment",
       "outcome",
       "bm25"
     ],
-    "reason": "no models/MANIFEST.json on this machine, so the trained models are not loaded. The engine, the gate and every rupee figure are unaffected: they are deterministic code, not models."
+    "missing": [],
+    "reason": ""
   },
   "engine": "bima.engine.claims.adjudicate",
   "gate": "bima.eval.gate.gate"
