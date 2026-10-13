@@ -1,0 +1,609 @@
+{
+  "leakage": {
+    "test_examples": 353,
+    "premise_in_train": 212,
+    "exact_triple_in_train": 122,
+    "test_awards": 99,
+    "awards_with_leaked_premise": 60,
+    "clean_examples": 141,
+    "clean_awards": 39,
+    "by_test_document": {
+      "GIC__mediclaim__MediClaim-Book15.pdf": {
+        "examples": 49,
+        "premise_in_train": 0
+      },
+      "GIC__mediclaim__MediClaim-Book7.pdf": {
+        "examples": 92,
+        "premise_in_train": 0
+      },
+      "GIC__mediclaim__Mediclaim-Book14.pdf": {
+        "examples": 212,
+        "premise_in_train": 212
+      }
+    },
+    "cause": "GIC__mediclaim__Mediclaim-Book14.pdf (test) is a casing variant of GIC__mediclaim__MediClaim-Book14.pdf (train)"
+  },
+  "arms": {
+    "ModernBERT-large": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.8392,
+        "accuracy": 0.8744
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.8966,
+        "accuracy": 0.9119
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.755,
+        "accuracy": 0.818,
+        "macro_f1_ci": [
+          0.6719,
+          0.824
+        ]
+      },
+      "drop_full_to_clean": -0.0842
+    },
+    "bert-base-uncased": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.7743,
+        "accuracy": 0.8347
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.8239,
+        "accuracy": 0.8632
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.7023,
+        "accuracy": 0.792,
+        "macro_f1_ci": [
+          0.6199,
+          0.7796
+        ]
+      },
+      "drop_full_to_clean": -0.072
+    },
+    "InLegalBERT +CNLI": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.8284,
+        "accuracy": 0.8697
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.8969,
+        "accuracy": 0.9104
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.7274,
+        "accuracy": 0.8085,
+        "macro_f1_ci": [
+          0.6561,
+          0.7877
+        ]
+      },
+      "drop_full_to_clean": -0.101
+    },
+    "InLegalBERT": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.7945,
+        "accuracy": 0.8489
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.8782,
+        "accuracy": 0.8994
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.6683,
+        "accuracy": 0.773,
+        "macro_f1_ci": [
+          0.5935,
+          0.7372
+        ]
+      },
+      "drop_full_to_clean": -0.1262
+    },
+    "legal-bert-base-uncased": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.7735,
+        "accuracy": 0.8395
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.8416,
+        "accuracy": 0.8789
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.6751,
+        "accuracy": 0.7801,
+        "macro_f1_ci": [
+          0.5872,
+          0.7591
+        ]
+      },
+      "drop_full_to_clean": -0.0984
+    },
+    "zero_shot@anthropic": {
+      "seeds": [
+        0
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.6704,
+        "accuracy": 0.745
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.6403,
+        "accuracy": 0.7358
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.7052,
+        "accuracy": 0.7589,
+        "macro_f1_ci": [
+          0.6013,
+          0.801
+        ]
+      },
+      "drop_full_to_clean": 0.0348
+    },
+    "3_shot@anthropic": {
+      "seeds": [
+        0
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.6833,
+        "accuracy": 0.7649
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.6864,
+        "accuracy": 0.7736
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.6692,
+        "accuracy": 0.7518,
+        "macro_f1_ci": [
+          0.5568,
+          0.7812
+        ]
+      },
+      "drop_full_to_clean": -0.0141
+    },
+    "zero_shot@google": {
+      "seeds": [
+        0
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.6083,
+        "accuracy": 0.7167
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.637,
+        "accuracy": 0.7358
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.5646,
+        "accuracy": 0.6879,
+        "macro_f1_ci": [
+          0.4686,
+          0.6594
+        ]
+      },
+      "drop_full_to_clean": -0.0437
+    },
+    "3_shot@google": {
+      "seeds": [
+        0
+      ],
+      "full": {
+        "n": 353,
+        "macro_f1": 0.5572,
+        "accuracy": 0.6941
+      },
+      "leaked": {
+        "n": 212,
+        "macro_f1": 0.5923,
+        "accuracy": 0.717
+      },
+      "clean": {
+        "n": 141,
+        "macro_f1": 0.4976,
+        "accuracy": 0.6596,
+        "macro_f1_ci": [
+          0.4198,
+          0.5738
+        ]
+      },
+      "drop_full_to_clean": -0.0596
+    }
+  },
+  "comparisons_clean": [
+    {
+      "comparison": "ModernBERT-large - zero_shot@anthropic",
+      "subset": "clean",
+      "diff": 0.0498,
+      "ci": [
+        -0.0628,
+        0.1594
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "ModernBERT-large - 3_shot@anthropic",
+      "subset": "clean",
+      "diff": 0.0858,
+      "ci": [
+        -0.0396,
+        0.2065
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "ModernBERT-large - zero_shot@google",
+      "subset": "clean",
+      "diff": 0.1904,
+      "ci": [
+        0.0734,
+        0.2926
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "ModernBERT-large - 3_shot@google",
+      "subset": "clean",
+      "diff": 0.2574,
+      "ci": [
+        0.1524,
+        0.3506
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "bert-base-uncased - zero_shot@anthropic",
+      "subset": "clean",
+      "diff": -0.0029,
+      "ci": [
+        -0.0988,
+        0.1042
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "bert-base-uncased - 3_shot@anthropic",
+      "subset": "clean",
+      "diff": 0.0331,
+      "ci": [
+        -0.0763,
+        0.1439
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "bert-base-uncased - zero_shot@google",
+      "subset": "clean",
+      "diff": 0.1377,
+      "ci": [
+        0.0226,
+        0.2475
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "bert-base-uncased - 3_shot@google",
+      "subset": "clean",
+      "diff": 0.2047,
+      "ci": [
+        0.0823,
+        0.3214
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - zero_shot@anthropic",
+      "subset": "clean",
+      "diff": 0.0222,
+      "ci": [
+        -0.0851,
+        0.1325
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - 3_shot@anthropic",
+      "subset": "clean",
+      "diff": 0.0582,
+      "ci": [
+        -0.0699,
+        0.179
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - zero_shot@google",
+      "subset": "clean",
+      "diff": 0.1628,
+      "ci": [
+        0.0578,
+        0.2611
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - 3_shot@google",
+      "subset": "clean",
+      "diff": 0.2298,
+      "ci": [
+        0.1279,
+        0.3227
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "InLegalBERT - zero_shot@anthropic",
+      "subset": "clean",
+      "diff": -0.0369,
+      "ci": [
+        -0.1418,
+        0.076
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT - 3_shot@anthropic",
+      "subset": "clean",
+      "diff": -0.0009,
+      "ci": [
+        -0.1146,
+        0.1119
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT - zero_shot@google",
+      "subset": "clean",
+      "diff": 0.1037,
+      "ci": [
+        0.0057,
+        0.1971
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "InLegalBERT - 3_shot@google",
+      "subset": "clean",
+      "diff": 0.1707,
+      "ci": [
+        0.0665,
+        0.2691
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "legal-bert-base-uncased - zero_shot@anthropic",
+      "subset": "clean",
+      "diff": -0.0301,
+      "ci": [
+        -0.1224,
+        0.0756
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "legal-bert-base-uncased - 3_shot@anthropic",
+      "subset": "clean",
+      "diff": 0.0059,
+      "ci": [
+        -0.1027,
+        0.1185
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "legal-bert-base-uncased - zero_shot@google",
+      "subset": "clean",
+      "diff": 0.1105,
+      "ci": [
+        -0.0034,
+        0.2239
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "legal-bert-base-uncased - 3_shot@google",
+      "subset": "clean",
+      "diff": 0.1775,
+      "ci": [
+        0.0554,
+        0.2984
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "ModernBERT-large - bert-base-uncased",
+      "subset": "clean",
+      "diff": 0.0527,
+      "ci": [
+        -0.0409,
+        0.1508
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "ModernBERT-large - legal-bert-base-uncased",
+      "subset": "clean",
+      "diff": 0.0799,
+      "ci": [
+        -0.0124,
+        0.1753
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "bert-base-uncased - legal-bert-base-uncased",
+      "subset": "clean",
+      "diff": 0.0272,
+      "ci": [
+        -0.0191,
+        0.075
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - ModernBERT-large",
+      "subset": "clean",
+      "diff": -0.0276,
+      "ci": [
+        -0.0999,
+        0.052
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - bert-base-uncased",
+      "subset": "clean",
+      "diff": 0.0251,
+      "ci": [
+        -0.0511,
+        0.0977
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT +CNLI - legal-bert-base-uncased",
+      "subset": "clean",
+      "diff": 0.0523,
+      "ci": [
+        -0.0177,
+        0.1183
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT - ModernBERT-large",
+      "subset": "clean",
+      "diff": -0.0867,
+      "ci": [
+        -0.1827,
+        0.0158
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT - bert-base-uncased",
+      "subset": "clean",
+      "diff": -0.034,
+      "ci": [
+        -0.105,
+        0.0319
+      ],
+      "excludes_zero": false
+    },
+    {
+      "comparison": "InLegalBERT - InLegalBERT +CNLI",
+      "subset": "clean",
+      "diff": -0.0591,
+      "ci": [
+        -0.1089,
+        -0.0095
+      ],
+      "excludes_zero": true
+    },
+    {
+      "comparison": "InLegalBERT - legal-bert-base-uncased",
+      "subset": "clean",
+      "diff": -0.0068,
+      "ci": [
+        -0.0714,
+        0.0511
+      ],
+      "excludes_zero": false
+    }
+  ],
+  "bootstrap": {
+    "resamples": 10000,
+    "cluster": "award",
+    "seed": 20261014,
+    "note": "seed-mean over the arm's seeds on each resample; prompted arms have one run"
+  },
+  "_provenance": {
+    "script": "scripts\\audit_a3_leakage.py",
+    "argv": [
+      "--data-root",
+      "C:/Users/dc163/Desktop/Minor Project_DakshAmey"
+    ],
+    "git": {
+      "commit": "4ec49244aec3",
+      "dirty": true,
+      "branch": "trackB/t1-finish"
+    },
+    "seed": 20261014,
+    "utc": "2026-10-13T18:40:29+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment\\train.jsonl": {
+        "exists": true,
+        "bytes": 6444645,
+        "sha256": "ddab9cfc9b84db8e"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment\\test.jsonl": {
+        "exists": true,
+        "bytes": 1259073,
+        "sha256": "5b9f40ebf2822d53"
+      }
+    }
+  }
+}
