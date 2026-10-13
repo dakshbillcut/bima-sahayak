@@ -52,7 +52,7 @@ university does not override them:
 | 7 | **PMJAY / NHA** package master | 2 CSVs in `data/reference/` | Government of India published package rates | As #6 |
 | 8 | **ContractNLI** (via `nguha/legalbench`) | Transfer-learning corpus | Carries its own licence on the Hugging Face dataset card | **Action: record the exact licence string and version** in `docs/INVENTORY.md` (Track B, T1). Do not redistribute the data itself |
 | 9 | **CUAD**, **LEDGAR** | Attempted; CUAD did not resolve | Own licences | Record licence if used; currently `resolved: null` in the manifest |
-| 10 | **Model checkpoints** — InLegalBERT, legal-bert-base, ModernBERT-large, bert-base, Qwen2.5-0.5B | Fine-tuned weights in `runs/` | Each base model has its own licence on its model card | **Action: record each base model's licence** before releasing any fine-tuned weights, because a fine-tune inherits the base licence's conditions |
+| 10 | **Model checkpoints** — InLegalBERT, legal-bert-base, ModernBERT-large, bert-base (fine-tuned); Qwen2.5-0.5B and BGE-M3 (used unmodified, from the Hugging Face cache) | ContractNLI-stage weights in `runs/*/checkpoints/`; the demo models in `models/` (InLegalBERT fine-tune, B2 LightGBM, BM25 index of award citation fields only). No fine-tuned Qwen weights exist (corrected 14 Oct) | Each base model has its own licence on its model card | **Action: record each base model's licence** before releasing any fine-tuned weights, because a fine-tune inherits the base licence's conditions |
 
 ---
 

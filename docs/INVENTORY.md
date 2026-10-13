@@ -184,6 +184,21 @@ results** (finding 1).
 Total: 11,319,493,008 bytes (10.54 GiB), all gitignored. Each folder also has
 `config.json` and tokenizer files.
 
+### 3b-2. Demo models built 14 October (`models/`, gitignored)
+
+Built by `scripts/build_demo_models.py`; every file's sha256 and size is in
+`models/MANIFEST.json`, and each artefact's check against its reported number
+is in `models/build_records/`. Total 421.7 MB.
+
+| Artefact | Files | Bytes | Check |
+|---|---|---|---|
+| `entailment/` (InLegalBERT + CNLI, seed 0) | config, model.safetensors, tokenizer, tokenizer_config | 437,961,724 (weights) | test macro-F1 0.8192 (reported seed 0: 0.8232); clean 0.6818; CPU reload 32/32 |
+| `outcome/model.joblib` | one `OutcomePredictor` | 555,852 | grouped 5-fold 0.819 |
+| `bm25/index.pkl` | BM25Okapi + citation fields | 2,976,996 | B1 nDCG@10 0.3489 (reported 0.3497) |
+
+Finding 1 above still holds for the *evaluated* models; these are rebuilt to
+the same recipe and checked against the reported numbers.
+
 ### 3c. API models (no weights)
 
 Provider and exact model IDs per experiment are in `docs/PAPER_FACTS.md`
