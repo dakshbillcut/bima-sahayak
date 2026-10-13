@@ -1,0 +1,160 @@
+{
+  "procedure": {
+    "name": "Appendicectomy",
+    "base_cost": 150000.0,
+    "city_tier": "tier1",
+    "tier_multiplier": 1.0,
+    "adjusted_cost": 150000.0,
+    "source": "entered by hand",
+    "days": 4
+  },
+  "policy": {
+    "sum_insured": 500000.0,
+    "eligible_room_per_day": 5000.0,
+    "room_cap_pct": 1.0
+  },
+  "options": [
+    {
+      "room": "General ward",
+      "room_rate_per_day": 2500.0,
+      "multiple_of_entitlement": 0.5,
+      "bill": 160000.0,
+      "policy_pays": 144000.0,
+      "you_pay": 16000.0,
+      "steps": [
+        {
+          "label": "Co-pay (10%)",
+          "amount": 16000.0,
+          "running_total": 144000.0,
+          "clause_id": "CIS.6",
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "within_entitlement": true,
+      "proportionate_deduction": 0.0
+    },
+    {
+      "room": "Shared room",
+      "room_rate_per_day": 4000.0,
+      "multiple_of_entitlement": 0.8,
+      "bill": 166000.0,
+      "policy_pays": 149400.0,
+      "you_pay": 16600.0,
+      "steps": [
+        {
+          "label": "Co-pay (10%)",
+          "amount": 16600.0,
+          "running_total": 149400.0,
+          "clause_id": "CIS.6",
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "within_entitlement": true,
+      "proportionate_deduction": 0.0
+    },
+    {
+      "room": "At your entitlement",
+      "room_rate_per_day": 5000.0,
+      "multiple_of_entitlement": 1.0,
+      "bill": 170000.0,
+      "policy_pays": 153000.0,
+      "you_pay": 17000.0,
+      "steps": [
+        {
+          "label": "Co-pay (10%)",
+          "amount": 17000.0,
+          "running_total": 153000.0,
+          "clause_id": "CIS.6",
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "within_entitlement": true,
+      "proportionate_deduction": 0.0
+    },
+    {
+      "room": "One category up",
+      "room_rate_per_day": 10000.0,
+      "multiple_of_entitlement": 2.0,
+      "bill": 190000.0,
+      "policy_pays": 111825.0,
+      "you_pay": 78175.0,
+      "steps": [
+        {
+          "label": "Room rent excess",
+          "amount": 20000.0,
+          "running_total": 170000.0,
+          "clause_id": "CIS.5",
+          "rule": "room_rent_cap",
+          "because": "Room charged at 10,000.00/day against an entitlement of 5,000.00/day for 4 day(s)"
+        },
+        {
+          "label": "Proportionate deduction",
+          "amount": 45750.0,
+          "running_total": 124250.0,
+          "clause_id": "4.3",
+          "rule": "room_rent_proportionate",
+          "because": "Associated charges scaled by 0.5000 (entitled rate / charged rate) across doctor, investigation, nursing, ot; exempt: consumables, implant, pharmacy"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 12425.0,
+          "running_total": 111825.0,
+          "clause_id": "CIS.6",
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "within_entitlement": false,
+      "proportionate_deduction": 45750.0
+    },
+    {
+      "room": "Deluxe / suite",
+      "room_rate_per_day": 15000.0,
+      "multiple_of_entitlement": 3.0,
+      "bill": 210000.0,
+      "policy_pays": 98099.97,
+      "you_pay": 111900.03,
+      "steps": [
+        {
+          "label": "Room rent excess",
+          "amount": 40000.0,
+          "running_total": 170000.0,
+          "clause_id": "CIS.5",
+          "rule": "room_rent_cap",
+          "because": "Room charged at 15,000.00/day against an entitlement of 5,000.00/day for 4 day(s)"
+        },
+        {
+          "label": "Proportionate deduction",
+          "amount": 61000.03,
+          "running_total": 108999.97,
+          "clause_id": "4.3",
+          "rule": "room_rent_proportionate",
+          "because": "Associated charges scaled by 0.3333 (entitled rate / charged rate) across doctor, investigation, nursing, ot; exempt: consumables, implant, pharmacy"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 10900.0,
+          "running_total": 98099.97,
+          "clause_id": "CIS.6",
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "within_entitlement": false,
+      "proportionate_deduction": 61000.03
+    }
+  ],
+  "best_for_you": "General ward",
+  "upgrade_cost": 61175.0,
+  "assumptions": [
+    "Procedure cost from your own figure. Hospitals are not bound by these schedules and may charge more.",
+    "City tier 'tier1' multiplies the schedule rate by 1.00. This multiplier is our assumption, not a published figure; CGHS publishes separate city lists.",
+    "The bill is split across heads using the proportions in the synthetic bill generator, which were built to match the itemised bills in the award corpus. A real bill will differ line by line.",
+    "A 4-day stay is assumed.",
+    "Pre- and post-hospitalisation expenses are not included."
+  ],
+  "disclaimer": "An estimate, not a quotation. It shows how this policy's clauses would apply to a bill of this size and shape. Your hospital's actual bill decides the real figure."
+}

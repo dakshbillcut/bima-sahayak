@@ -149,3 +149,63 @@ export async function adjudicate(payload: {
 /** Indian digit grouping, for display only. Never used to compute. */
 export const inr = (n: number): string =>
   "₹" + Math.round(n).toLocaleString("en-IN");
+
+// ---------------------------------------------------------------- V0 types
+
+export type ProcedureHit = {
+  code: string;
+  name: string;
+  cost: number;
+  source: string;
+  year: string;
+};
+
+export type EstimateOption = {
+  room: string;
+  room_rate_per_day: number;
+  multiple_of_entitlement: number;
+  bill: number;
+  policy_pays: number;
+  you_pay: number;
+  steps: Step[];
+  within_entitlement: boolean;
+  proportionate_deduction: number;
+};
+
+export type Estimate = {
+  procedure: {
+    name: string; base_cost: number; city_tier: string;
+    tier_multiplier: number; adjusted_cost: number; source: string; days: number;
+  };
+  policy: { sum_insured: number; eligible_room_per_day: number; room_cap_pct: number };
+  options: EstimateOption[];
+  best_for_you: string;
+  upgrade_cost: number | null;
+  assumptions: string[];
+  disclaimer: string;
+};
+
+export async function searchProcedures(
+  query: string, limit = 20,
+): Promise<ProcedureHit[]> {
+  if (__USE_FIXTURES__) {
+    const f = await fixture<{ results: ProcedureHit[] }>("procedures");
+    const q = query.toLowerCase();
+    return f.results.filter((r) => r.name.toLowerCase().includes(q)).slice(0, limit);
+  }
+  const f = await call<{ results: ProcedureHit[] }>("/api/procedures", { query, limit });
+  return f.results;
+}
+
+export async function estimate(payload: {
+  policy: Record<string, unknown>;
+  procedure_cost: number;
+  procedure_name?: string;
+  procedure_source?: string;
+  procedure_year?: string;
+  city_tier?: string;
+  days?: number;
+}): Promise<Estimate> {
+  if (__USE_FIXTURES__) return fixture<Estimate>("estimate");
+  return call<Estimate>("/api/estimate", payload);
+}
