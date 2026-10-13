@@ -1,0 +1,359 @@
+{
+  "b2_calibration": {
+    "n_examples": 2308,
+    "n_documents": 20,
+    "n_folds": 5,
+    "every_example_tested_exactly_once": true,
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 1849,
+        "test_rows": 459,
+        "fit_rows": 1477,
+        "cal_rows": 372,
+        "train_docs": 17,
+        "test_docs": 3,
+        "fit_docs": 13,
+        "cal_docs": 4,
+        "cal_documents": [
+          "GIC__mediclaim__MediClaim-Book11.pdf",
+          "GIC__mediclaim__MediClaim-Book12.pdf",
+          "GIC__mediclaim__MediClaim-Book13.pdf",
+          "GIC__mediclaim__MediClaim-Book14.pdf"
+        ],
+        "test_documents": [
+          "GIC__mediclaim__MediClaim-Book10.pdf",
+          "GIC__mediclaim__MediClaim-Book18.pdf",
+          "GIC__mediclaim__MediClaim-Book2.pdf"
+        ],
+        "test_base_rate": 0.4052,
+        "cal_base_rate": 0.6559,
+        "checks": {
+          "cal \u2229 test (rows)": 0,
+          "cal \u2229 test (documents)": 0,
+          "fit \u2229 test (rows)": 0,
+          "fit \u2229 test (documents)": 0,
+          "fit \u2229 cal (rows)": 0,
+          "fit \u2229 cal (documents)": 0,
+          "fit \u222a cal \u2260 train (rows)": 0,
+          "train \u2229 test (rows)": 0
+        }
+      },
+      {
+        "fold": 2,
+        "train_rows": 1843,
+        "test_rows": 465,
+        "fit_rows": 1436,
+        "cal_rows": 407,
+        "train_docs": 16,
+        "test_docs": 4,
+        "fit_docs": 12,
+        "cal_docs": 4,
+        "cal_documents": [
+          "GIC__mediclaim__MediClaim-Book10.pdf",
+          "GIC__mediclaim__MediClaim-Book11.pdf",
+          "GIC__mediclaim__MediClaim-Book13.pdf",
+          "GIC__mediclaim__MediClaim-Book14.pdf"
+        ],
+        "test_documents": [
+          "GIC__mediclaim__MediClaim-Book12.pdf",
+          "GIC__mediclaim__MediClaim-Book16.pdf",
+          "GIC__mediclaim__MediClaim-Book19.pdf",
+          "GIC__mediclaim__MediClaim-Book8.pdf"
+        ],
+        "test_base_rate": 0.4645,
+        "cal_base_rate": 0.6536,
+        "checks": {
+          "cal \u2229 test (rows)": 0,
+          "cal \u2229 test (documents)": 0,
+          "fit \u2229 test (rows)": 0,
+          "fit \u2229 test (documents)": 0,
+          "fit \u2229 cal (rows)": 0,
+          "fit \u2229 cal (documents)": 0,
+          "fit \u222a cal \u2260 train (rows)": 0,
+          "train \u2229 test (rows)": 0
+        }
+      },
+      {
+        "fold": 3,
+        "train_rows": 1836,
+        "test_rows": 472,
+        "fit_rows": 1439,
+        "cal_rows": 397,
+        "train_docs": 16,
+        "test_docs": 4,
+        "fit_docs": 12,
+        "cal_docs": 4,
+        "cal_documents": [
+          "GIC__mediclaim__MediClaim-Book10.pdf",
+          "GIC__mediclaim__MediClaim-Book12.pdf",
+          "GIC__mediclaim__MediClaim-Book13.pdf",
+          "GIC__mediclaim__MediClaim-Book14.pdf"
+        ],
+        "test_documents": [
+          "GIC__mediclaim__MediClaim-Book11.pdf",
+          "GIC__mediclaim__MediClaim-Book17.pdf",
+          "GIC__mediclaim__MediClaim-Book4.pdf",
+          "GIC__mediclaim__MediClaim-Book6.pdf"
+        ],
+        "test_base_rate": 0.3559,
+        "cal_base_rate": 0.6448,
+        "checks": {
+          "cal \u2229 test (rows)": 0,
+          "cal \u2229 test (documents)": 0,
+          "fit \u2229 test (rows)": 0,
+          "fit \u2229 test (documents)": 0,
+          "fit \u2229 cal (rows)": 0,
+          "fit \u2229 cal (documents)": 0,
+          "fit \u222a cal \u2260 train (rows)": 0,
+          "train \u2229 test (rows)": 0
+        }
+      },
+      {
+        "fold": 4,
+        "train_rows": 1851,
+        "test_rows": 457,
+        "fit_rows": 1555,
+        "cal_rows": 296,
+        "train_docs": 16,
+        "test_docs": 4,
+        "fit_docs": 12,
+        "cal_docs": 4,
+        "cal_documents": [
+          "GIC__mediclaim__MediClaim-Book10.pdf",
+          "GIC__mediclaim__MediClaim-Book11.pdf",
+          "GIC__mediclaim__MediClaim-Book12.pdf",
+          "GIC__mediclaim__MediClaim-Book13.pdf"
+        ],
+        "test_documents": [
+          "GIC__mediclaim__MediClaim-Book14.pdf",
+          "GIC__mediclaim__MediClaim-Book15.pdf",
+          "GIC__mediclaim__MediClaim-Book20.pdf",
+          "GIC__mediclaim__MediClaim-Book9.pdf"
+        ],
+        "test_base_rate": 0.5142,
+        "cal_base_rate": 0.5811,
+        "checks": {
+          "cal \u2229 test (rows)": 0,
+          "cal \u2229 test (documents)": 0,
+          "fit \u2229 test (rows)": 0,
+          "fit \u2229 test (documents)": 0,
+          "fit \u2229 cal (rows)": 0,
+          "fit \u2229 cal (documents)": 0,
+          "fit \u222a cal \u2260 train (rows)": 0,
+          "train \u2229 test (rows)": 0
+        }
+      },
+      {
+        "fold": 5,
+        "train_rows": 1853,
+        "test_rows": 455,
+        "fit_rows": 1727,
+        "cal_rows": 126,
+        "train_docs": 15,
+        "test_docs": 5,
+        "fit_docs": 12,
+        "cal_docs": 3,
+        "cal_documents": [
+          "GIC__mediclaim__MediClaim-Book10.pdf",
+          "GIC__mediclaim__MediClaim-Book11.pdf",
+          "GIC__mediclaim__MediClaim-Book12.pdf"
+        ],
+        "test_documents": [
+          "GIC__mediclaim__MediClaim-Book13.pdf",
+          "GIC__mediclaim__MediClaim-Book3.pdf",
+          "GIC__mediclaim__MediClaim-Book5.pdf",
+          "GIC__mediclaim__MediClaim-Book7.pdf",
+          "GIC__mediclaim__Mediclaim-Book14.pdf"
+        ],
+        "test_base_rate": 0.6396,
+        "cal_base_rate": 0.6587,
+        "checks": {
+          "cal \u2229 test (rows)": 0,
+          "cal \u2229 test (documents)": 0,
+          "fit \u2229 test (rows)": 0,
+          "fit \u2229 test (documents)": 0,
+          "fit \u2229 cal (rows)": 0,
+          "fit \u2229 cal (documents)": 0,
+          "fit \u222a cal \u2260 train (rows)": 0,
+          "train \u2229 test (rows)": 0
+        }
+      }
+    ],
+    "violations": [],
+    "clean": true
+  },
+  "a3_exemplars": {
+    "k": 3,
+    "block_chars": 6574,
+    "exemplars_located": 3,
+    "from_train": 3,
+    "from_dev_or_test": 0,
+    "leaked": [],
+    "exemplars": [
+      {
+        "split": "train",
+        "example_id": "51e773375805de8e",
+        "award_id": "0c252749db1597a1",
+        "source_doc": "GIC__mediclaim__MediClaim-Book10.pdf",
+        "label": "ENTAILED"
+      },
+      {
+        "split": "train",
+        "example_id": "9330b63e95156825",
+        "award_id": "04a456a772c7f75d",
+        "source_doc": "GIC__mediclaim__MediClaim-Book10.pdf",
+        "label": "CONTRADICTED"
+      },
+      {
+        "split": "train",
+        "example_id": "19634ccc2987c15d",
+        "award_id": "04a456a772c7f75d",
+        "source_doc": "GIC__mediclaim__MediClaim-Book10.pdf",
+        "label": "NOT_MENTIONED"
+      }
+    ],
+    "label_balance": {
+      "ENTAILED": 1,
+      "CONTRADICTED": 1,
+      "NOT_MENTIONED": 1
+    },
+    "selection": "fixed, positional, balanced across the three labels; chosen before evaluation and never scored against any evaluation split",
+    "exemplar_documents": [
+      "GIC__mediclaim__MediClaim-Book10.pdf"
+    ],
+    "exemplar_awards": [
+      "04a456a772c7f75d",
+      "0c252749db1597a1"
+    ],
+    "clean": true
+  },
+  "sample_units": {
+    "A1": {
+      "unit": "claim",
+      "n_units": 12,
+      "observations": 432,
+      "per_arm_observations": 36,
+      "structure": "12 claims x 4 methods x 3 providers x 3 repeats",
+      "note": "every A1 percentage is a percentage of 12 claims"
+    },
+    "B4": {
+      "unit": "claim",
+      "n_units": 26,
+      "observations": 312,
+      "arms": 12,
+      "structure": "26 claims x 12 arms; one draft per claim per generator, shared by all rungs"
+    },
+    "B2": {
+      "unit": "award, clustered in source documents",
+      "n_units": 2209,
+      "n_clusters": 20,
+      "observations": 2209,
+      "structure": "5-fold grouped CV over documents"
+    },
+    "A3": {
+      "unit": "test example, clustered in awards",
+      "n_units": 353,
+      "n_clusters": 99,
+      "n_documents": 3,
+      "observations": 353,
+      "examples_per_award": 3.566
+    },
+    "B1": {
+      "unit": "query, clustered in held-out source documents",
+      "n_units": 200,
+      "n_clusters": 4,
+      "observations": 200
+    },
+    "A2": {
+      "unit": "CIS document",
+      "n_units": 77,
+      "observations": 77
+    }
+  },
+  "a3_dev": {
+    "source": "src\\bima\\models\\train_entailment.py",
+    "dev_examples": 254,
+    "read_jsonl_calls": [
+      {
+        "line": 271,
+        "arg": "A3_DIR / 'train.jsonl'"
+      },
+      {
+        "line": 272,
+        "arg": "A3_DIR / f'{args.eval_split}.jsonl'"
+      },
+      {
+        "line": 292,
+        "arg": "CNLI_DIR / 'train.jsonl'"
+      },
+      {
+        "line": 293,
+        "arg": "CNLI_DIR / 'dev.jsonl'"
+      }
+    ],
+    "default_eval_split": "test",
+    "evaluate_called_at_lines": [
+      222
+    ],
+    "evaluate_inside_epoch_loop": false,
+    "selection_mechanisms_present": [],
+    "hyperparameters": {
+      "epochs": 3,
+      "cnli_epochs": 2,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "max_length": 512,
+      "source": "argparse defaults; no sweep, no trials"
+    },
+    "conclusion": "the ombudsman dev split was used for NOTHING",
+    "detail": "train_one takes a single eval_rows argument and calls evaluate() exactly once, after the fixed-epoch loop finishes. There is no early stopping, no best-checkpoint selection and no scheduler keyed to a metric. main() reads train.jsonl plus ONE of dev.jsonl or test.jsonl as the scoring set, defaulting to test; passing --eval-split dev replaces the scoring set rather than adding a selection set. The 'cnli_dev' variable is ContractNLI's own dev file, used as the transfer stage's scoring set, also evaluated once after training.",
+    "implication": "Nothing was tuned on any locked split, so the test figures are not selection-contaminated. The cost is that 254 labelled examples sit unused and the hyperparameters were never tuned at all: every arm ran on the same fixed defaults, which is a fair comparison and an unoptimised one."
+  },
+  "_provenance": {
+    "script": "scripts\\audit_phase1.py",
+    "argv": [],
+    "git": {
+      "commit": "uncommitted",
+      "dirty": true,
+      "source_digest": "1614e0d8cadec775",
+      "note": "repository has no commits; source_digest covers src/**/*.py and scripts/*.py"
+    },
+    "seed": null,
+    "utc": "2026-09-24T11:06:45+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 57423320,
+        "sha256": "34647c33651b26ea"
+      },
+      "data\\processed\\a3_entailment\\train.jsonl": {
+        "exists": true,
+        "bytes": 6444645,
+        "sha256": "ddab9cfc9b84db8e"
+      },
+      "data\\processed\\a3_entailment\\dev.jsonl": {
+        "exists": true,
+        "bytes": 890339,
+        "sha256": "ab2bc8797ea6b9f4"
+      },
+      "data\\processed\\a3_entailment\\test.jsonl": {
+        "exists": true,
+        "bytes": 1259073,
+        "sha256": "5b9f40ebf2822d53"
+      }
+    }
+  }
+}

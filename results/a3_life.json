@@ -1,0 +1,686 @@
+{
+  "dataset": "a3_life_entailment (rebuilt after silent bugs 18 and 19)",
+  "n_eval": 415,
+  "arms": {
+    "ModernBERT-large +CNLI": {
+      "macro_f1_mean": 0.676405974155184,
+      "macro_f1_sd": 0.005901703939102779,
+      "macro_f1_by_seed": [
+        0.6727843549423721,
+        0.6847289316242599,
+        0.6717046358989202
+      ],
+      "accuracy_mean": 0.8200803212851406,
+      "params_m": 395.834371,
+      "ms_per_example": 17.870158313195702,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.6701434899577313,
+        "CONTRADICTED": 0.4064596866880474,
+        "NOT_MENTIONED": 0.9526147458197732
+      }
+    },
+    "ModernBERT-large": {
+      "macro_f1_mean": 0.6406065278611784,
+      "macro_f1_sd": 0.021139878724241883,
+      "macro_f1_by_seed": [
+        0.6385605631062098,
+        0.6157992522089885,
+        0.667459768268337
+      ],
+      "accuracy_mean": 0.7919678714859438,
+      "params_m": 395.834371,
+      "ms_per_example": 18.049784337313486,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.6491355796296732,
+        "CONTRADICTED": 0.3434729024616665,
+        "NOT_MENTIONED": 0.9292111014921955
+      }
+    },
+    "InLegalBERT +CNLI": {
+      "macro_f1_mean": 0.6340850183426493,
+      "macro_f1_sd": 0.018694639284631245,
+      "macro_f1_by_seed": [
+        0.6529389294752422,
+        0.6086071489946726,
+        0.6407089765580332
+      ],
+      "accuracy_mean": 0.7887550200803212,
+      "params_m": 109.484547,
+      "ms_per_example": 4.550937590321122,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.6154040404040404,
+        "CONTRADICTED": 0.34326340326340327,
+        "NOT_MENTIONED": 0.9435876113605044
+      }
+    },
+    "legal-bert-base-uncased +CNLI": {
+      "macro_f1_mean": 0.6323915481974854,
+      "macro_f1_sd": 0.009522562600664712,
+      "macro_f1_by_seed": [
+        0.6409495266638124,
+        0.6371175326540549,
+        0.6191075852745892
+      ],
+      "accuracy_mean": 0.795983935742972,
+      "params_m": 109.484547,
+      "ms_per_example": 4.554214216880949,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.6088213387609418,
+        "CONTRADICTED": 0.3374779992051326,
+        "NOT_MENTIONED": 0.9508753066263821
+      }
+    },
+    "legal-bert-base-uncased": {
+      "macro_f1_mean": 0.6117952010812252,
+      "macro_f1_sd": 0.007855429656466897,
+      "macro_f1_by_seed": [
+        0.600845920840574,
+        0.615643000923492,
+        0.6188966814796094
+      ],
+      "accuracy_mean": 0.7694779116465864,
+      "params_m": 109.484547,
+      "ms_per_example": 4.591130843338366,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.5605191063864664,
+        "CONTRADICTED": 0.35833491972840914,
+        "NOT_MENTIONED": 0.9165315771287998
+      }
+    },
+    "InLegalBERT": {
+      "macro_f1_mean": 0.6079228448254411,
+      "macro_f1_sd": 0.03723406702153452,
+      "macro_f1_by_seed": [
+        0.5730984181112059,
+        0.5911296770493976,
+        0.6595404393157202
+      ],
+      "accuracy_mean": 0.7646586345381525,
+      "params_m": 109.484547,
+      "ms_per_example": 4.5459132530047635,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.5826296885120414,
+        "CONTRADICTED": 0.32859005794785606,
+        "NOT_MENTIONED": 0.912548788016426
+      }
+    },
+    "bert-base-uncased +CNLI": {
+      "macro_f1_mean": 0.5907575530210196,
+      "macro_f1_sd": 0.008533866353812935,
+      "macro_f1_by_seed": [
+        0.59237593325654,
+        0.5795909526826941,
+        0.6003057731238245
+      ],
+      "accuracy_mean": 0.7566265060240963,
+      "params_m": 109.484547,
+      "ms_per_example": 4.610670843380447,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.5597518973555741,
+        "CONTRADICTED": 0.2961769137089603,
+        "NOT_MENTIONED": 0.9163438479985242
+      }
+    },
+    "bert-base-uncased": {
+      "macro_f1_mean": 0.5478637090525657,
+      "macro_f1_sd": 0.027513063029112914,
+      "macro_f1_by_seed": [
+        0.5688429217840982,
+        0.565752922795108,
+        0.5089952825784909
+      ],
+      "accuracy_mean": 0.7566265060240963,
+      "params_m": 109.484547,
+      "ms_per_example": 4.533468433711902,
+      "n_eval": 415,
+      "seeds": 3,
+      "per_class_f1": {
+        "ENTAILED": 0.6015131994442339,
+        "CONTRADICTED": 0.14268695214986774,
+        "NOT_MENTIONED": 0.8993909755635956
+      }
+    }
+  },
+  "contractnli": [
+    {
+      "model": "bert-base-uncased",
+      "delta_macro_f1": 0.04289384396845397,
+      "sd_before": 0.027513063029112914,
+      "sd_after": 0.008533866353812935,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.04289384396845375,
+        "lo": -0.01981764733349782,
+        "hi": 0.1274185314191471,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.9151060344205056,
+      "a_only": 44,
+      "b_only": 44,
+      "discordant": 88,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.32679956766896606,
+          "a_only": 16,
+          "b_only": 10
+        },
+        {
+          "seed": 1,
+          "p": 0.42371079716679344,
+          "a_only": 10,
+          "b_only": 15
+        },
+        {
+          "seed": 2,
+          "p": 1.0,
+          "a_only": 18,
+          "b_only": 19
+        }
+      ],
+      "seeds_significant": 0
+    },
+    {
+      "model": "legal-bert-base-uncased",
+      "delta_macro_f1": 0.02059634711626024,
+      "sd_before": 0.007855429656466897,
+      "sd_after": 0.009522562600664712,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.02059634711626035,
+        "lo": -0.028927506337578728,
+        "hi": 0.08528294531587642,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.00238703328642129,
+      "a_only": 72,
+      "b_only": 39,
+      "discordant": 111,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.008071487425268014,
+          "a_only": 39,
+          "b_only": 18
+        },
+        {
+          "seed": 1,
+          "p": 0.11161176829829222,
+          "a_only": 21,
+          "b_only": 11
+        },
+        {
+          "seed": 2,
+          "p": 0.8318119049072266,
+          "a_only": 12,
+          "b_only": 10
+        }
+      ],
+      "seeds_significant": 1
+    },
+    {
+      "model": "InLegalBERT",
+      "delta_macro_f1": 0.026162173517208176,
+      "sd_before": 0.03723406702153452,
+      "sd_after": 0.018694639284631245,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.026162173517208176,
+        "lo": -0.048985883415445006,
+        "hi": 0.12062005415036511,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.003078387116671721,
+      "a_only": 63,
+      "b_only": 33,
+      "discordant": 96,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 1.9043784225322594e-05,
+          "a_only": 38,
+          "b_only": 8
+        },
+        {
+          "seed": 1,
+          "p": 0.5412561893463135,
+          "a_only": 14,
+          "b_only": 10
+        },
+        {
+          "seed": 2,
+          "p": 0.5562984612747348,
+          "a_only": 11,
+          "b_only": 15
+        }
+      ],
+      "seeds_significant": 1
+    },
+    {
+      "model": "ModernBERT-large",
+      "delta_macro_f1": 0.035799446294005555,
+      "sd_before": 0.021139878724241883,
+      "sd_after": 0.005901703939102779,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.0357994462940057,
+        "lo": -0.02669800126350298,
+        "hi": 0.10762913919915845,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.0025527959476842007,
+      "a_only": 81,
+      "b_only": 46,
+      "discordant": 127,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.6170750774519738,
+          "a_only": 20,
+          "b_only": 16
+        },
+        {
+          "seed": 1,
+          "p": 0.0012114973654306282,
+          "a_only": 40,
+          "b_only": 15
+        },
+        {
+          "seed": 2,
+          "p": 0.40465676192728606,
+          "a_only": 21,
+          "b_only": 15
+        }
+      ],
+      "seeds_significant": 1
+    }
+  ],
+  "register": [
+    {
+      "arms": [
+        "InLegalBERT",
+        "legal-bert-base-uncased"
+      ],
+      "delta_macro_f1": -0.003872356255784082,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": -0.003872356255783934,
+        "lo": -0.07433532210023483,
+        "hi": 0.0734170951080169,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.6335534753768333,
+      "a_only": 52,
+      "b_only": 58,
+      "discordant": 110,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.2626182904425206,
+          "a_only": 21,
+          "b_only": 30
+        },
+        {
+          "seed": 1,
+          "p": 0.4862343213882973,
+          "a_only": 14,
+          "b_only": 19
+        },
+        {
+          "seed": 2,
+          "p": 0.16981050508552145,
+          "a_only": 17,
+          "b_only": 9
+        }
+      ],
+      "seeds_significant": 0
+    },
+    {
+      "arms": [
+        "InLegalBERT +CNLI",
+        "legal-bert-base-uncased +CNLI"
+      ],
+      "delta_macro_f1": 0.0016934701451638556,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.0016934701451638927,
+        "lo": -0.06057299818235788,
+        "hi": 0.06039796442947922,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.4213795037428695,
+      "a_only": 45,
+      "b_only": 54,
+      "discordant": 99,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.882783191152826,
+          "a_only": 23,
+          "b_only": 23
+        },
+        {
+          "seed": 1,
+          "p": 0.054291828366854596,
+          "a_only": 8,
+          "b_only": 19
+        },
+        {
+          "seed": 2,
+          "p": 0.84451926747294,
+          "a_only": 14,
+          "b_only": 12
+        }
+      ],
+      "seeds_significant": 0
+    }
+  ],
+  "size": [
+    {
+      "arms": [
+        "ModernBERT-large +CNLI",
+        "InLegalBERT +CNLI"
+      ],
+      "delta_macro_f1": 0.0423209558125347,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.042320955812534734,
+        "lo": -0.022446042381623864,
+        "hi": 0.1188682499810892,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.0014843821194187987,
+      "a_only": 91,
+      "b_only": 52,
+      "discordant": 143,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.6434288435636206,
+          "a_only": 23,
+          "b_only": 19
+        },
+        {
+          "seed": 1,
+          "p": 0.00039220562227905957,
+          "a_only": 43,
+          "b_only": 15
+        },
+        {
+          "seed": 2,
+          "p": 0.360196133386002,
+          "a_only": 25,
+          "b_only": 18
+        }
+      ],
+      "seeds_significant": 1
+    },
+    {
+      "arms": [
+        "ModernBERT-large",
+        "InLegalBERT +CNLI"
+      ],
+      "delta_macro_f1": 0.006521509518529145,
+      "macro_f1_bootstrap": {
+        "delta_macro_f1": 0.006521509518529034,
+        "lo": -0.0528042729075481,
+        "hi": 0.06468655407110661,
+        "excludes_zero": false,
+        "n_boot": 10000,
+        "seeds": 3
+      },
+      "pooled_p": 0.7824156660079602,
+      "a_only": 61,
+      "b_only": 57,
+      "discordant": 118,
+      "n_pooled": 1245,
+      "per_seed": [
+        {
+          "seed": 0,
+          "p": 0.8773705560641434,
+          "a_only": 21,
+          "b_only": 21
+        },
+        {
+          "seed": 1,
+          "p": 0.7487740417065472,
+          "a_only": 21,
+          "b_only": 18
+        },
+        {
+          "seed": 2,
+          "p": 1.0,
+          "a_only": 19,
+          "b_only": 18
+        }
+      ],
+      "seeds_significant": 0
+    }
+  ],
+  "family_corrected": [
+    {
+      "label": "CNLI:bert-base-uncased",
+      "p_raw": 0.9151060344205056,
+      "p_adjusted": 0.9151060344205056,
+      "significant": false
+    },
+    {
+      "label": "CNLI:legal-bert-base-uncased",
+      "p_raw": 0.00238703328642129,
+      "p_adjusted": 0.006156774233343442,
+      "significant": true
+    },
+    {
+      "label": "CNLI:InLegalBERT",
+      "p_raw": 0.003078387116671721,
+      "p_adjusted": 0.006156774233343442,
+      "significant": true
+    },
+    {
+      "label": "CNLI:ModernBERT-large",
+      "p_raw": 0.0025527959476842007,
+      "p_adjusted": 0.006156774233343442,
+      "significant": true
+    },
+    {
+      "label": "register (plain)",
+      "p_raw": 0.6335534753768333,
+      "p_adjusted": 0.844737967169111,
+      "significant": false
+    },
+    {
+      "label": "register +CNLI",
+      "p_raw": 0.4213795037428695,
+      "p_adjusted": 0.6742072059885912,
+      "significant": false
+    },
+    {
+      "label": "size:ModernBERT-large +CNLI",
+      "p_raw": 0.0014843821194187987,
+      "p_adjusted": 0.006156774233343442,
+      "significant": true
+    },
+    {
+      "label": "size:ModernBERT-large",
+      "p_raw": 0.7824156660079602,
+      "p_adjusted": 0.8941893325805259,
+      "significant": false
+    }
+  ],
+  "largest_within_model_sd": 0.03723406702153452,
+  "between_model_spread": 0.12854226510261835,
+  "_provenance": {
+    "script": "scripts\\analyse_a3_life.py",
+    "argv": [],
+    "git": {
+      "commit": "uncommitted",
+      "dirty": true,
+      "source_digest": "a9f65aadebdc2b9b",
+      "note": "repository has no commits; source_digest covers src/**/*.py and scripts/*.py"
+    },
+    "seed": null,
+    "utc": "2026-09-24T20:32:20+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "runs\\a3_life\\answerdotai__ModernBERT-large-cnli-then-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38503,
+        "sha256": "faae3af724b808a6"
+      },
+      "runs\\a3_life\\answerdotai__ModernBERT-large-cnli-then-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38413,
+        "sha256": "67f7a0ea6778a747"
+      },
+      "runs\\a3_life\\answerdotai__ModernBERT-large-cnli-then-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38492,
+        "sha256": "ca37140a213a8f57"
+      },
+      "runs\\a3_life\\answerdotai__ModernBERT-large-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38454,
+        "sha256": "254079f55adc3754"
+      },
+      "runs\\a3_life\\answerdotai__ModernBERT-large-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38403,
+        "sha256": "d9a9d78c6710e027"
+      },
+      "runs\\a3_life\\answerdotai__ModernBERT-large-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38501,
+        "sha256": "8a1e489818f3e214"
+      },
+      "runs\\a3_life\\google-bert__bert-base-uncased-cnli-then-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38562,
+        "sha256": "c3c32ebc5e8fc4bc"
+      },
+      "runs\\a3_life\\google-bert__bert-base-uncased-cnli-then-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38534,
+        "sha256": "6da8767d327b5261"
+      },
+      "runs\\a3_life\\google-bert__bert-base-uncased-cnli-then-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38519,
+        "sha256": "455ae4ec0647cc34"
+      },
+      "runs\\a3_life\\google-bert__bert-base-uncased-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38530,
+        "sha256": "2d2e16ed34448b31"
+      },
+      "runs\\a3_life\\google-bert__bert-base-uncased-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38430,
+        "sha256": "a56e4ad6055b6c5c"
+      },
+      "runs\\a3_life\\google-bert__bert-base-uncased-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38455,
+        "sha256": "eee580ae3bc5f60b"
+      },
+      "runs\\a3_life\\law-ai__InLegalBERT-cnli-then-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38474,
+        "sha256": "0f9b5dc5627c1563"
+      },
+      "runs\\a3_life\\law-ai__InLegalBERT-cnli-then-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38521,
+        "sha256": "2cf919027bfe03c4"
+      },
+      "runs\\a3_life\\law-ai__InLegalBERT-cnli-then-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38469,
+        "sha256": "07ff361691c354cf"
+      },
+      "runs\\a3_life\\law-ai__InLegalBERT-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38559,
+        "sha256": "aa56267cbe3af4ec"
+      },
+      "runs\\a3_life\\law-ai__InLegalBERT-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38506,
+        "sha256": "7a7510be5835081e"
+      },
+      "runs\\a3_life\\law-ai__InLegalBERT-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38477,
+        "sha256": "b6c2d75ab1d39a18"
+      },
+      "runs\\a3_life\\nlpaueb__legal-bert-base-uncased-cnli-then-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38459,
+        "sha256": "8a825e4c3b66a578"
+      },
+      "runs\\a3_life\\nlpaueb__legal-bert-base-uncased-cnli-then-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38526,
+        "sha256": "01afb99286311273"
+      },
+      "runs\\a3_life\\nlpaueb__legal-bert-base-uncased-cnli-then-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38490,
+        "sha256": "8da3d772b7620052"
+      },
+      "runs\\a3_life\\nlpaueb__legal-bert-base-uncased-ombudsman-s0.json": {
+        "exists": true,
+        "bytes": 38597,
+        "sha256": "672e986f090d517f"
+      },
+      "runs\\a3_life\\nlpaueb__legal-bert-base-uncased-ombudsman-s1.json": {
+        "exists": true,
+        "bytes": 38496,
+        "sha256": "130fbb5227d0cdb5"
+      },
+      "runs\\a3_life\\nlpaueb__legal-bert-base-uncased-ombudsman-s2.json": {
+        "exists": true,
+        "bytes": 38443,
+        "sha256": "12b69b0a31557692"
+      }
+    }
+  }
+}

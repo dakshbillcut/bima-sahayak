@@ -1,0 +1,203 @@
+{
+  "n_claims": 200,
+  "n_payable": 176,
+  "false_alarms": {
+    "old": 0,
+    "new": 0
+  },
+  "interval_width": {
+    "median": 1.1828940631720208e-05,
+    "mean": 0.07160483657925334,
+    "max": 0.4280780383951841,
+    "pinned_within_paise": 105,
+    "worst_decile_mean": 0.3099857150469683
+  },
+  "perturbation": [
+    {
+      "perturbation_pct": -100,
+      "n": 176,
+      "caught_old": 0,
+      "caught_new": 176,
+      "rate_old": 0.0,
+      "rate_new": 1.0
+    },
+    {
+      "perturbation_pct": -50,
+      "n": 176,
+      "caught_old": 0,
+      "caught_new": 176,
+      "rate_old": 0.0,
+      "rate_new": 1.0
+    },
+    {
+      "perturbation_pct": -10,
+      "n": 176,
+      "caught_old": 0,
+      "caught_new": 176,
+      "rate_old": 0.0,
+      "rate_new": 1.0
+    },
+    {
+      "perturbation_pct": -1,
+      "n": 176,
+      "caught_old": 0,
+      "caught_new": 176,
+      "rate_old": 0.0,
+      "rate_new": 1.0
+    },
+    {
+      "perturbation_pct": 1,
+      "n": 176,
+      "caught_old": 100,
+      "caught_new": 105,
+      "rate_old": 0.5681818181818182,
+      "rate_new": 0.5965909090909091
+    },
+    {
+      "perturbation_pct": 10,
+      "n": 176,
+      "caught_old": 104,
+      "caught_new": 109,
+      "rate_old": 0.5909090909090909,
+      "rate_new": 0.6193181818181818
+    },
+    {
+      "perturbation_pct": 50,
+      "n": 176,
+      "caught_old": 161,
+      "caught_new": 161,
+      "rate_old": 0.9147727272727273,
+      "rate_new": 0.9147727272727273
+    },
+    {
+      "perturbation_pct": 100,
+      "n": 176,
+      "caught_old": 171,
+      "caught_new": 171,
+      "rate_old": 0.9715909090909091,
+      "rate_new": 0.9715909090909091
+    }
+  ],
+  "metamorphic": [
+    {
+      "relation": "MR7",
+      "name": "order invariance",
+      "statement": "shuffling line items, and calling twice, leaves the payable unchanged",
+      "checked": 200,
+      "passed": 200,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "relation": "MR6",
+      "name": "scale equivariance",
+      "statement": "multiplying every rupee by k multiplies the payable by exactly k",
+      "checked": 200,
+      "passed": 200,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "relation": "MR12",
+      "name": "policy dominance",
+      "statement": "a strictly more generous policy never pays less",
+      "checked": 200,
+      "passed": 200,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "relation": "MR8",
+      "name": "waiting-period boundary",
+      "statement": "one day inside pays 0; one day outside pays more than 0",
+      "checked": 41,
+      "passed": 41,
+      "skipped": 159,
+      "failures": []
+    },
+    {
+      "relation": "MR1",
+      "name": "bounded response",
+      "statement": "raising a payable head by d moves the payable by 0 to d",
+      "checked": 200,
+      "passed": 200,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "relation": "MR2",
+      "name": "sum-insured monotonicity",
+      "statement": "more sum insured never pays less, and saturates above the bill",
+      "checked": 200,
+      "passed": 200,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "relation": "MR3",
+      "name": "non-payable irrelevance",
+      "statement": "removing a mandatory non-payable line changes nothing",
+      "checked": 200,
+      "passed": 200,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "relation": "MR10",
+      "name": "co-pay ratio",
+      "statement": "changing co-pay c to c' scales the payable by (1-c')/(1-c)",
+      "checked": 176,
+      "passed": 176,
+      "skipped": 24,
+      "failures": []
+    },
+    {
+      "relation": "MR11",
+      "name": "room at the cap",
+      "statement": "charging the room at the eligible rate never pays less",
+      "checked": 81,
+      "passed": 81,
+      "skipped": 119,
+      "failures": []
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\run_gate_study.py",
+    "argv": [
+      "--claims",
+      "200"
+    ],
+    "git": {
+      "commit": "uncommitted",
+      "dirty": true,
+      "source_digest": "b4ea2bf8f9fd4056",
+      "note": "repository has no commits; source_digest covers src/**/*.py and scripts/*.py"
+    },
+    "seed": 11,
+    "utc": "2026-09-24T11:31:23+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "src\\bima\\engine\\claims.py": {
+        "exists": true,
+        "bytes": 14990,
+        "sha256": "3a1e94a1fb1bed13"
+      },
+      "src\\bima\\eval\\gate.py": {
+        "exists": true,
+        "bytes": 17911,
+        "sha256": "1ef248e3b0ad7baf"
+      }
+    }
+  }
+}
