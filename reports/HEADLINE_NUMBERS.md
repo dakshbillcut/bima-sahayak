@@ -113,6 +113,14 @@ bootstrap, 10,000 resamples, seed 20261014).
 | L-0 | Life split train/test overlap: **0** test premises in train | 415 | — | current | checked 14 Oct | `docs/PAPER_FACTS.md` item 3 |
 | L-w | "InLegalBERT + CNLI best at 0.719"; "109M beats 396M by 0.050"; 3,450 / 38 / 738 | — | — | **withdrawn** (bugs 18, 19) | `reports/07` §6 | — |
 
+## A3-life with recent awards (R2)
+
+| # | Number | n | Interval | Status | Source | Reproduce |
+|---|---|---|---|---|---|---|
+| L-R2a | **R2 (pre-registered primary):** ContractNLI effect on the original life test set with 4,387 training examples: bert-base **+0.050** [+0.015, +0.083], InLegalBERT **+0.030** [+0.005, +0.055], legal-bert **−0.025** [−0.048, −0.003], ModernBERT +0.024 [−0.003, +0.051]. 3 of 4 exclude zero, in both directions | 415 examples, 134 awards; 3 seeds | award-clustered bootstrap | current | `results/r2_life.json`; `reports/R2_life_recent.md` | `python scripts/run_r2_life_ladder.py` (GPU ~3.6 h), then `python scripts/analyse_r2_life.py` |
+| L-R2b | R2 on recent awards (held-out 2018–2023 documents): ContractNLI helps bert-base +0.054, InLegalBERT +0.051, legal-bert +0.063 (all exclude zero), ModernBERT +0.027 (not) | 431 examples, 136 awards | as stated in the report | current | same | same |
+| L-R2c | Best life arm: ModernBERT-large +CNLI **0.662** (old test), **0.674** (recent); 2.3× training data changed old-test scores by −0.014 to +0.036 | 415; 431 | [0.604, 0.717]; [0.625, 0.723] | current | same | same |
+
 ## V1 step 1, policy documents to PolicySpecs
 
 | # | Number | n | Interval | Status | Source | Reproduce |
@@ -247,7 +255,6 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 ## Pending from the build plan (filled as each lands)
 
-V2 fact-lock violation rate; V3 answer accuracy (Track A); R2 life ladder with
-the recent corpus (running). V1 steps 2–4 are rows V1-6 to V1-9; R3 is C6b and
+V2 fact-lock violation rate and V3 answer accuracy (Track A); A3 v2 results (retraining). V1 steps 2–4 are rows V1-6 to V1-9; R2 is L-R2a to L-R2c; R3 is C6b and
 C6c; R5 is A1-11 to A1-13 and C3b; R4, R8, W1, W4, W5 research and R7 are in the
 Track B add-ons section.

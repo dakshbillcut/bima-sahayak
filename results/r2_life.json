@@ -1,0 +1,388 @@
+{
+  "n_runs": 24,
+  "tests": {
+    "test_old": {
+      "n": 415,
+      "awards": 134,
+      "arms": {
+        "ModernBERT-large +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.662,
+          "macro_f1_ci": [
+            0.6044,
+            0.7167
+          ],
+          "accuracy": 0.8056,
+          "per_seed_macro_f1": [
+            0.6721,
+            0.659,
+            0.6549
+          ]
+        },
+        "legal-bert-base-uncased": {
+          "seeds": 3,
+          "macro_f1": 0.6473,
+          "macro_f1_ci": [
+            0.5939,
+            0.6976
+          ],
+          "accuracy": 0.8112,
+          "per_seed_macro_f1": [
+            0.6348,
+            0.6647,
+            0.6424
+          ]
+        },
+        "InLegalBERT +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6467,
+          "macro_f1_ci": [
+            0.5934,
+            0.6978
+          ],
+          "accuracy": 0.8056,
+          "per_seed_macro_f1": [
+            0.6522,
+            0.6687,
+            0.6193
+          ]
+        },
+        "ModernBERT-large": {
+          "seeds": 3,
+          "macro_f1": 0.6379,
+          "macro_f1_ci": [
+            0.5812,
+            0.6914
+          ],
+          "accuracy": 0.7831,
+          "per_seed_macro_f1": [
+            0.6506,
+            0.6102,
+            0.6528
+          ]
+        },
+        "legal-bert-base-uncased +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6223,
+          "macro_f1_ci": [
+            0.566,
+            0.6752
+          ],
+          "accuracy": 0.7968,
+          "per_seed_macro_f1": [
+            0.6078,
+            0.6145,
+            0.6445
+          ]
+        },
+        "InLegalBERT": {
+          "seeds": 3,
+          "macro_f1": 0.6165,
+          "macro_f1_ci": [
+            0.5663,
+            0.664
+          ],
+          "accuracy": 0.7863,
+          "per_seed_macro_f1": [
+            0.6499,
+            0.5944,
+            0.6052
+          ]
+        },
+        "bert-base-uncased +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6008,
+          "macro_f1_ci": [
+            0.5486,
+            0.6498
+          ],
+          "accuracy": 0.7663,
+          "per_seed_macro_f1": [
+            0.5816,
+            0.5726,
+            0.6481
+          ]
+        },
+        "bert-base-uncased": {
+          "seeds": 3,
+          "macro_f1": 0.5513,
+          "macro_f1_ci": [
+            0.5171,
+            0.5848
+          ],
+          "accuracy": 0.7373,
+          "per_seed_macro_f1": [
+            0.5696,
+            0.504,
+            0.5804
+          ]
+        }
+      },
+      "cnli_effect": {
+        "InLegalBERT": {
+          "diff": 0.0302,
+          "ci": [
+            0.0046,
+            0.055
+          ],
+          "excludes_zero": true
+        },
+        "ModernBERT-large": {
+          "diff": 0.0241,
+          "ci": [
+            -0.003,
+            0.0508
+          ],
+          "excludes_zero": false
+        },
+        "bert-base-uncased": {
+          "diff": 0.0495,
+          "ci": [
+            0.0145,
+            0.0834
+          ],
+          "excludes_zero": true
+        },
+        "legal-bert-base-uncased": {
+          "diff": -0.025,
+          "ci": [
+            -0.0476,
+            -0.0027
+          ],
+          "excludes_zero": true
+        }
+      },
+      "cnli_effects_excluding_zero": 3
+    },
+    "test_recent": {
+      "n": 431,
+      "awards": 136,
+      "arms": {
+        "ModernBERT-large +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6744,
+          "macro_f1_ci": [
+            0.6245,
+            0.7227
+          ],
+          "accuracy": 0.7889,
+          "per_seed_macro_f1": [
+            0.6731,
+            0.7006,
+            0.6494
+          ]
+        },
+        "legal-bert-base-uncased +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6681,
+          "macro_f1_ci": [
+            0.6246,
+            0.7081
+          ],
+          "accuracy": 0.7881,
+          "per_seed_macro_f1": [
+            0.6566,
+            0.6792,
+            0.6684
+          ]
+        },
+        "InLegalBERT +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6597,
+          "macro_f1_ci": [
+            0.6136,
+            0.7046
+          ],
+          "accuracy": 0.7889,
+          "per_seed_macro_f1": [
+            0.7086,
+            0.6589,
+            0.6117
+          ]
+        },
+        "ModernBERT-large": {
+          "seeds": 3,
+          "macro_f1": 0.6478,
+          "macro_f1_ci": [
+            0.6004,
+            0.6937
+          ],
+          "accuracy": 0.7734,
+          "per_seed_macro_f1": [
+            0.6424,
+            0.6462,
+            0.6548
+          ]
+        },
+        "bert-base-uncased +CNLI": {
+          "seeds": 3,
+          "macro_f1": 0.6355,
+          "macro_f1_ci": [
+            0.5891,
+            0.6787
+          ],
+          "accuracy": 0.7641,
+          "per_seed_macro_f1": [
+            0.6376,
+            0.6128,
+            0.6561
+          ]
+        },
+        "InLegalBERT": {
+          "seeds": 3,
+          "macro_f1": 0.6083,
+          "macro_f1_ci": [
+            0.5659,
+            0.6487
+          ],
+          "accuracy": 0.7572,
+          "per_seed_macro_f1": [
+            0.6473,
+            0.554,
+            0.6235
+          ]
+        },
+        "legal-bert-base-uncased": {
+          "seeds": 3,
+          "macro_f1": 0.6048,
+          "macro_f1_ci": [
+            0.5685,
+            0.6401
+          ],
+          "accuracy": 0.7626,
+          "per_seed_macro_f1": [
+            0.5819,
+            0.6178,
+            0.6148
+          ]
+        },
+        "bert-base-uncased": {
+          "seeds": 3,
+          "macro_f1": 0.5815,
+          "macro_f1_ci": [
+            0.5449,
+            0.6176
+          ],
+          "accuracy": 0.7456,
+          "per_seed_macro_f1": [
+            0.5709,
+            0.5514,
+            0.6223
+          ]
+        }
+      },
+      "cnli_effect": {
+        "InLegalBERT": {
+          "diff": 0.0514,
+          "ci": [
+            0.0219,
+            0.0828
+          ],
+          "excludes_zero": true
+        },
+        "ModernBERT-large": {
+          "diff": 0.0266,
+          "ci": [
+            -0.0054,
+            0.0595
+          ],
+          "excludes_zero": false
+        },
+        "bert-base-uncased": {
+          "diff": 0.054,
+          "ci": [
+            0.0143,
+            0.0926
+          ],
+          "excludes_zero": true
+        },
+        "legal-bert-base-uncased": {
+          "diff": 0.0633,
+          "ci": [
+            0.0255,
+            0.0994
+          ],
+          "excludes_zero": true
+        }
+      },
+      "cnli_effects_excluding_zero": 3
+    }
+  },
+  "before_after_test_old": {
+    "ModernBERT-large +CNLI": {
+      "phase7": 0.6764,
+      "r2": 0.662,
+      "change": -0.0144
+    },
+    "legal-bert-base-uncased": {
+      "phase7": 0.6118,
+      "r2": 0.6473,
+      "change": 0.0355
+    },
+    "InLegalBERT +CNLI": {
+      "phase7": 0.6341,
+      "r2": 0.6467,
+      "change": 0.0126
+    },
+    "ModernBERT-large": {
+      "phase7": 0.6406,
+      "r2": 0.6379,
+      "change": -0.0027
+    },
+    "legal-bert-base-uncased +CNLI": {
+      "phase7": 0.6324,
+      "r2": 0.6223,
+      "change": -0.0101
+    },
+    "InLegalBERT": {
+      "phase7": 0.6079,
+      "r2": 0.6165,
+      "change": 0.0086
+    },
+    "bert-base-uncased +CNLI": {
+      "phase7": 0.5908,
+      "r2": 0.6008,
+      "change": 0.01
+    },
+    "bert-base-uncased": {
+      "phase7": 0.5479,
+      "r2": 0.5513,
+      "change": 0.0034
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\analyse_r2_life.py",
+    "argv": [],
+    "git": {
+      "commit": "79bc25d95ed6",
+      "dirty": false,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": 20261014,
+    "utc": "2026-10-14T12:15:02+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_life_entailment_r2\\test_old.jsonl": {
+        "exists": true,
+        "bytes": 1891977,
+        "sha256": "f1ef1168f0a2f41f"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_life_entailment_r2\\test_recent.jsonl": {
+        "exists": true,
+        "bytes": 2242067,
+        "sha256": "27957c5b06b2134f"
+      }
+    }
+  }
+}
