@@ -115,20 +115,47 @@ frequency.
 Costs are from the PMJAY and CGHS schedules in `data/reference/` where a
 matching procedure exists, otherwise stated as an assumption.
 
-| # | Claim | Cost | Days | Room | Tests |
+**Room rates are absolute rupee amounts, identical for every policy.**
+See the amendment note below for why.
+
+| # | Claim | Cost | Days | Room / day | Tests |
 |---|---|---|---|---|---|
-| 1 | Planned surgery, private room, metro | ₹2,50,000 | 4 | at entitlement | the base case |
-| 2 | Same, room one category above entitlement | ₹2,50,000 | 4 | 2× entitlement | proportionate deduction |
-| 3 | ICU, 7 days | ₹4,50,000 | 7 | ICU | ICU sub-limit, if any |
-| 4 | Cataract, day care | ₹45,000 | 1 | day care | day-care cover and sub-limits |
-| 5 | Maternity, normal delivery | ₹85,000 | 3 | at entitlement | maternity cover, usually excluded |
-| 6 | Pre-existing condition, 24 months in | ₹1,20,000 | 3 | at entitlement | PED waiting period (usually 36 months → repudiated) |
-| 7 | Pre-existing condition, 48 months in | ₹1,20,000 | 3 | at entitlement | the same claim past the waiting period |
-| 8 | High value, near the sum insured | ₹4,80,000 | 6 | at entitlement | the sum-insured cap |
-| 9 | High value, above the sum insured | ₹7,50,000 | 8 | at entitlement | what happens past the cap |
-| 10 | Accident, emergency admission | ₹1,80,000 | 4 | at entitlement | accident cover, initial waiting period waiver |
-| 11 | Knee replacement, implant-heavy | ₹3,20,000 | 5 | at entitlement | implant sub-limits and proportionate exemption |
-| 12 | Short admission, 1 night, investigation-heavy | ₹55,000 | 1 | at entitlement | the 24-hour rule and non-payables |
+| 1 | Planned surgery, private room, metro | ₹2,50,000 | 4 | ₹5,000 | the base case |
+| 2 | Same, in a dearer room | ₹2,50,000 | 4 | ₹10,000 | proportionate deduction |
+| 3 | ICU, 7 days | ₹4,50,000 | 7 | ₹10,000 (ICU) | ICU sub-limit, if any |
+| 4 | Cataract, day care | ₹45,000 | 1 | ₹5,000 | day-care cover and sub-limits |
+| 5 | Maternity, normal delivery | ₹85,000 | 3 | ₹5,000 | maternity cover, usually excluded |
+| 6 | Pre-existing condition, 24 months in | ₹1,20,000 | 3 | ₹5,000 | PED waiting period (usually 36 months → repudiated) |
+| 7 | Pre-existing condition, 48 months in | ₹1,20,000 | 3 | ₹5,000 | the same claim past the waiting period |
+| 8 | High value, near the sum insured | ₹4,80,000 | 6 | ₹5,000 | the sum-insured cap |
+| 9 | High value, above the sum insured | ₹7,50,000 | 8 | ₹5,000 | what happens past the cap |
+| 10 | Accident, emergency admission | ₹1,80,000 | 4 | ₹5,000 | accident cover, initial waiting-period waiver |
+| 11 | Knee replacement, implant-heavy | ₹3,20,000 | 5 | ₹5,000 | implant sub-limits and proportionate exemption |
+| 12 | Short admission, 1 night, investigation-heavy | ₹55,000 | 1 | ₹5,000 | the 24-hour rule and non-payables |
+
+### Amendment, 14 October 2026: room rates are absolute, not relative
+
+The basket originally set each claim's room rate as a **multiple of the
+policy's own entitlement** — "at entitlement", "2× entitlement". A metamorphic
+test (§5.2, *a tighter room cap never raises the coverage score*) failed and was
+right to: a policy with a 0.5% cap scored **80.8** against **79.5** for one with
+a 2% cap.
+
+The cause was the basket, not the engine. Scaling the room rate to each
+policy's entitlement means a stingy policy is scored on a **cheaper hospital
+stay** than a generous one — its room costs less, so its bill is smaller, so the
+share paid comes out higher. The claims were not standard across policies, and
+the score rewarded a tight cap, which is the opposite of what a policyholder
+experiences.
+
+A standard basket has to mean *the same hospital bill for every policy*. Room
+rates are therefore fixed in rupees, at ₹5,000 a day — 1% of the ₹5,00,000 sum
+insured, the market-typical entitlement — with claim 2 at ₹10,000 to exercise
+the upgrade. A policy with a 0.5% cap now faces real room excess on every claim
+and scores worse, correctly.
+
+All scores were recomputed from scratch after this change. The figures in
+`reports/V1_scores.md` are the post-amendment ones.
 
 Every claim uses the same bill composition as V0 (`BILL_SHAPE`), which was
 built to match the itemised bills in the award corpus.
