@@ -534,21 +534,26 @@ labelled post-hoc, read 56, 55 and 49. Nothing here describes real bills.
   checks its own draft); **LLM judge** (a second LLM approves or corrects).
 - **Result (`reports/05` §4; paired intervals in `docs/PAPER_FACTS.md` Q2):**
 
-| Rung | Δ exact | 95% CI | False alarms |
-|---|---|---|---|
-| deterministic gate, Gemini drafts | **+42** | [+32, +52] | **0%** |
-| deterministic gate, Claude drafts | **+38** | [+28, +48] | **0%** |
-| line-item gate | +48 / +41 | | **100% / 98%** |
-| self-consistency | +10 / +6 | span zero | 52% / 28% |
-| chain-of-verification | −9 / +8 | span zero | 37% / 26% |
-| judge @ Claude Haiku | 0 | [0, 0] | 0%; misses 100% and 98% of wrong drafts |
-| judge @ Gemini | **−29 / −27** | clear of zero | 58–60% |
+**The result is detection** (owner's decision, 14 Oct): of the wrong drafts,
+how many does each checker flag, and how many right drafts does it flag by
+mistake? Claude drafts; Gemini drafts. `results/b4_gate_detection.json`.
 
-- **What it measures:** when the gate flags a draft, the runner substitutes
-  the **engine's answer, which is also the answer key**. So +38/+42 is "the
-  share of wrong drafts the gate flags, fixed for free", with no correct draft
-  ever flagged. That is the right property for a gate deployed in front of the
-  engine; it is not evidence of a repair available without the engine.
+| Checker | Flags wrong drafts | Flags right drafts |
+|---|---|---|
+| **deterministic gate** | **38/53 (72%); 42/48 (88%)** | **0/47; 0/52** |
+| chain-of-verification | 46/53 (87%); 39/48 (81%) | 26%; 37% |
+| self-consistency | 22/53 (42%); 29/48 (60%) | 28%; 52% |
+| judge @ Claude Haiku | 0/53; 1/48 | 0%; 0% |
+| judge @ Gemini | 17/53 (32%); 16/48 (33%) | 60%; 58% |
+| line-item gate | 42/53; 48/48 | 98%; 100% |
+
+- **The +38/+42 is an upper bound, not the result.** When the gate flags a
+  draft, the runner substitutes the **engine's answer, which is also the
+  answer key**. "Δ exact +38 [+28, +48] (Claude drafts), +42 [+32, +52]
+  (Gemini drafts)" is therefore an oracle-repair upper bound: what a perfect
+  repair of every flagged draft would gain. That is the right property for a
+  gate deployed in front of the engine; it is not evidence of a repair
+  available without the engine.
 - **Means:** the gate is the only checker that reliably helps and never flags
   a correct answer. Claude Haiku as judge approves everything; Gemini as judge
   rejects correct answers and makes things worse. **No LLM should be the main
