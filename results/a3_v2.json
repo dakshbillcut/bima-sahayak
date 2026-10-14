@@ -1,0 +1,264 @@
+{
+  "test": {
+    "examples": 351,
+    "awards": 107,
+    "books": [
+      "gic__mediclaim__mediclaim-book17.pdf",
+      "gic__mediclaim__mediclaim-book3.pdf"
+    ]
+  },
+  "method": "seed-mean macro-F1; award-clustered percentile bootstrap, 10,000 resamples, seed 20261014; unparsed prompted answers count as wrong",
+  "arms": {
+    "bert-base-uncased": {
+      "n_seeds": 3,
+      "macro_f1": 0.8144,
+      "macro_f1_ci": [
+        0.7538,
+        0.8675
+      ],
+      "per_seed": [
+        0.8158,
+        0.8078,
+        0.8196
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.1122,
+        "ci": [
+          0.0301,
+          0.1974
+        ],
+        "excludes_zero": true
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.864,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.6487
+      }
+    },
+    "legal-bert-base-uncased": {
+      "n_seeds": 3,
+      "macro_f1": 0.8308,
+      "macro_f1_ci": [
+        0.7659,
+        0.8882
+      ],
+      "per_seed": [
+        0.8258,
+        0.8382,
+        0.8285
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.1286,
+        "ci": [
+          0.0361,
+          0.2215
+        ],
+        "excludes_zero": true
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.8719,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.6772
+      }
+    },
+    "InLegalBERT": {
+      "n_seeds": 3,
+      "macro_f1": 0.8363,
+      "macro_f1_ci": [
+        0.7761,
+        0.8887
+      ],
+      "per_seed": [
+        0.8535,
+        0.8455,
+        0.8098
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.1341,
+        "ci": [
+          0.0494,
+          0.222
+        ],
+        "excludes_zero": true
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.8781,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.6906
+      }
+    },
+    "InLegalBERT +CNLI": {
+      "n_seeds": 3,
+      "macro_f1": 0.8372,
+      "macro_f1_ci": [
+        0.7836,
+        0.8838
+      ],
+      "per_seed": [
+        0.8443,
+        0.8518,
+        0.8154
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.135,
+        "ci": [
+          0.0564,
+          0.217
+        ],
+        "excludes_zero": true
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.8906,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.6577
+      }
+    },
+    "ModernBERT-large": {
+      "n_seeds": 3,
+      "macro_f1": 0.8361,
+      "macro_f1_ci": [
+        0.7731,
+        0.8921
+      ],
+      "per_seed": [
+        0.8443,
+        0.8234,
+        0.8406
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.1339,
+        "ci": [
+          0.0482,
+          0.2233
+        ],
+        "excludes_zero": true
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.884,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.678
+      }
+    },
+    "zero_shot@anthropic": {
+      "n_seeds": 1,
+      "macro_f1": 0.7022,
+      "macro_f1_ci": [
+        0.6372,
+        0.7598
+      ],
+      "per_seed": [
+        0.7022
+      ],
+      "minus_zero_shot@anthropic": null,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.6846,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.7125
+      }
+    },
+    "zero_shot@google": {
+      "n_seeds": 1,
+      "macro_f1": 0.7629,
+      "macro_f1_ci": [
+        0.6916,
+        0.8216
+      ],
+      "per_seed": [
+        0.7629
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.0607,
+        "ci": [
+          -0.0073,
+          0.1264
+        ],
+        "excludes_zero": false
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.7014,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.9224
+      }
+    },
+    "3_shot@google": {
+      "n_seeds": 1,
+      "macro_f1": 0.6932,
+      "macro_f1_ci": [
+        0.6273,
+        0.7584
+      ],
+      "per_seed": [
+        0.6932
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": -0.009,
+        "ci": [
+          -0.0925,
+          0.0788
+        ],
+        "excludes_zero": false
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.6783,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.7131
+      }
+    },
+    "3_shot@anthropic": {
+      "n_seeds": 1,
+      "macro_f1": 0.828,
+      "macro_f1_ci": [
+        0.7673,
+        0.8781
+      ],
+      "per_seed": [
+        0.828
+      ],
+      "minus_zero_shot@anthropic": {
+        "diff": 0.1258,
+        "ci": [
+          0.0717,
+          0.1825
+        ],
+        "excludes_zero": true
+      },
+      "by_book": {
+        "gic__mediclaim__mediclaim-book17.pdf": 0.7717,
+        "gic__mediclaim__mediclaim-book3.pdf": 0.9518
+      }
+    }
+  },
+  "robustness_clean141": "see results/a3_leakage_audit.json",
+  "_provenance": {
+    "script": "scripts\\analyse_a3_v2.py",
+    "argv": [],
+    "git": {
+      "commit": "2c4a387ca156",
+      "dirty": false,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": null,
+    "utc": "2026-10-14T13:18:01+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment_v2\\test.jsonl": {
+        "exists": true,
+        "bytes": 707525,
+        "sha256": "e459ae7ff4999ab5"
+      },
+      "runs\\a3_v2_llm\\results.json": {
+        "exists": true,
+        "bytes": 186277,
+        "sha256": "e755366ee00e84bd"
+      },
+      "runs\\a3_v2_llm_claude_3shot\\results.json": {
+        "exists": true,
+        "bytes": 53599,
+        "sha256": "a5b343176be8e01c"
+      }
+    }
+  }
+}

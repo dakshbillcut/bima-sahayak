@@ -241,7 +241,10 @@ bootstrap, 10,000 resamples, seed 20261014).
 | W1-3 | Ombudsman health awards for the complainant, FY2023-24: **54.1%** (New India) to **67.4%** (Oriental) across 9 insurers | 239–3,195 awards per insurer | — | current | same | same |
 | P-1 | **Redaction, held out (v2, `373929a`)**: span recall **0.835**; names 0.858, IDs 0.814, addresses 0.754, phones 10/10; char precision 0.790. Labels by five blind Claude agents, not a human | 50 awards, 466 occurrences | [0.798, 0.866] | current | `results/redaction_eval_test_373929a.json`; `reports/redaction_eval.md` | `python scripts/eval_redaction.py --set test --commit 373929a` |
 | P-2 | Redaction v1 (`cc6f355`), frozen, first sample: span recall 0.697, char precision 0.781 | 50 awards, 436 occurrences | [0.653, 0.739] | superseded by P-1 | `results/redaction_eval_dev_cc6f355.json` | `... --set dev --commit cc6f355` |
-| A3v2-0 | **A3 health re-split by source book** (owner's decision): test 351 examples / 107 awards / 2 books; no award or premise shared across splits. Results pending (encoders retraining) | — | — | current (split) | `results/a3_v2_split.json`; `reports/A3_resplit_design.md` | `python scripts/build_a3_health_v2.py` |
+| A3v2-0 | **A3 health re-split by source book** (owner's decision): test 351 examples / 107 awards / 2 books (Book 17: 282, Book 3: 69); no award or premise shared across splits | — | — | current (split) | `results/a3_v2_split.json`; `reports/A3_resplit_design.md` | `python scripts/build_a3_health_v2.py` |
+| A3v2-1 | **A3 health, main result (v2):** fine-tuned encoders **0.814–0.837** macro-F1 (InLegalBERT+CNLI 0.837 [0.784, 0.884]); zero-shot Claude **0.702** [0.637, 0.760]; every encoder − zero-shot Claude **+0.112 to +0.135**, all intervals clear of zero (pre-registered) | 351, 107 awards; 3 seeds | award-clustered bootstrap | current | `results/a3_v2.json`; `reports/A3_resplit_results.md` | `python scripts/analyse_a3_v2.py` |
+| A3v2-2 | **3-shot Claude 0.828** [0.767, 0.878], level with the encoders (no encoder ahead by more than 0.009; not pre-registered); zero-shot Gemini 0.763, 3-shot Gemini 0.693 | 351 | as stated | current | same | same |
+| A3v2-3 | By book, the ranking reverses: encoders 0.864–0.891 vs 3-shot Claude 0.772 on Book 17; encoders 0.649–0.691 vs 3-shot Claude 0.952 on Book 3. "Fine-tuning beats prompting" is not supported in general | 282; 69 | — | current | same | same |
 | W4-1 | Health wordings with the standard portability clause: **69 / 133**; window stated in 68: **45** say 30–60 days before renewal, **23** say 45–60 days (20 before renewal, 3 before premium due date) | 133 | — | current | `data/policy_specs/portability_terms.json`; `reports/W4_porting.md` | `python scripts/build_portability_terms.py` |
 | W4-2 | Transferable credits listed 34; increase-in-SI restart rule stated 66; credit extraction **10 / 10** on a seed-7 sample (Claude-reviewed) | 34 | — | current | same | same |
 
@@ -255,6 +258,6 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 ## Pending from the build plan (filled as each lands)
 
-V2 fact-lock violation rate and V3 answer accuracy (Track A); A3 v2 results (retraining). V1 steps 2–4 are rows V1-6 to V1-9; R2 is L-R2a to L-R2c; R3 is C6b and
+V2 fact-lock violation rate and V3 answer accuracy (Track A). A3 v2 is A3v2-0 to A3v2-3. V1 steps 2–4 are rows V1-6 to V1-9; R2 is L-R2a to L-R2c; R3 is C6b and
 C6c; R5 is A1-11 to A1-13 and C3b; R4, R8, W1, W4, W5 research and R7 are in the
 Track B add-ons section.

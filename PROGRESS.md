@@ -319,7 +319,6 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 ### RUNNING jobs
 
-- A3 v2 prompted arms: done (3-shot Claude re-run in full after the per-arm cap cut it short).
-- `RUNNING:` **A3 v2** encoder retraining, 15 runs (GPU), started 17:46 IST when R2 ended, expected end **~19:10 IST**.
+(none)
 
 Track A: please take no laptop latency or memory measurements until the GPU lines are removed.
