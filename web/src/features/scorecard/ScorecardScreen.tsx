@@ -58,6 +58,12 @@ function AwardsRow({ line, a }: { line: string; a: AwardLine }) {
   );
 }
 
+const FIGURE_LABEL: Record<string, string> = {
+  repudiated_share: "Claims repudiated, of claims settled or repudiated",
+  paid_within_1_month: "Claims paid within a month, of claims paid",
+  ombudsman_awards_for_complainant: "Ombudsman awards for the complainant, of all awards",
+};
+
 export function ScorecardScreen() {
   const [sector, setSector] = useState<string>("health");
   const [data, setData] = useState<Scorecard | null>(null);
@@ -102,22 +108,35 @@ export function ScorecardScreen() {
                 <AwardsRow key={line} line={line} a={a} />
               ))}
               <div className="field">
-                <div className="sub">Published by the insurer</div>
-                {c.published.length === 0 ? (
-                  <div className="note">No disclosure figures extracted yet.</div>
+                <div className="sub">From published returns (health line, claim counts)</div>
+                {c.published.length === 0 && !c.held_back?.length ? (
+                  <div className="note">No disclosure figures for this insurer.</div>
                 ) : (
-                  c.published.map((p, i) => (
-                    <div key={i} className="note">
-                      {String(p.metric ?? "")}: <b>{String(p.value ?? "")}</b>{" "}
-                      ({String(p.form ?? "")}, {String(p.period ?? "")})
+                  c.published.map((p) => (
+                    <div key={p.figure} className="note">
+                      {FIGURE_LABEL[p.figure] ?? p.figure}: <b>{p.display}</b>{" "}
+                      ({p.form}, {p.period}, {p.period_basis}{p.page ? `, p. ${p.page}` : ""})
+                      {p.other_closures && (
+                        <> — plus {p.other_closures.count.toLocaleString("en-IN")} under
+                          “{p.other_closures.label_as_printed}”, not counted above</>
+                      )}
+                      {p.check_status !== "all total checks pass" && <> — <i>{p.check_status}</i></>}
+                      {p.source_url && (
+                        <> — <a href={p.source_url} target="_blank" rel="noreferrer">source</a></>
+                      )}
                     </div>
                   ))
                 )}
+                {c.held_back?.map((h) => (
+                  <div key={h.figure} className="note">
+                    {FIGURE_LABEL[h.figure] ?? h.figure} ({h.form}): not shown — {h.reason}.
+                  </div>
+                ))}
               </div>
               <div className="field">
-                <div className="sub">Not published by anyone</div>
-                {Object.keys(c.not_published).map((k) => (
-                  <div key={k} className="note">{k.replaceAll("_", " ")}: not published by IRDAI or insurers</div>
+                <div className="sub">Not available</div>
+                {Object.entries(c.not_published).map(([k, v]) => (
+                  <div key={k} className="note">{k.replaceAll("_", " ")}: {v.status}</div>
                 ))}
               </div>
             </section>

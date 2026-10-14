@@ -18,15 +18,24 @@ export type AwardLine = {
 };
 
 export type PublishedFigure = {
-  form?: string;
-  period?: string;
-  line?: string;
-  metric?: string;
-  value?: number | string;
-  url?: string;
-  retrieved_utc?: string;
+  figure: "repudiated_share" | "paid_within_1_month" | "ombudsman_awards_for_complainant";
+  display: string;
+  value: number;
+  k: number;
+  n: number;
+  ci95: [number, number] | null;
+  definition: string;
+  form: string;
+  period: string;
+  period_basis: string;
+  page: number | null;
+  check_status: string;
+  source_url: string | null;
+  other_closures?: { count: number; label_as_printed: string } | null;
   [k: string]: unknown;
 };
+
+export type HeldBack = { figure: string; form: string; reason: string };
 
 export type ScorecardCard = {
   entity: string;
@@ -35,6 +44,7 @@ export type ScorecardCard = {
   successor_verified: string;
   ombudsman_awards: Record<string, AwardLine>;
   published: PublishedFigure[];
+  held_back?: HeldBack[];
   clarity: unknown;
   not_published: Record<string, { status: string; source: unknown }>;
 };

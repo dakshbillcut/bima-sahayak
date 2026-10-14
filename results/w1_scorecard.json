@@ -15,7 +15,7 @@
   },
   "sources_available": {
     "ombudsman_awards": true,
-    "insurer_disclosures": false,
+    "insurer_disclosures": true,
     "v1_clarity": false
   },
   "insurers": {
@@ -48,16 +48,136 @@
           ]
         }
       },
-      "published": [],
-      "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0406,
+          "k": 96675,
+          "n": 2380796,
+          "ci95": [
+            0.0404,
+            0.0409
+          ],
+          "settled": 2284121,
+          "repudiated": 96675,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "4.1% (96,675 of 23,80,796)",
+          "file": "data/raw/disclosures/aditya_birla_health/20250709T090902.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 42,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "pass"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.adityabirlacapital.com/healthinsurance/assets/PDF/20250709T090902.pdf"
         },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.999,
+          "k": 2281852,
+          "n": 2284121,
+          "ci95": [
+            0.999,
+            0.999
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "99.9% (22,81,852 of 22,84,121)",
+          "file": "data/raw/disclosures/aditya_birla_health/20250709T090902.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 45,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.adityabirlacapital.com/healthinsurance/assets/PDF/20250709T090902.pdf"
+        },
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.6306,
+          "k": 239,
+          "n": 379,
+          "ci95": [
+            0.5809,
+            0.6777
+          ],
+          "company_as_printed": "Aditya Birla Health Insurance Company Limited",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "63.1% (239 of 379)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 56,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
+      "clarity": null,
+      "held_back": [],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -114,13 +234,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -178,13 +304,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -264,13 +396,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -327,13 +465,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -431,13 +575,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -514,13 +664,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -580,13 +736,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -644,13 +806,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -708,13 +876,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -747,16 +921,80 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.586,
+          "k": 576,
+          "n": 983,
+          "ci95": [
+            0.5549,
+            0.6164
+          ],
+          "company_as_printed": "Care Health Ins. Ltd.",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "58.6% (576 of 983)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 56,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
       "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "held_back": [
+        {
+          "figure": "repudiated_share",
+          "form": "NL-37",
+          "reason": "NL forms taken from cms.careinsurance.com while www.careinsurance.com refuses automated access (HTTP 403); owner to confirm before use"
         },
+        {
+          "figure": "paid_within_1_month",
+          "form": "NL-39",
+          "reason": "NL forms taken from cms.careinsurance.com while www.careinsurance.com refuses automated access (HTTP 403); owner to confirm before use"
+        }
+      ],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -813,13 +1051,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -877,13 +1121,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -941,13 +1191,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1043,13 +1299,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1106,13 +1368,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1163,13 +1431,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1264,13 +1538,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1328,13 +1608,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1416,13 +1702,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1508,13 +1800,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1571,13 +1869,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1620,13 +1924,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1683,13 +1993,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1747,13 +2063,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1811,13 +2133,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1904,13 +2232,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -1961,13 +2295,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2045,16 +2385,136 @@
           ]
         }
       },
-      "published": [],
-      "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0629,
+          "k": 30779,
+          "n": 489587,
+          "ci95": [
+            0.0622,
+            0.0636
+          ],
+          "settled": 458808,
+          "repudiated": 30779,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "6.3% (30,779 of 4,89,587)",
+          "file": "data/raw/disclosures/manipalcigna/MCHI_public_disclosure_2025-03.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "not printed",
+          "page": 40,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "pass"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.manipalcigna.com/documents/20124/131100/Public+Disclosure+Mar+25-Final_1.pdf/853b41e7-1954-229c-ff8c-4cdf81f06881"
         },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.9914,
+          "k": 390668,
+          "n": 394074,
+          "ci95": [
+            0.9911,
+            0.9916
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "99.1% (3,90,668 of 3,94,074)",
+          "file": "data/raw/disclosures/manipalcigna/MCHI_public_disclosure_2024-03.pdf",
+          "form": "NL-39",
+          "period": "FY2023-24 Q4 (as at 31 Mar 2024)",
+          "period_basis": "year-to-date",
+          "page": 42,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.manipalcigna.com/documents/20124/0/Public+Disclosure+Mar+24-Final_1.pdf/104412ef-a99a-97bc-3ec6-71a170109bb1"
+        },
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.5523,
+          "k": 132,
+          "n": 239,
+          "ci95": [
+            0.4889,
+            0.614
+          ],
+          "company_as_printed": "Manipal Cigna Health Insurance Company Limited",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "55.2% (132 of 239)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
+      "clarity": null,
+      "held_back": [],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2112,13 +2572,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2197,16 +2663,139 @@
           ]
         }
       },
-      "published": [],
-      "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0609,
+          "k": 119683,
+          "n": 1966592,
+          "ci95": [
+            0.0605,
+            0.0612
+          ],
+          "settled": 1846909,
+          "repudiated": 119683,
+          "other_closures": {
+            "count": 102425,
+            "label_as_printed": "Other Adjustment ( to be specified) (i)_Claims closed during the period)_____________"
+          },
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "6.1% (1,19,683 of 19,66,592)",
+          "file": "data/raw/disclosures/national/NIC_NL-37_2025-03.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "not checkable"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass after printed adjustment row (minus Other Adjustment ( to be specified) (i)_Claims closed during the period)_____________)"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://nationalinsurance.nic.co.in/sites/default/files/Public%20Disclosures_Q4_2024-25.zip"
         },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.7735,
+          "k": 1428566,
+          "n": 1846909,
+          "ci95": [
+            0.7729,
+            0.7741
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "77.3% (14,28,566 of 18,46,909)",
+          "file": "data/raw/disclosures/national/NIC_NL-39_2025-03.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://nationalinsurance.nic.co.in/sites/default/files/Public%20Disclosures_Q4_2024-25.zip"
+        },
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.6618,
+          "k": 687,
+          "n": 1038,
+          "ci95": [
+            0.6325,
+            0.69
+          ],
+          "company_as_printed": "National Insurance Co. Ltd.",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "66.2% (687 of 1,038)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
+      "clarity": null,
+      "held_back": [],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2295,16 +2884,136 @@
           ]
         }
       },
-      "published": [],
-      "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0162,
+          "k": 188923,
+          "n": 11685321,
+          "ci95": [
+            0.0161,
+            0.0162
+          ],
+          "settled": 11496398,
+          "repudiated": 188923,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "1.6% (1,88,923 of 1,16,85,321)",
+          "file": "data/raw/disclosures/new_india/NIA_public_disclosure_2025-03.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "not printed",
+          "page": 39,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "not checkable"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.newindia.co.in/assets/docs/public-disclosure/Public%20Disclosure%20March_2025.pdf"
         },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.7128,
+          "k": 8194803,
+          "n": 11496398,
+          "ci95": [
+            0.7126,
+            0.7131
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "71.3% (81,94,803 of 1,14,96,398)",
+          "file": "data/raw/disclosures/new_india/NIA_public_disclosure_2025-03.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 41,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.newindia.co.in/assets/docs/public-disclosure/Public%20Disclosure%20March_2025.pdf"
+        },
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.5414,
+          "k": 386,
+          "n": 713,
+          "ci95": [
+            0.5047,
+            0.5776
+          ],
+          "company_as_printed": "The New India Assurance Co. Ltd.",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "54.1% (386 of 713)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
+      "clarity": null,
+      "held_back": [],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2394,16 +3103,136 @@
           ]
         }
       },
-      "published": [],
-      "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0745,
+          "k": 75892,
+          "n": 1018435,
+          "ci95": [
+            0.074,
+            0.075
+          ],
+          "settled": 942543,
+          "repudiated": 75892,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "7.5% (75,892 of 10,18,435)",
+          "file": "data/raw/disclosures/niva_bupa/NBHI_public_disclosure_2025-03.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 42,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "pass"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://transactions.nivabupa.com/pages/doc/pub-dis/quarterly-reports/Website-Public-Disclosures-Mar-2025.pdf?v=1.0"
         },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.9995,
+          "k": 942090,
+          "n": 942543,
+          "ci95": [
+            0.9995,
+            0.9996
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": ">99.9% (9,42,090 of 9,42,543)",
+          "file": "data/raw/disclosures/niva_bupa/NBHI_public_disclosure_2025-03.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 44,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://transactions.nivabupa.com/pages/doc/pub-dis/quarterly-reports/Website-Public-Disclosures-Mar-2025.pdf?v=1.0"
+        },
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.5866,
+          "k": 237,
+          "n": 404,
+          "ci95": [
+            0.538,
+            0.6336
+          ],
+          "company_as_printed": "NIVA BUPA HEALTH INSURANCE CO.LTD",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "58.7% (237 of 404)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
+      "clarity": null,
+      "held_back": [],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2480,16 +3309,69 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.6739,
+          "k": 403,
+          "n": 598,
+          "ci95": [
+            0.6353,
+            0.7103
+          ],
+          "company_as_printed": "The Oriental Insurance Co. Ltd.",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "67.4% (403 of 598)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2547,13 +3429,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2611,13 +3499,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2675,13 +3569,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2758,13 +3658,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2822,13 +3728,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2879,13 +3791,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -2943,13 +3861,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3006,13 +3930,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3087,16 +4017,80 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.6351,
+          "k": 2029,
+          "n": 3195,
+          "ci95": [
+            0.6182,
+            0.6516
+          ],
+          "company_as_printed": "Star Health and Allied Ins. Co. Ltd.",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "63.5% (2,029 of 3,195)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
       "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "held_back": [
+        {
+          "figure": "repudiated_share",
+          "form": "NL-37",
+          "reason": "NL forms taken from an unbranded CloudFront host found by search; www.starhealth.in and its robots.txt could not be reached; owner to confirm before use"
         },
+        {
+          "figure": "paid_within_1_month",
+          "form": "NL-39",
+          "reason": "NL forms taken from an unbranded CloudFront host found by search; www.starhealth.in and its robots.txt could not be reached; owner to confirm before use"
+        }
+      ],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3152,13 +4146,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3216,13 +4216,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3297,13 +4303,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3400,16 +4412,139 @@
           ]
         }
       },
-      "published": [],
-      "clarity": null,
-      "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0399,
+          "k": 117565,
+          "n": 2944067,
+          "ci95": [
+            0.0397,
+            0.0402
+          ],
+          "settled": 2826502,
+          "repudiated": 117565,
+          "other_closures": {
+            "count": 15030,
+            "label_as_printed": "Other Adjustment. (i) claims closed without payment"
+          },
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "4.0% (1,17,565 of 29,44,067)",
+          "file": "data/raw/disclosures/united_india/UIIC_NL-37_2025-03.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "not checkable"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "not checkable"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass after printed adjustment row (minus Other Adjustment. (i) claims closed without payment)"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://uiic.co.in/web/sites/default/files/Public_disclosures/NL-37-CLAIMS%20DATA_9_0.pdf"
         },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.9616,
+          "k": 2717939,
+          "n": 2826502,
+          "ci95": [
+            0.9614,
+            0.9618
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "96.2% (27,17,939 of 28,26,502)",
+          "file": "data/raw/disclosures/united_india/UIIC_NL-39_2025-03.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://uiic.co.in/web/sites/default/files/Public_disclosures/NL-39-%20AGEING%20OF%20CLAIMS_12_0.pdf"
+        },
+        {
+          "figure": "ombudsman_awards_for_complainant",
+          "value": 0.6715,
+          "k": 233,
+          "n": 347,
+          "ci95": [
+            0.6204,
+            0.7188
+          ],
+          "company_as_printed": "United India Insurance Co. Ltd.",
+          "definition": "Ombudsman awards for the complainant / all awards (health)",
+          "display": "67.1% (233 of 347)",
+          "file": "data/raw/disclosures/cio/CIO_AnnualReport2023-2024.pdf",
+          "form": "CIO Statement H3",
+          "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+          "period_basis": "financial year",
+          "page": 57,
+          "block": null,
+          "line": "health (statement H3 HEALTH INSURANCE)",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "O/s at beginning + received = Total",
+              "result": "pass"
+            },
+            {
+              "check": "disposed by way of (5 kinds) = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise disposal = Total Disposed",
+              "result": "pass"
+            },
+            {
+              "check": "durationwise outstanding = Total Outstanding",
+              "result": "pass"
+            },
+            {
+              "check": "Total - Total Disposed = Total Outstanding",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+        }
+      ],
+      "clarity": null,
+      "held_back": [],
+      "not_published": {
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     },
@@ -3464,13 +4599,19 @@
       "published": [],
       "clarity": null,
       "not_published": {
-        "cashless_approval_time": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
-        },
         "claim_rejection_reasons": {
-          "status": "not published by IRDAI or insurers",
-          "source": "source not yet recorded"
+          "status": "not collected insurer-wise by IRDAI",
+          "source": {
+            "house": "Lok Sabha",
+            "question": "Unstarred Question No. 1146",
+            "date_as_printed": "24TH JULY, 2026",
+            "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1146_Rq9U22.pdf?source=lsapps",
+            "quote": "IRDAI captures data relating to the overall repudiation of health insurance claims of insurers, and at present does not capture claim repudiation data segregated on specific grounds such as \"non-medical necessity\", or \"exclusion\". Accordingly, insurer-wise data on repudiations attributable to these specific reasons is not available."
+          }
+        },
+        "cashless_approval_time": {
+          "status": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished",
+          "source": "The 24 Jul 2026 reply covers insurer-wise claim REJECTION REASONS only. No reply was found stating that insurer-level cashless approval times are not published: the Lok Sabha 18 session-8 question index (4,500 questions, sansad.in API) has no question on cashless authorisation time in health insurance (its 'cashless' subjects are road-accident schemes); Rajya Sabha and PIB were not searched systematically."
         }
       }
     }
@@ -3479,12 +4620,12 @@
     "script": "scripts\\build_scorecard.py",
     "argv": [],
     "git": {
-      "commit": "88e08f0455a8",
+      "commit": "dd5f5295f891",
       "dirty": true,
       "branch": "trackB/r2-r3"
     },
     "seed": null,
-    "utc": "2026-10-13T19:36:20+00:00",
+    "utc": "2026-10-14T08:11:17+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -3507,6 +4648,11 @@
         "exists": true,
         "bytes": 84389941,
         "sha256": "17ce2a78bafd07a3"
+      },
+      "results\\w1_disclosures.json": {
+        "exists": true,
+        "bytes": 3371734,
+        "sha256": "3c837a44fd20e470"
       }
     }
   }

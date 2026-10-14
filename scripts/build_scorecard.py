@@ -15,6 +15,7 @@ Inputs (each optional; a missing one leaves its section marked unavailable):
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import sys
@@ -25,14 +26,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from bima.runprov import write_json  # noqa: E402
 from bima.scorecard.awards import load_awards, metrics  # noqa: E402
+from bima.scorecard.disclosures import derive  # noqa: E402
 from bima.scorecard.names import match  # noqa: E402
 
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed"
 AWARD_FILES = [DATA / "awards.jsonl", DATA / "awards_recent.jsonl"]
 DISCLOSURES = ROOT / "results" / "w1_disclosures.json"
 CLARITY = ROOT / "results" / "v1_clarity.json"
+MANIFEST = ROOT / "data" / "manifests" / "insurer_disclosures.csv"
 
-NOT_PUBLISHED = ("cashless_approval_time", "claim_rejection_reasons")
 
 
 def _load(path: Path):
@@ -53,16 +55,24 @@ def main() -> None:
     not_published_source = None
     if disclosures:
         not_published_source = disclosures.get("not_published_source")
-        for row in disclosures.get("values", []):
-            ent = match(row.get("insurer_name") or row.get("insurer", "").replace("_", " "))
+        urls = {}
+        if MANIFEST.exists():
+            with MANIFEST.open(encoding="utf-8") as fh:
+                urls = {r["local_path"]: r["url"] for r in csv.DictReader(fh)}
+        for insurer, part in derive(disclosures).items():
+            ent = match(insurer) or match(f"{insurer} Insurance")
             if ent is None:
+                print(f"  disclosures: no entity for {insurer!r}; skipped")
                 continue
             card = cards.setdefault(ent.name, {
                 "entity": ent.name, "sector": ent.sector,
                 "successor_note": ent.successor_note,
                 "successor_verified": ent.successor_verified,
                 "ombudsman_awards": {}, "published": [], "clarity": None})
-            card["published"].append(row)
+            for fig in part["figures"]:
+                fig["source_url"] = urls.get(fig["file"])
+            card["published"] = part["figures"]
+            card["held_back"] = part["held_back"]
 
     clarity = _load(CLARITY)
     if clarity:
@@ -71,11 +81,21 @@ def main() -> None:
             if ent and ent.name in cards:
                 cards[ent.name]["clarity"] = value
 
+    np_src = not_published_source or {}
+    primary = np_src.get("primary") or {}
+    gaps = {
+        "claim_rejection_reasons": {
+            "status": "not collected insurer-wise by IRDAI",
+            "source": ({k: primary.get(k) for k in ("house", "question", "date_as_printed",
+                                                     "url", "quote")}
+                       if primary else "source not yet recorded")},
+        "cashless_approval_time": {
+            "status": "not found in the NL forms or other disclosures read; no official "
+                      "statement found that it is unpublished",
+            "source": np_src.get("scope_note") or "not recorded"},
+    }
     for card in cards.values():
-        card["not_published"] = {
-            k: {"status": "not published by IRDAI or insurers",
-                "source": not_published_source or "source not yet recorded"}
-            for k in NOT_PUBLISHED}
+        card["not_published"] = gaps
 
     out = {
         "warning": award_part["warning"],
