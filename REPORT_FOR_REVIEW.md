@@ -163,3 +163,183 @@ python scripts/build_demo_models.py manifest             # verify model hashes
 Last Track B commit on `main`: see `git log` after this merge (pushed to
 `origin`, private repo `dakshbillcut/bima-sahayak`). Branches pushed:
 `trackB/t1-finish`, `trackB/demo-models`, `trackB/b3-docs`.
+
+### Report 2: 14 October 2026 (B4 to B10, and the owner's seven decisions; B11 waits on the demo)
+
+**Your seven decisions of 14 Oct, carried out.**
+
+| # | Decision | Done | Result |
+|---|---|---|---|
+| 1 | Re-split A3 health by book, retrain, re-run prompted | yes: split locked before training (`cc5ff4f`) | Encoders 0.81–0.84 beat zero-shot Claude 0.70 (+0.11 to +0.14, all clear of zero). **3-shot Claude 0.83 matches them.** By book the ranking reverses, and the clean-141 check shows no encoder ahead of Claude, so "fine-tuning beats prompting" is not supported in general (`reports/A3_resplit_results.md`). Only 2 test books: recorded in the design in advance |
+| 2 | Deduplicate the award corpus | yes (`953ee9f`) | 15,305 distinct awards (was 18,444 rows); old counts superseded. **My mistake on the way**: a bug overwrote the kept originals; both were recovered byte for byte from the DuckDB copies (bug 26) |
+| 3 | Models as a private GitHub Release | yes: `models-v1` | `fetch_models.py` (token from env, gh or Git Credential Manager) downloaded all 6 files on this PC with sha256 checks against a manifest in git; a tampered file is rejected. LAPTOP_SETUP login text sent to Track A (NEEDS-A) |
+| 4 | Redaction pass, P/R on 50 hand-checked awards | yes (`373929a`) | On a fresh 50 it was never tuned on: span recall **0.835** [0.798, 0.866], char precision 0.790. **Labels by five blind Claude agents, not a human.** About one mention in six leaks: human review needed for any release |
+| 5 | Delete the crawler's browser profile | yes | `git log --all` shows it was **never committed**; 213 MB deleted |
+| 6 | Fresh-claims re-run of A1/B4, estimate first | **estimate sent, waiting for your budget choice** | Runner frozen and committed (`87a0f31`), never run: $3.51 ($4.04 with margin). $2.18 is available without touching Track A's caps |
+| 7 | B4 as detection, +38/+42 as an upper bound | yes (`a0144db`) | Gate flags 38/53 wrong Claude drafts and 42/48 wrong Gemini drafts, 0/99 right ones |
+
+**Five things to know first.**
+
+1. **R3 reverses a null.** On Qwen2.5-3B the published order of Ombudsman
+   awards is favoured beyond an equally coherent control (pre-registered
+   t-test: t = +2.65, p = 0.0105, 56 sequences). On 0.5B it was null
+   (p = 0.21). The result survives dropping the 5 sequences that contain a
+   duplicated award (p = 0.025, post-hoc). The paper's "no evidence of
+   contamination" needs the replacement wording in
+   `reports/R3_exchangeability_3B.md`. Claude shows no sign of memorisation:
+   its guided-completion gap at n = 200 is −0.0051 [−0.0084, −0.0018].
+2. **R5: on Claude, the method that moves with wording is "direct", and the
+   reason is format, not skill.** Four of five paraphrases of "digits only"
+   make Claude work the claim through anyway: 10 of 10 inspected answers
+   begin "Let me work through this claim step by step". So "direct" scores
+   51–60%, like CoT, against 2.0% for v0, and a re-run of v0 confirms the
+   2.0%. PAL is stable at 82.0–86.0% across all five wordings.
+3. **The 01:43 interruption cost data, and I made two mistakes that cost
+   more.**
+   * The machine slept or the session ended, killing R3 and R5 mid-run. The
+     runners wrote nothing until the end, so $7.83 of R5 calls survive only as
+     console rates (bug 22).
+   * My PAL budget was set too low, so 81 calls were never sent; the runner
+     printed this as "unparsed" (bug 23).
+   * A data-path change I made crashed the guided-completion run at its final
+     write, losing its per-award rows (fixed in `91b6b70`).
+   * All three are fixed and tested. The interrupted runs either re-ran in
+     full or are reported from their logs, with that provenance stated.
+4. **W1 now uses insurers' own returns**, every total re-checked. FY2024-25
+   health claims repudiated range from 1.6% to 7.4% of claims settled or
+   repudiated across six insurers. These are not comparable across books, and
+   nothing is ranked. Care Health's and Star Health's figures are **held
+   back** for you (question 1).
+5. **W4 is complete.** For a policy you hold and one you are considering it
+   shows:
+   * the window from each policy's own clause, and what carries over;
+   * the remaining waits;
+   * a dated checklist;
+   * both policies' V1 scores, and what you would pay on each of the 12
+     basket claims, side by side and never ranked.
+
+#### 1. Done since last report
+
+| Item | Commit on `main` | Tests | Evidence |
+|---|---|---|---|
+| **V1 step 1**: 133 health specs, all executable, field precision 0.92 | `221f593`, `9ca2455` | `test_wording_spec.py` (27) | `reports/V1_step1_parse.md` |
+| W1 walking skeleton, then **insurer disclosures** | `c9efb07`, `c50702c`, `92a24f6` | `test_scorecard_*` (41 incl. reconciliation re-checks) | `reports/W1_scorecard.md` |
+| R4: 0 of 56 uncertain CIS are health | `ea465f4` | — | `reports/R4_uncertain_cis.md` |
+| R8: 13 links, precision 5/13; Phase 6 stays descriptive | `5f2bf85` | — | `reports/R8_product_linking.md` |
+| W5 research: red flags in 7,450 life awards | `6272d30` | — | `reports/W5_misselling_research.md` |
+| **W4** porting advisor, then V1 scores, basket and checklist | `06496da`, `62eab94`, `a17b5a1`, `5d2ac95` | `test_porting*.py`, `test_api_porting.py` (25) | `reports/W4_porting.md` |
+| **R7** synthetic bill reading | `bc04c7f`, `25551ac` | — | `reports/R7_synthetic_bill_reading.md` |
+| Runners keep what they paid for; unsent calls flagged; guided write fixed | `a05c24e`, `b0bb723`, `91b6b70` | `test_run_paths.py` | EXPLAINED bugs 22–23 |
+| **R3** exchangeability at 3B | `db4f28e` | — | `reports/R3_exchangeability_3B.md` |
+| **R5** prompt sensitivity and guided completion | `7d0ca27` | — | `reports/R5_prompt_sensitivity.md` |
+| **R2** life ladder with recent awards | `2c4a387` | — | `reports/R2_life_recent.md` |
+| HEADLINE_NUMBERS, PAPER_FACTS, EXPLAINED (bugs 22–25), FEATURES rows | `8ce8195`, `0295fde`, `69c647b`, `191c01c` | — | |
+
+Suite on the merged tree: **824 passed, 8 skipped**; the silent-bug harness verifies **21 of 21** reverts (bugs 22–27 are documented, not yet in it).
+
+#### 2. Numbers (new or changed)
+
+| Number | Old → new | n / interval | File |
+|---|---|---|---|
+| Exchangeability excess, open model | 0.5B t = +1.26, p = 0.21 → **3B t = +2.65, p = 0.0105** | 56 seq.; p = 0.025 without duplicates (post-hoc) | `results/exchangeability__Qwen-Qwen2-5-3B.json` |
+| Claude guided-completion gap | −0.0030 (n = 115) → **−0.0051** (n = 200) | [−0.0084, −0.0018] | `results/logs/r5_guided.log` |
+| Claude paraphrase range | not measured → direct **58 pts**, CoT 11, PAL **4**, structured 1 | 150 per cell | `reports/R5_prompt_sensitivity.md` |
+| PAL @ Claude, v4 wording | — → **86.0%** | [79.5, 90.7] | `runs/a1_scaled/n150_r1_v1_anthropic_from-v4_pal.json` |
+| Health specs | 76 executable → **133** (123 in-patient) | field precision 0.92 [0.81, 0.97] | `results/v1_step1_parse.json` |
+| W1 repudiated share, health, FY25 | not available → **1.6%–7.4%** (6 insurers) | counts, every block's totals pass | `results/w1_scorecard.json` |
+| R7 bills fully read (synthetic) | not run → 56 / 36 / 17 of 60; post-hoc deskew 56 / 55 / 49 | 60 bills | `results/r7_synthetic_bills.json` |
+| R2: ContractNLI effect, life (old test) | Phase 7 +0.021 to +0.043, none resolved → bert-base **+0.050**, InLegalBERT **+0.030**, legal-bert **−0.025**, ModernBERT +0.024 (unresolved) | 415 ex., award-clustered | `results/r2_life.json` |
+| A3 health on the re-split | Phase 2 0.77–0.84 (leaky) → encoders **0.81–0.84**, zero-shot Claude 0.70, **3-shot Claude 0.83** | 351 ex., 107 awards, 2 books | `results/a3_v2.json` |
+| Redaction, held out | none → span recall **0.835** [0.798, 0.866] | 50 awards, 466 occurrences | `results/redaction_eval_test_373929a.json` |
+| Awards, distinct | 15,814 ids → **15,305** after deduplication | — | `results/award_dedup.json` |
+
+#### 3. Not done / cut / overrun
+
+- **B11 (R6, the second annotator) waits for the demo**, per the plan.
+- The Ombudsman's 2024-25 annual report is scanned images with no text, so it
+  was not OCR'd; only 2023-24 is used.
+- NL-45 grievances were read but not put on cards (not split by line of
+  business).
+- Some per-claim and per-award records were lost to the interruption and the
+  write crash. Every affected figure says it comes from a console log.
+
+#### 4. Decisions made on my own
+
+- Held back Care Health's and Star Health's NL figures: source permission
+  unclear (question 1).
+- Kept the $0.33 reserved for calls killed at 01:43 as counted, since they
+  may have been billed.
+- Re-ran PAL v4 inside the R5 cap instead of asking for the reserve, once
+  guided completion turned out cheaper than projected.
+- Added the R7 deskew reader and the R3 duplicate check after seeing results,
+  and labelled both post-hoc. The pre-registered results stay primary.
+- Ran a keep-awake helper while jobs ran; it changes no power settings.
+- Copied the downloaded disclosures (175 MB, 31 files) into the main
+  checkout's gitignored `data/raw/disclosures`, beside the other raw sources.
+- **A protocol slip:** one merge command ran against Track A's checkout while
+  it was on their slice branch. Git refused it and their branch is intact
+  (checked against the reflog). Merges are now gated on the branch name.
+
+#### 5. Questions for the owner
+
+1. **Care Health and Star Health NL figures: use them?** Both files are
+   allowed by robots.txt, and both are disclosures IRDAI requires insurers to
+   publish. But Care's main site refuses automated access, and Star's files
+   were on an unbranded CloudFront host. Recommended: yes for Care, since the
+   file host is Care's own `cms.careinsurance.com`; for Star, download the
+   files by hand from `starhealth.in` and compare hashes first.
+2. **R3 replication?** One more open model of another family, for example
+   Llama-3.2-3B, takes about 1 GPU hour at no cost. Recommended yes, before
+   the paper leans on R3.
+3. **IRDAI primary sources.** `irdai.gov.in` disallows automated access, so
+   W4 relies on each policy's own portability clause. Could you download the
+   health master circular by hand, so W4 can cite it beside the clauses?
+4. **Has the demo happened?** B11 (R6) starts only after it.
+5. **Item 6 budget.** The full fresh-claims run needs $4.04 with margin and
+   $2.18 is available. Options:
+   * **(a)** take about $1.90 from Track A's demo cap or raise the total cap
+     (recommended);
+   * **(d)** 100 claims and no structured JSON on Claude: about $2.20, roughly
+     2 cents short.
+
+   Which?
+
+#### 6. Spend
+
+| Task | Cap | Spent | Remaining |
+|---|---|---|---|
+| R5 | $14 | **$12.96** (+ $0.33 reserved, unsettled) | $0.71 |
+| V2V3 | $5 | $0.00 | $5 |
+| demo | $3 | $0.00 | $3 |
+| reserve | $3 | **$1.53** (A3 prompted arms, owner-approved) | $1.47 |
+
+GPU since report 1:
+- R3: about 0.65 h, plus a killed first run of 0.7 h.
+- R2: 3.6 h.
+- A3 v2 retraining: about 1.2 h.
+- R7: CPU only.
+
+#### 7. How to run what exists now
+
+```
+python scripts/build_scorecard.py && python scripts/make_scorecard_fixture.py
+python scripts/make_porting_fixtures.py
+python scripts/extract_disclosures.py                      # W1 returns, ~2 min
+PYTHONPATH="vendor/r7;src" python scripts/r7_synthetic_bill_reading.py
+python scripts/run_exchangeability.py --model Qwen/Qwen2.5-3B --sequences 60 --shuffles 100 --run-length 12 --resume
+```
+
+#### 8. Feature status (Track B rows; full table in `FEATURES.md`)
+
+| # | Feature | Planned as | Status |
+|---|---|---|---|
+| 2 | Read the policy | V1 step 1 | **done** (handed to Track A; V1 steps 2–4 merged by A) |
+| 3 | Read the bill | R7, synthetic only | in progress: measured on synthetic bills; no upload path |
+| 13 | Rebroking | W4 | **built (workaround)**, awaiting route registration (NEEDS-A) |
+| 15 | Insurer scorecard | W1 | **built (workaround)**, awaiting route registration (NEEDS-A) |
+| 19 | Our own benchmarks | R1 | current: HEADLINE_NUMBERS updated after R3, R5, W1, V1 |
+
+#### 9. Git
+
+All Track B work is on `main` and pushed to `origin`
+(`dakshbillcut/bima-sahayak`, private). Release `models-v1` holds the demo models.
