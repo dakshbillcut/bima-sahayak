@@ -8,6 +8,34 @@ export type PolicyRow = {
   document: string;
   source_url: string | null;
   portability_clause_found: boolean;
+  scores: ScoreRow | null;
+};
+
+export type ScoreRow = {
+  clarity: number | null;
+  coverage: number | null;
+  coverage_reason: string | null;
+  coverage_defaults_used: number;
+  defaults_note: string | null;
+};
+
+export type ChecklistStep = {
+  when: string;
+  what: string;
+  basis: string;
+  page: number | null;
+  quote: string | null;
+  status: "past" | "today" | "upcoming";
+};
+
+export type BasketRow = {
+  key: string;
+  claim: string;
+  bill: number;
+  you_pay_current: number;
+  you_pay_considered: number;
+  grounds_current: string[];
+  grounds_considered: string[];
 };
 
 export type WaitRow = {
@@ -29,6 +57,9 @@ export type PortingResult = {
   credits_transferable: { value?: string[]; page?: number; quote?: string; status?: string };
   waiting_periods_on_new_policy: WaitRow[];
   increase_restarts_waits: { value?: boolean; page?: number; quote?: string; status?: string };
+  checklist: ChecklistStep[];
+  scores: { current: ScoreRow | null; considered: ScoreRow | null; note: string | null };
+  basket: BasketRow[];
   not_shown: string[];
   insurer_links: string[];
 };

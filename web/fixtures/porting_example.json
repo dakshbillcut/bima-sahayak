@@ -11,14 +11,26 @@
    "not_earlier_than_days": 60,
    "from": "policy renewal date"
   },
-  "page": 18,
-  "quote": "other insurers by applying to such Insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date. If such person is presently covered a",
-  "from_policy": "data/policy_specs/wordings/aditya_birla_health__healthinsurance-assets-pdf-active-one-MAX-product-__73ff738922e11968.json"
+  "page": 25,
+  "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por",
+  "from_policy": "data/policy_specs/wordings/care_health__cms-public-uploads-download-center-care-heart-poli__c7129fd19a356f30.json"
  },
  "credits_transferable": {
   "status": "the current policy's clause does not list them"
  },
  "waiting_periods_on_new_policy": [
+  {
+   "kind": "ped",
+   "exclusion_code": "Excl01",
+   "new_policy_months": 36,
+   "served_months": 30,
+   "remaining_on_ported_sum_insured": 6,
+   "remaining_on_increase": null,
+   "clause": {
+    "page": 17,
+    "quote": "Pre-Existing Diseases: Code- Excl01 a. Expenses related to the treatment of a pre- existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+   }
+  },
   {
    "kind": "specific_disease",
    "exclusion_code": "Excl02",
@@ -27,23 +39,216 @@
    "remaining_on_ported_sum_insured": 0,
    "remaining_on_increase": null,
    "clause": {
-    "page": 10,
-    "quote": "listed Conditions, surgeries / treatments shall be excluded until the expiry of 24 months of continuous coverage"
+    "page": 17,
+    "quote": "listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+   }
+  },
+  {
+   "kind": "initial",
+   "exclusion_code": "Excl03",
+   "new_policy_months": 1,
+   "served_months": 1,
+   "remaining_on_ported_sum_insured": 0,
+   "remaining_on_increase": null,
+   "clause": {
+    "page": 18,
+    "quote": "within 30 days from the first policy commencement"
    }
   }
  ],
  "increase_restarts_waits": {
   "value": true,
-  "page": 10,
+  "page": 17,
   "quote": "enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase"
  },
+ "checklist": [
+  {
+   "when": "now",
+   "what": "Collect your current policy schedule, the last renewal notice and any claim papers; the new insurer will ask for them.",
+   "basis": "practical step",
+   "page": null,
+   "quote": null,
+   "status": "today"
+  },
+  {
+   "when": "now",
+   "what": "Your policy's clause does not list which credits transfer; ask the new insurer in writing which waiting periods it will credit.",
+   "basis": "practical step",
+   "page": null,
+   "quote": null,
+   "status": "today"
+  },
+  {
+   "when": "now",
+   "what": "If you raise the sum insured when you move, waiting periods start again on the increase, as the new policy's wording says.",
+   "basis": "from your policy's clause",
+   "page": 17,
+   "quote": "enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase",
+   "status": "today"
+  },
+  {
+   "when": "2026-11-01",
+   "what": "Earliest day to apply to the new insurer for porting.",
+   "basis": "from your policy's clause",
+   "page": 25,
+   "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por",
+   "status": "past"
+  },
+  {
+   "when": "2026-12-01",
+   "what": "Last day to apply to the new insurer for porting.",
+   "basis": "from your policy's clause",
+   "page": 25,
+   "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por",
+   "status": "upcoming"
+  },
+  {
+   "when": "2026-12-31",
+   "what": "Your current policy's renewal date. Do not let it lapse before the new policy is issued: ask both insurers how they handle the gap.",
+   "basis": "practical step",
+   "page": null,
+   "quote": null,
+   "status": "upcoming"
+  }
+ ],
+ "scores": {
+  "current": {
+   "clarity": 79.0,
+   "coverage": 72.0,
+   "coverage_reason": null,
+   "coverage_defaults_used": 3,
+   "defaults_note": "Computed with 3 assumed value(s) because the document does not state them."
+  },
+  "considered": {
+   "clarity": 76.8,
+   "coverage": 80.0,
+   "coverage_reason": null,
+   "coverage_defaults_used": 4,
+   "defaults_note": "Computed with 4 assumed value(s) because the document does not state them."
+  },
+  "note": "These scores describe the wording and the money paid on a standard set of claims. They are not a recommendation to buy or not buy a policy."
+ },
+ "basket": [
+  {
+   "key": "planned_private",
+   "claim": "Planned surgery, private room",
+   "bill": 332500.0,
+   "you_pay_current": 33250.0,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "room_upgrade",
+   "claim": "Same surgery, room one category above",
+   "bill": 352500.0,
+   "you_pay_current": 193875.0,
+   "you_pay_considered": 176250.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "icu_week",
+   "claim": "ICU, seven days",
+   "bill": 632500.0,
+   "you_pay_current": 182500.0,
+   "you_pay_considered": 132500.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "cataract_day_care",
+   "claim": "Cataract, day care",
+   "bill": 61251.0,
+   "you_pay_current": 6125.1,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "maternity",
+   "claim": "Maternity, normal delivery",
+   "bill": 121251.0,
+   "you_pay_current": 12125.1,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "ped_inside",
+   "claim": "Pre-existing condition, 24 months in",
+   "bill": 165000.0,
+   "you_pay_current": 165000.0,
+   "you_pay_considered": 165000.0,
+   "grounds_current": [
+    "Excl01: pre-existing condition, 24 of 36 months of the PED waiting period elapsed"
+   ],
+   "grounds_considered": [
+    "Excl01: pre-existing condition, 24 of 36 months of the PED waiting period elapsed"
+   ]
+  },
+  {
+   "key": "ped_outside",
+   "claim": "Pre-existing condition, 48 months in",
+   "bill": 165000.0,
+   "you_pay_current": 16500.0,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "near_si",
+   "claim": "High value, near the sum insured",
+   "bill": 630000.0,
+   "you_pay_current": 180000.0,
+   "you_pay_considered": 130000.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "above_si",
+   "claim": "High value, above the sum insured",
+   "bill": 977500.0,
+   "you_pay_current": 527500.0,
+   "you_pay_considered": 477500.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "accident",
+   "claim": "Accident, emergency admission",
+   "bill": 245000.0,
+   "you_pay_current": 24500.0,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "knee_implant",
+   "claim": "Knee replacement, implant-heavy",
+   "bill": 425000.0,
+   "you_pay_current": 42500.0,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  },
+  {
+   "key": "short_stay",
+   "claim": "Short admission, investigation-heavy",
+   "bill": 73749.0,
+   "you_pay_current": 7374.9,
+   "you_pay_considered": 0.0,
+   "grounds_current": [],
+   "grounds_considered": []
+  }
+ ],
  "not_shown": [
   "a recommendation",
   "a ranking",
   "prices or commissions"
  ],
  "insurer_links": [
-  "https://www.adityabirlacapital.com/healthinsurance/assets/pdf/active-one/MAX/product-information/policy-document.pdf",
-  "https://www.adityabirlacapital.com/healthinsurance/assets/pdf/active-one/NXT/product-information/policy-document.pdf"
+  "https://cms.careinsurance.com/cms/public/uploads/download_center/care-heart---policy-terms-and-conditions-(effective-from-03-september-2025).pdf?rv=0.28790100 1789632827",
+  "https://cms.careinsurance.com/cms/public/uploads/download_center/care-plus----policy-terms-and-conditions-(effective-from-29-september-2024-).pdf?rv=0.28783800 1789632827"
  ]
 }

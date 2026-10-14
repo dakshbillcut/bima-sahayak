@@ -8,7 +8,10 @@
      "today": "2026-11-15"}          # today optional
 
 Returns what the person keeps and loses on the target policy, the dates
-between which they must apply, and every clause it rests on.
+between which they must apply, a dated checklist, both policies' V1 scores
+with the out-of-pocket amount on each standard basket claim side by side
+(``results/v1_scores.json``, Track A, ``docs/SCORES.md``), and every clause it
+rests on.
 ``POST /api/porting/policies`` lists the policies that can be compared.
 
 What this endpoint will not do, by design (BUILD_PLAN W4): name a "best"
@@ -22,6 +25,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
+from ..porting.checklist import checklist
 from ..porting.credit import porting_window, waiting_credit
 from ..schemas.policy_spec import PolicySpec
 
@@ -29,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SPECS = ROOT / "data" / "policy_specs"
 TERMS = SPECS / "portability_terms.json"
 LEDGER = ROOT / "results" / "v1_step1_parse.json"
+SCORES = ROOT / "results" / "v1_scores.json"
 DISCLAIMER = ("This compares wording and coverage. It does not recommend a policy to buy.")
 
 #: Parsed specs that are not in-patient indemnity products
@@ -51,6 +56,44 @@ def _ledger() -> dict:
             if d.get("status") == "parsed"}
 
 
+@lru_cache(maxsize=1)
+def _scores() -> dict:
+    """V1 scores by spec path. A spec file ends ``__<doc_id>.json``, and V1's
+    ``doc_id`` is the first 16 hex characters of the document's sha256."""
+    if not SCORES.exists():
+        return {}
+    data = json.loads(SCORES.read_text(encoding="utf-8"))
+    by_id = {p["doc_id"]: p for p in data["policies"]}
+    out = {path: by_id[d["sha256"][:16]] for path, d in _ledger().items()
+           if d.get("sha256", "")[:16] in by_id}
+    out["_on_screen"] = data.get("on_screen")
+    return out
+
+
+def _score_row(path: str) -> dict | None:
+    p = _scores().get(path)
+    if not p:
+        return None
+    cov = p["coverage"]
+    n = cov.get("n_defaults") or 0
+    return {"clarity": p["clarity"]["score"], "coverage": cov["score"],
+            "coverage_reason": cov.get("reason") or None,
+            "coverage_defaults_used": n,
+            "defaults_note": (f"Computed with {n} assumed value(s) because the document "
+                              "does not state them.") if cov["score"] is not None and n else None}
+
+
+def _basket(current: str, target: str) -> list[dict]:
+    a, b = _scores().get(current), _scores().get(target)
+    if not a or not b:
+        return []
+    other = {c["key"]: c for c in b["coverage"]["claims"]}
+    return [{"key": c["key"], "claim": c["name"], "bill": c["bill"],
+             "you_pay_current": c["you_pay"], "you_pay_considered": other[c["key"]]["you_pay"],
+             "grounds_current": c["grounds"], "grounds_considered": other[c["key"]]["grounds"]}
+            for c in a["coverage"]["claims"] if c["key"] in other]
+
+
 def _spec(path: str) -> PolicySpec:
     if not path or path not in _ledger():
         raise KeyError(f"unknown policy {path!r}; list them with /api/porting/policies")
@@ -65,9 +108,10 @@ def policies(_: dict) -> tuple[int, dict]:
         t = _terms().get(path, {})
         rows.append({"spec": path, "insurer": d["insurer"], "uin": d.get("uin"),
                      "document": d["file"], "source_url": d.get("url"),
-                     "portability_clause_found": bool(t.get("found"))})
+                     "portability_clause_found": bool(t.get("found")),
+                     "scores": _score_row(path)})
     return 200, {"policies": rows, "order": "by insurer, then document (no ranking)",
-                 "disclaimer": DISCLAIMER}
+                 "disclaimer": DISCLAIMER, "scores_note": _scores().get("_on_screen")}
 
 
 def porting(payload: dict) -> tuple[int, dict]:
@@ -86,7 +130,7 @@ def porting(payload: dict) -> tuple[int, dict]:
 
     cur_terms, tgt_terms = _terms().get(current, {}), _terms().get(target, {})
     window_src = cur_terms.get("window") or tgt_terms.get("window")
-    window = None
+    window = win = None
     if window_src:
         w = window_src["value"]
         win = porting_window(renewal, at_least_days=w["at_least_days"],
@@ -116,6 +160,12 @@ def porting(payload: dict) -> tuple[int, dict]:
              "clause": evidence.get(w.exclusion_code)} for w in waits],
         "increase_restarts_waits": enhanced or {
             "status": "the new policy's wording does not say; ask the insurer"},
+        "checklist": checklist(win, today=today, window_clause=window_src,
+                               credits_clause=cur_terms.get("credits"),
+                               enhanced_clause=enhanced),
+        "scores": {"current": _score_row(current), "considered": _score_row(target),
+                   "note": _scores().get("_on_screen")},
+        "basket": _basket(current, target),
         "not_shown": ["a recommendation", "a ranking", "prices or commissions"],
         "insurer_links": [d for d in (_ledger()[current].get("url"), _ledger()[target].get("url")) if d],
     }

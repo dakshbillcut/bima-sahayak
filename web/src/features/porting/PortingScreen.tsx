@@ -11,7 +11,20 @@
  * came from; links go only to insurers' own sites.
  */
 import { useEffect, useState } from "react";
-import { compare, listPolicies, type PolicyRow, type PortingResult } from "./api";
+import { compare, listPolicies, type PolicyRow, type PortingResult, type ScoreRow } from "./api";
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+
+function ScoreCell({ s }: { s: ScoreRow | null }) {
+  if (!s) return <td>not scored</td>;
+  return (
+    <td>
+      clarity <b>{s.clarity ?? "—"}</b>; coverage{" "}
+      {s.coverage === null ? <i>{s.coverage_reason ?? "not available"}</i> : <b>{s.coverage}</b>}
+      {s.defaults_note && <div className="note">{s.defaults_note}</div>}
+    </td>
+  );
+}
 
 const label = (p: PolicyRow) =>
   `${p.insurer.replaceAll("_", " ")} — ${p.document.replace(/\.pdf$/i, "").slice(0, 60)}`;
@@ -31,7 +44,10 @@ export function PortingScreen() {
     listPolicies()
       .then((r) => {
         setPolicies(r.policies);
-        const withClause = r.policies.filter((p) => p.portability_clause_found);
+        // Default to two policies that state a portability window and have a
+        // coverage score, so the first view shows every section filled.
+        const full = r.policies.filter((p) => p.portability_clause_found && p.scores?.coverage != null);
+        const withClause = full.length >= 2 ? full : r.policies.filter((p) => p.portability_clause_found);
         setCurrent(withClause[0]?.spec ?? "");
         setTarget(withClause[1]?.spec ?? "");
       })
@@ -103,6 +119,41 @@ export function PortingScreen() {
               </>
             ) : (
               <p>{w.status}. {w.advice}.</p>
+            )}
+          </section>
+
+          <section className="card">
+            <h3>Checklist</h3>
+            <ol>
+              {result.checklist.map((s, i) => (
+                <li key={i} className={s.status === "past" ? "note" : undefined}>
+                  <b>{s.when === "now" ? "Now" : s.when}</b> — {s.what}{" "}
+                  <span className="note">({s.basis}{s.page ? `, p. ${s.page}` : ""})</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="card">
+            <h3>The two policies on the standard claims</h3>
+            {result.scores.note && <p className="note">{result.scores.note}</p>}
+            <div className="scroll">
+              <table>
+                <thead><tr><th></th><th>Policy you hold</th><th>Policy you are considering</th></tr></thead>
+                <tbody>
+                  <tr><td>Scores</td><ScoreCell s={result.scores.current} /><ScoreCell s={result.scores.considered} /></tr>
+                  {result.basket.map((c) => (
+                    <tr key={c.key}>
+                      <td>{c.claim} <span className="note">(bill {inr(c.bill)})</span></td>
+                      <td className="r">you pay {inr(c.you_pay_current)}</td>
+                      <td className="r">you pay {inr(c.you_pay_considered)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {result.basket.length === 0 && (
+              <p className="note">Out-of-pocket amounts need a coverage score for both policies.</p>
             )}
           </section>
 
