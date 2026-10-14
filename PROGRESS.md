@@ -123,8 +123,8 @@ and BM25 all verify and run on CPU.
 
 | | |
 |---|---|
-| Current task | **B5: R2 and R3** (background GPU jobs), then B6 (W1 scorecard) |
-| Done | B1, B2 (budget ledger), B3 (T1 docs), offline demo models, bug 21, **B4 (V1 step 1)** |
+| Current task | Collecting **R3 / R2** (GPU) and **R5** (API) after the 01:43 interruption; then B12 |
+| Done | B1–B4, **W1** (scorecard with insurer disclosures), **W4** (porting), **R4**, **R7**, **R8**, **W5 research**; R5 mostly |
 | Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
 | Last green Track B merge on `main` | see `git log`: "REPORT_FOR_REVIEW (Track B report 1)…" (606 passed, 8 skipped; 21/21 reverts) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 1, with five questions for the owner |
@@ -236,6 +236,16 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
   `docs/PAPER_FACTS.md` (+ `docs/prompts/`), `reports/HEADLINE_NUMBERS.md`,
   `results/figures/`, `results/failure_examples.md`,
   `results/corpus_counts.json`; `docs/PERMISSIONS.md` row 10 corrected.
+- **B4 / V1 step 1** (`9ca2455`): 133 health specs parsed and executable.
+- **W1** insurer scorecard: awards part, then insurers' own NL-37/NL-39 and
+  the Ombudsman's H3 statement, every used total re-checked in tests
+  (`reports/W1_scorecard.md`). Care and Star NL figures held back (owner).
+- **W4** porting advisor (`reports/W4_porting.md`).
+- **R4** (0 of 56 uncertain CIS are health), **R8** (13 links, Phase 6 stays
+  descriptive), **W5 research** (deposit framing 2.8×), **R7** synthetic bill
+  reading (`reports/R7_synthetic_bill_reading.md`).
+- **Runners keep what they paid for** (`d0f88c8`): A1 writes per-claim rows
+  per cell; R3 checkpoints and resumes exactly.
 
 ### Findings (each is in the relevant document)
 
@@ -256,6 +266,16 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 9. Engine never reads `exclusions`; synthetic claims never exercise ICU.
 10. The corpus carries names, addresses, phone and policy numbers; no
     redaction exists.
+11. **01:43 interruption** (machine sleep or session end) killed R3 at 58/60
+    and R5 mid-run with no traceback; R5's $7.83 of direct/CoT/structured
+    calls survive only as console rates (per-claim rows were never written —
+    bug 15's cause, now fixed).
+12. **R5:** v0 "direct" re-run reproduces Phase 5 exactly (2.0%), so the
+    51–60% of paraphrases v1–v4 is wording, not drift; their cost implies
+    ~500 output tokens per answer against ~9 for v0. PAL v1–v3 82–85%.
+13. **W1:** in the insurers' own returns, FY2024-25 health claims repudiated
+    run 1.6%–7.4% of claims settled or repudiated; two public insurers print
+    large separate "closed" rows; nothing is ranked.
 
 ### Disagreements between the plan and the repository
 
@@ -276,17 +296,17 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 
 ### Next
 
-1. **B4: V1 step 1** — parse the health wordings (on disk: 214 PDFs, 205
-   distinct, 3 of them life contracts) into PolicySpecs; announce counts
-   (parsed / executable / failed with reasons) with a commit hash.
-2. B5: R2 (recent life awards into Phase 7) and R3 (larger exchangeability
-   model) as background GPU jobs, with `RUNNING:` lines.
-3. B6: W1 insurer scorecard; B7: R5 (budget) and R4; B8: R8 and the W5
-   research add-on; B9: W4; B10: R7; B11: R6 after the demo; B12 final.
+1. R5: PAL v4 re-run and two 10-claim inspections (queued after guided
+   completion), then `reports/R5_prompt_sensitivity.md`.
+2. R3 report when it finishes; R2 analysis and report after it.
+3. W4: add V1 scores when Track A's `slice/V1-scores` lands.
+4. B11 R6 only after the owner says the demo is done.
+5. B12: final HEADLINE_NUMBERS, PAPER_FACTS, Track B report.
 
 ### RUNNING jobs
 
-- `RUNNING:` **R3** exchangeability on Qwen2.5-3B (GPU), started 14 Oct 01:01 IST, expected end **14 Oct 02:43 IST** (revised: ~1.7 min per sequence on the 3B model).
-- `RUNNING:` **R2** life ladder, 24 runs (GPU), starts after R3, expected end **14 Oct 05:23 IST** (revised).
+- `RUNNING:` **R3** exchangeability on Qwen2.5-3B (GPU), restarted 14 Oct 13:28 IST after the 01:43 interruption, expected end **14 Oct ~14:10 IST**.
+- `RUNNING:` **R2** life ladder, 24 runs (GPU), starts after R3, expected end **14 Oct ~16:50 IST**.
+- `RUNNING:` **R5** API jobs (no GPU): guided completion, then PAL v4 and two inspections, expected end **14 Oct ~14:30 IST**.
 
-Track A: please take no laptop latency or memory measurements until these lines are removed.
+Track A: please take no laptop latency or memory measurements until the GPU lines are removed.
