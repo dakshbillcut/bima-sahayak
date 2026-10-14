@@ -21,8 +21,9 @@ Last updated: 14 October 2026, after R3, R5, W1 disclosures and V1 steps 2–4.
 > **Read first.** (1) The A3 health test set overlaps train: 212 of 353 test
 > examples have premises that are in train. The A3 rows give both the reported
 > figure (now **superseded**) and the clean-subset figure (**current**).
-> (2) The B4 gate rows measure flag-and-replace with the engine's answer, which
-> is the answer key; quote them with that sentence. (3) All LLM experiments use
+> (2) B4 is reported as gate **detection** (B4-1, B4-2); the +38/+42 points
+> are an oracle-repair upper bound (B4-u), because flagged drafts were
+> replaced with the engine's answer, which is the answer key. (3) All LLM experiments use
 > one nested seed-11 claim sequence with no held-out tuning set.
 > The Phase 2 B2/A3/B1 tables, lost from `results/paper_tables.json` (bug 21),
 > were regenerated on 14 Oct into `results/phase2_tables.json` and merged back;
@@ -157,8 +158,10 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
-| B4-1 | Deterministic gate: Δ exact **+42.0** (Google drafts), **+38.0** (Anthropic). **Flagged drafts are replaced by the engine's answer, which is the answer key**: this measures how often the gate flags wrong drafts (never right ones) | 100 claims, paired | [+32, +52]; [+28, +48] (seed 0; `reports/05` used seed 11: [+29, +47]) | current, quote with the caveat | `runs/b4_scaled/results.json`; `reports/05` §4 | `python scripts/run_b4_scaled.py --claims 100 --providers anthropic,google --workers 8 --budget 4.5` (seed 11, $3.38) |
-| B4-2 | Deterministic gate false alarms **0%** (0 of 200 checks) | 200 | [0%, 1.9%] Wilson (computed here) | current | same | same |
+| B4-1 | **Gate detection (the B4 result).** The deterministic gate flags **38 / 53** wrong Claude drafts (**71.7%**) and **42 / 48** wrong Gemini drafts (**87.5%**) | 100 claims per generator | [58.4, 82.0]; [75.3, 94.1] Wilson | current | `results/b4_gate_detection.json` (from `runs/b4_scaled/results.json`) | `python scripts/b4_gate_detection.py` (no API) |
+| B4-2 | **Gate false flags:** **0 / 47** right Claude drafts, **0 / 52** right Gemini drafts (0 / 99 together) | 47; 52 | [0, 7.6]; [0, 6.9] Wilson | current | same | same |
+| B4-2b | Other checkers, detection / false flags (Claude drafts; Gemini drafts): chain-of-verification 86.8% / 25.5%; 81.3% / 36.5%. Self-consistency 41.5% / 27.7%; 60.4% / 51.9%. Line-item gate 79.2% / 97.9%; 100% / 100% (flags almost everything) | 100 per generator | in the source file | current | same | same |
+| B4-u | **Oracle-repair upper bound:** Δ exact **+38.0** (Claude), **+42.0** (Gemini) when every flagged draft is replaced by the engine's answer, **which is the answer key**. Not a repair available without the engine; quote only as an upper bound | 100, paired | [+28, +48]; [+32, +52] (seed 0; `reports/05` used seed 11) | current, **upper bound only** | `runs/b4_scaled/results.json`; `reports/05` §4 | `python scripts/run_b4_scaled.py --claims 100 --providers anthropic,google --workers 8 --budget 4.5` (seed 11, $3.38) |
 | B4-3 | Claude-Haiku judge: Δ **0.0**; flagged **0 / 100** own-family, **1 / 100** other; miss rate **100%** [93, 100] and **98%** [89, 100] | 100 | as stated | current | same | same |
 | B4-4 | Gemini judge: Δ **−27.0** (Anthropic drafts), **−29.0** (Google) | 100 | [−36, −18]; [−38, −20] | current ("adjusted p < 0.0001" in `reports/05` has no artefact) | same | same |
 | B4-c | Calls: **1,600 made, 1,500 counted** (100 Claude-judge calls on Google drafts never merged into the counter); their cost is not recorded | — | — | current | `docs/PAPER_FACTS.md` item 7 | — |

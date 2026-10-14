@@ -16,11 +16,13 @@ are listed first, with full detail in the items below.
    casing. On the 141 clean examples, fine-tuned encoders still beat Gemini
    prompting, but **none beats Claude Haiku prompting** with an interval
    clear of zero. `results/a3_leakage_audit.json`.
-2. **The gate's improvement in B4 is partly by construction** (Q2). When the
-   gate flags a draft, the draft is replaced by the engine's answer, which is
-   also the ground truth. The +38/+42 points measure how often the gate flags
-   wrong drafts (and never right ones), not a repair a real system could make
-   without the engine.
+2. **B4 is reported as detection** (owner's decision, 14 Oct; Q2). The
+   deterministic gate flags **38 of 53** wrong Claude drafts (71.7%
+   [58.4, 82.0]) and **42 of 48** wrong Gemini drafts (87.5% [75.3, 94.1]),
+   and **0 of 99** right drafts (`results/b4_gate_detection.json`). The
+   +38/+42 points are an **oracle-repair upper bound**: a flagged draft was
+   replaced by the engine's answer, which is also the ground truth, so they
+   are not a repair a real system could make without the engine.
 3. **Every LLM experiment ran on one nested sequence of synthetic claims**
    (item 5): A1's 12 ⊂ B4's 26 ⊂ B4's 100 ⊂ A1's 150 ⊂ the gate study's 200,
    all from seed 11, with no held-out tuning set.
@@ -533,9 +535,9 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
    of that distribution.
 2. **No held-out development set for the LLM experiments.** The claims used
    to debug prompts and token limits are inside every later test set.
-3. **The gate's B4 benefit is measured against the engine it falls back to.**
-   It shows a checker that never flags a correct answer can replace wrong ones;
-   it does not show a repair available without the engine.
+3. **B4's +38/+42 is an oracle-repair upper bound**, measured against the
+   engine the gate falls back to. The result is detection: 71.7% and 87.5% of
+   wrong drafts flagged, 0 of 99 right drafts flagged.
 4. **A3 health is compromised by a duplicated document**; the clean subset is
    141 examples from 2 documents. A re-split and retraining would settle it.
 5. **Labels are regex-derived.** Outcomes, grounds and therefore every A3, B1
@@ -619,8 +621,21 @@ resamples, seed 0; correct = within ₹1):
 `reports/05`'s intervals ([+29, +47], [+32, +52]) used seed 11; the repo's own
 `paired_bootstrap_diff` at seed 0 reproduces the figures above exactly.
 **Caveat:** when the gate flags a draft, the runner substitutes the engine's
-answer (`scripts/run_b4_scaled.py` L232–233), which is the ground truth. The
-effect is the share of drafts the gate correctly flags times "fixed for free".
+answer (`scripts/run_b4_scaled.py` L232–233), which is the ground truth. These
+Δ figures are therefore an **oracle-repair upper bound**. What the paper
+reports is detection, with Wilson intervals, by checker (Claude drafts;
+Gemini drafts):
+
+| Checker | Detects wrong drafts | Flags right drafts |
+|---|---|---|
+| Deterministic gate | 38/53 (71.7%); 42/48 (87.5%) | 0/47; 0/52 |
+| Chain-of-verification | 46/53 (86.8%); 39/48 (81.3%) | 12/47 (25.5%); 19/52 (36.5%) |
+| Self-consistency | 22/53 (41.5%); 29/48 (60.4%) | 13/47 (27.7%); 27/52 (51.9%) |
+| Judge, same family | 0/53; 16/48 (33.3%) | 0/47; 30/52 (57.7%) |
+| Judge, other family | 17/53 (32.1%); 1/48 (2.1%) | 28/47 (59.6%); 0/52 |
+| Line-item gate | 42/53 (79.2%); 48/48 | 46/47 (97.9%); 52/52 |
+
+Source: `results/b4_gate_detection.json` (`python scripts/b4_gate_detection.py`, no API).
 
 **Q3. A3 ContractNLI: which encoders, and absolute scores with intervals?**
 The "helps 4 of 4 encoders, adjusted p = 0.0062, n = 415" result is from the
