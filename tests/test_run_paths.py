@@ -64,7 +64,9 @@ def test_the_naming_rule_in_the_runner_matches_this_one():
 def test_both_phase5_runs_are_on_disk_under_distinct_names():
     """The recovery itself, pinned: the variation study's data survives and
     the main run's console log was preserved beside it."""
-    out = ROOT / "runs" / "a1_scaled"
+    # runs/ is gitignored; Phase 5's live in the checkout BIMA_DATA_ROOT names.
+    import os
+    out = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "runs" / "a1_scaled"
     if not out.exists():
         import pytest
         pytest.skip("Phase 5 outputs not present in this checkout")

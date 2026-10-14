@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -32,11 +33,11 @@ from bima.eval.stats import cluster_bootstrap, paired_bootstrap_diff  # noqa: E4
 from bima.models.llm import LlmClient, remaining_credit, resolve_provider_models  # noqa: E402
 from bima.runprov import merge_json  # noqa: E402
 
-ROOT = ROOT
-
-AWARDS = ROOT / "data" / "processed" / "awards.jsonl"
-RECENT = ROOT / "data" / "processed" / "awards_recent.jsonl"
-A3_TEST = ROOT / "data" / "processed" / "a3_entailment" / "test.jsonl"
+#: data/processed is gitignored; BIMA_DATA_ROOT points at the checkout with it.
+DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed"
+AWARDS = DATA / "awards.jsonl"
+RECENT = DATA / "awards_recent.jsonl"
+A3_TEST = DATA / "a3_entailment" / "test.jsonl"
 OUT = ROOT / "results" / "contamination.json"
 SEED = 20260924
 
