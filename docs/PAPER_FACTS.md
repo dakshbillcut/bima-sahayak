@@ -120,6 +120,17 @@ redundant); combined 15,307 distinct texts against 15,814 distinct ids
 8,577), so some duplicates differ only in spacing. Consequences
 for A3 and B2 are in item 3.
 
+**Deduplicated on 14 Oct (owner's decision), D4.** `scripts/dedupe_awards.py`
+keeps one record per whitespace- and case-normalised `full_text`:
+**15,305 distinct awards** (6,767 + 8,538; health 3,254, life 11,441, other
+610), down from 18,444 rows. 3,139 rows were dropped: 2,629 repeated rows and
+510 copies under another id, every such group sharing one case number. The
+originals are kept as `*.with_duplicates.jsonl`, and each dropped id is mapped
+to the id kept (`data/processed/award_duplicates.jsonl`;
+`results/award_dedup.json`). The 15,305 differs from the 15,307 above because
+case is also normalised here. Everything built after 14 Oct reads the
+deduplicated corpus; earlier results keep their old n and say so.
+
 ### 3. Splits per experiment, and whether any test split was used for tuning
 
 | Experiment | Unit | Split | How | Test used for tuning? |
@@ -259,11 +270,24 @@ awards with at least one hit (over-matching for the broad patterns):
 | medical terms (cancer, HIV, psychiatric, pregnancy…) | 1,351 | 796 |
 
 e-Jagriti records carry the complainant name (1,242/1,242) and advocate names
-(1,097). **No redaction code exists**; `scripts/build_award_db.py` keeps
-`full_text` in what it calls the release artefact. The shipped BM25 index
-excludes names, policy numbers and text (`scripts/build_demo_models.py`). A
-redaction pass (names, addresses, PIN, phone, email, policy and Aadhaar-like
-numbers) is required before any release, per decision D7.
+(1,097). The shipped BM25 index excludes names, policy numbers and text
+(`scripts/build_demo_models.py`).
+
+**Redaction pass (14 Oct, owner's decision): `bima.privacy.redact`.** It uses
+deterministic rules, no model. It replaces names, addresses, policy, claim,
+account, AWB and vehicle numbers, phones, emails, PAN and Aadhaar with tags,
+and keeps the presiding Ombudsman, insurers, dates and amounts. On 50 fresh
+awards it was never tuned on (seed 7272, first 6,000 characters, labelled by
+five Claude agents who never saw the redactor, **not by a human**), it scores:
+
+* span recall **0.835** [0.798, 0.866] over 466 labelled occurrences: names
+  0.858, IDs 0.814, addresses 0.754, phones 10/10;
+* character precision 0.790.
+
+v1, scored frozen on the first 50, had span recall 0.697. About one mention in
+six still leaks, so any release of award text needs human review on top.
+Every award text shown in the app must pass `redact_award`
+(`reports/redaction_eval.md`).
 
 ## Models and compute
 
