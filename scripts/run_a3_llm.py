@@ -68,6 +68,8 @@ def main() -> None:
     ap.add_argument("--providers", default="anthropic,google")
     ap.add_argument("--data-dir", type=Path, default=DATA,
                     help="split directory (default: the locked Phase 1 split)")
+    ap.add_argument("--only", default=None,
+                    help="run one arm kind only: 'zero_shot' or '<N>_shot'")
     ap.add_argument("--out-dir", type=Path, default=OUT,
                     help="results directory; refuses to overwrite an existing results.json")
     args = ap.parse_args()
@@ -94,10 +96,14 @@ def main() -> None:
     print(f"few-shot block: {args.shots} examples, {len(shots):,} chars\n")
 
     results: list[LlmEntailmentResult] = []
-    per_arm_budget = args.budget / max(len(targets) * 2, 1)
+    kinds = [("zero_shot", ""), (f"{args.shots}_shot", shots)]
+    if args.only:
+        kinds = [k for k in kinds if k[0] == args.only]
+    per_arm_budget = args.budget / max(len(targets) * len(kinds), 1)
+    incomplete = []
 
     for provider, model_id in targets.items():
-        for arm, shot_block in (("zero_shot", ""), (f"{args.shots}_shot", shots)):
+        for arm, shot_block in kinds:
             with LlmClient(model=model_id) as client:
                 result = run(client, test_rows, shots=shot_block,
                              arm=f"{arm}@{provider}", budget_usd=per_arm_budget)
@@ -105,6 +111,13 @@ def main() -> None:
             print(f"  {result.arm:<22} macro-F1 {result.macro_f1:.3f}  "
                   f"acc {result.accuracy:.3f}  unparsed {result.unparsed_rate:.0%}  "
                   f"${result.cost_usd:.4f}  n={result.n}")
+            if result.n < len(test_rows):
+                # The per-arm budget stopped it: a score on part of the test
+                # set is not a result (A3 v2, 14 Oct: 3-shot Claude stopped at
+                # 165 of 351 and printed a macro-F1).
+                incomplete.append(result.arm)
+                print(f"  WARNING {result.arm}: {result.n} of {len(test_rows)} examples; "
+                      f"per-arm budget ${per_arm_budget:.2f} reached. NOT a result.")
 
     print(f"\n{'=' * 96}")
     print("  A3 — CLAUSE-DENIAL ENTAILMENT, fine-tuned against prompted")

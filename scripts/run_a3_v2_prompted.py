@@ -6,6 +6,7 @@ Charged to the ledger's ``reserve`` with the owner's approval (14 Oct 2026:
 (``scripts/run_a3_llm.py --shots 3``); only the split directory differs.
 
     python scripts/run_a3_v2_prompted.py
+    python scripts/run_a3_v2_prompted.py --rerun-claude-3shot   # complete the cut-short arm
 """
 from __future__ import annotations
 
@@ -27,8 +28,14 @@ APPROVAL = "owner, 14 Oct 2026 chat: 'Re-run prompted arms (~$1.30)' for the A3 
 def main() -> None:
     os.environ["BIMA_LEDGER_PURPOSE"] = "A3 v2 prompted arms"
     llm.LlmClient = ledgered_client("reserve", track="B", approval=APPROVAL)
-    sys.argv = ["run_a3_llm.py", "--shots", "3", "--budget", "1.6",
-                "--data-dir", str(DATA), "--out-dir", str(ROOT / "runs" / "a3_v2_llm")]
+    if "--rerun-claude-3shot" in sys.argv:
+        # The first run's per-arm cap ($0.40) stopped 3-shot Claude at 165 of 351.
+        sys.argv = ["run_a3_llm.py", "--shots", "3", "--only", "3_shot", "--providers",
+                    "anthropic", "--budget", "1.2", "--data-dir", str(DATA),
+                    "--out-dir", str(ROOT / "runs" / "a3_v2_llm_claude_3shot")]
+    else:
+        sys.argv = ["run_a3_llm.py", "--shots", "3", "--budget", "1.6",
+                    "--data-dir", str(DATA), "--out-dir", str(ROOT / "runs" / "a3_v2_llm")]
     runpy.run_path(str(ROOT / "scripts" / "run_a3_llm.py"), run_name="__main__")
 
 
