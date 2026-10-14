@@ -123,8 +123,8 @@ and BM25 all verify and run on CPU.
 
 | | |
 |---|---|
-| Current task | Collecting **R3 / R2** (GPU) and **R5** (API) after the 01:43 interruption; then B12 |
-| Done | B1–B4, **W1** (scorecard with insurer disclosures), **W4** (porting), **R4**, **R7**, **R8**, **W5 research**; R5 mostly |
+| Current task | **R2** (GPU, running); then B12 (final numbers, facts, report) |
+| Done | B1–B4, **W1**, **W4** (with V1 scores and checklist), **R3**, **R4**, **R5**, **R7**, **R8**, **W5 research** |
 | Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
 | Last green Track B merge on `main` | see `git log`: "REPORT_FOR_REVIEW (Track B report 1)…" (606 passed, 8 skipped; 21/21 reverts) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 1, with five questions for the owner |
@@ -273,6 +273,13 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 12. **R5:** v0 "direct" re-run reproduces Phase 5 exactly (2.0%), so the
     51–60% of paraphrases v1–v4 is wording, not drift; their cost implies
     ~500 output tokens per answer against ~9 for v0. PAL v1–v3 82–85%.
+14. **R3:** on Qwen2.5-3B the canonical-order excess is significant
+    (t = +2.65, p = 0.0105), reversing the 0.5B null; survives dropping
+    duplicated-award sequences (p = 0.025, post-hoc). `reports/R3_exchangeability_3B.md`.
+15. **R5:** PAL 82.0–86.0% on all five wordings; "direct" paraphrases make
+    Claude reason despite "digits only" (10/10 inspected); guided completion
+    n = 200 gap −0.0051 [−0.0084, −0.0018]. R5 spent $12.96 of $14, no
+    reserve. `reports/R5_prompt_sensitivity.md`.
 13. **W1:** in the insurers' own returns, FY2024-25 health claims repudiated
     run 1.6%–7.4% of claims settled or repudiated; two public insurers print
     large separate "closed" rows; nothing is ranked.
@@ -296,17 +303,12 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 
 ### Next
 
-1. R5: PAL v4 re-run and two 10-claim inspections (queued after guided
-   completion), then `reports/R5_prompt_sensitivity.md`.
-2. R3 report when it finishes; R2 analysis and report after it.
-3. W4: add V1 scores when Track A's `slice/V1-scores` lands.
-4. B11 R6 only after the owner says the demo is done.
-5. B12: final HEADLINE_NUMBERS, PAPER_FACTS, Track B report.
+1. R2 analysis and report when its 24 runs finish.
+2. B11 R6 only after the owner says the demo is done.
+3. B12: final PAPER_FACTS, Track B report 2, summary artifact.
 
 ### RUNNING jobs
 
-- `RUNNING:` **R3** exchangeability on Qwen2.5-3B (GPU), restarted 14 Oct 13:28 IST after the 01:43 interruption, expected end **14 Oct ~14:10 IST**.
-- `RUNNING:` **R2** life ladder, 24 runs (GPU), starts after R3, expected end **14 Oct ~16:50 IST**.
-- `RUNNING:` **R5** API jobs (no GPU): guided completion, then PAL v4 and two inspections, expected end **14 Oct ~14:30 IST**.
+- `RUNNING:` **R2** life ladder, 24 runs (GPU), started 14 Oct 14:07 IST, expected end **14 Oct ~16:30 IST**.
 
-Track A: please take no laptop latency or memory measurements until the GPU lines are removed.
+Track A: please take no laptop latency or memory measurements until this line is removed.
