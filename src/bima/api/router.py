@@ -21,6 +21,7 @@ from .adjudication import run as run_adjudication
 from .estimate import estimate as run_estimate
 from .estimate import search
 from .models import PROVIDER
+from .preauth import build_pack
 from .settings import SETTINGS
 from .voice import LANGUAGES, transcribe
 
@@ -107,6 +108,11 @@ def estimate_before_admission(payload: dict) -> tuple[int, dict]:
     return 200, run_estimate(payload)
 
 
+def preauth(payload: dict) -> tuple[int, dict]:
+    """W2: the pre-authorisation pack for a planned admission."""
+    return 200, build_pack(payload)
+
+
 def voice(payload: dict) -> tuple[int, dict]:
     """Base64 audio in, transcript out. Degrades to a reason, never an error."""
     import base64
@@ -137,6 +143,7 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/precedents"): precedents,
     ("POST", "/api/procedures"): procedures_search,
     ("POST", "/api/estimate"): estimate_before_admission,
+    ("POST", "/api/preauth"): preauth,
     ("POST", "/api/voice"): voice,
 }
 

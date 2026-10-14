@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AdjudicateScreen } from "./features/adjudicate/AdjudicateScreen";
 import { EstimateScreen } from "./features/estimate/EstimateScreen";
+import { PreauthScreen } from "./features/preauth/PreauthScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
@@ -11,6 +12,7 @@ import { getHealth, type Health } from "./lib/api";
  */
 const SCREENS = [
   { id: "estimate", label: "Before admission", render: () => <EstimateScreen /> },
+  { id: "preauth", label: "Pre-authorisation pack", render: () => <PreauthScreen /> },
   { id: "claim", label: "After the bill", render: (offline: boolean) =>
       <AdjudicateScreen offline={offline} /> },
 ] as const;

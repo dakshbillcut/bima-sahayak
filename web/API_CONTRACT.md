@@ -162,6 +162,10 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 
 ---
 
+## `POST /api/preauth`
+
+---
+
 ## `POST /api/precedents`
 
 ---

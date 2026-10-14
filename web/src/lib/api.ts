@@ -209,3 +209,43 @@ export async function estimate(payload: {
   if (__USE_FIXTURES__) return fixture<Estimate>("estimate");
   return call<Estimate>("/api/estimate", payload);
 }
+
+// ---------------------------------------------------------------- W2 types
+
+export type PreauthField = {
+  section: string; label: string; value: string;
+  source: string; fill_at_hospital: boolean;
+};
+
+export type PreauthFlag = {
+  severity: "stop" | "warn" | "info";
+  title: string; detail: string; clause_id: string | null;
+};
+
+export type Preauth = {
+  source: {
+    form: string; circular: string; dated: string;
+    effective: string; retrieved: string; url: string;
+  };
+  fields: PreauthField[];
+  flags: PreauthFlag[];
+  checklist: { item: string; why: string }[];
+  expected: {
+    bill: number; policy_pays: number; you_pay: number; steps: Step[];
+    room_rate_per_day: number; eligible_room_per_day: number; days: number;
+    assumptions: string[]; disclaimer: string;
+  };
+  blank_count: number;
+  filled_count: number;
+};
+
+export async function buildPreauth(payload: {
+  policy: Record<string, unknown>;
+  patient: Record<string, unknown>;
+  admission: Record<string, unknown>;
+  procedure_cost: number;
+  procedure_name?: string;
+}): Promise<Preauth> {
+  if (__USE_FIXTURES__) return fixture<Preauth>("preauth");
+  return call<Preauth>("/api/preauth", payload);
+}
