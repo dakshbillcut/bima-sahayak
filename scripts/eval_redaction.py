@@ -16,7 +16,13 @@ Measures, over all 50 awards:
 * **leaked spans**: labelled spans under 80% redacted, counted by category
   (the text itself is never written out).
 
-    BIMA_DATA_ROOT=<checkout with data/processed> python scripts/eval_redaction.py
+Two sets: ``dev`` (seed 4114; v1 was scored on it frozen, then v2 was tuned on
+it) and ``test`` (seed 7272, a fresh 50 excluding the dev awards, labelled the
+same way after v2 was frozen). ``--commit`` scores the redactor as it was at a
+given commit, so every reported score can be regenerated.
+
+    BIMA_DATA_ROOT=<checkout with data/processed> python scripts/eval_redaction.py --set dev --commit cc6f355
+    BIMA_DATA_ROOT=<checkout with data/processed> python scripts/eval_redaction.py --set test
 """
 from __future__ import annotations
 
@@ -28,7 +34,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from bima.privacy.redact import find  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.scorecard.awards import wilson  # noqa: E402
 
@@ -61,11 +66,37 @@ def gold_spans(text: str, spans: list[dict]) -> list[tuple[int, int, str]]:
     return out
 
 
+def load_find(commit: str | None):
+    """The redactor's ``find``, as checked in at ``commit`` (default: working tree)."""
+    if not commit:
+        from bima.privacy.redact import find
+        return find, "working tree"
+    import importlib.util
+    import subprocess
+    import tempfile
+    src = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:src/bima/privacy/redact.py"],
+                         check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    path = Path(tempfile.mkdtemp()) / "redact_at_commit.py"
+    path.write_text(src, encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("redact_at_commit", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod.find, commit
+
+
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=["dev", "test"], default="dev")
+    ap.add_argument("--commit", default=None, help="score the redactor as at this commit")
+    args = ap.parse_args()
+    find, version = load_find(args.commit)
+    prefix = "" if args.set == "dev" else "test_"
     records, gold = [], {}
     for b in range(5):
-        records += json.loads((EVAL / f"batch{b}.json").read_text(encoding="utf-8"))
-        for g in json.loads((EVAL / f"gold{b}.json").read_text(encoding="utf-8")):
+        records += json.loads((EVAL / f"{prefix}batch{b}.json").read_text(encoding="utf-8"))
+        for g in json.loads((EVAL / f"{prefix}gold{b}.json").read_text(encoding="utf-8")):
             gold[g["award_id"]] = g["spans"]
     assert len(records) == 50 and len(gold) == 50, (len(records), len(gold))
 
@@ -91,7 +122,8 @@ def main() -> None:
 
     spans, caught = sum(by_cat.values()), sum(caught_cat.values())
     out = {
-        "sample": {"awards": 50, "seed": 4114, "chars_per_award": 6000,
+        "set": args.set, "redactor": version,
+        "sample": {"awards": 50, "seed": 4114 if args.set == "dev" else 7272, "chars_per_award": 6000,
                    "labelled_by": "five Claude agents, blind to the redactor; not a human"},
         "char_precision": round(tp / (tp + fp), 4), "char_precision_ci": _ci(tp, tp + fp),
         "char_recall": round(tp / (tp + fn), 4), "char_recall_ci": _ci(tp, tp + fn),
@@ -105,7 +137,8 @@ def main() -> None:
         "note": "character intervals treat characters as independent and are too narrow; "
                 "span counts are clustered within awards",
     }
-    write_json(ROOT / "results" / "redaction_eval.json", out, script=__file__)
+    name = f"redaction_eval_{args.set}_{(args.commit or 'worktree')[:7]}.json"
+    write_json(ROOT / "results" / name, out, script=__file__)
     print(json.dumps(out, indent=1))
 
 

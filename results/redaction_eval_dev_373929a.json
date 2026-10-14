@@ -1,0 +1,101 @@
+{
+  "set": "dev",
+  "redactor": "373929a",
+  "sample": {
+    "awards": 50,
+    "seed": 4114,
+    "chars_per_award": 6000,
+    "labelled_by": "five Claude agents, blind to the redactor; not a human"
+  },
+  "char_precision": 0.8162,
+  "char_precision_ci": [
+    0.8064,
+    0.8255
+  ],
+  "char_recall": 0.8418,
+  "char_recall_ci": [
+    0.8324,
+    0.8507
+  ],
+  "span_recall": 0.8349,
+  "span_recall_ci": [
+    0.7971,
+    0.8668
+  ],
+  "labelled_occurrences": 436,
+  "by_category": {
+    "ADDRESS": {
+      "occurrences": 63,
+      "caught": 42,
+      "recall": 0.6667,
+      "recall_ci": [
+        0.5437,
+        0.7705
+      ]
+    },
+    "ID": {
+      "occurrences": 102,
+      "caught": 95,
+      "recall": 0.9314,
+      "recall_ci": [
+        0.8651,
+        0.9664
+      ]
+    },
+    "NAME": {
+      "occurrences": 269,
+      "caught": 225,
+      "recall": 0.8364,
+      "recall_ci": [
+        0.7876,
+        0.8758
+      ]
+    },
+    "PHONE": {
+      "occurrences": 2,
+      "caught": 2,
+      "recall": 1.0,
+      "recall_ci": [
+        0.3424,
+        1.0
+      ]
+    }
+  },
+  "leaked_by_category": {
+    "ADDRESS": 21,
+    "ID": 7,
+    "NAME": 44,
+    "PHONE": 0
+  },
+  "labels_not_found_in_text": 0,
+  "note": "character intervals treat characters as independent and are too narrow; span counts are clustered within awards",
+  "_provenance": {
+    "script": "scripts\\eval_redaction.py",
+    "argv": [
+      "--set",
+      "dev",
+      "--commit",
+      "373929a"
+    ],
+    "git": {
+      "commit": "373929ae8080",
+      "dirty": true,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": null,
+    "utc": "2026-10-14T09:34:41+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
