@@ -13,7 +13,7 @@ Last updated: 14 October 2026, after T2.
 |---|---|---|---|---|---|---|---|
 | 1 | Vernacular voice input | **in progress** | T2 + V3 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
 | 2 | Read the policy | **in progress** — V1 step 1 done (`9ca2455`): 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; W3 upload path is Track A's | V1 step 1, W3 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
-| 3 | Read the bill | **not started** | R7 (synthetic only) | — | — | — | — |
+| 3 | Read the bill | **in progress** — R7 measured OCR on synthetic bills only: fully read 56/36/17 of 60 (clean/scan/poor), 56/55/49 with a post-hoc deskew; no upload path yet | R7 (synthetic only) | — | — | `reports/R7_synthetic_bill_reading.md` | — |
 | 4 | Predict deductions before admission | **not started** | V0 | — | — | — | — |
 | 5 | Faster cashless pre-authorisation | **not started** | W2 (pack, not NHCX) | — | — | — | — |
 | 6 | Fight denials: entailment, win chance, precedents | **in progress** | existing A3/B2/B1, surfaced in V2 | — | `test_api_models.py` | A3, B2, B1 in `reports/` | — |
@@ -23,9 +23,9 @@ Last updated: 14 October 2026, after T2.
 | 10 | ULIP / endowment mis-selling and true cost | **not started** | V4 + W5 | — | — | — | — |
 | 11 | Insurance Q&A copilot | **not started** | V3 | — | — | — | — |
 | 12 | Portfolio dashboard | **not started** | W3 | — | — | — | — |
-| 13 | Rebroking | **not started** | W4 (advisor, no sale) | — | — | — | — |
+| 13 | Rebroking | **built (workaround)**, awaiting route registration (NEEDS-A) — porting advisor: window, credits and remaining waits from each policy's own clause; no sale, no ranking | W4 (advisor, no sale) | — | `test_porting.py`, `test_api_porting.py` | `reports/W4_porting.md` | — |
 | 14 | Comparison from AA / ABHA data | **not started** | W3 (upload); AA and ABHA themselves out of scope | — | — | — | — |
-| 15 | Insurer scorecard | **not started** | W1 (published data) | — | — | — | — |
+| 15 | Insurer scorecard | **built (workaround)**, awaiting route registration (NEEDS-A) — Ombudsman awards plus insurers' own NL-37/NL-39 and the Ombudsman's H3 statement, every used total re-checked; alphabetical, no ranking; Care and Star NL figures held back for the owner | W1 (published data) | — | `test_scorecard_*.py`, `test_api_scorecard.py` | `reports/W1_scorecard.md` | — |
 | 16 | Problem clauses in policy wordings | **not started** | V1 | — | — | `reports/06_disputeproneness.md` (detectors exist) | — |
 | 17 | Score for every policy | **not started** | V1 | — | — | — | — |
 | 18 | Synthetic hospital bills | **built** | `bima.synth.bills` | `v0.1-demo` | `test_wording_and_synth.py` | — | — |
@@ -70,7 +70,7 @@ risk is to quality rather than to existence.
 | Account Aggregator data (inside #14) | Only a regulated Financial Information User may receive AA data. W3 takes uploads instead. |
 | ABHA / ABDM records (inside #14) | Needs ABDM registration, NHA approval and a security audit; hospital bills are not a standard ABDM record type. W3 takes uploads instead. |
 | Rebroking with a sale (inside #13) | Needs an IRDAI broker or agent licence. W4 advises and never sells. |
-| Insurer cashless speed and rejection reasons (inside #15) | Not published by IRDAI or by insurers (Lok Sabha reply, 24 July 2026). W1 shows what *is* published and labels the rest "not published". |
+| Insurer cashless speed and rejection reasons (inside #15) | Rejection reasons: not collected insurer-wise by IRDAI (Lok Sabha Unstarred Question 1146, 24 July 2026). Cashless speed: not found in the disclosures read, and no official statement either way. W1 shows what *is* published and states each gap's source. |
 | Lapse and mis-selling prediction with ML (inside #10) | No labelled Indian dataset exists. W5 uses sourced rules instead, each with its regulation. |
 | Real hospital bill reading (#3) | Zero real bills, and D8 says synthetic only. R7 runs on synthetic bills and every mention will say so. |
 
