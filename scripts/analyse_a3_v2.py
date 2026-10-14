@@ -28,6 +28,7 @@ from bima.runprov import write_json  # noqa: E402
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed" / "a3_entailment_v2"
 ENC = ROOT / "runs" / "a3_v2"
 LLM = ROOT / "runs" / "a3_v2_llm" / "results.json"
+LLM_RERUN = ROOT / "runs" / "a3_v2_llm_claude_3shot" / "results.json"
 LABELS = ["ENTAILED", "CONTRADICTED", "NOT_MENTIONED"]
 ENCODER_ARMS = {
     "bert-base-uncased": "google-bert__bert-base-uncased-ombudsman-s{}.json",
@@ -73,7 +74,15 @@ def main() -> None:
             assert (pred >= 0).all(), name
             runs.append(pred)
         arms[name] = runs
+    prompted = {}
+    for path in (LLM, LLM_RERUN):        # the rerun replaces an arm the first run cut short
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            if r["n"] == len(order):
+                prompted[r["arm"]] = r
     for r in json.loads(LLM.read_text(encoding="utf-8")):
+        if r["arm"] not in prompted:
+            sys.exit(f"{r['arm']} covers {r['n']} of {len(order)} test examples; not a result")
+    for r in prompted.values():
         pred = np.full(len(order), -1)
         for p in r["predictions"]:
             # an unparsed answer counts as wrong: map it to a label it cannot match
@@ -118,7 +127,7 @@ def main() -> None:
                   f"seed {SEED}; unparsed prompted answers count as wrong",
         "arms": out_arms,
         "robustness_clean141": "see results/a3_leakage_audit.json" if robustness else "missing",
-    }, script=__file__, inputs=[DATA / "test.jsonl", LLM])
+    }, script=__file__, inputs=[DATA / "test.jsonl", LLM, LLM_RERUN])
 
 
 if __name__ == "__main__":
