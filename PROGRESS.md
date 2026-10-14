@@ -321,4 +321,4 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 (none)
 
-Track A: please take no laptop latency or memory measurements until the GPU lines are removed.
+The GPU is free (14 Oct 19:05 IST).
