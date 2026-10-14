@@ -319,6 +319,8 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 ### RUNNING jobs
 
-- `RUNNING:` **R2** life ladder, 24 runs (GPU), started 14 Oct 14:07 IST, expected end **14 Oct ~16:30 IST**.
+- `RUNNING:` **R2** life ladder (GPU), 17 of 24 runs at 15:14 IST, expected end **~16:20 IST**.
+- `RUNNING:` **A3 v2** prompted arms (API, no GPU), started 15:00 IST.
+- `RUNNING:` **A3 v2** encoder retraining, 15 runs (GPU), starts when R2 ends, expected end **~17:45 IST**.
 
-Track A: please take no laptop latency or memory measurements until this line is removed.
+Track A: please take no laptop latency or memory measurements until the GPU lines are removed.
