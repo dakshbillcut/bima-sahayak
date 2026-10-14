@@ -16,7 +16,7 @@ lesson), **withdrawn** (must not be claimed).
   file, not reconstructed. API-calling commands cost money and use the budget
   ledger; the cost is given.
 
-Last updated: 14 October 2026.
+Last updated: 14 October 2026, after R3, R5, W1 disclosures and V1 steps 2–4.
 
 > **Read first.** (1) The A3 health test set overlaps train: 212 of 353 test
 > examples have premises that are in train. The A3 rows give both the reported
@@ -58,6 +58,9 @@ Last updated: 14 October 2026.
 | A1-8 | CoT@Google − CoT@Anthropic **+3.0 pts**, not resolved | 150, paired | [−4.7, +10.3] | current (null) | same | same |
 | A1-9 | Minimum detectable effect **16.0 pts** (was 70.0 at n = 12) | 150 | — | current | `A1_scaled.mde_at_n`; `reports/02` §1 | — |
 | A1-10 | Paraphrase range, direct: **1.3% to 17.3%** (16.0 pts); CoT **58.0% to 62.0%** (4.0 pts); PAL 7.3; structured 2.0 | 150 × 5 paraphrases, Google | — | current | `paper_tables.json` → `A1_prompt_variation`; `runs/a1_scaled/n150_r1_v5_google.json` | `python scripts/run_a1_scaled.py` with 5 variants, Google (2,992 calls, $1.25; exact argv not in file, see PAPER_FACTS) |
+| A1-11 | **R5, Claude paraphrases v1–v4** (v0 from A1-1..5): PAL 83.3 / 84.7 / 82.0 / **86.0%** (all 5 wordings 82.0–86.0, **4 pts**); CoT 54 / 65 / 59 / 61% (11 pts); structured 0 / 1 / 0 / 0%; direct 55 / 59 / 51 / 60% (**58 pts** with v0's 2.0%) | 150 claims per cell | PAL v4 [79.5, 90.7] | current | `reports/R5_prompt_sensitivity.md`; PAL `runs/a1_scaled/*_pal.json`; direct/CoT/structured from `results/logs/r5_paraphrase.log` (rows not saved, bug 22) | `python scripts/run_r5.py paraphrase|pal|pal_v4` |
+| A1-12 | "direct" paraphrases make Claude reason before answering despite "digits only": **10 / 10** inspected v1 answers begin with step-by-step working, mean 451 output tokens (v0: ~9) | 10 claims | — | current | `runs/a1_scaled/n10_r1_v1_anthropic_from-v1_direct.rows.jsonl` | `python scripts/run_r5.py inspect_direct` ($0.03) |
+| A1-13 | v0 direct re-run on Claude: **2.0%**, identical to Phase 5 (no drift) | 150 | [0.7, 5.7] | current | `runs/a1_scaled/n150_r1_v1_anthropic_direct.json` | `python scripts/run_r5.py control` ($0.14) |
 | A1-s | n = 12: PAL@Anthropic 91.7%, CoT@Google 80.6%, … ; 432 calls, $0.6969 | 12 | Wilson e.g. [0.646, 0.985] | **superseded** | `reports/02` §2 | — |
 | A1-w | "144 calls, $0.058" | — | — | **withdrawn** (bug 12) | `reports/00` §2 | — |
 | A1-w2 | "CoT at Google is the efficient frontier" | — | — | **withdrawn** | `reports/02` §7 | — |
@@ -118,6 +121,10 @@ bootstrap, 10,000 resamples, seed 20261014).
 | V1-3 | Field precision, current extractor: **46 / 50 = 0.92** (fresh fixed-seed sample; Claude-reviewed, not human) | 50 fields | [0.81, 0.97] Wilson | current | `results/v1_field_sample_v3.json` | `python scripts/sample_spec_fields.py --seed 20261016` |
 | V1-4 | Field precision of earlier versions: 0.72 [0.58, 0.83], 0.76 [0.63, 0.86] | 50 each | | superseded (kept) | `results/v1_field_sample*.json` | |
 | V1-5 | Fill rates: waiting periods 69%, room cap 26%, co-pay 25%, ICU cap 13%, proportionate deduction 8%, sub-limits 5%, deductible 2%, exempt heads 1% | 133 | — | current | `results/v1_step1_parse.json` | |
+| V1-6 | **Track A, V1 steps 2–4.** Issue-detector precision on 50 sampled hits each: D1 49/50, D2 50/50, D3 50/50, D4 50/50; all four eligible (floor 0.80). Labelled by a rule in code, not by a human; D2's check is close to tautological | 50 per detector | D1 [0.895, 0.997]; D2–D4 [0.929, 1.0] | current | `results/v1_detector_precision.json`; `reports/V1_scores.md` §1 | `python scripts/check_detector_precision.py` |
+| V1-7 | Clarity scored **133 / 133**; coverage scored **35 / 133** (a room-rent rule is stated in only 35, **26.3%**); 8 distinct coverage scores; mean 3.54 assumed defaults | 133 | — | current | `results/v1_scores.json` → `summary`; `reports/V1_scores.md` | `python scripts/run_policy_scores.py` |
+| V1-8 | No findable definitions section **93 / 133 (69.9%)**; dangling cross-reference 57 / 133; discretionary language 49 / 133; standard exclusion without its code 48 / 133 | 133 | — | current | `reports/V1_scores.md` §6 | same |
+| V1-9 | Clarity ranking under ±25% weight changes, 20 draws: Kendall tau-b **0.835–0.981**, median 0.916 | 20 draws | — | current | `results/v1_scores.json` → `summary` | same |
 
 ## B1, precedent retrieval
 
@@ -170,10 +177,13 @@ bootstrap, 10,000 resamples, seed 20261014).
 |---|---|---|---|---|---|---|
 | C1 | Usable date-split cutoffs: **0 of 6** (2019–2024); corpus ends 2023 | — | — | current | `results/contamination.json` → `date_split` | `python scripts/run_contamination.py` (date split is free) |
 | C2 | Guided-completion gap, Gemini 2.5 Flash-Lite: **+0.0073** ROUGE-L (control baseline 0.197) | 200 awards | [+0.0002, +0.0143] | current | `contamination.json` → `guided_completion_runs` | `python scripts/run_contamination.py --guided 200 --providers google --budget 0.6` ($0.10) |
-| C3 | Guided-completion gap, Claude Haiku 4.5: **−0.0030** | 115 | [−0.0074, +0.0013] | current (null) | same | `--guided 120 --providers anthropic,google --budget 1.5` |
+| C3 | Guided-completion gap, Claude Haiku 4.5: **−0.0030** | 115 | [−0.0074, +0.0013] | **superseded** by C3b | same | `--guided 120 --providers anthropic,google --budget 1.5` |
+| C3b | **R5:** guided-completion gap, Claude Haiku 4.5, n = 200: **−0.0051** (guided 0.2202, control 0.2252); no sign of memorisation | 200 awards | [−0.0084, −0.0018] | current (console provenance: the write crashed, rows lost) | `results/logs/r5_guided.log`; `reports/R5_prompt_sensitivity.md` | `python scripts/run_r5.py guided` |
 | C4 | Recency, Gemini old − recent: **−0.0030** (old +0.0087, recent +0.0117) | 160 per cohort | cohort CIs [+0.0013, +0.0163], [+0.0039, +0.0197] | current | `contamination.json` → `recency_contrast` | `--recency 160 --providers google --budget 0.8` |
 | C5 | Recency, Claude Haiku: old − recent **+0.0003**; both cohorts negative (−0.0086, −0.0089) | 80 per cohort | [−0.0130, −0.0041]; [−0.0162, −0.0022] | current | same | `--recency 80 --providers anthropic --budget 1.4` |
 | C6 | Exchangeability excess over control (Qwen2.5-0.5B): **t = +1.26, p = 0.21** | 60 sequences × 100 shuffles | — | current (null) | `results/exchangeability.json` | `python scripts/run_exchangeability.py --sequences 60 --shuffles 100 --run-length 12` (GPU, no API) |
+| C6b | **R3:** exchangeability excess over control, **Qwen2.5-3B: t = +2.65, p = 0.0105** (mean excess +0.58); pre-registered primary; reverses C6's null on the larger model | 56 sequences (non-identical controls) × 100 shuffles | — | current | `results/exchangeability__Qwen-Qwen2-5-3B.json`; `reports/R3_exchangeability_3B.md` | `python scripts/run_exchangeability.py --model Qwen/Qwen2.5-3B --sequences 60 --shuffles 100 --run-length 12` (GPU ~40 min) |
+| C6c | R3 without the 5 sequences holding a duplicated award: t = +2.31, **p = 0.025** (post-hoc) | 51 | — | current (post-hoc) | `results/r3_duplicate_sensitivity.json` | `python scripts/r3_duplicate_sensitivity.py` |
 | C7 | Uncontrolled exchangeability: 30 / 60 sequences p < 0.05 (3 expected), Fisher p = 2.2 × 10⁻²¹ | 60 | — | current, reported only beside C6 | same | same |
 | C-w | Gemini recency gradient +0.0108 (n = 80); excess p = 0.053 (25 seq); "null on both models" | — | — | **withdrawn** | `reports/04` | — |
 
@@ -214,6 +224,9 @@ bootstrap, 10,000 resamples, seed 20261014).
 | W5r-2 | "Deposit / one-time payment" mentioned in **43.0%** of mis-selling vs **15.4%** of other life awards (**2.8×**); "guaranteed returns" 5.7% vs 2.3% (2.5×); ULIP 11.1% vs 12.0% (0.92×, not a red flag). Mentions, not findings | 4,248 / 3,202 | [41.5, 44.5] / [14.2, 16.7] | current | same | same |
 | R7-1 | **Synthetic bills only.** Fully read (every line, reconciled), pre-registered reader: clean **56/60**, scan **36/60**, poor **17/60** | 60 bills | [0.84, 0.97] / [0.47, 0.71] / [0.19, 0.41] | current | `results/r7_synthetic_bills.json`; `reports/R7_synthetic_bill_reading.md` | `PYTHONPATH="vendor/r7;src" python scripts/r7_synthetic_bill_reading.py` (CPU, 8 min) |
 | R7-2 | **Synthetic bills only; post-hoc deskew reader** (designed on bill 1): fully read clean **56/60**, scan **55/60**, poor **49/60**; line recall 99.7%, 99.7%, 99.1% of 1,494 | 60 bills | [0.84, 0.97] / [0.82, 0.96] / [0.70, 0.89] | current (post-hoc) | same | same |
+| W1-1 | Insurer returns read: **3,411 values**, 850 printed-total checks (694 pass, 25 fail, 129 not checkable); independent page check **2,605 / 2,606** raw strings found | 8 insurers × NL-37/39/45 × 2 years + Ombudsman H3 | — | current | `results/w1_disclosures.json`; `reports/W1_scorecard.md` | `python scripts/extract_disclosures.py` |
+| W1-2 | FY2024-25 health claims repudiated, share of settled + repudiated (insurers' own NL-37, counts): **1.6%** (New India) to **7.4%** (Niva Bupa) across 6 insurers; not comparable across books, not ranked | 6 insurers | — | current | `results/w1_scorecard.json` | `python scripts/build_scorecard.py` |
+| W1-3 | Ombudsman health awards for the complainant, FY2023-24: **54.1%** (New India) to **67.4%** (Oriental) across 9 insurers | 239–3,195 awards per insurer | — | current | same | same |
 | W4-1 | Health wordings with the standard portability clause: **69 / 133**; window stated in 68: **45** say 30–60 days before renewal, **23** say 45–60 days (20 before renewal, 3 before premium due date) | 133 | — | current | `data/policy_specs/portability_terms.json`; `reports/W4_porting.md` | `python scripts/build_portability_terms.py` |
 | W4-2 | Transferable credits listed 34; increase-in-SI restart rule stated 66; credit extraction **10 / 10** on a seed-7 sample (Claude-reviewed) | 34 | — | current | same | same |
 
@@ -227,7 +240,7 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 ## Pending from the build plan (filled as each lands)
 
-V1 detector precision and score sensitivity; V2 fact-lock violation rate; V3
-answer accuracy; R2 life ladder with the recent corpus; R3 exchangeability at
-a larger model; R5 Anthropic paraphrase study and guided completion n = 200.
-(R4, R8, W5 research, R7 and W4 are now in the Track B add-ons section.)
+V2 fact-lock violation rate; V3 answer accuracy (Track A); R2 life ladder with
+the recent corpus (running). V1 steps 2–4 are rows V1-6 to V1-9; R3 is C6b and
+C6c; R5 is A1-11 to A1-13 and C3b; R4, R8, W1, W4, W5 research and R7 are in the
+Track B add-ons section.
