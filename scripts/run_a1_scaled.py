@@ -137,6 +137,35 @@ def main() -> None:
                  adjudicate(spec, claim).payable_amount, truth)
            for spec, claim, truth in cases]
 
+    # The filename carries the configuration. Two runs that differ in claims,
+    # repeats, variants or providers are different experiments and must not
+    # share a path: the first version of this wrote every run to
+    # results.json, and a follow-up variation study silently destroyed the
+    # 150-claim two-provider run it was meant to complement.
+    OUT.mkdir(parents=True, exist_ok=True)
+    stem = (f"n{args.claims}_r{args.repeats}_v{variants}_"
+            + "-".join(sorted(targets)))
+    if offset:
+        # Paraphrases v{offset}.. are a different experiment from v0..: own file.
+        stem += f"_from-v{offset}"
+    if methods != METHODS:
+        # A subset of methods is a different experiment too.
+        stem += "_" + "-".join(m.removeprefix("llm_") for m in methods)
+    out_path = OUT / f"{stem}.json"
+    if out_path.exists() and not args.overwrite:
+        print(f"\nREFUSING TO OVERWRITE {out_path.name}. "
+              f"Pass --overwrite if that is what you want.")
+        sys.exit(1)
+    # Per-claim rows are appended as each method x variant cell finishes, so
+    # an interrupted run keeps every cell it paid for (a killed R5 run lost
+    # $7.83 of calls that existed only as console summaries; bug 15).
+    rows_path = OUT / f"{stem}.rows.jsonl"
+    if rows_path.exists() and not args.overwrite:
+        print(f"\nREFUSING TO OVERWRITE {rows_path.name}. "
+              f"Pass --overwrite if that is what you want.")
+        sys.exit(1)
+    rows_path.write_text("", encoding="utf-8")
+
     run_usage = Usage()
     all_results: dict[str, list] = {"deterministic": det}
     started = time.perf_counter()
@@ -177,6 +206,10 @@ def main() -> None:
                     label = (f"{method}@{provider}" if variants == 1 and offset == 0
                              else f"{method}@{provider}#v{variant}")
                     all_results[label] = rows
+                    with rows_path.open("a", encoding="utf-8") as fh:
+                        for r in rows:
+                            fh.write(json.dumps({"arm": label, **r.__dict__},
+                                                default=str) + "\n")
                     s = summarise(label, rows)
                     spent = sum(r.cost_usd for r in rows)
                     print(f"  {label:<32} {s.exact_rate:>5.0%} exact  "
@@ -266,25 +299,6 @@ def main() -> None:
     print(f"\n  MDE at n={len(claims)} claims (psi=0.5): {mde:.1%}   "
           f"(was 70.0% at n=12)")
 
-    # The filename carries the configuration. Two runs that differ in claims,
-    # repeats, variants or providers are different experiments and must not
-    # share a path: the first version of this wrote every run to
-    # results.json, and a follow-up variation study silently destroyed the
-    # 150-claim two-provider run it was meant to complement.
-    OUT.mkdir(parents=True, exist_ok=True)
-    stem = (f"n{args.claims}_r{args.repeats}_v{variants}_"
-            + "-".join(sorted(targets)))
-    if offset:
-        # Paraphrases v{offset}.. are a different experiment from v0..: own file.
-        stem += f"_from-v{offset}"
-    if methods != METHODS:
-        # A subset of methods is a different experiment too.
-        stem += "_" + "-".join(m.removeprefix("llm_") for m in methods)
-    out_path = OUT / f"{stem}.json"
-    if out_path.exists() and not args.overwrite:
-        print(f"\nREFUSING TO OVERWRITE {out_path.name}. "
-              f"Pass --overwrite if that is what you want.")
-        sys.exit(1)
     write_json(out_path, {
         "n_claims": len(cases), "repeats": args.repeats, "variants": variants,
         "providers": targets, "methods": methods,

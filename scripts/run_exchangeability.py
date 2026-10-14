@@ -121,8 +121,13 @@ def main() -> None:
     ap.add_argument("--run-length", type=int, default=12)
     ap.add_argument("--excerpt-chars", type=int, default=600)
     ap.add_argument("--shuffles", type=int, default=50)
+    ap.add_argument("--resume", action="store_true",
+                    help="continue from the per-sequence checkpoint of an interrupted run")
     args = ap.parse_args()
     OUT = out_path(args.model)
+    # One row per finished sequence, with the generator state after it, so a
+    # killed run resumes to exactly the result an uninterrupted run gives.
+    CKPT = OUT.with_suffix(".partial.jsonl")
     if OUT.exists() and not args.overwrite:
         sys.exit(f"{OUT} exists; pass --overwrite to replace it")
 
@@ -151,7 +156,20 @@ def main() -> None:
 
     rows = []
     n_identity = 0
+    if args.resume and CKPT.exists():
+        for line in CKPT.read_text(encoding="utf-8").splitlines():
+            saved = json.loads(line)
+            if saved.get("config") != vars(args) | {"resume": True}:
+                sys.exit(f"{CKPT} was written with different arguments")
+            rows.append(saved["row"])
+            rng.bit_generator.state = saved["rng_state"]
+        n_identity = sum(r["control_is_identity"] for r in rows)
+        print(f"  resuming after {len(rows)} sequences from {CKPT.name}")
+    else:
+        CKPT.write_text("", encoding="utf-8")
     for i, seq in enumerate(sequences, 1):
+        if i <= len(rows):
+            continue
         canonical = sequence_logprob(model, tokenizer, seq["excerpts"], device)
         control = sequence_logprob(model, tokenizer, seq["control_excerpts"],
                                    device)
@@ -182,6 +200,10 @@ def main() -> None:
                      "p_value": p, "z": float(z),
                      "z_control": float(z_control),
                      "z_excess": float(z - z_control)})
+        with CKPT.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"config": vars(args) | {"resume": True},
+                                 "row": rows[-1],
+                                 "rng_state": rng.bit_generator.state}) + "\n")
         print(f"  seq {i:>3}/{len(sequences)}  canonical z={z:+.2f} p={p:.3f}   "
               f"insurer-sorted control z={z_control:+.2f}   "
               f"excess={z - z_control:+.2f}")
