@@ -66,12 +66,19 @@ def main() -> None:
                     help="cap the test set (the full split is 353)")
     ap.add_argument("--budget", type=float, default=1.5)
     ap.add_argument("--providers", default="anthropic,google")
+    ap.add_argument("--data-dir", type=Path, default=DATA,
+                    help="split directory (default: the locked Phase 1 split)")
+    ap.add_argument("--out-dir", type=Path, default=OUT,
+                    help="results directory; refuses to overwrite an existing results.json")
     args = ap.parse_args()
+    data, out_dir = args.data_dir, args.out_dir
+    if (out_dir / "results.json").exists() and out_dir != OUT:
+        sys.exit(f"{out_dir / 'results.json'} exists; refusing to overwrite")
 
     test_rows = [json.loads(line) for line in
-                 (DATA / "test.jsonl").open(encoding="utf-8")]
+                 (data / "test.jsonl").open(encoding="utf-8")]
     train_rows = [json.loads(line) for line in
-                  (DATA / "train.jsonl").open(encoding="utf-8")]
+                  (data / "train.jsonl").open(encoding="utf-8")]
     if args.limit:
         test_rows = test_rows[: args.limit]
 
@@ -134,8 +141,8 @@ def main() -> None:
         print(f"  {r.arm[:30]:<30} {pc.get('ENTAILED', 0):>10.3f} "
               f"{pc.get('CONTRADICTED', 0):>9.3f} {pc.get('NOT_MENTIONED', 0):>10.3f}")
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / "results.json"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "results.json"
     path.write_text(to_json(results), encoding="utf-8")
     print(f"\n  -> {path}")
 

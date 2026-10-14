@@ -1,0 +1,97 @@
+{
+  "files": {
+    "train": {
+      "rows": 2670,
+      "awards": 787,
+      "sha256": "f5155f66bed010e1cc87baa25b5b38b6f1d092de9e423ffe9dc71ff65c7cc37a",
+      "ids_sha256": "4f99d6b37671938aef964750113dffb4f3ebd07bb615b481c49d32cb50392532",
+      "labels": {
+        "CONTRADICTED": 578,
+        "NOT_MENTIONED": 1574,
+        "ENTAILED": 518
+      }
+    },
+    "dev": {
+      "rows": 189,
+      "awards": 59,
+      "sha256": "065f16b9049a56f5c8a92aaa6d1b9da35a4cf3aafc7fa242e1127ad4b772c2a9",
+      "ids_sha256": "d9d322710f35976af17e1e651a5d049cb6ae9531e7d107e0bfd438fc70f97e5f",
+      "labels": {
+        "CONTRADICTED": 50,
+        "NOT_MENTIONED": 118,
+        "ENTAILED": 21
+      }
+    },
+    "test": {
+      "rows": 351,
+      "awards": 107,
+      "sha256": "e459ae7ff4999ab538564f53eab7dc94ddc12a873bf27d6dc5edaea7acfe1995",
+      "ids_sha256": "1ea9d54e04db15405aa773514f3e194911823adcc95ec8c286d1df2ea47169db",
+      "labels": {
+        "ENTAILED": 99,
+        "NOT_MENTIONED": 214,
+        "CONTRADICTED": 38
+      }
+    }
+  },
+  "overlap_across_splits": {
+    "train/test": {
+      "award_ids": 0,
+      "premises": 0
+    },
+    "train/dev": {
+      "award_ids": 0,
+      "premises": 0
+    },
+    "dev/test": {
+      "award_ids": 0,
+      "premises": 0
+    }
+  },
+  "groups": {
+    "total": 19,
+    "test": [
+      "gic__mediclaim__mediclaim-book17.pdf",
+      "gic__mediclaim__mediclaim-book3.pdf"
+    ],
+    "dev": [
+      "gic__mediclaim__mediclaim-book8.pdf"
+    ]
+  },
+  "vs_phase1_test": {
+    "phase1_test_examples": 353,
+    "also_in_new_test": 0
+  },
+  "rule": "group = source_doc casefolded; groups ordered by sha1; 15% test, 10% dev",
+  "frozen": "written before any model was trained or scored on this split",
+  "_provenance": {
+    "script": "scripts\\build_a3_health_v2.py",
+    "argv": [],
+    "git": {
+      "commit": "8446df68bd08",
+      "dirty": true,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": null,
+    "utc": "2026-10-14T09:36:37+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      }
+    }
+  }
+}
