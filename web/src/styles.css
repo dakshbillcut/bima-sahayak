@@ -251,3 +251,14 @@ td .chip { margin-left: 8px; }
   .fig b { font-size: 16px; }
   a[href]:after { content: ""; }
 }
+
+/* ---- V1: policy scores ---- */
+.scorebar { display: inline-flex; align-items: center; gap: 6px;
+            min-width: 86px; justify-content: flex-end; }
+.scorebar i { display: inline-block; height: 6px; border-radius: 3px;
+              max-width: 52px; min-width: 2px; opacity: .8; }
+.scorebar b { font-family: var(--mono); font-size: 12px; min-width: 22px;
+              text-align: right; }
+.defaults { font-style: normal; font-size: 10px; color: var(--ink-3); }
+.findings { white-space: normal; }
+.findings .chip { margin: 1px 3px 1px 0; }

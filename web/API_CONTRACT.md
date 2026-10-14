@@ -162,6 +162,18 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 
 ---
 
+## `POST /api/policies`
+
+---
+
+## `GET /api/policies/summary`
+
+---
+
+## `POST /api/policy`
+
+---
+
 ## `POST /api/preauth`
 
 ---

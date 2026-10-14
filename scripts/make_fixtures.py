@@ -101,6 +101,20 @@ def main() -> None:
     assert status == 200, pre
     write("preauth", pre)
 
+    # V1: the policy scores.
+    status, psum = dispatch("GET", "/api/policies/summary")
+    assert status == 200, psum
+    write("policies_summary", psum)
+
+    status, plist = dispatch("POST", "/api/policies", {"sort": "clarity"})
+    assert status == 200, plist
+    # The full list is 133 rows; the fixture keeps a representative slice so
+    # the UI can be redesigned without a 300 kB download.
+    if plist.get("policies"):
+        plist["policies"] = plist["policies"][:25]
+        plist["count"] = len(plist["policies"])
+    write("policies", plist)
+
     (OUT / "_PROVENANCE.json").write_text(
         json.dumps({"_provenance": stamp(script=__file__, seed=None,
                                          inputs=[ROOT / "prototype" / "scenarios.json"]),
