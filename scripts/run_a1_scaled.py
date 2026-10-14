@@ -216,6 +216,13 @@ def main() -> None:
                           f"unparsed {s.parse_failure_rate:>4.0%}  "
                           f"${spent:.3f}  {elapsed / 60:.1f} min  "
                           f"({len(prompts) / max(elapsed, 1e-9):.1f} calls/s)")
+                    # A call stopped by --budget was never sent; summarise()
+                    # counts it as unparsed, which reads as a model failure.
+                    unsent = sum(1 for r in rows
+                                 if (r.error or "").startswith("stopped: budget"))
+                    if unsent:
+                        print(f"  WARNING {label}: {unsent} of {len(rows)} calls NOT SENT "
+                              f"(--budget {args.budget} reached); its rates are not results")
             run_usage.merge(client.usage)
 
     wall = (time.perf_counter() - started) / 60
