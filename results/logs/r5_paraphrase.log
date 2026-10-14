@@ -1,0 +1,19 @@
+A1 scaled: 150 claims x 4 methods x 4 variant(s) x 1 repeats x 1 providers
+  2,400 calls   estimated $10.34   budget cap $12.50
+  OpenRouter: $17.98 used of $45.00, $27.02 remaining
+    anthropic   2,400 calls  ~$10.34
+
+150 claims (131 payable, 19 repudiated)
+
+  llm_direct@anthropic#v1            55% exact  unparsed   0%  $0.526  1.7 min  (1.4 calls/s)
+  llm_direct@anthropic#v2            59% exact  unparsed   0%  $0.528  1.7 min  (1.5 calls/s)
+  llm_direct@anthropic#v3            51% exact  unparsed   0%  $0.478  1.6 min  (1.6 calls/s)
+  llm_direct@anthropic#v4            60% exact  unparsed   0%  $0.482  1.6 min  (1.6 calls/s)
+  llm_cot@anthropic#v1               54% exact  unparsed   0%  $0.638  2.0 min  (1.2 calls/s)
+  llm_cot@anthropic#v2               65% exact  unparsed   0%  $0.821  2.6 min  (0.9 calls/s)
+  llm_cot@anthropic#v3               59% exact  unparsed   0%  $0.830  2.6 min  (1.0 calls/s)
+  llm_cot@anthropic#v4               61% exact  unparsed   0%  $0.941  3.0 min  (0.8 calls/s)
+  llm_structured@anthropic#v1         0% exact  unparsed   0%  $0.785  2.2 min  (1.1 calls/s)
+  llm_structured@anthropic#v2         1% exact  unparsed   2%  $0.769  2.5 min  (1.0 calls/s)
+  llm_structured@anthropic#v3         0% exact  unparsed  15%  $0.658  3.5 min  (0.7 calls/s)
+  llm_structured@anthropic#v4         0% exact  unparsed  41%  $0.375  4.2 min  (0.6 calls/s)

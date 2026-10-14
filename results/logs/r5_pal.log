@@ -1,0 +1,43 @@
+A1 scaled: 150 claims x 1 methods x 4 variant(s) x 1 repeats x 1 providers
+  600 calls   estimated $2.59   budget cap $3.00
+  OpenRouter: $25.90 used of $45.00, $19.10 remaining
+    anthropic     600 calls  ~$2.59
+
+150 claims (131 payable, 19 repudiated)
+
+  pal@anthropic#v1                   83% exact  unparsed   0%  $0.861  2.2 min  (1.1 calls/s)
+  pal@anthropic#v2                   85% exact  unparsed   0%  $0.851  2.3 min  (1.1 calls/s)
+  pal@anthropic#v3                   82% exact  unparsed   0%  $0.967  2.4 min  (1.0 calls/s)
+  pal@anthropic#v4                   39% exact  unparsed  54%  $0.361  1.0 min  (2.4 calls/s)
+
+usage: 519 calls, 0 failed, 486,206 in / 510,793 out, $3.0402   wall clock 7.9 min
+
+arm                                  exact    95% CI (Wilson over claims)  unparsed
+--------------------------------------------------------------------------------------
+  deterministic                    100.0% [ 97.5%, 100.0%]                 0%
+  pal@anthropic#v2                  84.7% [ 78.0%,  89.6%]                 0%
+  pal@anthropic#v1                  83.3% [ 76.6%,  88.4%]                 0%
+  pal@anthropic#v3                  82.0% [ 75.1%,  87.3%]                 0%
+  pal@anthropic#v4                  38.7% [ 31.2%,  46.7%]                54%
+
+method@provider                median      min      max    range
+----------------------------------------------------------------
+  pal@anthropic                82.7%   38.7%   84.7%   46.0%
+
+  largest spread across paraphrases of one method: 46.0%
+  spread between method medians                   : 0.0%
+  -> paraphrasing one method moves it as much as changing
+     method does. No ranking of methods survives that.
+
+paired comparison                                          diff               95% CI
+--------------------------------------------------------------------------------------
+  pal@anthropic#v2 - pal@anthropic#v1                     +1.3% [ -3.3%,  +6.0%]
+  pal@anthropic#v2 - pal@anthropic#v3                     +2.7% [ -2.7%,  +8.0%]
+  pal@anthropic#v1 - pal@anthropic#v3                     +1.3% [ -4.0%,  +6.7%]
+* pal@anthropic#v1 - pal@anthropic#v4                    +44.7% [+36.0%, +53.3%]
+* pal@anthropic#v3 - pal@anthropic#v4                    +43.3% [+34.0%, +52.7%]
+
+  MDE at n=150 claims (psi=0.5): 16.0%   (was 70.0% at n=12)
+
+-> C:\Users\dc163\Desktop\bima-trackB\runs\a1_scaled\n150_r1_v4_anthropic_from-v1_pal.json
+exit 0

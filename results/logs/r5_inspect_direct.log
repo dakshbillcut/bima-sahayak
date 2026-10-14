@@ -1,0 +1,29 @@
+A1 scaled: 10 claims x 1 methods x 1 variant(s) x 1 repeats x 1 providers
+  10 calls   estimated $0.04   budget cap $0.10
+  OpenRouter: $30.05 used of $45.00, $14.95 remaining
+    anthropic      10 calls  ~$0.04
+
+10 claims (10 payable, 0 repudiated)
+
+  llm_direct@anthropic#v1            80% exact  unparsed   0%  $0.032  0.2 min  (1.1 calls/s)
+
+usage: 10 calls, 0 failed, 9,471 in / 4,511 out, $0.0320   wall clock 0.2 min
+
+arm                                  exact    95% CI (Wilson over claims)  unparsed
+--------------------------------------------------------------------------------------
+  deterministic                    100.0% [ 72.2%, 100.0%]                 0%
+  llm_direct@anthropic#v1           80.0% [ 49.0%,  94.3%]                 0%
+
+method@provider                median      min      max    range
+----------------------------------------------------------------
+  llm_direct@anthropic         80.0%   80.0%   80.0%    0.0%
+
+  largest spread across paraphrases of one method: 0.0%
+  spread between method medians                   : 0.0%
+  -> paraphrasing one method moves it as much as changing
+     method does. No ranking of methods survives that.
+
+  MDE at n=10 claims (psi=0.5): 55.5%   (was 70.0% at n=12)
+
+-> C:\Users\dc163\Desktop\bima-trackB\runs\a1_scaled\n10_r1_v1_anthropic_from-v1_direct.json
+exit 0

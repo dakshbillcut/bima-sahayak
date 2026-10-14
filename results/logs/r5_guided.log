@@ -1,0 +1,27 @@
+
+4.2  guided completion   ($29.01 used of $45)
+  200 awards sampled from 4,912 long enough to probe
+  providers: {'anthropic': 'anthropic/claude-haiku-4.5'}
+    anthropic  n=200  guided 0.2202  control 0.2252  gap -0.0051 [-0.0084, -0.0018]  32.3 min
+Traceback (most recent call last):
+  File "C:\Users\dc163\Desktop\bima-trackB\scripts\run_r5.py", line 64, in <module>
+    ["--claims", "150", "--repeats", "1", "--variants", "1",
+
+  File "C:\Users\dc163\Desktop\bima-trackB\scripts\run_r5.py", line 60, in main
+    # Post-hoc drift control (design amendment, reports/R5_design.md §3):
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\dc163\Desktop\bima-trackB\scripts\run_contamination.py", line 329, in <module>
+    main()
+  File "C:\Users\dc163\Desktop\bima-trackB\scripts\run_contamination.py", line 259, in main
+    run = guided_completion(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dc163\Desktop\bima-trackB\scripts\run_contamination.py", line 219, in guided_completion
+    "source": str(src.relative_to(ROOT)),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dc163\.conda\envs\bima\Lib\pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl' is not in the subpath of 'C:\\Users\\dc163\\Desktop\\bima-trackB' OR one path is relative and the other is absolute.
+exit 1
