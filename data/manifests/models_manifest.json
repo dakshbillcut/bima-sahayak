@@ -1,0 +1,70 @@
+{
+  "artefacts": [
+    {
+      "name": "entailment",
+      "path": "entailment/config.json",
+      "sha256": "a6e0f525a834c326fce51293b8e908880a7abae95547abb8234cd9667673d28e",
+      "bytes": 968,
+      "base_model": "law-ai/InLegalBERT",
+      "trained_on": "A3 health train split (2,812 examples), after the ContractNLI stage (seed 0)",
+      "created": "2026-10-13T18:50:46.600211+00:00",
+      "git_commit": "44aaa1592a73329d416c8a9daa49680d825cde93"
+    },
+    {
+      "name": "entailment",
+      "path": "entailment/model.safetensors",
+      "sha256": "b02ce0eec167930f245e4203aef0f1365ac702c657ea2b7120d6cdb7ad0fcf09",
+      "bytes": 437961724,
+      "base_model": "law-ai/InLegalBERT",
+      "trained_on": "A3 health train split (2,812 examples), after the ContractNLI stage (seed 0)",
+      "created": "2026-10-13T18:50:46.600211+00:00",
+      "git_commit": "44aaa1592a73329d416c8a9daa49680d825cde93"
+    },
+    {
+      "name": "entailment",
+      "path": "entailment/tokenizer.json",
+      "sha256": "632e4277b1d0be6826aa17bc3b90a6ecde400e0e56398adbc7b0cc22e9632137",
+      "bytes": 701942,
+      "base_model": "law-ai/InLegalBERT",
+      "trained_on": "A3 health train split (2,812 examples), after the ContractNLI stage (seed 0)",
+      "created": "2026-10-13T18:50:46.600211+00:00",
+      "git_commit": "44aaa1592a73329d416c8a9daa49680d825cde93"
+    },
+    {
+      "name": "entailment",
+      "path": "entailment/tokenizer_config.json",
+      "sha256": "5363fdeb9443124c255d32475fc908dd8b7a674c80ad0e974a5bc6d7714d7dd6",
+      "bytes": 420,
+      "base_model": "law-ai/InLegalBERT",
+      "trained_on": "A3 health train split (2,812 examples), after the ContractNLI stage (seed 0)",
+      "created": "2026-10-13T18:50:46.600211+00:00",
+      "git_commit": "44aaa1592a73329d416c8a9daa49680d825cde93"
+    },
+    {
+      "name": "outcome",
+      "path": "outcome/model.joblib",
+      "sha256": "c16cc4c4580ec97d841296c1fe2ddbd44cfbffae3666d80d7d3663310621d344",
+      "bytes": 555852,
+      "base_model": null,
+      "trained_on": "B2 health awards, LightGBM (metadata) + isotonic calibration on held-out documents",
+      "created": "2026-10-13T18:52:30.443826+00:00",
+      "git_commit": "ec1423fc6372b2ba279fb93291bdb27082ed082a"
+    },
+    {
+      "name": "bm25",
+      "path": "bm25/index.pkl",
+      "sha256": "78b30d794b4abdc9e0da2b589652c73e58394dfcdcd4faf4530318dc900066b3",
+      "bytes": 2976996,
+      "base_model": null,
+      "trained_on": "health awards with a pleaded ground, exact-text duplicates removed; citation fields only",
+      "created": "2026-10-13T18:53:13.422383+00:00",
+      "git_commit": "ec1423fc6372b2ba279fb93291bdb27082ed082a"
+    }
+  ],
+  "total_bytes": 442197902,
+  "records": {
+    "entailment": "build_records/entailment.json",
+    "outcome": "build_records/outcome.json",
+    "bm25": "build_records/bm25.json"
+  }
+}
