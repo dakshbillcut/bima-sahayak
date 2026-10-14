@@ -14,8 +14,8 @@ Last updated: 14 October 2026, after T2.
 | 1 | Vernacular voice input | **in progress** | T2 + V3 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
 | 2 | Read the policy | **in progress** — V1 step 1 done (`9ca2455`): 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; W3 upload path is Track A's | V1 step 1, W3 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
 | 3 | Read the bill | **in progress** — R7 measured OCR on synthetic bills only: fully read 56/36/17 of 60 (clean/scan/poor), 56/55/49 with a post-hoc deskew; no upload path yet | R7 (synthetic only) | — | — | `reports/R7_synthetic_bill_reading.md` | — |
-| 4 | Predict deductions before admission | **not started** | V0 | — | — | — | — |
-| 5 | Faster cashless pre-authorisation | **not started** | W2 (pack, not NHCX) | — | — | — | — |
+| 4 | Predict deductions before admission | **built** — V0: five room choices priced; the upgrade cost named | V0 | `v0.2-estimate` | `test_estimate.py` (27) | `reports/V0_pre_admission_estimate.md` | "Before admission" |
+| 5 | Faster cashless pre-authorisation | **built (workaround)** — W2: IRDAI Part C filled from the policy, nothing guessed; flags, checklist, expected amount | W2 (pack, not NHCX) | — | `test_preauth.py` (24) | in `reports/V0_pre_admission_estimate.md` and the pack itself | "Pre-authorisation pack" |
 | 6 | Fight denials: entailment, win chance, precedents | **in progress** | existing A3/B2/B1, surfaced in V2 | — | `test_api_models.py` | A3, B2, B1 in `reports/` | — |
 | 7 | Appeal letters up to the Ombudsman | **not started** | V2 | — | — | — | — |
 | 8 | Audit the bill, catch proportionate deduction | **built** | existing engine + gate | `v0.1-demo` | `test_api_adjudicate.py`, `test_demo_smoke.py` | `reports/03_verification.md` | §1, §4 |
@@ -26,8 +26,8 @@ Last updated: 14 October 2026, after T2.
 | 13 | Rebroking | **built (workaround)**, awaiting route registration (NEEDS-A) — porting advisor: window, credits and remaining waits from each policy's own clause; no sale, no ranking | W4 (advisor, no sale) | — | `test_porting.py`, `test_api_porting.py` | `reports/W4_porting.md` | — |
 | 14 | Comparison from AA / ABHA data | **not started** | W3 (upload); AA and ABHA themselves out of scope | — | — | — | — |
 | 15 | Insurer scorecard | **built (workaround)**, awaiting route registration (NEEDS-A) — Ombudsman awards plus insurers' own NL-37/NL-39 and the Ombudsman's H3 statement, every used total re-checked; alphabetical, no ranking; Care and Star NL figures held back for the owner | W1 (published data) | — | `test_scorecard_*.py`, `test_api_scorecard.py` | `reports/W1_scorecard.md` | — |
-| 16 | Problem clauses in policy wordings | **not started** | V1 | — | — | `reports/06_disputeproneness.md` (detectors exist) | — |
-| 17 | Score for every policy | **not started** | V1 | — | — | — | — |
+| 16 | Problem clauses in policy wordings | **built** — V1 step 2: four detectors, each precision-checked before it counts (D1 0.98, D2/D3/D4 1.00) | V1 | — | `test_scores.py` (28) | `reports/V1_scores.md` | "Policy scores" |
+| 17 | Score for every policy | **built** — V1 steps 3-4: clarity 133/133, coverage 35/133 (98 state no room rule, reported as not available) | V1 | — | `test_scores.py` (28) | `reports/V1_scores.md` | "Policy scores" |
 | 18 | Synthetic hospital bills | **built** | `bima.synth.bills` | `v0.1-demo` | `test_wording_and_synth.py` | — | — |
 | 19 | Our own benchmarks | **built** | A1, A2, A3, B1, B2, B4, phases 4/6/7 | `v0.1-demo` | across the suite | `reports/00`–`08` | — |
 | 20 | Deterministic engine and verification gate | **built** | `bima.engine.claims`, `bima.eval.gate` | `v0.1-demo` | `test_claims_engine.py`, `test_gate.py`, `test_metamorphic.py` | `reports/03_verification.md` | §1, §4 |

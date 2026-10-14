@@ -115,6 +115,15 @@ def main() -> None:
         plist["count"] = len(plist["policies"])
     write("policies", plist)
 
+    # Track B's screens (W1, W4). Their handlers, registered by Track A.
+    for name, path, body in (("scorecard", "/api/scorecard", {}),
+                             ("porting_policies", "/api/porting/policies", {})):
+        status, payload = dispatch("POST", path, body)
+        if status == 200:
+            write(name, payload)
+        else:
+            print(f"  (skipped {name}: HTTP {status})")
+
     (OUT / "_PROVENANCE.json").write_text(
         json.dumps({"_provenance": stamp(script=__file__, seed=None,
                                          inputs=[ROOT / "prototype" / "scenarios.json"]),
