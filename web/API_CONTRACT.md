@@ -174,6 +174,14 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 
 ---
 
+## `POST /api/porting`
+
+---
+
+## `POST /api/porting/policies`
+
+---
+
 ## `POST /api/preauth`
 
 ---
@@ -223,6 +231,10 @@ The prepared demo cases, read from `prototype/scenarios.json`. Each carries a co
 ```
 
 A full recorded example is in [`fixtures/scenarios.json`](fixtures/scenarios.json).
+
+---
+
+## `POST /api/scorecard`
 
 ---
 

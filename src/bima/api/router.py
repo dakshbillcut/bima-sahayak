@@ -24,7 +24,10 @@ from .models import PROVIDER
 from .policies import detail as policy_detail_of
 from .policies import listing as policy_listing
 from .policies import summary as policy_summary_of
+from .porting import policies as porting_policies
+from .porting import porting
 from .preauth import build_pack
+from .scorecard import scorecard
 from .settings import SETTINGS
 from .voice import LANGUAGES, transcribe
 
@@ -163,6 +166,11 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("GET", "/api/policies/summary"): policy_summary,
     ("POST", "/api/policies"): policies,
     ("POST", "/api/policy"): policy_detail,
+    # Track B's screens (W1, W4). Registered here because the router is
+    # Track A-owned; the handlers are entirely Track B's.
+    ("POST", "/api/scorecard"): scorecard,
+    ("POST", "/api/porting"): porting,
+    ("POST", "/api/porting/policies"): porting_policies,
     ("POST", "/api/voice"): voice,
 }
 
