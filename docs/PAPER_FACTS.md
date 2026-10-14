@@ -231,6 +231,8 @@ prefix of a larger one with the same seed**.
 | Gate study + metamorphic suite | 200 | 11 | 1–200 |
 | Gate unit tests | 40–80 | 11, 404, 77 | 1–80 of each |
 | Gate soundness sweep (new) | 560; 4,000 | 11, 404, 77, 1–4; 1000–1019 | `results/gate_soundness.json` |
+| R5 (Claude paraphrases, control, inspections) | 150; 10 | 11 | 1–150; 1–10 |
+| R7 synthetic bill images (OCR) | 60 | **2026** (new seed) | 1–60, rendered in 3 layouts × 4 fonts × 3 quality levels |
 | "300-bill corpus" | 300 | 7 | demo only |
 
 Seed-11 statistics (200): 81 room breaches, 41 pre-existing, 23 accidents,
@@ -283,6 +285,15 @@ OpenRouter actually served is not persisted. Cost per call is OpenRouter's
 | B4 scaled (n = 100) | haiku-4.5, flash-lite | as B4 | 4,000; line-item 8,000 | judge, line-item | SC k = 3 | **1,600 made, 1,500 counted** | 3.3799 as counted | 24 Sep 13:12 UTC |
 | Contamination probes | haiku-4.5, flash-lite | 0.0 | 700 | no | 2 per award | not stored | ledger deltas 0.60, 0.11, 0.88, 0.21 (and a lost run, "$0.85" per `reports/08`) | 24 Sep |
 | Exchangeability | Qwen/Qwen2.5-0.5B, local fp16 | — | — | — | 60 × 100 shuffles | — | 0 | 24 Sep 18:10 UTC |
+| **R5** paraphrase v1–v4 (direct, CoT, structured) | haiku-4.5 | 0.0 | as A1 | structured | 1 | ~1,800 (interrupted) | ~7.83 (rates in console log only) | 13 Oct |
+| **R5** PAL v1–v4, PAL v4 re-run | haiku-4.5 | 0.0 | as A1 | no | 1 | 519 + 150 | 3.04 + 0.81 | 14 Oct |
+| **R5** v0 direct control; two 10-claim inspections | haiku-4.5 | 0.0 | as A1 | structured inspection | 1 | 150 + 20 | 0.14 + 0.08 | 14 Oct |
+| **R5** guided completion, n = 200 | haiku-4.5 | 0.0 | 700 | no | 2 per award | 400 | in the R5 ledger total (rows lost at write) | 14 Oct |
+| **R3** exchangeability | Qwen/Qwen2.5-3B, local fp16 | — | — | — | 60 × 100 shuffles | — | 0 | 14 Oct |
+
+R5's ledger total (`results/spend.jsonl`, task R5) is **$12.96** settled over
+3,105 calls plus $0.33 reserved for calls in flight at the 01:43 interruption;
+the per-run figures above are the runners' own counters.
 
 Accounting defects: B4 scaled never merged the Claude judge's 100 calls on
 Google's drafts into its counter (same pattern as bug 12); their cost is not
@@ -332,13 +343,18 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
   4,379.2 s). Excluding discarded runs: 3.56 h. Not included: evaluation,
   model loading, BGE-M3 encoding (~37 s), exchangeability (runtime not
   recorded), and the 14 Oct demo model (126 s).
+- **14 Oct GPU, research:** R3 on Qwen2.5-3B about 0.65 h (13:28–14:07 IST;
+  a first run of 0.7 h was killed at 01:43 and discarded); R2's 24 runs are
+  added when they finish. R7 used the CPU only (476 s).
 - **API spend: $18.00** recorded through 25 September (the last OpenRouter
   ledger reading, $17.79, plus $0.21 for the one run after it). Of this,
   $7.34 is attributable to result files and $13.32 including the A1 console
   log and B4's draft cost; ~$4.68 is smoke tests, discarded runs and probe
   costs that appear only as ledger deltas. Reports 00 + 04 + 05 sum to $17.27.
-  Since the top-up: $0.00 (the new ledger, `results/spend.jsonl`, has no
-  entries yet).
+  Since the top-up (new ledger, `results/spend.jsonl`): **$12.96** settled,
+  all R5, plus $0.33 reserved and unsettled. V2/V3, demo and reserve: $0.00
+  at the time of writing. OpenRouter's own counter read $30.06 used of $45
+  before the final PAL v4 re-run.
 
 ## Methods
 
@@ -496,8 +512,13 @@ claims).
 
 ### 17. Built features
 
-Product slices V0–V4 and W1–W5 are in progress under this build plan; none
-is finished at the time of writing (see `FEATURES.md` when it exists). What
+Product slices are tracked in `FEATURES.md`. Track B's two features: **W1**
+insurer scorecard (Ombudsman awards plus insurers' own NL-37/NL-39 returns
+and the Ombudsman's H3 statement, every used total re-checked;
+`reports/W1_scorecard.md`) and **W4** porting advisor (window, credits and
+waits from each policy's own clause, a dated checklist, and V1 scores and
+basket side by side, never ranked; `reports/W4_porting.md`). Both await
+route registration by Track A. What
 exists today: the prototype (`prototype/app.py`), which runs the real engine
 and gate on four scenarios. Engine latency **0.15 ms/claim**
 (`docs/STATUS_REPORT.md` §3, A1). Laptop latency: **not yet measured**
@@ -523,8 +544,12 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
    fate of a single ground.
 6. **Clustering.** B2's effective sample is ~111, not 2,308; B1's 200 queries
    come from 4 documents, so its intervals are too narrow.
-7. **Contamination cannot be ruled out by date**; the exchangeability test ran
-   on a 0.5B open model, not on the evaluated models.
+7. **Contamination.** On Qwen2.5-3B the exchangeability excess is
+   significant (R3: t = +2.65, p = 0.0105), where 0.5B was null; open models
+   may have seen the award corpus. Claude's guided-completion gap at n = 200
+   is negative (−0.0051 [−0.0084, −0.0018]). Contamination cannot be ruled
+   out by date, and the exchangeability test ran on 0.5B and 3B open models,
+   not on the evaluated API models.
 8. **Ground truth for A1/B4 is the engine**, which implements one reading of
    the rules (for example, the TPA order of operations, and proportionate
    deduction defaults). Where a real insurer reads a clause differently, both
