@@ -39,6 +39,24 @@ JOBS = {
             ["--claims", "150", "--repeats", "1", "--variants", "4",
              "--variant-offset", "1", "--methods", "pal", "--providers", "anthropic",
              "--workers", "8", "--budget", "3.0", "--yes"]),
+    # PAL v4 again: the "pal" job's --budget 3.0 (an estimate at $0.0043/call;
+    # PAL cost ~$0.006) is cumulative across variants and stopped 81 of v4's
+    # 150 calls before they were sent.
+    "pal_v4": ("run_a1_scaled.py",
+               ["--claims", "150", "--repeats", "1", "--variants", "1",
+                "--variant-offset", "4", "--methods", "pal", "--providers", "anthropic",
+                "--workers", "8", "--budget", "1.2", "--yes"]),
+    # Inspection only (10 claims each), to read raw outputs that the
+    # interrupted paraphrase run did not keep: does "direct" v1 reason before
+    # answering, and why did structured v4 fail to parse 41%?
+    "inspect_direct": ("run_a1_scaled.py",
+                       ["--claims", "10", "--repeats", "1", "--variants", "1",
+                        "--variant-offset", "1", "--methods", "llm_direct",
+                        "--providers", "anthropic", "--budget", "0.1", "--yes"]),
+    "inspect_structured": ("run_a1_scaled.py",
+                           ["--claims", "10", "--repeats", "1", "--variants", "1",
+                            "--variant-offset", "4", "--methods", "llm_structured",
+                            "--providers", "anthropic", "--budget", "0.1", "--yes"]),
     # Post-hoc drift control (design amendment, reports/R5_design.md §3):
     # v0 "direct" again, because v1-v4 direct scored 51-60% against 2.0% for
     # v0 in Phase 5.
