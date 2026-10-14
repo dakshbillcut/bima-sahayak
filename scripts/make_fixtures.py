@@ -85,6 +85,22 @@ def main() -> None:
     assert status == 200, est
     write("estimate", est)
 
+    # W2: the pre-authorisation pack.
+    status, pre = dispatch("POST", "/api/preauth", {
+        "policy": {"sum_insured": 500000, "room_cap_pct": 1, "copay_pct": 10,
+                   "deductible": 0, "proportionate": True,
+                   "exclude_pharmacy": True, "exclude_consumables": True,
+                   "exclude_implant": True,
+                   "insurer": "Demo General Insurance",
+                   "policy_number": "DGI/2024/99887"},
+        "patient": {"name": "A. Kumar", "card_id": "DGI-CARD-5521"},
+        "admission": {"date": "2024-06-10", "days": 4,
+                      "room_rate_per_day": 10000,
+                      "room_type": "Above entitlement"},
+        "procedure_cost": 150000, "procedure_name": "Appendicectomy"})
+    assert status == 200, pre
+    write("preauth", pre)
+
     (OUT / "_PROVENANCE.json").write_text(
         json.dumps({"_provenance": stamp(script=__file__, seed=None,
                                          inputs=[ROOT / "prototype" / "scenarios.json"]),

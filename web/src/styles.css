@@ -229,3 +229,25 @@ td .chip { margin-left: 8px; }
 }
 .nav button:hover { color: var(--accent); }
 .nav button.on { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---- W2: pre-authorisation pack ---- */
+.form { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.form td { padding: 5px 8px; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+.flabel { width: 46%; color: var(--ink-2); }
+.fvalue b { font-family: var(--mono); }
+.blank { color: var(--ink-3); font-family: var(--mono); }
+.blank i { display: block; font-style: normal; font-size: 10.5px; margin-top: 2px; }
+.note b + .clause { margin-left: 6px; }
+
+@media print {
+  .no-print, header nav, header .banner, footer { display: none !important; }
+  .cols { display: block !important; }
+  .card { border: none; padding: 0 0 14px; margin: 0 0 14px;
+          break-inside: avoid; page-break-inside: avoid; }
+  body { background: #fff; color: #000; font-size: 11px; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 15px; }
+  .headline { border: 1px solid #999; }
+  .fig b { font-size: 16px; }
+  a[href]:after { content: ""; }
+}
