@@ -1,0 +1,57 @@
+{
+  "post_hoc": true,
+  "Qwen/Qwen2.5-0.5B": {
+    "with_duplicate": {
+      "n": 5,
+      "mean_excess": 0.1379,
+      "t": 0.346,
+      "p": 0.7469
+    },
+    "without_duplicate": {
+      "n": 51,
+      "mean_excess": 0.2584,
+      "t": 1.214,
+      "p": 0.2303
+    }
+  },
+  "Qwen/Qwen2.5-3B": {
+    "with_duplicate": {
+      "n": 5,
+      "mean_excess": 1.2229,
+      "t": 1.308,
+      "p": 0.2609
+    },
+    "without_duplicate": {
+      "n": 51,
+      "mean_excess": 0.5184,
+      "t": 2.309,
+      "p": 0.0251
+    }
+  },
+  "sequences_with_duplicates": 5,
+  "adjacent_duplicates": 2,
+  "_provenance": {
+    "script": "scripts\\r3_duplicate_sensitivity.py",
+    "argv": [],
+    "git": {
+      "commit": "91b6b7003d8b",
+      "dirty": true,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": 20260924,
+    "utc": "2026-10-14T08:41:29+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

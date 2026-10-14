@@ -71,3 +71,6 @@ models/*
 # Third-party packages installed for one research task (R7 OCR), kept out of
 # the shared environment and out of git; versions in docs/INVENTORY.md.
 /vendor/
+
+# per-sequence checkpoints of resumable runs (run_exchangeability --resume)
+/results/*.partial.jsonl
