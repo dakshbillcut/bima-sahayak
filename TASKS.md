@@ -127,6 +127,14 @@ the stub for the real loader.
 
 ### NEEDS-A
 
+- `NEEDS-A:` **Award text must pass through the redactor before it is shown.**
+  Owner's decision, 14 Oct: no award text in the UI, in letters or in a
+  release unless it has passed `bima.privacy.redact.redact_award(award)`.
+  This covers precedent snippets in V2 letters and any award view.
+  Held-out recall is 0.835, so about one mention in six still leaks; for
+  anything public, add human review (`reports/redaction_eval.md`). Nothing
+  shows award text today, so this is a rule for new code, not a bug.
+
 - ~~`NEEDS-A:`~~ **RESOLVED** (`85485ce`). **Register W1 (insurer scorecard)**: three one-line changes in
   Track A's files; the code is on `main` in Track B's own files.
   1. `src/bima/api/router.py`: `from .scorecard import scorecard` and
