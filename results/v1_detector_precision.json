@@ -1,0 +1,239 @@
+{
+  "seed": 20261014,
+  "sample_size": 50,
+  "documents_read": 200,
+  "labelled_by": "rule, applied in code; see the module docstring. Not human adjudication, and weaker than it.",
+  "floor": 0.8,
+  "detectors": [
+    {
+      "detector": "D1",
+      "hits_total": 480,
+      "sampled": 50,
+      "correct": 49,
+      "undecidable": 0,
+      "precision": 0.98,
+      "ci": [
+        0.895,
+        0.9965
+      ],
+      "eligible_for_score": true,
+      "reason": "",
+      "examples": [
+        {
+          "path": "data\\raw\\health_wordings\\pages__doc__policy_wording__Senior-First-Policy-Wording.pdf",
+          "term": "uttar pradesh",
+          "quote": "uttar pradesh",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\content__dam__nivabupa__PDF__standard-pa__Saral Suraksha Bima, MBHI _ Policy wording_v4.pdf",
+          "term": "insured persons",
+          "quote": "insured persons",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__group-care-360\u02da---policy-terms-and-conditions-(effective-from-30-january-2026-).pdf",
+          "term": "optional extension",
+          "quote": "optional extension",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\pages__doc__policy_wording__ReAssure-2.0-Policy-Wording.pdf",
+          "term": "insured person",
+          "quote": "insured person",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\policy_wordings_1614d4cf2d.pdf",
+          "term": "the oriental insurance",
+          "quote": "the oriental insurance",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "detector": "D2",
+      "hits_total": 145,
+      "sampled": 50,
+      "correct": 50,
+      "undecidable": 0,
+      "precision": 1.0,
+      "ci": [
+        0.9287,
+        1.0
+      ],
+      "eligible_for_score": true,
+      "reason": "",
+      "examples": [
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__student-explore-health-unlimited---policy-terms-and-conditions.pdf",
+          "kind": "in_the_opinion",
+          "start": 141507,
+          "end": 141550,
+          "quote": "However, where the circumstances of a claim warrant an investigation in the opinion of the Company, it shall initiate and complete such investigation at the earliest in",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\healthinsurance__buy-insurance-online__assets__policy-wording__diamond.pdf",
+          "kind": "company_may_at_its",
+          "start": 115481,
+          "end": 115510,
+          "quote": "acting on their behalf, under this Policy. Under such circumstances We may at Our sole discretion cancel the Policy and the premium paid shall be forfeited to Us. X.",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__student-explore-health-unlimited---policy-terms-and-conditions.pdf",
+          "kind": "to_satisfaction",
+          "start": 73552,
+          "end": 73586,
+          "quote": "et or Boarding Pass of the Common Carrier or any other proof to the satisfaction of the Company v. Medical Practitioner's certificate in case of Injury stating",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__care-heart---policy-terms-and-conditions-(effective-from-03-september-2025).pdf",
+          "kind": "in_the_opinion",
+          "start": 76726,
+          "end": 76758,
+          "quote": "However, where the circumstances of a claim warrant an investigation in the opinion of the Company, it shall initiate and complete such investigation at the earliest in",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__group-care-360\u02da---policy-terms-and-conditions-(effective-from-30-january-2026-).pdf",
+          "kind": "in_the_opinion",
+          "start": 267897,
+          "end": 267939,
+          "quote": "e circumstances of a claim warrant an investigation in the opinion of the Company, it shall initiate and complete such investigation at the",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "detector": "D3",
+      "hits_total": 1199,
+      "sampled": 50,
+      "correct": 50,
+      "undecidable": 0,
+      "precision": 1.0,
+      "ci": [
+        0.9287,
+        1.0
+      ],
+      "eligible_for_score": true,
+      "reason": "",
+      "examples": [
+        {
+          "path": "data\\raw\\health_wordings\\ASSY_CIS_f80dd71e8b.pdf",
+          "number": "1",
+          "known": [],
+          "quote": "tion of Mortal Remains: Following an admissible claim under Section 1 \u2013 Accidental Death, the Company shall pay for repatriation",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\content__dam__nivabupa__PDF__health-premia__Health premia_Policy wordings_May 22_v3.pdf",
+          "number": "5.1.1",
+          "known": [],
+          "quote": "ollowing conditions: a. Waiting Periods as specified under Section 5.1.1 shall apply afresh to the geographical coverage in USA & Ca",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\-__media__Project__ABSLI__Files__ABSLI-Guaranteed-Annuity-Plus__Group-ABSLI-Guaranteed-Annuity-Plus-Policy-Contract--V06.pdf",
+          "number": "38",
+          "known": [],
+          "quote": "gnment or transfer of a Policy should be in accordance with Section 38 of the Insurance Act, 1938 as amended by the Insurance Laws",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\content__dam__nivabupa__PDF__Health-Companion__health-companion-policy-wording.pdf",
+          "number": "4.1",
+          "known": [],
+          "quote": "apply to any claim under Section 3.10 (Health Checkup) and Section 4.1 (Hospital Cash). 6. Exclusions 6.1. Standard Exclusions",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\content__dam__nivabupa__PDF__health-premia__Health premia_Policy wordings_May 22_v3.pdf",
+          "number": "3.15",
+          "known": [],
+          "quote": "tion 3.12 (Health Check-up), Section 3.14 (Premium Waiver), Section 3.15 (Pharmacy and diagnostic services), Section 4.1 (Personal",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "detector": "D4",
+      "hits_total": 306,
+      "sampled": 50,
+      "correct": 50,
+      "undecidable": 0,
+      "precision": 1.0,
+      "ci": [
+        0.9287,
+        1.0
+      ],
+      "eligible_for_score": true,
+      "reason": "",
+      "examples": [
+        {
+          "path": "data\\raw\\health_wordings\\content__dam__maxbupa__PDF__Heart-Beat__Heartbeat-Policy-Wordings.pdf",
+          "code": "Excl01",
+          "title": "Pre-Existing Diseases",
+          "quote": "Excl01: Pre-Existing Diseases",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\Group_Domestic_Travel_Insurance_CIS_66997071da.pdf",
+          "code": "Excl03",
+          "title": "30-day waiting period",
+          "quote": "Excl03: 30-day waiting period",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__super_mediclaim_customer_information_sheet.pdf",
+          "code": "Excl08",
+          "title": "Cosmetic or plastic surgery",
+          "quote": "Excl08: Cosmetic or plastic surgery",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\cms__public__uploads__download_center__ultimate-care---customer-information-sheet.pdf",
+          "code": "Excl10",
+          "title": "Breach of law",
+          "quote": "Excl10: Breach of law",
+          "correct": true
+        },
+        {
+          "path": "data\\raw\\health_wordings\\content__dam__maxbupa__PDF__Heart-Beat__policy wording.pdf",
+          "code": "Excl18",
+          "title": "Maternity",
+          "quote": "Excl18: Maternity",
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\check_detector_precision.py",
+    "argv": [
+      "211"
+    ],
+    "git": {
+      "commit": "99588df5aea8",
+      "dirty": true,
+      "branch": "slice/V1-scores"
+    },
+    "seed": 20261014,
+    "utc": "2026-10-14T08:06:14+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

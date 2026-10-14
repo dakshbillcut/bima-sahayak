@@ -1,0 +1,34 @@
+{
+  "available": true,
+  "summary": {
+    "n_specs": 133,
+    "n_clarity_scored": 133,
+    "n_coverage_scored": 35,
+    "n_no_room_rule": 98,
+    "n_no_text": 0,
+    "eligible_detectors": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "excluded_detectors": [],
+    "basket_size": 12,
+    "kendall_tau_b_vs_basket_b": 0.976,
+    "tau_paired_on": 35,
+    "distinct_coverage_scores": 8,
+    "distinct_coverage_scores_basket_b": 8,
+    "clarity_tau_b_under_weight_perturbation": {
+      "draws": 20,
+      "min": 0.8346,
+      "median": 0.9164,
+      "max": 0.9809
+    },
+    "clarity_mean": 69.07,
+    "coverage_mean": 65.39,
+    "mean_defaults_used": 3.54
+  },
+  "on_screen": "These scores describe the wording and the money paid on a standard set of claims. They are not a recommendation to buy or not buy a policy.",
+  "computed_at": "2026-10-14T08:13:40+00:00",
+  "script": "scripts\\run_policy_scores.py"
+}

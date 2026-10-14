@@ -249,3 +249,52 @@ export async function buildPreauth(payload: {
   if (__USE_FIXTURES__) return fixture<Preauth>("preauth");
   return call<Preauth>("/api/preauth", payload);
 }
+
+// ---------------------------------------------------------------- V1 types
+
+export type PolicyFindings = {
+  has_definitions_section?: boolean;
+  dangling_references?: number;
+  deep_chains?: number;
+  undefined_terms?: number;
+  discretion_by_kind?: Record<string, number>;
+  duplicated_standard?: string[];
+  standard_codes_cited?: number;
+};
+
+export type PolicyRow = {
+  doc_id: string; insurer: string; product: string; uin: string | null;
+  clarity: number | null; coverage: number | null;
+  coverage_reason: string; n_defaults: number;
+  findings: PolicyFindings;
+};
+
+export type PolicySummary = {
+  available: boolean;
+  reason?: string;
+  summary?: {
+    n_specs: number; n_clarity_scored: number; n_coverage_scored: number;
+    n_no_room_rule: number; clarity_mean: number; coverage_mean: number;
+    mean_defaults_used: number; distinct_coverage_scores: number;
+    kendall_tau_b_vs_basket_b: number;
+  };
+  on_screen?: string;
+  computed_at?: string;
+};
+
+export async function getPolicySummary(): Promise<PolicySummary> {
+  if (__USE_FIXTURES__) return fixture<PolicySummary>("policies_summary");
+  return call<PolicySummary>("/api/policies/summary");
+}
+
+export async function getPolicies(sort: string, insurer?: string): Promise<{
+  available: boolean; policies: PolicyRow[]; count: number;
+  insurers: string[]; on_screen: string;
+}> {
+  if (__USE_FIXTURES__) {
+    const f = await fixture<{ available: boolean; policies: PolicyRow[];
+      count: number; insurers: string[]; on_screen: string }>("policies");
+    return f;
+  }
+  return call("/api/policies", { sort, insurer });
+}

@@ -21,6 +21,9 @@ from .adjudication import run as run_adjudication
 from .estimate import estimate as run_estimate
 from .estimate import search
 from .models import PROVIDER
+from .policies import detail as policy_detail_of
+from .policies import listing as policy_listing
+from .policies import summary as policy_summary_of
 from .preauth import build_pack
 from .settings import SETTINGS
 from .voice import LANGUAGES, transcribe
@@ -113,6 +116,19 @@ def preauth(payload: dict) -> tuple[int, dict]:
     return 200, build_pack(payload)
 
 
+def policies(payload: dict) -> tuple[int, dict]:
+    """V1: every scored policy, with its clarity and coverage scores."""
+    return 200, policy_listing(payload)
+
+
+def policy_detail(payload: dict) -> tuple[int, dict]:
+    return 200, policy_detail_of(payload)
+
+
+def policy_summary(_: dict) -> tuple[int, dict]:
+    return 200, policy_summary_of()
+
+
 def voice(payload: dict) -> tuple[int, dict]:
     """Base64 audio in, transcript out. Degrades to a reason, never an error."""
     import base64
@@ -144,6 +160,9 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/procedures"): procedures_search,
     ("POST", "/api/estimate"): estimate_before_admission,
     ("POST", "/api/preauth"): preauth,
+    ("GET", "/api/policies/summary"): policy_summary,
+    ("POST", "/api/policies"): policies,
+    ("POST", "/api/policy"): policy_detail,
     ("POST", "/api/voice"): voice,
 }
 
