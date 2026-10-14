@@ -210,3 +210,14 @@ def test_the_recorded_run_documents_its_own_dropout():
     for summary in runs[0]["summaries"]:
         assert summary["n"] + summary["n_failed"] == 120, (
             "every sampled award is either scored or counted as dropped")
+
+
+def test_contamination_records_its_source_when_data_lives_elsewhere(tmp_path, monkeypatch):
+    """R5 guided crashed after all its calls on ``relative_to(ROOT)``."""
+    import importlib.util
+    monkeypatch.setenv("BIMA_DATA_ROOT", str(tmp_path))
+    spec = importlib.util.spec_from_file_location(
+        "rc_paths", ROOT / "scripts" / "run_contamination.py")
+    rc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rc)
+    assert rc.source_label(rc.AWARDS) == "data/processed/awards.jsonl"

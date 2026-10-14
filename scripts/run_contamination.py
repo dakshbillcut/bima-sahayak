@@ -39,6 +39,16 @@ AWARDS = DATA / "awards.jsonl"
 RECENT = DATA / "awards_recent.jsonl"
 A3_TEST = DATA / "a3_entailment" / "test.jsonl"
 OUT = ROOT / "results" / "contamination.json"
+
+
+def source_label(src: Path) -> str:
+    """The input's path as recorded in the results, relative to the data root.
+
+    It used to be ``src.relative_to(ROOT)``, which raises once the data lives
+    in another checkout (BIMA_DATA_ROOT): R5's n = 200 guided run crashed on
+    this line after all 400 calls, and its per-award rows were lost.
+    """
+    return src.relative_to(DATA.parents[1]).as_posix()
 SEED = 20260924
 
 #: Stop a provider's leg after this many calls in a row fail. An exhausted
@@ -216,7 +226,7 @@ def guided_completion(n: int, providers: list[str], budget: float,
     return {"prefix_chars": prefix_chars,
             "n_requested": n,
             "cohort": label,
-            "source": str(src.relative_to(ROOT)),
+            "source": source_label(src),
             "year_min": year_min, "year_max": year_max,
             "summaries": [s.__dict__ for s in summaries]}
 
