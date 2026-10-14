@@ -319,8 +319,8 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 ### RUNNING jobs
 
-- `RUNNING:` **R2** life ladder (GPU), 17 of 24 runs at 15:14 IST, expected end **~16:20 IST**.
-- `RUNNING:` **A3 v2** prompted arms (API, no GPU), started 15:00 IST.
-- `RUNNING:` **A3 v2** encoder retraining, 15 runs (GPU), starts when R2 ends, expected end **~17:45 IST**.
+- `RUNNING:` **R2** life ladder (GPU), 20 of 24 runs at 16:20 IST (ModernBERT-large runs take ~30 min each), expected end **~18:20 IST**.
+- A3 v2 prompted arms: done (3-shot Claude re-run in full after the per-arm cap cut it short).
+- `RUNNING:` **A3 v2** encoder retraining, 15 runs (GPU), starts when R2 ends, expected end **~19:45 IST**.
 
 Track A: please take no laptop latency or memory measurements until the GPU lines are removed.
