@@ -511,10 +511,15 @@ resemble each other, so intervals resample whole documents or awards (a
 - **Superseded / withdrawn:** n = 2,209 results; 0.917 (bug 1); ECE 0.0000
   (bug 2); majority 0.812 (bug 3); "TF-IDF beats metadata".
 
-### B3. Reading a hospital bill: not run
+### B3. Reading a hospital bill: synthetic bills only (R7)
 
 No real bills were obtained. The owner decided (D8) that B3 runs on synthetic
-bills only, clearly labelled (task R7).
+bills only, clearly labelled. R7 rendered 60 synthetic bills in three layouts
+and four fonts at three scan qualities and read them back with RapidOCR
+(`reports/R7_synthetic_bill_reading.md`). The pre-registered reader fully read
+56, 36 and 17 of 60 (clean, scan, poor); every failure above 1.1° of tilt was
+the row grouping, not the characters. A deskew step added afterwards, and
+labelled post-hoc, read 56, 55 and 49. Nothing here describes real bills.
 
 ### B4. The verification ladder (current: n = 100)
 
@@ -682,11 +687,12 @@ huggingface_hub).
 
 ---
 
-## 8. Every bug found (1 to 21, and one open)
+## 8. Every bug found (1 to 25, and one open)
 
 Every one was **silent**: a plausible wrong number, not an error. Each fixed
 bug is pinned by a test shown to fail when the bug is put back
-(`scripts/verify_silent_bugs.py`: **21 of 21 verified**).
+(`scripts/verify_silent_bugs.py`: **21 of 21 verified**). Bugs 22–25, found
+on 14 October, are fixed and documented but not yet in that harness.
 
 | # | What it was | How it was caught | What it would have done |
 |---|---|---|---|
@@ -711,6 +717,10 @@ bug is pinned by a test shown to fail when the bug is put back
 | 19 | Negative sampler stepped by 7 through exactly 7 options | same | duplicate negatives |
 | 20 | Definitions parser could not read "2.1" numbering | median 0 defined terms | D1 counts inflated |
 | **21** | `merge_paper_tables.py` read Phase 2 from its own output, so a second run wrote the B2/A3/B1 tables as `{}` | empty sections in `results/paper_tables.json`, found 13 Oct | the file the paper is regenerated from silently lost three tables. **Fixed 14 Oct; tables regenerated with no API spend; revert-verified** |
+| 22 | Runners wrote results only at the end; A1 never wrote per-claim rows at all | an interruption at 01:43 killed R3 (58 of 60 sequences) and R5 with no traceback | $7.83 of R5 calls survive only as console rates; R3 restarted from zero. **Fixed** (`d0f88c8`): A1 appends rows per cell; R3 checkpoints each sequence with the generator state and resumes to an identical result (checked) |
+| 23 | Calls stopped by a run's `--budget` were scored as "unparsed" | R5 PAL v4 showed 39% exact, 54% unparsed; the rows said "stopped: budget reached" | a wording would have been reported as breaking PAL. **Fixed** (`71c1269`): the runner warns that the calls were not sent; v4 re-run |
+| 24 | The disclosure extractor gave two blocks on one page the same period label | a test re-summing NL-39 buckets got 5,85,584 against a printed 1,26,776 | ManipalCigna's year-to-date and quarter figures indistinguishable. **Fixed**: such blocks are marked "ambiguous" and never used; blocks are numbered |
+| 25 | The scorecard said cashless approval time is "not published by IRDAI or insurers" | the extractor's own scope note: no source says so | an unsupported claim on every card. **Fixed**: each gap states only what its source supports |
 | *open* | A casing-variant duplicate book crossed the A3 health train/test split (and B2's folds); ids hash the filename, so every by-id check passed | 14 Oct data audit; `scripts/audit_a3_leakage.py` | 60% of the A3 health test set seen in training; headline A3 comparison changed (section 4). **Measured, not yet fixed**: fixing it means re-splitting a test set, which is on the plan's ask-first list |
 
 Numbering follows the harness. (`docs/STATUS_REPORT.md` §3 calls the A1
