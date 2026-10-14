@@ -273,6 +273,9 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
 12. **R5:** v0 "direct" re-run reproduces Phase 5 exactly (2.0%), so the
     51–60% of paraphrases v1–v4 is wording, not drift; their cost implies
     ~500 output tokens per answer against ~9 for v0. PAL v1–v3 82–85%.
+13. **W1:** in the insurers' own returns, FY2024-25 health claims repudiated
+    run 1.6%–7.4% of claims settled or repudiated; two public insurers print
+    large separate "closed" rows; nothing is ranked.
 14. **R3:** on Qwen2.5-3B the canonical-order excess is significant
     (t = +2.65, p = 0.0105), reversing the 0.5B null; survives dropping
     duplicated-award sequences (p = 0.025, post-hoc). `reports/R3_exchangeability_3B.md`.
@@ -280,9 +283,6 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
     Claude reason despite "digits only" (10/10 inspected); guided completion
     n = 200 gap −0.0051 [−0.0084, −0.0018]. R5 spent $12.96 of $14, no
     reserve. `reports/R5_prompt_sensitivity.md`.
-13. **W1:** in the insurers' own returns, FY2024-25 health claims repudiated
-    run 1.6%–7.4% of claims settled or repudiated; two public insurers print
-    large separate "closed" rows; nothing is ranked.
 
 ### Disagreements between the plan and the repository
 
