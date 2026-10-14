@@ -224,6 +224,16 @@ with ledger.charge("V2V3", est, model=MODEL_ID, purpose="V2 letter, scenario 17"
   in the main checkout). **Copy it alongside the session-end `git bundle`**
   until there is a remote, so the spend record exists in two places.
 
+### Announcement for Track A: the award corpus is deduplicated (14 Oct, owner's decision)
+
+`data/processed/awards.jsonl` and `awards_recent.jsonl` in the shared data root
+now hold **15,305 distinct awards** (was 18,444 rows). The originals are kept
+as `*.with_duplicates.jsonl`, the old DuckDB files as `*.with_duplicates.duckdb`,
+and every dropped id is mapped in `award_duplicates.jsonl`. Anything that
+reads awards (scorecard, BM25 rebuilds) now sees the deduplicated corpus. The
+shipped `models/` BM25 index was built before this and is unchanged.
+`scripts/dedupe_awards.py`; `results/award_dedup.json`.
+
 ### Done
 
 - **B1** read-only drafting (13–14 Oct).

@@ -1,0 +1,103 @@
+{
+  "awards.jsonl": {
+    "before": {
+      "rows": 9832,
+      "ids": 7203,
+      "texts": 6767,
+      "by_line": {
+        "other": 377,
+        "health": 3525,
+        "life": 5930
+      }
+    },
+    "after": {
+      "rows": 6767,
+      "ids": 6767,
+      "texts": 6767,
+      "by_line": {
+        "life": 3261,
+        "other": 365,
+        "health": 3141
+      }
+    }
+  },
+  "awards_recent.jsonl": {
+    "before": {
+      "rows": 8612,
+      "ids": 8612,
+      "texts": 8538,
+      "by_line": {
+        "health": 113,
+        "life": 8249,
+        "other": 250
+      }
+    },
+    "after": {
+      "rows": 8538,
+      "ids": 8538,
+      "texts": 8538,
+      "by_line": {
+        "health": 113,
+        "life": 8180,
+        "other": 245
+      }
+    }
+  },
+  "dropped": {
+    "repeated row": 2629,
+    "same text, other id": 510
+  },
+  "dropped_by_source_doc": {
+    "GIC__mediclaim__Mediclaim-Book14.pdf": 188,
+    "GIC__mediclaim__MediClaim-Book17.pdf": 65,
+    "GIC__mediclaim__MediClaim-Book14.pdf": 42,
+    "GIC__mediclaim__MediClaim-Book18.pdf": 33,
+    "LIC__deathclaim__DeathClaim-Book18.pdf": 24,
+    "GIC__mediclaim__MediClaim-Book16.pdf": 22,
+    "GIC__mediclaim__MediClaim-Book9.pdf": 12,
+    "AwardsMonthwise__Apr2023__1004_Mis-sellingApr2023.pdf": 10,
+    "GIC__mediclaim__MediClaim-Book19.pdf": 9,
+    "LIC__deathclaim__DeathClaim-Book10.pdf": 8,
+    "AwardsMonthwise__Feb2023__1004_Mis-sellingFeb2023.pdf": 8,
+    "AwardsMonthwise__Feb2019__Misselling_Feb_2019.pdf": 7,
+    "GIC__mediclaim__MediClaim-Book11.pdf": 5,
+    "AwardsMonthwise__Aug2022__1004_Mis-sellingAug2022.pdf": 5,
+    "AwardsMonthwise__May2019__Misselling_May_2019.pdf": 5
+  },
+  "rule": "one record per whitespace- and case-normalised full_text; first by (file, source_doc, source_page_start, award_id); originals kept as *.with_duplicates.jsonl",
+  "_provenance": {
+    "script": "scripts\\dedupe_awards.py",
+    "argv": [],
+    "git": {
+      "commit": "259e51ae0f27",
+      "dirty": true,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": null,
+    "utc": "2026-10-14T09:23:51+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.with_duplicates.jsonl": {
+        "exists": true,
+        "bytes": 57423320,
+        "sha256": "34647c33651b26ea"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards_recent.with_duplicates.jsonl": {
+        "exists": true,
+        "bytes": 84389941,
+        "sha256": "17ce2a78bafd07a3"
+      }
+    }
+  }
+}

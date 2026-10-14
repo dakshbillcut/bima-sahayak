@@ -692,11 +692,11 @@ huggingface_hub).
 
 ---
 
-## 8. Every bug found (1 to 25, and one open)
+## 8. Every bug found (1 to 26, and one open)
 
 Every one was **silent**: a plausible wrong number, not an error. Each fixed
 bug is pinned by a test shown to fail when the bug is put back
-(`scripts/verify_silent_bugs.py`: **21 of 21 verified**). Bugs 22–25, found
+(`scripts/verify_silent_bugs.py`: **21 of 21 verified**). Bugs 22–26, found
 on 14 October, are fixed and documented but not yet in that harness.
 
 | # | What it was | How it was caught | What it would have done |
@@ -726,6 +726,7 @@ on 14 October, are fixed and documented but not yet in that harness.
 | 23 | Calls stopped by a run's `--budget` were scored as "unparsed" | R5 PAL v4 showed 39% exact, 54% unparsed; the rows said "stopped: budget reached" | a wording would have been reported as breaking PAL. **Fixed** (`71c1269`): the runner warns that the calls were not sent; v4 re-run |
 | 24 | The disclosure extractor gave two blocks on one page the same period label | a test re-summing NL-39 buckets got 5,85,584 against a printed 1,26,776 | ManipalCigna's year-to-date and quarter figures indistinguishable. **Fixed**: such blocks are marked "ambiguous" and never used; blocks are numbered |
 | 25 | The scorecard said cashless approval time is "not published by IRDAI or insurers" | the extractor's own scope note: no source says so | an unsupported claim on every card. **Fixed**: each gap states only what its source supports |
+| 26 | **My own data loss.** The first version of `dedupe_awards.py` treated a missing stamp file as "a fresh parse" and moved the deduplicated `awards.jsonl` over the kept original; both originals (with duplicates) and the duplicate map were overwritten | the kept original's hash equalled the deduplicated file's right after the second run | the only copies of the original award files. **Recovered byte for byte** from the DuckDB databases built from them (hashes 34647c33…, 17ce2a78… and sizes match those recorded before the run). **Fixed**: a kept original is never overwritten; no stamp means refuse; a fresh parse keeps the old original under a timestamp; four tests, one of them the failing case |
 | *open* | A casing-variant duplicate book crossed the A3 health train/test split (and B2's folds); ids hash the filename, so every by-id check passed | 14 Oct data audit; `scripts/audit_a3_leakage.py` | 60% of the A3 health test set seen in training; headline A3 comparison changed (section 4). **Measured, not yet fixed**: fixing it means re-splitting a test set, which is on the plan's ask-first list |
 
 Numbering follows the harness. (`docs/STATUS_REPORT.md` §3 calls the A1

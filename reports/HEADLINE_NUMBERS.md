@@ -209,10 +209,11 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 | # | Number | n | Interval | Status | Source | Reproduce |
 |---|---|---|---|---|---|---|
-| K1 | Awards, distinct ids: **15,814** (7,203 + 8,612 − 1 shared); rows 18,444; distinct texts **15,307** | — | — | current | `results/corpus_counts.json` | `python scripts/corpus_counts.py` |
-| K1b | Life distinct **11,556** (not 11,557); health **3,638** | — | — | current | same | same |
-| K2 | Life award rows that are exact duplicates: **2,622 of 5,930 (44%)**; health **0 of 3,525** | — | — | current | same | same |
-| K3 | Recent corpus: **8,612** awards, **3,527** dated 2018+; 8,249 life, 113 health | — | — | current | `reports/04` §4; `reports/08` §6 | `python scripts/<award re-parse>` (see PAPER_FACTS item 1) |
+| K0 | **Awards after deduplication (owner's decision, 14 Oct): 15,305 distinct** (6,767 + 8,538): health **3,254** (3,141 + 113), life **11,441** (3,261 + 8,180), other 610. Dropped 3,139 rows: 2,629 repeated rows and 510 copies of an award under another id (every such group shares one case number) | — | — | current | `results/award_dedup.json`; map `data/processed/award_duplicates.jsonl` | `python scripts/dedupe_awards.py` (originals kept as `*.with_duplicates.jsonl`) |
+| K1 | Awards, distinct ids: **15,814** (7,203 + 8,612 − 1 shared); rows 18,444; distinct texts **15,307** | — | — | **superseded** by K0 (counted before deduplication) | `results/corpus_counts.json` | `python scripts/corpus_counts.py` |
+| K1b | Life distinct **11,556** (not 11,557); health **3,638** | — | — | **superseded** by K0 (counted before deduplication) | same | same |
+| K2 | Life award rows that are exact duplicates: **2,622 of 5,930 (44%)**; health **0 of 3,525** | — | — | **superseded** by K0 (counted before deduplication) | same | same |
+| K3 | Recent corpus: **8,612** awards, **3,527** dated 2018+; 8,249 life, 113 health | — | — | **superseded** by K0 (before deduplication: 8,538 distinct, 8,180 life after) | `reports/04` §4; `reports/08` §6 | `python scripts/<award re-parse>` (see PAPER_FACTS item 1) |
 | K4 | Outcome determined on **67.8%** of awards.jsonl | 9,832 rows | — | current | `docs/STATUS_REPORT.md` §2 | `python scripts/reclassify_outcomes.py` (dry run by default) |
 | K5 | e-Jagriti consumer judgments: **1,242** across 54 commissions | — | — | current | same | — |
 
