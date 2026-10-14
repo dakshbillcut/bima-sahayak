@@ -127,7 +127,7 @@ the stub for the real loader.
 
 ### NEEDS-A
 
-- `NEEDS-A:` **Register W1 (insurer scorecard)**: three one-line changes in
+- ~~`NEEDS-A:`~~ **RESOLVED** (`85485ce`). **Register W1 (insurer scorecard)**: three one-line changes in
   Track A's files; the code is on `main` in Track B's own files.
   1. `src/bima/api/router.py`: `from .scorecard import scorecard` and
      `("POST", "/api/scorecard"): scorecard,` (payload optional:
@@ -140,7 +140,7 @@ the stub for the real loader.
      already committed). Contract text for `web/API_CONTRACT.md` is in
      `reports/W1_scorecard.md` §API.
   Tests: `tests/test_api_scorecard.py`. No deadline.
-- `NEEDS-A:` **Register W4 (porting advisor)**, same pattern:
+- ~~`NEEDS-A:`~~ **RESOLVED** (`85485ce`). **Register W4 (porting advisor)**, same pattern:
   1. router: `from .porting import policies as porting_policies, porting` and
      `("POST", "/api/porting"): porting,` `("POST", "/api/porting/policies"): porting_policies,`
   2. App.tsx SCREENS: `{ id: "switch", label: "Switching policy", render: () =>

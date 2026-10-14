@@ -23,9 +23,9 @@ Last updated: 14 October 2026, after T2.
 | 10 | ULIP / endowment mis-selling and true cost | **not started** | V4 + W5 | — | — | — | — |
 | 11 | Insurance Q&A copilot | **not started** | V3 | — | — | — | — |
 | 12 | Portfolio dashboard | **not started** | W3 | — | — | — | — |
-| 13 | Rebroking | **built (workaround)**, awaiting route registration (NEEDS-A) — porting advisor: window, credits and remaining waits from each policy's own clause; no sale, no ranking | W4 (advisor, no sale) | — | `test_porting.py`, `test_api_porting.py` | `reports/W4_porting.md` | — |
+| 13 | Rebroking | **built (workaround)** — porting advisor (route and screen registered, `85485ce`): window, credits and remaining waits from each policy's own clause; no sale, no ranking | W4 (advisor, no sale) | — | `test_porting.py`, `test_api_porting.py` | `reports/W4_porting.md` | — |
 | 14 | Comparison from AA / ABHA data | **not started** | W3 (upload); AA and ABHA themselves out of scope | — | — | — | — |
-| 15 | Insurer scorecard | **built (workaround)**, awaiting route registration (NEEDS-A) — Ombudsman awards plus insurers' own NL-37/NL-39 and the Ombudsman's H3 statement, every used total re-checked; alphabetical, no ranking; Care and Star NL figures held back for the owner | W1 (published data) | — | `test_scorecard_*.py`, `test_api_scorecard.py` | `reports/W1_scorecard.md` | — |
+| 15 | Insurer scorecard | **built (workaround)** — route and screen registered (`85485ce`); Ombudsman awards plus insurers' own NL-37/NL-39 and the Ombudsman's H3 statement, every used total re-checked; alphabetical, no ranking; Care and Star NL figures held back for the owner | W1 (published data) | — | `test_scorecard_*.py`, `test_api_scorecard.py` | `reports/W1_scorecard.md` | — |
 | 16 | Problem clauses in policy wordings | **built** — V1 step 2: four detectors, each precision-checked before it counts (D1 0.98, D2/D3/D4 1.00) | V1 | — | `test_scores.py` (28) | `reports/V1_scores.md` | "Policy scores" |
 | 17 | Score for every policy | **built** — V1 steps 3-4: clarity 133/133, coverage 35/133 (98 state no room rule, reported as not available) | V1 | — | `test_scores.py` (28) | `reports/V1_scores.md` | "Policy scores" |
 | 18 | Synthetic hospital bills | **built** | `bima.synth.bills` | `v0.1-demo` | `test_wording_and_synth.py` | — | — |
