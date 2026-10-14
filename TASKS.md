@@ -127,6 +127,21 @@ the stub for the real loader.
 
 ### NEEDS-A
 
+- `NEEDS-A:` **`docs/LAPTOP_SETUP.md`: add the model-download login step**
+  (owner's decision 14 Oct: models ship as private GitHub Release `models-v1`,
+  USB stays the fallback). Suggested text, to place before the first run:
+
+  > **Get the models (442 MB).** The repository is private, so sign in to
+  > GitHub once, by any one of: (a) `gh auth login` if the GitHub CLI is
+  > installed; (b) set `GITHUB_TOKEN` to a token with read access to
+  > `dakshbillcut/bima-sahayak`; (c) do nothing extra if `git clone` of the
+  > repository already worked, because Git Credential Manager holds the login.
+  > Then run `python scripts/fetch_models.py`. It downloads into `models/` and
+  > checks every file's sha256 against `data/manifests/models_manifest.json`;
+  > a mismatched file is deleted, never loaded. **No internet or download
+  > blocked?** Copy `models/` from the USB stick and run
+  > `python scripts/fetch_models.py --verify-only`.
+
 - `NEEDS-A:` **Award text must pass through the redactor before it is shown.**
   Owner's decision, 14 Oct: no award text in the UI, in letters or in a
   release unless it has passed `bima.privacy.redact.redact_award(award)`.
