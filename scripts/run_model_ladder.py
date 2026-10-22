@@ -175,7 +175,9 @@ def run_cell(model: str, method: str, cases: list[tuple],
         # What the arm actually was, not what it was labelled.
         "effort_requested": effort or "model default",
         "thinking_mode": raw.thinking_mode,
-        "temperature_sent": raw.sends_temperature,
+        "temperature_pinned": raw.temperature_in_effect is not None,
+        "temperature_value": raw.temperature_in_effect,
+        "temperature_ever_refused": not raw.sends_temperature,
         "api_notes": list(raw.api_notes),
     }
 
@@ -273,7 +275,7 @@ def main() -> None:
             "from the earlier A1 figures, so compare within this study",
             "the 5-generation models refuse `temperature`, so they cannot be "
             "pinned to 0 and carry sampling variance the 4-generation models "
-            "do not; per-cell `temperature_sent` records which is which",
+            "do not; per-cell `temperature_pinned` records which is which",
             "`thinking_mode` per cell records what the API accepted, not what "
             "was asked for: an arm whose prompt forbids explanation still "
             "reasons unless effort pins it, and that reasoning is billed as "

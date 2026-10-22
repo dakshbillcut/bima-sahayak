@@ -108,6 +108,11 @@ class AnthropicClient:
         #: what was asked for. A study reports this per cell: an arm labelled
         #: "direct" that silently ran with hidden reasoning is not a direct arm.
         self.thinking_mode = "not yet called"
+        #: The temperature actually present in the last request body, or None
+        #: if none was sent. `sends_temperature` only records whether the API
+        #: ever refused one, which is not the same thing: on the effort path
+        #: temperature is never offered, so it is never refused either.
+        self.temperature_in_effect: float | None = None
         #: Every parameter the API refused, verbatim, so a run can be audited
         #: for silent degradation rather than trusting the label on the arm.
         self.api_notes: list[str] = []
@@ -167,22 +172,24 @@ class AnthropicClient:
             "max_tokens": max_tokens or self.max_tokens_default,
             "messages": [{"role": "user", "content": prompt}],
         }
-        # The 5-generation models reject `temperature` outright:
-        #   HTTP 400: `temperature` is deprecated for this model.
-        # Rather than hard-code which ones (a list that goes stale the week a
-        # model ships), send it, and drop it permanently for this client the
-        # first time the API says no. `self.sends_temperature` then records
-        # what actually happened, so a study can report that those models were
-        # NOT pinned to temperature 0 and carry sampling variance the older
-        # ones do not.
-        if self.sends_temperature:
-            body["temperature"] = temperature
+        # `temperature` and adaptive thinking are mutually exclusive, which is
+        # not obvious from either error message:
+        #   with both:        `temperature` may only be set to 1 when thinking
+        #                     is enabled or in adaptive mode
+        #   5-gen, alone:     `temperature` is deprecated for this model
+        # Sending both and reacting to the first refusal picked the wrong
+        # parameter to drop, and left a 4-generation model that *can* be
+        # pinned to 0 running unpinned. So they are never sent together, and
+        # `sends_temperature` records which models accept being pinned at all.
         if effort:
             body["thinking"] = {"type": "adaptive"}
             body["output_config"] = {"effort": effort}
             self.thinking_mode = f"adaptive/effort={effort}"
-        elif self.thinking_mode == "not yet called":
-            self.thinking_mode = "model default"
+        else:
+            if self.sends_temperature:
+                body["temperature"] = temperature
+            if self.thinking_mode == "not yet called":
+                self.thinking_mode = "model default"
         if system:
             body["system"] = system
 
@@ -196,6 +203,9 @@ class AnthropicClient:
         negotiations = 0
         attempt = 0
         while attempt < self.max_retries:
+            # Reflects the body about to be sent, so after the loop it says
+            # what the successful call actually carried.
+            self.temperature_in_effect = body.get("temperature")
             req = urllib.request.Request(
                 API, data=json.dumps(body).encode(), headers=self._headers,
                 method="POST")
@@ -223,8 +233,14 @@ class AnthropicClient:
                          or "effort" in low) and "thinking" in body):
                         body.pop("thinking", None)
                         body.pop("output_config", None)
+                        # Restore the pin that was withheld only to avoid the
+                        # conflict above. Dropping adaptive thinking must not
+                        # also cost this model its temperature control.
+                        if self.sends_temperature:
+                            body["temperature"] = temperature
                         self.thinking_mode = (
-                            f"effort={effort} REFUSED, ran at model default")
+                            f"effort={effort} REFUSED, ran at model default "
+                            f"with temperature={temperature}")
                         self._note(f"effort refused: {detail[:100]}")
                         negotiations += 1
                         continue

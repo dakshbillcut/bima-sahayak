@@ -133,3 +133,44 @@ between the patient's share and the insurer's. Re-asked as *"how many rupees
 does the insurer pay"*, every model answered `90000`. The probe is recorded here
 only so that nobody later mistakes it for evidence. The A1 prompts use the
 unambiguous wording.
+
+## 8. Amendment, 22 October 2026: `effort=low` is a dial, not an off-switch
+
+Recorded here, in its own commit, before the run it affects — the same
+discipline the V1 basket amendment followed.
+
+§4 claimed that `adaptive` + `effort=low` "drives thinking tokens to zero, so
+the four arms mean the same thing on every model." That was measured on a
+one-line toy prompt (a single co-payment). On the real A1 prompt — a full policy
+wording plus an itemised bill — `claude-opus-5-5` at `effort=low` still spent
+**458 thinking tokens over 3 calls**, about 150 a call. `claude-fable-5-1` at
+the same setting spent 0.
+
+So the premise does not hold. Stated correctly:
+
+- **On `claude-opus-5-5`, reasoning cannot be switched off at any setting this
+  API exposes.** `disabled` is refused, `between_tools` is refused, and the
+  lowest `adaptive` effort still reasons when the input is hard. The quantity
+  of reasoning is demand-driven, not caller-driven.
+- Therefore **`llm_direct` is not implementable on that model.** The cell is
+  still run and still reported, but it is *not* the same treatment as
+  `llm_direct` on a 4-generation model, and the direct-versus-CoT contrast is
+  not computed across generations. Reporting it as one contrast would attribute
+  to the prompt a difference produced by the model's floor on reasoning.
+- `effort` remains a meaningful dial, so M3 (the effort sweep) is unaffected and
+  becomes more interesting: it measures what buying more reasoning buys.
+
+This also sharpens the auditability point, which no accuracy table can soften:
+on the newest frontier model, the reasoning behind a settlement figure is
+**billed to the caller as output tokens and returned with empty content.** For
+a claim decision that must be explainable to a policyholder or an Ombudsman,
+the working is unavailable at any price.
+
+A second fix the smoke test forced, before any scored call: `temperature` and
+adaptive thinking are mutually exclusive, and reacting to the first refusal
+dropped the wrong one, leaving `claude-opus-4-5` — which *can* be pinned —
+running unpinned. The two are now never sent together, and each cell records
+`temperature_pinned` (was one actually in the request) separately from
+`temperature_ever_refused` (did the API reject one). The earlier field
+`temperature_sent` conflated the two and read `True` for models that were never
+pinned at all.
