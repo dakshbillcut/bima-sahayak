@@ -76,11 +76,17 @@ CAPS: dict[str, Decimal] = {
     "V2V3": Decimal("5"),
     "demo": Decimal("3"),
     "reserve": Decimal("3"),
+    #: A separate account: an Anthropic API key with $190 of credit, given by
+    #: the owner on 22 Oct 2026 for a thorough analysis across Claude models
+    #: (direct API, not OpenRouter). $5 is kept back as a margin against any
+    #: difference between token-priced estimates and Anthropic's billing.
+    "claude_direct": Decimal("185"),
 }
 
 #: The sum of the caps. Also enforced on its own, so that adding a task to
 #: ``CAPS`` cannot raise total spend without someone changing this line too.
-TOTAL_CAP = Decimal("25")
+#: $25 OpenRouter top-up + $185 of the owner's Anthropic credit.
+TOTAL_CAP = Decimal("210")
 
 #: Tasks that may only be charged with the owner's explicit approval
 #: (build plan §7: "spend from the reserve ... stop and ask").

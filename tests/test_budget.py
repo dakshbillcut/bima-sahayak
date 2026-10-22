@@ -27,8 +27,11 @@ def path(tmp_path):
 
 def test_caps_match_the_build_plan():
     assert {"R5": Decimal("14"), "V2V3": Decimal("5"),
-                    "demo": Decimal("3"), "reserve": Decimal("3")} == CAPS
-    assert TOTAL_CAP == sum(CAPS.values()) == Decimal("25")
+            "demo": Decimal("3"), "reserve": Decimal("3"),
+            "claude_direct": Decimal("185")} == CAPS
+    assert TOTAL_CAP == sum(CAPS.values()) == Decimal("210")
+    # the OpenRouter top-up's own caps are unchanged
+    assert sum(v for k, v in CAPS.items() if k != "claude_direct") == Decimal("25")
 
 
 def test_settled_spend_is_recorded_and_summed(path):
