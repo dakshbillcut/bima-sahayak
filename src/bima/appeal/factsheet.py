@@ -1,0 +1,234 @@
+"""V2 — the fact sheet: every fact a letter is allowed to contain.
+
+The letter is drafted by a model. The facts are not. This module builds one
+JSON object from the engine's trace and the user's own inputs, and that object
+is the *only* authority for any amount, date, clause or case number that may
+appear in the finished letter. `factlock` then checks the drafted text against
+it, token by token.
+
+Two decisions worth stating, because both are places where a letter could go
+wrong in a way nobody would notice:
+
+**The allow-list is built here, not inferred there.** `allowed_amounts` and the
+other allow-lists are computed from the trace while the trace is in hand, with
+a label saying where each value came from. A checker that re-derived them from
+the letter would be checking the letter against itself.
+
+**A precedent must be citable, not merely real.** The corpus's `award_id` is a
+sixteen-character content hash this project computed; it means nothing to an
+insurer's grievance cell and citing it would look like a fabrication. The
+citable reference is `case_no`, the Ombudsman's own complaint number, with the
+source document and page so the insurer can find it. A precedent whose
+`case_no` is missing is dropped rather than cited by hash, and the count of
+dropped precedents is reported in the sheet so a thin precedent section is
+visible rather than silently thin.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+
+
+class FactSheetError(ValueError):
+    """A fact sheet that cannot be built honestly from the inputs given."""
+
+
+@dataclass(frozen=True)
+class Precedent:
+    """One Ombudsman award from the corpus, as it may be cited.
+
+    `source_doc` and `page` travel with it so the citation can be checked.
+    """
+
+    case_no: str
+    insurer: str
+    source_doc: str
+    page: int | None
+    awarded_amount: Decimal | None
+    denial_grounds: tuple[str, ...] = ()
+
+    def as_dict(self) -> dict:
+        return {"case_no": self.case_no, "insurer": self.insurer,
+                "source_doc": self.source_doc, "page": self.page,
+                "awarded_amount": (float(self.awarded_amount)
+                                   if self.awarded_amount is not None
+                                   else None),
+                "denial_grounds": list(self.denial_grounds)}
+
+
+@dataclass(frozen=True)
+class Deduction:
+    """A deduction the user disputes, with the clause the engine applied."""
+
+    label: str
+    amount: Decimal
+    clause_id: str | None
+    rule: str | None
+    because: str
+
+    def as_dict(self) -> dict:
+        return {"label": self.label, "amount": float(self.amount),
+                "clause_id": self.clause_id, "rule": self.rule,
+                "because": self.because}
+
+
+@dataclass
+class FactSheet:
+    """The letter's whole permitted world."""
+
+    insurer: str
+    policy_no: str
+    claim_id: str
+    sum_insured: Decimal
+    gross_billed: Decimal
+    engine_payable: Decimal
+    insurer_paid: Decimal
+    disputed: Decimal
+    deductions_disputed: tuple[Deduction, ...]
+    precedents: tuple[Precedent, ...]
+    dates: dict[str, date]
+    clauses_cited: tuple[str, ...]
+    rules_cited: tuple[str, ...]
+    precedents_dropped: int = 0
+    notes: tuple[str, ...] = ()
+    #: Amounts the letter may state, each with where it came from. Keyed by the
+    #: Decimal so the lock can look a value up; the label is for the violation
+    #: message, which is far more useful when it can say what the number was.
+    allowed_amounts: dict[Decimal, str] = field(default_factory=dict)
+
+    def as_dict(self) -> dict:
+        return {
+            "insurer": self.insurer,
+            "policy_no": self.policy_no,
+            "claim_id": self.claim_id,
+            "sum_insured": float(self.sum_insured),
+            "gross_billed": float(self.gross_billed),
+            "engine_payable": float(self.engine_payable),
+            "insurer_paid": float(self.insurer_paid),
+            "disputed": float(self.disputed),
+            "deductions_disputed": [d.as_dict()
+                                    for d in self.deductions_disputed],
+            "precedents": [p.as_dict() for p in self.precedents],
+            "precedents_dropped": self.precedents_dropped,
+            "dates": {k: v.isoformat() for k, v in self.dates.items()},
+            "clauses_cited": list(self.clauses_cited),
+            "rules_cited": list(self.rules_cited),
+            "notes": list(self.notes),
+            "allowed_amounts": {str(k): v
+                                for k, v in sorted(self.allowed_amounts.items())},
+        }
+
+
+def _dec(value, label: str) -> Decimal:
+    try:
+        return Decimal(str(value))
+    except Exception as exc:                                     # noqa: BLE001
+        raise FactSheetError(f"{label} is not a number: {value!r}") from exc
+
+
+def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
+          insurer_paid, dates: dict[str, date],
+          precedents: list[dict] | None = None,
+          rules_cited: tuple[str, ...] = ()) -> FactSheet:
+    """Build the sheet from an `/api/adjudicate` trace plus the user's facts.
+
+    `insurer_paid` is the user's own figure for what the insurer actually
+    settled, which is the one number here the engine cannot supply. The
+    disputed amount is the difference, and it is computed rather than asked
+    for: a user who has to subtract two numbers themselves will sometimes get
+    it wrong, and the letter would then carry their arithmetic as a fact.
+    """
+    if not isinstance(trace, dict) or "payable" not in trace:
+        raise FactSheetError(
+            "trace must be an adjudication response containing 'payable'")
+
+    payable = _dec(trace["payable"], "payable")
+    paid = _dec(insurer_paid, "insurer_paid")
+    if paid < 0:
+        raise FactSheetError("insurer_paid cannot be negative")
+    disputed = payable - paid
+
+    deductions = tuple(
+        Deduction(label=s["label"], amount=_dec(s["amount"], "step amount"),
+                  clause_id=s.get("clause_id"), rule=s.get("rule"),
+                  because=s.get("because", ""))
+        for s in trace.get("steps", [])
+        if _dec(s["amount"], "step amount") != 0)
+
+    kept, dropped = [], 0
+    for p in (precedents or []):
+        case_no = (p.get("case_no") or "").strip()
+        if not case_no:
+            # Citing the internal hash instead would read as a fabricated
+            # reference, which is worse than citing nothing.
+            dropped += 1
+            continue
+        awarded = p.get("awarded_amount")
+        kept.append(Precedent(
+            case_no=case_no,
+            insurer=(p.get("insurer_normalised") or p.get("insurer") or
+                     "").strip(),
+            source_doc=(p.get("source_doc") or "").strip(),
+            page=p.get("source_page_start"),
+            awarded_amount=(_dec(awarded, "awarded_amount")
+                            if awarded is not None else None),
+            denial_grounds=tuple(p.get("denial_grounds") or ())))
+
+    clauses = tuple(sorted({s["clause_id"] for s in trace.get("steps", [])
+                            if s.get("clause_id")}))
+
+    sheet = FactSheet(
+        insurer=insurer, policy_no=policy_no,
+        claim_id=str(trace.get("claim_id", "")),
+        # Not in the trace: the adjudication response does not echo the sum
+        # insured, so it comes from the policy the caller already holds.
+        sum_insured=_dec(sum_insured, "sum_insured"),
+        gross_billed=_dec(trace.get("gross", 0), "gross"),
+        engine_payable=payable, insurer_paid=paid, disputed=disputed,
+        deductions_disputed=deductions, precedents=tuple(kept),
+        dates=dict(dates), clauses_cited=clauses, rules_cited=rules_cited,
+        precedents_dropped=dropped)
+
+    # The allow-list. Every entry is labelled, because "148275 is not in the
+    # fact sheet" is a far less useful violation message than "148275 is not
+    # the payable amount (147,900) nor any other permitted figure".
+    allowed: dict[Decimal, str] = {
+        payable: "the amount payable under the policy, per the engine trace",
+        paid: "the amount the insurer settled",
+        disputed: "the disputed difference",
+        _dec(trace.get("gross", 0), "gross"): "the gross amount billed",
+        _dec(trace.get("admissible", 0), "admissible"):
+            "the admissible amount",
+        _dec(trace.get("total_deducted", 0), "total_deducted"):
+            "the total deducted",
+    }
+    for d in deductions:
+        allowed.setdefault(d.amount, f"deduction: {d.label}")
+    for p in kept:
+        if p.awarded_amount is not None:
+            allowed.setdefault(p.awarded_amount,
+                               f"amount awarded in {p.case_no}")
+    allowed.setdefault(_dec(sum_insured, "sum_insured"), "the sum insured")
+    for key in ("eligible_room_per_day", "room_charged_per_day"):
+        if trace.get(key) is not None:
+            allowed.setdefault(_dec(trace[key], key), key.replace("_", " "))
+    if trace.get("length_of_stay_days") is not None:
+        allowed.setdefault(_dec(trace["length_of_stay_days"], "stay"),
+                           "length of stay in days")
+    # Zero is not a fact worth protecting and matches far too much prose.
+    allowed.pop(Decimal("0"), None)
+    sheet.allowed_amounts = allowed
+
+    notes = []
+    if dropped:
+        notes.append(
+            f"{dropped} precedent(s) had no case number in the corpus and "
+            f"were dropped rather than cited by internal hash.")
+    if disputed <= 0:
+        notes.append(
+            f"The insurer paid {paid}, which is not less than the "
+            f"{payable} this policy makes payable. There is no short payment "
+            f"to appeal on these figures.")
+    sheet.notes = tuple(notes)
+    return sheet
