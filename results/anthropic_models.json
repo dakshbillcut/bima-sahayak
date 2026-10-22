@@ -1,0 +1,187 @@
+{
+  "listed": 13,
+  "reachable": 13,
+  "models": [
+    {
+      "id": "claude-haiku-5-5",
+      "display_name": "Claude Haiku 5.5",
+      "created_at": "2026-10-07T18:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.23,
+      "input_tokens": 20,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5",
+      "created_at": "2026-09-28T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.16,
+      "input_tokens": 20,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "created_at": "2026-09-21T16:24:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 2.2,
+      "input_tokens": 20,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-fable-5-1",
+      "display_name": "Claude Fable 5.1",
+      "created_at": "2026-08-28T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.71,
+      "input_tokens": 20,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-opus-5",
+      "display_name": "Claude Opus 5",
+      "created_at": "2026-07-24T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.62,
+      "input_tokens": 18,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-sonnet-5",
+      "display_name": "Claude Sonnet 5",
+      "created_at": "2026-06-29T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.1,
+      "input_tokens": 18,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-fable-5",
+      "display_name": "Claude Fable 5",
+      "created_at": "2026-06-07T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 3.17,
+      "input_tokens": 18,
+      "output_tokens": 9,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-opus-4-8",
+      "display_name": "Claude Opus 4.8",
+      "created_at": "2026-05-28T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.83,
+      "input_tokens": 18,
+      "output_tokens": 3,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-opus-4-7",
+      "display_name": "Claude Opus 4.7",
+      "created_at": "2026-04-14T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.13,
+      "input_tokens": 23,
+      "output_tokens": 6,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "display_name": "Claude Sonnet 4.6",
+      "created_at": "2026-02-17T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.46,
+      "input_tokens": 16,
+      "output_tokens": 5,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-opus-4-6",
+      "display_name": "Claude Opus 4.6",
+      "created_at": "2026-02-04T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 2.41,
+      "input_tokens": 16,
+      "output_tokens": 5,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-opus-4-5-20251101",
+      "display_name": "Claude Opus 4.5",
+      "created_at": "2025-11-24T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.26,
+      "input_tokens": 16,
+      "output_tokens": 5,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    },
+    {
+      "id": "claude-haiku-4-5-20251001",
+      "display_name": "Claude Haiku 4.5",
+      "created_at": "2025-10-15T00:00:00Z",
+      "ok": true,
+      "status": 200,
+      "seconds": 0.91,
+      "input_tokens": 16,
+      "output_tokens": 5,
+      "stop_reason": "end_turn",
+      "reply": "7"
+    }
+  ],
+  "note": "probed live; a model listed but unreachable is recorded with its HTTP status rather than dropped",
+  "_provenance": {
+    "script": "scripts\\probe_anthropic_models.py",
+    "argv": [],
+    "git": {
+      "commit": "4e6911cc1121",
+      "dirty": true,
+      "branch": "main"
+    },
+    "seed": null,
+    "utc": "2026-10-22T09:26:51+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
