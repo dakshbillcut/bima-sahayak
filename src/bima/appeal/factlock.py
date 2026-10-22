@@ -367,8 +367,15 @@ def verify(text: str, sheet: FactSheet, *,
                            f"{mention.normalised}; clauses applied were "
                            f"{sorted(allowed_clauses) or 'none'}"))
         elif mention.kind == "rule":
-            if allowed_rules and not _rule_covered(mention.normalised,
-                                                   allowed_rules):
+            if not rule_exists(mention.normalised):
+                violations.append(Violation(
+                    kind="rule", raw=mention.raw,
+                    normalised=mention.normalised,
+                    reason=f"there is no rule {_top_level(mention.normalised)} "
+                           f"in the Insurance Ombudsman Rules, 2017, which "
+                           f"run from rule 1 to rule 20"))
+            elif allowed_rules and not _rule_covered(mention.normalised,
+                                                     allowed_rules):
                 violations.append(Violation(
                     kind="rule", raw=mention.raw,
                     normalised=mention.normalised,
@@ -422,18 +429,38 @@ def _nearest(value: Decimal, amounts: dict[Decimal, str]
     return None
 
 
-def _rule_covered(mention: str, allowed: set[str]) -> bool:
-    """Is this rule reference within the letter's stated basis?
+def _top_level(ref: str) -> str:
+    """"14(3)(a)" -> "14"."""
+    return re.match(r"\d+", ref.strip()).group(0) if re.match(r"\d+", ref.strip()) else ""
 
-    Prefix matching in both directions, because a letter that relies on rule
-    14(3)(a) may properly cite its sub-clause 14(3)(a)(ii), and a letter that
-    relies on 14(3)(a)(ii) may properly refer to rule 14 generally. Only a
-    reference that shares no prefix with anything cited — rule 21(4) in a
-    letter about 13(1)(b) — is a reference to something the letter has no
-    business invoking.
+
+def rule_exists(mention: str) -> bool:
+    """Does the statute contain a rule with this number at all?
+
+    Checked against `rules.TOP_LEVEL_RULES`, which is the whole rule space of
+    the consolidated text. This needs no basis list and cannot false-positive.
+    """
+    return _top_level(mention) in rules.TOP_LEVEL_RULES
+
+
+def _rule_covered(mention: str, allowed: set[str]) -> bool:
+    """Is this rule reference one the letter may properly invoke?
+
+    Compared at the top level, not by exact string. An earlier version matched
+    sub-clause prefixes, which flagged a letter relying on rule 14(3)(a) for
+    citing rule 14(1) — the territorial-jurisdiction provision that any
+    Ombudsman complaint has to name. They are sibling sub-clauses, so neither
+    is a prefix of the other, and the check was rejecting a correct citation.
+
+    A letter that engages rule 14 at all may cite rule 14's sub-clauses. What
+    it may not do is reach for an unrelated rule, which the top-level
+    comparison still catches.
     """
     low = mention.lower()
-    return any(low.startswith(ok) or ok.startswith(low) for ok in allowed)
+    if any(low == ok or low.startswith(ok) or ok.startswith(low)
+           for ok in allowed):
+        return True
+    return _top_level(low) in {_top_level(ok) for ok in allowed}
 
 
 def passes(text: str, sheet: FactSheet, *,

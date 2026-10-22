@@ -74,6 +74,15 @@ class Eligibility:
     open_from: date | None = None
     #: Set when the status is `out_of_time`: the deadline that was missed.
     deadline_was: date | None = None
+    #: The last day the complaint may be filed under rule 14(3)(b), set
+    #: whenever it is computable — not only when it has passed.
+    #:
+    #: Published as a field rather than left in a finding's prose because the
+    #: letter quotes the findings, and a date that exists only inside a
+    #: sentence cannot be registered as a fact. The fact lock then flagged the
+    #: template's own limitation date as unverifiable, which is exactly the
+    #: right complaint about the wrong thing.
+    filing_deadline: date | None = None
     #: Set when the award ceiling bites.
     capped_at_inr: int | None = None
     source: dict = field(default_factory=lambda: dict(rules.SOURCE))
@@ -88,6 +97,8 @@ class Eligibility:
                 for f in self.findings
             ],
             "open_from": self.open_from.isoformat() if self.open_from else None,
+            "filing_deadline": (self.filing_deadline.isoformat()
+                                if self.filing_deadline else None),
             "deadline_was": (self.deadline_was.isoformat()
                              if self.deadline_was else None),
             "capped_at_inr": self.capped_at_inr,
@@ -292,6 +303,7 @@ def check(facts: AppealFacts) -> Eligibility:
     elsewhere = _not_elsewhere(facts)
     ceiling, capped = _ceiling(facts)
     findings = (scope, ground, representation, in_time, elsewhere, ceiling)
+    derived = {"filing_deadline": deadline}
 
     # Hard bars first: these are not curable by waiting or explaining.
     for bar, why in ((scope, "the policy is outside rule 3"),
@@ -300,14 +312,15 @@ def check(facts: AppealFacts) -> Eligibility:
         if bar.passed is False:
             return Eligibility(status="barred",
                                headline=f"Not maintainable: {why}.",
-                               findings=findings, capped_at_inr=capped)
+                               findings=findings, capped_at_inr=capped,
+                               **derived)
 
     if representation.passed is False and facts.representation_sent_on is None:
         return Eligibility(
             status="representation_first",
             headline="Write to the insurer's grievance cell first; the "
                      "Ombudsman cannot take this until you have.",
-            findings=findings, capped_at_inr=capped)
+            findings=findings, capped_at_inr=capped, **derived)
 
     if representation.passed is False:
         # Waiting out rule 14(3)(a)(ii). Give the date, not a refusal.
@@ -318,7 +331,8 @@ def check(facts: AppealFacts) -> Eligibility:
             headline=f"Not yet: the insurer has until {opens} to reply. "
                      f"If a reply arrives and you are not satisfied with it, "
                      f"you can file immediately without waiting.",
-            findings=findings, open_from=opens, capped_at_inr=capped)
+            findings=findings, open_from=opens, capped_at_inr=capped,
+            **derived)
 
     if in_time.passed is False:
         return Eligibility(
@@ -326,7 +340,8 @@ def check(facts: AppealFacts) -> Eligibility:
             headline="Past the one-year window, but rule 14(4) lets the "
                      "Ombudsman condone delay for recorded reasons. File with "
                      "an explanation of the delay.",
-            findings=findings, deadline_was=deadline, capped_at_inr=capped)
+            findings=findings, deadline_was=deadline, capped_at_inr=capped,
+            **derived)
 
     if capped is not None:
         return Eligibility(
@@ -334,9 +349,9 @@ def check(facts: AppealFacts) -> Eligibility:
             headline=f"Eligible. Note that rule 17(3) caps any award at "
                      f"Rs {rules.AWARD_CEILING_INR:,}, which is less than the "
                      f"amount in dispute.",
-            findings=findings, capped_at_inr=capped)
+            findings=findings, capped_at_inr=capped, **derived)
 
     return Eligibility(
         status="eligible",
         headline="Eligible to file with the Insurance Ombudsman.",
-        findings=findings)
+        findings=findings, **derived)

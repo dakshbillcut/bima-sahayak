@@ -25,7 +25,7 @@ visible rather than silently thin.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 
@@ -118,6 +118,18 @@ class FactSheet:
             "allowed_amounts": {str(k): v
                                 for k, v in sorted(self.allowed_amounts.items())},
         }
+
+
+def with_dates(sheet: FactSheet, **extra: date | None) -> FactSheet:
+    """A copy of the sheet carrying additional dates.
+
+    Used to register the dates the eligibility checker *derives* — the
+    limitation deadline under rule 14(3)(b), the date the door opens under
+    14(3)(a)(ii) — which are facts the letter should be able to state but
+    which no one typed in. Amounts are untouched: a date is not money.
+    """
+    merged = {**sheet.dates, **{k: v for k, v in extra.items() if v}}
+    return replace(sheet, dates=merged)
 
 
 def _dec(value, label: str) -> Decimal:

@@ -39,11 +39,55 @@ SOURCE = {
     "retrieved": "2026-10-22",
     "url": ("https://cioins.co.in/notification/Insurance%20Ombudsman%20"
             "Rules,%202017(%20as%20amended%20till%2009.11.2023).pdf"),
+    # The full chain, from the consolidated text's closing note. Recorded in
+    # full because the version matters: the Department of Financial Services
+    # publishes a copy "last amended on 18.5.2021", which stops at
+    # G.S.R. 334(E) and therefore still carries the old thirty lakh ceiling.
+    # Citing a figure from that copy today would be citing a repealed one.
     "amendments_cited": {
+        "G.S.R. 413(E)": "2017-04-25",      # principal rules
+        "G.S.R. 785(E)": "2018-08-17",
         "G.S.R. 147(E)": "2021-03-02",
-        "G.S.R. 828(E)": "2023-11-09",
+        "G.S.R. 334(E)": "2021-05-18",
+        "G.S.R. 828(E)": "2023-11-09",      # raised the ceiling to fifty lakh
     },
+    "principal_published": "Gazette of India, Extraordinary, Part II, "
+                           "Section 3, Sub-section (i), 27 April 2017",
 }
+
+#: The consolidated text runs rule 1 to rule 20 and stops. A reference to
+#: "rule 21" or "rule 35" is therefore to something that does not exist, which
+#: is a check that needs no basis list and cannot produce a false positive.
+#:
+#: Sub-clause existence is *not* enumerated here. The Rules' sub-clauses are
+#: numerous and this project does not have a verified list of all of them, so
+#: `factlock` checks sub-clauses only for being within a rule the letter
+#: relies on. A reference to a non-existent sub-clause of a real rule — rule
+#: 14(9), say — is not caught, and the fact-lock evaluation says so rather
+#: than implying the check is complete.
+TOP_LEVEL_RULES = frozenset(str(n) for n in range(1, 21))
+
+#: There is no prescribed complaint form in these Rules.
+#:
+#: The consolidated text runs from rule 1 to rule 20 and ends with the
+#: amendment note; it carries no annexure and no form. So "the format the
+#: Rules require" is the *contents* rule 14(2) enumerates, not a numbered
+#: form, and this module must not invent one. A letter that announced itself
+#: as "Form VI-A under the Insurance Ombudsman Rules" would be citing
+#: something that does not exist.
+HAS_PRESCRIBED_FORM = False
+
+#: What rule 14(2) requires a complaint to state. The Ombudsman letter is
+#: built to satisfy each of these, and the builder checks it did.
+REQUIRED_CONTENTS: tuple[tuple[str, str], ...] = (
+    ("complainant_name_address", "the name and address of the complainant"),
+    ("insurer_office", "the name of the branch or office of the insurer "
+                       "against whom the complaint is made"),
+    ("facts", "the facts giving rise to the complaint, supported by "
+              "documents"),
+    ("loss", "the nature and extent of the loss caused to the complainant"),
+    ("relief", "the relief sought from the Insurance Ombudsman"),
+)
 
 #: Rule 17(3), proviso (ii). The word "fifty" was substituted by
 #: G.S.R. 828(E) dated 9 November 2023; before that it read "thirty".
