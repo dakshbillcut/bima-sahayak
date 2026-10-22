@@ -122,10 +122,14 @@ def score_row(model, method, resp, spec, claim, truth) -> dict:
             "raw": (resp.text or "")[:400]}
 
 
-def run_claude(model: str, cs, state: dict, ledger: Ledger) -> None:
-    by_id = {c.claim_id: (s, c, t) for s, c, t in cs}
+def complete_rows(model: str, cs) -> bool:
     have = done_keys()
-    if all((model, m, c.claim_id) in have for _, c, _ in cs for m in METHODS + [DRAFT]):
+    return all((model, m, c.claim_id) in have for _, c, _ in cs for m in METHODS + [DRAFT])
+
+
+def run_claude(model: str, cs, state: dict, ledger: Ledger, *, submit_only: bool = False) -> None:
+    by_id = {c.claim_id: (s, c, t) for s, c, t in cs}
+    if complete_rows(model, cs):
         print(f"{model}: all rows present")
         return
     info = state["batches"].get(model)
@@ -145,6 +149,8 @@ def run_claude(model: str, cs, state: dict, ledger: Ledger) -> None:
         save_state(state)
         print(f"{model}: submitted batch {batch_id} ({len(reqs)} requests, est ${est:.2f})")
         info = state["batches"][model]
+    if submit_only:
+        return
     while (st := ad.batch_status(info["id"]))["processing_status"] != "ended":
         c = st.get("request_counts", {})
         print(f"  {model}: {st['processing_status']} {c}", flush=True)
@@ -249,6 +255,9 @@ def main() -> None:
         return
     state = load_state()
     ledger = Ledger()
+    for m in CLAUDE:                      # submit every batch first, so they run in parallel
+        if m in wanted:
+            run_claude(m, cs, state, ledger, submit_only=True)
     for m in CLAUDE:
         if m in wanted:
             run_claude(m, cs, state, ledger)
