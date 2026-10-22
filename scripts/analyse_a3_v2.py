@@ -29,6 +29,8 @@ DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed" / "a3
 ENC = ROOT / "runs" / "a3_v2"
 LLM = ROOT / "runs" / "a3_v2_llm" / "results.json"
 LLM_RERUN = ROOT / "runs" / "a3_v2_llm_claude_3shot" / "results.json"
+#: Current Claude models (22 Oct addition), if run; each arm must cover the test set.
+LLM_MODELS = ROOT / "runs" / "a3_v2_claude_models" / "results.json"
 LABELS = ["ENTAILED", "CONTRADICTED", "NOT_MENTIONED"]
 ENCODER_ARMS = {
     "bert-base-uncased": "google-bert__bert-base-uncased-ombudsman-s{}.json",
@@ -75,7 +77,9 @@ def main() -> None:
             runs.append(pred)
         arms[name] = runs
     prompted = {}
-    for path in (LLM, LLM_RERUN):        # the rerun replaces an arm the first run cut short
+    for path in (LLM, LLM_RERUN, LLM_MODELS):  # the rerun replaces an arm the first run cut short
+        if not path.exists():
+            continue
         for r in json.loads(path.read_text(encoding="utf-8")):
             if r["n"] == len(order):
                 prompted[r["arm"]] = r

@@ -51,3 +51,14 @@ scored once on test.
    result.
 
 Reported whatever the direction.
+
+## Addition, 22 October (before any call): the current Claude models
+
+With the owner's Anthropic credit, the zero-shot and 3-shot arms are also run
+on Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.1. Prompt, task text,
+system prompt, shots and parser are identical to Phase 2's; models run at
+their defaults (adaptive thinking, default sampling: the API rejects
+temperature 0 on them). One run per arm, scored on the locked v2 test set
+with the same analysis (`scripts/run_a3_v2_claude_models.py`, then
+`scripts/analyse_a3_v2.py`). Not like-for-like with the temperature-0 arms;
+reported as "each model at its defaults".
