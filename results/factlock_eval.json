@@ -1,0 +1,158 @@
+{
+  "seed": 11061982,
+  "letters": 107,
+  "false_positives": {
+    "letters_with_any": 0,
+    "letters_checked": 214,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.01763419553386874
+    ],
+    "violations_total": 0,
+    "examples": []
+  },
+  "recall": {
+    "amount_transposed": {
+      "caught": 104,
+      "attempted": 107,
+      "recall": 0.9719626168224299,
+      "ci95": [
+        0.9208,
+        0.9904
+      ],
+      "reported_as_approximation": 4,
+      "example_misses": [
+        "030000",
+        "030000",
+        "030000"
+      ]
+    },
+    "amount_digit_changed": {
+      "caught": 107,
+      "attempted": 107,
+      "recall": 1.0,
+      "ci95": [
+        0.9653,
+        1.0
+      ],
+      "reported_as_approximation": 1,
+      "example_misses": []
+    },
+    "amount_scaled_by_ten": {
+      "caught": 107,
+      "attempted": 107,
+      "recall": 1.0,
+      "ci95": [
+        0.9653,
+        1.0
+      ],
+      "reported_as_approximation": 0,
+      "example_misses": []
+    },
+    "amount_rounded": {
+      "caught": 107,
+      "attempted": 107,
+      "recall": 1.0,
+      "ci95": [
+        0.9653,
+        1.0
+      ],
+      "reported_as_approximation": 107,
+      "example_misses": []
+    },
+    "date_shifted": {
+      "caught": 104,
+      "attempted": 107,
+      "recall": 0.9719626168224299,
+      "ci95": [
+        0.9208,
+        0.9904
+      ],
+      "reported_as_approximation": 0,
+      "example_misses": [
+        "2026-04-09",
+        "2026-09-19",
+        "2026-09-15"
+      ]
+    },
+    "rule_nonexistent": {
+      "caught": 107,
+      "attempted": 107,
+      "recall": 1.0,
+      "ci95": [
+        0.9653,
+        1.0
+      ],
+      "reported_as_approximation": 0,
+      "example_misses": []
+    },
+    "clause_not_applied": {
+      "caught": 45,
+      "attempted": 45,
+      "recall": 1.0,
+      "ci95": [
+        0.9213,
+        1.0
+      ],
+      "reported_as_approximation": 0,
+      "example_misses": []
+    },
+    "case_no_invented": {
+      "caught": 107,
+      "attempted": 107,
+      "recall": 1.0,
+      "ci95": [
+        0.9653,
+        1.0
+      ],
+      "reported_as_approximation": 0,
+      "example_misses": []
+    },
+    "amount_invented_in_new_prose": {
+      "caught": 107,
+      "attempted": 107,
+      "recall": 1.0,
+      "ci95": [
+        0.9653,
+        1.0
+      ],
+      "reported_as_approximation": 0,
+      "example_misses": []
+    }
+  },
+  "notes": [
+    "template letters are correct by construction: every figure is interpolated from the fact sheet, so any violation reported on one is a false positive",
+    "rounding is expected to be reported with severity 'approximation' rather than 'fabricated'; it is a drafting fault, not an invention, and it gets its own row",
+    "recall is reported per fault type and never averaged: the types are not equally detectable and a mean would hide the weak ones",
+    "non-existent sub-clauses of real rules (rule 14(9)) are not injected because the lock cannot catch them: it verifies top-level rule existence and sub-clause relevance, not the full sub-clause space, which this project has not enumerated",
+    "the residual misses are collisions, and they are a property of the method rather than a bug: the lock asks whether a value is in the permitted set, so a mutation that lands on a *different* permitted value is invisible to it. Every surviving transposition was 3,00,000 -> 030000, which normalises to 30,000, a figure already permitted in those letters; every surviving date shift landed on another date in the same fact sheet. A check of this shape cannot close that gap, and a reported recall of 100% would mean the injections were too easy"
+  ],
+  "_provenance": {
+    "script": "scripts\\eval_factlock.py",
+    "argv": [
+      "--letters",
+      "120"
+    ],
+    "git": {
+      "commit": "12110c78b2b8",
+      "dirty": true,
+      "branch": "main"
+    },
+    "seed": 11061982,
+    "utc": "2026-10-22T10:17:28+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

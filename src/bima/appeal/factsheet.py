@@ -25,6 +25,7 @@ visible rather than silently thin.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
@@ -228,6 +229,20 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
     if trace.get("length_of_stay_days") is not None:
         allowed.setdefault(_dec(trace["length_of_stay_days"], "stay"),
                            "length of stay in days")
+    # Figures inside the engine's own explanations. The template quotes
+    # `because` verbatim ("charged 1900.00 against an eligible 1050.00"), so
+    # those numbers reach the page and must be permitted.
+    #
+    # This is not a loosening of the check. The lock exists to stop a *model*
+    # inventing a figure; a number produced by the deterministic engine and
+    # printed unaltered is exactly the kind of fact the sheet is for. Leaving
+    # them out made the lock flag every real template letter.
+    for d in deductions:
+        for raw in re.findall(r"\d[\d,]*(?:\.\d+)?", d.because or ""):
+            value = _dec(raw.replace(",", ""), "explanation figure")
+            allowed.setdefault(
+                value, f"figure in the engine's explanation of {d.label}")
+
     # Zero is not a fact worth protecting and matches far too much prose.
     allowed.pop(Decimal("0"), None)
     sheet.allowed_amounts = allowed

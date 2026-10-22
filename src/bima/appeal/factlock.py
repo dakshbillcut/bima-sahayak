@@ -330,7 +330,7 @@ def verify(text: str, sheet: FactSheet, *,
     allowed_clauses = {c.lower() for c in sheet.clauses_cited}
     allowed_rules = {r.lower() for r in (*sheet.rules_cited, *extra_rules)}
     allowed_cases = {p.case_no.lower() for p in sheet.precedents}
-    amounts = {**sheet.allowed_amounts, **STATUTORY_AMOUNTS}
+    amounts = dict(sheet.allowed_amounts)
 
     violations: list[Violation] = []
     for mention in extract(text):
@@ -338,7 +338,16 @@ def verify(text: str, sheet: FactSheet, *,
             value = Decimal(mention.normalised)
             if any(_same_money(value, ok) for ok in amounts):
                 continue
-            near = _nearest(value, amounts)
+            # The statutory ceiling is a fact about the Rules, not about this
+            # claim, so it is permitted — but only where the text is actually
+            # talking about the Rules. Allowing it everywhere let a mutation
+            # through: a sum insured of Rs 5,00,000 scaled by ten is
+            # Rs 50,00,000, which is the ceiling exactly, and the lock waved
+            # it past in a sentence about the hospital bill.
+            if any(_same_money(value, ok) for ok in STATUTORY_AMOUNTS)                     and _statutory_context(text, mention.start):
+                continue
+            near = (_nearest(value, amounts)
+                    if _looks_rounded(mention.raw, value) else None)
             if near is not None:
                 violations.append(Violation(
                     kind="amount", raw=mention.raw,
@@ -359,7 +368,9 @@ def verify(text: str, sheet: FactSheet, *,
                     reason=f"matches no date in the fact sheet "
                            f"({sorted(allowed_dates)})"))
         elif mention.kind == "clause":
-            if mention.normalised.lower() not in allowed_clauses:
+            token = mention.normalised.lower().rstrip(".,;")
+            if not any(c.startswith(token) or token.startswith(c)
+                       for c in allowed_clauses):
                 violations.append(Violation(
                     kind="clause", raw=mention.raw,
                     normalised=mention.normalised,
@@ -399,6 +410,36 @@ _ROUNDING_STEPS = (Decimal(1_000), Decimal(10_000), Decimal(100_000),
                    Decimal(10_000_000))
 
 
+#: How near a statutory figure's mention must be to the statute it comes from.
+_CONTEXT_WINDOW = 160
+
+
+def _statutory_context(text: str, at: int) -> bool:
+    """Is this mention in a passage about the Rules rather than about money?"""
+    window = text[max(0, at - _CONTEXT_WINDOW):at + _CONTEXT_WINDOW].lower()
+    return ("ombudsman" in window or "rule 17" in window
+            or "award" in window)
+
+
+def _looks_rounded(raw: str, value: Decimal) -> bool:
+    """Does this figure show the coarse granularity of a deliberate rounding?
+
+    Needed because arithmetic alone cannot tell a rounding from a corrupted
+    digit. With a dozen permitted amounts in one letter, a transposed digit
+    frequently lands within a thousand of *some* permitted figure, and an
+    arithmetic-only test reported 60 of 107 injected transpositions as
+    "approximation" — excusing precisely the fault the lock exists to catch.
+
+    Coarse means one of two things: the value ends in at least three zeros, or
+    the figure was written with a scale word, which is itself a statement of
+    granularity ("1.48 lakh" claims precision to the thousand).
+    """
+    if re.search(r"(?:lakhs?|lacs?|crores?|cr)", raw, re.IGNORECASE):
+        return True
+    digits = str(int(value)) if value == value.to_integral_value() else ""
+    return len(digits) > 3 and digits.endswith("000")
+
+
 def _nearest(value: Decimal, amounts: dict[Decimal, str]
              ) -> tuple[Decimal, str] | None:
     """A permitted figure this value is plainly a *rounding* of.
@@ -416,6 +457,12 @@ def _nearest(value: Decimal, amounts: dict[Decimal, str]
     """
     for ok, label in amounts.items():
         if ok == 0 or value == ok:
+            continue
+        # A rounding stays close. This is the second half of the guard against
+        # excusing a corrupted digit: transposing 3,00,000 gives 30,000, which
+        # is a "round" number and is a rounding of nothing — it is 90% away
+        # from the figure it came from.
+        if abs(value - ok) / abs(ok) > Decimal("0.01"):
             continue
         for step in _ROUNDING_STEPS:
             if abs(ok) < step:
