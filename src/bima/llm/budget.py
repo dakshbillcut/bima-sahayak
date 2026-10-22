@@ -80,12 +80,15 @@ CAPS: dict[str, Decimal] = {
     #: the owner on 22 Oct 2026 for a thorough analysis across Claude models
     #: (direct API, not OpenRouter). $5 is kept back as a margin against any
     #: difference between token-priced estimates and Anthropic's billing.
-    "claude_direct": Decimal("185"),
+    "claude_direct": Decimal("140"),
+    #: Track A's share of the same Anthropic credit (its model-ladder study,
+    #: found running outside the ledger on 22 Oct; split agreed in TASKS.md).
+    "claude_direct_A": Decimal("45"),
 }
 
 #: The sum of the caps. Also enforced on its own, so that adding a task to
 #: ``CAPS`` cannot raise total spend without someone changing this line too.
-#: $25 OpenRouter top-up + $185 of the owner's Anthropic credit.
+#: $25 OpenRouter top-up + $185 of the owner's Anthropic credit (B $140, A $45).
 TOTAL_CAP = Decimal("210")
 
 #: Tasks that may only be charged with the owner's explicit approval

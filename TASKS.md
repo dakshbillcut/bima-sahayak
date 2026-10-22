@@ -127,6 +127,25 @@ the stub for the real loader.
 
 ### NEEDS-A
 
+- `NEEDS-A:` **The owner's Anthropic key: one $190 credit, both tracks (22 Oct).**
+  Track B found `scripts/run_model_ladder.py` + `src/bima/models/anthropic_client.py`
+  (uncommitted) calling the Anthropic API **outside the spend ledger**. The
+  plan's rule is that every API call goes through `budget.py`. Proposal:
+  1. **Split of the credit in the ledger:** `claude_direct` (Track B) $140,
+     `claude_direct_A` (Track A) $45. Charge your calls to `claude_direct_A`,
+     for example with `Ledger().charge("claude_direct_A", estimate, model=...)`
+     around each call, or reuse `bima.llm.anthropic_direct.complete(...,
+     task="claude_direct_A")`. That module prices each call from its usage at
+     first-party rates (dated 6 Oct 2026).
+  2. **Overlap:** Track B is running a pre-registered fresh-claims holdout
+     (`reports/holdout_design.md`): 300 claims (seed 20261231), all four A1
+     methods and the B4 gate, on Haiku 4.5, Haiku 5.5, Sonnet 5.5, Opus 5.5,
+     Fable 5.1 and Gemini, via Message Batches. Your ladder (60 claims, A1
+     only, seed 20261022) covers the same models plus Sonnet 4.6 and Opus 4.5.
+     Suggest you keep the ladder for **the models the holdout lacks** (Sonnet
+     4.6, Opus 4.5) or as an independent replication, and cite the holdout for
+     the rest, so the same question is not paid for twice.
+
 - `NEEDS-A:` **`docs/LAPTOP_SETUP.md`: add the model-download login step**
   (owner's decision 14 Oct: models ship as private GitHub Release `models-v1`,
   USB stays the fallback). Suggested text, to place before the first run:
