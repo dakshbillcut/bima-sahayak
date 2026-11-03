@@ -174,3 +174,103 @@ running unpinned. The two are now never sent together, and each cell records
 `temperature_ever_refused` (did the API reject one). The earlier field
 `temperature_sent` conflated the two and read `True` for models that were never
 pinned at all.
+
+## 9. M1 results, 22 October 2026
+
+60 claims x 4 methods x 7 models, effort=low. 1,708 calls, 1,934,236 input and
+1,438,122 output tokens, of which **374,635 were hidden reasoning** — billed,
+and returned with empty content. Full cell data in `results/model_ladder_m1.json`.
+
+Exact-match rate against the engine:
+
+| model | direct | CoT | structured | PAL |
+|---|---|---|---|---|
+| claude-haiku-4-5 | **0.000** | 0.633 | 0.017 | 0.867 |
+| claude-haiku-5-5 | 0.833 | 0.950 | 0.950 | 0.883 |
+| claude-sonnet-4-6 | 0.967 | 0.917 | 0.950 | 0.967 |
+| claude-sonnet-5-5 | 0.983 | 0.983 | 0.967 | 0.983 |
+| claude-opus-4-5 | 0.267 | 0.817 | 0.900 | 0.883 |
+| claude-opus-5-5 | **1.000** | 0.983 | 0.967 | **1.000** |
+| claude-fable-5-1 | 0.983 | 0.933 | 0.983 | 0.967 |
+
+### 9.1 The capability claim did not survive, and §2 said what to do about it
+
+`claude-opus-5-5` scored **60 of 60 exact** on both the direct and the PAL arm.
+§2 was written before the run and commits this report to saying plainly that
+the capability argument weakens, rather than quietly shifting to the other
+three grounds. So, plainly:
+
+**On this task, at this size, the best available model matched the engine
+exactly.** The sentence "the best model still does not match a hundred lines of
+deterministic code" is not supported by this evidence and must not appear in
+the paper.
+
+What the evidence does support is narrower and should be stated with its limit
+attached. 60 of 60 gives a Wilson 95% interval of **[0.940, 1.000]**: the error
+rate is under about 6%, not zero. The engine's is 0 by construction over this
+claim population, verified by 21 revert-tested silent-bug cases. A 6% ceiling
+on an error rate is not the same thing as correctness, and for a settlement
+figure the difference matters — but neither is it the gap the earlier A1 result
+implied, and 60 claims cannot distinguish 0% from 1%.
+
+The remaining three grounds — cost, latency, determinism and auditability — are
+untouched by this result and are argued on their own evidence, below and in §9.3.
+
+### 9.2 The direct arm is where the generation gap lives
+
+The spread *within* a model is larger than the spread between models:
+
+- `claude-haiku-4-5` answers the direct prompt correctly **0 times in 60**, and
+  the same model on the PAL arm gets 52 of 60. Same model, same claims, a
+  prompt that asks for working instead of a number.
+- `claude-opus-4-5` goes from 0.267 direct to 0.900 structured.
+- Both 4-generation models were pinned to temperature 0; neither reasons.
+
+So the original A1 finding reproduces on the 4-generation models and is
+reversed on the 5-generation ones — which is exactly what §4 and §8 predicted
+would happen, because the newest models will not answer without reasoning
+first. The direct-versus-CoT contrast is therefore **not computed across
+generations** in this report. Reporting a single "direct arm" column as though
+it were one treatment would attribute to the prompt a difference produced by
+the model's floor on reasoning.
+
+`claude-haiku-4-5`'s structured score of 0.017 is the prompt-only JSON confound
+of §5.1 and should not be read as a reasoning result: nothing constrained that
+decoder.
+
+### 9.3 Reasoning could not be switched off, and the bill proves it
+
+`effort=low` was requested for every 5-generation cell. What actually happened,
+per cell:
+
+- `claude-sonnet-5-5`: 0 thinking tokens. Honoured.
+- `claude-fable-5-1`: 0 on the direct arm, 1,578–2,003 elsewhere.
+- `claude-opus-5-5`: 8,285–18,687 thinking tokens **at the lowest effort the
+  API accepts**.
+- `claude-haiku-5-5`: 40,846–52,528 — the most of any model, at the lowest
+  setting, from the smallest model.
+
+That last row is the one to keep. The amount of hidden reasoning is
+demand-driven, not caller-driven, and the caller cannot opt out: 374,635 output
+tokens across this run were spent on reasoning that is **billed and
+unreadable**. For a claim settlement that must be explainable to a
+policyholder or an Ombudsman under rule 17(2) — which requires an award in
+writing "with reasons" — a system whose working cannot be retrieved at any
+price is a different kind of problem from one that is merely sometimes wrong.
+No accuracy table softens it.
+
+`claude-sonnet-4-6` also spent 14,148–38,254 thinking tokens while reporting
+`temperature_pinned: True`, so reasoning-by-default is not purely a
+5-generation trait.
+
+### 9.4 What is not claimed
+
+- **No cost figure.** Tokens only. No price table is stored in this repository.
+- **No cross-study comparison.** These are direct API calls at different model
+  ids from the published A1 figures, and the 5-generation tokeniser bills the
+  identical prompt differently (35 input tokens on opus-4-5, 44 on opus-5-5).
+- **No claim about temperature-0 behaviour for any 5-generation model.** None
+  of them can be pinned; every cell records which was.
+- **M2 and M3 are not yet run.** Until M2 runs, the claim in §9.2 that the
+  newest models' direct-arm scores come from hidden reasoning is an inference
+  from the token counts, not a measured contrast.

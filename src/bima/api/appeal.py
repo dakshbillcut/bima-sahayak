@@ -1,0 +1,176 @@
+"""V2 — the appeal endpoints: eligibility, fact sheet, and the two letters.
+
+Three things this module is careful about.
+
+**It adjudicates rather than trusting figures.** The caller sends a policy and
+a claim, not a payable amount. The engine computes what is payable and the
+letter is built from that trace, so the figure in the letter is the engine's
+and can be reproduced. A caller who could post `payable` directly could put any
+number into a letter that looks authoritative.
+
+**It never drafts with a model unless asked.** `use_model` defaults to false,
+so the default response is the template — correct by construction, offline, and
+free. The model is an enhancement to the prose, not a dependency of the
+product, and the demo must work on a laptop with no internet.
+
+**It returns the fact sheet next to the letter.** The screen shows them side by
+side (V2 step 6), which is the whole argument made visible: every figure in the
+prose is in the sheet beside it, and the violation list says what the check
+found.
+"""
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+from bima.appeal import letters, rules
+from bima.appeal.eligibility import AppealFacts, FactsError
+from bima.appeal.eligibility import check as check_eligibility
+from bima.appeal.factsheet import FactSheetError, build, with_dates
+
+from .adjudication import BadRequest
+from .adjudication import run as run_adjudication
+from .models import PROVIDER
+from .settings import SETTINGS
+
+#: Dates the caller may supply, and whether the eligibility check needs them.
+DATE_FIELDS = ("admission", "discharge", "settlement", "representation_sent",
+               "reply_received")
+
+
+def _date(value, label: str, *, required: bool = False) -> date | None:
+    if value in (None, ""):
+        if required:
+            raise BadRequest(f"{label} is required (YYYY-MM-DD)")
+        return None
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError as exc:
+        raise BadRequest(
+            f"{label} must be a date as YYYY-MM-DD, got {value!r}") from exc
+
+
+def _decimal(value, label: str) -> Decimal:
+    try:
+        return Decimal(str(value))
+    except (InvalidOperation, ValueError) as exc:
+        raise BadRequest(f"{label} must be a number, got {value!r}") from exc
+
+
+def _facts(payload: dict, disputed: Decimal) -> AppealFacts:
+    """Build the eligibility facts, letting the checker's own validation speak.
+
+    `FactsError` carries the rule the input offends ("rule 14(3)(b) runs the
+    one-year window from the date the decision was received"), which is a far
+    better message than a generic 400, so it is passed through rather than
+    flattened.
+    """
+    try:
+        return AppealFacts(
+            ground=payload.get("ground", rules.SHORT_PAYMENT_GROUND),
+            policy_capacity=payload.get("policy_capacity", "personal"),
+            disputed_amount_inr=disputed,
+            filing_on=_date(payload.get("filing_on"), "filing_on")
+            or date.today(),
+            representation_sent_on=_date(payload.get("representation_sent"),
+                                         "representation_sent"),
+            insurer_reply=payload.get("insurer_reply", "none"),
+            reply_received_on=_date(payload.get("reply_received"),
+                                    "reply_received"),
+            elsewhere=payload.get("elsewhere", "none"))
+    except FactsError as exc:
+        raise BadRequest(str(exc)) from exc
+
+
+def eligibility(payload: dict) -> dict:
+    """Can this complaint go to the Ombudsman yet, and on what rule.
+
+    Deterministic and free: no engine run and no model. Useful on its own,
+    because a user who has not yet written to the insurer needs to be told
+    that before anything else.
+    """
+    if not isinstance(payload, dict):
+        raise BadRequest("expected a JSON object")
+    disputed = _decimal(payload.get("disputed_amount", 0), "disputed_amount")
+    return check_eligibility(_facts(payload, disputed)).as_dict()
+
+
+def letter(payload: dict) -> dict:
+    """The fact sheet, the eligibility result and one drafted letter."""
+    if not isinstance(payload, dict):
+        raise BadRequest("expected a JSON object")
+
+    kind = payload.get("kind", "grievance")
+    if kind not in letters.KINDS:
+        raise BadRequest(f"kind must be one of {letters.KINDS}, got {kind!r}")
+
+    if "insurer_paid" not in payload:
+        raise BadRequest(
+            "insurer_paid is required: it is the one figure the engine cannot "
+            "supply, and the shortfall is computed from it rather than asked "
+            "for")
+    paid = _decimal(payload["insurer_paid"], "insurer_paid")
+
+    # The engine decides what is payable. The caller cannot post a figure.
+    trace = run_adjudication({"policy": payload.get("policy") or {},
+                              "claim": payload.get("claim") or {}})
+
+    # The claim already carries admission and discharge for the engine, so
+    # the caller is not asked to type them a second time. A date given at the
+    # top level still wins, because that is the more specific statement.
+    claim_in = payload.get("claim") or {}
+    dates = {}
+    for name, source in (("admission", "admission_date"),
+                         ("discharge", "discharge_date")):
+        if (d := _date(claim_in.get(source), f"claim.{source}")) is not None:
+            dates[name] = d
+    for name in DATE_FIELDS:
+        if (d := _date(payload.get(name), name)) is not None:
+            dates[name] = d
+
+    sum_insured = (payload.get("policy") or {}).get("sum_insured")
+    if sum_insured is None:
+        raise BadRequest("policy.sum_insured is required")
+
+    try:
+        sheet = build(trace, insurer=payload.get("insurer", "your insurer"),
+                      policy_no=payload.get("policy_no", "[policy number]"),
+                      sum_insured=sum_insured, insurer_paid=paid,
+                      dates=dates,
+                      precedents=payload.get("precedents") or [],
+                      rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"))
+    except FactSheetError as exc:
+        raise BadRequest(str(exc)) from exc
+
+    elig = check_eligibility(_facts(payload, sheet.disputed))
+    sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
+                       ombudsman_open_from=elig.open_from)
+
+    # A model is used only when asked for and only when one is reachable.
+    client = None
+    model = ""
+    if payload.get("use_model") and SETTINGS.online:
+        client, model = _model_client()
+
+    draft = letters.draft(sheet, elig, kind, client=client, model=model)
+    return {
+        "kind": kind,
+        "eligibility": elig.as_dict(),
+        "fact_sheet": sheet.as_dict(),
+        "letter": draft.as_dict(),
+        "source_of_rules": dict(rules.SOURCE),
+        "offline": client is None,
+    }
+
+
+def _model_client() -> tuple[object | None, str]:
+    """The drafting client, or None with the reason left to the caller.
+
+    Kept separate so the endpoint stays readable and so a missing key is a
+    template fallback rather than a 500: the letter still gets written.
+    """
+    provider = PROVIDER
+    model = getattr(provider, "model", "") or ""
+    if hasattr(provider, "complete"):
+        return provider, model
+    return None, ""

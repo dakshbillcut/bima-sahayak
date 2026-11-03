@@ -101,6 +101,43 @@ def main() -> None:
     assert status == 200, pre
     write("preauth", pre)
 
+    # V2: the appeal screens. Two fixtures, because the eligibility panel is
+    # useful on its own — a user who has not yet written to the insurer needs
+    # that answer before any letter exists.
+    appeal_request = {
+        "policy": {"sum_insured": 500000, "room_cap_pct": 2, "copay_pct": 0,
+                   "deductible": 0, "proportionate": True,
+                   "exclude_consumables": True,
+                   "insurer": "Demo General Insurance",
+                   "policy_number": "DGI/2024/99887"},
+        "claim": {"lines": [
+            {"description": "Room rent, 6 days", "head": "room",
+             "amount": 108000},
+            {"description": "Surgery", "head": "procedure", "amount": 120000},
+            {"description": "Consumables", "head": "consumables",
+             "amount": 24000}],
+            "room_rate_charged": 18000, "length_of_stay_days": 6,
+            "admission_date": "2026-08-11",
+            "discharge_date": "2026-08-17"},
+        "insurer_paid": 96000,
+        "insurer": "Demo General Insurance", "policy_no": "DGI/2024/99887",
+        "settlement": "2026-09-02",
+        "representation_sent": "2026-09-10", "insurer_reply": "rejected",
+        "reply_received": "2026-09-20", "filing_on": "2026-10-22",
+    }
+    status, elig = dispatch("POST", "/api/appeal/eligibility",
+                            {**appeal_request, "disputed_amount": 156000})
+    assert status == 200, elig
+    write("appeal_eligibility", elig)
+
+    status, letter = dispatch("POST", "/api/appeal/letter",
+                              {**appeal_request, "kind": "grievance"})
+    assert status == 200, letter
+    # The fixture must be a letter the fact lock passed, or the offline demo
+    # would be showing the one thing this feature exists to prevent.
+    assert not letter["letter"]["violations_before"], letter["letter"]
+    write("appeal_letter", letter)
+
     # V1: the policy scores.
     status, psum = dispatch("GET", "/api/policies/summary")
     assert status == 200, psum

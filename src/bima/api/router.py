@@ -18,6 +18,8 @@ from pathlib import Path
 
 from .adjudication import BadRequest
 from .adjudication import run as run_adjudication
+from .appeal import eligibility as appeal_eligibility
+from .appeal import letter as appeal_letter
 from .estimate import estimate as run_estimate
 from .estimate import search
 from .models import PROVIDER
@@ -119,6 +121,16 @@ def preauth(payload: dict) -> tuple[int, dict]:
     return 200, build_pack(payload)
 
 
+def appeal_eligibility_route(payload: dict) -> tuple[int, dict]:
+    """V2: can this complaint go to the Ombudsman yet, and on what rule."""
+    return 200, appeal_eligibility(payload)
+
+
+def appeal_letter_route(payload: dict) -> tuple[int, dict]:
+    """V2: the fact sheet, the eligibility result and one drafted letter."""
+    return 200, appeal_letter(payload)
+
+
 def policies(payload: dict) -> tuple[int, dict]:
     """V1: every scored policy, with its clarity and coverage scores."""
     return 200, policy_listing(payload)
@@ -163,6 +175,8 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/procedures"): procedures_search,
     ("POST", "/api/estimate"): estimate_before_admission,
     ("POST", "/api/preauth"): preauth,
+    ("POST", "/api/appeal/eligibility"): appeal_eligibility_route,
+    ("POST", "/api/appeal/letter"): appeal_letter_route,
     ("GET", "/api/policies/summary"): policy_summary,
     ("POST", "/api/policies"): policies,
     ("POST", "/api/policy"): policy_detail,

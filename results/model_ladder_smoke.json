@@ -1,0 +1,185 @@
+{
+  "seed": 20261022,
+  "claims": 3,
+  "models": [
+    "claude-opus-4-5-20251101",
+    "claude-haiku-4-5-20251001",
+    "claude-opus-5-5",
+    "claude-fable-5-1"
+  ],
+  "methods": [
+    "llm_direct"
+  ],
+  "effort_requested": "low",
+  "cells": [
+    {
+      "model": "claude-opus-4-5-20251101",
+      "method": "llm_direct",
+      "ran": true,
+      "n": 3,
+      "scored": 3,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "unparsed": 0,
+      "errors": 0,
+      "api_errors": [],
+      "not_run_reason": "",
+      "seconds": 9.7,
+      "input_tokens": 2766,
+      "output_tokens": 29,
+      "thinking_tokens": 0,
+      "calls": 4,
+      "failures": 0,
+      "effort_requested": "low",
+      "thinking_mode": "effort=low REFUSED, ran at model default with temperature=0.0",
+      "temperature_sent": true,
+      "api_notes": [
+        "effort refused: adaptive thinking is not supported on this model"
+      ]
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "method": "llm_direct",
+      "ran": true,
+      "n": 3,
+      "scored": 3,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "unparsed": 0,
+      "errors": 0,
+      "api_errors": [],
+      "not_run_reason": "",
+      "seconds": 3.5,
+      "input_tokens": 2766,
+      "output_tokens": 27,
+      "thinking_tokens": 0,
+      "calls": 4,
+      "failures": 0,
+      "effort_requested": "low",
+      "thinking_mode": "effort=low REFUSED, ran at model default with temperature=0.0",
+      "temperature_sent": true,
+      "api_notes": [
+        "effort refused: adaptive thinking is not supported on this model"
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "method": "llm_direct",
+      "ran": true,
+      "n": 3,
+      "scored": 3,
+      "exact": 3,
+      "exact_rate": 1.0,
+      "unparsed": 0,
+      "errors": 0,
+      "api_errors": [],
+      "not_run_reason": "",
+      "seconds": 5.4,
+      "input_tokens": 3751,
+      "output_tokens": 477,
+      "thinking_tokens": 458,
+      "calls": 4,
+      "failures": 0,
+      "effort_requested": "low",
+      "thinking_mode": "adaptive/effort=low",
+      "temperature_sent": true,
+      "api_notes": []
+    },
+    {
+      "model": "claude-fable-5-1",
+      "method": "llm_direct",
+      "ran": true,
+      "n": 3,
+      "scored": 3,
+      "exact": 3,
+      "exact_rate": 1.0,
+      "unparsed": 0,
+      "errors": 0,
+      "api_errors": [],
+      "not_run_reason": "",
+      "seconds": 5.6,
+      "input_tokens": 3751,
+      "output_tokens": 465,
+      "thinking_tokens": 0,
+      "calls": 4,
+      "failures": 0,
+      "effort_requested": "low",
+      "thinking_mode": "adaptive/effort=low",
+      "temperature_sent": true,
+      "api_notes": []
+    }
+  ],
+  "totals": {
+    "calls": 16,
+    "input_tokens": 13034,
+    "output_tokens": 998,
+    "thinking_tokens": 458,
+    "by_model": {
+      "claude-opus-4-5-20251101": {
+        "input_tokens": 2766,
+        "output_tokens": 29,
+        "thinking_tokens": 0,
+        "calls": 4
+      },
+      "claude-haiku-4-5-20251001": {
+        "input_tokens": 2766,
+        "output_tokens": 27,
+        "thinking_tokens": 0,
+        "calls": 4
+      },
+      "claude-opus-5-5": {
+        "input_tokens": 3751,
+        "output_tokens": 477,
+        "thinking_tokens": 458,
+        "calls": 4
+      },
+      "claude-fable-5-1": {
+        "input_tokens": 3751,
+        "output_tokens": 465,
+        "thinking_tokens": 0,
+        "calls": 4
+      }
+    }
+  },
+  "confounds": [
+    "the structured arm is prompt-only: the Messages API has no response_format, so nothing constrains the decoder, unlike the earlier Google runs which used OpenRouter's native JSON mode",
+    "direct API calls, not OpenRouter: model ids and routing differ from the earlier A1 figures, so compare within this study",
+    "the 5-generation models refuse `temperature`, so they cannot be pinned to 0 and carry sampling variance the 4-generation models do not; per-cell `temperature_sent` records which is which",
+    "`thinking_mode` per cell records what the API accepted, not what was asked for: an arm whose prompt forbids explanation still reasons unless effort pins it, and that reasoning is billed as output tokens and returned with empty content"
+  ],
+  "cost_note": "tokens only. Per-model prices are not stored anywhere in this repository, because a stale price table produces a confident wrong spend figure. Multiply against the published rate on the day.",
+  "_provenance": {
+    "script": "scripts\\run_model_ladder.py",
+    "argv": [
+      "--pilot",
+      "--effort",
+      "low",
+      "--methods",
+      "llm_direct",
+      "--models",
+      "claude-opus-4-5-20251101,claude-haiku-4-5-20251001,claude-opus-5-5,claude-fable-5-1",
+      "--out-label",
+      "smoke"
+    ],
+    "git": {
+      "commit": "8cebe3408e4b",
+      "dirty": true,
+      "branch": "main"
+    },
+    "seed": 20261022,
+    "utc": "2026-10-22T09:52:32+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
