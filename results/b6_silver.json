@@ -1,0 +1,91 @@
+{
+  "near_duplicate_pairs": 6505,
+  "dropped": {
+    "unparsed": 493,
+    "not_a_clause": 1700,
+    "gold_or_near_gold": 782,
+    "no_agreed_flag": 4
+  },
+  "splits": {
+    "train": {
+      "texts": 7157,
+      "sha256": "0e6be9bf202dad742f67bb47df5e2139475f3a53f478c810ac8b097e2fca97cb",
+      "positives": {
+        "ambiguous": 1096,
+        "discretionary": 461,
+        "undefined_term": 2347,
+        "conflicting": 13,
+        "hidden_limitation": 305
+      },
+      "negatives": {
+        "ambiguous": 3201,
+        "discretionary": 5940,
+        "undefined_term": 2183,
+        "conflicting": 6794,
+        "hidden_limitation": 3943
+      },
+      "masked": {
+        "ambiguous": 2860,
+        "discretionary": 756,
+        "undefined_term": 2627,
+        "conflicting": 350,
+        "hidden_limitation": 2909
+      }
+    },
+    "dev": {
+      "texts": 1311,
+      "sha256": "fd5dd1698adea5c447ec05d08252a37308d6b0e7a4d4949eed4360c4e12fe419",
+      "positives": {
+        "ambiguous": 185,
+        "discretionary": 78,
+        "undefined_term": 402,
+        "conflicting": 0,
+        "hidden_limitation": 50
+      },
+      "negatives": {
+        "ambiguous": 595,
+        "discretionary": 1081,
+        "undefined_term": 392,
+        "conflicting": 1265,
+        "hidden_limitation": 719
+      },
+      "masked": {
+        "ambiguous": 531,
+        "discretionary": 152,
+        "undefined_term": 517,
+        "conflicting": 46,
+        "hidden_limitation": 542
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\build_b6_silver.py",
+    "argv": [],
+    "git": {
+      "commit": "d13f48ce50b1",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T18:21:38+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\clauses\\distinct_texts.jsonl": {
+        "exists": true,
+        "bytes": 11162010,
+        "sha256": "a637df46cc17ac97"
+      }
+    }
+  }
+}
