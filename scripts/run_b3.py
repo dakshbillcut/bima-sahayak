@@ -45,11 +45,20 @@ from bima.schemas.policy_spec import PolicySpec  # noqa: E402
 
 SETS = ROOT / "data" / "benchmarks" / "b3"
 METHODS = ["llm_direct", "llm_cot", "llm_structured", "pal"]
-TASK = "B3_ladder"
+#: Output tokens per call measured in the dev pilot (results/b3_pilot.json), x1.5.
+#: Models not in the pilot get 2,000. Used only for the pre-call reservation.
+OUT_EST = {"claude-haiku-4-5": 1100, "claude-sonnet-5-5": 1700, "claude-opus-5-5": 1600,
+           # temperature 0, no thinking: assumed to write about as much as Haiku 4.5
+           "claude-sonnet-4-6": 1100, "claude-opus-4-5": 1100}
+
+#: Set by main() from the command line.
+CFG = {"methods": METHODS, "run_offset": 0, "task": "B3_ladder", "approval": None}
 
 
-def load(name: str, limit: int | None) -> list[dict]:
+def load(name: str, limit: int | None, stratum: str | None = None) -> list[dict]:
     cases = json.loads((SETS / f"{name}.json").read_text(encoding="utf-8"))
+    if stratum:
+        cases = [c for c in cases if c["stratum"] == stratum]
     if limit:
         per: dict[str, list] = defaultdict(list)
         for c in cases:
@@ -96,9 +105,9 @@ def score(model, effort, method, run, case, resp) -> dict:
 def requests(model, effort, cases, runs):
     reqs = []
     for c in cases:
-        for m in METHODS:
+        for m in CFG["methods"]:
             prompt = prompt_for(m, c["_spec"], c["_claim"], 0)
-            for r in range(runs):
+            for r in range(CFG["run_offset"], CFG["run_offset"] + runs):
                 reqs.append((f"{m}--r{r}--{c['claim_id']}",
                              ad.params_for(model, prompt, SYSTEM, mt_for(model, m), effort)))
     return reqs
@@ -115,9 +124,11 @@ def run_model(model, effort, cases, runs, out: Path, state: dict, ledger: Ledger
         reqs = requests(model, effort, cases, runs)
         chars = sum(len(json.dumps(p["messages"])) + len(p.get("system", "")) for _, p in reqs)
         pin, pout = ad.PRICES[model]
-        # chars/4 input tokens + 3,000 output tokens per call, batch price, 1.3 margin
-        est = (chars / 4 * pin + len(reqs) * 3000 * pout) / 1e6 * ad.BATCH_DISCOUNT * 1.3
-        rid = ledger.reserve(TASK, est, model=model, track="B",
+        # chars/4 input tokens + the pilot's output tokens per call (x1.5), batch price
+        est = (chars / 4 * pin + len(reqs) * OUT_EST.get(model, 2000) * pout) / 1e6 \
+            * ad.BATCH_DISCOUNT
+        rid = ledger.reserve(CFG["task"], est, model=model, track="B",
+                             approval=CFG["approval"],
                              purpose=f"B3 {out.name} {key}, {len(reqs)} requests")
         state[key] = {"id": ad.submit_batch(reqs), "reservation": rid,
                       "requests": len(reqs), "estimate": est}
@@ -191,19 +202,33 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--label", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--methods", default=",".join(METHODS))
+    ap.add_argument("--stratum", default=None, choices=["easy", "medium", "hard"],
+                    help="only this stratum (the design's extra runs on hard claims)")
+    ap.add_argument("--run-offset", type=int, default=0,
+                    help="index of the first run, so repeat runs get distinct ids")
+    ap.add_argument("--task", default="B3_ladder")
+    ap.add_argument("--approval", default=None, help="required for reserve_nov")
     a = ap.parse_args()
     if a.set == "test" and a.limit:
         sys.exit("test is scored once and whole; --limit is for dev")
+    CFG.update(methods=[m.strip() for m in a.methods.split(",")], run_offset=a.run_offset,
+               task=a.task, approval=a.approval)
     models = [m.strip() for m in a.models.split(",")]
-    cases = load(a.set, a.limit)
+    cases = load(a.set, a.limit, a.stratum)
     out = ROOT / "runs" / "b3" / a.label
-    print(f"{a.set}: {len(cases)} cases, engine answers re-checked; models {models}; "
-          f"runs {a.runs}; effort {a.effort or 'default'}")
+    print(f"{a.set}{'/' + a.stratum if a.stratum else ''}: {len(cases)} cases, engine answers "
+          f"re-checked; models {models}; methods {CFG['methods']}; runs {a.runs} from "
+          f"{a.run_offset}; effort {a.effort or 'default'}; task {a.task}")
     if a.dry_run:
         for m in models:
             reqs = requests(m, a.effort, cases, a.runs)
             chars = sum(len(json.dumps(p["messages"])) for _, p in reqs)
-            print(f"  {m}: {len(reqs)} requests, ~{chars / 4 / 1e6:.2f}M input tokens")
+            pin, pout = ad.PRICES[m]
+            est = (chars / 4 * pin + len(reqs) * OUT_EST.get(m, 2000) * pout) / 1e6 \
+                * ad.BATCH_DISCOUNT
+            print(f"  {m}: {len(reqs)} requests, ~{chars / 4 / 1e6:.2f}M input tokens, "
+                  f"reservation ${est:.2f}")
         return
     out.mkdir(parents=True, exist_ok=True)
     state_path = out / "state.json"
@@ -216,7 +241,9 @@ def main() -> None:
     rows = [json.loads(x) for x in (out / "rows.jsonl").read_text(encoding="utf-8").splitlines()]
     write_json(ROOT / "results" / f"b3_{a.label}.json",
                {"design": "reports/B3_design.md", "set": a.set, "limit": a.limit,
+                "stratum": a.stratum, "methods": CFG["methods"], "run_offset": a.run_offset,
                 "models": models, "runs": a.runs, "effort": a.effort or "default",
+                "ledger_task": a.task,
                 **summarise(rows)}, script=__file__, inputs=[SETS / f"{a.set}.json"])
     print(json.dumps(summarise(rows), indent=1)[:4000])
 

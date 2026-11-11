@@ -72,6 +72,31 @@ Smaller differences are reported as unresolved.
 
 **So:** a cost pilot on 20 dev claims (all strata) measures tokens per call on the new prompts (about $2). Then the owner chooses among concrete options (Report 4). **Nothing on test runs before that answer.**
 
+### Amendment, 11 Nov 2026, after the pilot and before any test call
+
+**Pilot** (21 dev claims, 7 per stratum; `results/b3_pilot.json`; $1.90): per claim, 4 methods, 1 run, via Batches, Haiku 4.5 $0.009, Sonnet 5.5 $0.028, Opus 5.5 $0.053. Dev results are a parser and cost check only, never reported as findings.
+
+**Owner's choice (11 Nov, in session): "go ahead with option 2, 99 dollars".** The runs, in this order, one batch settling before the next is reserved:
+
+| Label | Set | Models | Methods | Runs | Effort | Ledger task | Est. |
+|---|---|---|---|---|---|---|---|
+| main | test (300) | Haiku 4.5, Sonnet 5.5, Opus 5.5 | all 4 | 1 (run 0) | default | B3_ladder | $27 |
+| hard_repeats | test, hard stratum (100) | same 3 | all 4 | runs 1, 2 | default | B3_ladder | $18 |
+| stress | hard stress (100) | same 3 | all 4 | 1 | default | B3_ladder | $9 |
+| others | test (300) | Haiku 5.5, Sonnet 4.6 | all 4 | 1 | default | B3_ladder | $9 |
+| m2_low | test (300) | Haiku 5.5, Sonnet 5.5, Opus 5.5 | direct | 1 | low | B3_ladder | $2 |
+| reserve_opus45 | test (300) | Opus 4.5 | all 4 | 1 | default | reserve_nov | $14 |
+| m3_high / m3_medium | test (300) | Opus 5.5 high, Sonnet 5.5 medium | direct | 1 | as named | reserve_nov | $4 |
+| reserve_fable52 | test (300) | Fable 5.2 | direct, PAL | 1 | default | reserve_nov | $11 |
+| m2_low_fable | test (300) | Fable 5.2 | direct | 1 | low | reserve_nov | $2 |
+
+**What this changes against the plan:**
+* **pass^3 is measured on the hard stratum only.** Easy and medium get one run.
+* The "other four models" are Haiku 5.5, Sonnet 4.6 and Opus 4.5 (all 4 methods), plus **Fable 5.2** (direct and PAL only; it replaces Fable 5.1, the newest Fable at a lower price).
+* **M3:** the effort sweep is low / medium / high on the direct arm for Opus 5.5 (default medium) and Sonnet 5.5 (default high), assembled from main, m2_low and m3.
+
+If the ledger refuses a run (cap reached), it stops and the owner is asked; nothing is moved between caps without that.
+
 ## Metrics (per stratum)
 
 * exact match (±₹1); **pass^3** (right on all 3 runs);
