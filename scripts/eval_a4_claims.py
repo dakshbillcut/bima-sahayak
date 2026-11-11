@@ -45,6 +45,7 @@ import json
 import os
 import random
 import sys
+import time
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from difflib import SequenceMatcher
@@ -63,6 +64,7 @@ SEED = 20261112
 N_CASES, N_DEV = 200, 60
 SPECS = ROOT / "data" / "policy_specs" / "wordings"
 OUT = ROOT / "results" / "a4_claims_eval.json"
+PARTIAL = ROOT / "results" / "a4_claims_rows.partial.jsonl"
 D = Decimal
 DEFAULT_EXEMPT = {"pharmacy", "consumables", "implant", "ambulance"}
 MATERNITY = ("maternity", "delivery", "caesarean", "cesarean", "childbirth")
@@ -568,6 +570,12 @@ def main() -> None:
     ap.add_argument("--images", action="store_true",
                     help="also read each bill as an image at clean / scan / poor quality")
     ap.add_argument("--limit", type=int, default=N_CASES)
+    ap.add_argument("--minutes", type=float, default=0,
+                    help="stop starting new image cases after this long; re-run to continue")
+    ap.add_argument("--image-cases", type=int, default=20,
+                    help="image readings use the first N test cases (OCR is slow)")
+    ap.add_argument("--fresh", action="store_true",
+                    help="discard checkpointed image rows first")
     args = ap.parse_args()
 
     cases = make_cases(random.Random(SEED))[: args.limit]
@@ -590,8 +598,48 @@ def main() -> None:
                       "confirmation_step": "not simulated: lines used as read",
                       "synthetic": "bills, people and settlement letters are synthetic"},
            "summary": {}, "rows": []}
+    # OCR on 600 images takes longer than one uninterrupted run can be relied
+    # on to last, so image rows are checkpointed as they finish and a re-run
+    # picks up where the last one stopped. The checkpoint is keyed by the
+    # commit of this script's inputs only loosely: delete it after any change
+    # to the reader (``--fresh`` does that).
+    if args.fresh and PARTIAL.exists():
+        PARTIAL.unlink()
+    done: dict[tuple[str, str], dict] = {}
+    if PARTIAL.exists():
+        for raw in PARTIAL.read_text(encoding="utf-8").splitlines():
+            row = json.loads(raw)
+            done[(row["id"], row["reading"])] = row
+    deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
+    incomplete = False
+    # OCR took about 37 seconds an image on the build machine, so 600 images
+    # was some six hours. Image readings therefore use the first N test cases
+    # (default 20, at each of three qualities: 60 images, R7's own size).
+    image_cases = [c for c in cases if c["split"] == "test"][: args.image_cases]
+    if args.images and image_cases:
+        out["design"]["image_cases"] = (
+            f"first {len(image_cases)} test cases ({image_cases[0]['id']} to "
+            f"{image_cases[-1]['id']}) at each quality")
     for reading in readings:
-        rows = [run_case(c, reading, r7) for c in cases]
+        rows = []
+        for c in (cases if reading == "text" else image_cases):
+            key = (c["id"], reading)
+            if reading == "text" or key not in done:
+                if reading != "text" and deadline and time.monotonic() > deadline:
+                    incomplete = True
+                    break
+                row = run_case(c, reading, r7)
+                if reading != "text":
+                    with PARTIAL.open("a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(row) + "\n")
+                    done[key] = row
+            rows.append(done[key] if reading != "text" else row)
+        if incomplete:
+            wanted = {c["id"] for c in image_cases}
+            n = sum(1 for k in done if k[0] in wanted)
+            print(f"\nstopped at the time limit: {n} of {3 * len(image_cases)} image "
+                  f"rows done; run again to continue")
+            return
         out["rows"] += rows
         out["summary"][reading] = {
             split: summarise([r for r in rows if r["split"] == split])

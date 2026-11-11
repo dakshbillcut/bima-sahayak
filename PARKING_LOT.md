@@ -35,6 +35,12 @@ its own heading; the owning track decides.
    Annexure-6, item 1, per the retrieval of 11 Nov 2026). Find where the
    non-payable lists now live and update the citation every deduction trail
    prints.
+9. **The settlement reader splits a deduction from its reason at the first
+   " - "**, which cuts a bill line's own name when that name has a dash
+   ("Dengue - conservative management - surgeon fees - non medical
+   expenses"). It cost the one miss on A4's test set (C152). Split at the
+   last dash, or match the whole text against the bill lines first. Do not
+   re-score on A4's test set after fixing.
 8. **Room lines at more than one rate** (a mid-stay room change) use the
    highest rate for all room days in A4. The engine needs per-segment rooms
    to do better.

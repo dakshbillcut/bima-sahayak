@@ -161,11 +161,105 @@ python prototype/app.py        # http://127.0.0.1:8000/#mypolicy -> "Load the wo
 Nine `NEEDS-B` lines in `TASKS.md` (three new: the bonus field, the
 specified-disease list, readable product names).
 
+### Report N3: 11 November 2026 (A4 done)
+
+#### 1. Done since last report
+
+| Item | Tests | Evidence |
+|---|---|---|
+| Bill reader: text, text PDF, OCR with deskew (`src/bima/bills/`) | 59 | `reports/A4_claim_understander.md` §1 |
+| Settlement letter reader, claim audit, three verdicts (`src/bima/claims/`) | 34 | §1, §2 |
+| Claim pack: IRDAI Claim Form Part A, checklist, cover letter | 13 | §3 |
+| Four `/api/claim` routes; confirmation enforced by the API | 10 + 5 contract | `web/API_CONTRACT.md` |
+| "My claim" screen, checked in a browser | build passes | `web/src/features/claim/` |
+| Evaluation on 200 synthetic claims, and a test that it can fail | 8 | §5, `results/a4_claims_eval.json` |
+| Demo step with asserted figures | 7 | `DEMO_SCRIPT.md` "A4 · My claim" |
+| Engine: `ClaimInput.room_days` | 2 | `tests/test_engine_icu.py` |
+
+Tag `v0.5-my-claim`.
+
+#### 2. Numbers
+
+All on **synthetic** bills and letters, real parsed wordings, text reading,
+test set of 140 (`reports/A4_claim_understander.md` §5):
+
+| | Untuned first run | After eight fixes found on the dev set |
+|---|---|---|
+| Policy-should-pay exactly right | 26 / 140 = 0.19 [0.13, 0.26] | 140 / 140 [0.97, 1.00] |
+| Bills reconciled | 0 / 140 | 140 / 140 |
+| Wrongful deductions found | 97 / 124 = 0.78 | 122 / 123 = 0.992 [0.955, 0.999] |
+| Flagged deductions truly wrongful | 97 / 98 | 122 / 122 [0.970, 1.00] |
+
+The right-hand column is a second scoring of the test set, on a vocabulary
+the fixes were fitted to. Quote both or neither. Image-reading numbers (60
+images) are in §5.4 of the report.
+
+No existing number changed. `room_days` is additive.
+
+#### 3. Not done, cut or overrun
+
+- Image readings on 60 images, not 600 (about 37 s of OCR an image).
+- B7's reader not used (not ready); RapidOCR meanwhile.
+- The appeal screen does not yet take A4's disputed items (A5's side).
+- No DOCX or PDF export of the claim form (comes with A5's export library).
+- No real bill or letter has been read.
+
+#### 4. Decisions made on my own
+
+Nine more rows in `PROGRESS.md`, "Decisions made on my own (November)".
+
+#### 5. Questions for the owner (continuing the numbering)
+
+5. **Should the engine's default exempt heads include investigations?**
+   Where a wording has a proportionate clause and names no exempt heads, the
+   engine scales investigation charges. IRDAI/HLT/REG/CIR/151/06/2020 clause 4
+   kept "cost of diagnostics" out. That circular is listed as superseded in
+   2024 and no replacement text was found.
+   - (a) **Add investigations to the default (recommended).** It matches the
+     regulator's last stated norm and errs towards the policyholder only
+     where the wording is silent. I will first measure what moves.
+   - (b) Leave the default; keep the note the audit now prints.
+   - (c) Make it a per-insurer setting later, when more wordings state it.
+6. **The deduction trail cites IRDAI/HLT/REG/CIR/193/07/2020 for non-payable
+   items**, and the 2024 Master Circular lists that circular as superseded.
+   The list of items is unchanged in the code; the citation may be stale.
+   - (a) **Let me find where the non-payable lists now sit and update the
+     citation (recommended)**, a half-day of primary-source reading.
+   - (b) Keep the citation and add "as issued in 2020".
+7. **Should someone confirm the claim form is still the form in force?** The
+   2020 TPA Master Circular is the latest document found that carries it;
+   later amendments were not checked.
+
+#### 6. Spend
+
+None. No LLM call was made. A4's writer is a template.
+
+#### 7. How to run what exists now
+
+```
+. .\activate.ps1
+cd web; npm ci; npm run build; cd ..
+python prototype/app.py        # http://127.0.0.1:8000/#myclaim -> "Load the worked example"
+```
+
+#### 8. Feature status
+
+`FEATURES.md` rows 3 and 8; November table row 6.
+
+#### 9. Git
+
+`main` pushed to `origin` after the A4 merge; see `git log -1`.
+
+#### `NEEDS-` lines waiting
+
+Eleven `NEEDS-B` lines (two new: B7's reader, the generator's oxygen mask),
+and one to the other Track A session (A5 to consume `disputed_items`).
+
 ### Track A answers (plan Part 3)
 
 **1. Every screen and API route that exists now.**
 
-Screens (`web/src/App.tsx`): My policy (`features/mypolicy`, since A2), Before admission (`features/estimate`),
+Screens (`web/src/App.tsx`): My policy (`features/mypolicy`, since A2), My claim (`features/claim`, since A4), Before admission (`features/estimate`),
 Pre-authorisation pack (`features/preauth`), Policy scores
 (`features/policies`), Insurer scorecard (`features/scorecard`), Switching and
 porting (`features/porting`), After the bill (`features/adjudicate`). There
@@ -191,6 +285,10 @@ Routes (`src/bima/api/router.py`):
 | `POST /api/mypolicy/hospital-estimate` | A2: a written estimate as lines to confirm |
 | `POST /api/mypolicy/estimate` | A2: the estimate on the user's own policy |
 | `POST /api/mypolicy/preauth` | A2: the W2 pack on the user's own policy |
+| `POST /api/claim/bill` | A4: read the final bill into lines to confirm |
+| `POST /api/claim/settlement` | A4: read the insurer's letter into deductions to confirm |
+| `POST /api/claim/audit` | A4: what the policy should pay, and each insurer deduction's verdict |
+| `POST /api/claim/pack` | A4: IRDAI claim form Part A, checklist, cover letter |
 | `POST /api/appeal/eligibility` | V2: can the complaint go to the Ombudsman yet |
 | `POST /api/appeal/letter` | V2: fact sheet, eligibility and one letter |
 | `GET /api/policies/summary`, `POST /api/policies`, `POST /api/policy` | V1 scores: summary, list, one policy |

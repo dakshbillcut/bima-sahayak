@@ -180,6 +180,35 @@ made.
 **Measure.** Exact-match rate on the 30 synthetic users; schedule-field
 extraction on the synthetic schedules.
 
+### A4 — claim understander and claim writer — **DONE** (`slice/A4-claim-understander`, tag `v0.5-my-claim`)
+
+**Outcome.** After discharge the user gives the final bill and, if they have
+it, the insurer's settlement letter, and sees what the policy should pay line
+by line, which insurer deductions hold, and gets the claim form and checklist.
+
+**Acceptance criteria.**
+
+1. Bill lines are a draft until the user confirms them; the API refuses
+   unconfirmed input. Met (`test_api_claim.py`).
+2. Reconciliation to the printed total is reported, never repaired. Met.
+3. Per line: payable, deducted, clause. Met; claim-level deductions are kept
+   apart rather than spread over lines.
+4. Each insurer deduction is consistent, not supported, or unclear, with the
+   amount and why. Met (`test_claim_audit.py`, 34).
+5. The claim form comes from the primary source with URL and date, filled
+   only from known data. Met; the source is Annexure 30 of the 2020 TPA
+   Master Circular, not where the plan assumed.
+6. Evaluation on 200 synthetic cases. Met for the text reading; images on a
+   60-image subsample, not 600 (`reports/A4_claim_understander.md` section 5).
+7. Wrongful deductions flow to the appeal writer. Half met: A4 emits
+   `disputed_items`; A5 has to consume them.
+
+**NEEDS (to the other Track A session, on A5):** take `disputed_items`
+(`[{label, amount, clause_id, because, classification}]`),
+`policy_should_pay` and `comparison.insurer_paid` from `/api/claim/audit` as
+the fact sheet's disputed items, and link the appeal screen from "My claim"
+where `offer_appeal` is true.
+
 ### NEEDS-B (November)
 
 - `NEEDS-B:` **Budget caps for the November plan (section 1.4).**
@@ -225,6 +254,18 @@ extraction on the synthetic schedules.
   (`CIS-Star-Health-Assure-Insurance-Policy-V-2-380ce4ce6b`). The "My policy"
   search shows them to users. A readable `product_name` per spec (B4's census
   would have it) is needed before A1's fit report lists policies by name.
+- `NEEDS-B:` **B7, the bill-reader benchmark.** A4 uses RapidOCR 1.4.4 (R7's
+  engine) through `bima.bills.reader`, which groups OCR boxes into rows after
+  undoing the page's tilt. It is one function to swap (`_ocr_image`). Please
+  say which reader B7 finds best; the A4 harness
+  (`scripts/eval_a4_claims.py --images`) will re-score with it.
+- `NEEDS-B:` **The synthetic generator bills "Oxygen mask adult" as a payable
+  consumable**, but "Oxygen mask" is on the IRDAI list
+  (`data/reference/irdai_non_payable_items.csv` line 63). The A4 evaluation
+  corrects the truth by name (`GENERATOR_UNFLAGGED`). When you rework the
+  generator for B3, either flag it or drop it from `CONSUMABLE_ITEMS`. Its
+  room lines also print no rate per day, so a reader cannot recover the room
+  rate from the bill; real bills usually print days and rate.
 - `NEEDS-B:` **Shared ledger.** This Track A session runs in a second clone
   (`Desktop/bima-sahayak`), not in the checkout your worktree hangs off
   (`Desktop/Minor Project_DakshAmey`). `Ledger()` resolves through git's

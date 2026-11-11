@@ -11,7 +11,7 @@ Keep this current enough that a fresh session can resume from it alone.
 
 | | |
 |---|---|
-| Current task | **November queue.** A0 and A2 done; A4 next (a second Track A session is doing A5, then A3 step 1, in its own worktree). See "November" at the end of this Track A section |
+| Current task | **November queue.** A0, A2 and A4 done; A3 or A1 next, depending on where the second Track A session (A5, then A3 step 1) has got to. See "November" at the end of this Track A section |
 | Last green commit on `main` | the A0 merge (see `git log`); 957 passed, 22/22 bug reverts |
 | Branch | slice branches off `main`, one per task |
 | Remote | **`https://github.com/dakshbillcut/bima-sahayak` — private, pushed** |
@@ -144,6 +144,23 @@ October; `FEATURES.md` has the verified state of every row.
 - Not done, said in the report: a person's hand check of the 30; real
   schedules; PDF upload in the laptop demo (pasted text works).
 
+#### A4 done: claim understander and claim writer
+
+- `bima.bills` (line reader, OCR reader with deskew), `bima.claims`
+  (settlement letter reader, audit, claim pack), four `/api/claim` routes,
+  the "My claim" screen, fixtures, contract, demo step.
+- The claim form is Annexure 30 of the 2020 TPA Master Circular (retrieved
+  11 Nov 2026 from irdai.gov.in), filled only from known data. No model
+  writes any part of the pack.
+- Evaluation, 200 synthetic claims, 60 dev / 140 test. Untuned first run:
+  payout exact on 26 of 140. After eight fixes found on dev: 140 of 140,
+  wrongful deductions found 122 of 123, none flagged wrongly. Both are in
+  `reports/A4_claim_understander.md`, with why the second is not a first
+  look and does not show generalisation.
+- Engine: `ClaimInput.room_days` (additive; nothing moves).
+- Found: the engine's default exempt heads leave investigations scalable,
+  against IRDAI's 2020 norm. Unchanged, flagged in the audit, question 5.
+
 #### Two Track A sessions (11 November, evening)
 
 A second Claude session resumed from the same conversation and began A2 in
@@ -193,6 +210,15 @@ of `personal/policy.py`, superseded by the one on `main`.
 | A2's 30 users are checked against a second calculator, and that is reported as what it is | The plan says hand-checked; I cannot be the hand. Three are worked by hand in the report |
 | The A2 evaluation gained a third stratum after its first run scored 30/30 | No case had reached a proportionate deduction, so the run could not have failed on a mis-classified bill line |
 | PDF upload is optional, pasted text always works | `pdfplumber` and `pymupdf` are not in `requirements-demo.txt`; each is one more install to fail offline |
+| "Unclear" is a verdict, used for anything the wording cannot settle | Calling a reasonable-and-customary cut wrong would be a guess; the product names the document instead |
+| Deductions on the whole claim are not spread across bill lines | A co-pay is not "on" a line; an invented allocation once made the gate flag the engine's own answer |
+| A deduction's category is worked out from its words, never taken from the request | Otherwise a caller could relabel a co-pay and have it waved through |
+| The A4 evaluation has a dev set (60) and a test set (140), and the untuned first run is kept and reported | Eight faults were fixed after the first run; the fixed score alone would overstate first-contact behaviour |
+| The one test-set miss (C152) is left unfixed | Fixing and re-scoring would be tuning on test |
+| Image readings on 60 images, not 600 | OCR took about 37 s an image on this machine |
+| The engine's default exempt heads are unchanged | Settlement logic; needs the owner's yes. The audit states the rupees at stake |
+| IRDAI circular 151/06/2020 is quoted with its superseded status and never decides a verdict | No replacement text was found; its present force is unverified |
+| Bank details are never asked for or filled on the claim form | Not needed to compute anything, and a guessed account number is worse than a blank |
 | V1 coverage scores left alone | Applying exclusions moves 24 of 35; that needs the owner's yes (plan section 7) |
 
 ### RUNNING jobs
