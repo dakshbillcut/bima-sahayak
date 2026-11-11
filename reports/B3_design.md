@@ -154,3 +154,18 @@ removed. Models follow the bill's explicit NON-PAYABLE markers, so the
 defect does not move B3 scores. It does make the bills less realistic, and
 it matters for A4, which judges non-payables itself; the generator fix
 belongs with the other two.
+
+### Addendum, 12 Nov 2026 (before the remaining runs): fitting the approved ~$99
+
+After `main`, `hard_repeats` and `stress`, `B3_ladder` had $58.34 spent, and
+the next pre-call reservation (Sonnet 4.6, 4 methods) was refused by the cap.
+Reservations now use the **measured** tokens per call from `main` (x1.3; a
+model not yet run borrows its nearest relative), not the pilot rule.
+
+The remaining runs cost about $39 against about $37.70 left across both
+caps. Caps are not moved. Instead, in priority order, a refused run is
+skipped and reported:
+1. Haiku 5.5, M2 low effort, M3 (`B3_ladder`);
+2. Sonnet 4.6 (4 methods), Fable 5.2 (direct, PAL), Opus 4.5 (**direct and PAL only**, reduced from 4 methods), Fable 5.2 low effort (`reserve_nov`).
+
+`runs/b3_chain2.sh` runs them in that order.

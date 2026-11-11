@@ -54,6 +54,43 @@ OUT_EST = {"claude-haiku-4-5": 1100, "claude-sonnet-5-5": 1700, "claude-opus-5-5
 #: Set by main() from the command line.
 CFG = {"methods": METHODS, "run_offset": 0, "task": "B3_ladder", "approval": None}
 
+#: For reservations once the main run exists: a model not yet run borrows the
+#: measured usage of its closest relative (same tokenizer and thinking mode).
+PROXY = {"claude-sonnet-4-6": "claude-haiku-4-5", "claude-opus-4-5": "claude-haiku-4-5",
+         "claude-fable-5-2": "claude-opus-5-5", "claude-haiku-5-5": "claude-sonnet-5-5"}
+
+
+def measured_usage() -> dict[tuple[str, str], tuple[float, float]]:
+    """Mean (input, output) tokens per call by (model, method) from runs/b3/main."""
+    path = ROOT / "runs" / "b3" / "main" / "rows.jsonl"
+    if not path.exists():
+        return {}
+    acc: dict = defaultdict(lambda: [0, 0, 0])
+    for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()):
+        a = acc[(r["model"], r["method"])]
+        a[0] += r["in"]
+        a[1] += r["out"]
+        a[2] += 1
+    return {k: (v[0] / v[2], v[1] / v[2]) for k, v in acc.items()}
+
+
+def reservation(model: str, reqs: list) -> float:
+    """Pre-call estimate: measured usage x1.3 where available, else the pilot rule."""
+    pin, pout = ad.PRICES[model]
+    usage = measured_usage()
+    src = model if any(k[0] == model for k in usage) else PROXY.get(model)
+    total = 0.0
+    for cid, p in reqs:
+        method = cid.split("--", 1)[0]
+        if src and (src, method) in usage:
+            tin, tout = usage[(src, method)]
+            tin, tout = tin * 1.3, tout * 1.3
+        else:
+            tin = (len(json.dumps(p["messages"])) + len(p.get("system", ""))) / 4
+            tout = OUT_EST.get(model, 2000)
+        total += tin * pin + tout * pout
+    return total / 1e6 * ad.BATCH_DISCOUNT
+
 
 def load(name: str, limit: int | None, stratum: str | None = None) -> list[dict]:
     cases = json.loads((SETS / f"{name}.json").read_text(encoding="utf-8"))
@@ -122,11 +159,7 @@ def run_model(model, effort, cases, runs, out: Path, state: dict, ledger: Ledger
     by_id = {c["claim_id"]: c for c in cases}
     if key not in state:
         reqs = requests(model, effort, cases, runs)
-        chars = sum(len(json.dumps(p["messages"])) + len(p.get("system", "")) for _, p in reqs)
-        pin, pout = ad.PRICES[model]
-        # chars/4 input tokens + the pilot's output tokens per call (x1.5), batch price
-        est = (chars / 4 * pin + len(reqs) * OUT_EST.get(model, 2000) * pout) / 1e6 \
-            * ad.BATCH_DISCOUNT
+        est = reservation(model, reqs)
         rid = ledger.reserve(CFG["task"], est, model=model, track="B",
                              approval=CFG["approval"],
                              purpose=f"B3 {out.name} {key}, {len(reqs)} requests")
@@ -224,9 +257,7 @@ def main() -> None:
         for m in models:
             reqs = requests(m, a.effort, cases, a.runs)
             chars = sum(len(json.dumps(p["messages"])) for _, p in reqs)
-            pin, pout = ad.PRICES[m]
-            est = (chars / 4 * pin + len(reqs) * OUT_EST.get(m, 2000) * pout) / 1e6 \
-                * ad.BATCH_DISCOUNT
+            est = reservation(m, reqs)
             print(f"  {m}: {len(reqs)} requests, ~{chars / 4 / 1e6:.2f}M input tokens, "
                   f"reservation ${est:.2f}")
         return
