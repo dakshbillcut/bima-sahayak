@@ -1,0 +1,131 @@
+{
+  "rule": "test = latest years holding >= 20% of dated examples; calibration = latest train years holding >= 20% of train",
+  "test_years_from": 2013,
+  "calibration_years_from": 2012,
+  "n": {
+    "fit": 859,
+    "calibration": 288,
+    "test": 573,
+    "undated_dropped": 314
+  },
+  "base_rate_allowed": {
+    "fit": 0.6286,
+    "test": 0.1536
+  },
+  "years": {
+    "2004": 9,
+    "2005": 100,
+    "2006": 109,
+    "2007": 181,
+    "2008": 114,
+    "2009": 80,
+    "2010": 176,
+    "2011": 90,
+    "2012": 288,
+    "2013": 451,
+    "2014": 122
+  },
+  "arms": {
+    "majority": {
+      "raw": {
+        "accuracy": 0.1536,
+        "accuracy_ci": [
+          0.1239,
+          0.1832
+        ],
+        "brier": 0.8464,
+        "ece_equal_mass": 0.8464
+      }
+    },
+    "logreg (metadata)": {
+      "raw": {
+        "accuracy": 0.1536,
+        "accuracy_ci": [
+          0.1239,
+          0.1832
+        ],
+        "brier": 0.25,
+        "ece_equal_mass": 0.3866
+      },
+      "calibrated": {
+        "accuracy": 0.8464,
+        "accuracy_ci": [
+          0.8168,
+          0.8761
+        ],
+        "brier": 0.152,
+        "ece_equal_mass": 0.2517
+      }
+    },
+    "lightgbm (metadata)": {
+      "raw": {
+        "accuracy": 0.6283,
+        "accuracy_ci": [
+          0.5881,
+          0.6667
+        ],
+        "brier": 0.2161,
+        "ece_equal_mass": 0.1386
+      },
+      "calibrated": {
+        "accuracy": 0.9634,
+        "accuracy_ci": [
+          0.9476,
+          0.9773
+        ],
+        "brier": 0.0357,
+        "ece_equal_mass": 0.0229
+      }
+    },
+    "lightgbm (metadata + tfidf)": {
+      "raw": {
+        "accuracy": 0.3037,
+        "accuracy_ci": [
+          0.267,
+          0.3421
+        ],
+        "brier": 0.6361,
+        "ece_equal_mass": 0.6282
+      },
+      "calibrated": {
+        "accuracy": 0.9232,
+        "accuracy_ci": [
+          0.9005,
+          0.9442
+        ],
+        "brier": 0.0531,
+        "ece_equal_mass": 0.0386
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\b8_time_split_b2.py",
+    "argv": [],
+    "git": {
+      "commit": "c4a12fb05d1d",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T18:29:35+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      }
+    }
+  }
+}
