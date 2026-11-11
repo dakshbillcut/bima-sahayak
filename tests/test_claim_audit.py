@@ -347,3 +347,17 @@ def test_a_rejection_the_policy_agrees_with_is_consistent():
     result = audit(pp, bill(for_declared_condition=True), parse_settlement_text(letter))
     assert result["comparison"]["repudiation"]["verdict"] == "consistent"
     assert result["disputed_items"] == []
+
+
+def test_the_default_exempt_list_scaling_investigations_is_said_with_its_amount():
+    """Exempt heads not stated: the default scales a 8,000 lab line by 0.375
+    (3,000). IRDAI's 2020 norm kept diagnostics out; the audit says what is
+    at stake instead of changing the engine's default quietly."""
+    lines = LINES + ({"description": "Lab investigations", "head": "investigation",
+                      "amount": 8000},)
+    result = audit(policy(exempt_heads=None), bill(lines=lines))
+    [note] = [n for n in result["notes"] if "investigation" in n]
+    assert "Rs 3,000" in note and "151/06/2020" in note
+    # stated exempt heads: the wording decides, no note
+    stated = audit(policy(), bill(lines=lines))
+    assert not [n for n in stated["notes"] if "investigation (diagnostic)" in n]

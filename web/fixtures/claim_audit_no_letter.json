@@ -1,0 +1,267 @@
+{
+  "policy": {
+    "insurer": "star_health",
+    "product_name": "Policy-Wordings-Star-Net-Plus-1c55f132fa",
+    "uin": "SHAHLGP21267V022021",
+    "doc_id": "a8c45d23cf55f1c0"
+  },
+  "bill": {
+    "gross": 168500.0,
+    "lines": [
+      {
+        "description": "Room rent (Single AC)",
+        "head": "room",
+        "billed": 50000.0,
+        "deducted": 10000.0,
+        "payable_before_claim_level": 40000.0,
+        "reasons": [
+          {
+            "label": "Room rent excess",
+            "amount": 10000.0,
+            "clause_id": "room_rent",
+            "page": 4
+          }
+        ]
+      },
+      {
+        "description": "Surgeon fees",
+        "head": "doctor",
+        "billed": 60000.0,
+        "deducted": 12000.0,
+        "payable_before_claim_level": 48000.0,
+        "reasons": [
+          {
+            "label": "Proportionate deduction",
+            "amount": 12000.0,
+            "clause_id": "proportionate_deduction",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "description": "OT charges",
+        "head": "ot",
+        "billed": 30000.0,
+        "deducted": 6000.0,
+        "payable_before_claim_level": 24000.0,
+        "reasons": [
+          {
+            "label": "Proportionate deduction",
+            "amount": 6000.0,
+            "clause_id": "proportionate_deduction",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "description": "Pharmacy and medicines",
+        "head": "pharmacy",
+        "billed": 20000.0,
+        "deducted": 0.0,
+        "payable_before_claim_level": 20000.0,
+        "reasons": []
+      },
+      {
+        "description": "Lab investigations",
+        "head": "investigation",
+        "billed": 8000.0,
+        "deducted": 1600.0,
+        "payable_before_claim_level": 6400.0,
+        "reasons": [
+          {
+            "label": "Proportionate deduction",
+            "amount": 1600.0,
+            "clause_id": "proportionate_deduction",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "description": "Gloves",
+        "head": "consumables",
+        "billed": 500.0,
+        "deducted": 500.0,
+        "payable_before_claim_level": 0.0,
+        "reasons": [
+          {
+            "label": "IRDAI Annexure I List I: not payable",
+            "amount": 500.0,
+            "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+            "page": null
+          }
+        ]
+      }
+    ],
+    "room_rate_per_day": 12500.0,
+    "room_days": 4,
+    "eligible_room_per_day": 10000.0
+  },
+  "claim_level": [],
+  "policy_should_pay": 138400.0,
+  "you_bear": 30100.0,
+  "outcome": "partially_payable",
+  "repudiated": false,
+  "grounds": [],
+  "gate": {
+    "flagged": false,
+    "violations": [],
+    "p_lo": 134399.5,
+    "p_hi": 158000.5,
+    "relative_width": 0.1400652818991098
+  },
+  "flags": [
+    {
+      "severity": "info",
+      "date": "2021-05-01",
+      "clause_id": "Excl03",
+      "title": "Waiting period for any illness (accidents are exempt) was served on 1 May 2021",
+      "detail": "The 1-month waiting period ran from 1 April 2021."
+    }
+  ],
+  "notes": [
+    "Rs 1,600 of the proportionate deduction above falls on your investigation (diagnostic) charges. Your policy as parsed does not say which heads are exempt, and this tool's default does not exempt investigations. IRDAI's 2020 norm on proportionate deductions (IRDAI/HLT/REG/CIR/151/06/2020) did not allow the cost of diagnostics to be scaled. If your policy's definition of associated medical expenses follows that norm, the policy should pay Rs 1,600 more than shown here. Read that definition in your wording.",
+    "policy does not state which heads are exempt from proportionate deduction; applied the common default (pharmacy, consumables, implants, ambulance). This assumption is worth checking, it is frequently the disputed point in ombudsman awards."
+  ],
+  "fields": [
+    {
+      "field": "policy_number",
+      "value": "P/141100/01/2026/004521",
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "sum_insured",
+      "value": 500000.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "cumulative_bonus",
+      "value": 0.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "deductible",
+      "value": 0.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "co_pay_pct",
+      "value": 0.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "room_limit_per_day",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "room_category",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_start",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_end",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "continuous_since",
+      "value": "2021-04-01",
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "members",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "declared_conditions",
+      "value": [],
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "claims_paid_this_year",
+      "value": 0.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "maternity_benefit",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    }
+  ],
+  "assumptions": [],
+  "still_to_ask": [],
+  "comparison": null,
+  "regulatory_notes": [],
+  "disputed_items": [],
+  "offer_appeal": false,
+  "disclaimer": "This applies your policy's clauses, as parsed, to the bill you confirmed. It is a basis for a question to your insurer, not a finding that the insurer is wrong.",
+  "schedule": {
+    "conflicts": {},
+    "notes": []
+  },
+  "stored": false,
+  "privacy": "Read in memory for this request only. Nothing you uploaded or typed is saved on the server.",
+  "check": "Bill reading has been measured on synthetic bills only. A real bill has layouts, stamps and handwriting it has not seen: check every line."
+}

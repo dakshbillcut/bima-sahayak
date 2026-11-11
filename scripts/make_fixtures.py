@@ -89,6 +89,47 @@ def mypolicy_fixtures() -> dict[str, dict]:
     return out
 
 
+CLAIM_DEMO = ROOT / "prototype" / "claim_demo.json"
+
+
+def claim_requests() -> dict[str, tuple[str, dict]]:
+    """{fixture name: (path, request)} for the A4 worked example.
+
+    The audit is built from what the two reading endpoints return, marked
+    confirmed, which is the step the user performs on the screen.
+    """
+    demo = json.loads(CLAIM_DEMO.read_text(encoding="utf-8"))
+    status, read = dispatch("POST", "/api/claim/bill", {"text": demo["bill_text"]})
+    assert status == 200, read
+    status, letter = dispatch("POST", "/api/claim/settlement",
+                              {"text": demo["settlement_text"]})
+    assert status == 200, letter
+    base = {"policy": demo["policy"], "personal": demo["personal"],
+            "bill": {**demo["bill"], "lines": read["lines"], "confirmed": True}}
+    with_letter = {**base, "settlement": {**letter, "confirmed": True}}
+    return {
+        "claim_bill": ("/api/claim/bill", {"text": demo["bill_text"]}),
+        "claim_settlement": ("/api/claim/settlement", {"text": demo["settlement_text"]}),
+        # Two audits: the UI renders the screen before and after the insurer's
+        # letter is added, and the two shapes differ (comparison is null).
+        "claim_audit_no_letter": ("/api/claim/audit", base),
+        "claim_audit": ("/api/claim/audit", with_letter),
+        "claim_pack": ("/api/claim/pack",
+                       {**with_letter, "who": demo["who"],
+                        "documents_held": demo["documents_held"],
+                        "today": demo["today"]}),
+    }
+
+
+def claim_fixtures() -> dict[str, dict]:
+    out = {}
+    for name, (path, request) in claim_requests().items():
+        status, body = dispatch("POST", path, request)
+        assert status == 200, (name, body)
+        out[name] = body
+    return out
+
+
 def main() -> None:
     print("Recording fixtures from the live router\n")
 
@@ -208,6 +249,10 @@ def main() -> None:
     # A2: "My policy". One worked example, kept in prototype/ so the screen,
     # the contract tests and the demo script all use the same input.
     for name, body in mypolicy_fixtures().items():
+        write(name, body)
+
+    # A4: the claim understander and writer. Same arrangement.
+    for name, body in claim_fixtures().items():
         write(name, body)
 
     # Track B's screens (W1, W4). Their handlers, registered by Track A.

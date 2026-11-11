@@ -1,0 +1,79 @@
+{
+  "lines": [
+    {
+      "description": "Room rent (Single AC)",
+      "head": "room",
+      "amount": 50000.0,
+      "qty": 4.0,
+      "rate": 12500.0,
+      "source_line": 5
+    },
+    {
+      "description": "Surgeon fees",
+      "head": "doctor",
+      "amount": 60000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 6
+    },
+    {
+      "description": "OT charges",
+      "head": "ot",
+      "amount": 30000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 7
+    },
+    {
+      "description": "Pharmacy and medicines",
+      "head": "pharmacy",
+      "amount": 20000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 8
+    },
+    {
+      "description": "Lab investigations",
+      "head": "investigation",
+      "amount": 8000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 9
+    },
+    {
+      "description": "Gloves",
+      "head": "consumables",
+      "amount": 500.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 10
+    }
+  ],
+  "reconciliation": {
+    "status": "ok",
+    "sum_of_lines": 168500.0,
+    "printed_total": 168500.0,
+    "difference": 0.0,
+    "message": "The lines add up to the printed total."
+  },
+  "subtotals": [],
+  "room": {
+    "rate_per_day": 12500.0,
+    "days": 4
+  },
+  "skipped": [
+    "Advance paid 40,000"
+  ],
+  "needs_confirmation": true,
+  "reading": {
+    "method": "text",
+    "pages": 1,
+    "skew_degrees": [],
+    "reason": "",
+    "characters": 608
+  },
+  "confirmed": false,
+  "stored": false,
+  "privacy": "Read in memory for this request only. Nothing you uploaded or typed is saved on the server.",
+  "check": "Bill reading has been measured on synthetic bills only. A real bill has layouts, stamps and handwriting it has not seen: check every line."
+}

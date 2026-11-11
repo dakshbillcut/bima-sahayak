@@ -513,6 +513,35 @@ def _repudiation(spec: PolicySpec, adj: Adjudication, settlement: Settlement) ->
             "needs_document": NEEDS["other"]}
 
 
+def _diagnostics_note(spec: PolicySpec, rows: list[dict]) -> list[str]:
+    """Say so when the engine's default scaled investigation charges.
+
+    Where a wording has a proportionate clause and does not list the exempt
+    heads, the engine uses a default of pharmacy, consumables, implants and
+    ambulance. IRDAI's 2020 norm also kept diagnostics out of "associated
+    medical expenses". The engine's default is settlement logic and is not
+    changed here; the amount it puts at stake is stated instead.
+    """
+    exempt = spec.room_rent.proportionate_deduction_excluded_heads
+    if exempt is not None and not exempt.is_missing:
+        return []
+    at_stake = sum(
+        (Decimal(str(reason["amount"])) for row in rows if row["head"] == "investigation"
+         for reason in row["reasons"] if "roportionate" in reason["label"]), Decimal(0))
+    if at_stake <= 0:
+        return []
+    return [
+        f"Rs {pe.inr(at_stake)} of the proportionate deduction above falls on "
+        f"your investigation (diagnostic) charges. Your policy as parsed does "
+        f"not say which heads are exempt, and this tool's default does not "
+        f"exempt investigations. IRDAI's 2020 norm on proportionate deductions "
+        f"(IRDAI/HLT/REG/CIR/151/06/2020) did not allow the cost of diagnostics "
+        f"to be scaled. If your policy's definition of associated medical "
+        f"expenses follows that norm, the policy should pay Rs "
+        f"{pe.inr(at_stake)} more than shown here. Read that definition in "
+        f"your wording."]
+
+
 def _regulatory_notes(settlement: Settlement | None) -> list[dict]:
     """What the regulator has said about a kind of deduction the insurer made.
 
@@ -565,6 +594,8 @@ def audit(pp: PersonalPolicy, bill: Bill, settlement: Settlement | None = None) 
             "policy_pays_assumed": float(adj.payable_amount),
             "policy_pays_alternative": float(other.payable_amount),
             "moves_by": float(other.payable_amount - adj.payable_amount)})
+
+    notes = notes + _diagnostics_note(r.spec, rows)
 
     comparison = None
     disputed: list[dict] = []

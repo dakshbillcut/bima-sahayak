@@ -122,6 +122,44 @@ A full recorded example is in [`fixtures/adjudicate_room_upgrade.json`](fixtures
 
 ---
 
+## `POST /api/claim/audit`
+
+A4. What the policy should pay on the confirmed bill, and which of the insurer's deductions hold.
+
+**Request.** `policy`, `schedule_text` and `personal` exactly as for `/api/mypolicy/estimate`; `bill`: `{lines, confirmed: true, admission_date, discharge_date, diagnosis, room_rate_per_day?, room_days?, member_age?, for_declared_condition?, is_accident?}`; optional `settlement`: the object `/api/claim/settlement` returned, edited as needed, with `confirmed: true`. A bill or settlement not marked confirmed is a `400`. A deduction's `category` in the request is ignored and worked out again from its words.
+
+**Response.** `bill.lines[]`: each line with `deducted`, `payable_before_claim_level` and `reasons[]` (label, amount, `clause_id`, `page`), holding only deductions that belong to that line. `claim_level[]`: deductions that belong to no line (sub-limit, sum insured, deductible, co-pay); do not spread these across lines. `policy_should_pay`, `you_bear`, the `gate` interval, dated `flags`, `notes`, `assumptions` (each priced both ways).
+
+`comparison` is `null` without a settlement. With one: `items[]`, each with a `verdict` of `consistent`, `not_supported` or `unclear`, the `supported_amount` and `unsupported_amount`, `why`, the clause, and for `unclear` the `needs_document`; `amount_you_may_be_owed` with its `owed_range`; `letter_reconciliation`; and `repudiation` when the insurer rejected the whole claim. `not_supported_total` need not equal `amount_you_may_be_owed`, and `explanation` says why.
+
+`regulatory_notes[]` quotes the regulator with the document, date, URL and its present status. `disputed_items[]` is the input for the appeal writer; `offer_appeal` is true when there is any.
+
+---
+
+## `POST /api/claim/bill`
+
+A4. Read the final hospital bill into line items. Send `{text}`, or `{file_base64}` holding a PDF or an image.
+
+`reading.method` says how it was read: `text`, `pdf_text` or `ocr`. An image needs the OCR engine; without it the response is a `400` that says so and asks for text. `reconciliation.status` is `ok`, `mismatch` (with the difference) or `no_total`; a mismatch is never repaired.
+
+The response is a **draft** (`confirmed: false`). Show the lines for the user to check against the paper bill and edit; nothing is computed on them until they are sent back with `confirmed: true`. Bill reading has been measured on synthetic bills only, and `check` says so.
+
+---
+
+## `POST /api/claim/pack`
+
+A4. The reimbursement claim pack. Same request as `/api/claim/audit` plus `who` (`policyholder`, `patient`, `hospital`, and optional `pre_hospitalisation` / `post_hospitalisation` amounts), `documents_held` (names from the checklist) and `today`.
+
+`form[]` is IRDAI's Claim Form Part A, field by field: `value` and `source` where known, `blank: true` and why where not. Nothing is guessed, and bank details are never filled. `source` names the circular, its date, URL, retrieval date and `cautions`; show the cautions. `checklist[]` starts with the form's own thirteen items. `cover_letter` is a template (no model writes it), with its own `cover_letter_source`.
+
+---
+
+## `POST /api/claim/settlement`
+
+A4. Read the insurer's settlement letter or deduction sheet. Send `{text}` or `{file_base64}`. Returns `claimed`, `paid`, `total_deducted` and `deductions[]`, each with the `category` worked out from the insurer's words, plus `reconciliation` of the letter's own figures against each other. A rejection sets `repudiated` and `repudiation_text`. Also a draft: `confirmed: false`.
+
+---
+
 ## `POST /api/entailment`
 
 ---

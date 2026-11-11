@@ -135,6 +135,26 @@ def test_mypolicy_matches_its_fixture(name):
     compare(live, load(name), f"{path} [{name}]")
 
 
+def _claim_requests() -> dict:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_fixtures", ROOT / "scripts" / "make_fixtures.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.claim_requests()
+
+
+@pytest.mark.parametrize("name", [
+    "claim_bill", "claim_settlement", "claim_audit_no_letter", "claim_audit",
+    "claim_pack"])
+def test_claim_matches_its_fixture(name):
+    """A4. The requests are the ones the fixtures were recorded from."""
+    path, request = _claim_requests()[name]
+    status, live = dispatch("POST", path, request)
+    assert status == 200, live
+    compare(live, load(name), f"{path} [{name}]")
+
+
 def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     """A new endpoint with no fixture is a screen the owner cannot redesign."""
     recorded = {p.stem for p in FIXTURES.glob("*.json")} if FIXTURES.exists() else set()
@@ -145,7 +165,9 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
                  "scorecard", "porting_policies",
                  "mypolicy_library", "mypolicy_schedule",
                  "mypolicy_hospital_estimate", "mypolicy_estimate",
-                 "mypolicy_estimate_no_schedule", "mypolicy_preauth"}
+                 "mypolicy_estimate_no_schedule", "mypolicy_preauth",
+                 "claim_bill", "claim_settlement", "claim_audit_no_letter",
+                 "claim_audit", "claim_pack"}
                 | {f"adjudicate_{s['id']}" for s in SCENARIOS})
     known_routes = {p for _, p in ROUTES}
     # Endpoints whose response depends on a trained model are deliberately
@@ -158,8 +180,9 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
                     # not install; tests/test_api_mypolicy.py covers it.
                     "/api/mypolicy/wording"}
     fixtured_routes = known_routes - MODEL_BACKED
-    # 13 until November; A2 added five /api/mypolicy routes.
-    assert len(fixtured_routes) == 18, (
+    # 13 until November; A2 added five /api/mypolicy routes, A4 four
+    # /api/claim routes.
+    assert len(fixtured_routes) == 22, (
         f"fixtured routes changed to {sorted(fixtured_routes)}; add fixtures "
         f"in scripts/make_fixtures.py and update this count")
     assert expected <= recorded, f"missing fixtures: {sorted(expected - recorded)}"
