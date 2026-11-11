@@ -1,0 +1,265 @@
+{
+  "files": {
+    "train": {
+      "rows": 1850,
+      "awards": 556,
+      "books": [
+        "gic__mediclaim__mediclaim-book11.pdf",
+        "gic__mediclaim__mediclaim-book14.pdf",
+        "gic__mediclaim__mediclaim-book16.pdf",
+        "gic__mediclaim__mediclaim-book17.pdf",
+        "gic__mediclaim__mediclaim-book18.pdf",
+        "gic__mediclaim__mediclaim-book19.pdf",
+        "gic__mediclaim__mediclaim-book20.pdf",
+        "gic__mediclaim__mediclaim-book4.pdf",
+        "gic__mediclaim__mediclaim-book7.pdf"
+      ],
+      "sha256": "1ac806076481f85a492d088cf855e2e8c069a3a4e92c01c1d7525b154eba0cd2",
+      "ids_sha256": "75c1be3014c758a3869ea3ee3a5c91cd380b03444ad49aafc18ec5da31e62078",
+      "labels": {
+        "CONTRADICTED": 315,
+        "NOT_MENTIONED": 1112,
+        "ENTAILED": 423
+      }
+    },
+    "dev": {
+      "rows": 513,
+      "awards": 152,
+      "books": [
+        "gic__mediclaim__mediclaim-book10.pdf",
+        "gic__mediclaim__mediclaim-book12.pdf",
+        "gic__mediclaim__mediclaim-book2.pdf",
+        "gic__mediclaim__mediclaim-book3.pdf",
+        "gic__mediclaim__mediclaim-book8.pdf"
+      ],
+      "sha256": "202e4324051f76db5f0b77297ea0ef858df55dba218b732b3ecc8a2157fad0b6",
+      "ids_sha256": "5438617995a2936d28a6be50e6930e6a0ef50ce42a2abc5536ad245e2ea30a85",
+      "labels": {
+        "CONTRADICTED": 138,
+        "NOT_MENTIONED": 304,
+        "ENTAILED": 71
+      }
+    },
+    "test": {
+      "rows": 794,
+      "awards": 229,
+      "books": [
+        "gic__mediclaim__mediclaim-book13.pdf",
+        "gic__mediclaim__mediclaim-book15.pdf",
+        "gic__mediclaim__mediclaim-book5.pdf",
+        "gic__mediclaim__mediclaim-book6.pdf",
+        "gic__mediclaim__mediclaim-book9.pdf"
+      ],
+      "sha256": "c0012f1f33a19dc4a2f2f542cb531b5730d108d5cb792b132832735d14ab8a81",
+      "ids_sha256": "67b3a54eb584400d8c41c5d6cf1a959ee2ee043c13501463c3e3dac67b7a0a50",
+      "labels": {
+        "ENTAILED": 133,
+        "NOT_MENTIONED": 458,
+        "CONTRADICTED": 203
+      }
+    }
+  },
+  "near_duplicates": {
+    "threshold": 0.8,
+    "shingle_k": 5,
+    "num_perm": 128,
+    "bands": 32,
+    "awards_compared": 953,
+    "pairs_at_or_above_threshold": 16,
+    "clusters": 16,
+    "awards_dropped": 16,
+    "examples_dropped": 53,
+    "pairs_same_book": 16,
+    "pairs_across_books": 0,
+    "dropped_by_book": {
+      "gic__mediclaim__mediclaim-book17.pdf": 1,
+      "gic__mediclaim__mediclaim-book19.pdf": 5,
+      "gic__mediclaim__mediclaim-book12.pdf": 1,
+      "gic__mediclaim__mediclaim-book9.pdf": 5,
+      "gic__mediclaim__mediclaim-book6.pdf": 2,
+      "gic__mediclaim__mediclaim-book18.pdf": 2
+    },
+    "pairs": [
+      {
+        "a": "0767694b1d61b97d",
+        "b": "16bf272770256a38",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book17.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book17.pdf"
+      },
+      {
+        "a": "1a9fd14fc8bbe47f",
+        "b": "8f2ce966ca316e6e",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book18.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book18.pdf"
+      },
+      {
+        "a": "1bcd1b70f5e80bfa",
+        "b": "6f79bf630c725c43",
+        "jaccard": 0.942408,
+        "book_a": "gic__mediclaim__mediclaim-book6.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book6.pdf"
+      },
+      {
+        "a": "2a879d2c89780f18",
+        "b": "9a3df5a781e89c2a",
+        "jaccard": 0.894737,
+        "book_a": "gic__mediclaim__mediclaim-book19.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book19.pdf"
+      },
+      {
+        "a": "2e6f2c8a4a7c9d96",
+        "b": "687b46bbe80e4b0c",
+        "jaccard": 0.95122,
+        "book_a": "gic__mediclaim__mediclaim-book18.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book18.pdf"
+      },
+      {
+        "a": "3a7b73f3aa260757",
+        "b": "7ff2d1a5ae30d985",
+        "jaccard": 0.921951,
+        "book_a": "gic__mediclaim__mediclaim-book6.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book6.pdf"
+      },
+      {
+        "a": "4e8406863bbc8d0f",
+        "b": "67c2673ba3395912",
+        "jaccard": 0.952096,
+        "book_a": "gic__mediclaim__mediclaim-book19.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book19.pdf"
+      },
+      {
+        "a": "590ca4d225dd88df",
+        "b": "6a38cdb1337ffb28",
+        "jaccard": 0.897059,
+        "book_a": "gic__mediclaim__mediclaim-book19.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book19.pdf"
+      },
+      {
+        "a": "60266abae8a9a350",
+        "b": "82dd4ce64f4e258d",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book12.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book12.pdf"
+      },
+      {
+        "a": "623cfd33631c58ba",
+        "b": "8867982c1b75cb91",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book9.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book9.pdf"
+      },
+      {
+        "a": "6801176eb6350370",
+        "b": "b6c04d3f2ea5a7ca",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book9.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book9.pdf"
+      },
+      {
+        "a": "6b380426f2e2c076",
+        "b": "e112aad18b2e039f",
+        "jaccard": 0.896907,
+        "book_a": "gic__mediclaim__mediclaim-book19.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book19.pdf"
+      },
+      {
+        "a": "6c445d4f08f62fbf",
+        "b": "bc88daeeb566ad20",
+        "jaccard": 0.977226,
+        "book_a": "gic__mediclaim__mediclaim-book9.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book9.pdf"
+      },
+      {
+        "a": "6fc1e4bc7ef1f223",
+        "b": "e453d352f0507840",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book9.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book9.pdf"
+      },
+      {
+        "a": "7d58b7e7f9a9efce",
+        "b": "c0ca77c59e639876",
+        "jaccard": 0.8875,
+        "book_a": "gic__mediclaim__mediclaim-book19.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book19.pdf"
+      },
+      {
+        "a": "af1fbaf1d5a51646",
+        "b": "c05fdfc289e5cbd7",
+        "jaccard": 1.0,
+        "book_a": "gic__mediclaim__mediclaim-book9.pdf",
+        "book_b": "gic__mediclaim__mediclaim-book9.pdf"
+      }
+    ]
+  },
+  "overlap_across_splits": {
+    "train/test": {
+      "award_ids": 0,
+      "premises": 0
+    },
+    "train/dev": {
+      "award_ids": 0,
+      "premises": 0
+    },
+    "dev/test": {
+      "award_ids": 0,
+      "premises": 0
+    }
+  },
+  "near_duplicate_pairs_across_splits": 0,
+  "book_sizes": {
+    "gic__mediclaim__mediclaim-book18.pdf": 442,
+    "gic__mediclaim__mediclaim-book19.pdf": 363,
+    "gic__mediclaim__mediclaim-book13.pdf": 309,
+    "gic__mediclaim__mediclaim-book17.pdf": 279,
+    "gic__mediclaim__mediclaim-book6.pdf": 247,
+    "gic__mediclaim__mediclaim-book20.pdf": 243,
+    "gic__mediclaim__mediclaim-book8.pdf": 189,
+    "gic__mediclaim__mediclaim-book10.pdf": 161,
+    "gic__mediclaim__mediclaim-book9.pdf": 158,
+    "gic__mediclaim__mediclaim-book14.pdf": 156,
+    "gic__mediclaim__mediclaim-book4.pdf": 123,
+    "gic__mediclaim__mediclaim-book7.pdf": 120,
+    "gic__mediclaim__mediclaim-book3.pdf": 69,
+    "gic__mediclaim__mediclaim-book11.pdf": 65,
+    "gic__mediclaim__mediclaim-book16.pdf": 59,
+    "gic__mediclaim__mediclaim-book15.pdf": 57,
+    "gic__mediclaim__mediclaim-book12.pdf": 55,
+    "gic__mediclaim__mediclaim-book2.pdf": 39,
+    "gic__mediclaim__mediclaim-book5.pdf": 23
+  },
+  "rule": "group = source_doc casefolded; books > 10% of examples -> train; others by sha256('a3v3|'+book): test to >= 25%, dev to >= 12%, rest train",
+  "frozen": "written before any model was trained or scored on this split",
+  "_provenance": {
+    "script": "scripts\\build_a3_health_v3.py",
+    "argv": [],
+    "git": {
+      "commit": "12d2a0696f02",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T12:42:35+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      }
+    }
+  }
+}
