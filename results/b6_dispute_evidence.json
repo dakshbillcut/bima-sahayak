@@ -1,0 +1,334 @@
+{
+  "health_awards": 3228,
+  "excluded_over_chars": 50000,
+  "baseline_share_for_policyholder": 0.4889,
+  "baseline_decided": 2344,
+  "grounds": [
+    {
+      "ground": "policy_exclusion",
+      "complaints": 860,
+      "decided": 629,
+      "for_policyholder": 305,
+      "share_for_policyholder": 0.4849,
+      "ci": [
+        0.4461,
+        0.5239
+      ],
+      "settled": 8,
+      "withdrawn": 0,
+      "unknown": 223,
+      "examples": [
+        "011f64516bb2eb79",
+        "014a08641938e85f",
+        "015a078abbfc3da6"
+      ],
+      "term_flags_proposed": [
+        "ambiguous"
+      ]
+    },
+    {
+      "ground": "pre_existing_disease",
+      "complaints": 815,
+      "decided": 543,
+      "for_policyholder": 288,
+      "share_for_policyholder": 0.5304,
+      "ci": [
+        0.4883,
+        0.572
+      ],
+      "settled": 10,
+      "withdrawn": 0,
+      "unknown": 262,
+      "examples": [
+        "011f64516bb2eb79",
+        "02750229ca2a1185",
+        "02fc518600bd4cb1"
+      ],
+      "term_flags_proposed": [
+        "undefined_term"
+      ]
+    },
+    {
+      "ground": "non_disclosure",
+      "complaints": 207,
+      "decided": 151,
+      "for_policyholder": 67,
+      "share_for_policyholder": 0.4437,
+      "ci": [
+        0.3668,
+        0.5234
+      ],
+      "settled": 1,
+      "withdrawn": 0,
+      "unknown": 55,
+      "examples": [
+        "00da7dc6314b206a",
+        "011f64516bb2eb79",
+        "02750229ca2a1185"
+      ],
+      "term_flags_proposed": [
+        "discretionary",
+        "undefined_term"
+      ]
+    },
+    {
+      "ground": "waiting_period",
+      "complaints": 178,
+      "decided": 143,
+      "for_policyholder": 74,
+      "share_for_policyholder": 0.5175,
+      "ci": [
+        0.4362,
+        0.5978
+      ],
+      "settled": 2,
+      "withdrawn": 0,
+      "unknown": 33,
+      "examples": [
+        "005d9ee9ab4d4b32",
+        "00bc2f9ed98ef3c6",
+        "09515b8b1c844156"
+      ],
+      "term_flags_proposed": [
+        "hidden_limitation"
+      ]
+    },
+    {
+      "ground": "not_medically_necessary",
+      "complaints": 86,
+      "decided": 56,
+      "for_policyholder": 41,
+      "share_for_policyholder": 0.7321,
+      "ci": [
+        0.6041,
+        0.8304
+      ],
+      "settled": 1,
+      "withdrawn": 0,
+      "unknown": 29,
+      "examples": [
+        "028f1cc997429b96",
+        "0340ca0a16b9f6fa",
+        "085a81460f16fc49"
+      ],
+      "term_flags_proposed": [
+        "undefined_term",
+        "discretionary"
+      ]
+    },
+    {
+      "ground": "late_submission",
+      "complaints": 77,
+      "decided": 57,
+      "for_policyholder": 25,
+      "share_for_policyholder": 0.4386,
+      "ci": [
+        0.3177,
+        0.5672
+      ],
+      "settled": 9,
+      "withdrawn": 0,
+      "unknown": 11,
+      "examples": [
+        "00afcf33ec4d0436",
+        "0767694b1d61b97d",
+        "13d4c7b50c055977"
+      ],
+      "term_flags_proposed": [
+        "discretionary"
+      ]
+    },
+    {
+      "ground": "non_payable_items",
+      "complaints": 30,
+      "decided": 23,
+      "for_policyholder": 17,
+      "share_for_policyholder": 0.7391,
+      "ci": [
+        0.5353,
+        0.8745
+      ],
+      "settled": 2,
+      "withdrawn": 0,
+      "unknown": 5,
+      "examples": [
+        "002e3295b44bce10",
+        "0b5646b21ed64ac2",
+        "3012ef90fc0f27aa"
+      ],
+      "term_flags_proposed": [
+        "hidden_limitation"
+      ]
+    },
+    {
+      "ground": "late_intimation",
+      "complaints": 20,
+      "decided": 17,
+      "for_policyholder": 11,
+      "share_for_policyholder": 0.6471,
+      "ci": [
+        0.413,
+        0.8269
+      ],
+      "settled": 0,
+      "withdrawn": 0,
+      "unknown": 3,
+      "examples": [
+        "0040b14b55ba768c",
+        "0fb29d25018542be",
+        "1003eccb41ed9c67"
+      ],
+      "term_flags_proposed": [
+        "discretionary"
+      ]
+    },
+    {
+      "ground": "sub_limit",
+      "complaints": 18,
+      "decided": 9,
+      "for_policyholder": 7,
+      "share_for_policyholder": 0.7778,
+      "ci": [
+        0.4526,
+        0.9368
+      ],
+      "settled": 0,
+      "withdrawn": 0,
+      "unknown": 9,
+      "examples": [
+        "056a925f86cf65c1",
+        "0b5646b21ed64ac2",
+        "27b33bcdf3568718"
+      ],
+      "term_flags_proposed": [
+        "hidden_limitation"
+      ]
+    },
+    {
+      "ground": "fraud_fabricated_documents",
+      "complaints": 15,
+      "decided": 10,
+      "for_policyholder": 3,
+      "share_for_policyholder": 0.3,
+      "ci": [
+        0.1078,
+        0.6032
+      ],
+      "settled": 0,
+      "withdrawn": 0,
+      "unknown": 5,
+      "examples": [
+        "33f04c479a760ad1",
+        "47f49a309131f2c1",
+        "55779e09e8097836"
+      ],
+      "term_flags_proposed": []
+    },
+    {
+      "ground": "outside_scope",
+      "complaints": 12,
+      "decided": 8,
+      "for_policyholder": 2,
+      "share_for_policyholder": 0.25,
+      "ci": [
+        0.0715,
+        0.5907
+      ],
+      "settled": 0,
+      "withdrawn": 0,
+      "unknown": 4,
+      "examples": [
+        "2f6d5c6ca7fc9ccd",
+        "32b482b3393ba68b",
+        "3ae0f91c82038f84"
+      ],
+      "term_flags_proposed": [
+        "ambiguous"
+      ]
+    },
+    {
+      "ground": "room_rent_proportionate",
+      "complaints": 9,
+      "decided": 6,
+      "for_policyholder": 4,
+      "share_for_policyholder": 0.6667,
+      "ci": [
+        0.3,
+        0.9032
+      ],
+      "settled": 3,
+      "withdrawn": 0,
+      "unknown": 0,
+      "examples": [
+        "39e4ebc638b0add7",
+        "6648f870da4728a1",
+        "7a479eb4ec41e131"
+      ],
+      "term_flags_proposed": [
+        "hidden_limitation",
+        "ambiguous"
+      ]
+    },
+    {
+      "ground": "policy_lapsed",
+      "complaints": 4,
+      "decided": 3,
+      "for_policyholder": 0,
+      "share_for_policyholder": 0.0,
+      "ci": [
+        0.0,
+        0.5615
+      ],
+      "settled": 0,
+      "withdrawn": 0,
+      "unknown": 1,
+      "examples": [
+        "16642a4a5c417b6b",
+        "296dadb6acfff43b",
+        "55779e09e8097836"
+      ],
+      "term_flags_proposed": []
+    }
+  ],
+  "caveats": [
+    "grounds are regex mentions over the whole award, not the ground relied on",
+    "outcomes are rule-derived, no human labels",
+    "an award can mention several grounds; rows overlap",
+    "ground -> term-flag mapping is a proposal, not a measurement"
+  ],
+  "_provenance": {
+    "script": "scripts\\b6_dispute_evidence.py",
+    "argv": [],
+    "git": {
+      "commit": "67a0fc852a67",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T13:41:32+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards_recent.jsonl": {
+        "exists": true,
+        "bytes": 83942513,
+        "sha256": "a305f9ac4b954fda"
+      }
+    }
+  }
+}
