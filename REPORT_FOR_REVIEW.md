@@ -6,7 +6,118 @@ Each track writes only under its own heading. Items follow BUILD_PLAN §8.
 
 ## Track A
 
-_Track A writes here._
+### Report N1: 11 November 2026 (November queue; A0 done)
+
+#### 1. Done since last report
+
+| Item | Commit | Tests | Evidence |
+|---|---|---|---|
+| Feature table of the November plan verified against the repository; `FEATURES.md`, `PROGRESS.md`, `TASKS.md` corrected (they were a month stale) | A0 merge | — | `FEATURES.md`, second table |
+| A0.1 The engine applies the policy's exclusions | `14225bb` | 44 known-answer tests, all 18 IRDAI codes | `reports/A0_engine_fixes.md` §1 |
+| A0.2 MR4, MR5, MR9, MR13 | A0 branch | each kills a planted mutant; 200/200 and 300/300 on the engine | `reports/A0_engine_fixes.md` §2 |
+| A0.3 ICU path under test | A0 branch | 7 tests, 6 hand-computed | `reports/A0_engine_fixes.md` §3 |
+| Exclusions bug added to the revert harness | A0 branch | 22/22 reverts caught | `scripts/verify_silent_bugs.py` |
+
+#### 2. Numbers
+
+**No existing headline number changed.** Measured: fixtures regenerated with
+no content change; coverage scores identical for 133 of 133 policies.
+
+New: thirteen metamorphic relations (was nine), all passing on 200 claims
+(seed 11) and 300 claims (seed 7). Suite: 957 passed, 14 skipped (901 before
+A0; the skips are data files absent from this clone).
+
+#### 3. Not done, cut or overrun
+
+- Mixed ward-plus-ICU stays: the engine treats them as all ICU. Pinned by a
+  test, not fixed; the rule needs a primary source (`PARKING_LOT.md`).
+- Clarity scores cannot be regenerated in this clone (no `data/raw`); the
+  committed `results/v1_scores.json` is unchanged.
+
+#### 4. Decisions made on my own
+
+See `PROGRESS.md`, "Decisions made on my own (November)": seven, each with
+its reason.
+
+#### 5. Questions for the owner
+
+1. **Should the V1 coverage score apply each policy's exclusions?** Today it
+   pays the basket's maternity claim on policies that exclude maternity.
+   Applying them changes **24 of 35** scored policies, each down by **4.00 to
+   8.33 points**, all through that one claim.
+   - (a) **Apply, and re-publish the scores (recommended).** The score claims
+     to show what a policy pays; it should not pay an excluded claim.
+   - (b) Leave the scores, and say on screen that exclusions are not applied.
+   - (c) Drop the maternity claim from the basket.
+2. **Which checkout is Track A's?** This session runs in the clone
+   `Desktop/bima-sahayak`; the data, models, keys and Track B's worktree live
+   in `Desktop/Minor Project_DakshAmey`.
+   - (a) **Keep working in the clone and push through GitHub (what I am
+     doing).** Nothing in the original is touched.
+   - (b) Move Track A back to the original checkout.
+   Either works; (b) removes the separate-ledger problem.
+
+#### 6. Spend
+
+None. No LLM call was made.
+
+#### 7. How to run what exists now
+
+```
+. .\activate.ps1
+python -m pytest tests/ -q
+python prototype/app.py        # then http://127.0.0.1:8000
+```
+
+#### 8. Feature status
+
+`FEATURES.md`, both tables, current as of this report. Rows changed: 1 to 8,
+16 and 20 reworded to what the code does; 7 from "not started" to "in
+progress, core built"; 8 and 20 updated for A0.
+
+#### 9. Git
+
+See the end of the latest Track A report for the last commit and push state.
+
+#### `NEEDS-` lines waiting
+
+Six `NEEDS-B` lines in `TASKS.md` under "NEEDS-B (November)": budget caps,
+ICU in the synthetic generator, two parser items, stale documents, the
+shared ledger.
+
+### Track A answers (plan Part 3)
+
+**1. Every screen and API route that exists now.**
+
+Screens (`web/src/App.tsx`): Before admission (`features/estimate`),
+Pre-authorisation pack (`features/preauth`), Policy scores
+(`features/policies`), Insurer scorecard (`features/scorecard`), Switching and
+porting (`features/porting`), After the bill (`features/adjudicate`). There
+is no appeal screen.
+
+Routes (`src/bima/api/router.py`):
+
+| Route | What it does |
+|---|---|
+| `GET /api/health` | capabilities, model status, why anything is off |
+| `GET /api/scenarios` | the four prototype claims |
+| `GET /api/languages` | voice languages offered, and whether voice is available |
+| `POST /api/adjudicate` | engine plus gate on one claim |
+| `POST /api/entailment` | does an award's text support a hypothesis (offline model) |
+| `POST /api/outcome` | calibrated base rate of the Ombudsman allowing a similar complaint |
+| `POST /api/precedents` | BM25 over 1,356 health awards; ids and metadata only |
+| `POST /api/procedures` | substring search over the CGHS and PMJAY schedules |
+| `POST /api/estimate` | V0: five room choices for a typed-in policy |
+| `POST /api/preauth` | W2: the pre-authorisation pack |
+| `POST /api/appeal/eligibility` | V2: can the complaint go to the Ombudsman yet |
+| `POST /api/appeal/letter` | V2: fact sheet, eligibility and one letter |
+| `GET /api/policies/summary`, `POST /api/policies`, `POST /api/policy` | V1 scores: summary, list, one policy |
+| `POST /api/scorecard` | W1 (Track B) |
+| `POST /api/porting`, `POST /api/porting/policies` | W4 (Track B) |
+| `POST /api/voice` | speech to text through Sarvam, or a reason it is off |
+
+Answers 2 to 5 are written with A5 and A8, where each is checked against the
+code rather than recalled; "not recorded" until then.
 
 ---
 

@@ -123,6 +123,99 @@ the stub for the real loader.
 
 ---
 
+### November queue (plan of 11 November: `AGENT_A_PROMPT_NOV.md`)
+
+Order: A0, A2, A5, A4, A3, A1, A6, A7, A8. One slice at a time.
+
+### A0 — engine fixes — **DONE** (`slice/A0-engine-fixes`)
+
+**Outcome.** The engine applies the exclusions a policy lists, has the
+thirteen metamorphic relations the plan names, and its ICU branch is tested.
+
+**Acceptance criteria, all met** (`reports/A0_engine_fixes.md`):
+
+1. A known-answer test for every IRDAI standard code that appears in the
+   parsed specs (all 18 do). 44 tests.
+2. An exclusion repudiates only when the policy lists it *and* the claim's
+   facts trigger it; the ground cites clause and page.
+3. MR4, MR5, MR9, MR13 each pass on the engine and each kill a planted mutant.
+4. The ICU branch has hand-computed tests; its mixed-stay limit is pinned.
+5. No existing headline number moves: fixtures and all 133 coverage scores
+   re-generated and compared.
+6. Suite green (957 passed), `verify_silent_bugs.py` 22/22, ruff clean.
+
+### A2 — "My policy" and the personalised estimate — **IN PROGRESS**
+
+**Outcome.** A user picks their policy from the parsed library by UIN or name
+(or uploads the wording), adds their schedule, answers what is still missing,
+and gets an estimate for a planned admission that uses their own sum insured,
+bonus, deductible, co-pay, room entitlement, policy dates and claims already
+made.
+
+**Acceptance criteria.**
+
+1. `PersonalPolicy` wraps a `PolicySpec`; every personal field carries its
+   source: "from your schedule, page N", "you told us", or "not provided".
+2. No personal field that affects the estimate is assumed silently. A skipped
+   field shows the assumption and the estimate computed both ways.
+3. The estimate differs from the generic one when, and only when, a personal
+   field differs (tested in both directions).
+4. Metamorphic: a cheaper room never raises the user's share; more remaining
+   sum insured never raises it; admission after a waiting period ends never
+   lowers the payout.
+5. Flags carry dates ("PED waiting period ends on 14 March 2027").
+6. 30 synthetic users with hand-checked expected outputs; exact-match rate
+   reported, every mismatch explained.
+7. Endpoints in `web/API_CONTRACT.md`, fixtures, contract test, screen,
+   smoke step, demo step.
+
+**Files.** `src/bima/personal/**` (new), `src/bima/api/mypolicy.py` (new),
+`src/bima/api/router.py`, `web/src/features/mypolicy/`, `scripts/make_fixtures.py`,
+`scripts/eval_a2_personal.py`, `tests/test_personal_*.py`, `reports/A2_personal_estimate.md`.
+
+**Measure.** Exact-match rate on the 30 synthetic users; schedule-field
+extraction on the synthetic schedules.
+
+### NEEDS-B (November)
+
+- `NEEDS-B:` **Budget caps for the November plan (section 1.4).**
+  `src/bima/llm/budget.py` still has the October caps. Track A needs task
+  names for **A1 advisor ($40)**, **A4/A5 claim extraction and letters ($25)**
+  and **demo ($5)**. Until they exist Track A makes no live LLM call and
+  builds on templates and cached responses.
+- `NEEDS-B:` **ICU in the synthetic claim generator** (plan A0.3). The engine's
+  ICU branch now has hand-computed tests (`tests/test_engine_icu.py`), but
+  `bima.synth.bills` never sets `icu_days`. Please generate pure-ICU stays
+  (one rate, `icu_days` equal to the length of stay); **do not generate mixed
+  ward-plus-ICU stays yet**, the engine treats those as all ICU (pinned in
+  the same test file, open item in `PARKING_LOT.md`).
+- `NEEDS-B:` **Parser: the `text` and evidence quote of a standard exclusion
+  start at the code, which in some wordings comes after the title.** Example:
+  `aditya_birla_health__...active-one-NXT...__b734cc6d9ce06516.json`, where
+  the entry for Excl04 quotes "Excl04) 2. Rest Cure, rehabilitation and
+  respite care (Code-". The page is right, the quoted span is the next
+  clause's. The engine cites code and page only, so nothing is wrong on
+  screen today; it matters when the explainer (A1) quotes the clause.
+- `NEEDS-B:` **Parser: every parsed exclusion has `permanent=True`**, including
+  Excl01 to Excl03, which are waiting periods. The engine ignores the flag
+  for standard codes. Either set it from the reference table's `kind` or
+  drop it from parsed output.
+- `NEEDS-B:` **Documents you own that A0 makes stale:** `docs/EXPLAINED.md`
+  line 294 and `docs/PAPER_FACTS.md` line 419 say nine relations and "no MR4,
+  5, 9 or 13"; there are thirteen now, with pass counts in
+  `reports/A0_engine_fixes.md` section 2. The exclusions bug is in
+  `scripts/verify_silent_bugs.py` as "A0 (Nov)" without a number; please give
+  it the next bug number in EXPLAINED.
+- `NEEDS-B:` **Shared ledger.** This Track A session runs in a second clone
+  (`Desktop/bima-sahayak`), not in the checkout your worktree hangs off
+  (`Desktop/Minor Project_DakshAmey`). `Ledger()` resolves through git's
+  common directory, so from here it would write a *different*
+  `results/spend.jsonl`. Track A will pass the original checkout's ledger
+  path explicitly on every paid call; say if you would rather add an
+  environment variable for it.
+
+---
+
 ## Track B
 
 ### NEEDS-A

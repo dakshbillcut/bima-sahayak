@@ -210,6 +210,16 @@ REVERTS = [
         '    tables = load(results / "paper_tables.json") or {}',
         "tests/test_paper_tables.py",
     ),
+    (
+        "A0 (Nov). The engine never read PolicySpec.exclusions: a policy that "
+        "excludes maternity paid a maternity claim in full",
+        "src/bima/engine/claims.py",
+        "    hits, _ = find_exclusions(spec, claim)\n"
+        "    grounds.extend(hit.ground for hit in hits)\n"
+        "    return grounds",
+        "    return grounds",
+        "tests/test_engine_exclusions.py -k repudiates",
+    ),
 ]
 
 

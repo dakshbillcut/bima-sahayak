@@ -11,9 +11,9 @@ Keep this current enough that a fresh session can resume from it alone.
 
 | | |
 |---|---|
-| Current task | T0 complete; starting T2 (laptop demo) |
-| Last green commit on `main` | see "T0 done" below |
-| Branch | `main` (slice branches from here on) |
+| Current task | **November queue.** A0 done; A2 in progress. See "November" at the end of this Track A section |
+| Last green commit on `main` | the A0 merge (see `git log`); 957 passed, 22/22 bug reverts |
+| Branch | slice branches off `main`, one per task |
 | Remote | **`https://github.com/dakshbillcut/bima-sahayak` — private, pushed** |
 | Backup | `~/Desktop/bima-backup-20261014.bundle`, verified restorable |
 
@@ -110,6 +110,58 @@ and BM25 all verify and run on CPU.
 ### Next
 
 - V0 pre-admission estimate, then W2 pre-authorisation pack.
+
+### November (plan of 11 November, `AGENT_A_PROMPT_NOV.md`)
+
+**This section supersedes the status lines above it**, which stopped being
+updated after T2. V0, W2, V1 steps 2 to 4 and the V2 core were built in
+October; `FEATURES.md` has the verified state of every row.
+
+**Queue:** A0 ✔, A2 (in progress), A5, A4, A3, A1, A6, A7, A8.
+
+#### A0 done: engine fixes
+
+- The engine reads `PolicySpec.exclusions` (`src/bima/engine/exclusions.py`).
+  44 known-answer tests, all 18 IRDAI codes.
+- MR4, MR5, MR9, MR13 added; thirteen relations, each kills a planted mutant.
+- ICU branch under test; mixed ward-plus-ICU stays are a pinned limitation.
+- **No headline number moved**: fixtures and 133/133 coverage scores
+  regenerated and compared. Report: `reports/A0_engine_fixes.md`.
+
+#### Disagreements between the November plan and the repository
+
+1. **Feature 4.** The plan says V0 estimates "for a policy picked from the
+   parsed library". `/api/estimate` takes a typed-in sum insured and room-cap
+   percent and reads none of the 133 specs. A2 connects the library.
+2. **Feature 7.** The plan lists what V2 is missing; two more gaps: the two
+   appeal endpoints are not in `web/API_CONTRACT.md`, and there is no
+   `reports/V2_*` file (only `results/factlock_eval.json`).
+3. **`PROGRESS.md`, `TASKS.md` and `FEATURES.md` were a month stale** on Track
+   A's side (they said "starting T2" and "V2 not started"). Corrected.
+4. **Where Track A runs.** BUILD_PLAN 4.7 says Track A works in the main
+   checkout. This session was started in a fresh clone
+   (`Desktop/bima-sahayak`, cloned 11 November), while the checkout that holds
+   the data, the models, `.env`, `dist/` and Track B's worktree is
+   `Desktop/Minor Project_DakshAmey`. Both are at `be1bb37`. Work is being
+   done in the clone and pushed through `origin`. Consequences: (a) `models/`
+   was copied in (gitignored), which is what made the suite green here; (b)
+   anything that reads `data/raw` or `data/processed` (clarity scores, award
+   retrieval rebuilds) reads the original checkout read-only; (c) the spend
+   ledger resolves per clone, so paid calls pass the original's ledger path
+   explicitly (`NEEDS-B` in `TASKS.md`).
+5. **The October laptop zip** is in the original checkout's `dist/`, not here.
+
+#### Decisions made on my own (November)
+
+| Decision | Reason |
+|---|---|
+| Excl01 to Excl03 are decided by `waiting_periods` only; the parsed `permanent` flag is ignored for standard codes | All 1,638 parsed exclusions carry `permanent=True`. Trusting it would repudiate every pre-existing claim for ever |
+| Five exclusions (Excl04, 09, 10, 11, 16) fire only on a stated fact, never on a diagnosis phrase | No diagnosis string establishes "primarily for evaluation" or "professional sportsperson" |
+| Conditional exclusions apply by default and print what lifts them | The engine cannot see a BMI or a dioptre reading; the user states it (`exclusion_exceptions`) |
+| An exclusion asserted against a policy that does not list it is not applied, with a warning | An insurer may only rely on an exclusion the policy contains |
+| MR13 claims equality only under an ample sum insured | With a co-pay, a split claim lawfully draws more than an unsplit one at the ceiling; the docstring derives it |
+| The mixed ward-plus-ICU limitation is pinned, not fixed | The rule for the proportionate ratio on a mixed stay must come from the primary source |
+| V1 coverage scores left alone | Applying exclusions moves 24 of 35; that needs the owner's yes (plan section 7) |
 
 ### RUNNING jobs
 

@@ -7,31 +7,61 @@ with a written reason that the reviewer has agreed.
 Statuses: `built` · `built (workaround)` · `in progress` · `not started` ·
 `out of scope`
 
-Last updated: 14 October 2026, after T2.
+Last updated: 11 November 2026 (Track A, start of the November queue, after A0).
+Every row below was checked against the repository at `be1bb37`, not copied
+from the plan. Where the two disagreed the repository won; the disagreements
+are in the second table and in `PROGRESS.md`.
 
 | # | Feature | Status | Planned as | Tag | Tests | Evaluation | Demo step |
 |---|---|---|---|---|---|---|---|
-| 1 | Vernacular voice input | **in progress** | T2 + V3 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
-| 2 | Read the policy | **in progress** — V1 step 1 done (`9ca2455`): 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; W3 upload path is Track A's | V1 step 1, W3 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
-| 3 | Read the bill | **in progress** — R7 measured OCR on synthetic bills only: fully read 56/36/17 of 60 (clean/scan/poor), 56/55/49 with a post-hoc deskew; no upload path yet | R7 (synthetic only) | — | — | `reports/R7_synthetic_bill_reading.md` | — |
-| 4 | Predict deductions before admission | **built** — V0: five room choices priced; the upgrade cost named | V0 | `v0.2-estimate` | `test_estimate.py` (27) | `reports/V0_pre_admission_estimate.md` | "Before admission" |
-| 5 | Faster cashless pre-authorisation | **built (workaround)** — W2: IRDAI Part C filled from the policy, nothing guessed; flags, checklist, expected amount | W2 (pack, not NHCX) | — | `test_preauth.py` (24) | in `reports/V0_pre_admission_estimate.md` and the pack itself | "Pre-authorisation pack" |
-| 6 | Fight denials: entailment, win chance, precedents | **in progress** | existing A3/B2/B1, surfaced in V2 | — | `test_api_models.py` | A3, B2, B1 in `reports/` | — |
-| 7 | Appeal letters up to the Ombudsman | **not started** | V2 | — | — | — | — |
-| 8 | Audit the bill, catch proportionate deduction | **built** | existing engine + gate | `v0.1-demo` | `test_api_adjudicate.py`, `test_demo_smoke.py` | `reports/03_verification.md` | §1, §4 |
-| 9 | Underinsurance check | **not started** | W3 | — | — | — | — |
-| 10 | ULIP / endowment mis-selling and true cost | **not started** | V4 + W5 | — | — | — | — |
-| 11 | Insurance Q&A copilot | **not started** | V3 | — | — | — | — |
-| 12 | Portfolio dashboard | **not started** | W3 | — | — | — | — |
-| 13 | Rebroking | **built (workaround)** — porting advisor (route and screen registered, `85485ce`): window, credits and remaining waits from each policy's own clause; no sale, no ranking | W4 (advisor, no sale) | — | `test_porting.py`, `test_api_porting.py` | `reports/W4_porting.md` | — |
-| 14 | Comparison from AA / ABHA data | **not started** | W3 (upload); AA and ABHA themselves out of scope | — | — | — | — |
-| 15 | Insurer scorecard | **built (workaround)** — route and screen registered (`85485ce`); Ombudsman awards plus insurers' own NL-37/NL-39 and the Ombudsman's H3 statement, every used total re-checked; alphabetical, no ranking; Care and Star NL figures held back for the owner | W1 (published data) | — | `test_scorecard_*.py`, `test_api_scorecard.py` | `reports/W1_scorecard.md` | — |
-| 16 | Problem clauses in policy wordings | **built** — V1 step 2: four detectors, each precision-checked before it counts (D1 0.98, D2/D3/D4 1.00) | V1 | — | `test_scores.py` (28) | `reports/V1_scores.md` | "Policy scores" |
-| 17 | Score for every policy | **built** — V1 steps 3-4: clarity 133/133, coverage 35/133 (98 state no room rule, reported as not available) | V1 | — | `test_scores.py` (28) | `reports/V1_scores.md` | "Policy scores" |
+| 1 | Vernacular voice input | **in progress**: server wiring to Sarvam only (`src/bima/api/voice.py`); its docstring says the endpoint and model name are unverified; no speech out; no Hindi tests | A1 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
+| 2 | Read the policy | **in progress**: 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; no upload of the user's own wording or schedule yet (A2) | V1 step 1, A2 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
+| 3 | Read the bill | **in progress**: R7 measured OCR on synthetic bills only (fully read 56/36/17 of 60 clean/scan/poor; 56/55/49 with a post-hoc deskew); no upload path (A4) | R7, A4 | — | — | `reports/R7_synthetic_bill_reading.md` | — |
+| 4 | Predict deductions before admission | **built (generic)**: V0 prices five room choices for a policy the user types in (sum insured and room-cap percent). Not personalised, and not picked from the parsed library (A2) | V0, A2 | `v0.2-estimate` | `test_estimate.py` (22) | `reports/V0_pre_admission_estimate.md` | "Before admission" |
+| 5 | Faster cashless pre-authorisation | **built (workaround)**: W2, IRDAI Part C filled from the policy, nothing guessed; flags, checklist, expected amount | W2 (pack, not NHCX) | — | `test_preauth.py` (23) | in `reports/V0_pre_admission_estimate.md` and the pack itself | "Pre-authorisation pack" |
+| 6 | Fight denials: entailment, win chance, precedents | **in progress**: three model endpoints served offline; not yet surfaced in a letter screen | A3/B2/B1, surfaced in A5 | — | `test_api_models.py` | A3, B2, B1 in `reports/` | — |
+| 7 | Appeal letters up to the Ombudsman | **in progress, core built**: rules from the primary source, four-state eligibility, fact sheet, fact lock, both letters, two endpoints with fixtures. Missing: screen, DOCX/PDF, contract entry, report, 450-letter evaluation (A5) | V2, A5 | — | `test_appeal_eligibility.py` (24), `test_appeal_factlock.py` (19), `test_appeal_letters.py` (14) | `results/factlock_eval.json` only; no `reports/V2_*` | — |
+| 8 | Audit the bill, catch proportionate deduction | **built**; since A0 the engine also applies the policy's exclusions (all 18 IRDAI codes under test) | engine + gate | `v0.1-demo` | `test_api_adjudicate.py`, `test_demo_smoke.py`, `test_engine_exclusions.py`, `test_engine_icu.py` | `reports/03_verification.md`, `reports/A0_engine_fixes.md` | §1, §4 |
+| 9 | Underinsurance check | **not started** | A6 | — | — | — | — |
+| 10 | ULIP / endowment mis-selling and true cost | **not started** (W5 research done: `reports/W5_misselling_research.md`) | A7 | — | — | — | — |
+| 11 | Insurance Q&A copilot | **not started** | A1 | — | — | — | — |
+| 12 | Portfolio dashboard | **not started** | A6 | — | — | — | — |
+| 13 | Rebroking | **built (workaround)**: porting advisor, route and screen registered (`85485ce`) | W4 (advisor, no sale) | — | `test_porting.py`, `test_api_porting.py` | `reports/W4_porting.md` | — |
+| 14 | Comparison from AA / ABHA data | **not started** | A6 (upload); AA and ABHA themselves out of scope | — | — | — | — |
+| 15 | Insurer scorecard | **built (workaround)**: route and screen registered (`85485ce`); Care and Star NL figures held back for the owner | W1 (published data) | — | `test_scorecard_*.py`, `test_api_scorecard.py` | `reports/W1_scorecard.md` | — |
+| 16 | Problem clauses in policy wordings | **built (clarity only)**: four detectors (D1 0.98, D2/D3/D4 1.00). No market comparison, no clause classifier, no dispute evidence yet (A3, B6) | V1, A3 | — | `test_scores.py` (23) | `reports/V1_scores.md` | "Policy scores" |
+| 17 | Score for every policy | **built**: clarity 133/133, coverage 35/133 (98 state no room rule, reported as not available) | V1 | — | `test_scores.py` (23) | `reports/V1_scores.md` | "Policy scores" |
 | 18 | Synthetic hospital bills | **built** | `bima.synth.bills` | `v0.1-demo` | `test_wording_and_synth.py` | — | — |
 | 19 | Our own benchmarks | **built** | A1, A2, A3, B1, B2, B4, phases 4/6/7 | `v0.1-demo` | across the suite | `reports/00`–`08` | — |
-| 20 | Deterministic engine and verification gate | **built** | `bima.engine.claims`, `bima.eval.gate` | `v0.1-demo` | `test_claims_engine.py`, `test_gate.py`, `test_metamorphic.py` | `reports/03_verification.md` | §1, §4 |
+| 20 | Deterministic engine and verification gate | **built**; thirteen metamorphic relations since A0 (was nine), each killing a planted mutant | `bima.engine.claims`, `bima.eval.gate` | `v0.1-demo` | `test_claims_engine.py`, `test_gate.py`, `test_metamorphic.py` | `reports/03_verification.md`, `reports/A0_engine_fixes.md` | §1, §4 |
 | 21 | Bima Sugam integration | **out of scope** | no public API exists | — | — | — | — |
+
+---
+
+## The November feature analysis (plan section 1.3), verified
+
+The seventeen rows of the 11 November plan, each checked against the code.
+"Agrees" means the plan's status and description match the repository.
+
+| # | Feature | Plan says | Repository says | Task |
+|---|---|---|---|---|
+| 1 | Advisor chatbot with voice | Not built | **Agrees.** Nothing conversational exists. `api/voice.py` is speech-to-text only, endpoint unverified | A1 |
+| 2 | Policy explainer Q&A | Not built | **Agrees** | A1 |
+| 3 | Flags for bad or dicey terms | Partial | **Agrees.** Four clarity detectors and two scores; no market comparison | A3 |
+| 4 | Personalised pre-hospitalisation estimate | Partial: "for a policy picked from the parsed library" | **Differs.** `/api/estimate` takes a typed-in sum insured and room-cap percent; it reads nothing from the 133 parsed specs. A2 therefore has to connect the library as well as add personal fields | A2 |
+| 5 | Pre-authorisation pack | Built (W2) | **Agrees** | A2 |
+| 6 | Claim understander and writer | Not built | **Agrees** | A4 |
+| 7 | Appeal writer | Core built: "two endpoints" | **Agrees, with two gaps the plan does not list:** the endpoints are missing from `web/API_CONTRACT.md` (their fixtures exist), and there is no `reports/V2_*` | A5 |
+| 8 | Claim audit | Built; exclusions unread; four relations missing | **Was right; fixed** on `slice/A0-engine-fixes` | A0 |
+| 9 | Insurer scorecard | Built (W1) | **Agrees** | Track B |
+| 10 | Porting advisor | Built (W4) | **Agrees** | A1 |
+| 11 | "My policies" and underinsurance | Not built | **Agrees** | A6 |
+| 12 | ULIP / endowment true cost | Not built | **Agrees** | A7 |
+| 13 | Vernacular voice | Partial | **Agrees** | A1 |
+| 14 | Synthetic bills, benchmarks, models | Built, needs fixes | **Agrees** (Track B's rows) | Track B |
+| 15 | Market coverage | 214 health PDFs (133 parsed), 2,525 life PDFs, 251 CIS | **Agrees**, counted on disk in the original checkout's `data/raw` | Track B |
+| 16 | Final demo and packaging | Not done; October zip | **Agrees.** `dist/bima-laptop.zip` is dated 14 October | A8 |
+| 17 | Blocked by licence or registration | Out of scope | **Agrees** | none |
 
 ---
 
@@ -51,13 +81,16 @@ Last updated: 14 October 2026, after T2.
 
 ## Rows at risk, flagged early as the plan requires
 
-**None yet.** T2 came in on its 4-day box. The queue from here is V0 (1d),
-W2 (1.5d), V1 steps 2–4 (4d), V2 (5d), V3 (4d), W3 (2d), V4+W5 (3d). The two
-that could slip are V2 and V3, both of which depend on the budget ledger for
-their live-LLM paths; both have a template path that works without it, so the
-risk is to quality rather than to existence.
+The November plan has no dates and cuts nothing without asking. What can
+still slip is anything that waits on something Track A cannot produce:
 
-**Will be flagged the moment it is visible**, not at the end.
+- **A1's voice evaluation** needs 30 clips recorded by the owner.
+- **A5's 30-letter read** and the hand checks in **A2's 30 synthetic users**
+  need the owner's time.
+- **Live LLM evaluations (A1, A4, A5)** need the Anthropic key and the new
+  caps in `src/bima/llm/budget.py`, which Track B owns (`NEEDS-B` in
+  `TASKS.md`). Until then those features ship on templates and cached
+  responses, which is their offline path anyway.
 
 ---
 
@@ -84,4 +117,5 @@ yet, and permission to *use* is not permission to *redistribute* — a universit
 cannot grant that over IRDAI's or an insurer's copyright. The file has a blank
 confirmation block, and a release checklist where nothing is ticked.
 
-It blocks no build work. It blocks publishing the corpus, which is correct.
+The owner's decision N3 of 11 November (publish the parsed award corpus with
+names) is Track B's to record there (task B9); Track A has not edited the file.

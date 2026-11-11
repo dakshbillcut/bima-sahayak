@@ -7,7 +7,23 @@ its own heading; the owning track decides.
 
 ## Track A
 
-_Track A writes here._
+1. **Engine: a stay with both ward and ICU days is treated as all ICU.**
+   `ClaimInput` has one `room_rate_charged` and the engine picks one limit per
+   claim. Pinned by `tests/test_engine_icu.py::test_a_mixed_stay_is_treated_as_all_icu__known_limitation`
+   (under-deducts ₹9,000 in that example). A split calculation needs the rule
+   for which ratio scales the associated charges on a mixed stay, from the
+   primary source (IRDAI's standardisation guidelines on proportionate
+   deduction), with URL and date. A4 needs this: real bills mix ward and ICU.
+2. **V1 coverage score ignores exclusions** because `api/adjudication.build_policy`
+   passes an empty list. Applying them moves 24 of 35 scores by 4.00 to 8.33
+   points (all through the maternity claim). Waiting for the owner's answer
+   (`REPORT_FOR_REVIEW.md`, Track A, question 1).
+3. **A policy that lists Excl01 but has no PED waiting period parsed** pays a
+   pre-existing claim. The engine could warn when a waiting-period code is
+   listed and its months are missing.
+4. **Exclusion phrase lists are unscored.** No real claim diagnoses exist to
+   measure false positives against. If Track B's award corpus yields
+   diagnosis strings with the repudiation ground, score the lists on them.
 
 ---
 
