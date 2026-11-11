@@ -1,0 +1,177 @@
+"""Line items out of the text of a hospital bill or a written estimate.
+
+Deterministic, and deliberately modest. It reads lines that end in an amount,
+classifies each into a billing head by keyword, finds the printed total, and
+checks that the lines add up to it. It does not guess.
+
+Two rules the callers rely on:
+
+1. **Reconciliation is reported, never repaired.** If the lines do not sum to
+   the printed total the difference is returned as it is. A missing line and a
+   misread digit look the same from here, and silently "fixing" either would
+   put an invented number in front of the engine.
+2. **The user confirms before anything is computed** (November plan, section
+   1.2 rule 4). What this returns is a draft for a confirmation screen.
+
+Used by A2 for the hospital's written estimate, and by A4 for the final bill.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+
+NUMBER = r"\d[\d,]*(?:\.\d{1,2})?"
+TRAILING = re.compile(rf"^(?P<desc>.*?\S)\s*[:\-–.\s]\s*(?:Rs\.?|INR|₹)?\s*(?P<amt>{NUMBER})\s*(?:/-)?\s*$")
+QTY_RATE = re.compile(rf"^(?P<desc>.*?\S)\s+(?P<qty>\d+(?:\.\d+)?)\s*(?:x|X|@|days?|nos?\.?|units?)?\s+"
+                      rf"(?:Rs\.?|INR|₹)?\s*(?P<rate>{NUMBER})$")
+
+#: Lines that are sums or settlements, not charges.
+TOTAL = re.compile(r"^\s*(?:grand\s+total|total\s+(?:bill\s+)?amount|total\s+estimate[d]?"
+                   r"(?:\s+cost)?|estimated\s+total|net\s+(?:bill\s+)?amount|gross\s+amount|"
+                   r"bill\s+amount|total)\b", re.IGNORECASE)
+SUBTOTAL = re.compile(r"^\s*sub[\s\-]?total\b", re.IGNORECASE)
+NOT_A_CHARGE = re.compile(
+    r"^\s*(?:advance|deposit|discount|less\b|balance|amount\s+(?:paid|payable|due)|"
+    r"net\s+payable|paid\s+by|refund|round(?:ing)?\s+off|tds\b|page\s+\d)", re.IGNORECASE)
+
+#: Labels whose number is an identifier, an age or a date, not money.
+IDENTIFIER = re.compile(
+    r"(?:\b(?:no|number|id|uhid|mrn|mrd|phone|mobile|tel|contact|age|date|"
+    r"pin|pincode|gstin|pan|cin|bed)\.?\s*$)|^(?:ip|op|bill|invoice|receipt|"
+    r"reg(?:istration)?|admission|discharge|policy|claim)\s+(?:no|number|date)\b",
+    re.IGNORECASE)
+
+#: First match wins, so the order matters: "ICU nursing" is ICU, "OT
+#: consumables" is consumables.
+HEAD_RULES: tuple[tuple[str, str], ...] = (
+    ("ambulance", r"ambulance"),
+    ("icu", r"\bi\.?c\.?c?\.?u\b|intensive\s+care|\bhdu\b|\bnicu\b|\bitu\b"),
+    ("implant", r"implant|stent|prosthe|\blens\b|\biol\b|\bmesh\b|pacemaker|\bscrews?\b|\bplates?\b"),
+    ("consumables", r"consumable|disposable|glove|syringe|\bkit\b|gauze|cotton|\bmask\b|sundr"),
+    ("pharmacy", r"pharmac|medicine|\bdrugs?\b|\binj\b|injection|\btab\b|tablet|\biv\s+fluid"),
+    ("investigation", r"\blab|patholog|radiolog|x[\s\-]?ray|\bct\b|\bmri\b|\bscan|investigation|"
+                      r"\becg\b|\becho\b|ultrasound|\busg\b|diagnos|\btests?\b|biops"),
+    ("ot", r"\bo\.?t\.?\b|operation\s+theat|theatre|anaesthesia\s+(?:gas|equipment)"),
+    ("doctor", r"surgeon|consult|doctor|\bdr\.?\b|anaesthe|anesthe|physician|visit|professional\s+fee|"
+               r"assistant\s+fee"),
+    ("nursing", r"nursing|\bnurse|\brmo\b|duty\s+doctor"),
+    ("room", r"\broom\b|\bbed\b|\bward\b|accommodation|\bsuite\b"),
+    ("procedure", r"package|procedure|surgery|operation"),
+)
+_HEAD_RX = tuple((h, re.compile(p, re.IGNORECASE)) for h, p in HEAD_RULES)
+
+
+def classify_head(description: str) -> str:
+    for head, rx in _HEAD_RX:
+        if rx.search(description):
+            return head
+    return "other"
+
+
+def _num(raw: str) -> Decimal | None:
+    try:
+        return Decimal(raw.replace(",", ""))
+    except (InvalidOperation, AttributeError):
+        return None
+
+
+@dataclass
+class BillLine:
+    description: str
+    head: str
+    amount: Decimal
+    qty: Decimal | None = None
+    rate: Decimal | None = None
+    source_line: int = 0
+
+    def as_dict(self) -> dict:
+        return {"description": self.description, "head": self.head,
+                "amount": float(self.amount),
+                "qty": float(self.qty) if self.qty is not None else None,
+                "rate": float(self.rate) if self.rate is not None else None,
+                "source_line": self.source_line}
+
+
+@dataclass
+class BillParse:
+    lines: list[BillLine] = field(default_factory=list)
+    printed_total: Decimal | None = None
+    subtotals: list[tuple[str, Decimal]] = field(default_factory=list)
+    skipped: list[str] = field(default_factory=list)
+
+    @property
+    def sum_of_lines(self) -> Decimal:
+        return sum((ln.amount for ln in self.lines), Decimal(0))
+
+    def reconciliation(self) -> dict:
+        """Do the lines add up to the printed total? Reported, never repaired."""
+        total = self.printed_total
+        s = self.sum_of_lines
+        if total is None:
+            return {"status": "no_total", "sum_of_lines": float(s),
+                    "printed_total": None, "difference": None,
+                    "message": "No total was found on the document, so the "
+                               "lines could not be checked against one."}
+        diff = s - total
+        ok = abs(diff) <= Decimal("1")
+        return {"status": "ok" if ok else "mismatch", "sum_of_lines": float(s),
+                "printed_total": float(total), "difference": float(diff),
+                "message": ("The lines add up to the printed total." if ok else
+                            f"The lines add up to {s:,.2f} and the document "
+                            f"prints {total:,.2f}: a difference of {diff:+,.2f}. "
+                            f"A line was missed or misread. Check the lines "
+                            f"against the paper before using this.")}
+
+    def room(self) -> dict | None:
+        """Rate per day and days from the room line, when it states them."""
+        for ln in self.lines:
+            if ln.head == "room" and ln.qty and ln.rate:
+                return {"rate_per_day": float(ln.rate), "days": int(ln.qty)}
+        return None
+
+    def as_dict(self) -> dict:
+        return {"lines": [ln.as_dict() for ln in self.lines],
+                "reconciliation": self.reconciliation(),
+                "subtotals": [{"label": k, "amount": float(v)} for k, v in self.subtotals],
+                "room": self.room(), "skipped": self.skipped,
+                "needs_confirmation": True}
+
+
+def parse_bill_text(text: str) -> BillParse:
+    """Every line that ends in an amount, as a draft for the user to confirm."""
+    out = BillParse()
+    for n, raw in enumerate(text.splitlines(), start=1):
+        line = " ".join(raw.replace("\t", "  ").split())
+        if not line:
+            continue
+        m = TRAILING.match(line)
+        if not m:
+            continue
+        amount = _num(m.group("amt"))
+        desc = m.group("desc").strip(" :-–.")
+        if amount is None or not re.search(r"[A-Za-z]", desc):
+            continue
+        if IDENTIFIER.search(desc):
+            continue
+        if NOT_A_CHARGE.match(desc):
+            out.skipped.append(line)
+            continue
+        if SUBTOTAL.match(desc):
+            out.subtotals.append((desc, amount))
+            continue
+        if TOTAL.match(desc):
+            # The last total on the document is the bill's total.
+            out.printed_total = amount
+            continue
+        qty = rate = None
+        q = QTY_RATE.match(desc)
+        if q:
+            q_qty, q_rate = _num(q.group("qty")), _num(q.group("rate"))
+            # Only when the arithmetic agrees; otherwise the numbers are part
+            # of the description ("CT scan 64 slice").
+            if q_qty and q_rate and abs(q_qty * q_rate - amount) <= Decimal("1"):
+                qty, rate, desc = q_qty, q_rate, q.group("desc").strip(" :-–.")
+        desc = re.sub(r"^\d+[.)]\s+", "", desc)
+        out.lines.append(BillLine(desc, classify_head(desc), amount, qty, rate, n))
+    return out

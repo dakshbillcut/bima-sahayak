@@ -16,6 +16,7 @@ import traceback
 from collections.abc import Callable
 from pathlib import Path
 
+from . import mypolicy
 from .adjudication import BadRequest
 from .adjudication import run as run_adjudication
 from .appeal import eligibility as appeal_eligibility
@@ -131,6 +132,36 @@ def appeal_letter_route(payload: dict) -> tuple[int, dict]:
     return 200, appeal_letter(payload)
 
 
+def mypolicy_library(payload: dict) -> tuple[int, dict]:
+    """A2: find a parsed policy by UIN, insurer or product name."""
+    return 200, mypolicy.library(payload)
+
+
+def mypolicy_schedule(payload: dict) -> tuple[int, dict]:
+    """A2: read a schedule, renewal notice or e-card. Nothing is stored."""
+    return 200, mypolicy.schedule(payload)
+
+
+def mypolicy_wording(payload: dict) -> tuple[int, dict]:
+    """A2: parse the user's own wording PDF in memory."""
+    return 200, mypolicy.wording(payload)
+
+
+def mypolicy_hospital_estimate(payload: dict) -> tuple[int, dict]:
+    """A2: the hospital's written estimate as lines for the user to confirm."""
+    return 200, mypolicy.hospital_estimate(payload)
+
+
+def mypolicy_estimate(payload: dict) -> tuple[int, dict]:
+    """A2: the pre-hospitalisation estimate on the user's own policy."""
+    return 200, mypolicy.estimate(payload)
+
+
+def mypolicy_preauth(payload: dict) -> tuple[int, dict]:
+    """A2: the pre-authorisation pack on the user's own policy."""
+    return 200, mypolicy.preauth(payload)
+
+
 def policies(payload: dict) -> tuple[int, dict]:
     """V1: every scored policy, with its clarity and coverage scores."""
     return 200, policy_listing(payload)
@@ -175,6 +206,12 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/procedures"): procedures_search,
     ("POST", "/api/estimate"): estimate_before_admission,
     ("POST", "/api/preauth"): preauth,
+    ("POST", "/api/mypolicy/library"): mypolicy_library,
+    ("POST", "/api/mypolicy/schedule"): mypolicy_schedule,
+    ("POST", "/api/mypolicy/wording"): mypolicy_wording,
+    ("POST", "/api/mypolicy/hospital-estimate"): mypolicy_hospital_estimate,
+    ("POST", "/api/mypolicy/estimate"): mypolicy_estimate,
+    ("POST", "/api/mypolicy/preauth"): mypolicy_preauth,
     ("POST", "/api/appeal/eligibility"): appeal_eligibility_route,
     ("POST", "/api/appeal/letter"): appeal_letter_route,
     ("GET", "/api/policies/summary"): policy_summary,
