@@ -364,6 +364,7 @@ def compare(spec: PolicySpec, claim: ClaimInput, adj: Adjudication,
             clause: str | None = None, page: int | None = None,
             needs: str | None = None, line: int | None = None) -> dict:
         return {"description": d.description, "insurer_reason": d.reason,
+                "letter_index": d.source_line,
                 "amount": float(d.amount), "category": d.category,
                 "verdict": verdict, "supported_amount": float(r2(supported)),
                 "unsupported_amount": float(r2(d.amount - supported))

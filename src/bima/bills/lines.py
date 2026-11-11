@@ -26,10 +26,16 @@ TRAILING = re.compile(rf"^(?P<desc>.*?\S)\s*[:\-–.\s]\s*(?:Rs\.?|INR|₹)?\s*(
 QTY_RATE = re.compile(rf"^(?P<desc>.*?\S)\s+(?P<qty>\d+(?:\.\d+)?)\s*(?:x|X|@|days?|nos?\.?|units?)?\s+"
                       rf"(?:Rs\.?|INR|₹)?\s*(?P<rate>{NUMBER})$")
 
+DATE_TAIL = re.compile(r"\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}\s*$")
+
 #: Lines that are sums or settlements, not charges.
-TOTAL = re.compile(r"^\s*(?:grand\s+total|total\s+(?:bill\s+)?amount|total\s+estimate[d]?"
-                   r"(?:\s+cost)?|estimated\s+total|net\s+(?:bill\s+)?amount|gross\s+amount|"
-                   r"bill\s+amount|total)\b", re.IGNORECASE)
+#: A bare "Total" counts only when it is the whole label: "Total knee
+#: replacement - surgeon fees" is a charge, and the largest one on its bill.
+TOTAL = re.compile(r"^\s*(?:(?:grand\s+total|gross\s+total|net\s+total|total\s+(?:bill\s+)?amount|"
+                   r"total\s+estimate[d]?(?:\s+cost)?|estimated\s+total|net\s+(?:bill\s+)?amount|"
+                   r"gross\s+amount|bill\s+amount)\b|"
+                   r"total(?:\s+(?:rs\.?|inr|payable|due|charges|bill))?\s*(?:\(.*\))?\s*$)",
+                   re.IGNORECASE)
 SUBTOTAL = re.compile(r"^\s*sub[\s\-]?total\b", re.IGNORECASE)
 NOT_A_CHARGE = re.compile(
     r"^\s*(?:advance|deposit|discount|less\b|balance|amount\s+(?:paid|payable|due)|"
@@ -37,8 +43,12 @@ NOT_A_CHARGE = re.compile(
 
 #: Labels whose number is an identifier, an age or a date, not money.
 IDENTIFIER = re.compile(
+    # Words that are also ordinary items stay out of the first group: "Bed
+    # pan" and "Safety pin" are charges; "PAN", "PIN" and "Bed" are labels
+    # only when they are the whole label.
     r"(?:\b(?:no|number|id|uhid|mrn|mrd|phone|mobile|tel|contact|age|date|"
-    r"pin|pincode|gstin|pan|cin|bed)\.?\s*$)|^(?:ip|op|bill|invoice|receipt|"
+    r"pincode|gstin|cin)\.?\s*$)|^(?:pan|pin|bed)(?:\s+(?:no|number|code))?\.?\s*$|"
+    r"^(?:ip|op|bill|invoice|receipt|"
     r"reg(?:istration)?|admission|discharge|policy|claim)\s+(?:no|number|date)\b",
     re.IGNORECASE)
 
@@ -47,11 +57,16 @@ IDENTIFIER = re.compile(
 HEAD_RULES: tuple[tuple[str, str], ...] = (
     ("ambulance", r"ambulance"),
     ("icu", r"\bi\.?c\.?c?\.?u\b|intensive\s+care|\bhdu\b|\bnicu\b|\bitu\b"),
+    # A fee is a fee whatever it was for: "Hernia repair (mesh) - surgeon
+    # fees" is the surgeon, not the mesh. Before implant for that reason.
+    ("doctor", r"surgeon|anaesthetist|anesthetist|professional\s+fee|consultation"),
     ("implant", r"implant|stent|prosthe|\blens\b|\biol\b|\bmesh\b|pacemaker|\bscrews?\b|\bplates?\b"),
-    ("consumables", r"consumable|disposable|glove|syringe|\bkit\b|gauze|cotton|\bmask\b|sundr"),
     ("pharmacy", r"pharmac|medicine|\bdrugs?\b|\binj\b|injection|\btab\b|tablet|\biv\s+fluid"),
+    ("consumables", r"consumable|disposable|glove|syringe|\bkit\b|gauze|cotton|\bmask\b|sundr|"
+                    r"dressing|cannula|catheter|collection\s+bag|urine\s+bag|suture|bandage"),
     ("investigation", r"\blab|patholog|radiolog|x[\s\-]?ray|\bct\b|\bmri\b|\bscan|investigation|"
-                      r"\becg\b|\becho\b|ultrasound|\busg\b|diagnos|\btests?\b|biops"),
+                      r"\becg\b|\becho|ultrasound|\busg\b|diagnos|\btests?\b|biops|"
+                      r"\bcbc\b|\besr\b|culture|hba1c|\blft\b|\bkft\b|\brft\b|profile"),
     ("ot", r"\bo\.?t\.?\b|operation\s+theat|theatre|anaesthesia\s+(?:gas|equipment)"),
     ("doctor", r"surgeon|consult|doctor|\bdr\.?\b|anaesthe|anesthe|physician|visit|professional\s+fee|"
                r"assistant\s+fee"),
@@ -145,11 +160,20 @@ def parse_bill_text(text: str) -> BillParse:
         line = " ".join(raw.replace("\t", "  ").split())
         if not line:
             continue
+        # A line that ends in a date is a header, not a charge. Without this,
+        # "Discharge: 2024-06-03" reads as a charge of 3 rupees and the bill
+        # stops reconciling by exactly that.
+        if DATE_TAIL.search(line):
+            continue
         m = TRAILING.match(line)
         if not m:
             continue
         amount = _num(m.group("amt"))
-        desc = m.group("desc").strip(" :-–.")
+        # A serial number in front ("3. Surgeon fees", "12  2D Echo") is not
+        # part of the description. Stripped before anything is decided, or
+        # the totals and the non-payable matcher both suffer.
+        desc = re.sub(r"^\d{1,3}(?:[.)]\s*|\s+)(?=[A-Za-z]|\d[A-Za-z])", "",
+                      m.group("desc").strip(" :-–."))
         if amount is None or not re.search(r"[A-Za-z]", desc):
             continue
         if IDENTIFIER.search(desc):
@@ -172,6 +196,5 @@ def parse_bill_text(text: str) -> BillParse:
             # of the description ("CT scan 64 slice").
             if q_qty and q_rate and abs(q_qty * q_rate - amount) <= Decimal("1"):
                 qty, rate, desc = q_qty, q_rate, q.group("desc").strip(" :-–.")
-        desc = re.sub(r"^\d+[.)]\s+", "", desc)
         out.lines.append(BillLine(desc, classify_head(desc), amount, qty, rate, n))
     return out

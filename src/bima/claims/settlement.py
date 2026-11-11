@@ -25,9 +25,12 @@ from ..bills.lines import IDENTIFIER, TRAILING, _num
 CATEGORY_RULES: tuple[tuple[str, str], ...] = (
     ("proportionate", r"proportionate|proportional|pro[\s\-]?rata|associated\s+medical"),
     ("co_pay", r"co[\s\-]?pay"),
-    ("deductible", r"deductible"),
+    ("deductible", r"deductible|(?:policy|compulsory|voluntary)\s+excess"),
     ("sum_insured", r"sum\s+insured|exhaust|balance\s+s\.?i\b|\bsi\s+limit"),
     ("sub_limit", r"sub[\s\-]?limit|capping|capped|disease[\s\-]?wise|package\s+limit"),
+    # Said outright, "non payable" outranks a room or tariff word that happens
+    # to be in the item's own name ("Extra bed charges (non payable item)").
+    ("non_payable", r"non[\s\-]?payable|non[\s\-]?medical|not\s+payable|\bnme\b|annexure"),
     ("room", r"room\s+rent|room\s+charge|room\s+categor|room\s+eligib|bed\s+charge|"
              r"excess\s+room|\bicu\s+(?:rent|charge|limit)"),
     ("customary", r"reasonable\s+(?:and|&)\s+customary|\br\s?&\s?c\b|tariff|"
@@ -37,8 +40,7 @@ CATEGORY_RULES: tuple[tuple[str, str], ...] = (
                   r"bill\s+not|original"),
     ("not_related", r"not\s+related|unrelated|not\s+justified|not\s+indicated|"
                     r"not\s+medically\s+necessary|not\s+required"),
-    ("non_payable", r"non[\s\-]?payable|non[\s\-]?medical|not\s+payable|\bnme\b|"
-                    r"consumable|disallowed\s+item|annexure|administrative|"
+    ("non_payable", r"consumable|disallowed\s+item|administrative|"
                     r"registration|admission\s+charge|service\s+charge"),
 )
 _CATEGORY_RX = tuple((c, re.compile(p, re.IGNORECASE)) for c, p in CATEGORY_RULES)

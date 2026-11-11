@@ -110,3 +110,66 @@ def test_lines_without_an_amount_are_ignored():
 ])
 def test_billing_heads_by_keyword(description, head):
     assert classify_head(description) == head
+
+
+# ---- found on the A4 evaluation's development set (cases 1 to 60) ----------
+
+
+def test_gross_total_is_the_total_not_a_charge():
+    p = parse_bill_text("Surgeon fees  55,000.00\nGROSS TOTAL  55,000.00\n")
+    assert len(p.lines) == 1 and p.printed_total == Decimal("55000.00")
+    assert p.reconciliation()["status"] == "ok"
+
+
+def test_a_line_ending_in_a_date_is_not_a_charge():
+    """'Discharge: 2024-06-03' was read as a charge of 3 rupees."""
+    p = parse_bill_text("Admission: 2024-06-01   Discharge: 2024-06-03\n"
+                        "Bill date 03/06/2024\nSurgeon fees  55,000.00\nTotal  55,000.00\n")
+    assert [ln.description for ln in p.lines] == ["Surgeon fees"]
+    assert p.reconciliation()["status"] == "ok"
+
+
+def test_serial_numbers_are_stripped_with_or_without_a_dot():
+    p = parse_bill_text(" 1  Room charges - Twin Sharing (day 1)   4,000.00\n"
+                        "12  2D Echocardiography   2,930.00\n3. Gloves  120.00\n")
+    assert [ln.description for ln in p.lines] == [
+        "Room charges - Twin Sharing (day 1)", "2D Echocardiography", "Gloves"]
+    assert [ln.head for ln in p.lines] == ["room", "investigation", "consumables"]
+
+
+@pytest.mark.parametrize("description,head", [
+    ("Inguinal hernia repair (mesh) - surgeon fees", "doctor"),
+    ("Coronary angioplasty with stent - surgeon fees", "doctor"),
+    ("Anaesthetist charges", "doctor"),
+    ("Surgical dressing pack", "consumables"), ("IV cannula 20G", "consumables"),
+    ("Urine collection bag", "consumables"), ("Suction catheter", "consumables"),
+    ("CBC with ESR", "investigation"), ("Blood culture and sensitivity", "investigation"),
+    ("HbA1c", "investigation"), ("Pharmacy - Inj Monocef 1g", "pharmacy"),
+    ("Pharmacy - IV fluids RL 500ml", "pharmacy"), ("Implant - prosthesis", "implant"),
+])
+def test_billing_heads_found_wrong_on_the_development_set(description, head):
+    assert classify_head(description) == head
+
+
+def test_a_charge_that_begins_with_the_word_total_is_a_charge():
+    """'Total knee replacement - surgeon fees' was taken for the bill's total
+    and a 1,28,925 line vanished."""
+    p = parse_bill_text("Total knee replacement - surgeon fees   1,28,925.00\n"
+                        "Implant - prosthesis   90,000.00\nTotal   2,18,925.00\n")
+    assert [ln.description for ln in p.lines] == [
+        "Total knee replacement - surgeon fees", "Implant - prosthesis"]
+    assert p.printed_total == Decimal("218925.00")
+    assert p.reconciliation()["status"] == "ok"
+
+
+@pytest.mark.parametrize("label", ["Total", "TOTAL Rs.", "Total payable", "Grand Total",
+                                   "Total bill amount", "Total (inclusive of taxes)"])
+def test_total_labels_are_still_totals(label):
+    p = parse_bill_text(f"Surgeon fees  500\n{label}  500\n")
+    assert len(p.lines) == 1 and p.printed_total == Decimal("500")
+
+
+def test_bed_pan_and_safety_pin_are_charges_but_pan_and_pin_are_labels():
+    p = parse_bill_text("Bed pan  1,420.00\nSafety pin  20.00\nPAN  4455\nPIN  411001\n"
+                        "Hospital PAN No  9912\n")
+    assert [ln.description for ln in p.lines] == ["Bed pan", "Safety pin"]
