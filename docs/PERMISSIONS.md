@@ -8,7 +8,29 @@ have, and who said so. It is deliberately conservative: where a licence was
 never stated by the publisher, this file says "not stated", not "public domain".
 A document being reachable without a login is not a licence.
 
-Maintained under task T0 (Track A). Last updated 13 October 2026.
+Maintained under task T0 (Track A). Last updated 13 October 2026; §0 added by
+Track B on 11 November 2026.
+
+---
+
+## 0. Owner's decision N3 (11 November 2026): publish the parsed awards with names
+
+**Decision.** The parsed Ombudsman award corpus may be published **with names
+(unredacted)**. Recorded as decision N3 of the November build plan
+(`AGENT_B_PROMPT_NOV.md` §1.1).
+
+* **Made by:** the project owner.
+* **Basis stated:** the owner's decision and the professor's permission.
+* **Redaction:** none is to be added unless the owner asks (N3). This supersedes the "redaction required before release" line in §1 and §6 for this corpus.
+
+**Still needed before anything is published** (Track B has prepared the package, `scripts/package_award_corpus.py`, and published nothing):
+
+1. **The professor's permission in writing.** Fill in the confirmation block in §1 (who, when, scope; does it cover public release?).
+2. **The destination:** a public Hugging Face dataset under the owner's account, or a public GitHub release. The owner chooses.
+3. **A takedown contact address** for the datasheet. The owner supplies it; Track B will not choose one.
+4. **A licence statement**, or an explicit "no licence granted; research use", for the release.
+
+**Recorded so the decision is made knowingly, not reopened.** The awards name complainants, and many state a medical condition. Under India's Digital Personal Data Protection Act, 2023, health information is personal data, and the §1 caveat about the publishers' copyright still applies. The datasheet (`docs/AWARD_CORPUS_DATASHEET.md`) says what the corpus contains, gives a takedown route, and lists uses it is not for.
 
 ---
 

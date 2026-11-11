@@ -1,0 +1,63 @@
+{
+  "rows": {
+    "2003-2017": 6767,
+    "2018-2023": 8538
+  },
+  "total_rows": 15305,
+  "files": {
+    "award_duplicates.jsonl": {
+      "bytes": 625627,
+      "sha256": "1fc3fb8767db771ffdf045c3cecf0812a8ee636ba9f4fbc32f1463f041ef5c0a",
+      "over_50MB": false
+    },
+    "award_sources.csv": {
+      "bytes": 132164,
+      "sha256": "6ec702940e27ea1266fde1ec408cca20315a03803f6d71248129619a833f2e73",
+      "over_50MB": false
+    },
+    "awards.duckdb": {
+      "bytes": 117977088,
+      "sha256": "66df9d6e46dca15a1047af62d95a03b6a75976334cae578500e50c3ad1ff89a8",
+      "over_50MB": true
+    },
+    "awards.jsonl": {
+      "bytes": 124239505,
+      "sha256": "9021239b6915bf6cdfdf339a201f5d61120da2a785c0230c0a8ab3c6fa75dabf",
+      "over_50MB": true
+    },
+    "DATASHEET.md": {
+      "bytes": 8041,
+      "sha256": "b778da47afc9c6e732665064949b13d47b4ef9c74136fdb92f0a475ac6558948",
+      "over_50MB": false
+    },
+    "rebuild_award_corpus.py": {
+      "bytes": 3867,
+      "sha256": "a065b2eaca2d196fd4aeee332bddd70c4509b3ea22325a88491625b672f4538e",
+      "over_50MB": false
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\package_award_corpus.py",
+    "argv": [],
+    "git": {
+      "commit": "3c730646c9a7",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T13:38:07+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
