@@ -160,6 +160,52 @@ Edit a line amount and watch everything recompute.
 
 ---
 
+## A2 · My policy: the estimate on your own policy (2 minutes)
+
+Open **My policy** and click **Load the worked example**. Say what it is:
+
+> An invented schedule and an invented hospital estimate, on a real policy
+> wording from our library. Nothing is uploaded anywhere and nothing is saved.
+
+Click **Show what was read**. Point at the page column:
+
+> Sum insured ₹7,50,000, bonus ₹75,000, room limit ₹7,500 a day. Each value
+> shows the page and the line it was read from, so you can check it.
+
+Click **Read the lines**, then **These lines are right — use them**:
+
+> The hospital's estimate adds up to its printed total of ₹1,49,000. If it did
+> not, the screen would say by how much and stop. You confirm the lines before
+> anything is calculated.
+
+Click **Estimate on my policy**. Read the table:
+
+> At your entitlement the bill is ₹1,53,500 and the policy pays ₹1,36,530. You
+> pay ₹16,970: ₹1,800 of gloves the regulator's list disallows, and a 10% co-pay
+> of ₹15,170 that is on your schedule.
+
+Click the **One category up** row:
+
+> Same operation, a room at ₹15,000 a day. The bill is ₹1,76,000 and the policy
+> still pays ₹1,36,530. You pay ₹39,470, because ₹22,500 of room rent is above
+> your limit. Each deduction names the clause or the schedule page.
+
+Point at the yellow flag dated 15 March 2027:
+
+> This policy has a 24-month waiting period for a list of specified diseases.
+> We could not read the list from the wording, so we have not applied it, and
+> we say so, with the date to check against.
+
+Point at **What we assumed**: it says *Nothing*. Then clear the schedule box and
+estimate again:
+
+> Now it lists every value it had to assume and what each would change. It
+> never fills one in quietly.
+
+Cover left this year: ₹8,25,000 before, ₹6,88,470 after.
+
+---
+
 ## If something goes wrong
 
 | | |

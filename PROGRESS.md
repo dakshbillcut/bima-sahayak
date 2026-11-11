@@ -11,7 +11,7 @@ Keep this current enough that a fresh session can resume from it alone.
 
 | | |
 |---|---|
-| Current task | **November queue.** A0 done; A2 in progress. See "November" at the end of this Track A section |
+| Current task | **November queue.** A0 and A2 done; A4 next (a second Track A session is doing A5, then A3 step 1, in its own worktree). See "November" at the end of this Track A section |
 | Last green commit on `main` | the A0 merge (see `git log`); 957 passed, 22/22 bug reverts |
 | Branch | slice branches off `main`, one per task |
 | Remote | **`https://github.com/dakshbillcut/bima-sahayak` — private, pushed** |
@@ -128,6 +128,33 @@ October; `FEATURES.md` has the verified state of every row.
 - **No headline number moved**: fixtures and 133/133 coverage scores
   regenerated and compared. Report: `reports/A0_engine_fixes.md`.
 
+#### A2 done: "My policy" and the personalised estimate
+
+- `bima.personal`: `PersonalPolicy` (every value carries its source), the
+  schedule reader, and the estimate, which prices each skipped field both
+  ways. `bima.bills.lines`: bill text to lines, reconciliation reported and
+  never repaired. Six `/api/mypolicy` routes, the "My policy" screen, fixtures,
+  contract, demo step.
+- Evaluation: **30/30 synthetic users** exact against an independent
+  calculator; the evaluation is itself tested to fail on four planted faults.
+  `reports/A2_personal_estimate.md`.
+- Found on the way: the wording's bonus accrual rate was being credited as
+  bonus earned; specified-disease waiting periods are parsed without their
+  list (74 of 74); "Nil" co-pay on a schedule must not cancel the wording's.
+- Not done, said in the report: a person's hand check of the 30; real
+  schedules; PDF upload in the laptop demo (pasted text works).
+
+#### Two Track A sessions (11 November, evening)
+
+A second Claude session resumed from the same conversation and began A2 in
+this same checkout; each overwrote one of the other's files once before we
+noticed. Agreed between the sessions: this one keeps A2 then A4 in
+`Desktop/bima-sahayak`; the other does A5 then A3 step 1 in the worktree
+`Desktop/bima-trackA-a5` (branch `slice/A5-appeal`). Shared files get
+add-only edits under each task's heading; whoever merges second rebases.
+Nothing was lost: the overwritten file was the other session's first draft
+of `personal/policy.py`, superseded by the one on `main`.
+
 #### Disagreements between the November plan and the repository
 
 1. **Feature 4.** The plan says V0 estimates "for a policy picked from the
@@ -161,6 +188,11 @@ October; `FEATURES.md` has the verified state of every row.
 | An exclusion asserted against a policy that does not list it is not applied, with a warning | An insurer may only rely on an exclusion the policy contains |
 | MR13 claims equality only under an ample sum insured | With a co-pay, a split claim lawfully draws more than an unsplit one at the ceiling; the docstring derives it |
 | The mixed ward-plus-ICU limitation is pinned, not fixed | The rule for the proportionate ratio on a mixed stay must come from the primary source |
+| A schedule's "Nil" co-pay leaves the wording's own co-pay in place; a positive one replaces it and is flagged when the wording has one too | A schedule records the voluntary co-pay chosen; it cannot cancel one the wording imposes. The engine holds one co-pay |
+| A wording's bonus rate is not credited as bonus earned in the personal estimate | It is a rate per claim-free year, not an amount this customer has |
+| A2's 30 users are checked against a second calculator, and that is reported as what it is | The plan says hand-checked; I cannot be the hand. Three are worked by hand in the report |
+| The A2 evaluation gained a third stratum after its first run scored 30/30 | No case had reached a proportionate deduction, so the run could not have failed on a mis-classified bill line |
+| PDF upload is optional, pasted text always works | `pdfplumber` and `pymupdf` are not in `requirements-demo.txt`; each is one more install to fail offline |
 | V1 coverage scores left alone | Applying exclusions moves 24 of 35; that needs the owner's yes (plan section 7) |
 
 ### RUNNING jobs

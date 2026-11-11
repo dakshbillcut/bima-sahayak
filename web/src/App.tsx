@@ -5,6 +5,7 @@ import { PoliciesScreen } from "./features/policies/PoliciesScreen";
 import { PortingScreen } from "./features/porting/PortingScreen";
 import { ScorecardScreen } from "./features/scorecard/ScorecardScreen";
 import { PreauthScreen } from "./features/preauth/PreauthScreen";
+import { MyPolicyScreen } from "./features/mypolicy/MyPolicyScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
@@ -14,6 +15,7 @@ import { getHealth, type Health } from "./lib/api";
  * a single line here plus its own folder under src/features/.
  */
 const SCREENS = [
+  { id: "mypolicy", label: "My policy", render: () => <MyPolicyScreen /> },
   { id: "estimate", label: "Before admission", render: () => <EstimateScreen /> },
   { id: "preauth", label: "Pre-authorisation pack", render: () => <PreauthScreen /> },
   { id: "policies", label: "Policy scores", render: () => <PoliciesScreen /> },

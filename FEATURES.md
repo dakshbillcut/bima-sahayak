@@ -7,7 +7,7 @@ with a written reason that the reviewer has agreed.
 Statuses: `built` · `built (workaround)` · `in progress` · `not started` ·
 `out of scope`
 
-Last updated: 11 November 2026 (Track A, start of the November queue, after A0).
+Last updated: 11 November 2026 (Track A, after A0 and A2).
 Every row below was checked against the repository at `be1bb37`, not copied
 from the plan. Where the two disagreed the repository won; the disagreements
 are in the second table and in `PROGRESS.md`.
@@ -15,10 +15,10 @@ are in the second table and in `PROGRESS.md`.
 | # | Feature | Status | Planned as | Tag | Tests | Evaluation | Demo step |
 |---|---|---|---|---|---|---|---|
 | 1 | Vernacular voice input | **in progress**: server wiring to Sarvam only (`src/bima/api/voice.py`); its docstring says the endpoint and model name are unverified; no speech out; no Hindi tests | A1 (Sarvam) | — | `test_api_models.py` (fallback paths) | — | — |
-| 2 | Read the policy | **in progress**: 133 PolicySpecs (123 in-patient), all executable, field precision 0.92 [0.81, 0.97]; no upload of the user's own wording or schedule yet (A2) | V1 step 1, A2 | — | `test_wording_spec.py` | `reports/V1_step1_parse.md` | — |
+| 2 | Read the policy | **built**: 133 PolicySpecs (123 in-patient), field precision 0.92 [0.81, 0.97]; since A2 the user picks theirs by UIN or name, the schedule is read with page and line for each value, and a wording PDF can be parsed in memory where `pymupdf` is installed. Schedule reader measured on synthetic schedules only | V1 step 1, A2 | `v0.4-my-policy` | `test_wording_spec.py`, `test_personal_policy.py` | `reports/V1_step1_parse.md`, `reports/A2_personal_estimate.md` | "A2 · My policy" |
 | 3 | Read the bill | **in progress**: R7 measured OCR on synthetic bills only (fully read 56/36/17 of 60 clean/scan/poor; 56/55/49 with a post-hoc deskew); no upload path (A4) | R7, A4 | — | — | `reports/R7_synthetic_bill_reading.md` | — |
-| 4 | Predict deductions before admission | **built (generic)**: V0 prices five room choices for a policy the user types in (sum insured and room-cap percent). Not personalised, and not picked from the parsed library (A2) | V0, A2 | `v0.2-estimate` | `test_estimate.py` (22) | `reports/V0_pre_admission_estimate.md` | "Before admission" |
-| 5 | Faster cashless pre-authorisation | **built (workaround)**: W2, IRDAI Part C filled from the policy, nothing guessed; flags, checklist, expected amount | W2 (pack, not NHCX) | — | `test_preauth.py` (23) | in `reports/V0_pre_admission_estimate.md` and the pack itself | "Pre-authorisation pack" |
+| 4 | Predict deductions before admission | **built**: V0 (generic, typed-in policy) and A2 (the user's own policy from the library plus their schedule: sum insured, bonus, deductible, co-pay, room limit, dates, claims already made; skipped fields priced both ways; dated waiting-period flags). 30/30 synthetic users exact against an independent calculator | V0, A2 | `v0.2-estimate`, `v0.4-my-policy` | `test_estimate.py` (22), `test_personal_estimate.py` (81), `test_api_mypolicy.py`, `test_eval_a2.py` | `reports/V0_pre_admission_estimate.md`, `reports/A2_personal_estimate.md` | "Before admission", "A2 · My policy" |
+| 5 | Faster cashless pre-authorisation | **built (workaround)**: W2, IRDAI Part C filled from the policy, nothing guessed; flags, checklist, expected amount. Since A2 also on the user's own policy (`/api/mypolicy/preauth`; endpoint only, the pack screen still posts the typed-in policy) | W2 (pack, not NHCX) | — | `test_preauth.py` (23), `test_api_mypolicy.py` | in `reports/V0_pre_admission_estimate.md` and the pack itself | "Pre-authorisation pack" |
 | 6 | Fight denials: entailment, win chance, precedents | **in progress**: three model endpoints served offline; not yet surfaced in a letter screen | A3/B2/B1, surfaced in A5 | — | `test_api_models.py` | A3, B2, B1 in `reports/` | — |
 | 7 | Appeal letters up to the Ombudsman | **in progress, core built**: rules from the primary source, four-state eligibility, fact sheet, fact lock, both letters, two endpoints with fixtures. Missing: screen, DOCX/PDF, contract entry, report, 450-letter evaluation (A5) | V2, A5 | — | `test_appeal_eligibility.py` (24), `test_appeal_factlock.py` (19), `test_appeal_letters.py` (14) | `results/factlock_eval.json` only; no `reports/V2_*` | — |
 | 8 | Audit the bill, catch proportionate deduction | **built**; since A0 the engine also applies the policy's exclusions (all 18 IRDAI codes under test) | engine + gate | `v0.1-demo` | `test_api_adjudicate.py`, `test_demo_smoke.py`, `test_engine_exclusions.py`, `test_engine_icu.py` | `reports/03_verification.md`, `reports/A0_engine_fixes.md` | §1, §4 |
@@ -48,8 +48,8 @@ The seventeen rows of the 11 November plan, each checked against the code.
 | 1 | Advisor chatbot with voice | Not built | **Agrees.** Nothing conversational exists. `api/voice.py` is speech-to-text only, endpoint unverified | A1 |
 | 2 | Policy explainer Q&A | Not built | **Agrees** | A1 |
 | 3 | Flags for bad or dicey terms | Partial | **Agrees.** Four clarity detectors and two scores; no market comparison | A3 |
-| 4 | Personalised pre-hospitalisation estimate | Partial: "for a policy picked from the parsed library" | **Differs.** `/api/estimate` takes a typed-in sum insured and room-cap percent; it reads nothing from the 133 parsed specs. A2 therefore has to connect the library as well as add personal fields | A2 |
-| 5 | Pre-authorisation pack | Built (W2) | **Agrees** | A2 |
+| 4 | Personalised pre-hospitalisation estimate | Partial: "for a policy picked from the parsed library" | **Differed** (V0 read nothing from the library). **Built in A2**, including the library connection | A2 ✔ |
+| 5 | Pre-authorisation pack | Built (W2) | **Agrees.** A2 added the personal-policy endpoint; the pack screen is not yet switched to it | A2 ✔ (endpoint) |
 | 6 | Claim understander and writer | Not built | **Agrees** | A4 |
 | 7 | Appeal writer | Core built: "two endpoints" | **Agrees, with two gaps the plan does not list:** the endpoints are missing from `web/API_CONTRACT.md` (their fixtures exist), and there is no `reports/V2_*` | A5 |
 | 8 | Claim audit | Built; exclusions unread; four relations missing | **Was right; fixed** on `slice/A0-engine-fixes` | A0 |

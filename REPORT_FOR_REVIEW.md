@@ -85,11 +85,87 @@ Six `NEEDS-B` lines in `TASKS.md` under "NEEDS-B (November)": budget caps,
 ICU in the synthetic generator, two parser items, stale documents, the
 shared ledger.
 
+### Report N2: 11 November 2026 (A2 done)
+
+#### 1. Done since last report
+
+| Item | Tests | Evidence |
+|---|---|---|
+| `PersonalPolicy`, schedule reader, personalised estimate (`src/bima/personal/`) | 96 | `reports/A2_personal_estimate.md` §1, §3 |
+| Bill and estimate text to line items, with reconciliation (`src/bima/bills/lines.py`) | 25 | same, §3 |
+| Six `/api/mypolicy` routes, fixtures, contract entries | 14 + 6 contract | `web/API_CONTRACT.md` |
+| "My policy" screen, checked in a browser end to end | build and typecheck pass | `web/src/features/mypolicy/` |
+| Evaluation on 30 synthetic users, and a test that the evaluation can fail | 11 | `results/a2_personal_eval.json`, §4 |
+| Demo step with asserted figures | 8 | `DEMO_SCRIPT.md` "A2 · My policy" |
+| `docs/LIMITATIONS.md` started | — | |
+
+Commits `bc10a71` to the A2 merge on `main`; tag `v0.4-my-policy`.
+
+#### 2. Numbers
+
+New, all on **synthetic** users, schedules and hospital estimates (real parsed wordings):
+
+- Users with every room's payout exactly right: **30/30**, Wilson 95% [0.89, 1.00].
+- Room options exact: 90/90 [0.96, 1.00]. Schedule fields read: 157/157 [0.98, 1.00].
+- "Expected" is an independent calculator, not a hand check. See question 3.
+
+No existing number changed.
+
+#### 3. Not done, cut or overrun
+
+- A person's hand check of the 30 users (needs you).
+- The schedule reader on real schedules (none exist in the project).
+- PDF upload in the laptop demo: pasted text works; PDFs need a package the demo does not install.
+- The pack screen still uses the typed-in policy; the personal-policy pack is an endpoint only.
+- The procedure picker is not on the new screen (hospital estimate or one typed cost instead).
+
+#### 4. Decisions made on my own
+
+Five more rows in `PROGRESS.md`, "Decisions made on my own (November)".
+
+#### 5. Questions for the owner (continuing the numbering)
+
+3. **Will you hand-check the 30 synthetic users?** The plan asks for hand-checked
+   expected outputs. Each user's schedule, hospital estimate and line-by-line
+   working is in `results/a2_personal_eval.json`.
+   - (a) **Check a sample of 10 (recommended)**: about an hour, and enough to
+     catch a systematic error both calculators share.
+   - (b) Check all 30.
+   - (c) Accept the independent calculator and say so in the paper.
+4. **Two Track A sessions are running.** A second session resumed from this
+   conversation. We split the queue (this one: A2, A4; the other: A5, A3 step
+   1, in `Desktop/bima-trackA-a5`). If that was not intended, stop one.
+
+#### 6. Spend
+
+None. No LLM call was made.
+
+#### 7. How to run what exists now
+
+```
+. .\activate.ps1
+cd web; npm ci; npm run build; cd ..
+python prototype/app.py        # http://127.0.0.1:8000/#mypolicy -> "Load the worked example"
+```
+
+#### 8. Feature status
+
+`FEATURES.md` rows 2, 4 and 5 changed; November table rows 4 and 5.
+
+#### 9. Git
+
+`main` pushed to `origin` after the A2 merge; see `git log -1`.
+
+#### `NEEDS-` lines waiting
+
+Nine `NEEDS-B` lines in `TASKS.md` (three new: the bonus field, the
+specified-disease list, readable product names).
+
 ### Track A answers (plan Part 3)
 
 **1. Every screen and API route that exists now.**
 
-Screens (`web/src/App.tsx`): Before admission (`features/estimate`),
+Screens (`web/src/App.tsx`): My policy (`features/mypolicy`, since A2), Before admission (`features/estimate`),
 Pre-authorisation pack (`features/preauth`), Policy scores
 (`features/policies`), Insurer scorecard (`features/scorecard`), Switching and
 porting (`features/porting`), After the bill (`features/adjudicate`). There
@@ -109,6 +185,12 @@ Routes (`src/bima/api/router.py`):
 | `POST /api/procedures` | substring search over the CGHS and PMJAY schedules |
 | `POST /api/estimate` | V0: five room choices for a typed-in policy |
 | `POST /api/preauth` | W2: the pre-authorisation pack |
+| `POST /api/mypolicy/library` | A2: find a parsed policy by UIN or name |
+| `POST /api/mypolicy/schedule` | A2: read a schedule into personal fields, with page and line |
+| `POST /api/mypolicy/wording` | A2: parse the user's own wording PDF in memory |
+| `POST /api/mypolicy/hospital-estimate` | A2: a written estimate as lines to confirm |
+| `POST /api/mypolicy/estimate` | A2: the estimate on the user's own policy |
+| `POST /api/mypolicy/preauth` | A2: the W2 pack on the user's own policy |
 | `POST /api/appeal/eligibility` | V2: can the complaint go to the Ombudsman yet |
 | `POST /api/appeal/letter` | V2: fact sheet, eligibility and one letter |
 | `GET /api/policies/summary`, `POST /api/policies`, `POST /api/policy` | V1 scores: summary, list, one policy |

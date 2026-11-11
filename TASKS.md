@@ -144,7 +144,11 @@ thirteen metamorphic relations the plan names, and its ICU branch is tested.
    re-generated and compared.
 6. Suite green (957 passed), `verify_silent_bugs.py` 22/22, ruff clean.
 
-### A2 — "My policy" and the personalised estimate — **IN PROGRESS**
+### A2 — "My policy" and the personalised estimate — **DONE** (`slice/A2-my-policy`, tag `v0.4-my-policy`)
+
+All seven criteria met; evidence in `reports/A2_personal_estimate.md`. Criterion 6
+is met against an independent calculator, 30/30; the hand check of all 30 by
+a person is waiting on the owner.
 
 **Outcome.** A user picks their policy from the parsed library by UIN or name
 (or uploads the wording), adds their schedule, answers what is still missing,
@@ -206,6 +210,21 @@ extraction on the synthetic schedules.
   `reports/A0_engine_fixes.md` section 2. The exclusions bug is in
   `scripts/verify_silent_bugs.py` as "A0 (Nov)" without a number; please give
   it the next bug number in EXPLAINED.
+- `NEEDS-B:` **`PolicySpec.cumulative_bonus_pct` holds the accrual rate** (45 of
+  133 specs: "5% of sum insured per claim-free year") and the engine adds it
+  to the sum insured as bonus already earned. A2 works around it. The schema
+  needs a rate-and-cap on the product and an accrued amount on the customer;
+  when you next touch `wording_spec.py`, please emit the rate under a name
+  that cannot be mistaken for an accrued bonus (`PARKING_LOT.md`, Track A, 5).
+- `NEEDS-B:` **Specified-disease waiting periods have no list.** All 74 parsed
+  wordings with a `specific_disease` waiting period have `applies_to: []`, so
+  the engine never applies one. A2 flags it with the date. Parsing the list
+  (the table under Excl02) would let the engine apply the commonest waiting
+  period for planned surgery.
+- `NEEDS-B:` **Product names in the library are file stems**
+  (`CIS-Star-Health-Assure-Insurance-Policy-V-2-380ce4ce6b`). The "My policy"
+  search shows them to users. A readable `product_name` per spec (B4's census
+  would have it) is needed before A1's fit report lists policies by name.
 - `NEEDS-B:` **Shared ledger.** This Track A session runs in a second clone
   (`Desktop/bima-sahayak`), not in the checkout your worktree hangs off
   (`Desktop/Minor Project_DakshAmey`). `Ledger()` resolves through git's
