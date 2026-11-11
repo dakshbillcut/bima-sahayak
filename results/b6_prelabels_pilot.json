@@ -1,0 +1,97 @@
+{
+  "models": {
+    "claude": "claude-haiku-5-5 (effort low, batch)",
+    "gemini": "google/gemini-2.5-flash-lite"
+  },
+  "limit": 40,
+  "texts": {
+    "claude": 40,
+    "gemini": 40,
+    "both_parsed": 40
+  },
+  "parse_ok": {
+    "claude": 40,
+    "gemini": 40
+  },
+  "flag_rate": {
+    "claude": {
+      "ambiguous": 0.25,
+      "discretionary": 0.125,
+      "undefined_term": 0.35,
+      "conflicting": 0.0,
+      "hidden_limitation": 0.325,
+      "not_a_clause": 0.15
+    },
+    "gemini": {
+      "ambiguous": 0.225,
+      "discretionary": 0.05,
+      "undefined_term": 0.425,
+      "conflicting": 0.0,
+      "hidden_limitation": 0.15,
+      "not_a_clause": 0.15
+    }
+  },
+  "kappa": {
+    "ambiguous": -0.1724,
+    "discretionary": 0.5385,
+    "undefined_term": 0.5288,
+    "conflicting": null,
+    "hidden_limitation": 0.2715,
+    "not_a_clause": 0.4118
+  },
+  "agree_all_flags": 13,
+  "span_misses": {
+    "claude": 0,
+    "gemini": 2
+  },
+  "cost": {
+    "claude": 0.0066,
+    "gemini": 0.0034
+  },
+  "agreement_pattern": {
+    "disagree": 26,
+    "agree": 14
+  },
+  "by_insurer_texts": {
+    "aditya_birla_health": 6,
+    "niva_bupa": 11,
+    "care_health": 18,
+    "oriental": 2,
+    "star_health": 3
+  },
+  "_provenance": {
+    "script": "scripts\\run_b6_prelabels.py",
+    "argv": [
+      "--limit",
+      "40",
+      "--label",
+      "pilot"
+    ],
+    "git": {
+      "commit": "cd9b299fdfae",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T13:39:34+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\clauses\\health_clauses.jsonl": {
+        "exists": true,
+        "bytes": 16468696,
+        "sha256": "a313b6043c48271d"
+      }
+    }
+  }
+}
