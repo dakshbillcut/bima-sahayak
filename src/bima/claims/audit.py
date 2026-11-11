@@ -512,6 +512,31 @@ def _repudiation(spec: PolicySpec, adj: Adjudication, settlement: Settlement) ->
             "needs_document": NEEDS["other"]}
 
 
+def _regulatory_notes(settlement: Settlement | None) -> list[dict]:
+    """What the regulator has said about a kind of deduction the insurer made.
+
+    Shown beside the comparison, never used to decide it: the engine applies
+    the policy as parsed, and the circular quoted is listed as superseded.
+    """
+    if settlement is None or not any(d.category == "proportionate"
+                                     for d in settlement.deductions):
+        return []
+    from .writer import SOURCES
+    src = SOURCES["proportionate_deduction"]
+    return [{
+        "about": "proportionate deduction",
+        "text": ("When this norm was issued, IRDAI did not allow pharmacy and "
+                 "consumables, implants and medical devices, or diagnostics to "
+                 "be part of the 'associated medical expenses' a proportionate "
+                 "deduction is taken from, and did not permit one on ICU "
+                 "charges. Check which heads your insurer scaled."),
+        "quote": src["quote"], "quote_icu": src["quote_icu"],
+        "document": src["document"], "reference": src["reference"],
+        "dated": src["dated"], "url": src["url"], "retrieved": src["retrieved"],
+        "status": src["cautions"][0],
+    }]
+
+
 # ------------------------------------------------------------------ entry
 
 
@@ -602,6 +627,7 @@ def audit(pp: PersonalPolicy, bill: Bill, settlement: Settlement | None = None) 
         "assumptions": assumptions,
         "still_to_ask": [{"field": n, "question": pe.QUESTIONS[n]} for n in r.assumed],
         "comparison": comparison,
+        "regulatory_notes": _regulatory_notes(settlement),
         "disputed_items": disputed,
         "offer_appeal": bool(disputed),
         "disclaimer": (

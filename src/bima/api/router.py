@@ -16,6 +16,7 @@ import traceback
 from collections.abc import Callable
 from pathlib import Path
 
+from . import claim as claim_api
 from . import mypolicy
 from .adjudication import BadRequest
 from .adjudication import run as run_adjudication
@@ -162,6 +163,26 @@ def mypolicy_preauth(payload: dict) -> tuple[int, dict]:
     return 200, mypolicy.preauth(payload)
 
 
+def claim_bill(payload: dict) -> tuple[int, dict]:
+    """A4: read the final hospital bill into lines for the user to confirm."""
+    return 200, claim_api.bill(payload)
+
+
+def claim_settlement(payload: dict) -> tuple[int, dict]:
+    """A4: read the insurer's settlement letter into deductions to confirm."""
+    return 200, claim_api.settlement(payload)
+
+
+def claim_audit_route(payload: dict) -> tuple[int, dict]:
+    """A4: what the policy should pay, and which insurer deductions hold."""
+    return 200, claim_api.audit(payload)
+
+
+def claim_pack(payload: dict) -> tuple[int, dict]:
+    """A4: the IRDAI claim form filled from known data, a checklist, a letter."""
+    return 200, claim_api.pack(payload)
+
+
 def policies(payload: dict) -> tuple[int, dict]:
     """V1: every scored policy, with its clarity and coverage scores."""
     return 200, policy_listing(payload)
@@ -212,6 +233,10 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/mypolicy/hospital-estimate"): mypolicy_hospital_estimate,
     ("POST", "/api/mypolicy/estimate"): mypolicy_estimate,
     ("POST", "/api/mypolicy/preauth"): mypolicy_preauth,
+    ("POST", "/api/claim/bill"): claim_bill,
+    ("POST", "/api/claim/settlement"): claim_settlement,
+    ("POST", "/api/claim/audit"): claim_audit_route,
+    ("POST", "/api/claim/pack"): claim_pack,
     ("POST", "/api/appeal/eligibility"): appeal_eligibility_route,
     ("POST", "/api/appeal/letter"): appeal_letter_route,
     ("GET", "/api/policies/summary"): policy_summary,
