@@ -252,6 +252,23 @@ def test_a_library_policy_with_an_assumed_sum_insured_says_so():
     assert {q["field"] for q in result["still_to_ask"]} == set(fields)
 
 
+def test_the_wordings_bonus_rate_is_not_credited_as_a_bonus_you_have():
+    """A wording says "10% of sum insured per claim-free year". That is a
+    rate. With 5,00,000 already paid on a 5,00,000 policy nothing is left,
+    whatever the rate; only a bonus printed on the schedule adds cover."""
+    spec = base_spec(cumulative_bonus=Decimal("10"))
+    pp = complete(spec, claims_paid_this_year=Decimal("500000"))
+    pp.cumulative_bonus = from_user(None)
+    result = estimate(pp, adm())
+    assert all(o["policy_pays"] == 0 for o in result["options"])
+    assert result["sum_insured"]["bonus"] == 0.0
+    assert [r["field"] for r in result["assumptions"]] == ["cumulative_bonus"]
+
+    pp.cumulative_bonus = from_user(Decimal("50000"))
+    earned = estimate(pp, adm())
+    assert earned["sum_insured"]["available_before"] == 50000.0
+
+
 def test_an_age_based_co_pay_asks_for_the_age():
     spec = base_spec(co_pay=CoPay(percent=Decimal("20"), applies_when="age_above_60",
                                   age_threshold=60))

@@ -21,6 +21,13 @@ its own heading; the owning track decides.
 3. **A policy that lists Excl01 but has no PED waiting period parsed** pays a
    pre-existing claim. The engine could warn when a waiting-period code is
    listed and its months are missing.
+5. **`PolicySpec.cumulative_bonus_pct` means two things.** The wording parser
+   fills it with the *accrual rate* ("5% of sum insured per claim-free year",
+   45 of 133 specs); the engine adds it to the sum insured as bonus *already
+   earned*. Any caller that runs a parsed spec straight through the engine
+   credits one year's bonus nobody has. The personal estimate (A2) clears it
+   unless the schedule states an accrued bonus. The schema wants two fields:
+   a rate and cap on the product, an accrued amount on the customer.
 4. **Exclusion phrase lists are unscored.** No real claim diagnoses exist to
    measure false positives against. If Track B's award corpus yields
    diagnosis strings with the repudiation ground, score the lists on them.
