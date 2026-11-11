@@ -1,0 +1,224 @@
+{
+  "design": "reports/B3_design.md",
+  "set": "test",
+  "limit": null,
+  "stratum": null,
+  "methods": [
+    "llm_direct",
+    "pal"
+  ],
+  "run_offset": 0,
+  "models": [
+    "claude-fable-5-2"
+  ],
+  "runs": 1,
+  "effort": "default",
+  "ledger_task": "reserve_nov",
+  "cells": [
+    {
+      "model": "claude-fable-5-2",
+      "effort": "default",
+      "method": "llm_direct",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 296,
+          "rate": 0.9867,
+          "ci": [
+            0.9662,
+            0.9948
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 4,
+          "unparsed": 0,
+          "mae_rupees": 2280.02,
+          "tokens_in": 458708,
+          "tokens_out": 111909,
+          "thinking": 110503,
+          "cost_usd": 4.073
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 98,
+          "rate": 0.98,
+          "ci": [
+            0.93,
+            0.9945
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 2,
+          "unparsed": 0,
+          "mae_rupees": 4107.8,
+          "tokens_in": 149650,
+          "tokens_out": 33467,
+          "thinking": 32940,
+          "cost_usd": 1.2679
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1387.31,
+          "tokens_in": 153429,
+          "tokens_out": 39732,
+          "thinking": 39282,
+          "cost_usd": 1.4084
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1344.94,
+          "tokens_in": 155629,
+          "tokens_out": 38710,
+          "thinking": 38281,
+          "cost_usd": 1.3967
+        }
+      }
+    },
+    {
+      "model": "claude-fable-5-2",
+      "effort": "default",
+      "method": "pal",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 297,
+          "rate": 0.99,
+          "ci": [
+            0.971,
+            0.9966
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 3,
+          "unparsed": 0,
+          "mae_rupees": 1880.82,
+          "tokens_in": 467408,
+          "tokens_out": 499130,
+          "thinking": 111149,
+          "cost_usd": 11.8522
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 2910.2,
+          "tokens_in": 152550,
+          "tokens_out": 168405,
+          "thinking": 35348,
+          "cost_usd": 3.9783
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1387.31,
+          "tokens_in": 156329,
+          "tokens_out": 169506,
+          "thinking": 39091,
+          "cost_usd": 4.0154
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1344.94,
+          "tokens_in": 158529,
+          "tokens_out": 161219,
+          "thinking": 36710,
+          "cost_usd": 3.8585
+        }
+      }
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\run_b3.py",
+    "argv": [
+      "--set",
+      "test",
+      "--methods",
+      "llm_direct,pal",
+      "--models",
+      "claude-fable-5-2",
+      "--label",
+      "reserve_fable52",
+      "--task",
+      "reserve_nov",
+      "--approval",
+      "owner, 11 Nov 2026, in the Claude Code session: 'go ahead with option 2, 99 dollars' (B3 = B3_ladder $70 + reserve_nov); recorded in reports/B3_design.md and PROGRESS.md"
+    ],
+    "git": {
+      "commit": "3b15a9f46b53",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T19:39:37+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      }
+    }
+  }
+}

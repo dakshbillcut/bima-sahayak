@@ -1,0 +1,304 @@
+{
+  "design": "reports/B3_design.md",
+  "set": "test",
+  "limit": null,
+  "stratum": null,
+  "methods": [
+    "llm_direct"
+  ],
+  "run_offset": 0,
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+  ],
+  "runs": 1,
+  "effort": "low",
+  "ledger_task": "B3_ladder",
+  "cells": [
+    {
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "method": "llm_direct",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 179,
+          "rate": 0.5967,
+          "ci": [
+            0.5403,
+            0.6506
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 50,
+          "unparsed": 0,
+          "mae_rupees": 8294.46,
+          "tokens_in": 458708,
+          "tokens_out": 286773,
+          "thinking": 285505,
+          "cost_usd": 0.0946
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 54,
+          "rate": 0.54,
+          "ci": [
+            0.4426,
+            0.6344
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 22,
+          "unparsed": 0,
+          "mae_rupees": 12303.83,
+          "tokens_in": 149650,
+          "tokens_out": 89572,
+          "thinking": 89173,
+          "cost_usd": 0.0299
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 57,
+          "rate": 0.57,
+          "ci": [
+            0.4722,
+            0.6627
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 16,
+          "unparsed": 0,
+          "mae_rupees": 7916.13,
+          "tokens_in": 153429,
+          "tokens_out": 97893,
+          "thinking": 97456,
+          "cost_usd": 0.0321
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 68,
+          "rate": 0.68,
+          "ci": [
+            0.5834,
+            0.7633
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 12,
+          "unparsed": 0,
+          "mae_rupees": 4663.43,
+          "tokens_in": 155629,
+          "tokens_out": 99308,
+          "thinking": 98876,
+          "cost_usd": 0.0326
+        }
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "method": "llm_direct",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 291,
+          "rate": 0.97,
+          "ci": [
+            0.944,
+            0.9841
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 5,
+          "unparsed": 0,
+          "mae_rupees": 1494.12,
+          "tokens_in": 458708,
+          "tokens_out": 70518,
+          "thinking": 65777,
+          "cost_usd": 1.6226
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 97,
+          "rate": 0.97,
+          "ci": [
+            0.9155,
+            0.9897
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 2,
+          "unparsed": 0,
+          "mae_rupees": 1210.46,
+          "tokens_in": 149650,
+          "tokens_out": 18991,
+          "thinking": 18464,
+          "cost_usd": 0.4892
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 97,
+          "rate": 0.97,
+          "ci": [
+            0.9155,
+            0.9897
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1403.81,
+          "tokens_in": 153429,
+          "tokens_out": 24195,
+          "thinking": 22816,
+          "cost_usd": 0.5488
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 97,
+          "rate": 0.97,
+          "ci": [
+            0.9155,
+            0.9897
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 2,
+          "unparsed": 0,
+          "mae_rupees": 1868.1,
+          "tokens_in": 155629,
+          "tokens_out": 27332,
+          "thinking": 24497,
+          "cost_usd": 0.5846
+        }
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "method": "llm_direct",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 235,
+          "rate": 0.7833,
+          "ci": [
+            0.7333,
+            0.8262
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 25,
+          "unparsed": 0,
+          "mae_rupees": 2813.85,
+          "tokens_in": 458708,
+          "tokens_out": 153768,
+          "thinking": 0,
+          "cost_usd": 1.2275
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 76,
+          "rate": 0.76,
+          "ci": [
+            0.6677,
+            0.8331
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 10,
+          "unparsed": 0,
+          "mae_rupees": 4353.73,
+          "tokens_in": 149650,
+          "tokens_out": 42519,
+          "thinking": 0,
+          "cost_usd": 0.3622
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 78,
+          "rate": 0.78,
+          "ci": [
+            0.6893,
+            0.85
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 10,
+          "unparsed": 0,
+          "mae_rupees": 2318.56,
+          "tokens_in": 153429,
+          "tokens_out": 54746,
+          "thinking": 0,
+          "cost_usd": 0.4272
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 81,
+          "rate": 0.81,
+          "ci": [
+            0.7222,
+            0.8749
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 5,
+          "unparsed": 0,
+          "mae_rupees": 1769.27,
+          "tokens_in": 155629,
+          "tokens_out": 56503,
+          "thinking": 0,
+          "cost_usd": 0.4381
+        }
+      }
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\run_b3.py",
+    "argv": [
+      "--set",
+      "test",
+      "--methods",
+      "llm_direct",
+      "--effort",
+      "low",
+      "--models",
+      "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5",
+      "--label",
+      "m2_low"
+    ],
+    "git": {
+      "commit": "eb81d3dee338",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T19:27:07+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      }
+    }
+  }
+}

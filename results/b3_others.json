@@ -1,0 +1,382 @@
+{
+  "design": "reports/B3_design.md",
+  "set": "test",
+  "limit": null,
+  "stratum": null,
+  "methods": [
+    "llm_direct",
+    "llm_cot",
+    "llm_structured",
+    "pal"
+  ],
+  "run_offset": 0,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "runs": 1,
+  "effort": "default",
+  "ledger_task": "B3_ladder",
+  "cells": [
+    {
+      "model": "claude-haiku-5-5",
+      "effort": "default",
+      "method": "llm_cot",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 173,
+          "rate": 0.5767,
+          "ci": [
+            0.5201,
+            0.6313
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 51,
+          "unparsed": 0,
+          "mae_rupees": 9276.07,
+          "tokens_in": 463508,
+          "tokens_out": 761124,
+          "thinking": 466085,
+          "cost_usd": 0.2135
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 50,
+          "rate": 0.5,
+          "ci": [
+            0.4038,
+            0.5962
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 23,
+          "unparsed": 0,
+          "mae_rupees": 15934.27,
+          "tokens_in": 151250,
+          "tokens_out": 240136,
+          "thinking": 146113,
+          "cost_usd": 0.0676
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 58,
+          "rate": 0.58,
+          "ci": [
+            0.4821,
+            0.672
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 16,
+          "unparsed": 0,
+          "mae_rupees": 7635.26,
+          "tokens_in": 155029,
+          "tokens_out": 257666,
+          "thinking": 157264,
+          "cost_usd": 0.0722
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 65,
+          "rate": 0.65,
+          "ci": [
+            0.5525,
+            0.7364
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 12,
+          "unparsed": 0,
+          "mae_rupees": 4258.68,
+          "tokens_in": 157229,
+          "tokens_out": 263322,
+          "thinking": 162708,
+          "cost_usd": 0.0737
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "effort": "default",
+      "method": "llm_direct",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 196,
+          "rate": 0.6533,
+          "ci": [
+            0.5978,
+            0.7049
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 40,
+          "unparsed": 0,
+          "mae_rupees": 6788.65,
+          "tokens_in": 458708,
+          "tokens_out": 342933,
+          "thinking": 341672,
+          "cost_usd": 0.1087
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 62,
+          "rate": 0.62,
+          "ci": [
+            0.5221,
+            0.709
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 15,
+          "unparsed": 0,
+          "mae_rupees": 8572.64,
+          "tokens_in": 149650,
+          "tokens_out": 102215,
+          "thinking": 101820,
+          "cost_usd": 0.033
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 65,
+          "rate": 0.65,
+          "ci": [
+            0.5525,
+            0.7364
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 12,
+          "unparsed": 0,
+          "mae_rupees": 5796.46,
+          "tokens_in": 153429,
+          "tokens_out": 120141,
+          "thinking": 119701,
+          "cost_usd": 0.0377
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 69,
+          "rate": 0.69,
+          "ci": [
+            0.5937,
+            0.7722
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 13,
+          "unparsed": 0,
+          "mae_rupees": 5996.87,
+          "tokens_in": 155629,
+          "tokens_out": 120577,
+          "thinking": 120151,
+          "cost_usd": 0.0379
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "effort": "default",
+      "method": "llm_structured",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 230,
+          "rate": 0.7667,
+          "ci": [
+            0.7156,
+            0.811
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 37,
+          "unparsed": 0,
+          "mae_rupees": 9029.17,
+          "tokens_in": 498008,
+          "tokens_out": 652999,
+          "thinking": 456191,
+          "cost_usd": 0.1882
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 66,
+          "rate": 0.66,
+          "ci": [
+            0.5628,
+            0.7454
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 24,
+          "unparsed": 0,
+          "mae_rupees": 23898.26,
+          "tokens_in": 162750,
+          "tokens_out": 200848,
+          "thinking": 139474,
+          "cost_usd": 0.0583
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 76,
+          "rate": 0.76,
+          "ci": [
+            0.6677,
+            0.8331
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 8,
+          "unparsed": 0,
+          "mae_rupees": 1502.34,
+          "tokens_in": 166529,
+          "tokens_out": 224993,
+          "thinking": 157522,
+          "cost_usd": 0.0646
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 88,
+          "rate": 0.88,
+          "ci": [
+            0.8019,
+            0.93
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 5,
+          "unparsed": 0,
+          "mae_rupees": 1686.92,
+          "tokens_in": 168729,
+          "tokens_out": 227158,
+          "thinking": 159195,
+          "cost_usd": 0.0652
+        }
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "effort": "default",
+      "method": "pal",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 184,
+          "rate": 0.6133,
+          "ci": [
+            0.5571,
+            0.6667
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 52,
+          "unparsed": 1,
+          "mae_rupees": 9298.32,
+          "tokens_in": 467408,
+          "tokens_out": 833612,
+          "thinking": 435054,
+          "cost_usd": 0.2318
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 63,
+          "rate": 0.63,
+          "ci": [
+            0.5322,
+            0.7182
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 20,
+          "unparsed": 1,
+          "mae_rupees": 11320.98,
+          "tokens_in": 152550,
+          "tokens_out": 259864,
+          "thinking": 130113,
+          "cost_usd": 0.0726
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 55,
+          "rate": 0.55,
+          "ci": [
+            0.4524,
+            0.6439
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 16,
+          "unparsed": 0,
+          "mae_rupees": 7221.34,
+          "tokens_in": 156329,
+          "tokens_out": 285021,
+          "thinking": 149575,
+          "cost_usd": 0.0791
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 66,
+          "rate": 0.66,
+          "ci": [
+            0.5628,
+            0.7454
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 16,
+          "unparsed": 0,
+          "mae_rupees": 9372.86,
+          "tokens_in": 158529,
+          "tokens_out": 288727,
+          "thinking": 155366,
+          "cost_usd": 0.0801
+        }
+      }
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\run_b3.py",
+    "argv": [
+      "--set",
+      "test",
+      "--models",
+      "claude-haiku-5-5",
+      "--label",
+      "others"
+    ],
+    "git": {
+      "commit": "275a11019416",
+      "dirty": false,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T19:23:53+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      }
+    }
+  }
+}
