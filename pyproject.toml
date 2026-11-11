@@ -29,3 +29,8 @@ ignore = [
     # changing them now would rewrite every value already in awards.jsonl.
     "UP042",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# Read-only fact checks written to answer the November plan's Part 3 (B1).
+# Layout rules only; bug-finding rules (F, B, the rest of SIM) still apply.
+"scripts/b1_facts/*" = ["E401", "E402", "E701", "E702", "E703", "E741", "I001", "SIM115"]

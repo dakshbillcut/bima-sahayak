@@ -175,11 +175,43 @@ October; `FEATURES.md` has the verified state of every row.
 
 | | |
 |---|---|
-| Current task | **R2** (GPU, running); then B12 (final numbers, facts, report) |
-| Done | B1–B4, **W1**, **W4** (with V1 scores and checklist), **R3**, **R4**, **R5**, **R7**, **R8**, **W5 research** |
-| Worktree | `../bima-trackB` (`C:\Users\dc163\Desktop\bima-trackB`) |
-| Last green Track B merge on `main` | see `git log`: "REPORT_FOR_REVIEW (Track B report 1)…" (606 passed, 8 skipped; 21/21 reverts) |
-| Report | `REPORT_FOR_REVIEW.md` → Track B → Report 1, with five questions for the owner |
+| Current task | **November plan** (`AGENT_B_PROMPT_NOV.md`): B1 done; **B2 running** (GPU); next B3 |
+| Done (November) | B1: answers for the record, ledger caps ($200) |
+| Done (October) | B1–B4, W1, W4, R2, R3, R4, R5, R7, R8, W5 research |
+| Worktree / branch | `../bima-trackB` (worktree of `Minor Project_DakshAmey`, where the data lives), `trackB/nov-b1` |
+| Report | `REPORT_FOR_REVIEW.md` → Track B → Report 3 and "Track B answers for the record" |
+| Only Track B session | owner's decision, 11 Nov: one other session that also took Track B has stood down |
+
+### November plan, 11 Nov 2026
+
+**Ledger (both tracks, read this).** `src/bima/llm/budget.py` now carries the
+November caps: `B3_ladder` $70, `B6_termrisk` $15, `B4B5_docs` $10,
+`B5_r6_annotator` $5, `A1_advisor` $40, `A4A5_claims` $25, `demo_nov` $5,
+`reserve_nov` $30 (approval needed). The October tasks (`R5`, `V2V3`, `demo`,
+`reserve`, `claude_direct`, `claude_direct_A`) are **closed** and refuse any
+new call. Prices live in the ledger: `python -m bima.llm.budget prices`.
+**Every paid call goes through the ledger**; Track A's 22 Oct model ladder
+(≈ $30) did not.
+
+**Decisions, with reasons (also in Report 3 §4):**
+* B2's prompted arms are charged to `B3_ladder`: the plan gives B2 no cap, and N5 groups the LLM re-runs.
+* B2 is a v3 split, because v2 had 2 test books and no dev selection; v2 stays for comparison.
+* B2 keeps no sweep weights, because only 52 GB of disk is free.
+
+### Disagreements between the November plan and the repository
+
+1. **§1.3 row 8, "Engine never reads `exclusions`; 4 planned MRs missing":**
+   true at `be1bb37`; Track A fixed both today (A0, `ad480fa`, `4ed4325`).
+   13 MRs now pass on the 200 gate-study claims.
+2. **§1.3 row 14 / N5, "A3 re-split":** a by-book re-split (v2) already
+   existed (14 Oct). B2 builds a stricter v3 (near-duplicate dedup, 5 test
+   books, dev selection, 5 seeds, lr sweep) and reports v2 beside it.
+3. **Part 3 Q7, "60 × 4 × 7":** the ladder's claims are seed 20261022, not
+   the A1 seed-11 corpus that `docs/MODEL_LADDER.md` names.
+4. **"Fresh held-out claims" (Q6):** a fresh 300-claim run existed (22 Oct)
+   but was never committed or reported; now committed.
+5. **N4 "$200":** about $114 of the 22 Oct $190 credit was already used. The
+   owner confirmed on 11 Nov that $200 is available.
 
 ### V1 step 1 done at `9ca2455` (handoff to Track A)
 
@@ -371,6 +403,8 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 ### RUNNING jobs
 
-(none)
-
-The GPU is free (14 Oct 19:05 IST).
+* **RUNNING: B2 A3 health v3 training** (GPU, RTX A4000), started about
+  18:15 IST 11 Nov. Command: `scripts/run_a3_v3.py sweep` then `final`.
+  Expected end about 00:30 IST 12 Nov (5–6 h). Log
+  `runs/a3_v3/{sweep,final}.console.log`; resumes run by run if killed. Track A:
+  no laptop latency or memory measurements until this line is cleared.

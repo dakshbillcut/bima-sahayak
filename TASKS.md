@@ -218,6 +218,14 @@ extraction on the synthetic schedules.
 
 ## Track B
 
+### November plan (11 Nov 2026)
+
+NEEDS-A: the ledger's October tasks are closed (`V2V3`, `demo`, `claude_direct_A`, ...). Charge Track A's paid calls to `A1_advisor`, `A4A5_claims`, `demo_nov` or (with approval) `reserve_nov`; a call to a closed task raises `BudgetExceeded` before it is sent. Run anything that calls an API through `bima.llm.budget.Ledger` (the 22 Oct model ladder did not). When: before your next paid call.
+
+* **B1** answers + ledger: done (Report 3).
+* **B2** v3 split frozen (`results/a3_v3_split.json`), design `reports/B2_design.md`; GPU sweep and final training RUNNING; then test once, prompted arms, report `reports/B2_A3_v3_results.md`.
+* **B3** next: generator fixes (ICU, exclusions, interacting rules, stage tags), dev 60 / test 300 stratified / hard 100.
+
 ### NEEDS-A
 
 - `NEEDS-A:` **The owner's Anthropic key: one $190 credit, both tracks (22 Oct).**

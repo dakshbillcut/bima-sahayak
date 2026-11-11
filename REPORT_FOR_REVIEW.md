@@ -454,3 +454,507 @@ python scripts/run_exchangeability.py --model Qwen/Qwen2.5-3B --sequences 60 --s
 
 All Track B work is on `main` and pushed to `origin`
 (`dakshbillcut/bima-sahayak`, private). Release `models-v1` holds the demo models.
+
+### Report 3: 11 November 2026 (November plan: B1 done, B2 training running)
+
+#### 1. Done since last report
+
+| Item | Commit (branch `trackB/nov-b1`, merged to `main`) | Tests | Evidence |
+|---|---|---|---|
+| **B1 ledger:** November caps ($200), October tasks closed at what they committed, prices recorded in the ledger with source and date | `2f09614` | `test_budget.py` (28), `test_ledgered_client.py` | `python -m bima.llm.budget`, `python -m bima.llm.budget prices` |
+| **Recovered:** fresh 300-claim holdout (22 Oct, never committed or reported); three A3 v2 batches never collected ($25.80 held, $5.84 actual) | `818044b` | — | `results/holdout_v2.json`, `results/a3_v2_claude_models.json` |
+| **B1 answers**: all 16 questions (below), with the read-only scripts that reproduce them | this report | — | `scripts/b1_facts/`, `reports/B1_policy_specs_133.md` |
+| **B2 split, design, training code**, all before any training | `4d1c678`, `c1321c4` | `test_neardup.py` (6), `test_train_select.py` (5), `test_locked_splits_v3.py` (4) | `reports/B2_design.md`, `results/a3_v3_split.json` |
+
+Suite on the merged tree: **982 passed, 8 skipped**; ruff clean; the silent-bug harness passes.
+
+#### 2. Numbers (new or changed)
+
+| Number | Old → new | n / interval | File |
+|---|---|---|---|
+| Fresh holdout, exact match (seed 20261231) | not reported → Sonnet 5.5 0.98–1.00, Opus 5.5 0.98–1.00, Haiku 5.5 0.91–0.97, Haiku 4.5 direct 0.017 / PAL 0.870, Gemini Flash-Lite direct 0.007 / PAL 0.440 | 300 claims, old generator | `results/holdout_v2.json` |
+| A3 v2, Claude 5.5 prompted (macro-F1, zero-shot / 3-shot) | — → Haiku 0.734 / 0.770, Sonnet 0.782 / 0.804, Opus 0.780 / 0.809 | 351 ex., intervals in B2 report | `results/a3_v2_claude_models.json` |
+| Total GPU hours (training loops) | 4.78 → **9.30** | measured from run files | `scripts/b1_facts/secs.py` |
+| Outcome-known rate, main corpus | 67.8% (pre-dedup) → **69.7%** | 4,716 / 6,767 | `scripts/b1_facts/counts.py` |
+| Health duplicates removed by the 14 Oct dedup | "none" / "167" → **384** | — | `data/processed/award_duplicates.jsonl` |
+| V1 detector precision D3, D4 | 50/50 each → **not a precision estimate** (circular check) | — | `scripts/check_detector_precision.py` |
+| A3 health v3 split | — → test 794 ex. / 229 awards / 5 books; dev 513 / 152 / 5; train 1,850 / 556 / 9; 16 near-duplicate awards removed | MDE ≈ 0.08 macro-F1 | `results/a3_v3_split.json` |
+
+#### 3. Not done / cut / overrun
+
+- **B2 is running**, not done: the GPU sweep and final training were started at about 18:15 IST (about 5–6 h; first run took about 2 min). The test phase and the prompted arms come after the chosen learning rates are committed.
+- **B3 to B10 not started.** B4 and B9 each need something from you (questions 1 and 2).
+- **Spend not reconciled with either console.** This machine has no console access (question 4).
+
+#### 4. Decisions made on my own
+
+- **Old ledger tasks closed, not deleted.** Their history stays in every summary, and a call charged to one is refused with a message naming the new tasks.
+- **B2's prompted arms (about $5) go to `B3_ladder`.** The plan gives B2 no API cap, and N5 groups "re-run the main LLM comparisons" with B3.
+- **B2 v3 rather than reusing v2.** v2 had 2 test books, an unused dev set and no near-duplicate check. v2 stays and is reported beside v3.
+- **Two-phase B2 training.** Sweep weights are not kept: 52 GB of disk is free, and 45 sweep models would not fit. Seeds 0–2 are retrained in the final phase.
+- **The 22 Oct A3 v2 batches were collected without submitting the planned Fable 5.1 batch.** That would have been about $28 of new spend under a closed cap.
+- **Another Claude session was also acting as Track B in the same worktree.** You decided it stands down. A corrected learning-rate tie test found in `tests/test_train_select.py` after a restart (author unknown: it or me) was checked and kept.
+- **Track A pushed A0 while I worked.** I rebased on it and re-measured the metamorphic relations: 13 now, all passing.
+
+#### 5. Questions for the owner
+
+1. **B4 needs IRDAI's lists, downloaded by hand.** `irdai.gov.in` disallows automated access in robots.txt. I have not opened the site, so please treat these as navigation paths, not verified URLs. Into `data/manual/irdai/`, as PDF or Excel exactly as published:
+   - (a) the **list of registered insurers** (life, general, standalone health; under "Insurers" or "Regulated Entities");
+   - (b) the **list of approved health insurance products with UINs**, including withdrawn ones (under "Products" → "Health" / "Non-Life", often by financial year);
+   - (c) the **list of approved life insurance products with UINs**, including withdrawn ones (under "Products" → "Life");
+   - (d) if offered, the **health master circular** (asked in October for W4).
+
+   Please name each file with the page title and the date you downloaded it. Until then I build the census from insurers' own product pages.
+2. **B9: where should the award corpus be published?** Options: (a) a public Hugging Face dataset under your account; (b) a release on a public GitHub repository. I recommend **(a)**: datasets of this size are normal there, it has a dataset card for the datasheet, and its takedown flow is standard. I will prepare everything meanwhile and publish nothing until you answer. N3's professor permission also needs recording in `docs/PERMISSIONS.md`: who gave it, when, and in what form.
+3. **B2: add Sonnet 5.5 and Opus 5.5 prompted arms on the v3 test?** Opus 5.5 3-shot (0.809) is now the strongest prompted baseline on v2, so leaving it out would weaken the comparison. Cost for 3 runs × 2 arms via Batches is about $12 (Sonnet) and $25 (Opus). Options:
+   - (a) both, 3 runs (about $37);
+   - (b) **Opus 5.5 3-shot only, 3 runs (about $12)** (recommended);
+   - (c) neither.
+4. **Console reconciliation.** Please read off total spend since 13 Oct on the Anthropic console and on OpenRouter, so section 8 of the answers can be reconciled.
+5. **Gemini and Sarvam keys.** `.env` has neither. All Gemini use so far went through OpenRouter. B5's second annotator ("Gemini credits first") needs either a `GEMINI_API_KEY` or permission to use OpenRouter credit.
+6. **Carried from October:** Care Health and Star Health NL figures for the scorecard (B4 step 5 extends it to every insurer). Recommendation unchanged: yes for Care; for Star, download by hand and compare hashes.
+
+#### 6. Spend
+
+| Task (November caps) | Cap | Spent | Remaining |
+|---|---|---|---|
+| all eight November tasks | $200 | $0.00 | $200 |
+| October tasks (closed) | — | $99.49 settled + $0.33 open | — |
+| outside the ledger (Track A model ladder, 22 Oct, computed) | — | ≈ $30.05 | — |
+
+Today's only API activity was **collecting** the A3 v2 batches already submitted on 22 Oct ($5.84, charged to the closed `claude_direct`). GPU: B2 running.
+
+#### 7. How to run what exists now
+
+```
+python -m bima.llm.budget            # spend and headroom; add "prices" for the price records
+BIMA_DATA_ROOT=<data checkout> python scripts/run_a3_v3.py sweep|final|test
+BIMA_DATA_ROOT=<data checkout> python scripts/b1_facts/counts.py   # and the other B1 fact checks
+```
+
+#### 8. Feature status (Track B rows)
+
+Unchanged since Report 2. No Track B feature row moved today; B2's model feeds feature 14 when it lands.
+
+#### 9. Git
+
+`trackB/nov-b1` rebased on `origin/main` at `7a7fad0` (Track A's A0), suite run, merged to `main` and pushed. GPU job output stays in the worktree's gitignored `runs/` until B2's report.
+
+### Track B answers for the record (B1, November plan) — 11 November 2026
+
+Answers to Part 3 of `AGENT_B_PROMPT_NOV.md`. Checked against the result and
+run files, not copied from earlier prose; where a document and its result file
+disagree, the result file is quoted and the document is listed under
+"corrections". **T** = the Track B worktree, **D** = the data checkout
+(`Minor Project_DakshAmey`); commands assume `PYTHONPATH=src` and
+`BIMA_DATA_ROOT=D`. "Not recorded" means not recorded; nothing is reconstructed.
+
+**Six things to know first.**
+
+1. **A fresh 300-claim holdout already exists and was never reported.**
+   `results/holdout_v2.json` (seed 20261231, n = 300, 22 Oct, commit `ca96009`,
+   clean, $77.04 in the ledger) sat uncommitted in the old worktree; now
+   committed (`12d2a06`). Exact-match rates: Sonnet 5.5 and Opus 5.5 are
+   98–100% on every method, Haiku 5.5 91–97%, Haiku 4.5 direct 1.7% / PAL 87%.
+   These claims come from the **unchanged** generator (one policy, no ICU, no
+   deductible, no sub-limits), so B3's hard stratum is where the open question is.
+2. **$25.80 of paid work recovered.** Three A3 v2 batches (Haiku, Sonnet, Opus
+   5.5) submitted 22 Oct were never collected. Collected today, 9 days before
+   Anthropic's 29-day retention would have dropped them; actual cost $5.84,
+   settled. Macro-F1 zero-shot / 3-shot on the v2 test (n = 351): Haiku 5.5
+   0.734 / 0.770, Sonnet 5.5 0.782 / 0.804, Opus 5.5 0.780 / 0.809
+   (`results/a3_v2_claude_models.json`; intervals in B2's report).
+3. **V1 detector precision is not an independent check for D3 and D4.** For
+   D3 the hits are generated inside the check script and judged with the same
+   regex, so 50/50 holds by construction; D4's judge re-tests `detect_d4`'s own
+   condition. `reports/V1_scores.md:44` calls them "genuinely independent";
+   that is wrong. B8 item 2 (two humans, 50 hits per detector) is the fix.
+4. **About $30 of Anthropic spend never went through the ledger**: Track A's
+   model ladder (M1, pilot, smoke; 22 Oct). Computed from its recorded tokens at
+   list prices; no console figure. With it, direct-Anthropic use to date is
+   about **$114 of the $190** credit given on 22 Oct (question 1 below).
+5. **Total GPU hours is 9.30 h of measured training loops**, not the 4.78 h in
+   `PAPER_FACTS.md` / `HEADLINE_NUMBERS.md`, which omit A3 v2 (1.03 h) and R2
+   (3.46 h).
+6. **No evaluated A3 model was saved** in any experiment (only the
+   ContractNLI-stage checkpoints). B2 saves every evaluated model with its hash.
+
+---
+
+#### Q1. R2: life ladder with the 8,249 recent awards (measured)
+
+Dataset (`results/r2_life_dataset.json`; `scripts/build_life_entailment_r2.py`
+at `f47da82`, working tree dirty, 13 Oct): 8,249 recent life awards → **8,179**
+after dedup (69 same text as an earlier award, 1 id already in the main
+corpus). 998 recent awards from 115 documents yield examples; no document
+overlaps the old split; `integrity_problems: []`.
+
+| Split | Examples | Awards | Documents | ENT / NM / CON |
+|---|---|---|---|---|
+| train | 4,387 | 1,395 | 123 | 1,110 / 2,790 / 487 |
+| dev (not used) | 226 | 73 | 15 | 54 / 146 / 26 |
+| test_old | 415 | 134 | 6 | 96 / 268 / 51 |
+| test_recent | 431 | 136 | 17 | 108 / 272 / 51 |
+
+Seed-mean macro-F1 (seeds 0–2), award-clustered bootstrap, 10,000 resamples,
+bootstrap seed 20261014 (`results/r2_life.json` → `tests.<set>.arms`):
+
+| Arm | test_old [95% CI] | test_recent [95% CI] |
+|---|---|---|
+| ModernBERT-large + CNLI | 0.662 [0.604, 0.717] | 0.674 [0.625, 0.723] |
+| legal-bert | 0.647 [0.594, 0.698] | 0.605 [0.569, 0.640] |
+| InLegalBERT + CNLI | 0.647 [0.593, 0.698] | 0.660 [0.614, 0.705] |
+| ModernBERT-large | 0.638 [0.581, 0.691] | 0.648 [0.600, 0.694] |
+| legal-bert + CNLI | 0.622 [0.566, 0.675] | 0.668 [0.625, 0.708] |
+| InLegalBERT | 0.617 [0.566, 0.664] | 0.608 [0.566, 0.649] |
+| bert-base + CNLI | 0.601 [0.549, 0.650] | 0.636 [0.589, 0.679] |
+| bert-base | 0.551 [0.517, 0.585] | 0.582 [0.545, 0.618] |
+
+Paired ContractNLI effect (+CNLI − plain): bert-base +0.050 [+0.015, +0.083] /
++0.054 [+0.014, +0.093]; InLegalBERT +0.030 [+0.005, +0.055] / +0.051 [+0.022,
++0.083]; legal-bert **−0.025** [−0.048, −0.003] / +0.063 [+0.026, +0.099];
+ModernBERT +0.024 [−0.003, +0.051] / +0.027 [−0.005, +0.060] (old / recent).
+**Adjusted p-values: not recorded**: the analysis reports intervals only, with no
+multiplicity correction across the 8 effects. Change vs Phase 7 on test_old:
+−0.014 to +0.036. `reports/R2_life_recent.md` agrees with the JSON.
+Reproduce: `python scripts/analyse_r2_life.py` (reads `T/runs/a3_life_r2/*.json`, 24 files).
+
+#### Q2. Synthetic generator, and which engine stages fire (measured)
+
+`src/bima/synth/bills.py`, one `random.Random(seed)` in sequence, so a smaller
+corpus is an exact prefix of a larger one with the same seed (`generate_corpus`, L260–270).
+
+* **Sampling:**
+  * sum insured from {3, 5, 5, 7.5, 10, 10, 15} lakh;
+  * 1 of 10 hospitals;
+  * 1 of 15 procedures, each with a hard-coded rupee band. The price is uniform in the band, rounded to ₹500, then split surgeon 45% / anaesthetist 15% / OT 25%;
+  * stay length from {1,2,3,3,4,4,5,5,6,7,9,12} days;
+  * a room above the 1%-of-SI entitlement with p = 0.45, from 5 room categories (₹2k, 4k, 6.5k, 10k, 18k a day);
+  * nursing at 25% of room × days;
+  * 2–6 investigations from 12 types; 3–8 pharmacy lines (11 names); 1–4 consumables (6 names);
+  * an implant (₹40k–1.8 lakh) only for stent or replacement procedures;
+  * 2–6 non-payables from the 145-item IRDAI list;
+  * pre-existing disease p = 0.18, accident p = 0.08, age 19–82, inception 40–2,200 days before admission.
+* **Prices:** hard-coded constants with **no cited source**.
+* **Templates:** one printed layout.
+* **Policy:** one policy for every bill (`scripts/demo_synthetic_bills.py::spec_for`, L32):
+  * 10% co-pay;
+  * room cap 1% of SI (ICU 2%);
+  * proportionate deduction, with pharmacy, consumables and implants exempt;
+  * 30-day initial wait, 36-month pre-existing-disease wait;
+  * **no deductible, no sub-limits**.
+* **ICU: never generated** (`icu_days` always 0). Of 12 charge heads, icu, procedure and ambulance never occur.
+* The engine **does not read `exclusions`** (`src/bima/engine/claims.py`; `check_admissibility` reads only `waiting_periods`), though its docstring (L13–14) says it does.
+* Stage 2 sums lines the generator already flagged `is_non_payable`. The engine's IRDAI-list matcher is not exercised by `adjudicate`, contrary to the generator docstring (L220).
+
+Stages that change the payable amount, from `Adjudication.steps`
+(zero-rupee steps are dropped; "1 stage" = repudiated):
+
+| Corpus | Repudiated | non-payable | co-pay | room cap | proportionate | SI cap | deductible / sub-limit | Stages per claim (claims) |
+|---|---|---|---|---|---|---|---|---|
+| 300 demo bills, seed 7 | 27 | 273 | 273 | 142 | 142 | 3 | 0 / 0 | 1: 27 · 2: 128 · 3: 3 · 4: 142 |
+| seed 11, n = 12 (A1) | 0 | 12 | 12 | 4 | 4 | 0 | 0 | 2: 8 · 4: 4 |
+| seed 11, n = 26 (B4) | 2 | 24 | 24 | 12 | 12 | 0 | 0 | 1: 2 · 2: 12 · 4: 12 |
+| seed 11, n = 100 (B4 scaled) | 13 | 87 | 87 | 34 | 34 | 2 | 0 | 1: 13 · 2: 51 · 3: 2 · 4: 34 |
+| seed 11, n = 150 (A1 scaled, R5) | 19 | 131 | 131 | 52 | 52 | 4 | 0 | 1: 19 · 2: 76 · 3: 3 · 4: 51 · 5: 1 |
+| seed 11, n = 200 (gate, MRs) | 24 | 176 | 176 | 72 | 72 | 5 | 0 | 1: 24 · 2: 100 · 3: 4 · 4: 71 · 5: 1 |
+| ladder, seed 20261022, n = 60 | 3 | 57 | 57 | 23 | 23 | 0 | 0 | 1: 3 · 2: 34 · 4: 23 |
+
+Room cap and proportionate deduction always fire together; every admitted
+claim triggers non-payables and co-pay. So "four stages" here is one pattern,
+not interacting rules. That is what B3's generator fixes change.
+`PAPER_FACTS.md`'s "81 room breaches" (seed 11) is right at bill level, but 9
+are repudiated, so the engine's room stage fires on 72.
+Reproduce: `python scripts/b1_facts/stages.py`.
+
+#### Q3. Award parser
+
+`src/bima/parsing/award_parser.py`, rules only. No model and no human labels.
+
+* **Splitting a book:**
+  * Text comes from PyMuPDF `get_text("text")`, with no OCR.
+  * An award starts at a case or complaint-number line (5 formats) that is followed within 700 characters by a "Vs" line or "Award dated", or at a "PROCEEDINGS BEFORE" banner (the 2017-Rules monthly releases).
+  * Starts less than 400 characters apart are merged; blocks under 400 characters are dropped.
+  * The id is `sha1(file|case_no|offset)[:16]`.
+  * **Line of business comes from the PDF filename**, not the content.
+* **Outcome:**
+  1. A printed `AWARD/ORDER : <verdict>` field, if there is one ("Recommendation" is mapped to *settled*, an interpretation flagged in code).
+  2. Otherwise prose rules over the **last 2,500 characters**: the latest match wins, and ties go to the more specific rule.
+  3. An "allowed" becomes *partially allowed* if an explicit partial phrase appears within 400 characters before it.
+  4. Otherwise *unknown*.
+* **Denial grounds:** 13 regexes over the **whole** award, submissions included. So a ground is "mentioned", not necessarily "relied on".
+
+**Outcome-known rate, deduplicated corpus** (`python scripts/b1_facts/counts.py`):
+
+| | Health | Life | Other |
+|---|---|---|---|
+| main (`awards.jsonl`) | **2,366 / 3,141 = 75.3%** | 2,148 / 3,261 = 65.9% | 202 / 365 = 55.3% |
+| recent | 70 / 113 = 61.9% | 4,026 / 8,180 = 49.2% | 114 / 245 = 46.5% |
+| combined | 2,436 / 3,254 = 74.9% | 6,174 / 11,441 = 54.0% | 316 / 610 = 51.8% |
+
+The main file overall is 69.7%. **K4's 67.8% is the pre-dedup figure** (6,667 / 9,832) and is superseded.
+
+**Book-split failures:** 208 "awards" are over 50,000 characters (`scripts/b1_facts/big.py`):
+* main file: health 23, life 65, other 2;
+* recent file: health 3, life 109, other 6.
+
+The largest is 1,164,011 characters. One block of 640,503 characters, labelled *allowed*, is the whole `Health_individual April 2021.pdf`: the source of all 113 recent health awards. A3 and B1 already drop anything over 60,000 characters (`MAX_AWARD_CHARS`), but these blocks are still in every corpus count.
+
+Award `4271dd1b0aa991b3` comes from a 2019 release yet sits in the 2003-2017 file. It is the one id present in both files.
+
+**Not verified:** whether the stored labels equal what today's rules produce (the re-check did not finish on the 1 MB blocks). No record ties the stored labels to a code version beyond "rewritten 17 Sep".
+
+#### Q4. B1 retrieval
+
+`src/bima/models/retrieval.py`.
+
+* **Relevance rule:** graded, on the regex ground sets of the two premises: **2** if identical, **1** if Jaccard >= 0.5, **0** otherwise or if either set is empty.
+  * **Outcome is not used.** The module docstring says it is; that is wrong, and was already flagged.
+  * Only 29.7% of relevant pairs share an outcome.
+* **Unit:** the whole award (one premise per award), with no chunking.
+  * BGE-M3 encodes the first 2,000 characters of each document; BM25 uses the full premise.
+  * Queries are the first 600 characters of a held-out award's premise.
+  * The hybrid fuses the two with RRF, k = 60.
+* **Corpus:** health awards of 60,000 characters or less, with a premise of at least 350 characters and at least one ground. That gave 1,516 documents from 20 PDFs, read from the **pre-dedup** file. The first fifth of the sorted book names are held out; the first 200 of their awards are the queries.
+  * **Corpus: 1,236 awards**, only 1,127 distinct texts (the Book 14 copies).
+* **Query books: not recorded by the run** (`runs/b1/results.json` keeps metrics only).
+  * A deterministic reconstruction (`scripts/b1_facts/b1_recon.py`) gives MediClaim **Books 10 (75 queries), 11 (46), 12 (37), 13 (42)**, matching `PAPER_FACTS.md`.
+  * It does **not** reproduce the run exactly: BM25 0.3489 v. 0.3497 stored, random 0.2998 v. 0.2875. The code at run time differed slightly and is not recoverable (history squashed on 13 Oct).
+  * On today's deduplicated file the same procedure gives 3 books and 154 queries, so B1 cannot be regenerated as it was.
+* **Results:** nDCG@10 random 0.2875, BM25 0.3497, **BGE-M3 0.4585**, hybrid 0.4353. Intervals treat queries as independent.
+* **Validation: none.** No human relevance judgement exists; the proxy has been checked only against a random baseline and a density check. B8 item 3 is the fix.
+
+#### Q5. Training settings, every fine-tuned model (measured from code and run files)
+
+Shared by every A3 encoder run (`src/bima/models/train_entailment.py`, `train_one`, L147–190):
+* AdamW, lr 2e-5, weight decay 0.01; OneCycleLR with 10% warm-up;
+* batch 8 × gradient accumulation 2 (effective 16);
+* **3 epochs** (ContractNLI stage 2); max length 512, premise truncated first;
+* fp16 autocast, gradient clip 1.0, class-weighted cross-entropy;
+* **no early stopping and no dev selection**: the final-epoch weights are scored on test.
+
+| Model set | Bases | Train n | Seeds | Runs | Train-loop time |
+|---|---|---|---|---|---|
+| A3 health, Phase 2 (`D/runs/a3`) | bert-base, legal-bert, InLegalBERT, ModernBERT-large; InLegalBERT+CNLI | 2,812 (CNLI 7,191) | 0,1,2 + 4 unseeded | 22 | 4,530.7 s |
+| A3 v2 re-split (`T/runs/a3_v2`) | same | 2,670 | 0,1,2 | 18 | 3,721.1 s |
+| A3 life, Phase 7 (`D/runs/a3_life`) | 4 encoders × plain/+CNLI | 1,870 | 0,1,2 | 36 | 8,297.0 s |
+| A3 life before bug 18, discarded | Phase 2 set | 3,450 | 0,1,2 | 18 | 4,379.2 s |
+| R2 (`T/runs/a3_life_r2`) | 4 × plain/+CNLI | 4,387 | 0,1,2 | 24 | 12,442.1 s |
+| Demo entailment (`models/build_records/entailment.json`) | InLegalBERT+CNLI | 2,812 | 0 | 1 | 126.4 s |
+| B2 outcome | LightGBM (CPU) 400 trees / lr 0.05 / 31 leaves; TF-IDF variant 600 / 63; isotonic | 2,170 (fit 1,874, calibration 296) | 0 | — | not recorded |
+
+Per run: base encoders about 2 min (health) / 1.4 min (life); ModernBERT-large
+about 8 / 5.4 min; plain ModernBERT in R2 took 21.4, 29.2 and 53.2 min
+(unexplained). **GPU: NVIDIA RTX A4000, 16 GiB**, logged in
+`D/runs/a3_life_ladder*.console.log`; the health, v2 and R2 run files do not
+record the device (assumed the same). **Peak GPU memory: not recorded.**
+**Total GPU hours, measured training loops: 9.30 h** (7.85 h excluding discarded
+and unseeded runs), plus R3 inference about 0.65 h (from `PAPER_FACTS.md`, not
+re-measured). Reproduce: `python scripts/b1_facts/secs.py` and `gpuh.py`.
+
+#### Q6. Status
+
+| Item | Status | Evidence |
+|---|---|---|
+| A3 re-split | **Done (v2, 14 Oct)**: by book, 351 test examples / 107 awards / **2 books**, dev unused. Encoders 0.814–0.837, zero-shot Haiku 4.5 0.702, 3-shot 0.828; reverses by book. Claude 5.5 arms added today (above). **B2 now builds v3**: MinHash dedup, ~5 test books, dev for selection, 5 seeds, LR sweep | `reports/A3_resplit_results.md`, `results/a3_v2.json`, `8dcec49` |
+| Award deduplication | **Done** (14 Oct): main 9,832 rows / 7,203 ids → 6,767; recent 8,612 → 8,538; 15,305 distinct awards in all | `results/award_dedup.json`, `953ee9f` |
+| Fresh held-out claims | **Run, now committed, not yet reported** (holdout v2, above). Old generator, so no ICU / deductible / sub-limit / interacting rules | `results/holdout_v2.json`, `T/runs/holdout_v2/rows.jsonl` (9,000 rows) |
+| Personal-data redaction | Built and evaluated (span recall 0.835 [0.798, 0.866], char precision 0.790 on 50 held-out awards labelled by Claude agents, not a human); **wired into nothing**. Now not required (N3) | `src/bima/privacy/redact.py`, `reports/redaction_eval.md` |
+| Engine `exclusions` | **Done by Track A today** (A0.1, `ad480fa`): read at the admissibility stage. Every number above predates it | `src/bima/engine/claims.py` |
+| ICU in synthetic claims | **Never generated** (B3 step 1). The engine's ICU path is now under test (Track A, A0.3 `990f147`) | `src/bima/synth/bills.py` |
+
+#### Q7. Model ladder (Track A's M1, measured from its result file)
+
+`results/model_ladder_m1.json`, `scripts/run_model_ladder.py --claims 60 --effort low --workers 6`, 22 Oct 10:37Z, commit `a5f9d8c` (dirty).
+* **Claims: seed 20261022, n = 60, not seed 11.** `docs/MODEL_LADDER.md` (L19–21) says it is "the same corpus run_a1_scaled uses", which is wrong. No per-claim rows.
+* **1,708 = 28 cells × 61**: each cell makes one warm-up call ("Reply with the digit 7 only.") through the counted client before its 60 claims.
+* **Models:** claude-haiku-4-5-20251001, claude-haiku-5-5, claude-sonnet-4-6, claude-sonnet-5-5, claude-opus-4-5-20251101, claude-opus-5-5, claude-fable-5-1.
+* **Effort:** "low" was requested everywhere. haiku-4-5 and opus-4-5 refused effort and ran **pinned at temperature 0**. sonnet-4-6 and the 5.x models ran adaptive thinking at effort low, **temperature not pinned**. `MODEL_LADDER.md` §9.3 says sonnet-4-6 was pinned; the JSON says False in all 4 cells.
+
+| Model | Input | Output (incl. hidden) | Hidden thinking | Visible | Cost at list price* |
+|---|---|---|---|---|---|
+| haiku-4-5 | 231,700 | 168,980 | 0 | 168,980 | $1.08 |
+| haiku-5-5 | 309,724 | 354,478 | 196,237 | 158,241 | $0.21 |
+| sonnet-4-6 | 231,940 | 220,122 | 115,339 | 104,783 | $4.00 |
+| sonnet-5-5 | 309,724 | 152,887 | 0 | 152,887 | $2.15 |
+| opus-4-5 | 231,700 | 223,878 | 0 | 223,878 | $6.76 |
+| opus-5-5 | 309,724 | 200,502 | 57,685 | 142,817 | $5.25 |
+| fable-5-1 | 309,724 | 117,275 | 5,374 | 111,901 | $8.96 |
+| **Total** | 1,934,236 | 1,438,122 | 374,635 | | **$28.40** |
+
+*Not in the ledger; computed here from tokens × Anthropic list price
+(non-batch). sonnet-4-6 at $3/$15 and opus-4-5 at $5/$25 are assumed list
+prices, not in the ledger's price records. Pilot (84 calls) adds $1.55 and smoke (16 calls)
+$0.10, so the ladder total is **≈ $30.05**.
+
+#### Q8. Spend since 13 October, by provider and model
+
+From `D/results/spend.jsonl` (first event 13 Oct 19:42 UTC), plus the
+unledgered ladder. **Not reconciled with either console**: this machine has no
+console access (question 2).
+
+| Provider | Model | Purpose | Calls | Spent |
+|---|---|---|---|---|
+| OpenRouter | anthropic/claude-haiku-4.5 | R5 (paraphrase, PAL, control, inspections, guided) | 3,097 | $12.96 (+ $0.33 reserved, unsettled, 8 calls killed at 01:43) |
+| OpenRouter | anthropic/claude-haiku-4.5 | A3 v2 prompted (reserve, owner-approved) | 867 | $1.47 |
+| OpenRouter | google/gemini-2.5-flash-lite | R5 holdout v2 Gemini arm | 1,500 | $0.66 |
+| OpenRouter | google/gemini-2.5-flash-lite | A3 v2 prompted | 702 | $0.06 |
+| **OpenRouter total** | | | | **$15.15 + $0.33 open** |
+| Anthropic direct | haiku-4-5 / haiku-5-5 / sonnet-5-5 / opus-5-5 / fable-5-1 | holdout v2 batches (22 Oct) | 7,500 | $3.31 / $0.71 / $9.72 / $20.39 / $42.91 = **$77.04** |
+| Anthropic direct | five models | pilot: cost per model (22 Oct) | 75 | $1.46 |
+| Anthropic direct | haiku-5-5 / sonnet-5-5 / opus-5-5 | A3 v2 prompted batches (submitted 22 Oct, collected 11 Nov) | 2,106 | $0.12 / $1.87 / $3.85 = **$5.84** |
+| Anthropic direct, **outside the ledger** | 7 models | Track A model ladder M1 + pilot + smoke (22 Oct) | 1,808 | **≈ $30.05** (computed) |
+| **Anthropic total** | | | | **$84.34 ledgered + ≈ $30.05 unledgered ≈ $114.39** |
+| Sarvam | — | — | — | no Sarvam key in `D/.env`; not recorded |
+| Gemini (direct) | — | — | — | no Gemini key in `.env`; all Gemini use so far is via OpenRouter |
+
+#### Q9. Metamorphic relations (measured, on `main` at `7a7fad0`)
+
+Until today the code had **9** relations: MR1, 2, 3, 6, 7, 8, 10, 11 and 12. MR4, 5, 9 and 13 existed nowhere. **Track A added all four today** (A0.2, `4ed4325`), each with a planted mutant it kills. All 13 are registered in `RELATIONS` in `src/bima/eval/metamorphic.py`.
+
+Pass counts on the 200 gate-study claims (seed 11, rng seed 11):
+* MR1, 2, 3, 4, 5, 6, 7, 9, 12, 13: **200/200**.
+* MR10: 176/176 (24 not applicable).
+* MR11: 81/81 (119 n/a; 9 of the 81 are repudiated claims comparing 0 with 0).
+* MR8: 41/41 (159 n/a).
+
+The nine older counts match `results/gate_study.json` → `metamorphic`. The four new ones are not yet in any results file.
+
+Reproduce: `python scripts/b1_facts/mm.py 11` and `python -m pytest -q tests/test_metamorphic.py`.
+
+#### Q10. Corpus counts
+
+Computed now (`python scripts/b1_facts/counts.py`); file hashes match `award_dedup.stamp.json`.
+
+| File | Rows | Distinct exact text | Distinct text (whitespace + case) | Distinct ids | Source PDFs |
+|---|---|---|---|---|---|
+| `awards.jsonl` (2003-17) | **6,767** | 6,767 | 6,767 | 6,767 | 120 |
+| `awards.with_duplicates.jsonl` | 9,832 | 6,932 | 6,767 | 7,203 | 121 |
+| `awards_recent.jsonl` (2018-23) | **8,538** | 8,538 | 8,538 | 8,538 | 195 |
+| `awards_recent.with_duplicates.jsonl` | 8,612 | 8,577 | 8,538 | 8,612 | 195 |
+
+Combined deduplicated: **15,305 rows, 15,304 distinct ids** (one id is in both files).
+
+**By line** (main / recent):
+* health 3,141 / 113;
+* life 3,261 / 8,180;
+* other 365 (fire 57, misc 308) / 245 (misc 200, motor 40, unknown 5).
+
+**By outcome:**
+
+| Outcome | Main | Recent |
+|---|---|---|
+| dismissed | 2,375 | 2,614 |
+| unknown | 2,051 | 4,328 |
+| allowed | 1,748 | 1,254 |
+| partly allowed | 455 | 254 |
+| settled | 137 | 88 |
+| withdrawn | 1 | 0 |
+
+Health in main: dismissed 1,180, allowed 1,003, unknown 775, partly allowed 110, settled 72, withdrawn 1.
+
+**By year:**
+* main: 2003 82, 2004 114, 2005 302, 2006 676, 2007 873, 2008 494, 2009 614, 2010 481, 2011 263, 2012 450, 2013 641, 2014 336, 2015 323, 2016 106, 2017 4, **undated 1,007**, "0234" 1;
+* recent: 2015 1, 2017 1, 2018 51, 2019 1,656, 2020 494, 2021 772, 2022 488, 2023 43, **undated 5,031**, "7022" 1.
+
+**Health awards with a known outcome: 2,436** (2,366 main + 70 recent) of 3,254. Before dedup it was 2,670 of 3,525.
+
+**Corrections:**
+* `results/corpus_counts.json` is the pre-dedup census and is superseded; `PAPER_FACTS.md` item 1 still quotes it (15,814; health 3,538).
+* **Health did have duplicates:** 384 health rows were the same text under another id. `reports/08` and `reports/07` say none, and `PAPER_FACTS.md` says 167, which is wrong.
+* `reports/W1_scorecard.md`'s "15,308 distinct texts" matches no count.
+* Two impossible years ("0234", "7022") are date-parse errors.
+
+#### Q11. The 133 parsed health specs
+
+Full table: **`reports/B1_policy_specs_133.md`** (`scripts/b1_facts/q11.py`).
+
+* **By insurer:** Star Health 41, Care Health 40, Niva Bupa 32, Aditya Birla Health 15, Oriental 4, Manipal Cigna 1.
+* **Documents:** 70 policy wordings and 63 customer information sheets.
+* **Products:** 125 specs carry a UIN, **97 distinct**, so the 133 specs are fewer distinct products.
+* **Execution:** all 133 are executable; 107 read at least one engine term.
+* **Product type:** in-patient indemnity or not is **not recorded per spec**. The 10 non-in-patient specs are listed in `reports/V1_step1_parse.md`, and the table flags about 17 likely PA, travel, OPD and add-on specs by name and UIN code.
+* **Coverage:** only 6 insurers, which shows how far from complete coverage the corpus is (B4).
+
+#### Q12. Contamination: the guided-completion gap −0.0051 [−0.0084, −0.0018]
+
+**`anthropic/claude-haiku-4.5` through OpenRouter.**
+* The served model ID was not persisted.
+* Run 14 Oct 08:07–08:39 UTC.
+* n = 200 awards, sampled from 4,912 eligible, with seed 20260924; 400 calls.
+* temperature 0, max_tokens 700 (13 calls hit the cap), 1,200-character prefix.
+* ROUGE-L against the true continuation; paired bootstrap.
+* Guided 0.2202, control 0.2252. Cost $0.978.
+
+Source: `results/logs/r5_guided.log` line 4. The run crashed while writing its
+results, so **per-award rows were lost**, and it is not in `results/contamination.json`.
+Command: `python scripts/run_r5.py guided`.
+
+#### Q13. W5: "2.8×" and "2.5×"
+
+The baseline is **"other life"**: recent (2018–2023) life awards whose
+complaint-type field does not name mis-selling, misrepresentation or mis-sale.
+That is 3,202 of the 7,450 in scope; 4,248 are mis-selling.
+
+| Flag | Mis-selling | Other life | Ratio |
+|---|---|---|---|
+| sold as a deposit / one-time payment | 1,827 / 4,248 (43.0%) | 494 / 3,202 (15.4%) | 2.79 (exact 2.788) |
+| guaranteed returns | 243 / 4,248 (5.7%) | 74 / 3,202 (2.3%) | 2.48 (exact 2.475) |
+
+* A "mention" is a regex match anywhere in the award text.
+* `filter_precision: 50/50` in the JSON was **added by hand after the run**, reviewed by the Claude agent, not a human, so it has no script provenance.
+
+Source: `results/w5_misselling_flags.json` → `red_flags`; `python scripts/w5_misselling_flags.py`.
+
+#### Q14. V1 detector precision: who labelled the 50 hits per detector
+
+**No person.** Labels came from deterministic rules (`judge_d1` … `judge_d4`
+in `scripts/check_detector_precision.py`), written and run by the Claude agent
+on 14 Oct (commit `99588df`, dirty). The JSON says `labelled_by: "rule, applied in code… Not human adjudication"`.
+Results: D1 49/50, D2 50/50, D3 50/50, D4 50/50.
+* **D3 is circular**: hits are generated in the check script by `num not in known` and judged by the same test.
+* **D4 is near-circular**: the judge re-tests `detect_d4`'s own condition.
+
+These are not precision estimates. B8 item 2 replaces them with two human labellers.
+
+#### Q15. B4 and R5: call counts, seeds and claim ids
+
+* **B4, n = 26** (`D/runs/b4/results.json`, 17 Sep):
+  * seed 11, claims 1–26 (SGR-202407-5557 … YAS-202410-6483), checked against the seed-11 prefix;
+  * Claude Haiku 4.5 and Gemini 2.5 Flash-Lite as generators;
+  * 6 rungs × 2 generators; 312 checks; self-consistency k = 3 at temperature 0.7;
+  * **total call count not recorded**; per-rung costs sum to $0.6824, excluding drafts ($0.8231 in `PAPER_FACTS.md` comes from a console total in `reports/00`).
+* **B4 scaled, n = 100** (`D/runs/b4_scaled/results.json`, 24 Sep):
+  * seed 11, claims 1–100 (… LIL-202408-5516); 14 arms × 100;
+  * **1,600 calls made, 1,500 counted**: the Claude judge's 100 calls on Gemini drafts never reached the counter. $3.38 recorded.
+* **R5** (all Claude Haiku 4.5 via OpenRouter, seed-11 claims 1–150, ledger task R5):
+
+| Part | Calls reserved / settled | Cost |
+|---|---|---|
+| paraphrase v1–v4 (planned 2,400, interrupted) | 1,866 / 1,858 (8 open, $0.33) | $7.91 |
+| PAL v1–v3 (+69 of v4) | 519 | $3.04 |
+| PAL v4 | 150 | $0.81 |
+| control (v0 direct re-run) | 150 | $0.14 |
+| inspections (direct, structured; claims 1–10) | 20 | $0.08 |
+| guided completion (200 awards, seed 20260924) | 400 | $0.98 |
+
+`PAPER_FACTS.md` says "$12.96 over 3,105 calls". In fact $12.96 was settled over **3,097** calls; 3,105 is the number reserved.
+
+#### Q16. Things the paper needs that no question covers
+
+1. **Personal data is present throughout.** Complainant names in 12,791 of 15,305 records, honorific plus name in about 12,300, policy numbers in 5,472 (`scripts/b1_facts/pii.py`). Publishing with names is now the owner's decision (N3); `docs/PERMISSIONS.md` still says "not cleared".
+2. **No human labels exist anywhere.** Outcomes, grounds, A3 entailment labels, B1 relevance, V1 detector precision and W5's filter precision all come from rules or from the Claude agent. B6 and B8 are the first human labels.
+3. **Stale numbers to withdraw or restate:**
+   * K4's 67.8% outcome-known;
+   * 4.78 GPU hours;
+   * "health has no duplicates";
+   * "167 health duplicates";
+   * PAPER_FACTS item 1's corpus counts;
+   * `MODEL_LADDER.md`'s "same corpus as A1" and its "sonnet-4-6 pinned";
+   * "$12.96 over 3,105 calls" (it is 3,097);
+   * `EXPLAINED.md` listing R2 as not started.
+4. **Book-split failures:** 208 multi-award blocks over 50,000 characters remain in the corpus counts (above).
+5. **Lost per-item data:** R5 guided completion, the R5 paraphrases, and B1's query ids survive only as console summaries or reconstructions.
+6. **Engine coverage:** synthetic claims exercise four rules in one fixed pattern. Every LLM "accuracy" so far is on that pattern, which is why B3's stratified, interacting-rule sets matter.
+7. **R2 has 8 effect intervals and no multiplicity correction.** Its primary metric is a count of intervals that exclude zero.
+8. **Dirty provenance:** several result files were written from dirty working trees (R2 dataset, W5, V1 precision, model ladder M1), so their exact code is not recoverable.
