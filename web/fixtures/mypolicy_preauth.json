@@ -1,0 +1,632 @@
+{
+  "source": {
+    "form": "Request for Cashless Hospitalisation (Part C, revised)",
+    "circular": "IRDA/HLT/REG/CIR/86/05/2019",
+    "dated": "2019-05-27",
+    "effective": "2019-07-01",
+    "retrieved": "2026-10-14",
+    "url": "https://irdai.gov.in/documents/37343/365525/Modification+of+existing+format+for+%E2%80%9CRequest+for+Cashless+Hospitalization+f.pdf"
+  },
+  "fields": [
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Name of TPA / insurance company",
+      "value": "star_health",
+      "source": "your policy",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Toll free phone number",
+      "value": "",
+      "source": "printed on your policy card",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Toll free fax",
+      "value": "",
+      "source": "printed on your policy card",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Name of hospital",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Hospital address",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Rohini ID",
+      "value": "",
+      "source": "the hospital's registry id; the desk has it",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "TPA / insurer / hospital",
+      "label": "Hospital e-mail id",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Name of the patient",
+      "value": "Rohan Mehta",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Gender",
+      "value": "Male",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Age",
+      "value": "42",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Date of birth",
+      "value": "",
+      "source": "",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Contact number",
+      "value": "",
+      "source": "",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Contact number of attending relative",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Insured card ID number",
+      "value": "",
+      "source": "",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Policy number / name of corporate",
+      "value": "P/141100/01/2026/004521",
+      "source": "your policy",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Employee ID",
+      "value": "",
+      "source": "only if this is a corporate policy",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Any other mediclaim / health insurance",
+      "value": "No",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Family physician name and contact",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Current address of insured patient",
+      "value": "",
+      "source": "",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Insured / patient",
+      "label": "Occupation of insured patient",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Name of the treating doctor",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Contact number",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Nature of illness with presenting complaint",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Relevant critical findings",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Duration of the present ailment (days)",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Date of first consultation",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Past history of present ailment",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Provisional diagnosis",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "ICD-10 code",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "Proposed line of treatment",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "If surgical, name of surgery",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Treating doctor (hospital fills)",
+      "label": "ICD-10-PCS code",
+      "value": "",
+      "source": "the treating doctor fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Date of admission",
+      "value": "2026-12-01",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Time of admission",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Emergency or planned",
+      "value": "Planned",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Expected number of days in hospital",
+      "value": "3",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Days in ICU",
+      "value": "0",
+      "source": "you gave this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Room type",
+      "value": "Deluxe room",
+      "source": "you chose this",
+      "fill_at_hospital": false
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Per day room rent + nursing + diet",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Expected cost of investigation + diagnostic",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "ICU charges",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "OT charges",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Professional fees (surgeon, anaesthetist, consultation)",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Medicines + consumables + implants",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Other hospital expenses",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "All-inclusive package charges, if applicable",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Admission and cost estimate",
+      "label": "Sum total expected cost of hospitalisation",
+      "value": "",
+      "source": "the hospital quotes this; our estimate is below",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Declarations",
+      "label": "Treating doctor: name, qualification, registration number",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Declarations",
+      "label": "Hospital seal including hospital ID",
+      "value": "",
+      "source": "the hospital fills this",
+      "fill_at_hospital": true
+    },
+    {
+      "section": "Declarations",
+      "label": "Patient / insured name and signature",
+      "value": "",
+      "source": "sign this at the desk",
+      "fill_at_hospital": true
+    }
+  ],
+  "flags": [
+    {
+      "severity": "stop",
+      "title": "The room you have chosen is above your entitlement by Rs 4,500 per day",
+      "detail": "Your policy entitles you to Rs 7,500 per day. The room excess of Rs 13,500 is yours to pay. Ask the desk for a room at or below your entitlement.",
+      "clause_id": "Schedule"
+    },
+    {
+      "severity": "warn",
+      "title": "Check the specified-disease list: that waiting period runs until 15 March 2027",
+      "detail": "This policy has a 24-month waiting period for a list of specified diseases and procedures, running from 15 March 2025. The list could not be read from the wording, so this estimate does NOT apply it. If 'Laparoscopic hernia repair' is on that list in your policy, an admission before 15 March 2027 is not covered.",
+      "clause_id": "Excl02"
+    },
+    {
+      "severity": "info",
+      "title": "Waiting period for any illness (accidents are exempt) was served on 15 April 2025",
+      "detail": "The 1-month waiting period ran from 15 March 2025.",
+      "clause_id": "Excl03"
+    },
+    {
+      "severity": "warn",
+      "title": "Two co-pays: your schedule's and the wording's",
+      "detail": "Your schedule shows a 10% co-pay, and the wording has a co-pay of its own (10%, age above 60). This estimate applies your schedule's only. If both apply to you, you would pay more than shown.",
+      "clause_id": "co_pay"
+    },
+    {
+      "severity": "info",
+      "title": "Ask for your copy of the authorisation letter (Part D)",
+      "detail": "The same IRDAI circular requires the insurer or TPA to notify the hospital of the authorised amount in Part D, and to copy it to you at the same time. Most people are never given it. Ask.",
+      "clause_id": null
+    }
+  ],
+  "checklist": [
+    {
+      "item": "Policy copy or e-card",
+      "why": "the desk needs the policy number and the insurer"
+    },
+    {
+      "item": "Photo ID of the patient (Aadhaar, PAN or passport)",
+      "why": "identity verification at admission"
+    },
+    {
+      "item": "Insured card ID",
+      "why": "Part C asks for it by name"
+    },
+    {
+      "item": "Doctor's prescription advising admission",
+      "why": "establishes the admission was medically advised"
+    },
+    {
+      "item": "All prior consultation papers and reports for this complaint",
+      "why": "Part C asks for the date of first consultation and past history"
+    },
+    {
+      "item": "Previous discharge summaries, if any",
+      "why": "pre-existing disease questions turn on documented history"
+    },
+    {
+      "item": "Proof of continuous renewal since first inception",
+      "why": "waiting periods run from first-ever inception, not this renewal"
+    }
+  ],
+  "expected": {
+    "bill": 167000.0,
+    "policy_pays": 136530.0,
+    "you_pay": 30470.0,
+    "steps": [
+      {
+        "label": "Non-payable items",
+        "amount": 1800.0,
+        "running_total": 165200.0,
+        "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+        "page": null,
+        "rule": "non_payable_items",
+        "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+      },
+      {
+        "label": "Room rent excess",
+        "amount": 13500.0,
+        "running_total": 151700.0,
+        "clause_id": "Schedule",
+        "page": 1,
+        "rule": "room_rent_cap",
+        "because": "Room charged at 12,000.00/day against an entitlement of 7,500.00/day for 3 day(s)"
+      },
+      {
+        "label": "Co-pay (10%)",
+        "amount": 15170.0,
+        "running_total": 136530.0,
+        "clause_id": "Schedule",
+        "page": 1,
+        "rule": "co_pay",
+        "because": "10% co-payment applied on the balance (always)"
+      }
+    ],
+    "room_rate_per_day": 12000.0,
+    "eligible_room_per_day": 7500.0,
+    "days": 3,
+    "assumptions": [],
+    "disclaimer": "An estimate of what your policy's clauses would allow, not an authorisation. Only the insurer or TPA can authorise a cashless amount, and they will state it in Part D."
+  },
+  "blank_count": 39,
+  "filled_count": 11,
+  "personal_fields": [
+    {
+      "field": "policy_number",
+      "value": "P/141100/01/2026/004521",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Policy Number: P/141100/01/2026/004521",
+      "affects_estimate": false
+    },
+    {
+      "field": "sum_insured",
+      "value": 750000.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Sum Insured (Rs.): 7,50,000",
+      "affects_estimate": true
+    },
+    {
+      "field": "cumulative_bonus",
+      "value": 75000.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Cumulative Bonus: Rs. 75,000",
+      "affects_estimate": true
+    },
+    {
+      "field": "deductible",
+      "value": 0.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Deductible: Nil",
+      "affects_estimate": true
+    },
+    {
+      "field": "co_pay_pct",
+      "value": 10.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Co-payment: 10%",
+      "affects_estimate": true
+    },
+    {
+      "field": "room_limit_per_day",
+      "value": 7500.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Room Rent Limit: Rs. 7,500 per day",
+      "affects_estimate": true
+    },
+    {
+      "field": "room_category",
+      "value": "Single Private Room",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Room Category: Single Private Room",
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_start",
+      "value": "2026-03-15",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Period of Insurance: From 15/03/2026 to 14/03/2027",
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_end",
+      "value": "2027-03-14",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Period of Insurance: From 15/03/2026 to 14/03/2027",
+      "affects_estimate": false
+    },
+    {
+      "field": "continuous_since",
+      "value": "2025-03-15",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Date of First Inception: 15/03/2025",
+      "affects_estimate": true
+    },
+    {
+      "field": "members",
+      "value": [
+        {
+          "name": "Rohan Mehta",
+          "age": 41,
+          "relation": "self"
+        },
+        {
+          "name": "Anita Mehta",
+          "age": 39,
+          "relation": "spouse"
+        },
+        {
+          "name": "Kabir Mehta",
+          "age": 11,
+          "relation": "son"
+        }
+      ],
+      "source": "schedule",
+      "source_label": "from your schedule, page 2",
+      "page": 2,
+      "quote": "1 Rohan Mehta Self 02/08/1984 | 2 Anita Mehta Spouse 19/11/1986 | 3 Kabir Mehta Son 05/01/2015",
+      "affects_estimate": true
+    },
+    {
+      "field": "declared_conditions",
+      "value": [
+        "Hypertension"
+      ],
+      "source": "schedule",
+      "source_label": "from your schedule, page 2",
+      "page": 2,
+      "quote": "Pre-existing Diseases declared: Hypertension",
+      "affects_estimate": true
+    },
+    {
+      "field": "claims_paid_this_year",
+      "value": 0.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "maternity_benefit",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    }
+  ],
+  "sum_insured": {
+    "sum_insured": 750000.0,
+    "bonus": 75000.0,
+    "already_paid_this_year": 0.0,
+    "available_before": 825000.0,
+    "available_after": 688470.0,
+    "at_room": "Deluxe room"
+  },
+  "gate": {
+    "flagged": false,
+    "violations": [],
+    "p_lo": 92924.5,
+    "p_hi": 136530.5,
+    "relative_width": 0.2611137724550898
+  },
+  "schedule": {
+    "conflicts": {},
+    "notes": []
+  },
+  "stored": false,
+  "privacy": "Read in memory for this request only. Nothing you uploaded or typed is saved on the server."
+}

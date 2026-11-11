@@ -187,10 +187,13 @@ def effective_spec(pp: PersonalPolicy) -> PolicySpec:
             evidence=_evidence(pp.deductible, "Deductible"),
             extractor=pp.deductible.source)
 
-    if pp.co_pay_pct.given:
-        # A co-pay printed on the schedule is the one the customer chose; it
-        # applies to every claim, whatever condition the wording's generic
-        # co-pay clause carried.
+    if pp.co_pay_pct.given and pp.co_pay_pct.value > 0:
+        # A co-pay printed on the schedule is one the customer chose; it
+        # applies to every claim. "Nil" on a schedule is different: it says no
+        # voluntary co-pay was chosen, and does not cancel a co-pay the
+        # wording imposes (for example above an age), so that rule stays.
+        # Where the wording has its own co-pay as well, the engine can hold
+        # only one; the schedule's is used and the estimate flags it.
         spec.co_pay = Sourced(
             value=CoPay(percent=pp.co_pay_pct.value, applies_when="always"),
             evidence=_evidence(pp.co_pay_pct, "Co-payment"),

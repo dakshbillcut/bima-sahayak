@@ -1,0 +1,30 @@
+{
+  "_note": "The worked example for the My policy screen, its fixtures, its contract tests and DEMO_SCRIPT.md. The person, the schedule and the hospital estimate are invented. The policy is a real parsed wording from the library.",
+  "library_query": "star health assure",
+  "policy": {
+    "doc_id": "9b577e1226bbfde5"
+  },
+  "schedule_text": "POLICY SCHEDULE (invented example)\n\nPolicy Number: P/141100/01/2026/004521\nPeriod of Insurance: From 15/03/2026 to 14/03/2027\nDate of First Inception: 15/03/2025\nPolicy Type: Family Floater\n\nSum Insured (Rs.): 7,50,000\nCumulative Bonus: Rs. 75,000\nDeductible: Nil\nCo-payment: 10%\nRoom Rent Limit: Rs. 7,500 per day\nRoom Category: Single Private Room\n\nPremium (Rs.): 24,310\n\fDETAILS OF INSURED PERSONS\nSr  Name               Relationship   Date of Birth\n1   Rohan Mehta        Self           02/08/1984\n2   Anita Mehta        Spouse         19/11/1986\n3   Kabir Mehta        Son            05/01/2015\n\nPre-existing Diseases declared: Hypertension\nNominee: Anita Mehta\n",
+  "hospital_estimate_text": "CITY CARE HOSPITAL - ESTIMATE FOR PLANNED ADMISSION\nPatient: R. Mehta            Procedure: Laparoscopic hernia repair\n\n1. Room rent (Single AC)   3 days   6,000        18,000\n2. Surgeon fees                                   55,000\n3. Anaesthetist fees                              15,000\n4. OT charges                                     22,000\n5. Hernia mesh (implant)                          18,500\n6. Pharmacy and medicines                         12,400\n7. Lab investigations                              6,300\n8. Surgical gloves and disposables                 1,800\n\nEstimated total                                 1,49,000\nAdvance payable                                   50,000\n",
+  "personal": {
+    "claims_paid_this_year": 0
+  },
+  "admission": {
+    "date": "2026-12-01",
+    "procedure_name": "Laparoscopic hernia repair",
+    "days": 3,
+    "city_tier": "tier1",
+    "network": true,
+    "member_age": 42,
+    "for_declared_condition": false
+  },
+  "preauth": {
+    "patient": {
+      "name": "Rohan Mehta",
+      "gender": "Male",
+      "age": 42
+    },
+    "room_rate_per_day": 12000,
+    "room_type": "Deluxe room"
+  }
+}

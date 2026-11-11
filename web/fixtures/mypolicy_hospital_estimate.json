@@ -1,0 +1,86 @@
+{
+  "lines": [
+    {
+      "description": "Room rent (Single AC)",
+      "head": "room",
+      "amount": 18000.0,
+      "qty": 3.0,
+      "rate": 6000.0,
+      "source_line": 4
+    },
+    {
+      "description": "Surgeon fees",
+      "head": "doctor",
+      "amount": 55000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 5
+    },
+    {
+      "description": "Anaesthetist fees",
+      "head": "doctor",
+      "amount": 15000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 6
+    },
+    {
+      "description": "OT charges",
+      "head": "ot",
+      "amount": 22000.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 7
+    },
+    {
+      "description": "Hernia mesh (implant)",
+      "head": "implant",
+      "amount": 18500.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 8
+    },
+    {
+      "description": "Pharmacy and medicines",
+      "head": "pharmacy",
+      "amount": 12400.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 9
+    },
+    {
+      "description": "Lab investigations",
+      "head": "investigation",
+      "amount": 6300.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 10
+    },
+    {
+      "description": "Surgical gloves and disposables",
+      "head": "consumables",
+      "amount": 1800.0,
+      "qty": null,
+      "rate": null,
+      "source_line": 11
+    }
+  ],
+  "reconciliation": {
+    "status": "ok",
+    "sum_of_lines": 149000.0,
+    "printed_total": 149000.0,
+    "difference": 0.0,
+    "message": "The lines add up to the printed total."
+  },
+  "subtotals": [],
+  "room": {
+    "rate_per_day": 6000.0,
+    "days": 3
+  },
+  "skipped": [
+    "Advance payable 50,000"
+  ],
+  "needs_confirmation": true,
+  "stored": false,
+  "privacy": "Read in memory for this request only. Nothing you uploaded or typed is saved on the server."
+}

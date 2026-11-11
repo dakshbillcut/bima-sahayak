@@ -32,8 +32,61 @@ SCENARIOS = json.loads(
 def write(name: str, body: dict) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{name}.json"
-    path.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8")
+    # LF always: .gitattributes stores LF, and the platform default on Windows
+    # made every fixture show as modified after each run.
+    path.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8",
+                    newline="\n")
     print(f"  {path.relative_to(ROOT)}  ({path.stat().st_size:,} bytes)")
+
+
+MYPOLICY_DEMO = ROOT / "prototype" / "mypolicy_demo.json"
+
+
+def mypolicy_requests() -> dict[str, tuple[str, dict]]:
+    """{fixture name: (path, request)} for the A2 worked example.
+
+    The estimate uses the hospital's written estimate, so its request is built
+    from the hospital-estimate response, exactly as the screen does it.
+    """
+    demo = json.loads(MYPOLICY_DEMO.read_text(encoding="utf-8"))
+    status, parsed = dispatch("POST", "/api/mypolicy/hospital-estimate",
+                              {"text": demo["hospital_estimate_text"]})
+    assert status == 200, parsed
+    base = {"policy": demo["policy"], "schedule_text": demo["schedule_text"],
+            "personal": demo["personal"],
+            "admission": {**demo["admission"], "lines": parsed["lines"]}}
+    pre = demo["preauth"]
+    return {
+        "mypolicy_library": ("/api/mypolicy/library",
+                             {"query": demo["library_query"]}),
+        "mypolicy_schedule": ("/api/mypolicy/schedule",
+                              {"text": demo["schedule_text"]}),
+        "mypolicy_hospital_estimate": ("/api/mypolicy/hospital-estimate",
+                                       {"text": demo["hospital_estimate_text"]}),
+        "mypolicy_estimate": ("/api/mypolicy/estimate", base),
+        # A second estimate with no schedule, so the fixtures show the
+        # assumptions table populated: the UI has to render both states.
+        "mypolicy_estimate_no_schedule": (
+            "/api/mypolicy/estimate",
+            {"policy": demo["policy"],
+             "admission": {**demo["admission"], "lines": parsed["lines"],
+                           "for_declared_condition": None, "member_age": None}}),
+        "mypolicy_preauth": (
+            "/api/mypolicy/preauth",
+            {**base, "patient": pre["patient"],
+             "admission": {**base["admission"],
+                           "room_rate_per_day": pre["room_rate_per_day"],
+                           "room_type": pre["room_type"]}}),
+    }
+
+
+def mypolicy_fixtures() -> dict[str, dict]:
+    out = {}
+    for name, (path, request) in mypolicy_requests().items():
+        status, body = dispatch("POST", path, request)
+        assert status == 200, (name, body)
+        out[name] = body
+    return out
 
 
 def main() -> None:
@@ -151,6 +204,11 @@ def main() -> None:
         plist["policies"] = plist["policies"][:25]
         plist["count"] = len(plist["policies"])
     write("policies", plist)
+
+    # A2: "My policy". One worked example, kept in prototype/ so the screen,
+    # the contract tests and the demo script all use the same input.
+    for name, body in mypolicy_fixtures().items():
+        write(name, body)
 
     # Track B's screens (W1, W4). Their handlers, registered by Track A.
     for name, path, body in (("scorecard", "/api/scorecard", {}),

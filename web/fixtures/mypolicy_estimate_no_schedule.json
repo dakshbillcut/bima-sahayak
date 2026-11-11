@@ -1,0 +1,468 @@
+{
+  "policy": {
+    "insurer": "star_health",
+    "product_name": "CIS-Star-Health-Assure-Insurance-Policy-V-2-380ce4ce6b",
+    "uin": "SHAHLIP26048V032526",
+    "doc_id": "9b577e1226bbfde5"
+  },
+  "admission": {
+    "procedure_name": "Laparoscopic hernia repair",
+    "admission_date": "2026-12-01",
+    "days": 3,
+    "city_tier": "tier1",
+    "network": true,
+    "bill_source": "the hospital's written estimate, as you confirmed it"
+  },
+  "fields": [
+    {
+      "field": "policy_number",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "sum_insured",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "cumulative_bonus",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "deductible",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "co_pay_pct",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "room_limit_per_day",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "room_category",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_start",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_end",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    },
+    {
+      "field": "continuous_since",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "members",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "declared_conditions",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "claims_paid_this_year",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "maternity_benefit",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    }
+  ],
+  "eligible_room_per_day": 5000.0,
+  "options": [
+    {
+      "room": "General ward",
+      "room_rate_per_day": 2500.0,
+      "multiple_of_entitlement": 0.5,
+      "within_entitlement": true,
+      "bill": 138500.0,
+      "policy_pays": 136700.0,
+      "you_pay": 1800.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 136700.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 123029.5,
+        "p_hi": 136700.5,
+        "relative_width": 0.09870758122743682
+      }
+    },
+    {
+      "room": "Shared room",
+      "room_rate_per_day": 4000.0,
+      "multiple_of_entitlement": 0.8,
+      "within_entitlement": true,
+      "bill": 143000.0,
+      "policy_pays": 141200.0,
+      "you_pay": 1800.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 141200.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 127079.5,
+        "p_hi": 141200.5,
+        "relative_width": 0.09874825174825175
+      }
+    },
+    {
+      "room": "At your entitlement",
+      "room_rate_per_day": 5000.0,
+      "multiple_of_entitlement": 1.0,
+      "within_entitlement": true,
+      "bill": 146000.0,
+      "policy_pays": 144200.0,
+      "you_pay": 1800.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 144200.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 129779.5,
+        "p_hi": 144200.5,
+        "relative_width": 0.09877397260273972
+      }
+    },
+    {
+      "room": "One category up",
+      "room_rate_per_day": 10000.0,
+      "multiple_of_entitlement": 2.0,
+      "within_entitlement": false,
+      "bill": 161000.0,
+      "policy_pays": 144200.0,
+      "you_pay": 16800.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 159200.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Room rent excess",
+          "amount": 15000.0,
+          "running_total": 144200.0,
+          "clause_id": "room_rent",
+          "page": 11,
+          "rule": "room_rent_cap",
+          "because": "Room charged at 10,000.00/day against an entitlement of 5,000.00/day for 3 day(s)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 71639.5,
+        "p_hi": 144200.5,
+        "relative_width": 0.4506894409937888
+      }
+    },
+    {
+      "room": "Deluxe / suite",
+      "room_rate_per_day": 15000.0,
+      "multiple_of_entitlement": 3.0,
+      "within_entitlement": false,
+      "bill": 176000.0,
+      "policy_pays": 144200.0,
+      "you_pay": 31800.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 174200.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Room rent excess",
+          "amount": 30000.0,
+          "running_total": 144200.0,
+          "clause_id": "room_rent",
+          "page": 11,
+          "rule": "room_rent_cap",
+          "because": "Room charged at 15,000.00/day against an entitlement of 5,000.00/day for 3 day(s)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 52259.5,
+        "p_hi": 144200.5,
+        "relative_width": 0.5223920454545454
+      }
+    }
+  ],
+  "best_for_you": "General ward",
+  "flags": [
+    {
+      "severity": "warn",
+      "date": null,
+      "clause_id": "Excl03",
+      "title": "1-month waiting period for any illness (accidents are exempt)",
+      "detail": "This policy has a 1-month waiting period for any illness (accidents are exempt). You have not told us when your continuous cover started, so the estimate treats it as served. See the assumptions below."
+    }
+  ],
+  "sum_insured": {
+    "sum_insured": 500000.0,
+    "bonus": 0.0,
+    "already_paid_this_year": 0.0,
+    "available_before": 500000.0,
+    "available_after": 355800.0,
+    "at_room": "At your entitlement"
+  },
+  "assumptions": [
+    {
+      "field": "sum_insured",
+      "question": "What is the sum insured on your schedule?",
+      "assumed": "Rs 5,00,000 (no schedule was given; this is the figure the parsed library assumes)",
+      "alternative": "Rs 10,00,000",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 1800.0,
+      "moves_by": 0.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 144200.0
+    },
+    {
+      "field": "cumulative_bonus",
+      "question": "Does your schedule show a cumulative (no-claim) bonus? How much?",
+      "assumed": "no cumulative bonus",
+      "alternative": "a bonus of Rs 2,50,000 (half the sum insured)",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 1800.0,
+      "moves_by": 0.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 144200.0
+    },
+    {
+      "field": "deductible",
+      "question": "Does your schedule show a deductible?",
+      "assumed": "no deductible (the wording states none)",
+      "alternative": "a deductible of Rs 25,000",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 26800.0,
+      "moves_by": 25000.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 119200.0
+    },
+    {
+      "field": "continuous_since",
+      "question": "When did your continuous cover start (your first policy without a break)?",
+      "assumed": "every waiting period already served",
+      "alternative": "cover that started on 1 December 2025, 12 months before admission",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 1800.0,
+      "moves_by": 0.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 144200.0
+    },
+    {
+      "field": "claims_paid_this_year",
+      "question": "How much has the insurer already paid on this policy this year?",
+      "assumed": "no claims paid yet this policy year",
+      "alternative": "Rs 2,50,000 already paid this year",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 1800.0,
+      "moves_by": 0.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 144200.0
+    },
+    {
+      "field": "for_declared_condition",
+      "question": "Is this admission for a condition you declared as pre-existing?",
+      "assumed": "the admission is not for a pre-existing condition",
+      "alternative": "the admission is for a pre-existing condition",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 1800.0,
+      "moves_by": 0.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 144200.0
+    },
+    {
+      "field": "member_age",
+      "question": "How old is the person being admitted?",
+      "assumed": "the patient is 60 or younger",
+      "alternative": "the patient is older than 60",
+      "alternative_is_illustration": true,
+      "at_room": "At your entitlement",
+      "you_pay_assumed": 1800.0,
+      "you_pay_alternative": 16220.0,
+      "moves_by": 14420.0,
+      "policy_pays_assumed": 144200.0,
+      "policy_pays_alternative": 129780.0
+    }
+  ],
+  "still_to_ask": [
+    {
+      "field": "sum_insured",
+      "question": "What is the sum insured on your schedule?"
+    },
+    {
+      "field": "cumulative_bonus",
+      "question": "Does your schedule show a cumulative (no-claim) bonus? How much?"
+    },
+    {
+      "field": "deductible",
+      "question": "Does your schedule show a deductible?"
+    },
+    {
+      "field": "continuous_since",
+      "question": "When did your continuous cover start (your first policy without a break)?"
+    },
+    {
+      "field": "claims_paid_this_year",
+      "question": "How much has the insurer already paid on this policy this year?"
+    },
+    {
+      "field": "for_declared_condition",
+      "question": "Is this admission for a condition you declared as pre-existing?"
+    },
+    {
+      "field": "member_age",
+      "question": "How old is the person being admitted?"
+    }
+  ],
+  "disclaimer": "An estimate, not a quotation. It applies your policy's clauses to an expected bill. The hospital's final bill and the insurer's assessment decide the real figure.",
+  "schedule": {
+    "conflicts": {},
+    "notes": []
+  },
+  "stored": false,
+  "privacy": "Read in memory for this request only. Nothing you uploaded or typed is saved on the server."
+}

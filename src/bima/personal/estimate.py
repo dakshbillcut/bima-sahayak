@@ -313,6 +313,27 @@ def _flags(pp: PersonalPolicy, r: _Resolved, adm: Admission) -> list[dict]:
         elif wp.kind == "ped":
             relevant, what = r.is_pre_existing, "a pre-existing condition"
         elif wp.kind == "specific_disease":
+            if not wp.applies_to:
+                # The wording has the clause; its list of conditions was not
+                # read. The engine cannot apply it, so the estimate does not,
+                # and the user is told which date to check against.
+                end = served_on(wp.months)
+                if known and adm.admission_date < end and not adm.is_accident:
+                    flags.append({
+                        "severity": "warn", "date": end.isoformat(),
+                        "clause_id": wp.exclusion_code or "Excl02",
+                        "title": (f"Check the specified-disease list: that "
+                                  f"waiting period runs until {_long(end)}"),
+                        "detail": (
+                            f"This policy has a {wp.months}-month waiting "
+                            f"period for a list of specified diseases and "
+                            f"procedures, running from {_long(r.inception)}. "
+                            f"The list could not be read from the wording, so "
+                            f"this estimate does NOT apply it. If "
+                            f"'{adm.procedure_name}' is on that list in your "
+                            f"policy, an admission before {_long(end)} is not "
+                            f"covered.")})
+                continue
             hit = next((c for c in wp.applies_to if c.lower() in name), None)
             relevant, what = (hit is not None and not adm.is_accident), f"'{hit}'"
         elif wp.kind == "maternity":
@@ -348,6 +369,36 @@ def _flags(pp: PersonalPolicy, r: _Resolved, adm: Admission) -> list[dict]:
                 "title": f"Waiting period for {what} was served on {_long(end)}",
                 "detail": (f"The {wp.months}-month waiting period ran from "
                            f"{_long(r.inception)}.")})
+
+    own = pp.spec.co_pay
+    if pp.co_pay_pct.given and pp.co_pay_pct.value > 0 and not own.is_missing:
+        clause = own.evidence[0].clause_id if own.evidence else None
+        flags.append({
+            "severity": "warn", "date": None, "clause_id": clause,
+            "title": "Two co-pays: your schedule's and the wording's",
+            "detail": (
+                f"Your schedule shows a {pp.co_pay_pct.value}% co-pay, and "
+                f"the wording has a co-pay of its own ({own.value.percent}%, "
+                f"{own.value.applies_when.replace('_', ' ')}). This estimate "
+                f"applies your schedule's only. If both apply to you, you "
+                f"would pay more than shown.")})
+
+    kinds = {wp.kind for wp in r.spec.waiting_periods.value if wp.months > 0}
+    listed = r.spec.standard_exclusion_codes()
+    for code, kind, what, matters in (
+            ("Excl01", "ped", "pre-existing diseases", r.is_pre_existing),
+            ("Excl02", "specific_disease", "specified diseases and procedures", True),
+            ("Excl03", "initial", "the first 30 days", True)):
+        if code in listed and kind not in kinds and matters and not adm.is_accident:
+            flags.append({
+                "severity": "warn", "date": None, "clause_id": code,
+                "title": f"A waiting period for {what} was not read",
+                "detail": (
+                    f"This policy's wording contains {code}, the standard "
+                    f"waiting period for {what}, but its length could not be "
+                    f"read from the document, so this estimate does NOT apply "
+                    f"it. Check the waiting periods on your schedule or in "
+                    f"the wording before relying on this figure.")})
 
     hits, notes = find_exclusions(
         r.spec, _claim(r, adm, ASSUMED_ROOM_RATE, "flag check"))
@@ -392,6 +443,21 @@ def _long(d: date) -> str:
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
+def inr(x: Decimal) -> str:
+    """Whole rupees with Indian grouping: 7,50,000."""
+    digits = str(int(x))
+    if len(digits) <= 3:
+        return digits
+    head, tail = digits[:-3], digits[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return ",".join(groups) + "," + tail
+
+
 # ------------------------------------------------------------- assumptions
 
 
@@ -404,17 +470,17 @@ def _alternatives(pp: PersonalPolicy, r: _Resolved, adm: Admission
     for name in r.assumed:
         if name == "sum_insured":
             alt = pp.model_copy(update={"sum_insured": from_user(si * 2)})
-            out.append((name, f"Rs {si:,.0f} (no schedule was given; this is "
+            out.append((name, f"Rs {inr(si)} (no schedule was given; this is "
                               f"the figure the parsed library assumes)",
-                        f"Rs {si * 2:,.0f}", alt, adm))
+                        f"Rs {inr(si * 2)}", alt, adm))
         elif name == "cumulative_bonus":
             alt = pp.model_copy(update={"cumulative_bonus": from_user(half)})
             out.append((name, "no cumulative bonus",
-                        f"a bonus of Rs {half:,.0f} (half the sum insured)", alt, adm))
+                        f"a bonus of Rs {inr(half)} (half the sum insured)", alt, adm))
         elif name == "claims_paid_this_year":
             alt = pp.model_copy(update={"claims_paid_this_year": from_user(half)})
             out.append((name, "no claims paid yet this policy year",
-                        f"Rs {half:,.0f} already paid this year", alt, adm))
+                        f"Rs {inr(half)} already paid this year", alt, adm))
         elif name == "continuous_since":
             start = add_months(adm.admission_date, -12)
             alt = pp.model_copy(update={"continuous_since": from_user(start)})
@@ -437,7 +503,7 @@ def _alternatives(pp: PersonalPolicy, r: _Resolved, adm: Admission
             cap = (si / 100).quantize(Decimal("1"))
             alt = pp.model_copy(update={"room_limit_per_day": from_user(cap)})
             out.append((name, "no room rent cap (the wording states none)",
-                        f"a cap of Rs {cap:,.0f} a day (1% of the sum insured)",
+                        f"a cap of Rs {inr(cap)} a day (1% of the sum insured)",
                         alt, adm))
         elif name == "member_age":
             threshold = r.spec.co_pay.value.age_threshold or 60

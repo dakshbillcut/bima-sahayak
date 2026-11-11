@@ -1,0 +1,424 @@
+{
+  "policy": {
+    "insurer": "star_health",
+    "product_name": "CIS-Star-Health-Assure-Insurance-Policy-V-2-380ce4ce6b",
+    "uin": "SHAHLIP26048V032526",
+    "doc_id": "9b577e1226bbfde5"
+  },
+  "admission": {
+    "procedure_name": "Laparoscopic hernia repair",
+    "admission_date": "2026-12-01",
+    "days": 3,
+    "city_tier": "tier1",
+    "network": true,
+    "bill_source": "the hospital's written estimate, as you confirmed it"
+  },
+  "fields": [
+    {
+      "field": "policy_number",
+      "value": "P/141100/01/2026/004521",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Policy Number: P/141100/01/2026/004521",
+      "affects_estimate": false
+    },
+    {
+      "field": "sum_insured",
+      "value": 750000.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Sum Insured (Rs.): 7,50,000",
+      "affects_estimate": true
+    },
+    {
+      "field": "cumulative_bonus",
+      "value": 75000.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Cumulative Bonus: Rs. 75,000",
+      "affects_estimate": true
+    },
+    {
+      "field": "deductible",
+      "value": 0.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Deductible: Nil",
+      "affects_estimate": true
+    },
+    {
+      "field": "co_pay_pct",
+      "value": 10.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Co-payment: 10%",
+      "affects_estimate": true
+    },
+    {
+      "field": "room_limit_per_day",
+      "value": 7500.0,
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Room Rent Limit: Rs. 7,500 per day",
+      "affects_estimate": true
+    },
+    {
+      "field": "room_category",
+      "value": "Single Private Room",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Room Category: Single Private Room",
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_start",
+      "value": "2026-03-15",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Period of Insurance: From 15/03/2026 to 14/03/2027",
+      "affects_estimate": false
+    },
+    {
+      "field": "policy_end",
+      "value": "2027-03-14",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Period of Insurance: From 15/03/2026 to 14/03/2027",
+      "affects_estimate": false
+    },
+    {
+      "field": "continuous_since",
+      "value": "2025-03-15",
+      "source": "schedule",
+      "source_label": "from your schedule, page 1",
+      "page": 1,
+      "quote": "Date of First Inception: 15/03/2025",
+      "affects_estimate": true
+    },
+    {
+      "field": "members",
+      "value": [
+        {
+          "name": "Rohan Mehta",
+          "age": 41,
+          "relation": "self"
+        },
+        {
+          "name": "Anita Mehta",
+          "age": 39,
+          "relation": "spouse"
+        },
+        {
+          "name": "Kabir Mehta",
+          "age": 11,
+          "relation": "son"
+        }
+      ],
+      "source": "schedule",
+      "source_label": "from your schedule, page 2",
+      "page": 2,
+      "quote": "1 Rohan Mehta Self 02/08/1984 | 2 Anita Mehta Spouse 19/11/1986 | 3 Kabir Mehta Son 05/01/2015",
+      "affects_estimate": true
+    },
+    {
+      "field": "declared_conditions",
+      "value": [
+        "Hypertension"
+      ],
+      "source": "schedule",
+      "source_label": "from your schedule, page 2",
+      "page": 2,
+      "quote": "Pre-existing Diseases declared: Hypertension",
+      "affects_estimate": true
+    },
+    {
+      "field": "claims_paid_this_year",
+      "value": 0.0,
+      "source": "user",
+      "source_label": "you told us",
+      "page": null,
+      "quote": null,
+      "affects_estimate": true
+    },
+    {
+      "field": "maternity_benefit",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "page": null,
+      "quote": null,
+      "affects_estimate": false
+    }
+  ],
+  "eligible_room_per_day": 7500.0,
+  "options": [
+    {
+      "room": "General ward",
+      "room_rate_per_day": 3750.0,
+      "multiple_of_entitlement": 0.5,
+      "within_entitlement": true,
+      "bill": 142250.0,
+      "policy_pays": 126405.0,
+      "you_pay": 15845.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 140450.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 14045.0,
+          "running_total": 126405.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 126404.5,
+        "p_hi": 126405.5,
+        "relative_width": 7.0298769771529e-06
+      }
+    },
+    {
+      "room": "Shared room",
+      "room_rate_per_day": 6000.0,
+      "multiple_of_entitlement": 0.8,
+      "within_entitlement": true,
+      "bill": 149000.0,
+      "policy_pays": 132480.0,
+      "you_pay": 16520.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 147200.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 14720.0,
+          "running_total": 132480.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 132479.5,
+        "p_hi": 132480.5,
+        "relative_width": 6.7114093959731546e-06
+      }
+    },
+    {
+      "room": "At your entitlement",
+      "room_rate_per_day": 7500.0,
+      "multiple_of_entitlement": 1.0,
+      "within_entitlement": true,
+      "bill": 153500.0,
+      "policy_pays": 136530.0,
+      "you_pay": 16970.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 151700.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 15170.0,
+          "running_total": 136530.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 136529.5,
+        "p_hi": 136530.5,
+        "relative_width": 6.514657980456026e-06
+      }
+    },
+    {
+      "room": "One category up",
+      "room_rate_per_day": 15000.0,
+      "multiple_of_entitlement": 2.0,
+      "within_entitlement": false,
+      "bill": 176000.0,
+      "policy_pays": 136530.0,
+      "you_pay": 39470.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 174200.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Room rent excess",
+          "amount": 22500.0,
+          "running_total": 151700.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "room_rent_cap",
+          "because": "Room charged at 15,000.00/day against an entitlement of 7,500.00/day for 3 day(s)"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 15170.0,
+          "running_total": 136530.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 78389.5,
+        "p_hi": 136530.5,
+        "relative_width": 0.3303465909090909
+      }
+    },
+    {
+      "room": "Deluxe / suite",
+      "room_rate_per_day": 22500.0,
+      "multiple_of_entitlement": 3.0,
+      "within_entitlement": false,
+      "bill": 198500.0,
+      "policy_pays": 136530.0,
+      "you_pay": 61970.0,
+      "outcome": "partially_payable",
+      "repudiated": false,
+      "grounds": [],
+      "steps": [
+        {
+          "label": "Non-payable items",
+          "amount": 1800.0,
+          "running_total": 196700.0,
+          "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+          "page": null,
+          "rule": "non_payable_items",
+          "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Surgical gloves and disposables: 1,800.00). Grounds: IRDAI Annexure I List I: not payable"
+        },
+        {
+          "label": "Room rent excess",
+          "amount": 45000.0,
+          "running_total": 151700.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "room_rent_cap",
+          "because": "Room charged at 22,500.00/day against an entitlement of 7,500.00/day for 3 day(s)"
+        },
+        {
+          "label": "Co-pay (10%)",
+          "amount": 15170.0,
+          "running_total": 136530.0,
+          "clause_id": "Schedule",
+          "page": 1,
+          "rule": "co_pay",
+          "because": "10% co-payment applied on the balance (always)"
+        }
+      ],
+      "warnings": [],
+      "gate": {
+        "flagged": false,
+        "violations": [],
+        "p_lo": 59009.5,
+        "p_hi": 136530.5,
+        "relative_width": 0.39053400503778335
+      }
+    }
+  ],
+  "best_for_you": "General ward",
+  "flags": [
+    {
+      "severity": "warn",
+      "date": "2027-03-15",
+      "clause_id": "Excl02",
+      "title": "Check the specified-disease list: that waiting period runs until 15 March 2027",
+      "detail": "This policy has a 24-month waiting period for a list of specified diseases and procedures, running from 15 March 2025. The list could not be read from the wording, so this estimate does NOT apply it. If 'Laparoscopic hernia repair' is on that list in your policy, an admission before 15 March 2027 is not covered."
+    },
+    {
+      "severity": "info",
+      "date": "2025-04-15",
+      "clause_id": "Excl03",
+      "title": "Waiting period for any illness (accidents are exempt) was served on 15 April 2025",
+      "detail": "The 1-month waiting period ran from 15 March 2025."
+    },
+    {
+      "severity": "warn",
+      "date": null,
+      "clause_id": "co_pay",
+      "title": "Two co-pays: your schedule's and the wording's",
+      "detail": "Your schedule shows a 10% co-pay, and the wording has a co-pay of its own (10%, age above 60). This estimate applies your schedule's only. If both apply to you, you would pay more than shown."
+    }
+  ],
+  "sum_insured": {
+    "sum_insured": 750000.0,
+    "bonus": 75000.0,
+    "already_paid_this_year": 0.0,
+    "available_before": 825000.0,
+    "available_after": 688470.0,
+    "at_room": "At your entitlement"
+  },
+  "assumptions": [],
+  "still_to_ask": [],
+  "disclaimer": "An estimate, not a quotation. It applies your policy's clauses to an expected bill. The hospital's final bill and the insurer's assessment decide the real figure.",
+  "schedule": {
+    "conflicts": {},
+    "notes": []
+  },
+  "stored": false,
+  "privacy": "Read in memory for this request only. Nothing you uploaded or typed is saved on the server."
+}

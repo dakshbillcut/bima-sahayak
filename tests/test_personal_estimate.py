@@ -269,6 +269,57 @@ def test_the_wordings_bonus_rate_is_not_credited_as_a_bonus_you_have():
     assert earned["sum_insured"]["available_before"] == 50000.0
 
 
+def test_nil_on_the_schedule_does_not_cancel_the_wordings_own_co_pay():
+    """The wording: 20% above age 60. The schedule: "Co-payment: Nil" (no
+    voluntary co-pay chosen). A 67-year-old still pays 20% of 1,70,000."""
+    spec = base_spec(co_pay=CoPay(percent=Decimal("20"), applies_when="age_above_60",
+                                  age_threshold=60))
+    result = estimate(complete(spec, co_pay_pct=Decimal("0")), adm(member_age=67))
+    at = by_room(result)["At your entitlement"]
+    assert at["you_pay"] == 34000.0
+    assert result["assumptions"] == []
+
+
+def test_a_schedule_co_pay_on_top_of_the_wordings_is_flagged():
+    spec = base_spec(co_pay=CoPay(percent=Decimal("20"), applies_when="age_above_60",
+                                  age_threshold=60))
+    result = estimate(complete(spec, co_pay_pct=Decimal("10")), adm(member_age=67))
+    assert by_room(result)["At your entitlement"]["you_pay"] == 17000.0
+    [flag] = [f for f in result["flags"] if "Two co-pays" in f["title"]]
+    assert "applies your schedule's only" in flag["detail"]
+
+
+def test_a_specified_disease_wait_with_no_list_is_flagged_not_applied():
+    """Most parsed wordings carry the 24-month clause without its list."""
+    spec = base_spec(waiting_periods=[WaitingPeriod(
+        kind="specific_disease", months=24, exclusion_code="Excl02")])
+    result = estimate(complete(spec, continuous_since=date(2025, 3, 15)), adm())
+    [flag] = result["flags"]
+    assert flag["severity"] == "warn" and flag["date"] == "2027-03-15"
+    assert "does NOT apply it" in flag["detail"]
+    assert not any(o["repudiated"] for o in result["options"])
+    served = estimate(complete(spec, continuous_since=date(2020, 1, 1)), adm())
+    assert served["flags"] == []
+
+
+def test_a_listed_waiting_exclusion_with_no_months_is_flagged():
+    """The wording lists Excl01 but no pre-existing waiting period was read."""
+    from .test_engine_exclusions import with_exclusions
+    spec = with_exclusions(base_spec(waiting_periods=[]), ["Excl01", "Excl03"])
+    result = estimate(complete(spec, declared_conditions=["Asthma"]),
+                      adm(for_declared_condition=True))
+    titles = [f["title"] for f in result["flags"]]
+    assert titles == ["A waiting period for pre-existing diseases was not read",
+                      "A waiting period for the first 30 days was not read"]
+
+
+def test_amounts_in_sentences_use_indian_grouping():
+    from bima.personal.estimate import inr
+    assert inr(Decimal("750000")) == "7,50,000"
+    assert inr(Decimal("12500000")) == "1,25,00,000"
+    assert inr(Decimal("999")) == "999"
+
+
 def test_an_age_based_co_pay_asks_for_the_age():
     spec = base_spec(co_pay=CoPay(percent=Decimal("20"), applies_when="age_above_60",
                                   age_threshold=60))

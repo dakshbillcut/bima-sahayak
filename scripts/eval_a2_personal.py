@@ -167,9 +167,9 @@ def expected(sj: dict, t: dict, rate: Decimal) -> tuple[Decimal, list[str]]:
         work.append(f"deductible -{cut:,.2f}")
 
     pct = D(0)
-    if t["copay"] is not None:
-        pct = t["copay"]
-    elif sj["co_pay"]["value"]:
+    if t["copay"] is not None and t["copay"] > 0:
+        pct = t["copay"]                 # the schedule's own, on every claim
+    elif sj["co_pay"]["value"]:          # "Nil" leaves the wording's rule
         cp = sj["co_pay"]["value"]
         when = cp["applies_when"]
         if when in ("always", "voluntary"):

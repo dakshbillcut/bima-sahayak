@@ -114,6 +114,14 @@ A full recorded example is in [`fixtures/adjudicate_room_upgrade.json`](fixtures
 
 ---
 
+## `POST /api/appeal/eligibility`
+
+---
+
+## `POST /api/appeal/letter`
+
+---
+
 ## `POST /api/entailment`
 
 ---
@@ -155,6 +163,54 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 ---
 
 ## `GET /api/languages`
+
+---
+
+## `POST /api/mypolicy/estimate`
+
+A2. The pre-hospitalisation estimate on the user's own policy.
+
+**Request.** `policy: {doc_id}` (from the library) or `{spec}`; optional `schedule_text` or `schedule_pdf_base64`; optional `personal` with anything the user typed (`sum_insured`, `cumulative_bonus`, `deductible`, `co_pay_pct`, `room_limit_per_day`, `claims_paid_this_year`, `continuous_since`, `policy_start`, `declared_conditions`, `maternity_benefit`), which overrides the schedule reading; and `admission`: `date` (required), `procedure_name`, `procedure_cost` *or* confirmed `lines`, `days`, `city_tier`, `room_rates: [{label, rate}]`, `network`, `member_age`, `for_declared_condition`, `is_accident`.
+
+**Response.** `fields[]`: every personal field with its `source_label` ("from your schedule, page 1", "you told us", "not provided"). `options[]`: one per room, with `policy_pays`, `you_pay`, `steps[]` (each with `clause_id` and `page`) and the `gate` interval. `flags[]`: dated where a waiting period is involved. `sum_insured`: what is left before and after. `assumptions[]`: one row per field that was not given, with the value assumed, a labelled illustration, and the estimate computed both ways (`you_pay_assumed`, `you_pay_alternative`, `moves_by`). `still_to_ask[]`: the questions to put to the user.
+
+The frontend must not hide `assumptions`: a personal estimate with a silent assumption is the thing this endpoint exists to prevent.
+
+---
+
+## `POST /api/mypolicy/hospital-estimate`
+
+A2. Read a hospital's written estimate into line items. Send `{text}` or `{pdf_base64}`.
+
+`reconciliation.status` is `ok`, `mismatch` or `no_total`. A mismatch is reported with its size and never repaired. `needs_confirmation` is always `true`: show the lines for the user to check and edit, then send the confirmed lines as `admission.lines` to the estimate.
+
+---
+
+## `POST /api/mypolicy/library`
+
+A2. Find a parsed policy by UIN, insurer or product name. Send `{query, limit?}`. Substring match on every word, no fuzzy matching: picking the wrong product silently is worse than finding nothing. `results[].doc_id` is what the other `/api/mypolicy` routes take.
+
+---
+
+## `POST /api/mypolicy/preauth`
+
+A2. The W2 pre-authorisation pack on the user's own policy. Same request as `/api/mypolicy/estimate` plus `patient` and `admission.room_rate_per_day` (required) and `admission.room_type`. Same response shape as `/api/preauth`, with `personal_fields`, `sum_insured` and `gate` added. The expected amount comes from the personalised estimate, so the two screens cannot disagree.
+
+---
+
+## `POST /api/mypolicy/schedule`
+
+A2. Read a policy schedule, renewal notice or e-card. Send `{text}` (pages separated by a form feed) or `{pdf_base64}`.
+
+Each `fields[]` row carries the `page` and the `quote` (the line it was read from) so the user can check it. A field read twice with two different values is listed under `conflicts` and is **not used** until the user says which is right.
+
+`stored` is always `false`: uploads are read in memory and dropped.
+
+---
+
+## `POST /api/mypolicy/wording`
+
+A2. Parse the user's own policy wording PDF in memory, for a policy that is not in the library. Send `{pdf_base64, insurer?}`. Returns `{available: true, spec, fields_found, notes}`; send `spec` back as `policy.spec` to the estimate. Returns `{available: false, reason}` when the `pymupdf` package is not installed or the document is not a health indemnity wording. No fixture: the shape depends on that package being present.
 
 ---
 
