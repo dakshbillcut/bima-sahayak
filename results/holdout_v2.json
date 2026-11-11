@@ -1,0 +1,526 @@
+{
+  "design": "reports/holdout_design.md",
+  "frozen_sha256": "80a466b647ad9b03588d86b717516067486a1d031062d268ccd1fed2ff063687",
+  "seed": 20261231,
+  "n_claims": 300,
+  "models": {
+    "claude-haiku-4-5": {
+      "llm_direct": {
+        "exact": 5,
+        "n": 300,
+        "rate": 0.0167,
+        "ci": [
+          0.0071,
+          0.0384
+        ],
+        "errors": 0
+      },
+      "llm_cot": {
+        "exact": 178,
+        "n": 300,
+        "rate": 0.5933,
+        "ci": [
+          0.5369,
+          0.6474
+        ],
+        "errors": 0
+      },
+      "llm_structured": {
+        "exact": 8,
+        "n": 300,
+        "rate": 0.0267,
+        "ci": [
+          0.0136,
+          0.0517
+        ],
+        "errors": 0
+      },
+      "pal": {
+        "exact": 261,
+        "n": 300,
+        "rate": 0.87,
+        "ci": [
+          0.8272,
+          0.9034
+        ],
+        "errors": 0
+      },
+      "gate": {
+        "drafts_right": 147,
+        "drafts_wrong": 153,
+        "detected": 121,
+        "false_flags": 1,
+        "detection_ci": [
+          0.7197,
+          0.8478
+        ],
+        "false_flag_ci": [
+          0.0012,
+          0.0375
+        ]
+      },
+      "cost_usd": 3.3105,
+      "cost_per_claim": 0.01104
+    },
+    "claude-haiku-5-5": {
+      "llm_direct": {
+        "exact": 290,
+        "n": 300,
+        "rate": 0.9667,
+        "ci": [
+          0.9397,
+          0.9818
+        ],
+        "errors": 0
+      },
+      "llm_cot": {
+        "exact": 282,
+        "n": 300,
+        "rate": 0.94,
+        "ci": [
+          0.9072,
+          0.9617
+        ],
+        "errors": 0
+      },
+      "llm_structured": {
+        "exact": 272,
+        "n": 300,
+        "rate": 0.9067,
+        "ci": [
+          0.8684,
+          0.9346
+        ],
+        "errors": 0
+      },
+      "pal": {
+        "exact": 277,
+        "n": 300,
+        "rate": 0.9233,
+        "ci": [
+          0.8876,
+          0.9484
+        ],
+        "errors": 0
+      },
+      "gate": {
+        "drafts_right": 291,
+        "drafts_wrong": 9,
+        "detected": 9,
+        "false_flags": 0,
+        "detection_ci": [
+          0.7009,
+          1.0
+        ],
+        "false_flag_ci": [
+          0.0,
+          0.013
+        ]
+      },
+      "cost_usd": 0.7123,
+      "cost_per_claim": 0.00237
+    },
+    "claude-sonnet-5-5": {
+      "llm_direct": {
+        "exact": 298,
+        "n": 300,
+        "rate": 0.9933,
+        "ci": [
+          0.976,
+          0.9982
+        ],
+        "errors": 0
+      },
+      "llm_cot": {
+        "exact": 298,
+        "n": 300,
+        "rate": 0.9933,
+        "ci": [
+          0.976,
+          0.9982
+        ],
+        "errors": 0
+      },
+      "llm_structured": {
+        "exact": 294,
+        "n": 300,
+        "rate": 0.98,
+        "ci": [
+          0.9571,
+          0.9908
+        ],
+        "errors": 0
+      },
+      "pal": {
+        "exact": 299,
+        "n": 300,
+        "rate": 0.9967,
+        "ci": [
+          0.9814,
+          0.9994
+        ],
+        "errors": 0
+      },
+      "gate": {
+        "drafts_right": 282,
+        "drafts_wrong": 18,
+        "detected": 18,
+        "false_flags": 0,
+        "detection_ci": [
+          0.8241,
+          1.0
+        ],
+        "false_flag_ci": [
+          0.0,
+          0.0134
+        ]
+      },
+      "cost_usd": 9.7218,
+      "cost_per_claim": 0.03241
+    },
+    "claude-opus-5-5": {
+      "llm_direct": {
+        "exact": 296,
+        "n": 300,
+        "rate": 0.9867,
+        "ci": [
+          0.9662,
+          0.9948
+        ],
+        "errors": 0
+      },
+      "llm_cot": {
+        "exact": 299,
+        "n": 300,
+        "rate": 0.9967,
+        "ci": [
+          0.9814,
+          0.9994
+        ],
+        "errors": 0
+      },
+      "llm_structured": {
+        "exact": 295,
+        "n": 300,
+        "rate": 0.9833,
+        "ci": [
+          0.9616,
+          0.9929
+        ],
+        "errors": 0
+      },
+      "pal": {
+        "exact": 299,
+        "n": 300,
+        "rate": 0.9967,
+        "ci": [
+          0.9814,
+          0.9994
+        ],
+        "errors": 0
+      },
+      "gate": {
+        "drafts_right": 296,
+        "drafts_wrong": 4,
+        "detected": 4,
+        "false_flags": 0,
+        "detection_ci": [
+          0.5101,
+          1.0
+        ],
+        "false_flag_ci": [
+          0.0,
+          0.0128
+        ]
+      },
+      "cost_usd": 20.3856,
+      "cost_per_claim": 0.06795
+    },
+    "claude-fable-5-1": {
+      "llm_direct": {
+        "exact": 298,
+        "n": 300,
+        "rate": 0.9933,
+        "ci": [
+          0.976,
+          0.9982
+        ],
+        "errors": 0
+      },
+      "llm_cot": {
+        "exact": 241,
+        "n": 300,
+        "rate": 0.8033,
+        "ci": [
+          0.7546,
+          0.8444
+        ],
+        "errors": 56
+      },
+      "llm_structured": {
+        "exact": 291,
+        "n": 300,
+        "rate": 0.97,
+        "ci": [
+          0.944,
+          0.9841
+        ],
+        "errors": 3
+      },
+      "pal": {
+        "exact": 288,
+        "n": 300,
+        "rate": 0.96,
+        "ci": [
+          0.9314,
+          0.977
+        ],
+        "errors": 11
+      },
+      "gate": {
+        "drafts_right": 287,
+        "drafts_wrong": 13,
+        "detected": 13,
+        "false_flags": 0,
+        "detection_ci": [
+          0.7719,
+          1.0
+        ],
+        "false_flag_ci": [
+          0.0,
+          0.0132
+        ]
+      },
+      "cost_usd": 42.9085,
+      "cost_per_claim": 0.14303
+    },
+    "google/gemini-2.5-flash-lite": {
+      "llm_direct": {
+        "exact": 2,
+        "n": 300,
+        "rate": 0.0067,
+        "ci": [
+          0.0018,
+          0.024
+        ],
+        "errors": 1
+      },
+      "llm_cot": {
+        "exact": 188,
+        "n": 300,
+        "rate": 0.6267,
+        "ci": [
+          0.5707,
+          0.6795
+        ],
+        "errors": 0
+      },
+      "llm_structured": {
+        "exact": 10,
+        "n": 300,
+        "rate": 0.0333,
+        "ci": [
+          0.0182,
+          0.0603
+        ],
+        "errors": 0
+      },
+      "pal": {
+        "exact": 132,
+        "n": 300,
+        "rate": 0.44,
+        "ci": [
+          0.3849,
+          0.4966
+        ],
+        "errors": 0
+      },
+      "gate": {
+        "drafts_right": 130,
+        "drafts_wrong": 170,
+        "detected": 139,
+        "false_flags": 1,
+        "detection_ci": [
+          0.7528,
+          0.8685
+        ],
+        "false_flag_ci": [
+          0.0014,
+          0.0423
+        ]
+      },
+      "cost_usd": 0.6583,
+      "cost_per_claim": 0.00219
+    }
+  },
+  "comparisons": {
+    "claude-haiku-4-5: pal - llm_cot": {
+      "diff": 0.2767,
+      "ci": [
+        0.22,
+        0.3333
+      ],
+      "excludes_zero": true
+    },
+    "claude-haiku-4-5: llm_cot - llm_structured": {
+      "diff": 0.5667,
+      "ci": [
+        0.51,
+        0.6233
+      ],
+      "excludes_zero": true
+    },
+    "claude-haiku-4-5: llm_cot - llm_direct": {
+      "diff": 0.5767,
+      "ci": [
+        0.52,
+        0.6333
+      ],
+      "excludes_zero": true
+    },
+    "claude-haiku-5-5: pal - llm_cot": {
+      "diff": -0.0167,
+      "ci": [
+        -0.05,
+        0.0167
+      ],
+      "excludes_zero": false
+    },
+    "claude-haiku-5-5: llm_cot - llm_structured": {
+      "diff": 0.0333,
+      "ci": [
+        0.0067,
+        0.0633
+      ],
+      "excludes_zero": true
+    },
+    "claude-haiku-5-5: llm_cot - llm_direct": {
+      "diff": -0.0267,
+      "ci": [
+        -0.05,
+        -0.0067
+      ],
+      "excludes_zero": true
+    },
+    "claude-sonnet-5-5: pal - llm_cot": {
+      "diff": 0.0033,
+      "ci": [
+        -0.0067,
+        0.0167
+      ],
+      "excludes_zero": false
+    },
+    "claude-sonnet-5-5: llm_cot - llm_structured": {
+      "diff": 0.0133,
+      "ci": [
+        0.0033,
+        0.0267
+      ],
+      "excludes_zero": true
+    },
+    "claude-sonnet-5-5: llm_cot - llm_direct": {
+      "diff": 0.0,
+      "ci": [
+        -0.01,
+        0.01
+      ],
+      "excludes_zero": false
+    },
+    "claude-opus-5-5: pal - llm_cot": {
+      "diff": 0.0,
+      "ci": [
+        -0.01,
+        0.01
+      ],
+      "excludes_zero": false
+    },
+    "claude-opus-5-5: llm_cot - llm_structured": {
+      "diff": 0.0133,
+      "ci": [
+        0.0033,
+        0.0267
+      ],
+      "excludes_zero": true
+    },
+    "claude-opus-5-5: llm_cot - llm_direct": {
+      "diff": 0.01,
+      "ci": [
+        0.0,
+        0.0233
+      ],
+      "excludes_zero": false
+    },
+    "claude-fable-5-1: pal - llm_cot": {
+      "diff": 0.1567,
+      "ci": [
+        0.11,
+        0.2067
+      ],
+      "excludes_zero": true
+    },
+    "claude-fable-5-1: llm_cot - llm_structured": {
+      "diff": -0.1667,
+      "ci": [
+        -0.2167,
+        -0.12
+      ],
+      "excludes_zero": true
+    },
+    "claude-fable-5-1: llm_cot - llm_direct": {
+      "diff": -0.19,
+      "ci": [
+        -0.2367,
+        -0.1467
+      ],
+      "excludes_zero": true
+    },
+    "google/gemini-2.5-flash-lite: pal - llm_cot": {
+      "diff": -0.1867,
+      "ci": [
+        -0.2567,
+        -0.1167
+      ],
+      "excludes_zero": true
+    },
+    "google/gemini-2.5-flash-lite: llm_cot - llm_structured": {
+      "diff": 0.5933,
+      "ci": [
+        0.5367,
+        0.65
+      ],
+      "excludes_zero": true
+    },
+    "google/gemini-2.5-flash-lite: llm_cot - llm_direct": {
+      "diff": 0.62,
+      "ci": [
+        0.5667,
+        0.6733
+      ],
+      "excludes_zero": true
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\run_holdout_v2.py",
+    "argv": [],
+    "git": {
+      "commit": "ca960091a7b9",
+      "dirty": false,
+      "branch": "trackB/r2-r3"
+    },
+    "seed": 20261231,
+    "utc": "2026-10-22T12:20:15+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
