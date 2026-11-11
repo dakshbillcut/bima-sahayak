@@ -110,7 +110,7 @@ def _room_excess(spec: PolicySpec, claim: ClaimInput) -> tuple[Decimal, Decimal]
     charged_room = sum((ln.amount for ln in claim.lines
                         if not ln.is_non_payable and ln.head is ChargeHead.ROOM),
                        Decimal(0))
-    excess = (claim.room_rate_charged - eligible) * claim.length_of_stay_days
+    excess = (claim.room_rate_charged - eligible) * claim.room_days_charged
     excess = min(max(excess, Decimal(0)), charged_room)
     return excess, eligible / claim.room_rate_charged
 
@@ -379,7 +379,7 @@ def _head_caps(spec: PolicySpec, claim: ClaimInput) -> dict[str, Decimal]:
               else None)
         per_day = limit_field.value.resolve(si)
         if per_day is not None:
-            caps[ChargeHead.ROOM.value] = per_day * max(claim.length_of_stay_days, 1)
+            caps[ChargeHead.ROOM.value] = per_day * max(claim.room_days_charged, 1)
     # What was billed for a head is itself a cap on what can be allowed for it.
     billed: dict[str, Decimal] = {}
     for ln in claim.lines:

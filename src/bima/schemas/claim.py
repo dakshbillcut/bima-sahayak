@@ -72,6 +72,14 @@ class ClaimInput(BaseModel):
     room_rate_charged: Decimal | None = Field(None, ge=0)
     room_category_occupied: str | None = None
     icu_days: int = Field(0, ge=0)
+    room_days: int | None = Field(
+        None, ge=0,
+        description=(
+            "Days billed at room_rate_charged, when that is not the whole "
+            "stay: a bill with both ward and ICU days charges the ward rate "
+            "for the ward days only. None means the whole length of stay."
+        ),
+    )
 
     # claimant and clinical context
     insured_age: int | None = Field(None, ge=0, le=120)
@@ -107,6 +115,14 @@ class ClaimInput(BaseModel):
     def length_of_stay_days(self) -> int:
         """Nights charged. Same-day discharge still counts as one day."""
         return max((self.discharge_date - self.admission_date).days, 1)
+
+    @property
+    def room_days_charged(self) -> int:
+        """Days the room excess runs over: ``room_days`` when given, else the
+        whole stay."""
+        if self.room_days is not None:
+            return self.room_days
+        return self.length_of_stay_days
 
     @property
     def months_since_inception(self) -> int:

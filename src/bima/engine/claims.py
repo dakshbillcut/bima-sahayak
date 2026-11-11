@@ -248,7 +248,7 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
     )
 
     if eligible_rate is not None and charged_rate and charged_rate > eligible_rate:
-        days = claim.length_of_stay_days
+        days = claim.room_days_charged
         room_excess = (charged_rate - eligible_rate) * days
         trail.deduct(
             "room_rent_cap", "Room rent excess", room_excess,

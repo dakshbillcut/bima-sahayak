@@ -134,3 +134,43 @@ def test_a_mixed_stay_is_treated_as_all_icu__known_limitation():
     result = adjudicate(icu_spec(), claim)
     assert result.steps == []
     assert result.payable_amount == Decimal("82000.00")
+
+
+def test_room_days_charges_the_ward_excess_on_ward_days_only():
+    """The same five-day stay, entered the way the claim understander (A4)
+    enters a mixed bill: the ward rate, and the three days it was charged for.
+
+    ward excess    (8,000 - 5,000) x 3                = 9,000
+    ratio          5,000 / 8,000                      = 0.625
+    proportionate  40,000 x 0.375 (doctor only)       = 15,000
+    payable        82,000 - 9,000 - 15,000            = 58,000
+
+    Without ``room_days`` the excess would run over all five days (15,000),
+    charging the ward's excess for the two days spent in ICU.
+
+    What this still does not do: check the ICU's 9,000 a day against the ICU
+    limit. One claim has one room limit.
+    """
+    lines = [line("ICU 2 days", ChargeHead.ICU, "18000"),
+             line("Ward 3 days", ChargeHead.ROOM, "24000"),
+             line("Doctor", ChargeHead.DOCTOR, "40000")]
+    kw = dict(admission_date=date(2024, 6, 1), discharge_date=date(2024, 6, 6),
+              room_rate_charged=Decimal("8000"))
+    spec = icu_spec()
+
+    result = adjudicate(spec, make_claim(lines, room_days=3, **kw))
+    by_rule = {s.rule_id: s.amount for s in result.steps}
+    assert by_rule == {"room_rent_cap": Decimal("9000.00"),
+                       "room_rent_proportionate": Decimal("15000.00")}
+    assert result.payable_amount == Decimal("58000.00")
+    verdict = gate(spec, make_claim(lines, room_days=3, **kw), result.payable_amount)
+    assert not verdict.flagged, verdict.violations
+
+    whole_stay = adjudicate(spec, make_claim(lines, **kw))
+    assert whole_stay.steps[0].amount == Decimal("15000.00")
+
+
+def test_room_days_absent_means_the_whole_stay_as_before():
+    claim = icu_claim("15000")
+    assert claim.room_days is None
+    assert claim.room_days_charged == claim.length_of_stay_days == 3
