@@ -1,0 +1,611 @@
+"""A4: what the policy should pay on a bill, and which insurer deductions hold.
+
+Two steps, both deterministic.
+
+**1. Adjudicate.** The user's confirmed bill lines and their ``PersonalPolicy``
+go through the engine. The result is shown per line where a deduction belongs
+to a line (a non-payable item, the room excess, the proportionate cut on each
+associated charge) and as claim-level steps where it does not (sub-limit, sum
+insured, deductible, co-pay). A co-pay is not "on" any one line, so it is not
+spread across lines to make the table look complete.
+
+**2. Compare.** Each deduction the insurer made is put beside the engine's
+deduction of the same kind and comes out as exactly one of:
+
+``consistent``     the policy supports at least this much, with the clause;
+``not_supported``  the policy supports less, or nothing: the difference and why;
+``unclear``        the engine cannot judge it, and which document would settle it.
+
+"Unclear" is used on purpose and often. Deductions for "reasonable and
+customary" charges, missing documents or items "not related to the ailment"
+turn on a hospital tariff or a medical judgement this code does not have. A
+non-payable deduction on a line the IRDAI list matcher did not flag is
+"not supported" only when the line is plainly a medical charge (a surgeon's
+fee, a theatre charge); on a consumable it is "unclear", because the matcher
+is lexical and can miss.
+
+**The amount you may be owed** is the engine's payable less what the insurer
+paid, with the gate's interval around it. The sum of the "not supported" rows
+is reported next to it and need not be equal: the rows are category by
+category, and "unclear" rows sit between the two.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, replace
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+
+from ..engine.claims import NON_PAYABLE_AUTHORITY, adjudicate
+from ..eval.gate import gate
+from ..personal import estimate as pe
+from ..personal.policy import PersonalPolicy
+from ..reference.non_payable import match as match_non_payable
+from ..schemas.claim import Adjudication, ChargeHead, ClaimInput, ClaimLine
+from ..schemas.policy_spec import PolicySpec
+from .settlement import InsurerDeduction, Settlement
+
+HEADS = {h.value: h for h in ChargeHead}
+
+#: Heads no reading of the IRDAI non-payable list covers: charges for the
+#: treatment itself. A non-payable deduction on one of these, unmatched by the
+#: list, is called "not supported" rather than "unclear".
+MEDICAL_HEADS = frozenset({"doctor", "ot", "investigation", "procedure", "implant",
+                           "icu", "nursing"})
+
+#: Engine step -> comparison category.
+STEP_CATEGORY = {"non_payable_items": "non_payable", "room_rent_cap": "room",
+                 "room_rent_proportionate": "proportionate",
+                 "sum_insured_cap": "sum_insured", "deductible": "deductible",
+                 "co_pay": "co_pay"}
+
+NEEDS = {
+    "customary": "the hospital's tariff or the agreed package rate the insurer relied on",
+    "documents": "the document the insurer says is missing, and proof it was submitted",
+    "not_related": "the treating doctor's note on why the item was needed",
+    "other": "the insurer's reason in writing, naming the policy clause",
+    "non_payable": "the item of IRDAI Annexure I the insurer relied on",
+}
+
+TWO = Decimal("0.01")
+TOL = Decimal("1")
+
+
+def r2(x: Decimal) -> Decimal:
+    return Decimal(x).quantize(TWO, rounding=ROUND_HALF_UP)
+
+
+class NeedInput(ValueError):
+    """The audit cannot run without this; the caller asks for it."""
+
+
+@dataclass(frozen=True)
+class Bill:
+    """The final bill, as the user confirmed it."""
+
+    lines: tuple[dict, ...]
+    admission_date: date
+    discharge_date: date
+    diagnosis: str = "Hospitalisation"
+    #: Ward rate per day and the days charged at it. Taken from the room line
+    #: when it states quantity and rate; otherwise the user gives them.
+    room_rate_per_day: Decimal | None = None
+    room_days: int | None = None
+    member_age: int | None = None
+    for_declared_condition: bool | None = None
+    is_accident: bool = False
+    asserted_exclusions: tuple[str, ...] = ()
+    exclusion_exceptions: tuple[str, ...] = ()
+
+
+def _claim_lines(bill: Bill) -> list[ClaimLine]:
+    out = []
+    for i, row in enumerate(bill.lines):
+        try:
+            amount = Decimal(str(row.get("amount")))
+        except Exception as exc:                                  # noqa: BLE001
+            raise NeedInput(f"lines[{i}].amount: not a number") from exc
+        if amount <= 0:
+            continue
+        desc = str(row.get("description") or "").strip()
+        if not desc:
+            raise NeedInput(f"lines[{i}].description: must not be empty")
+        head = HEADS.get(str(row.get("head") or "other"))
+        if head is None:
+            raise NeedInput(f"lines[{i}].head: not one of {sorted(HEADS)}")
+        # Non-payable status comes from the IRDAI table, never from the caller.
+        hit = match_non_payable(desc)
+        out.append(ClaimLine(
+            description=desc, head=head, amount=amount,
+            qty=Decimal(str(row["qty"])) if row.get("qty") is not None else None,
+            rate=Decimal(str(row["rate"])) if row.get("rate") is not None else None,
+            is_non_payable=bool(hit), non_payable_reason=hit.reason if hit else None,
+            source_line_item_id=i))
+    if not out:
+        raise NeedInput("lines: at least one line with an amount is required")
+    return out
+
+
+def _room_facts(bill: Bill, lines: list[ClaimLine]) -> tuple[Decimal | None, int | None, list[str]]:
+    """(ward rate per day, ward days, notes)."""
+    notes: list[str] = []
+    rooms = [ln for ln in lines if ln.head is ChargeHead.ROOM and not ln.is_non_payable]
+    icus = [ln for ln in lines if ln.head is ChargeHead.ICU]
+    rate, days = bill.room_rate_per_day, bill.room_days
+    stated = [ln for ln in rooms if ln.qty and ln.rate]
+    if rate is None and stated:
+        rates = {ln.rate for ln in stated}
+        if len(rates) == 1:
+            rate = stated[0].rate
+            if days is None:
+                days = int(sum((ln.qty for ln in stated), Decimal(0)))
+        else:
+            rate = max(rates)
+            notes.append(
+                f"The bill has room lines at {len(rates)} different rates "
+                f"({', '.join(f'{r:,.0f}' for r in sorted(rates))}). One claim has "
+                f"one room rate here, so the highest was used for every room day; "
+                f"that can only over-state the room excess. Enter the rate and "
+                f"days yourself to correct it.")
+    if rooms and rate is None:
+        notes.append(
+            "The room line does not state a rate per day, so the room rent "
+            "limit was not checked. Enter the rate per day to check it.")
+    if icus:
+        notes.append(
+            "This bill has ICU charges. They are paid as billed here: the ICU "
+            "days are not checked against the policy's ICU limit, and whether "
+            "a room-rent proportionate deduction may be applied to ICU-period "
+            "charges is not decided by this tool. Check the ICU limit in your "
+            "policy.")
+    return rate, days, notes
+
+
+def _resolve(pp: PersonalPolicy, bill: Bill) -> pe._Resolved:
+    try:
+        return pe._resolve(pp, _admission(bill))
+    except pe.NeedInput as exc:
+        raise NeedInput(str(exc)) from exc
+
+
+def _admission(bill: Bill) -> pe.Admission:
+    return pe.Admission(
+        admission_date=bill.admission_date, procedure_name=bill.diagnosis,
+        lines=tuple(bill.lines),
+        days=max((bill.discharge_date - bill.admission_date).days, 1),
+        member_age=bill.member_age,
+        for_declared_condition=bill.for_declared_condition,
+        is_accident=bill.is_accident,
+        exclusion_exceptions=bill.exclusion_exceptions)
+
+
+def build_claim(r: pe._Resolved, bill: Bill) -> tuple[ClaimInput, list[str]]:
+    if bill.discharge_date < bill.admission_date:
+        raise NeedInput("discharge_date: cannot be before admission_date")
+    lines = _claim_lines(bill)
+    rate, days, notes = _room_facts(bill, lines)
+    return ClaimInput(
+        claim_id="bill", policy_inception=r.inception,
+        admission_date=bill.admission_date, discharge_date=bill.discharge_date,
+        lines=lines, room_rate_charged=rate, room_days=days,
+        insured_age=r.age, diagnosis=bill.diagnosis,
+        is_pre_existing=r.is_pre_existing, is_accident=bill.is_accident,
+        sum_insured_already_used=r.already_used,
+        asserted_exclusions=list(bill.asserted_exclusions),
+        exclusion_exceptions=list(bill.exclusion_exceptions)), notes
+
+
+# ------------------------------------------------------------ per-line view
+
+
+def _step_category(rule_id: str) -> str:
+    if rule_id.startswith("sub_limit:"):
+        return "sub_limit"
+    if rule_id.startswith("policy_exclusion:"):
+        return "non_payable"
+    return STEP_CATEGORY.get(rule_id, "other")
+
+
+def line_view(spec: PolicySpec, claim: ClaimInput, adj: Adjudication) -> tuple[list[dict], list[dict]]:
+    """(per-line rows, claim-level steps).
+
+    A line's row holds only deductions that belong to that line. The rows are
+    checked against the engine's own steps; if the room or proportionate
+    amounts cannot be attributed to the cent, they are left at claim level
+    rather than approximated.
+    """
+    steps = {s.rule_id: s for s in adj.steps}
+    rows = [{"description": ln.description, "head": ln.head.value,
+             "billed": float(ln.amount), "deducted": 0.0, "payable_before_claim_level": float(ln.amount),
+             "reasons": []} for ln in claim.lines]
+
+    def take(i: int, amount: Decimal, label: str, clause: str | None, page: int | None) -> None:
+        rows[i]["deducted"] = float(r2(Decimal(str(rows[i]["deducted"])) + amount))
+        rows[i]["payable_before_claim_level"] = float(
+            r2(claim.lines[i].amount - Decimal(str(rows[i]["deducted"]))))
+        rows[i]["reasons"].append({"label": label, "amount": float(amount),
+                                   "clause_id": clause, "page": page})
+
+    attributed: set[str] = set()
+    for i, ln in enumerate(claim.lines):
+        if ln.is_non_payable:
+            take(i, ln.amount, ln.non_payable_reason or "Non-payable item",
+                 NON_PAYABLE_AUTHORITY, None)
+    attributed |= {k for k in steps if k == "non_payable_items"
+                   or k.startswith("policy_exclusion:")}
+
+    room = steps.get("room_rent_cap")
+    if room is not None:
+        idx = [i for i, ln in enumerate(claim.lines)
+               if ln.head is ChargeHead.ROOM and not ln.is_non_payable]
+        total = sum((claim.lines[i].amount for i in idx), Decimal(0))
+        if idx and total >= room.amount:
+            left = room.amount
+            for n, i in enumerate(idx):
+                share = left if n == len(idx) - 1 else r2(
+                    room.amount * claim.lines[i].amount / total)
+                left -= share
+                take(i, share, room.label, room.clause_id, room.page)
+            attributed.add("room_rent_cap")
+
+    prop = steps.get("room_rent_proportionate")
+    if prop is not None:
+        exempt_field = spec.room_rent.proportionate_deduction_excluded_heads
+        if exempt_field is None or exempt_field.is_missing:
+            exempt = ChargeHead.default_proportionate_exempt()
+        else:
+            exempt = {HEADS[h] for h in (exempt_field.value or []) if h in HEADS}
+        idx = [i for i, ln in enumerate(claim.lines)
+               if not ln.is_non_payable and ln.head not in exempt
+               and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)]
+        base = sum((claim.lines[i].amount for i in idx), Decimal(0))
+        if idx and base > 0:
+            left = prop.amount
+            for n, i in enumerate(idx):
+                share = left if n == len(idx) - 1 else r2(
+                    prop.amount * claim.lines[i].amount / base)
+                left -= share
+                take(i, share, prop.label, prop.clause_id, prop.page)
+            attributed.add("room_rent_proportionate")
+
+    claim_level = [{"label": s.label, "amount": float(s.amount),
+                    "running_total": float(s.running_total),
+                    "clause_id": s.clause_id, "page": s.page, "rule": s.rule_id,
+                    "because": s.explanation}
+                   for s in adj.steps if s.rule_id not in attributed]
+    return rows, claim_level
+
+
+# ------------------------------------------------------------- comparison
+
+
+def _engine_by_category(adj: Adjudication) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for s in adj.steps:
+        cat = _step_category(s.rule_id)
+        slot = out.setdefault(cat, {"amount": Decimal(0), "clause_id": s.clause_id,
+                                    "page": s.page, "because": s.explanation})
+        slot["amount"] += s.amount
+    return out
+
+
+def _tokens(text: str) -> set[str]:
+    # Two letters and up: "OT" and "CT" are whole descriptions on real bills.
+    return {t for t in re.findall(r"[a-z]{2,}", text.lower())
+            if t not in {"charges", "charge", "fees", "fee", "and", "the", "for",
+                         "non", "payable", "not", "item", "items", "deduction",
+                         "deducted", "disallowed", "amount", "of", "on", "in",
+                         "as", "per", "to", "by", "rs"}}
+
+
+def _match_line(d: InsurerDeduction, claim: ClaimInput, used: set[int]) -> int | None:
+    """The bill line an insurer deduction names, or None.
+
+    A match needs the words to overlap *and* the deduction to be no larger
+    than the line. Amount alone is not enough: two lines often share one.
+    """
+    want = _tokens(d.description)
+    if not want:
+        return None
+    best, best_score = None, 0.0
+    for i, ln in enumerate(claim.lines):
+        if i in used or d.amount > ln.amount + TOL:
+            continue
+        have = _tokens(ln.description)
+        if not have:
+            continue
+        score = len(want & have) / len(want | have)
+        if score > best_score:
+            best, best_score = i, score
+    return best if best_score >= 0.5 else None
+
+
+def _why_nothing(category: str, spec: PolicySpec, claim: ClaimInput) -> str:
+    """Why the engine deducts nothing of this kind on this claim."""
+    if category == "room":
+        eligible = pe._eligible_rate(spec)
+        if eligible is None:
+            return "the policy as parsed states no room rent limit"
+        if claim.room_rate_charged is None:
+            return ("the room rate per day is not known, so the limit could "
+                    "not be checked")
+        return (f"the room was charged at Rs {pe.inr(claim.room_rate_charged)} a "
+                f"day, within your limit of Rs {pe.inr(eligible)} a day")
+    if category == "proportionate":
+        applies = spec.room_rent.proportionate_deduction_applies
+        if applies is None or applies.is_missing or not applies.value:
+            return ("the policy as parsed has no clause allowing a "
+                    "proportionate deduction")
+        return ("the room was within your limit, so there is nothing to "
+                "apply a proportion to")
+    if category == "co_pay":
+        if spec.co_pay.is_missing:
+            return "neither your schedule nor the wording as parsed has a co-pay"
+        return (f"the co-pay ({spec.co_pay.value.percent}%, "
+                f"{spec.co_pay.value.applies_when.replace('_', ' ')}) does not "
+                f"apply to this claim")
+    if category == "deductible":
+        return "neither your schedule nor the wording as parsed has a deductible"
+    if category == "sum_insured":
+        return "the claim is within the sum insured you have left this year"
+    if category == "sub_limit":
+        return "the policy as parsed has no sub-limit that applies to this diagnosis"
+    return "the engine makes no deduction of this kind on this claim"
+
+
+def compare(spec: PolicySpec, claim: ClaimInput, adj: Adjudication,
+            settlement: Settlement) -> dict:
+    """Each insurer deduction: consistent, not_supported or unclear."""
+    engine = _engine_by_category(adj)
+    items: list[dict] = []
+    used_lines: set[int] = set()
+
+    def row(d: InsurerDeduction, verdict: str, supported: Decimal, why: str,
+            clause: str | None = None, page: int | None = None,
+            needs: str | None = None, line: int | None = None) -> dict:
+        return {"description": d.description, "insurer_reason": d.reason,
+                "amount": float(d.amount), "category": d.category,
+                "verdict": verdict, "supported_amount": float(r2(supported)),
+                "unsupported_amount": float(r2(d.amount - supported))
+                if verdict == "not_supported" else 0.0,
+                "why": why, "clause_id": clause, "page": page,
+                "needs_document": needs,
+                "bill_line": claim.lines[line].description if line is not None else None}
+
+    # ---- item-level: non-payable deductions that name a bill line --------
+    pending: dict[str, list[InsurerDeduction]] = {}
+    for d in settlement.deductions:
+        if d.category == "non_payable":
+            i = _match_line(d, claim, used_lines)
+            if i is not None:
+                used_lines.add(i)
+                ln = claim.lines[i]
+                if ln.is_non_payable:
+                    items.append(row(
+                        d, "consistent", d.amount,
+                        f"'{ln.description}' is on the IRDAI list of non-payable "
+                        f"items ({ln.non_payable_reason})",
+                        NON_PAYABLE_AUTHORITY, None, line=i))
+                elif ln.head.value in MEDICAL_HEADS:
+                    items.append(row(
+                        d, "not_supported", Decimal(0),
+                        f"'{ln.description}' is a {ln.head.value} charge for the "
+                        f"treatment itself, and no item of the IRDAI non-payable "
+                        f"list matches it", line=i))
+                else:
+                    items.append(row(
+                        d, "unclear", Decimal(0),
+                        f"'{ln.description}' did not match the IRDAI non-payable "
+                        f"list as this tool reads it, but the match is by "
+                        f"wording and can miss", needs=NEEDS["non_payable"], line=i))
+                continue
+        pending.setdefault(d.category, []).append(d)
+
+    # ---- category-level ---------------------------------------------------
+    already_consistent_np = sum(
+        (Decimal(str(i["amount"])) for i in items
+         if i["category"] == "non_payable" and i["verdict"] == "consistent"), Decimal(0))
+    for category, ds in pending.items():
+        if category in NEEDS and category != "non_payable":
+            for d in ds:
+                items.append(row(
+                    d, "unclear", Decimal(0),
+                    "this turns on something outside the policy wording, which "
+                    "this tool cannot check", needs=NEEDS[category]))
+            continue
+        e = engine.get(category)
+        allowed = e["amount"] if e else Decimal(0)
+        if category == "non_payable":
+            allowed = max(allowed - already_consistent_np, Decimal(0))
+        total = sum((d.amount for d in ds), Decimal(0))
+        clause = e["clause_id"] if e else None
+        page = e["page"] if e else None
+        if total <= allowed + TOL:
+            for d in ds:
+                less = (f" The policy would allow Rs {pe.inr(allowed)} here; the "
+                        f"insurer deducted less." if allowed - total > TOL else "")
+                items.append(row(d, "consistent", d.amount,
+                                 (e["because"] if e else "") + less, clause, page))
+            continue
+        if category == "non_payable":
+            for d in ds:
+                items.append(row(
+                    d, "unclear", Decimal(0),
+                    f"the bill lines this tool matched to the IRDAI non-payable "
+                    f"list come to Rs {pe.inr(allowed)}, less than this "
+                    f"deduction, and the insurer did not name the items",
+                    needs=NEEDS["non_payable"]))
+            continue
+        # Over-deducted: the policy supports `allowed` of `total`.
+        left = allowed
+        for d in ds:
+            supported = min(d.amount, left)
+            left -= supported
+            if allowed <= TOL:
+                why = _why_nothing(category, spec, claim)
+            else:
+                why = (f"the policy supports Rs {pe.inr(allowed)} for this "
+                       f"({e['because']}); the insurer deducted Rs {pe.inr(total)}")
+            if d.amount - supported <= TOL:
+                items.append(row(d, "consistent", d.amount, e["because"], clause, page))
+            else:
+                items.append(row(d, "not_supported", supported, why, clause, page))
+
+    paid = settlement.paid
+    should = adj.payable_amount
+    g = gate(spec, claim, should)
+    owed = (should - paid) if paid is not None else None
+    not_supported = sum((Decimal(str(i["unsupported_amount"])) for i in items), Decimal(0))
+    unclear = sum((Decimal(str(i["amount"])) for i in items if i["verdict"] == "unclear"),
+                  Decimal(0))
+    return {
+        "items": items,
+        "counts": {v: sum(1 for i in items if i["verdict"] == v)
+                   for v in ("consistent", "not_supported", "unclear")},
+        "insurer_paid": float(paid) if paid is not None else None,
+        "policy_should_pay": float(should),
+        "amount_you_may_be_owed": float(max(owed, Decimal(0))) if owed is not None else None,
+        "owed_range": ({"low": float(max(g.p_lo - paid, Decimal(0))),
+                        "high": float(max(g.p_hi - paid, Decimal(0)))}
+                       if paid is not None and g.p_lo is not None and g.p_hi is not None
+                       else None),
+        "insurer_paid_more_than_policy": bool(owed is not None and owed < -TOL),
+        "not_supported_total": float(not_supported),
+        "unclear_total": float(unclear),
+        "letter_reconciliation": settlement.reconciliation(),
+        "explanation": (
+            "The amount you may be owed is what the policy should pay on your "
+            "confirmed bill, less what the insurer paid. The 'not supported' "
+            "rows are compared deduction by deduction and need not add up to "
+            "it; 'unclear' rows are neither conceded nor claimed until the "
+            "document named is seen."),
+    }
+
+
+def _repudiation(spec: PolicySpec, adj: Adjudication, settlement: Settlement) -> dict | None:
+    """An insurer's outright rejection, set beside the engine's own view."""
+    if not settlement.repudiated:
+        return None
+    text = settlement.repudiation_text
+    if adj.repudiation_grounds:
+        return {"verdict": "consistent", "insurer_said": text,
+                "why": "The policy as parsed also does not pay this claim: "
+                       + "; ".join(adj.repudiation_grounds), "needs_document": None}
+    low = text.lower()
+    if re.search(r"non[\s\-]?disclos|misrepresent|suppress|conceal|not\s+disclosed", low):
+        return {"verdict": "unclear", "insurer_said": text,
+                "why": "Non-disclosure turns on what the proposal form asked and "
+                       "what was answered, which this tool has not seen.",
+                "needs_document": "your proposal form, and the record the insurer "
+                                  "says shows the condition existed before"}
+    if re.search(r"waiting\s+period|pre[\s\-]?existing|\bped\b|excl\s?0?[123]\b|"
+                 r"30\s+days|specified\s+disease", low):
+        return {"verdict": "not_supported", "insurer_said": text,
+                "why": "On the dates and declarations you gave, no waiting period "
+                       "in the policy as parsed bars this claim. If a waiting "
+                       "period's list or length could not be read from the "
+                       "wording, a flag above says so: check that first.",
+                "needs_document": None}
+    return {"verdict": "unclear", "insurer_said": text,
+            "why": "The engine finds this claim payable, but cannot test the "
+                   "reason the insurer gave.",
+            "needs_document": NEEDS["other"]}
+
+
+# ------------------------------------------------------------------ entry
+
+
+def _should_pay(pp: PersonalPolicy, bill: Bill) -> tuple[pe._Resolved, ClaimInput, Adjudication, list[str]]:
+    r = _resolve(pp, bill)
+    claim, notes = build_claim(r, bill)
+    return r, claim, adjudicate(r.spec, claim), notes
+
+
+def audit(pp: PersonalPolicy, bill: Bill, settlement: Settlement | None = None) -> dict:
+    """The whole claim view: per line, claim level, flags, and the comparison."""
+    r, claim, adj, notes = _should_pay(pp, bill)
+    g = gate(r.spec, claim, adj.payable_amount)
+    rows, claim_level = line_view(r.spec, claim, adj)
+
+    assumptions = []
+    adm = _admission(bill)
+    for name, assumed, alternative, pp2, adm2 in pe._alternatives(pp, r, adm):
+        bill2 = replace(bill, member_age=adm2.member_age,
+                        for_declared_condition=adm2.for_declared_condition)
+        _, _, other, _ = _should_pay(pp2, bill2)
+        assumptions.append({
+            "field": name, "question": pe.QUESTIONS[name], "assumed": assumed,
+            "alternative": alternative, "alternative_is_illustration": True,
+            "policy_pays_assumed": float(adj.payable_amount),
+            "policy_pays_alternative": float(other.payable_amount),
+            "moves_by": float(other.payable_amount - adj.payable_amount)})
+
+    comparison = None
+    disputed: list[dict] = []
+    if settlement is not None:
+        if adj.repudiation_grounds or settlement.repudiated:
+            rep = _repudiation(r.spec, adj, settlement)
+            paid = settlement.paid or Decimal(0)
+            comparison = {
+                "items": [], "counts": {"consistent": 0, "not_supported": 0, "unclear": 0},
+                "insurer_paid": float(paid), "policy_should_pay": float(adj.payable_amount),
+                "amount_you_may_be_owed": float(max(adj.payable_amount - paid, Decimal(0))),
+                "owed_range": ({"low": float(max(g.p_lo - paid, Decimal(0))),
+                                "high": float(max(g.p_hi - paid, Decimal(0)))}
+                               if g.p_lo is not None and g.p_hi is not None else None),
+                "insurer_paid_more_than_policy": adj.payable_amount < paid - TOL,
+                "not_supported_total": 0.0, "unclear_total": 0.0,
+                "letter_reconciliation": settlement.reconciliation(),
+                "repudiation": rep,
+                "explanation": (
+                    "The policy as parsed does not pay this claim, so the "
+                    "insurer's deductions were not compared one by one."
+                    if adj.repudiation_grounds else
+                    "The insurer rejected the whole claim; the engine finds it "
+                    "payable. See the rejection row."),
+            }
+            if rep and rep["verdict"] == "not_supported":
+                disputed.append({"label": "Rejection of the whole claim",
+                                 "amount": float(adj.payable_amount),
+                                 "clause_id": None, "because": rep["why"],
+                                 "classification": "not_supported"})
+        else:
+            comparison = compare(r.spec, claim, adj, settlement)
+            comparison["repudiation"] = None
+            disputed = [{"label": i["description"], "amount": i["unsupported_amount"],
+                         "clause_id": i["clause_id"], "because": i["why"],
+                         "classification": "not_supported"}
+                        for i in comparison["items"] if i["verdict"] == "not_supported"]
+
+    return {
+        "policy": {"insurer": r.spec.insurer, "product_name": r.spec.product_name,
+                   "uin": r.spec.uin, "doc_id": r.spec.doc_id},
+        "bill": {"gross": float(adj.gross_amount), "lines": rows,
+                 "room_rate_per_day": (float(claim.room_rate_charged)
+                                       if claim.room_rate_charged is not None else None),
+                 "room_days": claim.room_days_charged,
+                 "eligible_room_per_day": (float(pe._eligible_rate(r.spec))
+                                           if pe._eligible_rate(r.spec) else None)},
+        "claim_level": claim_level,
+        "policy_should_pay": float(adj.payable_amount),
+        "you_bear": float(adj.gross_amount - adj.payable_amount),
+        "outcome": adj.outcome.value,
+        "repudiated": bool(adj.repudiation_grounds),
+        "grounds": list(adj.repudiation_grounds),
+        "gate": {"flagged": g.flagged, "violations": list(g.violations),
+                 "p_lo": float(g.p_lo) if g.p_lo is not None else None,
+                 "p_hi": float(g.p_hi) if g.p_hi is not None else None,
+                 "relative_width": g.relative_width},
+        "flags": pe._flags(pp, r, adm),
+        "notes": notes + list(adj.warnings),
+        "fields": pp.field_table(),
+        "assumptions": assumptions,
+        "still_to_ask": [{"field": n, "question": pe.QUESTIONS[n]} for n in r.assumed],
+        "comparison": comparison,
+        "disputed_items": disputed,
+        "offer_appeal": bool(disputed),
+        "disclaimer": (
+            "This applies your policy's clauses, as parsed, to the bill you "
+            "confirmed. It is a basis for a question to your insurer, not a "
+            "finding that the insurer is wrong."),
+    }
