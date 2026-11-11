@@ -1,0 +1,217 @@
+{
+  "test": {
+    "examples": 794,
+    "awards": 229,
+    "books": [
+      "gic__mediclaim__mediclaim-book13.pdf",
+      "gic__mediclaim__mediclaim-book15.pdf",
+      "gic__mediclaim__mediclaim-book5.pdf",
+      "gic__mediclaim__mediclaim-book6.pdf",
+      "gic__mediclaim__mediclaim-book9.pdf"
+    ]
+  },
+  "arms": {
+    "bert-base": {
+      "kind": "fine-tuned",
+      "runs": 5,
+      "macro_f1": 0.6991,
+      "ci": [
+        0.664,
+        0.7324
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.5152,
+        "CONTRADICTED": 0.6569,
+        "NOT_MENTIONED": 0.9251
+      },
+      "per_run": [
+        0.6806,
+        0.6666,
+        0.7384,
+        0.7224,
+        0.6874
+      ],
+      "seed_sd": 0.0301,
+      "item_sd": 0.0174,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.6585,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.5644,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.6353,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.713,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.6568
+      },
+      "v2_macro_f1": 0.8144
+    },
+    "InLegalBERT+CNLI": {
+      "kind": "fine-tuned",
+      "runs": 5,
+      "macro_f1": 0.6852,
+      "ci": [
+        0.6528,
+        0.7152
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.4778,
+        "CONTRADICTED": 0.6345,
+        "NOT_MENTIONED": 0.9432
+      },
+      "per_run": [
+        0.7086,
+        0.7116,
+        0.6639,
+        0.6309,
+        0.7108
+      ],
+      "seed_sd": 0.0364,
+      "item_sd": 0.0159,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.6141,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.591,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.5173,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.6964,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.7584
+      },
+      "v2_macro_f1": 0.8372
+    },
+    "InLegalBERT": {
+      "kind": "fine-tuned",
+      "runs": 5,
+      "macro_f1": 0.6962,
+      "ci": [
+        0.6623,
+        0.7287
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.5259,
+        "CONTRADICTED": 0.6253,
+        "NOT_MENTIONED": 0.9375
+      },
+      "per_run": [
+        0.6978,
+        0.6718,
+        0.7111,
+        0.6776,
+        0.7228
+      ],
+      "seed_sd": 0.0217,
+      "item_sd": 0.017,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.6504,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.5789,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.4912,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.6948,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.7318
+      },
+      "v2_macro_f1": 0.8363
+    },
+    "legal-bert": {
+      "kind": "fine-tuned",
+      "runs": 5,
+      "macro_f1": 0.6952,
+      "ci": [
+        0.66,
+        0.7275
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.4933,
+        "CONTRADICTED": 0.6457,
+        "NOT_MENTIONED": 0.9466
+      },
+      "per_run": [
+        0.7017,
+        0.7121,
+        0.7345,
+        0.6014,
+        0.7263
+      ],
+      "seed_sd": 0.0539,
+      "item_sd": 0.017,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.6489,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.6071,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.5792,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.6741,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.7131
+      },
+      "v2_macro_f1": 0.8308
+    },
+    "ModernBERT-large": {
+      "kind": "fine-tuned",
+      "runs": 5,
+      "macro_f1": 0.7266,
+      "ci": [
+        0.6901,
+        0.7611
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.6059,
+        "CONTRADICTED": 0.6367,
+        "NOT_MENTIONED": 0.9371
+      },
+      "per_run": [
+        0.7244,
+        0.7007,
+        0.7417,
+        0.7346,
+        0.7314
+      ],
+      "seed_sd": 0.0157,
+      "item_sd": 0.018,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.6669,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.5838,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.5043,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.7874,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.6834
+      },
+      "v2_macro_f1": 0.8361
+    }
+  },
+  "comparisons": [
+    {
+      "a": "InLegalBERT+CNLI",
+      "b": "InLegalBERT",
+      "diff": -0.011,
+      "ci": [
+        -0.029,
+        0.0074
+      ],
+      "p_boot": 0.2384,
+      "p_bh": 0.2384,
+      "significant_bh": false,
+      "family_size": 1
+    }
+  ],
+  "best_prompted": null,
+  "method": "seed-mean macro-F1; award-clustered percentile bootstrap, 10,000 resamples, seed 20261111; seeds averaged within each resample; unparsed answers wrong",
+  "_provenance": {
+    "script": "scripts\\analyse_a3_v3.py",
+    "argv": [],
+    "git": {
+      "commit": "c84724de613e",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T19:33:11+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment_v3\\test.jsonl": {
+        "exists": true,
+        "bytes": 2397757,
+        "sha256": "c0012f1f33a19dc4"
+      }
+    }
+  }
+}
