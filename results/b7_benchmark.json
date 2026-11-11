@@ -1,0 +1,51 @@
+{
+  "n": 200,
+  "drawn": 258,
+  "sha256": "be2ee13d902e2fbffd1ad3a92a3fd19a25320665add1a6f58874c6ad61295aa0",
+  "clean_letters": 113,
+  "injections": {
+    "payable_marked_non_payable": 34,
+    "arithmetic": 32,
+    "consumables_excluded": 25,
+    "proportionate_scope": 3,
+    "copay_on_gross": 9
+  },
+  "layouts": {
+    "table": 68,
+    "leaders": 70,
+    "grouped": 62
+  },
+  "fonts": {
+    "courier": 53,
+    "calibri": 56,
+    "times": 55,
+    "arial": 36
+  },
+  "images": 600,
+  "images_dir": "data\\processed\\b7\\images",
+  "synthetic": true,
+  "_provenance": {
+    "script": "scripts\\build_b7_benchmark.py",
+    "argv": [],
+    "git": {
+      "commit": "3b15a9f46b53",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": 20261120,
+    "utc": "2026-11-11T19:39:43+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
