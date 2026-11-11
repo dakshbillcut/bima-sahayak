@@ -10,6 +10,10 @@ disputable for a careful reader, independent of any model:
 * ``accident_carve_out``: the engine lifts the initial and specified-disease
   waits for accidents (IRDAI practice), but the policy text given to models
   does not state that carve-out.
+* ``payable_irdai_item`` (reported by Track A, A4): the bill generator charges
+  some items as payable whose names are on the IRDAI non-payable list (e.g.
+  "Oxygen mask adult"); a careful reader may deduct them. Raised when removing
+  every such line would change the engine's answer.
 
 Each flag is decided mechanically from the case, for **every** case in a set
 (not only those a model got wrong): a flag is raised only when the rule in
@@ -26,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from bima.engine.claims import adjudicate  # noqa: E402
+from bima.reference.non_payable import match  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.schemas.claim import ClaimInput  # noqa: E402
 from bima.schemas.policy_spec import PolicySpec  # noqa: E402
@@ -44,6 +49,12 @@ def flags(case: dict) -> list[str]:
         alt_claim = claim.model_copy(update={"diagnosis": claim.diagnosis + " (calculus)"})
         if adjudicate(spec, alt_claim).payable_amount != base:
             out.append("calculus")
+    risky = [ln for ln in claim.lines if not ln.is_non_payable and match(ln.description)]
+    if risky:
+        alt_lines = [ln.model_copy(update={"is_non_payable": True}) if ln in risky else ln
+                     for ln in claim.lines]
+        if adjudicate(spec, claim.model_copy(update={"lines": alt_lines})).payable_amount != base:
+            out.append("payable_irdai_item")
     if claim.is_accident:
         alt = adjudicate(spec, claim.model_copy(update={"is_accident": False})).payable_amount
         if alt != base:
@@ -59,7 +70,7 @@ def main() -> None:
         flagged = {c["claim_id"]: f for c in cases if (f := flags(c))}
         res[name] = {"n": len(cases), "flagged": len(flagged),
                      "by_flag": {k: sum(k in v for v in flagged.values())
-                                 for k in ("calculus", "accident_carve_out")},
+                                 for k in ("calculus", "accident_carve_out", "payable_irdai_item")},
                      "by_stratum": {s: sum(1 for c in cases if c["claim_id"] in flagged
                                            and c["stratum"] == s)
                                     for s in ("easy", "medium", "hard")},

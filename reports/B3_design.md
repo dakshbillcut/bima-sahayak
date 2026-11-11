@@ -144,3 +144,13 @@ ones), whether either defect changes the engine's answer. Flagged: dev 2/60,
 * every B3 number twice: on all cases (pre-registered), and excluding flagged cases (post hoc);
 * the sets stay frozen;
 * a generator fix (renal-only wording, and the accident carve-out stated in the policy text) goes into any future set, not this one.
+
+*Addendum (11 Nov, later, post hoc).* Track A (A4) reported that the bill
+generator charges "Oxygen mask adult" as payable although "Oxygen mask" is
+on the IRDAI non-payable list. Flag `payable_irdai_item` is added to the
+audit (test 65/300 claims). It is **not** used for exclusion: on those 65
+claims, **0** of 780 model answers in `main` equal the payable with the mask
+removed. Models follow the bill's explicit NON-PAYABLE markers, so the
+defect does not move B3 scores. It does make the bills less realistic, and
+it matters for A4, which judges non-payables itself; the generator fix
+belongs with the other two.
