@@ -39,6 +39,8 @@ PRICES: dict[str, tuple[float, float]] = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-fable-5-1": (10.00, 50.00),
     "claude-fable-5-2": (8.00, 40.00),
+    "claude-sonnet-4-6": (3.00, 15.00),
+    "claude-opus-4-5": (5.00, 25.00),
 }
 BATCH_DISCOUNT = 0.5
 
@@ -64,7 +66,17 @@ SETTINGS: dict[str, ModelSettings] = {
     "claude-sonnet-5-5": ModelSettings(temperature=None, max_tokens=16000),
     "claude-opus-5-5": ModelSettings(temperature=None, max_tokens=16000),
     "claude-fable-5-1": ModelSettings(temperature=None, max_tokens=16000),
+    "claude-fable-5-2": ModelSettings(temperature=None, max_tokens=16000),
+    # 4-generation models run as Haiku 4.5 does: temperature 0, no thinking
+    # (omitting `thinking` means none on these). Recorded per cell in B3.
+    "claude-sonnet-4-6": ModelSettings(temperature=0.0, max_tokens=8000),
+    "claude-opus-4-5": ModelSettings(temperature=0.0, max_tokens=8000),
 }
+
+#: Models that accept `output_config.effort` (Haiku 4.5 errors on it).
+EFFORT_MODELS = frozenset({"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5",
+                           "claude-fable-5-1", "claude-fable-5-2", "claude-sonnet-4-6",
+                           "claude-opus-4-5"})
 
 
 def _key() -> str:
@@ -90,7 +102,8 @@ def cost_of(model: str, usage: dict, *, batch: bool = False) -> float:
 
 
 def params_for(model: str, prompt: str, system: str | None,
-               max_tokens: int | None = None) -> dict:
+               max_tokens: int | None = None, effort: str | None = None) -> dict:
+    """Request body. ``effort=None`` sends no effort (the model's default)."""
     s = SETTINGS[model]
     body = {"model": model, "max_tokens": max_tokens or s.max_tokens,
             "messages": [{"role": "user", "content": prompt}]}
@@ -98,6 +111,10 @@ def params_for(model: str, prompt: str, system: str | None,
         body["system"] = system
     if s.temperature is not None:
         body["temperature"] = s.temperature
+    if effort is not None:
+        if model not in EFFORT_MODELS:
+            raise ValueError(f"{model} does not accept an effort setting")
+        body["output_config"] = {"effort": effort}
     return body
 
 

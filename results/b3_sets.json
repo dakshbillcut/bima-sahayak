@@ -1,0 +1,131 @@
+{
+  "sets": {
+    "test": {
+      "seed": 20261111,
+      "n": 300,
+      "pool_drawn": 848,
+      "quota": {
+        "easy": 100,
+        "medium": 100,
+        "hard": 100
+      },
+      "sha256": "9208db34f26c436e99992dfe49cc1a52c1f47cd8a817fedc1303c6bea77e66a4",
+      "strata": {
+        "easy": 100,
+        "medium": 100,
+        "hard": 100
+      },
+      "interacting_rules": {
+        "0": 56,
+        "1": 44,
+        "2": 100,
+        "3": 85,
+        "4": 13,
+        "5": 2
+      },
+      "repudiated": 25,
+      "stages": {
+        "repudiated": 25,
+        "non_payable_items": 275,
+        "deductible": 138,
+        "co_pay": 126,
+        "policy_exclusion": 78,
+        "room_rent_proportionate": 84,
+        "room_rent_cap": 146,
+        "sub_limit": 53,
+        "sum_insured_cap": 20
+      },
+      "icu_claims": 77
+    },
+    "dev": {
+      "seed": 20261112,
+      "n": 60,
+      "pool_drawn": 172,
+      "quota": {
+        "easy": 20,
+        "medium": 20,
+        "hard": 20
+      },
+      "sha256": "b4b7100cfa3404f11b6654c48ac18b3a35208e3a48c8e91d966a8b840b44270e",
+      "strata": {
+        "easy": 20,
+        "medium": 20,
+        "hard": 20
+      },
+      "interacting_rules": {
+        "0": 9,
+        "1": 11,
+        "2": 20,
+        "3": 18,
+        "4": 2
+      },
+      "repudiated": 5,
+      "stages": {
+        "co_pay": 32,
+        "non_payable_items": 55,
+        "room_rent_proportionate": 16,
+        "room_rent_cap": 25,
+        "repudiated": 5,
+        "policy_exclusion": 17,
+        "sub_limit": 8,
+        "deductible": 26,
+        "sum_insured_cap": 5
+      },
+      "icu_claims": 15
+    },
+    "hard": {
+      "seed": 20261113,
+      "n": 100,
+      "pool_drawn": 6483,
+      "quota": {
+        "stress": 100
+      },
+      "sha256": "837da3cecf665fbc2bded288ad1e7fc0c37ba0ba4d8e4b186b0714f01d995b0a",
+      "strata": {
+        "hard": 100
+      },
+      "interacting_rules": {
+        "4": 92,
+        "5": 8
+      },
+      "repudiated": 0,
+      "stages": {
+        "co_pay": 86,
+        "non_payable_items": 100,
+        "deductible": 88,
+        "sub_limit": 49,
+        "policy_exclusion": 76,
+        "room_rent_cap": 88,
+        "room_rent_proportionate": 52,
+        "sum_insured_cap": 21
+      },
+      "icu_claims": 31
+    }
+  },
+  "design": "reports/B3_design.md",
+  "frozen": "written before any model saw any set",
+  "_provenance": {
+    "script": "scripts\\build_b3_sets.py",
+    "argv": [],
+    "git": {
+      "commit": "38143b075fe9",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T13:00:02+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

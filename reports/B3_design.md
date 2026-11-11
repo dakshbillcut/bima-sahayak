@@ -1,0 +1,102 @@
+# B3: fresh claim sets and the model-ladder re-run. Design, fixed before any call
+
+Track B, 11 November 2026. Owner decision N5. Protocol: November plan §2.0.
+
+## Why new claims
+
+Every LLM settlement experiment so far ran on claims from the October
+generator. That generator gives every claim the same policy, so the engine's
+stages fire in one pattern: non-payable removal + co-pay, plus room cap +
+proportionate deduction on about 36% of claims. It has no ICU, no sub-limit,
+no deductible and no exclusion (B1 answers, Q2). The 22 Oct holdout put
+Sonnet 5.5 and Opus 5.5 at 98–100% on those claims. The open question is
+whether that survives policies whose rules interact.
+
+## Generator (`src/bima/synth/cases.py`; tests `tests/test_synth_cases.py`)
+
+**Bills:** from the unchanged October bill generator (`generate_bill`).
+
+**Varied per case:**
+* sum insured, ₹3 lakh to ₹25 lakh; cumulative bonus 0/10/25/50%;
+* deductible 0 / ₹25k / ₹50k / ₹1 lakh;
+* co-pay 0/10/20%, always or above age 60;
+* room cap 1% or 2% of SI, ₹3k–7.5k, or none; ICU cap 2% of SI, ₹8k–15k, or none;
+* proportionate deduction and its exempt heads (4 variants);
+* up to 8 diagnosis-keyed sub-limits; waiting periods (initial, PED 24/36/48 months, specified diseases, maternity);
+* listed exclusions (Excl04, 09, 12, 14, 18).
+
+**Claim facts added:**
+* **ICU-only stays.** Mixed ward + ICU stays are excluded on purpose, because the engine applies one limit to a whole stay (A0.3, a known limitation), so their answer key is open.
+* Dietary-supplement lines (Excl14), ambulance lines, prior utilisation of the sum insured, and asserted investigation-only admissions (Excl04).
+
+**Tags:** every case carries the stages the engine actually applied, its count of interacting money rules, and its stratum.
+
+**Strata.** *Interacting rules* = distinct money rules that changed the payable amount after non-payable removal:
+* room (cap and proportionate deduction count as one);
+* sub-limit, sum-insured cap, deductible, co-pay, line-level policy exclusion.
+
+**easy** ≤ 1 rule (or repudiated), **medium** = 2, **hard** ≥ 3. The hard stress set is ≥ 4.
+
+**This is a stress distribution, not a realistic claim mix.** In a 2,000-case pool, 22% are repudiated, 30% carry a deductible and the median payable is 46% of gross. Results are reported per stratum, never as one pooled "accuracy on Indian claims".
+
+## Sets (`scripts/build_b3_sets.py` → `data/benchmarks/b3/`, hashes in `results/b3_sets.json`)
+
+| Set | Seed (pool) | n | Composition |
+|---|---|---|---|
+| dev | 20261112 | 60 | 20 easy, 20 medium, 20 hard; prompt and parser checks, cost pilot |
+| test | 20261111 | 300 | 100 easy (at most 25 repudiated), 100 medium, 100 hard |
+| hard stress | 20261113 | 100 | ≥ 4 interacting rules |
+
+Within each pool, cases are taken in generation order until each quota fills,
+which makes it deterministic. Fingerprints (sha256 of policy + claim) are
+unique across the three sets. Hashes are committed before any model sees any set.
+**dev is for tuning; test is touched once; hard is a stress set.**
+
+## Sample size (decided now)
+
+The headline question is per stratum: does a model reach 100% exact match?
+* With n = 100 and 100/100 right, the Wilson 95% lower bound is 0.963, so one error in 100 is visible.
+* Model v. model is a paired McNemar test on the same 100 claims. With 15% discordant pairs it detects a difference of about 10 points (power about 0.8).
+
+Smaller differences are reported as unresolved.
+
+## Runs on test (per the plan) and their cost
+
+**Plan:**
+* the three key models (claude-haiku-4-5, claude-sonnet-5-5, claude-opus-5-5) × 4 methods (direct, CoT, structured JSON, PAL) × **3 runs**;
+* four other models × 4 methods × 1 run;
+* **M2:** the newest 4 models, direct arm, default v. lowest effort;
+* **M3:** an effort sweep at 3 levels.
+
+**Cost check before any call.** The 22 Oct holdout's own ledger costs for 4 methods × 300 claims via Batches were Haiku 4.5 ≈ $2.65, Sonnet 5.5 ≈ $7.80 and Opus 5.5 ≈ $16.30 per run. The three key models at 3 runs alone are therefore ≈ $80, over the $70 B3 cap before the other models, M2 and M3. These claims have longer bills and policies, so the true figure is higher.
+
+**So:** a cost pilot on 20 dev claims (all strata) measures tokens per call on the new prompts (about $2). Then the owner chooses among concrete options (Report 4). **Nothing on test runs before that answer.**
+
+## Metrics (per stratum)
+
+* exact match (±₹1); **pass^3** (right on all 3 runs);
+* catastrophic errors (more than 10% off the engine's payable);
+* mean absolute rupee error;
+* visible and hidden (thinking) tokens; cost.
+
+Record per cell whether temperature was pinned, and the effort actually used. Paired McNemar between models with Benjamini-Hochberg within the family; Wilson intervals. Every per-claim row is saved as it is produced (`runs/b3/`).
+
+**Plain statement required:** whether the newest models still reach 100% on the hard stratum and the stress set.
+
+## Prompts
+
+`bima.models.deduction_a1` prompts and its unchanged SYSTEM prompt (the deduction order; kept identical for comparability with the 22 Oct holdout), with `describe_policy` / `describe_claim`
+extended to state every term the engine uses (sub-limits, bonus,
+exclusions, ICU days, prior utilisation, co-pay age condition). The new lines
+are written **only when the field is present**, so prompts for the October
+claims are byte-identical (tested).
+
+## Engine validation kit (B3 step 6)
+
+Forty test claims, stratified (14 easy, 13 medium, 13 hard; seed 20261114
+for the choice), go to `tools/handcalc/`:
+* one printable sheet per claim (policy terms, bill, blank working area), **without** the engine's answer;
+* a results form;
+* instructions with a time estimate.
+
+Two people fill them in independently. Agreement with the engine is reported and every disagreement adjudicated.

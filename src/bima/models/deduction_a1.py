@@ -59,8 +59,17 @@ def describe_policy(spec: PolicySpec) -> str:
     if spec.co_pay and not spec.co_pay.is_missing:
         cp = spec.co_pay.value
         lines.append(f"Co-payment: {cp.percent}% ({cp.applies_when})")
+        if cp.applies_when.startswith("age_above") and cp.age_threshold is not None:
+            lines.append(f"Co-payment applies only if the insured is older than "
+                         f"{cp.age_threshold}")
     else:
         lines.append("Co-payment: not stated")
+    # Lines below are written only when the field is present, so prompts for
+    # claims that never had these terms are unchanged (tests/test_describe_b3.py).
+    bonus = spec.cumulative_bonus_pct
+    if bonus is not None and not bonus.is_missing and bonus.value:
+        lines.append(f"Cumulative bonus: {bonus.value}% of the sum insured, added to the "
+                     f"sum insured available this year")
 
     room = spec.room_rent
     for label, field_ in (("Room rent limit", room.normal_room),
@@ -90,10 +99,23 @@ def describe_policy(spec: PolicySpec) -> str:
     else:
         lines.append("Proportionate deduction: does not apply")
 
+    for sub in spec.sub_limits.value:
+        lim = sub.limit
+        cap = (f"{lim.percent}% of sum insured" if lim.basis.value == "pct_sum_insured"
+               else f"Rs {lim.amount:,.0f}" if lim.basis.value == "absolute" else "no limit")
+        lines.append(f"Sub-limit for {sub.name}: {cap} per hospitalisation, on the amount "
+                     f"admissible after room-rent and proportionate deductions (applies when "
+                     f"the diagnosis mentions '{sub.name}')")
+
     waits = spec.waiting_periods.value
     if waits:
         lines.append("Waiting periods: " + "; ".join(
-            f"{w.kind} {w.months} months" for w in waits))
+            f"{w.kind} {w.months} months"
+            + (f" ({', '.join(w.applies_to)})" if w.applies_to else "") for w in waits))
+    excl = spec.exclusions.value if spec.exclusions is not None else []
+    if excl:
+        lines.append("Exclusions listed in the policy: " + "; ".join(
+            f"{e.code} {e.title}" if e.code else e.title for e in excl))
     return "\n".join(lines)
 
 
@@ -110,6 +132,13 @@ def describe_claim(claim: ClaimInput) -> str:
         f"Insured age {claim.insured_age}, "
         f"pre-existing condition: {claim.is_pre_existing}, "
         f"accident: {claim.is_accident}",
+        (f"ICU days: {claim.icu_days} (the whole stay was in ICU; the ICU limit applies)"
+         if claim.icu_days else ""),
+        (f"Sum insured already used this policy year: Rs {claim.sum_insured_already_used:,.0f}"
+         if claim.sum_insured_already_used else ""),
+        ("Established facts of the case: the admission falls under "
+         + ", ".join(claim.asserted_exclusions) + " (stated in the insurer's letter)"
+         if claim.asserted_exclusions else ""),
         "",
         "ITEMISED BILL",
         f"{'description':<44}{'head':<14}{'amount':>12}",
