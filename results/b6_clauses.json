@@ -1,0 +1,982 @@
+{
+  "documents": 133,
+  "clauses": 14730,
+  "by_doc_type": {
+    "cis": 1904,
+    "wording": 12826
+  },
+  "by_insurer": {
+    "star_health": 1497,
+    "care_health": 3729,
+    "niva_bupa": 5353,
+    "aditya_birla_health": 2984,
+    "oriental": 964,
+    "manipal_cigna": 203
+  },
+  "with_heading_share": 0.9345,
+  "chars": {
+    "median": 759.0,
+    "p90": 1470,
+    "max": 1500
+  },
+  "distinct_texts": 11482,
+  "output": "data\\processed\\clauses\\health_clauses.jsonl",
+  "sha256": "a313b6043c48271d4ede0dccc59706d6581059058dd39e785ef965e8416e0868",
+  "per_doc": [
+    {
+      "file": "CIS_Accident_Trauma_Care_Insurance_Policy_Individual_V_2_73034edd95.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 10,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Arogya_Sanjeevani_Insurance_Policy_V_2_54bfcb3b5e.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 25,
+      "with_heading": 19
+    },
+    {
+      "file": "CIS_Diabetes_Safe_Insurance_Policy_V_2_78af1f2302.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 60,
+      "with_heading": 57
+    },
+    {
+      "file": "CIS_Family_Health_Optima_Insurance_Plan_V_2_b5d9cdf635.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 24,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_FHO_Accident_Care_Policy_V_2_e899275903.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 33,
+      "with_heading": 28
+    },
+    {
+      "file": "CIS_Medi_Classic_Insurance_Policy_Individual_V_2_c82b6ef8f2.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 31,
+      "with_heading": 18
+    },
+    {
+      "file": "CIS_Senior_Citizens_Red_Carpet_Policy_V_4_4e26e34b21.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 36,
+      "with_heading": 34
+    },
+    {
+      "file": "CIS_Smart_Health_Pro_V_2_fe6b42155e.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 50,
+      "with_heading": 47
+    },
+    {
+      "file": "CIS_Special_Care_Gold_V_2_2abd0e38d3.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 19,
+      "with_heading": 11
+    },
+    {
+      "file": "CIS_Star_Cancer_Care_Platinum_Insurance_Policy_V_2_79b9a7908b.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 23,
+      "with_heading": 15
+    },
+    {
+      "file": "CIS_Star_Cardiac_Care_Insurance_Policy_Platinum_V_2_29da54730c.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 25,
+      "with_heading": 22
+    },
+    {
+      "file": "CIS_Star_Cardiac_Care_Insurance_Policy_V_2_48bed2a044.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 27,
+      "with_heading": 26
+    },
+    {
+      "file": "CIS_Star_Comprehensive_Insurance_Policy_V_2_69c15a9ee1.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 34,
+      "with_heading": 18
+    },
+    {
+      "file": "CIS_Star_Extra_Protect_Add_on_Cover_V_2_2f6e6f32eb.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 8,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Star_Flexi_V_1_14_05_25_c166912509.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 16,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Star_Health_Assure_Insurance_Policy_V_2_380ce4ce6b.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 69,
+      "with_heading": 67
+    },
+    {
+      "file": "CIS_Star_Health_Gain_Insurance_Policy_V_2_02d304d58a.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 24,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Star_Health_Premier_Insurance_Policy_V_2_f232a015a9.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 39,
+      "with_heading": 36
+    },
+    {
+      "file": "CIS_Star_Micro_Rural_And_Farmers_Care_V_2_723fa1ad09.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 21,
+      "with_heading": 12
+    },
+    {
+      "file": "CIS_Star_Out_Patient_Care_Insurance_Policy_V_2_cfc400abc5.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 13,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Star_Special_Care_Platinum_82f19f7717.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 27,
+      "with_heading": 25
+    },
+    {
+      "file": "CIS_Star_Special_Care_V_2_11862b3275.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 21,
+      "with_heading": 17
+    },
+    {
+      "file": "CIS_Star_Super_Surplus_Floater_V_2_ffe04a3d40.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 29,
+      "with_heading": 26
+    },
+    {
+      "file": "CIS_Star_Women_Care_Insurance_Policy_V_2_c191b434ab.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 30,
+      "with_heading": 23
+    },
+    {
+      "file": "CIS_Super_Star_V_2_89eb6ddab6.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 27,
+      "with_heading": 23
+    },
+    {
+      "file": "CIS_Super_Surplus_Insurance_Policy_V_2_16afae80fa.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 25,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Young_Star_Extra_Protect_Add_on_Cover_V2_63c3be2fa7.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 6,
+      "with_heading": 0
+    },
+    {
+      "file": "CIS_Young_Star_Insurance_Policy_V_2_090b7cbb41.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 53,
+      "with_heading": 51
+    },
+    {
+      "file": "Classic_Group_CIS_01355e0ec9.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 31,
+      "with_heading": 24
+    },
+    {
+      "file": "cms__public__uploads__download_center__arogya_sanjeevani_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 10,
+      "with_heading": 0
+    },
+    {
+      "file": "cms__public__uploads__download_center__care---customer-information-sheet.pdf.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 71,
+      "with_heading": 70
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-advanced---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 38,
+      "with_heading": 37
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-advantage---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 49,
+      "with_heading": 47
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-heart---policy-terms-and-conditions-(effective-from-03-september-2025).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 175,
+      "with_heading": 172
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-opd--customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 28,
+      "with_heading": 25
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-plus----policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 131,
+      "with_heading": 85
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-plus---cis.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 24,
+      "with_heading": 23
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-saksham--cis-(1).pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 19,
+      "with_heading": 18
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-supreme---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 54,
+      "with_heading": 53
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-supreme---policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 177,
+      "with_heading": 171
+    },
+    {
+      "file": "cms__public__uploads__download_center__care_classic_cis.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 35,
+      "with_heading": 34
+    },
+    {
+      "file": "cms__public__uploads__download_center__care_freedom_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 24,
+      "with_heading": 21
+    },
+    {
+      "file": "cms__public__uploads__download_center__care_heart_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 32,
+      "with_heading": 31
+    },
+    {
+      "file": "cms__public__uploads__download_center__domestic-staff-insurance-add-on-cis.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 20,
+      "with_heading": 19
+    },
+    {
+      "file": "cms__public__uploads__download_center__en-ultimate-care---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 19,
+      "with_heading": 0
+    },
+    {
+      "file": "cms__public__uploads__download_center__en-ultimate-care---policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 230,
+      "with_heading": 228
+    },
+    {
+      "file": "cms__public__uploads__download_center__enhance_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 16,
+      "with_heading": 15
+    },
+    {
+      "file": "cms__public__uploads__download_center__extra-care----policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 66,
+      "with_heading": 63
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 162,
+      "with_heading": 157
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care-360\u02da---policy-terms-and-conditions-(effective-from-30-january-2026-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 290,
+      "with_heading": 257
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-global-care---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 251,
+      "with_heading": 246
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-secure---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 88,
+      "with_heading": 86
+    },
+    {
+      "file": "cms__public__uploads__download_center__joy_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 20,
+      "with_heading": 19
+    },
+    {
+      "file": "cms__public__uploads__download_center__protect-plus---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 48,
+      "with_heading": 47
+    },
+    {
+      "file": "cms__public__uploads__download_center__secure---policy-terms-and-conditions-(effective-from-05-march-2025).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 157,
+      "with_heading": 154
+    },
+    {
+      "file": "cms__public__uploads__download_center__senior-health-advantage---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 115,
+      "with_heading": 102
+    },
+    {
+      "file": "cms__public__uploads__download_center__senior-health-advantage---policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 116,
+      "with_heading": 103
+    },
+    {
+      "file": "cms__public__uploads__download_center__senior-health-advantage--cis.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 44,
+      "with_heading": 43
+    },
+    {
+      "file": "cms__public__uploads__download_center__student-explore-health-unlimited---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 28,
+      "with_heading": 18
+    },
+    {
+      "file": "cms__public__uploads__download_center__student-explore-health-unlimited---policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 164,
+      "with_heading": 139
+    },
+    {
+      "file": "cms__public__uploads__download_center__super-mediclaim---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 138,
+      "with_heading": 31
+    },
+    {
+      "file": "cms__public__uploads__download_center__super_mediclaim_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 61,
+      "with_heading": 60
+    },
+    {
+      "file": "cms__public__uploads__download_center__supreme-enhance---policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 208,
+      "with_heading": 203
+    },
+    {
+      "file": "cms__public__uploads__download_center__supreme_enhance_customer_information_sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 26,
+      "with_heading": 25
+    },
+    {
+      "file": "cms__public__uploads__download_center__surrogacy-and-oocyte-care-cis.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 28,
+      "with_heading": 27
+    },
+    {
+      "file": "cms__public__uploads__download_center__ultimate-care---customer-information-sheet.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 22,
+      "with_heading": 0
+    },
+    {
+      "file": "cms__public__uploads__download_center__ultimate-joy---cis.pdf",
+      "insurer": "care_health",
+      "doc_type": "cis",
+      "clauses": 17,
+      "with_heading": 0
+    },
+    {
+      "file": "cms__public__uploads__download_center__ultimate-joy---policy-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 241,
+      "with_heading": 239
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__health-premia__Health Premia Policy Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 324,
+      "with_heading": 321
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__Heart-Beat__Heartbeat-Policy-Wordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 289,
+      "with_heading": 286
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__Heart-Beat__policy wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 199,
+      "with_heading": 189
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__reassure__ReAssure Policy Wordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 180,
+      "with_heading": 177
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__senior-first__Senior First - Policy Document_v9.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 83,
+      "with_heading": 82
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__aspire__Aspire_Policy Wordings_with logo.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 171,
+      "with_heading": 171
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__corona-kavach__CoronaKavach-PolicyWordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 85,
+      "with_heading": 83
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__GoActive__goactive-policy-document.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 150,
+      "with_heading": 150
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-companion-policy-wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 80,
+      "with_heading": 80
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Health-Companion__health-companion-policy-wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 80,
+      "with_heading": 80
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-premia__Health Premia Policy Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 284,
+      "with_heading": 282
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-premia__Health premia_Policy wordings_May 22_v3.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 308,
+      "with_heading": 306
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-premia__NB Health Premia Policy Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 328,
+      "with_heading": 328
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Health-Recharge__Health Recharge_Policy Wordings_.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 116,
+      "with_heading": 94
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Heart-Beat__Heartbeat - Policy Document.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 269,
+      "with_heading": 265
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Heart-Beat__Heartbeat_Policy Wordings_May 22_v2.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 269,
+      "with_heading": 265
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Heart-Beat__policy wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 283,
+      "with_heading": 283
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__reassure-2-0__ReAssure - Policy Document.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 201,
+      "with_heading": 199
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__reassure-2-0__ReAssure 2.0 - _Policy_Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 107,
+      "with_heading": 106
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__reassure-2-0__ReAssure 2.0 - Policy Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 111,
+      "with_heading": 110
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__reassure__NB ReAssure Policy Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 206,
+      "with_heading": 206
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__senior-first__Senior First - Policy Document_v9.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 60,
+      "with_heading": 59
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__senior-first__Senior First_Policy_Wordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 62,
+      "with_heading": 52
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__standard-pa__Saral Suraksha Bima, MBHI _ Policy wording_v4.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 84,
+      "with_heading": 83
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__updated-policy-wording__health-companion-policy-wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 80,
+      "with_heading": 80
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__updated-policy-wording__NB-goactive-policy-document.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 150,
+      "with_heading": 150
+    },
+    {
+      "file": "Gorup_top_up_CIS_21_10_2024_6fe143bce5.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 21,
+      "with_heading": 7
+    },
+    {
+      "file": "Group_Arogya_Sanjeevani_CIS_e751e0905d.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 23,
+      "with_heading": 22
+    },
+    {
+      "file": "Group_Domestic_Travel_Insurance_CIS_66997071da.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 25,
+      "with_heading": 23
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__MAX__product-information__customer-information-sheet.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "cis",
+      "clauses": 29,
+      "with_heading": 28
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__MAX__product-information__policy-document.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 358,
+      "with_heading": 349
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__NXT__product-information__customer-information-sheet.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "cis",
+      "clauses": 32,
+      "with_heading": 31
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__NXT__product-information__policy-document.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 363,
+      "with_heading": 354
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__VIPplus__product-information__customer-information-sheet.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "cis",
+      "clauses": 57,
+      "with_heading": 56
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__VIPplus__product-information__policy-document.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 353,
+      "with_heading": 344
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__VYTL__product-information__customer-information-sheet.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "cis",
+      "clauses": 28,
+      "with_heading": 27
+    },
+    {
+      "file": "healthinsurance__assets__pdf__active-one__VYTL__product-information__policy-document.PDF",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 353,
+      "with_heading": 344
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Corona-kavach-policy-wording.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 69,
+      "with_heading": 68
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Group-Activ-Health-Policy-wordings.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 113,
+      "with_heading": 106
+    },
+    {
+      "file": "healthinsurance__assets__pdf__planpdf__Activ-Fit-Policy-wording.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 227,
+      "with_heading": 225
+    },
+    {
+      "file": "healthinsurance__assets__pdf__planpdf__Super-Top-Up-Policy-wording.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 217,
+      "with_heading": 215
+    },
+    {
+      "file": "healthinsurance__assets__pdf__policy-wording-form.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 221,
+      "with_heading": 214
+    },
+    {
+      "file": "healthinsurance__buy-insurance-online__assets__policy-wording__diamond.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 210,
+      "with_heading": 192
+    },
+    {
+      "file": "healthinsurance__hindi__assets__pdf__active-one__VIP__product-information__policy-document.pdf",
+      "insurer": "aditya_birla_health",
+      "doc_type": "wording",
+      "clauses": 354,
+      "with_heading": 345
+    },
+    {
+      "file": "OSSSP_POLICY_WORDING_1df44ca74f.pdf",
+      "insurer": "oriental",
+      "doc_type": "wording",
+      "clauses": 342,
+      "with_heading": 341
+    },
+    {
+      "file": "pages__doc__policy_wording__Aspire_Policy_Wordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 122,
+      "with_heading": 119
+    },
+    {
+      "file": "pages__doc__policy_wording__Health-Companion-Variant2022-PolicyWording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 69,
+      "with_heading": 68
+    },
+    {
+      "file": "pages__doc__policy_wording__ReAssure-2.0-Policy-Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 89,
+      "with_heading": 88
+    },
+    {
+      "file": "pages__doc__policy_wording__ReAssure-Policy-Wording.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 153,
+      "with_heading": 152
+    },
+    {
+      "file": "pages__doc__policy_wording__ReAssure30_Policy_Wordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 208,
+      "with_heading": 207
+    },
+    {
+      "file": "pages__doc__policy_wording__Rise_Policy_Wordings.pdf",
+      "insurer": "niva_bupa",
+      "doc_type": "wording",
+      "clauses": 153,
+      "with_heading": 152
+    },
+    {
+      "file": "Policy_wording_a80c607cfc.pdf",
+      "insurer": "oriental",
+      "doc_type": "wording",
+      "clauses": 229,
+      "with_heading": 224
+    },
+    {
+      "file": "Policy_Wording_fd7f1f93a8.pdf",
+      "insurer": "oriental",
+      "doc_type": "wording",
+      "clauses": 144,
+      "with_heading": 143
+    },
+    {
+      "file": "Policy_Wordings_9748ec0ecc.pdf",
+      "insurer": "oriental",
+      "doc_type": "wording",
+      "clauses": 249,
+      "with_heading": 247
+    },
+    {
+      "file": "Policy_Wordings_Ayushman_Bharat_07c26be508.pdf",
+      "insurer": "star_health",
+      "doc_type": "wording",
+      "clauses": 12,
+      "with_heading": 9
+    },
+    {
+      "file": "Policy_Wordings_Star_Net_Plus_1c55f132fa.pdf",
+      "insurer": "star_health",
+      "doc_type": "wording",
+      "clauses": 65,
+      "with_heading": 47
+    },
+    {
+      "file": "SGHI_for_Bank_Customers_CIS_27_9_2024_3b1b68c571.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 21,
+      "with_heading": 7
+    },
+    {
+      "file": "SGHI_for_Bank_Customers_Policy_Wording_27_9_2024_cd4335682c.pdf",
+      "insurer": "star_health",
+      "doc_type": "wording",
+      "clauses": 84,
+      "with_heading": 63
+    },
+    {
+      "file": "SGHI_Gold_for_Bank_Customers_CIS_27_9_2024_47df3f0eaa.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 22,
+      "with_heading": 7
+    },
+    {
+      "file": "sites__default__files__POLICY_TERMS_and_CONDITIONS.pdf",
+      "insurer": "manipal_cigna",
+      "doc_type": "wording",
+      "clauses": 203,
+      "with_heading": 202
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 23,
+      "with_heading": 7
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "insurer": "star_health",
+      "doc_type": "wording",
+      "clauses": 89,
+      "with_heading": 62
+    },
+    {
+      "file": "Star_Group_OPD_Care_CIS_27_9_2024_0bd021e5f0.pdf",
+      "insurer": "star_health",
+      "doc_type": "cis",
+      "clauses": 54,
+      "with_heading": 39
+    },
+    {
+      "file": "Star_Group_OPD_Care_Policy_Wording_27_9_2024_40f8a36d12.pdf",
+      "insurer": "star_health",
+      "doc_type": "wording",
+      "clauses": 222,
+      "with_heading": 192
+    },
+    {
+      "file": "upload_master__landingpages__upload__ultimate-care-terms-and-conditions.pdf",
+      "insurer": "care_health",
+      "doc_type": "wording",
+      "clauses": 287,
+      "with_heading": 285
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\segment_clauses.py",
+    "argv": [],
+    "git": {
+      "commit": "abc361fc5368",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T13:18:54+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

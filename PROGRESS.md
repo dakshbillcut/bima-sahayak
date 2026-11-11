@@ -251,6 +251,10 @@ new call. Prices live in the ledger: `python -m bima.llm.budget prices`.
 **Every paid call goes through the ledger**; Track A's 22 Oct model ladder
 (≈ $30) did not.
 
+**Owner approvals.** 11 Nov: B3 scope option 2 (~$99 = `B3_ladder` $70 + the
+`reserve_nov` $30), "go ahead with option 2, 99 dollars". It is passed as the
+`approval` string on every `reserve_nov` charge.
+
 **Decisions, with reasons (also in Report 3 §4):**
 * B2's prompted arms are charged to `B3_ladder`: the plan gives B2 no cap, and N5 groups the LLM re-runs.
 * B2 is a v3 split, because v2 had 2 test books and no dev selection; v2 stays for comparison.
@@ -466,3 +470,7 @@ shipped `models/` BM25 index was built before this and is unchanged.
   Expected end about 00:30 IST 12 Nov (5–6 h). Log
   `runs/a3_v3/{sweep,final}.console.log`; resumes run by run if killed. Track A:
   no laptop latency or memory measurements until this line is cleared.
+* **RUNNING: B3 batch chain** (Anthropic Batches, no GPU), started about
+  19:00 IST 11 Nov: `runs/b3_chain.sh`, log `runs/b3_chain.log`, rows
+  `runs/b3/<label>/rows.jsonl`. Ten runs in the order fixed in
+  `reports/B3_design.md` (amendment); stops at the first refusal.
