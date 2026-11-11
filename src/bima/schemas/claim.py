@@ -82,6 +82,24 @@ class ClaimInput(BaseModel):
     is_accident: bool = False
     zone: str | None = None
 
+    # exclusions that turn on a fact of the case rather than on the diagnosis
+    asserted_exclusions: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Standard codes (Excl04, Excl09, ...) or product-specific exclusion "
+            "titles whose factual trigger is established for this claim. Stated "
+            "by the user or taken from the insurer's letter; never inferred."
+        ),
+    )
+    exclusion_exceptions: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Codes or titles of conditional exclusions whose carve-out is met "
+            "(Excl06 BMI criteria, Excl08 reconstruction, Excl15 7.5 dioptres "
+            "or more, Excl18 where the schedule carries a maternity benefit)."
+        ),
+    )
+
     # prior utilisation in the policy year
     sum_insured_already_used: Decimal = Field(Decimal(0), ge=0)
 

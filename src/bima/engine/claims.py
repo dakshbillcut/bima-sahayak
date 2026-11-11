@@ -11,7 +11,9 @@ failure modes we expect to see in the LLM arms of the experiment, so the order
 is stated once, here, and tested.
 
     1.  admissibility gates      waiting periods and exclusions; may repudiate
-    2.  non-payable items        IRDAI 145-item list and policy exclusions
+                                 (exclusions: see ``engine.exclusions``)
+    2.  non-payable items        IRDAI 145-item list, and lines the policy's
+                                 own exclusions remove (Excl14)
     3.  room rent cap            excess room charge itself
     4.  proportionate deduction  scale associated heads by eligible/charged
     5.  sub-limits               per-procedure caps
@@ -34,6 +36,7 @@ from ..schemas.claim import (
     Outcome,
 )
 from ..schemas.policy_spec import LimitBasis, PolicySpec
+from .exclusions import clause_of, find_exclusions, line_exclusion_code
 
 TWO_DP = Decimal("0.01")
 
@@ -96,6 +99,10 @@ def check_admissibility(spec: PolicySpec, claim: ClaimInput) -> list[str]:
     Accidents are exempt from the 30-day initial waiting period (Excl03) and
     from specified-disease waiting periods (Excl02); that carve-out is why
     ``is_accident`` is a required part of the claim input.
+
+    Waiting periods first, then the exclusions the policy lists. Excl01 to
+    Excl03 are decided by ``waiting_periods`` alone; ``find_exclusions`` skips
+    them however the spec flags them.
     """
     grounds: list[str] = []
     months = claim.months_since_inception
@@ -124,6 +131,8 @@ def check_admissibility(spec: PolicySpec, claim: ClaimInput) -> list[str]:
                 grounds.append(
                     f"Excl18: maternity within the {wp.months}-month waiting period"
                 )
+    hits, _ = find_exclusions(spec, claim)
+    grounds.extend(hit.ground for hit in hits)
     return grounds
 
 
@@ -150,7 +159,9 @@ def _eligible_room_rate(spec: PolicySpec, claim: ClaimInput) -> Decimal | None:
 def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
     """Compute the payable amount, with a full deduction trail."""
     gross = r2(claim.gross_amount)
-    warnings: list[str] = []
+    # Exclusions raised but not applied (not in the policy, or time-bound with
+    # no duration) are said out loud on every path, including repudiation.
+    warnings: list[str] = list(find_exclusions(spec, claim)[1])
 
     # ---- 1. admissibility gates -----------------------------------------
     grounds = check_admissibility(spec, claim)
@@ -163,14 +174,45 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
             payable_amount=Decimal(0),
             steps=[],
             repudiation_grounds=grounds,
+            warnings=warnings,
         )
 
     trail = _Trail(gross)
 
     # ---- 2. non-payable items -------------------------------------------
-    non_payable = sum((ln.amount for ln in claim.lines if ln.is_non_payable), Decimal(0))
+    # Lines removed by one of the policy's own exclusions (Excl14, dietary
+    # supplements) get their own step and cite the policy's clause. Everything
+    # else non-payable cites the IRDAI circular, as before.
+    by_code: dict[str, list] = {}
+    for ln in claim.lines:
+        code = line_exclusion_code(ln.non_payable_reason) if ln.is_non_payable else None
+        if code is None:
+            continue
+        if clause_of(spec, code) is None:
+            warnings.append(
+                f"'{ln.description}' is marked non-payable under {code}, which "
+                f"the parsed policy does not list; it was deducted as marked. "
+                f"Check the wording.")
+            continue
+        by_code.setdefault(code, []).append(ln)
+    for code in sorted(by_code):
+        e_clause, e_page = clause_of(spec, code)
+        cut = by_code[code]
+        trail.deduct(
+            f"policy_exclusion:{code}", f"Excluded items ({code})",
+            sum((ln.amount for ln in cut), Decimal(0)),
+            f"Lines removed under the policy's exclusion {code} ("
+            + "; ".join(f"{ln.description}: {ln.amount:,.2f}" for ln in cut[:8])
+            + (f"; and {len(cut) - 8} more" if len(cut) > 8 else "") + ")",
+            e_clause, e_page,
+        )
+    cited = {id(ln) for cut in by_code.values() for ln in cut}
+
+    non_payable = sum((ln.amount for ln in claim.lines
+                       if ln.is_non_payable and id(ln) not in cited), Decimal(0))
     if non_payable:
-        excluded = [ln for ln in claim.lines if ln.is_non_payable]
+        excluded = [ln for ln in claim.lines
+                    if ln.is_non_payable and id(ln) not in cited]
         reasons = {ln.non_payable_reason for ln in excluded if ln.non_payable_reason}
         # The authority for these is the IRDAI circular, not a policy clause,
         # so cite the circular. A step with no citation at all would be the
