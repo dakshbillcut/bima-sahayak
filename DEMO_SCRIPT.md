@@ -206,6 +206,57 @@ Cover left this year: ₹8,25,000 before, ₹6,88,470 after.
 
 ---
 
+## A4 · My claim: from the bill to what you may be owed (3 minutes)
+
+Open **My claim** and click **Load the worked example**. Say what it is:
+
+> An invented hospital bill and an invented insurer's letter, on a real policy
+> wording, with a sum insured of ₹5,00,000. Nothing is saved.
+
+Click **Read the bill**. Point at the green note and the editable table:
+
+> Six lines, and they add up to the printed total of ₹1,68,500. If they did
+> not, it would say by how much. These lines are a draft. I check them against
+> the paper, correct anything, and only then press this.
+
+Click **I have checked these lines against the bill**, then **Read the letter**
+and **I have checked these against the letter**, then **Check my claim**.
+
+Read the four figures across the top:
+
+> The bill is ₹1,68,500. The policy should pay ₹1,38,400. The insurer paid
+> ₹1,18,260. So ₹20,140 may be owed.
+
+Point at the deductions table, row by row:
+
+> Gloves, ₹500: consistent, they are on the regulator's non-payable list. Room
+> rent, ₹10,000: consistent, the room was ₹12,500 a day against a limit of
+> ₹10,000. The proportionate deduction is where it goes wrong: the policy
+> supports ₹19,600 and the insurer took ₹23,600, so ₹4,000 is not supported.
+> And a co-payment of ₹13,140, when neither the schedule nor the wording has a
+> co-pay at all.
+
+Point at the **unclear** row:
+
+> "Reasonable and customary", ₹3,000. We do not call that wrong. It turns on
+> the hospital's tariff, which we have not seen, and the screen names the
+> document that would settle it.
+
+Scroll to **Your bill, line by line** and point at the note about ₹1,600:
+
+> One place where we are stricter on the patient than the regulator's 2020
+> norm: our default scales the lab charges, ₹1,600 here. The screen says so
+> and tells you which definition to read in your policy.
+
+Click **Prepare my claim pack**:
+
+> The regulator's own claim form, Part A, filled from what is known and left
+> blank where it is not. It never guesses a policy number, and it never asks
+> for bank details. A checklist, and a cover letter. No language model wrote
+> any of it.
+
+---
+
 ## If something goes wrong
 
 | | |
