@@ -1,0 +1,123 @@
+{
+  "post_hoc": "found after the main run, 11 Nov 2026; applied to every case",
+  "dev": {
+    "n": 60,
+    "flagged": 2,
+    "by_flag": {
+      "calculus": 2,
+      "accident_carve_out": 0
+    },
+    "by_stratum": {
+      "easy": 2,
+      "medium": 0,
+      "hard": 0
+    },
+    "claims": {
+      "B3-20261112-00010": [
+        "calculus"
+      ],
+      "B3-20261112-00031": [
+        "calculus"
+      ]
+    }
+  },
+  "test": {
+    "n": 300,
+    "flagged": 11,
+    "by_flag": {
+      "calculus": 8,
+      "accident_carve_out": 3
+    },
+    "by_stratum": {
+      "easy": 5,
+      "medium": 4,
+      "hard": 2
+    },
+    "claims": {
+      "B3-20261111-00003": [
+        "calculus"
+      ],
+      "B3-20261111-00059": [
+        "calculus"
+      ],
+      "B3-20261111-00093": [
+        "calculus"
+      ],
+      "B3-20261111-00102": [
+        "accident_carve_out"
+      ],
+      "B3-20261111-00135": [
+        "accident_carve_out"
+      ],
+      "B3-20261111-00097": [
+        "calculus"
+      ],
+      "B3-20261111-00275": [
+        "calculus"
+      ],
+      "B3-20261111-00358": [
+        "accident_carve_out"
+      ],
+      "B3-20261111-00365": [
+        "calculus"
+      ],
+      "B3-20261111-00352": [
+        "calculus"
+      ],
+      "B3-20261111-00597": [
+        "calculus"
+      ]
+    }
+  },
+  "hard": {
+    "n": 100,
+    "flagged": 4,
+    "by_flag": {
+      "calculus": 3,
+      "accident_carve_out": 1
+    },
+    "by_stratum": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 4
+    },
+    "claims": {
+      "B3-20261113-01247": [
+        "calculus"
+      ],
+      "B3-20261113-01792": [
+        "accident_carve_out"
+      ],
+      "B3-20261113-02083": [
+        "calculus"
+      ],
+      "B3-20261113-05148": [
+        "calculus"
+      ]
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\audit_b3_answer_key.py",
+    "argv": [],
+    "git": {
+      "commit": "cd9b299fdfae",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T13:40:18+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

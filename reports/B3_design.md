@@ -125,3 +125,22 @@ for the choice), go to `tools/handcalc/`:
 * instructions with a time estimate.
 
 Two people fill them in independently. Agreement with the engine is reported and every disagreement adjudicated.
+
+### Post-hoc finding, 11 Nov 2026, after the `main` run (labelled post hoc everywhere)
+
+Strong models (Opus 5.5, Sonnet 5.5) agreeing with each other against the
+engine on a few claims exposed two defects in how **the generator words a
+policy**, not in the models:
+
+* **"calculus":** the specified-disease wait and sub-limit list "calculus" (meant: renal); gallstones ("Cholelithiasis") are a biliary calculus, which a careful reader may count, but the engine matches the literal word;
+* **accident carve-out:** the engine lifts initial and specified-disease waits for accidents, but the policy text the models see does not say so.
+
+`scripts/audit_b3_answer_key.py` flags, **for every case** (not only failed
+ones), whether either defect changes the engine's answer. Flagged: dev 2/60,
+**test 11/300** (8 calculus, 3 accident; easy 5, medium 4, hard 2), stress
+4/100 (`results/b3_answer_key_audit.json`).
+
+**How it is reported:**
+* every B3 number twice: on all cases (pre-registered), and excluding flagged cases (post hoc);
+* the sets stay frozen;
+* a generator fix (renal-only wording, and the accident carve-out stated in the policy text) goes into any future set, not this one.
