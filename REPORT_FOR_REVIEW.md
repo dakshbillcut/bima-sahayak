@@ -296,8 +296,38 @@ Routes (`src/bima/api/router.py`):
 | `POST /api/porting`, `POST /api/porting/policies` | W4 (Track B) |
 | `POST /api/voice` | speech to text through Sarvam, or a reason it is off |
 
-Answers 2 to 5 are written with A5 and A8, where each is checked against the
-code rather than recalled; "not recorded" until then.
+**2. How V2 retrieves precedents today.** It does not retrieve them.
+`/api/appeal/letter` takes `precedents` from the request
+(`src/bima/api/appeal.py`), and `bima.appeal.factsheet` keeps only those with
+a real `case_no`, counting the ones it drops. A separate route,
+`/api/precedents`, ranks 1,356 health awards with the BM25 index in
+`models/bm25/` and returns ids and metadata only. No dense (B1) retriever is
+wired into the product.
+
+**3. Which model and settings V2 uses to draft letters, and tokens per
+letter.** At the endpoint, none. `use_model` defaults to false; when true,
+`_model_client()` looks for a `complete` method on the trained-model provider
+(`api/models.PROVIDER`), which has none, so every letter served today is the
+template. `bima.appeal.letters.draft` itself accepts a client, a model name
+and `max_tokens=2000`, with two attempts before the template fallback. Token
+use per letter: not recorded.
+
+**4. Any LLM call in the product not behind the fact lock.** No. The only
+LLM call path is `letters.draft`, whose output is checked by
+`bima.appeal.factlock` on each attempt. A2 (`bima.personal`) and A4
+(`bima.bills`, `bima.claims`) call no model; A4's cover letter is a template.
+`/api/entailment` and `/api/outcome` are trained classifiers, and
+`/api/voice` is speech-to-text.
+
+**5. The demo setup on the owner's laptop.** Not measured in November.
+`docs/LAPTOP_SETUP.md` has October figures from the lab PC, not the owner's
+laptop: about 2 s to first response, about 300 MB for the engine and gate,
+under 100 ms per adjudication; with the trained models, roughly 600 MB more
+RAM while the entailment screen is open. Everything built in A0, A2 and A4
+works offline with no keys. Keys are needed only for model-written letter
+prose (not wired, see 3) and voice. `dist/bima-laptop.zip` is still the
+October build and does not contain the A2 and A4 screens; A8 rebuilds it.
+Peak memory with every November screen: not recorded.
 
 ---
 
