@@ -52,10 +52,12 @@ def test_no_relation_is_vacuous():
         assert r.checked > 0, f"{r.relation} was never actually applied"
 
 
-def test_the_suite_covers_the_nine_relations_the_brief_names():
+def test_the_suite_covers_the_thirteen_relations_the_brief_names():
+    """Was "the nine relations" and asserted exactly nine ids. The brief names
+    MR1 to MR13; four were missing from the code until November 2026. There is
+    no MR-numbered relation outside 1 to 13."""
     ids = {r.id for r in mm.RELATIONS}
-    assert ids == {"MR1", "MR2", "MR3", "MR6", "MR7", "MR8", "MR10", "MR11",
-                   "MR12"}
+    assert ids == {f"MR{i}" for i in range(1, 14)}
 
 
 # ------------------------------------------------------ the mutants get caught
