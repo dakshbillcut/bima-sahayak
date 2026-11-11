@@ -1,0 +1,83 @@
+{
+  "chosen": {
+    "bert-base": {
+      "lr": 1e-05,
+      "mean_best_dev_f1": {
+        "1e-05": 0.6829,
+        "2e-05": 0.6649,
+        "3e-05": 0.6777
+      }
+    },
+    "legal-bert": {
+      "lr": 2e-05,
+      "mean_best_dev_f1": {
+        "1e-05": 0.6706,
+        "2e-05": 0.6932,
+        "3e-05": 0.6802
+      }
+    },
+    "InLegalBERT": {
+      "lr": 3e-05,
+      "mean_best_dev_f1": {
+        "1e-05": 0.6592,
+        "2e-05": 0.6687,
+        "3e-05": 0.6855
+      }
+    },
+    "ModernBERT-large": {
+      "lr": 1e-05,
+      "mean_best_dev_f1": {
+        "1e-05": 0.712,
+        "2e-05": 0.7019,
+        "3e-05": 0.7057
+      }
+    },
+    "InLegalBERT+CNLI": {
+      "lr": 3e-05,
+      "mean_best_dev_f1": {
+        "1e-05": 0.6679,
+        "2e-05": 0.6819,
+        "3e-05": 0.6912
+      }
+    }
+  },
+  "rule": "highest mean best-epoch dev macro-F1 over seeds 0-2; ties to the lower lr",
+  "test_seen": false,
+  "_provenance": {
+    "script": "scripts\\run_a3_v3.py",
+    "argv": [
+      "sweep"
+    ],
+    "git": {
+      "commit": "a9f34a9ab98d",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T17:15:34+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment_v3\\train.jsonl": {
+        "exists": true,
+        "bytes": 4110034,
+        "sha256": "1ac806076481f85a"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment_v3\\dev.jsonl": {
+        "exists": true,
+        "bytes": 1736527,
+        "sha256": "202e4324051f76db"
+      }
+    }
+  }
+}

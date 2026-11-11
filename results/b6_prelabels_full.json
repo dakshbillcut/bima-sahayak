@@ -1,0 +1,96 @@
+{
+  "models": {
+    "claude": "claude-haiku-5-5 (effort low, batch)",
+    "gemini": "google/gemini-2.5-flash-lite"
+  },
+  "limit": null,
+  "texts": {
+    "claude": 11447,
+    "gemini": 11447,
+    "both_parsed": 10951
+  },
+  "parse_ok": {
+    "claude": 11446,
+    "gemini": 10952
+  },
+  "flag_rate": {
+    "claude": {
+      "ambiguous": 0.3168,
+      "discretionary": 0.1182,
+      "undefined_term": 0.432,
+      "conflicting": 0.038,
+      "hidden_limitation": 0.3331,
+      "not_a_clause": 0.1864
+    },
+    "gemini": {
+      "ambiguous": 0.2423,
+      "discretionary": 0.0709,
+      "undefined_term": 0.4254,
+      "conflicting": 0.0021,
+      "hidden_limitation": 0.0655,
+      "not_a_clause": 0.2244
+    }
+  },
+  "kappa": {
+    "ambiguous": 0.2103,
+    "discretionary": 0.5029,
+    "undefined_term": 0.382,
+    "conflicting": 0.056,
+    "hidden_limitation": 0.0688,
+    "not_a_clause": 0.6779
+  },
+  "agree_all_flags": 3687,
+  "span_misses": {
+    "claude": 284,
+    "gemini": 159
+  },
+  "cost": {
+    "claude": 1.9344,
+    "gemini": 0.9789
+  },
+  "agreement_pattern": {
+    "disagree": 7047,
+    "agree": 3904
+  },
+  "by_insurer_texts": {
+    "aditya_birla_health": 1624,
+    "niva_bupa": 4036,
+    "care_health": 3349,
+    "oriental": 922,
+    "star_health": 1326,
+    "manipal_cigna": 203
+  },
+  "_provenance": {
+    "script": "scripts\\run_b6_prelabels.py",
+    "argv": [
+      "--label",
+      "full"
+    ],
+    "git": {
+      "commit": "a9f34a9ab98d",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-11T17:52:35+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\clauses\\health_clauses.jsonl": {
+        "exists": true,
+        "bytes": 16468696,
+        "sha256": "a313b6043c48271d"
+      }
+    }
+  }
+}
