@@ -6,9 +6,12 @@ here: a real hospital bill has no verified settlement attached, so an oracle is
 unavailable, but "double every rupee and the payable must double" holds whether
 or not anyone knows the right answer.
 
-The nine relations below are ordered by how much they catch per line of code.
+The first nine relations below are ordered by how much they catch per line of code.
 Scaling (MR6) and dominance (MR12) are the strongest, because a system can pass
 every bound check in the gate while still being wrong in a way they expose.
+MR4, MR5, MR9 and MR13 were added in November 2026 (the plan named thirteen and
+the code had nine). They are appended, so the first nine keep their order and
+their draws from the shared random stream, and their earlier pass counts stand.
 
 **A violation by the deterministic engine is an engine bug**, not a tolerance
 to be loosened. The engine is the control arm for A1 and B4 and the repair
@@ -466,6 +469,216 @@ def mr11_room_at_the_cap(spec, claim, rng) -> Outcome:
                    f"payable {base} -> {after}", float(base), float(after))
 
 
+def _lift_caps(spec: PolicySpec, gross: Decimal) -> PolicySpec:
+    """A copy of the policy with every cap out of the way.
+
+    Sum insured far above the bill, no room cap, no deductible, no sub-limits.
+    What is left is linear: non-payable items and the co-pay. MR5 and MR13 are
+    statements about that linear core; with a cap binding they are false for a
+    correct engine, for reasons given in each.
+    """
+    free = _copy_spec(spec)
+    if free.sum_insured is not None and not free.sum_insured.is_missing:
+        free.sum_insured.value = Money(amount=gross * 100)
+    for field_name in ("normal_room", "icu"):
+        f = getattr(free.room_rent, field_name)
+        if f is not None and not f.is_missing:
+            f.value.basis = LimitBasis.NO_LIMIT
+            f.value.amount = None
+            f.value.percent = None
+    if free.deductible is not None and not free.deductible.is_missing:
+        free.deductible.value = Money(amount=Decimal(0))
+    if free.sub_limits is not None and not free.sub_limits.is_missing:
+        free.sub_limits.value = []
+    return free
+
+
+# ------------------------------------------------------------------ MR4
+def mr4_remove_a_payable_line(spec, claim, rng) -> Outcome:
+    """Delete a payable line of amount a: the payable falls by between 0 and a.
+
+    The mirror of MR1, and not implied by it. MR1 changes an amount and keeps
+    the number of lines; this changes the number of lines. Anything computed
+    per line (a count, an average, a per-item fee) passes MR1 and fails here.
+
+    Room and ICU lines are left alone: the room excess is computed from the
+    claim's stated room rate, so deleting the room line while keeping the rate
+    describes a bill no hospital issues.
+    """
+    candidates = [ln for ln in _payable_lines(claim)
+                  if ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)]
+    if not candidates or len(_payable_lines(claim)) < 2:
+        return Outcome("MR4", claim.claim_id, True, "no removable payable line",
+                       skipped=True)
+    drop = rng.choice(candidates)
+    idx = claim.lines.index(drop)
+    trimmed = _copy_claim(claim)
+    trimmed.lines = [ln for i, ln in enumerate(trimmed.lines) if i != idx]
+
+    base = payable(spec, claim)
+    after = payable(spec, trimmed)
+    fall = base - after
+    ok = (fall >= -EXACT) and (fall <= drop.amount + EXACT)
+    return Outcome("MR4", claim.claim_id, ok,
+                   f"removing {drop.head.value} line of {drop.amount} moved the "
+                   f"payable by {-fall}", float(base), float(after))
+
+
+# ------------------------------------------------------------------ MR5
+def mr5_head_separability(spec, claim, rng) -> Outcome:
+    """With no cap binding, the payable is the sum of each head's own payable.
+
+    The room cap is the only rule that couples heads (proportionate deduction
+    scales other heads by the room ratio), and the sum insured, deductible and
+    sub-limits act on the total. With all of those lifted, a claim split into
+    one claim per billing head must add back to the whole. A cross-head
+    interaction that survives that lifting is a bug: nothing in a policy makes
+    pharmacy cheaper to cover because a surgeon's fee is on the same bill.
+
+    Tolerance is one paisa-rounding per head, because the co-pay is rounded
+    once per claim.
+    """
+    free = _lift_caps(spec, claim.gross_amount)
+    heads = sorted({ln.head for ln in claim.lines}, key=lambda h: h.value)
+    if len(heads) < 2:
+        return Outcome("MR5", claim.claim_id, True, "fewer than two heads",
+                       skipped=True)
+
+    whole = payable(free, claim)
+    parts = Decimal(0)
+    for head in heads:
+        part = _copy_claim(claim)
+        part.lines = [ln for ln in part.lines if ln.head is head]
+        parts += payable(free, part)
+    tol = EXACT * len(heads)
+    return Outcome("MR5", claim.claim_id, _close(whole, parts, tol),
+                   f"whole {whole} against {parts} summed over {len(heads)} heads",
+                   float(whole), float(parts))
+
+
+# ------------------------------------------------------------------ MR9
+def mr9_deductible(spec, claim, rng) -> Outcome:
+    """A deductible D lowers the payable by D x (1 - co-pay), never by more.
+
+    Two statements. The bound holds for every policy: adding a deductible
+    cannot raise the payable and cannot cost the claimant more than D. The
+    exact figure holds when the co-pay is unconditional and the balance before
+    the deductible is at least D: the engine takes the deductible *before* the
+    co-pay, so the claimant's loss is D less the co-pay share of it. Taking it
+    after the co-pay costs exactly D, which is inside the bound and wrong.
+    """
+    d = Decimal(rng.choice(["5000", "10000", "25000"]))
+
+    def with_deductible(amount: Decimal) -> PolicySpec:
+        s2 = _copy_spec(spec)
+        if s2.deductible is None or s2.deductible.is_missing:
+            # Sourced refuses a present value with no evidence, so borrow the
+            # evidence of a field that has some. The engine reads the amount.
+            donor = (s2.sum_insured if not s2.sum_insured.is_missing
+                     else s2.waiting_periods)
+            s2.deductible = type(donor)(value=Money(amount=amount),
+                                        evidence=list(donor.evidence))
+        else:
+            s2.deductible.value = Money(amount=amount)
+        return s2
+
+    p0 = payable(with_deductible(Decimal(0)), claim)
+    pd = payable(with_deductible(d), claim)
+    fall = p0 - pd
+    if fall < -EXACT or fall > d + EXACT:
+        return Outcome("MR9", claim.claim_id, False,
+                       f"a deductible of {d} moved the payable by {-fall}",
+                       float(p0), float(pd))
+
+    cop = spec.co_pay
+    if cop is None or cop.is_missing:
+        c = Decimal(0)
+    elif cop.value.applies_when in ("always", "voluntary"):
+        c = cop.value.percent
+    else:
+        return Outcome("MR9", claim.claim_id, True,
+                       f"bound holds ({-fall}); conditional co-pay, exact form "
+                       f"not checked", float(p0), float(pd))
+    if pd <= 0:
+        return Outcome("MR9", claim.claim_id, True,
+                       "deductible absorbs the whole balance; bound holds",
+                       float(p0), float(pd))
+    expect = d * (Decimal(100) - c) / Decimal(100)
+    return Outcome("MR9", claim.claim_id, _close(fall, expect),
+                   f"deductible {d} at co-pay {c}%: expected a fall of {expect}, "
+                   f"got {fall}", float(p0), float(pd))
+
+
+# ----------------------------------------------------------------- MR13
+def mr13_claim_splitting(spec, claim, rng) -> Outcome:
+    """Split one bill into two claims in the same policy year.
+
+    The second claim carries the first one's payout as sum insured already
+    used. With the caps that act *per claim* lifted (room cap, deductible,
+    sub-limits), three things must hold:
+
+    1. **Ample sum insured:** the two payouts add to the unsplit payable.
+    2. **Scarce sum insured:** together they never exceed the sum insured,
+    3. and are never less than the unsplit payable.
+
+    Equality is not claimed under a scarce sum insured, and that is not a
+    weakness of the test. Utilisation counts what the insurer *paid*, which is
+    net of co-pay, so a split claim leaves the co-pay share of the first part
+    available to the second. An unsplit claim that hits the ceiling gets
+    ceiling x (1 - co-pay). The pair can lawfully get more, up to the ceiling.
+
+    The per-claim caps are lifted because they make splitting change the
+    answer for a correct engine: a deductible is charged once per claim, a
+    per-event sub-limit resets, and the room excess is computed from the
+    claim's stated room rate rather than from its lines.
+    """
+    lines = _payable_lines(claim)
+    if len(lines) < 2 or spec.sum_insured is None or spec.sum_insured.is_missing:
+        return Outcome("MR13", claim.claim_id, True,
+                       "fewer than two payable lines, or no sum insured",
+                       skipped=True)
+
+    order = list(range(len(claim.lines)))
+    rng.shuffle(order)
+    cut = max(1, len(order) // 2)
+    first_idx, second_idx = set(order[:cut]), set(order[cut:])
+
+    def part(indices: set[int], used: Decimal, tag: str) -> ClaimInput:
+        c = _copy_claim(claim)
+        c.claim_id = f"{claim.claim_id}-{tag}"
+        c.lines = [ln for i, ln in enumerate(c.lines) if i in indices]
+        c.sum_insured_already_used = claim.sum_insured_already_used + used
+        return c
+
+    def pair(policy: PolicySpec) -> tuple[Decimal, Decimal]:
+        p1 = payable(policy, part(first_idx, Decimal(0), "a"))
+        p2 = payable(policy, part(second_idx, p1, "b"))
+        return p1, p2
+
+    gross = claim.gross_amount
+    ample = _lift_caps(spec, gross)
+    whole = payable(ample, claim)
+    p1, p2 = pair(ample)
+    if not _close(p1 + p2, whole, EXACT * 2):
+        return Outcome("MR13", claim.claim_id, False,
+                       f"ample sum insured: split paid {p1} + {p2} against "
+                       f"{whole} unsplit", float(whole), float(p1 + p2))
+
+    # Scarce: a ceiling at 60% of the bill, so it binds on the unsplit claim.
+    scarce = _copy_spec(ample)
+    ceiling = (gross * Decimal("0.6")).quantize(Decimal("1"))
+    scarce.sum_insured.value = Money(amount=ceiling + claim.sum_insured_already_used)
+    bonus = scarce.cumulative_bonus_pct
+    if bonus is not None and not bonus.is_missing:
+        bonus.value = Decimal(0)
+    whole_s = payable(scarce, claim)
+    s1, s2 = pair(scarce)
+    ok = (s1 + s2 <= ceiling + EXACT) and (s1 + s2 >= whole_s - EXACT * 2)
+    return Outcome("MR13", claim.claim_id, ok,
+                   f"ceiling {ceiling}: split paid {s1} + {s2}, unsplit {whole_s}",
+                   float(whole_s), float(s1 + s2))
+
+
 RELATIONS: list[Relation] = [
     Relation("MR7", "order invariance",
              "shuffling line items, and calling twice, leaves the payable "
@@ -494,6 +707,19 @@ RELATIONS: list[Relation] = [
     Relation("MR11", "room at the cap",
              "charging the room at the eligible rate never pays less",
              mr11_room_at_the_cap, may_skip=True),
+    Relation("MR4", "payable-line removal",
+             "deleting a payable line of amount a lowers the payable by 0 to a",
+             mr4_remove_a_payable_line, may_skip=True),
+    Relation("MR5", "head separability",
+             "with every cap lifted, the payable is the sum of each billing "
+             "head's own payable", mr5_head_separability, may_skip=True),
+    Relation("MR9", "deductible",
+             "a deductible D lowers the payable by D x (1 - co-pay), never more",
+             mr9_deductible),
+    Relation("MR13", "claim splitting",
+             "a bill split into two claims never draws more than the sum "
+             "insured, never less than the unsplit claim, and the same when "
+             "the sum insured is ample", mr13_claim_splitting, may_skip=True),
 ]
 
 

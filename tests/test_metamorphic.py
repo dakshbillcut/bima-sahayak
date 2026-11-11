@@ -161,6 +161,78 @@ def test_mr10_catches_a_copay_applied_to_the_wrong_base(broken_engine):
     assert any(not o.ok for o in outcomes if not o.skipped)
 
 
+# ------------------------------- MR4, MR5, MR9, MR13 (added November, A0)
+
+
+def test_mr4_catches_a_per_line_charge(broken_engine):
+    """A fee taken per bill line passes MR1 (the line count never changes
+    there) and MR7. Deleting a payable line then *raises* the payable."""
+    def mutate(result, spec, claim):
+        result.payable_amount = max(
+            result.payable_amount - Decimal("500") * len(claim.lines), Decimal(0))
+        return result
+
+    broken_engine(mutate)
+    outcomes = _run_one("MR4")
+    assert any(not o.ok for o in outcomes if not o.skipped)
+
+
+def test_mr5_catches_a_cut_that_depends_on_which_heads_appear_together(
+        broken_engine):
+    """With every cap lifted the heads are independent. A cut taken only when
+    several heads are billed together is invisible to scaling and ordering."""
+    def mutate(result, spec, claim):
+        heads = {ln.head for ln in claim.lines if not ln.is_non_payable}
+        if len(heads) > 2:
+            result.payable_amount = result.payable_amount * Decimal("0.98")
+        return result
+
+    broken_engine(mutate)
+    outcomes = _run_one("MR5")
+    assert any(not o.ok for o in outcomes if not o.skipped)
+
+
+def test_mr9_catches_a_deductible_taken_after_the_co_pay(broken_engine):
+    """The order is deductible, then co-pay. Reversed, a 10,000 deductible
+    costs the claimant 10,000 instead of 9,000 at a 10% co-pay: inside every
+    bound, wrong by a thousand rupees."""
+    def mutate(result, spec, claim):
+        ded = spec.deductible
+        cop = spec.co_pay
+        if (ded is not None and not ded.is_missing and ded.value.amount > 0
+                and cop is not None and not cop.is_missing):
+            extra = ded.value.amount * cop.value.percent / Decimal(100)
+            result.payable_amount = max(result.payable_amount - extra, Decimal(0))
+        return result
+
+    broken_engine(mutate)
+    outcomes = _run_one("MR9")
+    assert any(not o.ok for o in outcomes if not o.skipped)
+
+
+def test_mr13_catches_an_engine_that_forgets_what_was_already_paid(monkeypatch):
+    """Splitting one bill into two claims must not let the pair draw more than
+    the sum insured. An engine that ignores prior utilisation pays each half
+    from a fresh sum insured."""
+    real = mm.adjudicate
+
+    def forgetful(spec, claim):
+        fresh = claim.model_copy(deep=True)
+        fresh.sum_insured_already_used = Decimal(0)
+        return real(spec, fresh)
+
+    monkeypatch.setattr(mm, "adjudicate", forgetful)
+    outcomes = _run_one("MR13")
+    assert any(not o.ok for o in outcomes if not o.skipped)
+
+
+def test_each_new_relation_is_applied_to_most_claims():
+    """None of the four may pass by skipping."""
+    by_id = {r.relation: r for r in mm.run_suite(cases(40), seed=3)}
+    for rid in ("MR4", "MR5", "MR9", "MR13"):
+        assert by_id[rid].checked >= 30, (rid, by_id[rid].checked)
+
+
 # -------------------------------------------------------- reporting honesty
 
 
