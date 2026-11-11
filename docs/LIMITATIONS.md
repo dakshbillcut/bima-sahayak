@@ -43,6 +43,48 @@ only when a test shows it is gone.
    opt-in to store them yet, so nothing persists between visits: the browser
    holds the state for the session.
 
+### The claim understander and writer ("My claim", A4)
+
+1. **It has never read a real hospital bill or a real insurer's letter.**
+   Every measurement is on synthetic bills from the project's own generator
+   and synthetic letters written for the evaluation. Real bills have layouts,
+   stamps, handwriting and abbreviations it has not seen. The user confirms
+   every line before anything is computed, and that step is the safeguard;
+   the API refuses unconfirmed input.
+2. **"Not supported by the policy" means not supported by the policy as
+   parsed.** If the parser missed a co-pay or a sub-limit, a deduction the
+   insurer made correctly will be called unsupported. The result is a basis
+   for a question to the insurer, and the screen says so.
+3. **Many deductions come out "unclear" by design**: reasonable-and-customary
+   cuts, missing documents, items "not related to the ailment", and
+   non-payable deductions on consumables the IRDAI list matcher did not flag.
+   The product names the document that would settle each; it does not judge
+   them.
+4. **Billing heads and insurer wording are recognised by keyword lists.** The
+   lists were extended on a development set drawn from the same generator as
+   the test set, so the test result shows they fit that generator's
+   vocabulary, not that they generalise. An unrecognised line is "other"; an
+   unrecognised deduction is "unclear".
+5. **The engine's default for a proportionate deduction scales investigation
+   charges** when the wording does not list exempt heads. IRDAI's 2020 norm
+   (IRDAI/HLT/REG/CIR/151/06/2020, listed as superseded in 2024, replacement
+   not found) kept diagnostics out. The audit states the rupees at stake; the
+   default itself is unchanged pending the owner's decision.
+6. **ICU charges are paid as billed.** ICU days are not checked against the
+   ICU limit, and a bill with room lines at more than one rate uses the
+   highest for every room day.
+7. **Scanned bills need an OCR engine the laptop demo does not install.**
+   Without it the product says so and takes a text PDF, pasted text or typed
+   lines. Which OCR reader is best is Track B's B7; RapidOCR is used
+   meanwhile.
+8. **The claim form's field labels were transcribed from scanned pages** of
+   IRDAI's circular, and whether a circular after 2020 amended the form was
+   not checked. Part B (the hospital's part) is not produced. The cautions
+   are shown with the form.
+9. **The cover letter is a fixed template.** It quotes the 15-day settlement
+   sentence from the 2024 Policyholders' Interests Master Circular, read from
+   the OCR layer of a scan; amendments after January 2025 were not checked.
+
 ### To be added with A1 (the advisor)
 
 A public launch of a feature that helps choose a policy needs legal review or

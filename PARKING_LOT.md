@@ -21,6 +21,23 @@ its own heading; the owning track decides.
 3. **A policy that lists Excl01 but has no PED waiting period parsed** pays a
    pre-existing claim. The engine could warn when a waiting-period code is
    listed and its months are missing.
+6. **Engine default exempt heads omit investigations.**
+   `ChargeHead.default_proportionate_exempt()` is pharmacy, consumables,
+   implant, ambulance. IRDAI/HLT/REG/CIR/151/06/2020 clause 4 also kept
+   "cost of diagnostics" out of associated medical expenses, and clause 7
+   barred a proportionate deduction on ICU charges (the engine already leaves
+   ICU out). Adding `investigation` to the default is settlement logic:
+   waiting for the owner (`REPORT_FOR_REVIEW.md`, Track A, question 5). The
+   circular is listed as superseded in the 2024 Master Circular's Annexure-6
+   and no replacement text was found, so its present force is unverified.
+7. **`NON_PAYABLE_AUTHORITY` cites IRDAI/HLT/REG/CIR/193/07/2020**, which the
+   2024 Master Circular on Health Insurance Business supersedes (its
+   Annexure-6, item 1, per the retrieval of 11 Nov 2026). Find where the
+   non-payable lists now live and update the citation every deduction trail
+   prints.
+8. **Room lines at more than one rate** (a mid-stay room change) use the
+   highest rate for all room days in A4. The engine needs per-segment rooms
+   to do better.
 5. **`PolicySpec.cumulative_bonus_pct` means two things.** The wording parser
    fills it with the *accrual rate* ("5% of sum insured per claim-free year",
    45 of 133 specs); the engine adds it to the sum insured as bonus *already
