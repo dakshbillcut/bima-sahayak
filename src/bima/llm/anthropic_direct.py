@@ -11,8 +11,9 @@ Message Batches API shapes; the key is sent only in the ``x-api-key`` header
 and never printed or written anywhere.
 
 Cost is computed from the usage the API returns, at the per-token prices
-below (Anthropic's first-party rates, as listed on 6 Oct 2026), with the 50%
-Message Batches discount where it applies. Thinking tokens are billed as
+below, with the 50% Message Batches discount where it applies. The source and
+date of each price are recorded in the spend ledger (``python -m
+bima.llm.budget prices``), not here. Thinking tokens are billed as
 output and are included in ``output_tokens``.
 """
 from __future__ import annotations
@@ -37,6 +38,7 @@ PRICES: dict[str, tuple[float, float]] = {
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
     "claude-fable-5-1": (10.00, 50.00),
+    "claude-fable-5-2": (8.00, 40.00),
 }
 BATCH_DISCOUNT = 0.5
 

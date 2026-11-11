@@ -10,6 +10,8 @@ import pytest
 
 from bima.llm.budget import (
     CAPS,
+    LEGACY_CAPS,
+    NEEDS_APPROVAL,
     TOTAL_CAP,
     ApprovalRequired,
     BudgetExceeded,
@@ -25,17 +27,66 @@ def path(tmp_path):
     return tmp_path / "results" / "spend.jsonl"
 
 
-def test_caps_match_the_build_plan():
-    assert {"R5": Decimal("14"), "V2V3": Decimal("5"),
-            "demo": Decimal("3"), "reserve": Decimal("3"),
-            "claude_direct": Decimal("140"), "claude_direct_A": Decimal("45")} == CAPS
-    assert TOTAL_CAP == sum(CAPS.values()) == Decimal("210")
-    # the OpenRouter top-up's own caps are unchanged
-    assert sum(v for k, v in CAPS.items() if not k.startswith("claude_direct")) == Decimal("25")
+#: Behaviour tests run against a fixed cap table of their own (the October
+#: one), so that a change to the plan's caps changes only the caps tests below.
+TEST_CAPS = {"R5": Decimal("14"), "V2V3": Decimal("5"),
+             "demo": Decimal("3"), "reserve": Decimal("3")}
+TEST_TOTAL = Decimal("25")
+
+
+def test_caps_match_the_november_plan():
+    """Part 1, section 1.4 of the November plan: $200 of new Anthropic budget."""
+    new = {k: v for k, v in CAPS.items() if k not in LEGACY_CAPS}
+    assert new == {"B3_ladder": Decimal("70"), "B6_termrisk": Decimal("15"),
+                   "B4B5_docs": Decimal("10"), "B5_r6_annotator": Decimal("5"),
+                   "A1_advisor": Decimal("40"), "A4A5_claims": Decimal("25"),
+                   "demo_nov": Decimal("5"), "reserve_nov": Decimal("30")}
+    assert sum(new.values()) == Decimal("200")
+    assert TOTAL_CAP == sum(CAPS.values()) == sum(LEGACY_CAPS.values()) + Decimal("200")
+    assert {"reserve", "reserve_nov"} <= NEEDS_APPROVAL
+
+
+def test_legacy_tasks_are_closed_at_what_they_committed():
+    """October tasks keep their history but take no new spend."""
+    assert set(LEGACY_CAPS) == {"R5", "V2V3", "demo", "reserve",
+                                "claude_direct", "claude_direct_A"}
+    assert LEGACY_CAPS["V2V3"] == LEGACY_CAPS["demo"] == LEGACY_CAPS["claude_direct_A"] == 0
+    for task, cap in LEGACY_CAPS.items():
+        assert CAPS[task] == cap
+
+
+def test_a_closed_task_refuses_any_new_call(path):
+    led = Ledger(path)
+    with pytest.raises(BudgetExceeded, match="V2V3"):
+        led.reserve("V2V3", Decimal("0.01"), model="m")
+
+
+def test_prices_are_recorded_in_the_ledger_and_the_latest_wins(path):
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
+    led.record_price("claude-x", input_per_million="1", output_per_million="5",
+                     source="https://example.test/pricing", retrieved="2026-10-06")
+    led.record_price("claude-x", input_per_million="0.8", output_per_million="4",
+                     source="https://example.test/pricing", retrieved="2026-11-11",
+                     note="price cut")
+    p = led.prices()["claude-x"]
+    assert (p["input_per_million"], p["output_per_million"]) == ("0.8", "4")
+    assert p["retrieved"] == "2026-11-11" and p["source"]
+    # price lines never count as spend
+    assert led.summary().settled == 0
+
+
+def test_a_price_needs_a_source_and_a_date(path):
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
+    with pytest.raises(ValueError):
+        led.record_price("m", input_per_million="1", output_per_million="5",
+                         source="", retrieved="2026-11-11")
+    with pytest.raises(ValueError):
+        led.record_price("m", input_per_million="1", output_per_million="5",
+                         source="s", retrieved="11 Nov")
 
 
 def test_settled_spend_is_recorded_and_summed(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     for cost in ("0.10", "0.25"):
         rid = led.reserve("V2V3", Decimal("0.30"), model="m")
         led.settle(rid, Decimal(cost), prompt_tokens=10, completion_tokens=5)
@@ -47,7 +98,7 @@ def test_settled_spend_is_recorded_and_summed(path):
 
 
 def test_refuses_a_call_whose_estimate_would_cross_the_cap(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     rid = led.reserve("demo", Decimal("2.90"), model="m")
     led.settle(rid, Decimal("2.90"))
     with pytest.raises(BudgetExceeded, match="demo"):
@@ -58,14 +109,14 @@ def test_refuses_a_call_whose_estimate_would_cross_the_cap(path):
 
 
 def test_open_reservations_count_against_the_cap(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     led.reserve("demo", Decimal("2.00"), model="m")          # still in flight
     with pytest.raises(BudgetExceeded):
         led.reserve("demo", Decimal("1.50"), model="m")
 
 
 def test_a_refused_call_writes_nothing(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     led.settle(led.reserve("demo", Decimal("3"), model="m"), Decimal("3"))
     before = path.read_text(encoding="utf-8")
     with pytest.raises(BudgetExceeded):
@@ -83,11 +134,11 @@ def test_total_cap_binds_even_when_the_task_cap_does_not(path):
 
 def test_unknown_task_is_refused(path):
     with pytest.raises(UnknownTask):
-        Ledger(path).reserve("V2", Decimal("0.01"), model="m")
+        Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).reserve("V2", Decimal("0.01"), model="m")
 
 
 def test_reserve_needs_the_owners_approval(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     with pytest.raises(ApprovalRequired):
         led.reserve("reserve", Decimal("0.01"), model="m")
     with pytest.raises(ApprovalRequired):
@@ -98,13 +149,13 @@ def test_reserve_needs_the_owners_approval(path):
 
 
 def test_an_overrun_is_recorded_as_spent_not_clipped(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     led.settle(led.reserve("demo", Decimal("0.01"), model="m"), Decimal("0.05"))
     assert led.summary().tasks["demo"].settled == Decimal("0.05")
 
 
 def test_exception_inside_charge_bills_the_full_estimate(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     with pytest.raises(TimeoutError), led.charge("V2V3", Decimal("0.20"), model="m"):
         raise TimeoutError("response lost after sending")
     s = led.summary().tasks["V2V3"]
@@ -113,14 +164,14 @@ def test_exception_inside_charge_bills_the_full_estimate(path):
 
 
 def test_forgetting_to_settle_bills_the_estimate(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     with led.charge("V2V3", Decimal("0.20"), model="m"):
         pass
     assert led.summary().tasks["V2V3"].settled == Decimal("0.20")
 
 
 def test_cancel_before_sending_costs_nothing(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     with led.charge("V2V3", Decimal("0.20"), model="m") as c:
         c.cancel("cache hit after all")
     s = led.summary().tasks["V2V3"]
@@ -128,14 +179,14 @@ def test_cancel_before_sending_costs_nothing(path):
 
 
 def test_settle_inside_charge_records_the_actual_cost(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     with led.charge("V2V3", Decimal("0.20"), model="m") as c:
         c.settle(0.0123, prompt_tokens=100, completion_tokens=20)
     assert led.summary().tasks["V2V3"].settled == Decimal("0.0123")
 
 
 def test_a_reservation_cannot_be_settled_twice(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     rid = led.reserve("demo", Decimal("0.1"), model="m")
     led.settle(rid, Decimal("0.1"))
     with pytest.raises(Exception, match="already closed"):
@@ -143,7 +194,7 @@ def test_a_reservation_cannot_be_settled_twice(path):
 
 
 def test_negative_or_nan_costs_are_refused(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     rid = led.reserve("demo", Decimal("0.1"), model="m")
     for bad in (-0.01, float("nan"), float("inf")):
         with pytest.raises(ValueError):
@@ -151,7 +202,7 @@ def test_negative_or_nan_costs_are_refused(path):
 
 
 def test_floats_do_not_drift(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     for _ in range(10):
         led.settle(led.reserve("demo", 0.1, model="m"), 0.1)
     assert led.summary().tasks["demo"].settled == Decimal("1.0")
@@ -159,10 +210,10 @@ def test_floats_do_not_drift(path):
 
 def test_a_second_ledger_on_the_same_file_sees_the_spend(path):
     """Two tracks, two processes, one file."""
-    Ledger(path).settle(Ledger(path).reserve("demo", Decimal("2.5"), model="m"),
+    Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).settle(Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).reserve("demo", Decimal("2.5"), model="m"),
                         Decimal("2.5"))
     with pytest.raises(BudgetExceeded):
-        Ledger(path).reserve("demo", Decimal("1"), model="m")
+        Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).reserve("demo", Decimal("1"), model="m")
 
 
 def test_concurrent_callers_never_exceed_the_cap(path):
@@ -171,7 +222,7 @@ def test_concurrent_callers_never_exceed_the_cap(path):
     refused: list[str] = []
 
     def worker():
-        led = Ledger(path)
+        led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
         try:
             rid = led.reserve("demo", Decimal("0.25"), model="m")
         except BudgetExceeded:
@@ -186,11 +237,11 @@ def test_concurrent_callers_never_exceed_the_cap(path):
     for t in threads:
         t.join()
     assert len(granted) == 12 and len(refused) == 28
-    assert Ledger(path).summary().tasks["demo"].settled == Decimal("3.00")
+    assert Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).summary().tasks["demo"].settled == Decimal("3.00")
 
 
 def test_a_corrupt_line_is_an_error_not_a_skipped_record(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     led.settle(led.reserve("demo", Decimal("1"), model="m"), Decimal("1"))
     with path.open("a", encoding="utf-8") as fh:
         fh.write('{"event": "settle", "task": "demo", "cost_u\n')
@@ -201,7 +252,7 @@ def test_a_corrupt_line_is_an_error_not_a_skipped_record(path):
 def test_stale_reservation_stays_counted(path):
     t0 = datetime(2026, 10, 14, tzinfo=UTC)
     clock = [t0]
-    led = Ledger(path, clock=lambda: clock[0])
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL, clock=lambda: clock[0])
     led.reserve("demo", Decimal("2"), model="m")          # process died here
     clock[0] = t0 + timedelta(hours=5)
     s = led.summary().tasks["demo"]
@@ -211,7 +262,7 @@ def test_stale_reservation_stays_counted(path):
 
 
 def test_every_line_is_json_with_task_model_and_time(path):
-    led = Ledger(path)
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
     led.settle(led.reserve("R5", Decimal("0.1"), model="anthropic/x",
                            purpose="paraphrase 3", track="B"), Decimal("0.09"))
     lines = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
@@ -234,4 +285,4 @@ def test_estimate_errs_high():
 
 def test_zero_estimate_is_refused(path):
     with pytest.raises(ValueError):
-        Ledger(path).reserve("demo", 0, model="m")
+        Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).reserve("demo", 0, model="m")

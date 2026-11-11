@@ -1,13 +1,13 @@
 """The shared API spend ledger. Every paid call goes through here.
 
-The top-up for the remaining work is about $25, split into caps by task
-(build plan §4.6). This module enforces them in code: a call that *could*
+Caps by task come from the November plan (Part 1, section 1.4); the October
+tasks are closed at what they spent (``LEGACY_CAPS``). This module enforces them in code: a call that *could*
 take a task over its cap is refused **before** it is sent, not noticed after.
 
     from bima.llm.budget import Ledger
 
     ledger = Ledger()
-    with ledger.charge("V2V3", estimate_usd=0.004, model="claude-haiku-4-5",
+    with ledger.charge("A1_advisor", estimate_usd=0.004, model="claude-haiku-4-5",
                        purpose="letter draft, scenario 17") as charge:
         response = client.complete(prompt)          # the paid call
         charge.settle(response.cost_usd,
@@ -66,34 +66,45 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
-#: Caps from the build plan, §4.6, in US dollars. These cover the ~$25 top-up
-#: only; spend before it is recorded in reports/00, 04 and 05 and is not here.
-#: R5 is the Anthropic prompt-paraphrase study (~$12.93) plus guided
-#: completion at n = 200 (~$1). V2V3 covers development and evaluation of the
-#: letters (V2) and the explainer (V3) together, as the plan states it.
-CAPS: dict[str, Decimal] = {
-    "R5": Decimal("14"),
-    "V2V3": Decimal("5"),
-    "demo": Decimal("3"),
-    "reserve": Decimal("3"),
-    #: A separate account: an Anthropic API key with $190 of credit, given by
-    #: the owner on 22 Oct 2026 for a thorough analysis across Claude models
-    #: (direct API, not OpenRouter). $5 is kept back as a margin against any
-    #: difference between token-priced estimates and Anthropic's billing.
-    "claude_direct": Decimal("140"),
-    #: Track A's share of the same Anthropic credit (its model-ladder study,
-    #: found running outside the ledger on 22 Oct; split agreed in TASKS.md).
-    "claude_direct_A": Decimal("45"),
+#: October tasks, **closed**: each cap is what the task had committed (settled
+#: plus open reservations) on 11 Nov 2026, when the November plan replaced the
+#: October caps. Their history stays in the ledger and in every summary; any
+#: new call charged to them is refused. Before 11 Nov the caps were R5 $14,
+#: V2V3 $5, demo $3, reserve $3 (the ~$25 OpenRouter top-up, build plan §4.6),
+#: claude_direct $140 and claude_direct_A $45 (the owner's Anthropic credit of
+#: 22 Oct, split B/A).
+LEGACY_CAPS: dict[str, Decimal] = {
+    "R5": Decimal("13.94768186666666666666666667"),
+    "V2V3": Decimal("0"),
+    "demo": Decimal("0"),
+    "reserve": Decimal("1.52707283"),
+    "claude_direct": Decimal("84.33959415000005236987"),
+    "claude_direct_A": Decimal("0"),
 }
+
+#: The November plan (Part 1, section 1.4), in US dollars: $200 of Anthropic
+#: budget decided by the owner on 11 Nov 2026 (decision N4). Gemini and Sarvam
+#: credits are separate and not capped here.
+NOVEMBER_CAPS: dict[str, Decimal] = {
+    "B3_ladder": Decimal("70"),        # B3: fresh-claim model ladder, M2, M3
+    "B6_termrisk": Decimal("15"),      # B6: clause pre-labels, two families
+    "B4B5_docs": Decimal("10"),        # B4/B5: document classification, premium tables
+    "B5_r6_annotator": Decimal("5"),   # B5: R6 second annotator (Gemini first)
+    "A1_advisor": Decimal("40"),       # A1: advisor chatbot and explainer
+    "A4A5_claims": Decimal("25"),      # A4/A5: claim extraction, letters, 450-letter eval
+    "demo_nov": Decimal("5"),          # demo rehearsal and fixtures
+    "reserve_nov": Decimal("30"),      # ask the owner first
+}
+
+CAPS: dict[str, Decimal] = {**LEGACY_CAPS, **NOVEMBER_CAPS}
 
 #: The sum of the caps. Also enforced on its own, so that adding a task to
 #: ``CAPS`` cannot raise total spend without someone changing this line too.
-#: $25 OpenRouter top-up + $185 of the owner's Anthropic credit (B $140, A $45).
-TOTAL_CAP = Decimal("210")
+TOTAL_CAP = sum(LEGACY_CAPS.values(), Decimal(0)) + Decimal("200")
 
 #: Tasks that may only be charged with the owner's explicit approval
 #: (build plan §7: "spend from the reserve ... stop and ask").
-NEEDS_APPROVAL = frozenset({"reserve"})
+NEEDS_APPROVAL = frozenset({"reserve", "reserve_nov"})
 
 #: An open reservation older than this is treated as a call that died without
 #: settling, and charged at its estimate (it stays counted, it just stops
@@ -191,11 +202,11 @@ class Summary:
         return sum((t.committed for t in self.tasks.values()), ZERO)
 
     def format(self) -> str:
-        rows = [f"{'task':<9}{'cap':>8}{'spent':>10}{'open':>9}{'left':>9}{'calls':>7}"]
+        rows = [f"{'task':<16}{'cap':>8}{'spent':>10}{'open':>9}{'left':>9}{'calls':>7}"]
         for t in self.tasks.values():
-            rows.append(f"{t.task:<9}{t.cap:>8.2f}{t.settled:>10.4f}"
+            rows.append(f"{t.task:<16}{t.cap:>8.2f}{t.settled:>10.4f}"
                         f"{t.reserved:>9.4f}{t.remaining:>9.4f}{t.calls:>7}")
-        rows.append(f"{'total':<9}{TOTAL_CAP:>8.2f}{self.settled:>10.4f}"
+        rows.append(f"{'total':<16}{TOTAL_CAP:>8.2f}{self.settled:>10.4f}"
                     f"{self.committed - self.settled:>9.4f}"
                     f"{TOTAL_CAP - self.committed:>9.4f}")
         return "\n".join(rows)
@@ -272,6 +283,8 @@ class Ledger:
                            for task, cap in self.caps.items()})
         open_reservations: dict[str, dict] = {}
         for ev in events:
+            if ev["event"] == "price":
+                continue
             task = ev["task"]
             spend = summary.tasks.setdefault(task, TaskSpend(task, ZERO))
             if ev["event"] == "reserve":
@@ -303,6 +316,37 @@ class Ledger:
             fh.flush()
             os.fsync(fh.fileno())
 
+    def record_price(self, model: str, *, input_per_million: str | Decimal,
+                     output_per_million: str | Decimal, source: str,
+                     retrieved: str, batch_discount: str | Decimal = "0.5",
+                     note: str = "") -> None:
+        """Record the price used for ``model``, where it came from and when.
+
+        Prices live in the ledger, not in code comments (November plan,
+        section 1.4), so every reconciliation can see which rate a cost was
+        computed at. The latest record for a model wins.
+        """
+        if not source.strip():
+            raise ValueError("a price needs its source (a URL or document)")
+        try:
+            datetime.strptime(retrieved, "%Y-%m-%d")
+        except ValueError as err:
+            raise ValueError(f"retrieved must be YYYY-MM-DD, got {retrieved!r}") from err
+        with self._locked():
+            self._append({
+                "event": "price", "model": model,
+                "input_per_million": str(_money(input_per_million)),
+                "output_per_million": str(_money(output_per_million)),
+                "batch_discount": str(_money(batch_discount)),
+                "source": source, "retrieved": retrieved, "note": note,
+                "utc": self._clock().isoformat(),
+            })
+
+    def prices(self) -> dict[str, dict]:
+        """The latest price record per model."""
+        with self._locked():
+            return {ev["model"]: ev for ev in self._events() if ev["event"] == "price"}
+
     def reserve(self, task: str, estimate_usd: float | Decimal, *,
                 model: str, purpose: str = "", track: str | None = None,
                 approval: str | None = None) -> str:
@@ -322,6 +366,10 @@ class Ledger:
         with self._locked():
             summary = self._summarise(self._events())
             spend = summary.tasks[task]
+            if task in LEGACY_CAPS and self.caps.get(task) == LEGACY_CAPS[task]:
+                raise BudgetExceeded(
+                    f"{task}: closed on 11 Nov 2026 (November plan replaced the "
+                    f"October caps); charge one of {sorted(NOVEMBER_CAPS)}")
             if spend.committed + estimate > spend.cap:
                 raise BudgetExceeded(
                     f"{task}: ${spend.settled:.4f} spent + ${spend.reserved:.4f} "
@@ -425,8 +473,14 @@ def estimate_usd(prompt_chars: int, max_output_tokens: int, *,
 
 
 def main() -> None:
+    import sys
     ledger = Ledger()
     print(f"ledger: {ledger.path}")
+    if sys.argv[1:] == ["prices"]:
+        for model, p in sorted(ledger.prices().items()):
+            print(f"{model:<22} in ${p['input_per_million']}/M  out ${p['output_per_million']}/M"
+                  f"  batch x{p['batch_discount']}  {p['retrieved']}  {p['source']}")
+        return
     print(ledger.summary().format())
 
 

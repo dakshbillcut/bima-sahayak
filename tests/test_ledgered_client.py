@@ -19,7 +19,10 @@ def _client(cls, monkeypatch, response):
 
 @pytest.fixture
 def ledger(tmp_path):
-    return Ledger(tmp_path / "spend.jsonl")
+    # Own caps: these tests are about the client, not the plan's cap table
+    # (R5 was closed when the November plan replaced the October caps).
+    return Ledger(tmp_path / "spend.jsonl", caps={"R5": Decimal("14")},
+                  total_cap=Decimal("14"))
 
 
 def test_actual_cost_is_settled(ledger, monkeypatch):
