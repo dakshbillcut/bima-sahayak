@@ -261,3 +261,67 @@ bootstrap, 10,000 resamples, seed 20261014).
 V2 fact-lock violation rate and V3 answer accuracy (Track A). A3 v2 is A3v2-0 to A3v2-3. V1 steps 2–4 are rows V1-6 to V1-9; R2 is L-R2a to L-R2c; R3 is C6b and
 C6c; R5 is A1-11 to A1-13 and C3b; R4, R8, W1, W4, W5 research and R7 are in the
 Track B add-ons section.
+
+---
+
+## November 2026 (Track B, B1–B9)
+
+Every row: number, n, interval, file, command. "Post hoc" marks analyses
+decided after seeing results.
+
+### A3 health v3 (B2): `results/a3_v3.json`, `python scripts/analyse_a3_v3.py`
+
+| ID | Number | n / interval | Notes |
+|---|---|---|---|
+| N-A3-1 | ModernBERT-large macro-F1 **0.727** | [0.690, 0.761]; 794 ex., 229 awards, 5 books; 5 seeds, sd 0.016 | best encoder; lr 1e-5 chosen on dev |
+| N-A3-2 | bert-base 0.699, InLegalBERT 0.696, legal-bert 0.695, InLegalBERT+CNLI 0.685 | intervals in file | award-clustered bootstrap, 10,000 |
+| N-A3-3 | ContractNLI effect (InLegalBERT+CNLI − InLegalBERT) **−0.011** | [−0.029, +0.007], p_BH 0.24 | no longer helps (was +, "4 of 4 encoders", Phase 2) |
+| N-A3-4 | v2 → v3 encoder drop: 0.81–0.84 → 0.69–0.73 | — | v2 had 2 test books; v3 has 5 books and a near-duplicate check |
+
+### B3 fresh claims: `results/b3_analysis.json`, `python scripts/analyse_b3.py` (synthetic)
+
+| ID | Number | n / interval | Notes |
+|---|---|---|---|
+| N-B3-1 | Fable 5.2 PAL **0.990**, direct 0.987 | 300 claims; [0.971, 0.997] | 1.000 excluding 11 flagged claims (post hoc) |
+| N-B3-2 | Opus 5.5 PAL **0.983**; pass^3 on hard **0.99** | 300 / 100 claims | pass^3 1.000 (98/98) excluding flagged |
+| N-B3-3 | Sonnet 5.5 structured **0.980**, direct 0.973, CoT 0.967, PAL 0.923 | 300 claims | |
+| N-B3-4 | Haiku 4.5: direct **0.08**, structured 0.17, CoT 0.70, PAL 0.72 | 300 claims | method still decisive for older models |
+| N-B3-5 | Haiku 5.5: 0.58 (CoT) to 0.77 (structured) | 300 claims | below Haiku 4.5 PAL |
+| N-B3-6 | Sonnet 4.6 (temp 0): 0.73 (PAL) to 0.85 (structured) | 300 claims | |
+| N-B3-7 | Stress set (≥ 4 rules), best: Sonnet 5.5 CoT / structured 0.99 | 100 claims | no model 100% |
+| N-B3-8 | Sonnet 5.5 direct by effort: high 0.973, medium **0.733**, low **0.783**; 0 thinking tokens at low/medium | 300 claims | effort switched thinking off |
+| N-B3-9 | Opus 5.5 direct by effort: low 0.970, medium 0.953, high 0.967 | 300 claims | flat |
+| N-B3-10 | Answer-key audit: 11/300 test, 4/100 stress claims flagged | — | post hoc; `results/b3_answer_key_audit.json` |
+
+### B6 dicey terms
+
+| ID | Number | n / interval | File |
+|---|---|---|---|
+| N-B6-1 | 14,730 clauses from 133 documents (11,447 distinct texts) | — | `results/b6_clauses.json` |
+| N-B6-2 | Pre-label agreement (Claude Haiku 5.5 v. Gemini Flash-Lite), kappa: discretionary 0.50, undefined 0.38, ambiguous 0.21, hidden limitation 0.07, not-a-clause 0.68 | 10,951 texts | `results/b6_prelabels_full.json` |
+| N-B6-3 | Health awards decided for the policyholder 48.9%; "not medically necessary" **73%** [60, 83]; non-payable items 74% [54, 87] | 2,344 decided | `results/b6_dispute_evidence.json` |
+
+### B1 answers, B4, B7, B8, B9
+
+| ID | Number | File |
+|---|---|---|
+| N-C-1 | Corpus: 15,305 awards (6,767 + 8,538); health with known outcome 2,436 | B1 answers Q10 |
+| N-C-2 | Outcome-known, main file: **69.7%** (supersedes K4's 67.8%) | `scripts/b1_facts/counts.py` |
+| N-C-3 | 208 records over 50,000 chars (book-split failures) | `scripts/b1_facts/big.py` |
+| N-C-4 | 384 health duplicates removed by the 14 Oct dedup (supersedes "none" and "167") | `data/processed/award_duplicates.jsonl` |
+| N-B4-1 | Held: 3,434 documents (health 307, life 2,523, general 604); Arogya Sanjeevani found for 6/20 insurer-line groups, Saral Jeevan Bima 14/21 | `results/b4_held.json` |
+| N-B7-1 | Claim-understander benchmark: 200 synthetic cases, 600 images, 87 letters with injected wrongful deductions | `results/b7_benchmark.json` |
+| N-B8-1 | B2 time split: allowed rate 63% (fit) → 15% (test years); raw models at or below majority | `results/b8_b2_time_split.json` |
+| N-GPU | GPU hours measured: 15.49 (9.30 before November + 6.19 B2 v3) + R3 ≈ 0.65 + B6 | `docs/REPRODUCIBILITY.md` |
+
+### Superseded or withdrawn (November)
+
+| Old | New | Reason |
+|---|---|---|
+| V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); human recheck kit `tools/b8_detectors` |
+| GPU hours 4.78 | 15.49 + | omitted A3 v2 and R2; now includes B2 v3 |
+| K4 67.8% outcome-known | 69.7% | pre-dedup figure |
+| "health has no duplicates" / "167 health duplicates" | 384 | by text, not id |
+| A3 health v2 encoders 0.81–0.84, "fine-tuning beats prompting" | v3 0.69–0.73 | 2-book test; see N-A3-* |
+| ContractNLI "helps 4 of 4 encoders" (health) | −0.011 [−0.029, +0.007] | v3 split |
+| "$12.96 over 3,105 calls" (R5) | $12.96 over **3,097** calls | 3,105 is the reserved count |

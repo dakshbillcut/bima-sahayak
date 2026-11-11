@@ -97,4 +97,80 @@ written when A1 is built.
 
 ## Track B
 
-_Track B writes here._
+Research limitations and threats to validity, in plain words (B10). Each one
+names the file where the evidence is.
+
+### Data
+
+1. **No human labels anywhere in the corpus results.** Outcome, denial
+   grounds, A3 entailment labels, B1 relevance, V1 detector precision and
+   W5's filter check all come from rules or from Claude agents. The human
+   kits now exist (`tools/b8_*`, `tools/term_review`, `tools/handcalc`,
+   `tools/r6`) but have not been filled in.
+2. **Grounds are mentions, not reasons.** A denial ground is any regex match
+   in the award, including the complainant's and insurer's submissions
+   (`src/bima/parsing/award_parser.py`).
+3. **208 award records are several awards stuck together** (book-split
+   failures over 50,000 characters). They are in every corpus count; A3, B1
+   and B2 drop them. All 113 "recent health" awards come from one such PDF.
+4. **Line of business comes from file names**, and 59% of the recent awards
+   (15% of the older ones) have no date.
+5. **Outcome rates shift sharply by year** (health awards decided for the
+   policyholder: 96% in 2011, 30% in 2012, 0% of 122 in 2014). Most likely
+   this is which books and centres fall in which year, not real-world
+   change. B2's 0.82 grouped-fold accuracy does not survive a time split
+   (`results/b8_b2_time_split.json`).
+6. **Personal data:** the corpus names complainants and states medical
+   conditions. It is to be published unredacted on the owner's decision (N3);
+   see `docs/PERMISSIONS.md` §0 and the datasheet.
+7. **Coverage of Indian products is unknown** until IRDAI's lists are
+   downloaded. The documents held cover 14 health and 21 life insurers;
+   Arogya Sanjeevani is found for only 6 of 20 insurer-line groups
+   (`reports/B4_coverage.md`).
+8. **The B1 benchmark cannot be regenerated as run:** query ids were not
+   saved, the run used the pre-dedup corpus, and the code of the day is not
+   recoverable.
+
+### Synthetic claims (A1, B3, B4, B7)
+
+9. **Synthetic, one layout family, no handwriting, hard-coded price bands with
+   no cited source.** B3's sets are a stress mix chosen to make rules
+   interact (22% repudiated in the pool, 30% with a deductible), not a sample
+   of real claims.
+10. **Answer-key ambiguity was found after the main B3 run** (11/300 test
+    claims: "calculus", accident carve-out). Results are reported with and
+    without them. The newest models' remaining errors sit mostly on these
+    claims, so B3 no longer measures their arithmetic well.
+11. **Mixed ward + ICU stays are excluded.** The engine applies one limit to a
+    whole stay (Track A, A0.3), so the correct answer on a mixed stay is open.
+12. **Models are told which lines are non-payable**, so B3 measures rule
+    application, not detection. The generator also charges "Oxygen mask" as
+    payable although it is on the IRDAI list.
+
+### Models and statistics
+
+13. **A3 v3 test has 229 awards from 5 books.** The smallest difference
+    detectable at 80% power is about 0.08 macro-F1; smaller ones are
+    unresolved. Train shrank to 1,850 examples.
+14. **Fine-tuned weights:** before November no evaluated model was saved.
+    B2 and B6 now save every evaluated model with its sha256.
+15. **5-generation Claude models run at default sampling** (the API refuses
+    temperature), so their run-to-run variation is not like-for-like with
+    the temperature-0 models.
+16. **Effort settings change behaviour, not just cost.** Sonnet 5.5 at
+    low or medium effort stopped thinking on the direct prompt and lost about 20
+    points (`reports/B3_results.md`).
+17. **Contamination:** on Qwen2.5-3B the canonical-order test rejects
+    exchangeability (p = 0.0105, not yet replicated on a second family). The
+    Claude guided-completion gap is tiny and negative, but its per-award rows
+    were lost.
+18. **Silver labels for B6** come from two LLM families that agree only
+    moderately (kappa 0.07 to 0.68 by flag). "Conflicting" has 13 agreed
+    positives, too few to learn; the classifier's real accuracy waits for
+    the human gold set.
+19. **Several result files were written from dirty working trees** before
+    November (R2 dataset, W5, V1 precision, model ladder M1), so their exact
+    code is not recoverable.
+20. **Spend outside the ledger:** Track A's 22 Oct model ladder (about $30) was
+    computed from tokens, not billed figures. No spend has been reconciled
+    with a provider console.
