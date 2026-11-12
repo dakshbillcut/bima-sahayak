@@ -1,0 +1,174 @@
+{
+  "InLegalBERT": {
+    "runs": 5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "silver_dev_macro_f1_mean": 0.7505,
+    "silver_dev_macro_f1_seed_sd": 0.0102,
+    "per_run": [
+      0.7402,
+      0.764,
+      0.7514,
+      0.7561,
+      0.7406
+    ],
+    "best_epochs": [
+      3,
+      4,
+      3,
+      3,
+      4
+    ],
+    "per_flag_mean": {
+      "ambiguous": 0.6359,
+      "discretionary": 0.9029,
+      "undefined_term": 0.8896,
+      "hidden_limitation": 0.5735
+    },
+    "per_flag_sd": {
+      "ambiguous": 0.0189,
+      "discretionary": 0.0209,
+      "undefined_term": 0.0049,
+      "hidden_limitation": 0.0253
+    },
+    "train_minutes_total": 38.4,
+    "peak_gpu_mem_mb_max": 3594.5,
+    "device": "NVIDIA RTX A4000",
+    "weights_sha256": {
+      "s0": "e9ff66d7ee41837654b9f8730ebaaab07648d4fa05374fbfbbf6d1bab9230977",
+      "s1": "0650ef16dd1af910022bb7ff928ce25270a0a2b62ed674f904927ff1a9870fee",
+      "s2": "3ba9079a6d3b9ff6513c4e2dea0a21b33f9ff74d760e56a874ee01316ed58a3b",
+      "s3": "090f6b345d5942aeef6a8f4ae91e56588c5d6321d14540ff97690a0196de534e",
+      "s4": "7d48bd267649015d952c14b751ebf55cd7ae0f6decf18c74a9e426c2b7c6c9a9"
+    }
+  },
+  "ModernBERT-large": {
+    "runs": 5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "silver_dev_macro_f1_mean": 0.8214,
+    "silver_dev_macro_f1_seed_sd": 0.0055,
+    "per_run": [
+      0.8208,
+      0.83,
+      0.8157,
+      0.8181,
+      0.8226
+    ],
+    "best_epochs": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "per_flag_mean": {
+      "ambiguous": 0.7039,
+      "discretionary": 0.9264,
+      "undefined_term": 0.9029,
+      "hidden_limitation": 0.7526
+    },
+    "per_flag_sd": {
+      "ambiguous": 0.0206,
+      "discretionary": 0.0139,
+      "undefined_term": 0.0064,
+      "hidden_limitation": 0.019
+    },
+    "train_minutes_total": 141.6,
+    "peak_gpu_mem_mb_max": 11917.4,
+    "device": "NVIDIA RTX A4000",
+    "weights_sha256": {
+      "s0": "29711c003c3e6cfcc51d4461c69ccf1ef8abef65702396f4f57a20de7fdfbc31",
+      "s1": "9b5bf50d7cd0a76426153bb3b448fedef2bf537d7da34bd6d7fe04e51c6c4b21",
+      "s2": "53935e72ec5e5dcce1823cd49f846d25243ddd426abff2f7923ac7e27198a23b",
+      "s3": "040d7931c9b16017da8b375dfb41d2fa3b65aeed46d37000d2202ca1708995c9",
+      "s4": "39c84e160043b7853c1bbad8f6af1e0202f6154fdd637356b42d79462e8ec524"
+    }
+  },
+  "note": "Silver-dev = clauses where Claude Haiku 5.5 and Gemini 2.5 Flash-Lite agreed; 'conflicting' has no dev positives and is not scored. Not a human evaluation.",
+  "_provenance": {
+    "script": "scripts\\summarise_b6_models.py",
+    "argv": [],
+    "git": {
+      "commit": "2e44d07aa909",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-12T22:45:26+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "runs\\b6_model\\InLegalBERT-s0.json": {
+        "exists": true,
+        "bytes": 55324,
+        "sha256": "e65b8e2f1e0520d3"
+      },
+      "runs\\b6_model\\InLegalBERT-s1.json": {
+        "exists": true,
+        "bytes": 55357,
+        "sha256": "fbdc587a4705b58c"
+      },
+      "runs\\b6_model\\InLegalBERT-s2.json": {
+        "exists": true,
+        "bytes": 55320,
+        "sha256": "24d1ac9b9280a233"
+      },
+      "runs\\b6_model\\InLegalBERT-s3.json": {
+        "exists": true,
+        "bytes": 55301,
+        "sha256": "6ea8f80dc44076d7"
+      },
+      "runs\\b6_model\\InLegalBERT-s4.json": {
+        "exists": true,
+        "bytes": 55374,
+        "sha256": "97208382ffb3fc82"
+      },
+      "runs\\b6_model\\ModernBERT-large-s0.json": {
+        "exists": true,
+        "bytes": 57021,
+        "sha256": "bc2b353b76ff7774"
+      },
+      "runs\\b6_model\\ModernBERT-large-s1.json": {
+        "exists": true,
+        "bytes": 57023,
+        "sha256": "f93d37eab62e6124"
+      },
+      "runs\\b6_model\\ModernBERT-large-s2.json": {
+        "exists": true,
+        "bytes": 57042,
+        "sha256": "b199f08a7e60e23b"
+      },
+      "runs\\b6_model\\ModernBERT-large-s3.json": {
+        "exists": true,
+        "bytes": 57031,
+        "sha256": "4f29961d1de9c88a"
+      },
+      "runs\\b6_model\\ModernBERT-large-s4.json": {
+        "exists": true,
+        "bytes": 57099,
+        "sha256": "de95ad9aa72accb5"
+      }
+    }
+  }
+}
