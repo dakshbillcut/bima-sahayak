@@ -277,6 +277,8 @@ decided after seeing results.
 | N-A3-2 | bert-base 0.699, InLegalBERT 0.696, legal-bert 0.695, InLegalBERT+CNLI 0.685 | intervals in file | award-clustered bootstrap, 10,000 |
 | N-A3-3 | ContractNLI effect (InLegalBERT+CNLI − InLegalBERT) **−0.011** | [−0.029, +0.007], p_BH 0.24 | no longer helps (was +, "4 of 4 encoders", Phase 2) |
 | N-A3-4 | v2 → v3 encoder drop: 0.81–0.84 → 0.69–0.73 | — | v2 had 2 test books; v3 has 5 books and a near-duplicate check |
+| N-A3-5 | **Prompted on v3 (13 Nov):** 3-shot Claude Haiku 5.5 **0.745** [0.707, 0.781], zero-shot 0.739 [0.702, 0.775]; Gemini 2.5 Flash-Lite zero-shot 0.680, 3-shot 0.579 | 794 ex., 3 runs each; run sd ≤ 0.008 | best prompted arm is above every encoder |
+| N-A3-6 | Every fine-tuned − best-prompted difference **negative**: −0.018 (ModernBERT, [−0.066, +0.028]) to −0.060 (InLegalBERT+CNLI, [−0.107, −0.012]); 4 of 5 exclude zero unadjusted, **none after BH** (p_BH 0.075, family of 6) | paired, award-clustered | pre-registered weakening condition met: "fine-tuning beats prompting" not supported. Haiku 4.5 arm not run (budget cap) |
 
 ### B3 fresh claims: `results/b3_analysis.json`, `python scripts/analyse_b3.py` (synthetic)
 
@@ -299,6 +301,7 @@ decided after seeing results.
 |---|---|---|---|
 | N-B6-1 | 14,730 clauses from 133 documents (11,447 distinct texts) | — | `results/b6_clauses.json` |
 | N-B6-2 | Pre-label agreement (Claude Haiku 5.5 v. Gemini Flash-Lite), kappa: discretionary 0.50, undefined 0.38, ambiguous 0.21, hidden limitation 0.07, not-a-clause 0.68 | 10,951 texts | `results/b6_prelabels_full.json` |
+| N-B6-4 | Clause classifiers on **silver-dev** (agreement with the two families' consensus, not people): ModernBERT-large macro-F1 **0.821** (seed sd 0.006; discretionary 0.93, undefined 0.90, hidden limitation 0.75, ambiguous 0.70), InLegalBERT 0.751 (sd 0.010) | 1,311 dev texts; 5 seeds each | `results/b6_models_silver_dev.json`; `python scripts/summarise_b6_models.py` |
 | N-B6-3 | Health awards decided for the policyholder 48.9%; "not medically necessary" **73%** [60, 83]; non-payable items 74% [54, 87] | 2,344 decided | `results/b6_dispute_evidence.json` |
 
 ### B1 answers, B4, B7, B8, B9
@@ -312,7 +315,7 @@ decided after seeing results.
 | N-B4-1 | Held: 3,434 documents (health 307, life 2,523, general 604); Arogya Sanjeevani found for 6/20 insurer-line groups, Saral Jeevan Bima 14/21 | `results/b4_held.json` |
 | N-B7-1 | Claim-understander benchmark: 200 synthetic cases, 600 images, 87 letters with injected wrongful deductions | `results/b7_benchmark.json` |
 | N-B8-1 | B2 time split: allowed rate 63% (fit) → 15% (test years); raw models at or below majority | `results/b8_b2_time_split.json` |
-| N-GPU | GPU hours measured: 15.49 (9.30 before November + 6.19 B2 v3) + R3 ≈ 0.65 + B6 | `docs/REPRODUCIBILITY.md` |
+| N-GPU | GPU hours measured: 15.49 (9.30 before November + 6.19 B2 v3) + B6 classifiers **3.00** (10 runs, 180 min) + R3 ≈ 0.65 = **≈ 19.1 h**, plus the B8 replication | `results/b6_models_silver_dev.json`; `docs/REPRODUCIBILITY.md` |
 
 ### Superseded or withdrawn (November)
 

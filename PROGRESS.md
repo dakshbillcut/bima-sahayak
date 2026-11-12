@@ -233,8 +233,9 @@ of `personal/policy.py`, superseded by the one on `main`.
 
 | | |
 |---|---|
-| Current task | **November plan** (`AGENT_B_PROMPT_NOV.md`): B1 done; **B2 running** (GPU); next B3 |
-| Done (November) | B1: answers for the record, ledger caps ($200) |
+| Current task | **November plan**: B8 item 5 (exchangeability replication, GPU) running; working paper `docs/paper/track_b_paper.html` |
+| Done (November) | B1; B2 (v3 encoders + prompted Haiku 5.5 / Gemini); B3 (ladder, M2, M3, audit, hand-calc kit); B6 steps 1–6 (clauses, labels, pre-labels, gold page, silver, 10 classifiers trained, dispute evidence); B7 step 1 (benchmark); B8 kits 1–3 and item 6; B9 package (unpublished); B10 rows; R6 annotator B |
+| Waiting on the owner | IRDAI lists (not on this machine, see disagreement 6); B9 destination + HF token; Haiku 4.5 arm on A3 v3 ($4.05 v. $3.46 left in `B3_ladder`); R6 annotator A; people for the six kits |
 | Done (October) | B1–B4, W1, W4, R2, R3, R4, R5, R7, R8, W5 research |
 | Worktree / branch | `../bima-trackB` (worktree of `Minor Project_DakshAmey`, where the data lives), `trackB/nov-b1` |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 3 and "Track B answers for the record" |
@@ -274,6 +275,11 @@ new call. Prices live in the ledger: `python -m bima.llm.budget prices`.
    but was never committed or reported; now committed.
 5. **N4 "$200":** about $114 of the 22 Oct $190 credit was already used. The
    owner confirmed on 11 Nov that $200 is available.
+6. **12 Nov update, item 1 (IRDAI files in `data/manual/irdai/`):** on 13 Nov
+   no `data/manual/` folder exists in any checkout on this machine
+   (`Minor Project_DakshAmey`, `bima-trackB`, `bima-sahayak`,
+   `bima-trackA-a5`), nor in Downloads or OneDrive. The census denominator
+   (B4) therefore still waits; nothing was fetched from irdai.gov.in.
 
 ### V1 step 1 done at `9ca2455` (handoff to Track A)
 
@@ -465,12 +471,12 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 ### RUNNING jobs
 
-* **RUNNING: B2 A3 health v3 training** (GPU, RTX A4000), started about
-  18:15 IST 11 Nov. Command: `scripts/run_a3_v3.py sweep` then `final`.
-  Expected end about 00:30 IST 12 Nov (5–6 h). Log
-  `runs/a3_v3/{sweep,final}.console.log`; resumes run by run if killed. Track A:
-  no laptop latency or memory measurements until this line is cleared.
-* **RUNNING: B3 batch chain** (Anthropic Batches, no GPU), started about
-  19:00 IST 11 Nov: `runs/b3_chain.sh`, log `runs/b3_chain.log`, rows
-  `runs/b3/<label>/rows.jsonl`. Ten runs in the order fixed in
-  `reports/B3_design.md` (amendment); stops at the first refusal.
+* **RUNNING: B8 item 5, exchangeability replication on SmolLM3-3B-Base**
+  (GPU, RTX A4000), started 13 Nov. Pre-registered in
+  `reports/B8_exchangeability_replication_design.md` (`2e44d07`). Log
+  `runs/b8_exch_smollm3.log`; output
+  `results/exchangeability__HuggingFaceTB-SmolLM3-3B-Base.json`. About 1 h.
+  Track A: no laptop latency measurements until this line is cleared.
+* B2 v3 training and the B3 batch chain (11 Nov RUNNING lines) **finished**;
+  results committed (`84f55fe`, `305ff9d`). The chain's last run and B2's
+  Haiku 4.5 prompted arm were refused by the `B3_ladder` cap, as designed.

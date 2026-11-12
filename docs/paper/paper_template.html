@@ -1,0 +1,376 @@
+<title>Tools Decide, Models Explain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column for a working paper, with wide tables and figures allowed to break out to a wider measure. */
+:root {
+  --paper: #fbfbf9;
+  --ink: #1d2329;
+  --muted: #5b6672;
+  --rule: #d9dde1;
+  --panel: #f0f2f3;
+  --accent: #1f5f8b;
+  --warn: #9a5a00;
+  --bad: #a3322a;
+  --m-direct: #7b8794;
+  --m-cot: #b4730c;
+  --m-structured: #6e55b8;
+  --m-pal: #0d7a74;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15191d; --ink: #e3e7ea; --muted: #9aa5b0; --rule: #2e353c; --panel: #1d2329;
+    --accent: #79b4de; --warn: #e2a64b; --bad: #ef8a80;
+    --m-direct: #a3adb8; --m-cot: #e3a53f; --m-structured: #a892ee; --m-pal: #45c4bb;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15191d; --ink: #e3e7ea; --muted: #9aa5b0; --rule: #2e353c; --panel: #1d2329;
+  --accent: #79b4de; --warn: #e2a64b; --bad: #ef8a80;
+  --m-direct: #a3adb8; --m-cot: #e3a53f; --m-structured: #a892ee; --m-pal: #45c4bb;
+  color-scheme: dark;
+}
+html { background: var(--paper); }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 17px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 760px; margin: 0 auto; display: grid; gap: 0; }
+main > * { min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--sans); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: 2.05rem; font-weight: 600; margin: 0 0 .4rem; letter-spacing: -.01em; }
+h2 { font-size: 1.28rem; font-weight: 600; margin: 2.6rem 0 .6rem; padding-top: .6rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.03rem; font-weight: 600; margin: 1.8rem 0 .4rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kicker { font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+.byline { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-bottom: 1.6rem; }
+.abstract { background: var(--panel); padding: 1.1rem 1.25rem; border-radius: 4px; margin-bottom: 1.4rem; }
+.abstract h2 { border: 0; margin: 0 0 .4rem; padding: 0; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.abstract p:last-child { margin-bottom: 0; }
+code, .mono { font-family: var(--mono); font-size: .84em; }
+.num { font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; margin: .6rem 0 1.4rem; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: .82rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+caption { caption-side: top; text-align: left; font-family: var(--serif); font-size: .9rem; color: var(--muted); padding-bottom: .4rem; }
+th, td { text-align: left; padding: .38rem .55rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+td.r, th.r { text-align: right; }
+tr.sub td { color: var(--muted); }
+figure { margin: 1.2rem 0 1.6rem; }
+figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .tick { fill: var(--muted); font: 11px var(--sans); }
+.chart .axis { fill: var(--muted); font: 12px var(--sans); }
+.chart .lab { fill: var(--ink); font: 600 12px var(--sans); }
+.chart .na { fill: var(--muted); font: italic 10px var(--sans); }
+.chart .val { font: 600 11px var(--sans); }
+.chart .ci { stroke-width: 2.4; stroke-linecap: round; opacity: .55; }
+.chart .line { fill: none; stroke-width: 2.2; }
+.m-direct { stroke: var(--m-direct); fill: var(--m-direct); }
+.m-cot { stroke: var(--m-cot); fill: var(--m-cot); }
+.m-structured { stroke: var(--m-structured); fill: var(--m-structured); }
+.m-pal { stroke: var(--m-pal); fill: var(--m-pal); }
+.chart .line.s-enc { stroke: var(--accent); }
+.chart .line.s-pr { stroke: var(--m-cot); }
+.chart .dot.s-enc, .chart .val.s-enc { fill: var(--accent); }
+.chart .dot.s-pr, .chart .val.s-pr { fill: var(--m-cot); }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-family: var(--sans); font-size: .78rem; color: var(--muted); margin-top: .4rem; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.sq { border-radius: 1px; }
+.findings { display: grid; gap: .8rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.findings li { padding-left: .9rem; border-left: 3px solid var(--accent); }
+.findings b { font-family: var(--sans); font-size: .92rem; }
+.tag { font-family: var(--sans); font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: .08rem .4rem; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap; }
+.tag.cur { color: var(--accent); }
+.tag.sup { color: var(--warn); }
+.tag.wd { color: var(--bad); }
+.tag.pend { color: var(--muted); }
+.note { font-size: .92rem; color: var(--muted); }
+ol.refs, ul.plain { padding-left: 1.2rem; }
+ul.plain li, ol.refs li { margin-bottom: .35rem; }
+details { margin: .4rem 0 1rem; }
+summary { cursor: pointer; font-family: var(--sans); font-size: .9rem; font-weight: 600; color: var(--accent); }
+@media (max-width: 520px) { body { font-size: 16px; } h1 { font-size: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<main>
+<div class="kicker">Working paper · Track B (research and data) · 13 November 2026</div>
+<h1>Tools Decide, Models Explain: Auditing Indian Health-Insurance Claims with Deterministic Engines, Language Models and an Ombudsman Award Corpus</h1>
+<div class="byline">Bima Sahayak project. Written from the result files in the project repository; every number carries its source file in the appendix and in <code>reports/HEADLINE_NUMBERS.md</code>. Claim-level results on synthetic bills are marked synthetic.</div>
+
+<section class="abstract">
+<h2>Abstract</h2>
+<p>Indian retail health insurance settles claims through a stack of interacting rules: room-rent caps with proportionate deduction, co-payment, sub-limits, deductibles, waiting periods, exclusions and a list of 145 non-payable items. Policyholders rarely see the arithmetic. We build and evaluate the research layer of an assistant that checks settlements, reads policy wordings and supports appeals, under one design rule: every rupee, date and eligibility decision comes from deterministic code, and language models only choose tools and phrase results. We contribute (i) a deduplicated corpus of <span class="num">15,305</span> Insurance Ombudsman awards (2003–2023) with a datasheet and rebuild script; (ii) <span class="num">133</span> executable policy specifications parsed from insurers' own wordings, and <span class="num">14,730</span> segmented clauses with two-family LLM pre-labels for "dicey" wording; (iii) a stratified synthetic claim benchmark with an independent answer-key audit; and (iv) a series of pre-registered experiments. Three results stand out. First, on 300 fresh claims the newest Claude models (Sonnet 5.5, Opus 5.5, Fable 5.2) reach 92–99% exact rupee agreement with the engine, and no model reaches 100% on the hard stratum; most residual errors of the strongest models fall on 11 claims whose generated wording our audit flagged as ambiguous. Older and smaller models still depend heavily on method (Haiku 4.5: 8% direct, 72% program-aided). Second, a claimed advantage of fine-tuned legal encoders over prompting on clause–denial entailment did not survive stricter evaluation: it came from a duplicated source book, and on a five-book, near-duplicate-filtered test set a 3-shot small Claude model (0.745 macro-F1) is level with or above every encoder (0.685–0.727). Third, a likelihood test on an open 3B model favours the published order of Ombudsman awards over an equally coherent control (t = +2.65, p = 0.011), while Claude shows no guided-completion sign of memorisation. We report the corrections made along the way, including withdrawn claims, as part of the result.</p>
+</section>
+
+<h2 id="findings">Main findings</h2>
+<ul class="findings">
+<li><b>LLM settlement arithmetic has nearly closed, for the newest models only.</b> Fable 5.2 (PAL) 0.990 [0.971, 0.997] and Opus 5.5 (PAL) 0.983 on 300 stratified synthetic claims; Opus 5.5 PAL is right on all three runs for 99 of 100 hard claims. Haiku 4.5 direct answering scores 0.080. The deterministic engine is still the only arm at 100%.</li>
+<li><b>Reasoning effort is not a free dial.</b> At effort low or medium, Sonnet 5.5 produced zero thinking tokens on the direct method and fell from 0.973 to 0.783 and 0.733. Opus 5.5 stayed flat (0.953–0.970).</li>
+<li><b>"Fine-tuning beats prompting" is withdrawn.</b> The original 0.84 vs 0.68 gap came from a test set where 212 of 353 examples had premises in training. After two re-splits, encoders score 0.685–0.727 and 3-shot Claude Haiku 5.5 0.745; every encoder-minus-prompted difference is negative, none significant after Benjamini–Hochberg correction.</li>
+<li><b>A deterministic gate catches wrong drafts without false alarms.</b> 38 of 53 wrong Claude drafts and 42 of 48 wrong Gemini drafts flagged; 0 of 99 right drafts flagged; 0 of 4,000 false alarms on the engine's own answers.</li>
+<li><b>Open-model contamination signal.</b> Qwen2.5-3B prefers the published award order (pre-registered, p = 0.0105); 0.5B did not (p = 0.21). A pre-registered replication on a second family is reported in §4.6.</li>
+<li><b>Policy wordings are hard to read by construction.</b> 69.9% of 133 wordings have no findable definitions section; 37% use "in the opinion of the Company"-style discretion; awards that turn on "not medically necessary" go to the policyholder 73% of the time against a 48.9% baseline.</li>
+</ul>
+
+<h2 id="intro">1. Introduction</h2>
+<p>A cashless or reimbursement claim in India is settled by a third-party administrator or the insurer applying the policy wording to an itemised hospital bill. The wording and the IRDAI regulations fix the rules, but their interaction is easy to get wrong and hard to check: a room above the entitled category triggers a proportionate deduction on most other heads, except those the wording exempts; co-payment applies after or before sub-limits depending on the clause; a waiting period turns on the policy start date and declared conditions. A policyholder who wants to contest a deduction needs the arithmetic, the clause and, ideally, precedent from the Insurance Ombudsman.</p>
+<p>Language models are an obvious interface and a poor calculator. Our product rule is therefore <em>tools decide, models explain</em>: a deterministic engine computes payable amounts, a gate checks any model-written figure against the engine's feasible interval, and a fact lock rejects any number in generated text that did not come from a tool. The research questions follow from that rule.</p>
+<ol class="refs">
+<li><b>RQ1.</b> How close are current LLMs to the engine on settlement arithmetic, by model, method and rule complexity, and how stable are they across runs, wordings and reasoning-effort settings?</li>
+<li><b>RQ2.</b> Can a cheap deterministic check catch the model's errors without flagging correct answers?</li>
+<li><b>RQ3.</b> For reading disputes and policies, do fine-tuned legal encoders outperform prompted LLMs once evaluation leakage is removed?</li>
+<li><b>RQ4.</b> What does the Ombudsman record say about which clause types are disputed and how they are decided, and can award outcomes be predicted and calibrated?</li>
+<li><b>RQ5.</b> Is there evidence that the award corpus was seen in pre-training?</li>
+</ol>
+<p>This paper reports the research and data track (Track B). The product track (claim screens, appeal letters, chatbot) is reported separately; where Track B results depend on Track A code, we say so.</p>
+
+<h2 id="data">2. Data</h2>
+<h3>2.1 Insurance Ombudsman award corpus</h3>
+<p>We parsed 315 published award books (PDF, text layer only, no OCR) from the Council for Insurance Ombudsmen into individual awards. An award starts at a case- or complaint-number line followed within 700 characters by a "Vs" line or "Award dated", or at a "PROCEEDINGS BEFORE" banner. Outcomes come from a printed <code>AWARD/ORDER</code> field where present, otherwise from rules over the last 2,500 characters; denial grounds come from 13 regular expressions over the whole award, so a ground is "mentioned", not necessarily "relied on". Line of business comes from the book's filename.</p>
+<p>Deduplication by normalised text (whitespace and case) removed 3,139 rows: 2,629 repeated rows and 510 copies of an award under another id. The released corpus has <span class="num">15,305</span> awards: health 3,254, life 11,441, other 610.</p>
+<div class="table-wrap"><table>
+<caption>Table 1. Corpus after deduplication. Outcome-known = outcome rule fired.</caption>
+<thead><tr><th>File</th><th class="r">Awards</th><th class="r">Health</th><th class="r">Life</th><th class="r">Other</th><th class="r">Outcome known</th></tr></thead>
+<tbody>
+<tr><td>2003–2017 books</td><td class="r">6,767</td><td class="r">3,141</td><td class="r">3,261</td><td class="r">365</td><td class="r">69.7%</td></tr>
+<tr><td>2018–2023 books</td><td class="r">8,538</td><td class="r">113</td><td class="r">8,180</td><td class="r">245</td><td class="r">49.3%</td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>15,305</b></td><td class="r">3,254</td><td class="r">11,441</td><td class="r">610</td><td class="r"></td></tr>
+<tr class="sub"><td>Health, outcome known</td><td class="r" colspan="5">2,436 of 3,254 (74.9%)</td></tr>
+</tbody></table></div>
+<p>Known defects are part of the datasheet: 208 records over 50,000 characters are book-splitting failures (the largest, 1.16 million characters, is a whole book), and every experiment drops awards over 60,000 characters. The 2018–2023 health file holds only 113 awards, all from one book. Complainant names, addresses and policy numbers are present in the text; the owner decided (N3) to publish with names, with a takedown contact. A redaction pass exists and was evaluated (span recall 0.835 [0.798, 0.866] on 50 held-out awards, labelled by five blind Claude agents, not people) but is not applied.</p>
+
+<h3>2.2 Policy wordings and specifications</h3>
+<p>We hold 3,434 policy documents fetched from insurers' own sites or the Internet Archive (health 307, life 2,523, general 604). Of 214 health wording PDFs, 205 are distinct; 133 parse into an executable <code>PolicySpec</code> (123 in-patient indemnity products), the rest are other products (69) or scanned without text (3). Field precision on a fixed-seed sample of 50 fields is 0.92 [0.81, 0.97], checked by a Claude reviewer, not a person. Fill rates show how often wordings state the rules at all: waiting periods 69%, room cap 26%, co-pay 25%, proportionate deduction 8%, exempt heads 1%. Sum insured is never in a wording; specs carry an assumed ₹5 lakh, marked with confidence 0.</p>
+<p>The planned census of every health and life product sold in India (to turn coverage into a measured percentage) has its denominator side waiting: the IRDAI product lists are not yet on the build machine (§7). Against our own holdings, the standard products every insurer must offer are found for 6 of 20 insurer–line groups (Arogya Sanjeevani) and 14 of 21 (Saral Jeevan Bima).</p>
+
+<h3>2.3 Clause corpus for "dicey" terms</h3>
+<p>Every parsed health wording was segmented into <span class="num">14,730</span> clauses (11,447 distinct texts) with ids and pages. A label scheme written before any labelling defines five flags: ambiguous (two reasonable readings), discretionary (the insurer's opinion decides), undefined or circular term, conflicting with another clause, and hidden limitation (a cap or exclusion outside the exclusions section). Claude Haiku 5.5 and Gemini 2.5 Flash-Lite pre-labelled every clause independently with verbatim-span evidence. 300 clauses stratified by pre-label and insurer were removed, with their near-duplicates, for a human gold set; flags on which the two families agree form the silver training set (7,157 train and 1,311 dev texts; disagreements are masked out of the loss).</p>
+
+<h3>2.4 Synthetic claims</h3>
+<p>All claim-level experiments use synthetic bills, because no real itemised bills with known correct settlements are available. The generator samples a procedure with a priced band, stay length, room category, investigations, pharmacy, consumables, implants and non-payables, and pairs the bill with a policy. The October generator used one policy and never produced ICU stays, deductibles or sub-limits; room cap and proportionate deduction always fired together, so "four stages" was one pattern. The November generator varies the policy, adds ICU stays, exclusions and interacting rules, and tags each claim with the engine stages it triggers. Sets were generated and hashed before any model saw them: dev 60, test 300 (100 easy, 100 medium, 100 hard; hard = three or more interacting rules), and a stress set of 100 with at least four.</p>
+<p>After the runs we audited the answer key by reading each case for generator wording defects (for example a diagnosis worded as "calculus" and an accident carve-out, each of which admits two readings). The audit flagged 11 of 300 test and 4 of 100 stress claims. Because it was done after seeing results, we report every score with and without those claims and treat the "without" figures as post hoc.</p>
+
+<h2 id="protocol">3. Experimental protocol</h2>
+<ul class="plain">
+<li><b>Pre-registration.</b> Each experiment's design note (what runs, n, primary metric, what result would weaken the claim) was committed before its first paid call or training run. Amendments are dated and committed before the runs they affect.</li>
+<li><b>Frozen splits.</b> Dev for all tuning, test touched once, stress where relevant; SHA-256 hashes committed first. Splits for document-derived data are by source book.</li>
+<li><b>Deduplication by text.</b> MinHash over word shingles, not filenames; the number of near-duplicates removed is reported.</li>
+<li><b>Units.</b> Sample sizes count claims, awards, books or queries, not API calls.</li>
+<li><b>Repeats.</b> LLM arms: three runs per item where consistency matters, reported as pass<sup>3</sup> (share right on all three). Fine-tuned models: five seeds; seed variance and item variance reported separately.</li>
+<li><b>Statistics.</b> Paired tests on the same items; Benjamini–Hochberg within each experiment's family; cluster bootstrap by source document (10,000 resamples); Wilson intervals for proportions; effect sizes with 95% intervals.</li>
+<li><b>Provenance.</b> Every result file carries script, git state, seed, time, package versions, input hashes, model ids and settings; per-item rows are written as produced, so an interrupted run loses nothing it paid for.</li>
+<li><b>Budget.</b> Every paid call goes through a ledger that refuses a call before it is sent if it would exceed its task's cap.</li>
+</ul>
+
+<h2 id="results">4. Results</h2>
+
+<h3 id="b3">4.1 Settlement arithmetic by language models (RQ1)</h3>
+<p>Each model receives the policy terms and the itemised bill and must return the payable amount, using one of four methods: a direct answer, chain of thought, structured JSON with line-level working, or program-aided (PAL: the model writes Python that is executed). The answer is right if it matches the engine to the rupee. Seven Claude models were run on the 300-claim test set at default effort; the three key models were repeated three times on the hard stratum.</p>
+<figure>
+{{FIG_B3}}
+<div class="legend">
+<span><i class="sw" style="background:var(--m-direct)"></i>Direct answer</span>
+<span><i class="sw" style="background:var(--m-cot)"></i>Chain of thought</span>
+<span><i class="sw" style="background:var(--m-structured)"></i>Structured JSON</span>
+<span><i class="sw" style="background:var(--m-pal)"></i>Program-aided (PAL)</span>
+</div>
+<figcaption>Figure 1. Exact-match rate on the 300-claim synthetic test set, run 0, default effort. Fable 5.2 ran two methods within the approved budget. The deterministic engine scores 100% by construction. Source: <code>results/b3_analysis.json</code>, <code>results/figures/b3_ladder.csv</code>.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<caption>Table 2. Hard stratum and stress set. pass<sup>3</sup> = right on all three runs. "Excl. flagged" drops the claims the answer-key audit flagged (post hoc).</caption>
+<thead><tr><th>Model, method</th><th class="r">Test, all</th><th class="r">Hard pass<sup>3</sup></th><th class="r">Hard pass<sup>3</sup>, excl. flagged</th><th class="r">Stress (100)</th><th class="r">Catastrophic (&gt;10% off), test</th></tr></thead>
+<tbody>
+<tr><td>Opus 5.5, PAL</td><td class="r">0.983</td><td class="r">0.99 [0.95, 1.00]</td><td class="r">1.000 (98/98)</td><td class="r">0.93</td><td class="r">2</td></tr>
+<tr><td>Opus 5.5, CoT</td><td class="r">0.970</td><td class="r">0.98</td><td class="r">0.990</td><td class="r">0.93</td><td class="r">4</td></tr>
+<tr><td>Sonnet 5.5, CoT</td><td class="r">0.967</td><td class="r">0.97</td><td class="r">0.990</td><td class="r">0.99 [0.95, 1.00]</td><td class="r">8</td></tr>
+<tr><td>Sonnet 5.5, structured</td><td class="r">0.980</td><td class="r">0.97</td><td class="r">0.980</td><td class="r">0.99</td><td class="r">6</td></tr>
+<tr><td>Sonnet 5.5, PAL</td><td class="r">0.923</td><td class="r">0.91</td><td class="r">0.929</td><td class="r">0.98</td><td class="r">13</td></tr>
+<tr><td>Haiku 4.5, PAL</td><td class="r">0.717</td><td class="r">0.65</td><td class="r">0.653</td><td class="r">0.72</td><td class="r">46</td></tr>
+<tr><td>Haiku 4.5, direct</td><td class="r">0.080</td><td class="r">0.05</td><td class="r">0.051</td><td class="r">0.03</td><td class="r">195</td></tr>
+</tbody></table></div>
+<p><b>No model reaches 100% on the full hard stratum or the stress set.</b> Excluding the 11 flagged claims, Fable 5.2 scores 1.000 on both methods it ran and Opus 5.5 PAL has pass<sup>3</sup> 1.000 on hard; for the strongest models, what remains is mostly the benchmark's own ambiguity. Fable 5.2 is not distinguishable from Opus 5.5 (McNemar, p<sub>BH</sub> = 0.65 on PAL) at 2.2–2.6 times the cost on these runs. Method still decides the result for older and smaller models: Haiku 4.5 ranges from 8% (direct) to 72% (PAL); Haiku 5.5 is best with structured JSON (0.767) and below Haiku 4.5's PAL.</p>
+<div class="table-wrap"><table>
+<caption>Table 3. Direct method by reasoning effort (M2/M3), 300 test claims.</caption>
+<thead><tr><th>Model</th><th>Effort</th><th class="r">Exact [95% CI]</th><th class="r">Thinking tokens</th><th class="r">Cost (USD)</th></tr></thead>
+<tbody>
+<tr><td>Sonnet 5.5</td><td>default / high</td><td class="r">0.973 [0.948, 0.986]</td><td class="r">171,382</td><td class="r">1.32</td></tr>
+<tr><td>Sonnet 5.5</td><td>medium</td><td class="r">0.733</td><td class="r">0</td><td class="r"></td></tr>
+<tr><td>Sonnet 5.5</td><td>low</td><td class="r">0.783</td><td class="r">0</td><td class="r"></td></tr>
+<tr><td>Opus 5.5</td><td>low / default / high</td><td class="r">0.970 / 0.953 / 0.967</td><td class="r">65,777 / 90,389 / 100,404</td><td class="r">1.62 / 1.89 / 1.98</td></tr>
+<tr><td>Haiku 5.5</td><td>default / low</td><td class="r">0.653 / 0.597</td><td class="r">341,672 / 285,505</td><td class="r">0.11 / 0.09</td></tr>
+</tbody></table></div>
+<p>The effort result matters for deployment: on Sonnet 5.5, "low effort" did not mean "less thinking", it meant none, and accuracy fell by 19–24 points. Opus 5.5 kept thinking at every level.</p>
+<p><b>History of this result.</b> In October, every LLM experiment used prefixes of one seed-11 claim sequence with no held-out tuning set, prompts were adjusted on claims inside later test sets, and per-claim records of one run were lost. On those claims the best method was PAL at 82.3% (Claude Haiku 4.5, n = 150). A fresh 300-claim holdout from the old generator (22 October) already put Sonnet 5.5 and Opus 5.5 at 98–100%; the November sets add the interacting rules that the old generator could not produce. Prompt wording moved the "direct" method by 58 points on Haiku 4.5, because four of five paraphrases of "digits only" led the model to reason first (10 of 10 inspected answers); PAL varied by 4 points across five wordings (§4.8).</p>
+
+<h3 id="gate">4.2 A deterministic gate for model-written amounts (RQ2)</h3>
+<p>The gate computes a feasible interval for the payable amount from the policy and bill and flags any draft outside it. On 200 seed-11 claims it caught 704 of 704 planted under-payments (the earlier gate caught 0) and over-payments of +1%, +10%, +50% and +100% on 105, 109, 161 and 171 of 176 payable claims. It raised <b>0 false alarms</b> on the engine's own answers across 560 and 4,000 claims (Wilson upper bounds 0.68% and 0.096%). The interval pins the payable to within paise on 105 of 176 claims; it widens when a room breach makes proportionate deduction's scope uncertain (median width 15.3% of the bill on those 72 claims).</p>
+<p>Applied to real LLM drafts it flagged 38 of 53 wrong Claude drafts (71.7%) and 42 of 48 wrong Gemini drafts (87.5%), and 0 of 99 right ones. An earlier report counted the gate as adding 38 and 42 points of accuracy; that figure replaced each flagged draft with the engine's answer, which is also the answer key, so it is an <em>oracle-repair upper bound</em>, not an achievable repair. LLM judges did worse: a Claude judge flagged 0 of 100 own-family drafts; a Gemini judge lowered accuracy by 27–29 points. Thirteen metamorphic relations (four added in November with a planted mutant each) pass on all applicable cases of the 200-claim set.</p>
+
+<h3 id="a3">4.3 Clause–denial entailment: a claimed result that did not survive (RQ3)</h3>
+<p>Task A3 asks whether a policy clause entails, contradicts or does not mention the insurer's stated ground for denial in an award (three classes, macro-F1). The October report found fine-tuned legal encoders far ahead of prompted LLMs. Three successive evaluations changed that conclusion.</p>
+<figure>
+{{FIG_A3}}
+<div class="legend">
+<span><i class="sw" style="background:var(--accent)"></i>Best fine-tuned encoder</span>
+<span><i class="sw sq" style="background:var(--m-cot)"></i>Best prompted LLM (Claude)</span>
+</div>
+<figcaption>Figure 2. Best encoder versus best prompted arm on each health test set. Phase 2: ModernBERT-large vs 3-shot Claude Haiku 4.5. Clean subset: the 141 test examples whose premise is not in training (ModernBERT vs zero-shot Claude). v2: InLegalBERT+ContractNLI vs 3-shot Haiku 4.5. v3: ModernBERT-large (5 seeds) vs 3-shot Claude Haiku 5.5 (3 runs). Sources: <code>results/a3_leakage_audit.json</code>, <code>results/a3_v2.json</code>, <code>results/a3_v3.json</code>.</figcaption>
+</figure>
+<ol class="refs">
+<li><b>Leakage.</b> One award book was in the corpus twice under different filename casing; the copy was a test document and the original a training document. 212 of 353 test examples (60 of 99 awards) had premises in training. On the 141 clean examples no encoder beat zero-shot Claude with an interval clear of zero.</li>
+<li><b>v2, by book.</b> Re-split by source book, encoders scored 0.814–0.837 and beat zero-shot Claude (0.702) by 0.11–0.14, but 3-shot Claude reached 0.828, and the ranking reversed between the only two test books (Book 17: encoders 0.86–0.89 vs 0.77; Book 3: 0.65–0.69 vs 0.95).</li>
+<li><b>v3, stricter.</b> Near-duplicate filtering (16 awards removed), five test books (794 examples, 229 awards), dev-set model selection over a learning-rate sweep, five seeds and early stopping. Encoders drop to 0.685–0.727. Prompted arms: 3-shot Claude Haiku 5.5 <b>0.745</b> [0.707, 0.781], zero-shot 0.739, zero-shot Gemini Flash-Lite 0.680, 3-shot Gemini 0.579.</li>
+</ol>
+<div class="table-wrap"><table>
+<caption>Table 4. A3 health v3 test (794 examples, 229 awards, 5 books). Award-clustered bootstrap, 10,000 resamples. Seed sd over 5 seeds (encoders) or run sd over 3 runs (prompted).</caption>
+<thead><tr><th>Arm</th><th class="r">Macro-F1 [95% CI]</th><th class="r">Seed / run sd</th><th class="r">v2 score</th></tr></thead>
+<tbody>
+<tr><td>3-shot Claude Haiku 5.5</td><td class="r">0.745 [0.707, 0.781]</td><td class="r">0.008</td><td class="r"></td></tr>
+<tr><td>Zero-shot Claude Haiku 5.5</td><td class="r">0.739 [0.702, 0.775]</td><td class="r">0.002</td><td class="r"></td></tr>
+<tr><td>ModernBERT-large</td><td class="r">0.727 [0.690, 0.761]</td><td class="r">0.016</td><td class="r">0.836</td></tr>
+<tr><td>bert-base</td><td class="r">0.699 [0.664, 0.732]</td><td class="r">0.030</td><td class="r">0.814</td></tr>
+<tr><td>InLegalBERT</td><td class="r">0.696 [0.662, 0.729]</td><td class="r">0.022</td><td class="r">0.836</td></tr>
+<tr><td>legal-bert</td><td class="r">0.695 [0.660, 0.728]</td><td class="r">0.054</td><td class="r">0.831</td></tr>
+<tr><td>InLegalBERT + ContractNLI</td><td class="r">0.685 [0.653, 0.715]</td><td class="r">0.036</td><td class="r">0.837</td></tr>
+<tr><td>Zero-shot Gemini 2.5 Flash-Lite</td><td class="r">0.680 [0.637, 0.720]</td><td class="r">0.000</td><td class="r">0.763</td></tr>
+<tr><td>3-shot Gemini 2.5 Flash-Lite</td><td class="r">0.579 [0.535, 0.621]</td><td class="r">0.000</td><td class="r">0.693</td></tr>
+</tbody></table></div>
+<p>Every fine-tuned arm minus the best prompted arm is negative (−0.018 to −0.060); four of five intervals exclude zero before correction and none after Benjamini–Hochberg in the six-test family (p<sub>BH</sub> = 0.075; ModernBERT −0.018 [−0.066, +0.028]). The design note named exactly this outcome as weakening the claim. Intermediate ContractNLI training no longer helps on health (−0.011 [−0.029, +0.007]). The Haiku 4.5 prompted arm planned for v3 was refused by the budget cap and has not run.</p>
+<p><b>Life.</b> On life awards (R2; 4,387 training examples, original 415-example test and 431 held-out recent examples), ContractNLI's effect is encoder-specific: +0.050 (bert-base), +0.030 (InLegalBERT), −0.025 (legal-bert), +0.024 unresolved (ModernBERT) on the original test; all four positive on the recent test, three clear of zero. The best life arm is ModernBERT-large + ContractNLI, 0.662 and 0.674. The minority CONTRADICTED class remains weak (F1 0.41 in Phase 7).</p>
+
+<h3 id="b2">4.4 Award outcome prediction and calibration (RQ4)</h3>
+<p>A LightGBM model on metadata and TF-IDF features predicts whether a health complaint is allowed with accuracy 0.847 under five grouped folds (2,308 awards), against a majority baseline of 0.466; isotonic calibration lowers expected calibration error from 0.123 to 0.072. A duplicated book sat in two folds; without it the figure is 0.827. Design effects of 21–30 leave an effective sample of about 111 awards, so intervals are wide ([0.757, 0.911]).</p>
+<p>A time split (fit on awards to 2011, calibrate on 2012, test on 2013–2014; 859 / 288 / 573 awards) exposes a large shift: the allowed rate falls from 62.9% to 15.4%. Uncalibrated models sit below the test-period majority rate (LightGBM 0.628); recalibrated on the latest training year, LightGBM reaches 0.963 [0.948, 0.977] with ECE 0.023. Part of this shift may come from changes in book format and in which outcome rule fires, which we have not separated. For the product, the lesson is that a displayed probability needs recent calibration data and a stated period.</p>
+
+<h3 id="b1">4.5 Precedent retrieval</h3>
+<p>On 200 queries from held-out health books over 1,236 awards, nDCG@10 is 0.2875 (random), 0.3497 (BM25), 0.4585 (BGE-M3) and 0.4353 (reciprocal-rank fusion). The relevance labels are a proxy (identical or Jaccard ≥ 0.5 regex ground sets), never validated by a person; only 29.7% of "relevant" pairs share an outcome. A human judgement kit (50 queries across all 19 health books, pooled top-10 from three systems, 1,099 pairs) is ready (§7).</p>
+
+<h3 id="contam">4.6 Contamination (RQ5)</h3>
+<p><b>Closed model.</b> Guided completion (prompting with the award's book and case header versus a neutral control, scored by ROUGE-L) gives no sign that Claude Haiku 4.5 memorised awards: gap −0.0051 [−0.0084, −0.0018] at n = 200. Gemini 2.5 Flash-Lite shows a small positive gap, +0.0073 [+0.0002, +0.0143]. No usable date-split cutoff exists, because the corpus ends in 2023.</p>
+<p><b>Open model.</b> The exchangeability test compares a model's likelihood of a run of 12 consecutive awards in published order with 100 random shuffles, against a control ordering (sorted by insurer) that is equally coherent but never published. On Qwen2.5-0.5B the excess was null (t = +1.26, p = 0.21). On Qwen2.5-3B, pre-registered with identical sequences, it is positive: <b>t = +2.65, p = 0.0105</b> over 56 sequences, and survives dropping the five sequences containing a duplicated award (p = 0.025, post hoc).</p>
+<p><b>Replication on a second family (pre-registered 13 November).</b> {{REPLICATION}}</p>
+
+<h3 id="terms">4.7 Policy wordings and "dicey" terms (RQ4)</h3>
+<p><b>Rule detectors.</b> Four deterministic detectors find structural problems: no findable definitions section (93 of 133 wordings, 69.9%), a dangling cross-reference (57), discretionary language (49), and a standard exclusion restated without its IRDAI code (48). Their earlier "50 of 50" precision for two detectors is <em>withdrawn as a precision estimate</em>: the hits were judged by the same rule that produced them. A two-person recheck kit is ready.</p>
+<p><b>Pre-label agreement.</b> Across 10,951 clause texts, Cohen's kappa between the two pre-labelling families is 0.68 for "not a clause", 0.50 discretionary, 0.38 undefined term, 0.21 ambiguous and 0.07 hidden limitation. Ambiguity and hidden limitations are where model judgements diverge most, which is also where a person's label matters most.</p>
+<p><b>Clause classifiers.</b> Multi-label InLegalBERT and ModernBERT-large classifiers were trained on the silver labels (five seeds each, early stopping on silver-dev, gold texts and their near-duplicates excluded). On silver-dev (agreement with the two families' consensus, not accuracy against people) ModernBERT-large reaches macro-F1 0.821 (seed sd 0.006) and InLegalBERT 0.751 (0.010). Per flag (ModernBERT): discretionary 0.93, undefined term 0.90, ambiguous 0.70, hidden limitation 0.75; "conflicting" has 13 training positives and none in dev and is not scored. The test against people waits for the 300-clause gold set; the display threshold will be set there to reach at least 0.80 precision.</p>
+<div class="table-wrap"><table>
+<caption>Table 5. Health awards by denial ground mentioned, share decided for the policyholder (Wilson 95%). Baseline: 48.9% of 2,344 decided health awards.</caption>
+<thead><tr><th>Ground</th><th class="r">Complaints</th><th class="r">Decided</th><th class="r">For policyholder</th><th>Flag type proposed</th></tr></thead>
+<tbody>
+<tr><td>Policy exclusion</td><td class="r">860</td><td class="r">629</td><td class="r">48.5% [44.6, 52.4]</td><td>ambiguous</td></tr>
+<tr><td>Pre-existing disease</td><td class="r">815</td><td class="r">543</td><td class="r">53.0% [48.8, 57.2]</td><td>undefined term</td></tr>
+<tr><td>Non-disclosure</td><td class="r">207</td><td class="r">151</td><td class="r">44.4% [36.7, 52.3]</td><td>discretionary, undefined</td></tr>
+<tr><td>Waiting period</td><td class="r">178</td><td class="r">143</td><td class="r">51.7% [43.6, 59.8]</td><td>hidden limitation</td></tr>
+<tr><td>Not medically necessary</td><td class="r">86</td><td class="r">56</td><td class="r"><b>73.2% [60.4, 83.0]</b></td><td>undefined, discretionary</td></tr>
+</tbody></table></div>
+<p>Grounds are regex mentions over the whole award, so a ground can appear in the insurer's submissions without being the basis of the decision. The table shows where disputes concentrate, not causal effects of wording.</p>
+
+<h3 id="other">4.8 Further results</h3>
+<div class="table-wrap"><table>
+<caption>Table 6. Other Track B studies. All synthetic-bill results are on synthetic data.</caption>
+<thead><tr><th>Study</th><th>Result</th><th>n</th></tr></thead>
+<tbody>
+<tr><td>Prompt sensitivity (R5), Haiku 4.5</td><td>Range across five wordings: direct 58 pts (2.0% to 60%), CoT 11, PAL 4 (82.0–86.0%), structured 1</td><td class="num">150 claims per cell</td></tr>
+<tr><td>Bill reading, synthetic (R7)</td><td>Bills fully read and reconciled, pre-registered reader: clean 56/60, scanned 36/60, poor 17/60; post-hoc deskew reader 56 / 55 / 49</td><td class="num">60 bills × 3 qualities</td></tr>
+<tr><td>Insurer returns (W1)</td><td>FY2024-25 health claims repudiated as a share of settled + repudiated: 1.6% to 7.4% across six insurers (own NL-37 returns; not comparable across books; not ranked). 2,605 of 2,606 extracted strings found on the source page</td><td class="num">8 insurers</td></tr>
+<tr><td>Ombudsman outcomes by insurer</td><td>Health awards for the complainant, FY2023-24: 54.1% to 67.4% across 9 insurers</td><td class="num">239–3,195 per insurer</td></tr>
+<tr><td>Portability terms (W4)</td><td>Standard portability clause in 69 of 133 wordings; 45 state a 30–60-day window, 23 a 45–60-day window</td><td class="num">133</td></tr>
+<tr><td>Life mis-selling (W5)</td><td>"Deposit / one-time payment" mentioned in 43.0% of mis-selling complaints vs 15.4% of other life complaints (2.8×); "guaranteed returns" 5.7% vs 2.3% (2.5×); ULIP mentions not elevated (0.92×)</td><td class="num">4,248 vs 3,202 awards</td></tr>
+<tr><td>Award–wording linking (R8)</td><td>13 of 3,257 health awards linkable to a held wording by product name; 5 of 13 correct. Wording-level outcome analysis stays descriptive</td><td class="num">3,257</td></tr>
+</tbody></table></div>
+
+<h2 id="corrections">5. Corrections made during the project</h2>
+<p>We report what changed because the changes are evidence about how easily this kind of pipeline produces confident wrong numbers.</p>
+<div class="table-wrap"><table>
+<caption>Table 7. Claims superseded or withdrawn.</caption>
+<thead><tr><th>Earlier claim</th><th>Status</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>"Fine-tuning beats prompting decisively" (A3 health, 0.84 vs 0.68)</td><td><span class="tag wd">withdrawn</span></td><td>Test/train overlap from a duplicated book; reversed on stricter splits (§4.3)</td></tr>
+<tr><td>ContractNLI helps "4 of 4 encoders" (health)</td><td><span class="tag wd">withdrawn</span></td><td>−0.011 [−0.029, +0.007] on v3</td></tr>
+<tr><td>Gate adds +38 / +42 points</td><td><span class="tag sup">reframed</span></td><td>Replacement with the answer key; now an oracle upper bound, detection reported instead</td></tr>
+<tr><td>Detector precision 50/50 (D3, D4)</td><td><span class="tag wd">withdrawn</span></td><td>Circular check; human kit built</td></tr>
+<tr><td>"0 of 560" gate false alarms</td><td><span class="tag cur">now measured</span></td><td>Cited with no test behind it; now 0/560 and 0/4,000</td></tr>
+<tr><td>Outcome-known rate 67.8%</td><td><span class="tag sup">superseded</span></td><td>Pre-deduplication; 69.7%</td></tr>
+<tr><td>GPU hours 4.78</td><td><span class="tag sup">superseded</span></td><td>Omitted two experiments; see §8</td></tr>
+<tr><td>Model ladder "same claims as A1 (seed 11)"</td><td><span class="tag wd">corrected</span></td><td>Seed 20261022; 1,708 calls = 28 cells × (60 + 1 warm-up)</td></tr>
+<tr><td>Engine reads <code>exclusions</code></td><td><span class="tag cur">fixed</span></td><td>It did not until 11 Nov (Track A, A0.1); every October engine number predates the fix</td></tr>
+<tr><td>B4 "₹20–870", "₹16,970"</td><td><span class="tag wd">not reproducible</span></td><td>Runner kept only three violations per claim</td></tr>
+</tbody></table></div>
+<p>Twenty-seven silent bugs are documented, twenty-one with a revert test that shows the harness catches them. Examples: a merge that dropped a results table, a per-arm budget that cut an arm short and scored it on part of the test set, and a runner that wrote nothing until the end, so an interrupted run lost $7.83 of per-claim rows.</p>
+
+<h2 id="limits">6. Threats to validity and limitations</h2>
+<ul class="plain">
+<li><b>Synthetic claims.</b> Every settlement result uses generated bills and policies. Prices are hard-coded constants without a cited source, and one bill layout is used. A model that is 99% right here may be less right on real bills, which have messier lines, abbreviations and missing information.</li>
+<li><b>Answer key.</b> The engine is the answer key. It is tested by metamorphic relations, a gate soundness sweep and planted mutants, but not by people; a 40-claim hand-calculation kit for two people is ready. The 11-claim audit is post hoc.</li>
+<li><b>Labels by models.</b> Field precision, redaction recall, link precision and the misselling filter were checked by Claude reviewers, not people. Each is labelled as such and has a human kit or is listed for one.</li>
+<li><b>Award parsing.</b> Outcomes and grounds come from rules; whether stored labels equal what today's rules produce was not verified on the oversized blocks. Grounds are mentions, not holdings.</li>
+<li><b>Few source books.</b> A3 v3 has five test books; book-to-book variation is large (encoder macro-F1 0.49–0.76 by book), so the population of books is the real unit and five is small.</li>
+<li><b>Contamination tests</b> are indirect. A significant exchangeability excess on one open model does not show what any closed model saw.</li>
+<li><b>Coverage.</b> The policy library is what insurers' sites and the Internet Archive served; it is not a census. Coverage percentages wait for the IRDAI lists.</li>
+<li><b>Advice.</b> The product's comparisons are decision support with user-chosen criteria, not advice by a licensed adviser; a public launch needs legal review or a licensed partner.</li>
+</ul>
+
+<h2 id="kits">7. Human validation kits</h2>
+<p>Each kit is a static page with instructions, a time estimate and an importer that turns the filled results into a report. None has been filled yet; every claim above that depends on one is marked.</p>
+<div class="table-wrap"><table>
+<caption>Table 8. Kits ready for two independent people.</caption>
+<thead><tr><th>Check</th><th>Path</th><th>Size</th><th>Feeds</th></tr></thead>
+<tbody>
+<tr><td>Engine hand calculation</td><td><code>tools/handcalc/</code></td><td>40 stratified test claims</td><td>Engine as answer key (§4.1)</td></tr>
+<tr><td>Dicey-term gold labels</td><td><code>tools/term_review/</code></td><td>300 clauses, about 2–3 h each</td><td>B6 classifier test and threshold (§4.7)</td></tr>
+<tr><td>A3 label check</td><td><code>tools/b8_a3_labels/</code></td><td>200 test examples</td><td>Label error rate, kappa (§4.3)</td></tr>
+<tr><td>Detector precision</td><td><code>tools/b8_detectors/</code></td><td>4 detectors × 50 hits</td><td>Rule detector precision (§4.7)</td></tr>
+<tr><td>Retrieval relevance</td><td><code>tools/b8_relevance/</code></td><td>50 queries, 1,099 pairs, about 10.7 h each</td><td>nDCG@10 on human judgements (§4.5)</td></tr>
+<tr><td>Policy spec silver set (R6)</td><td><code>tools/r6/</code></td><td>25 policies chosen before any extractor output</td><td>Parser per-field precision and recall; annotator B (Gemini 2.5 Flash) done, annotator A (Claude, owner's session) pending</td></tr>
+</tbody></table></div>
+
+<h2 id="repro">8. Reproducibility and cost</h2>
+<p>Code, design notes, frozen split hashes and result files are in the project repository; per-item rows for every paid run since 22 October are kept. Large raw data (award books, policy PDFs) is rebuilt from manifests with hash checks. The award corpus package (JSONL and DuckDB, provenance manifest, rebuild script, datasheet) is prepared; its public destination waits for the owner's choice.</p>
+<div class="table-wrap"><table>
+<caption>Table 9. Compute and API spend.</caption>
+<thead><tr><th>Item</th><th class="r">Amount</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>GPU, training loops measured (RTX A4000, 16 GB)</td><td class="r">{{GPU_HOURS}}</td><td>All A3 health and life runs, R2, B2 v3 sweep and final, B6 classifiers (3.0 h), plus open-model inference</td></tr>
+<tr><td>API spend through the ledger, all tasks since 13 Oct</td><td class="r">$196.33</td><td>Includes October tasks ($99.49) and November ($96.85: B3 ladder $93.53 incl. approved reserve, B6 pre-labels $2.94, R6 annotator $0.38)</td></tr>
+<tr><td>API spend outside the ledger</td><td class="r">≈ $30.05</td><td>Track A model ladder, 22 Oct; computed from tokens at list price</td></tr>
+<tr><td>Before the ledger (to 25 Sep)</td><td class="r">$18.00</td><td>Reconciled from reports and the OpenRouter ledger</td></tr>
+</tbody></table></div>
+<p>Spend has not been reconciled against the provider consoles; this machine has no console access.</p>
+
+<h2 id="next">9. What remains</h2>
+<ul class="plain">
+<li><b>Waiting on the owner:</b> the IRDAI product lists (the census denominator: the 12 November note says they are in <code>data/manual/irdai/</code>, but that folder is not on this machine); the publication destination and Hugging Face token for the corpus; the professor's permission record; the Haiku 4.5 prompted arm on A3 v3 ($4.05 estimate, $3.46 left in its cap); the R6 annotator A session; and the people who fill the six kits.</li>
+<li><b>Not yet built:</b> the insurer-site crawl for products after FY2022-23, a life product schema (<code>LifeSpec</code>), premium tables from prospectuses, advisor claim-frequency data, the bill-reader comparison on the B7 benchmark (200 cases, 600 images, 87 settlement letters with injected wrongful deductions), and the counterfactual-rewrite contamination test.</li>
+</ul>
+
+<h2 id="appendix">Appendix A. Where each number comes from</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Result file</th><th>Command (from repo root, <code>PYTHONPATH=src</code>)</th></tr></thead>
+<tbody>
+<tr><td>§2.1 corpus</td><td><code>results/award_dedup.json</code></td><td><code>python scripts/b1_facts/counts.py</code></td></tr>
+<tr><td>§2.2 specs</td><td><code>results/v1_step1_parse.json</code>, <code>results/b4_held.json</code></td><td><code>python scripts/parse_health_wordings.py</code></td></tr>
+<tr><td>§2.3 clauses</td><td><code>results/b6_clauses.json</code>, <code>results/b6_silver.json</code></td><td><code>python scripts/build_b6_silver.py</code></td></tr>
+<tr><td>§4.1 ladder</td><td><code>results/b3_analysis.json</code></td><td><code>python scripts/analyse_b3.py</code></td></tr>
+<tr><td>§4.2 gate</td><td><code>results/gate_study.json</code>, <code>results/gate_soundness.json</code>, <code>results/b4_gate_detection.json</code></td><td><code>python scripts/run_gate_study.py --claims 200</code></td></tr>
+<tr><td>§4.3 A3</td><td><code>results/a3_leakage_audit.json</code>, <code>results/a3_v2.json</code>, <code>results/a3_v3.json</code>, <code>results/r2_life.json</code></td><td><code>python scripts/analyse_a3_v3.py</code></td></tr>
+<tr><td>§4.4 outcomes</td><td><code>results/phase2_tables.json</code>, <code>results/b8_b2_time_split.json</code></td><td><code>python scripts/b8_time_split_b2.py</code></td></tr>
+<tr><td>§4.6 contamination</td><td><code>results/exchangeability__*.json</code>, <code>results/contamination.json</code></td><td><code>python scripts/run_exchangeability.py --model …</code></td></tr>
+<tr><td>§4.7 terms</td><td><code>results/b6_prelabels_full.json</code>, <code>results/b6_models_silver_dev.json</code>, <code>results/b6_dispute_evidence.json</code></td><td><code>python scripts/summarise_b6_models.py</code></td></tr>
+</tbody></table></div>
+<p class="note">Prompts for every paid experiment are in <code>docs/prompts/</code>; limitations in <code>docs/LIMITATIONS.md</code>; reproducibility checklist in <code>docs/REPRODUCIBILITY.md</code>; corpus datasheet in <code>docs/AWARD_CORPUS_DATASHEET.md</code>.</p>
+</main>

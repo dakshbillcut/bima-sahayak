@@ -750,6 +750,124 @@ Unchanged since Report 2. No Track B feature row moved today; B2's model feeds f
 
 `trackB/nov-b1` rebased on `origin/main` at `7a7fad0` (Track A's A0), suite run, merged to `main` and pushed. GPU job output stays in the worktree's gitignored `runs/` until B2's report.
 
+### Report 4: 13 November 2026 (B2 to B10 since Report 3; working paper)
+
+**KIT READY lines** (the owner's C-numbered checklist is not in the repository, so each line names the check; please map them):
+
+- KIT READY: engine hand calculation, 40 claims, two people (B3 step 6) at `tools/handcalc/index.html`
+- KIT READY: dicey-term gold labels, 300 clauses, two people (B6 step 4) at `tools/term_review/index.html`
+- KIT READY: A3 label check, 200 test examples (B8 kit 1) at `tools/b8_a3_labels/index.html`
+- KIT READY: rule-detector precision, 4 × 50 hits (B8 kit 2) at `tools/b8_detectors/index.html`
+- KIT READY: retrieval relevance, 50 queries / 1,099 pairs (B8 kit 3) at `tools/b8_relevance/index.html`
+- KIT READY: R6 policy-spec silver set, annotator A pack for your Cowork session at `tools/r6/ANNOTATOR_A_INSTRUCTIONS.md`
+- KIT READY: award corpus release package and datasheet (B9; nothing published) at `docs/AWARD_CORPUS_DATASHEET.md`, built by `scripts/package_award_corpus.py`
+
+**Five things to know first.**
+
+1. **"Fine-tuning beats prompting" does not survive v3.** On the five-book,
+   near-duplicate-filtered A3 health test (794 examples), 3-shot Claude
+   Haiku 5.5 scores 0.745 and every encoder 0.685–0.727. All five
+   fine-tuned − best-prompted differences are negative; none survive BH
+   (p_BH 0.075). This is the outcome B2's design named as weakening the claim.
+2. **No model reaches 100% on B3's hard stratum or stress set.** Best: Opus
+   5.5 PAL pass^3 0.99 on hard; most residual errors of the strongest models
+   are on 11 claims the post-hoc answer-key audit flagged. Sonnet 5.5 at
+   effort low/medium stops thinking and drops to 73–78%.
+3. **The IRDAI files are not on this machine.** `data/manual/irdai/` does not
+   exist in any checkout, Downloads or OneDrive (searched 13 Nov). B4's census
+   waits for them; nothing was fetched from irdai.gov.in.
+4. **B6 classifiers are trained** (10 runs; ModernBERT-large 0.821 on
+   silver-dev, InLegalBERT 0.751). Their test against people needs the
+   300-clause gold labels (`tools/term_review`).
+5. **A working paper** covering all Track B work is at
+   `docs/paper/track_b_paper.html` (built by `docs/paper/build_paper.py`)
+   and published as a private artifact.
+
+#### 1. Done since last report
+
+| Item | Commit (`trackB/nov-b1`) | Evidence |
+|---|---|---|
+| B2 v3: split, dev-selected training (5 seeds × 5 arms, lr sweep), test once; prompted Haiku 5.5 and Gemini, 3 runs | `4d1c678`, `c1321c4`, `31b825a`, `84f55fe`, `8c169c0` | `results/a3_v3.json`, `results/a3_v3_models.json` |
+| B3: varied-policy generator, frozen sets, ladder, M2/M3, answer-key audit, oxygen-mask audit, hand-calc kit | `79e9022` … `305ff9d` | `reports/B3_results.md`, `results/b3_analysis.json` |
+| B4 (held side): 3,434 documents inventoried; census schema; standard-product check | `cfdfea7` | `reports/B4_coverage.md`, `results/b4_held.json` |
+| B5/R6: 25 policies chosen blind, guide, annotator B (Gemini 2.5 Flash) | `7f86eaa`, `c84724d` | `tools/r6/` |
+| B6 steps 1–6: clauses, label scheme, pre-labels, gold page, silver data, 10 classifiers, dispute evidence | `117450c` … `f931da1`, `8c169c0` | `results/b6_*.json` |
+| B7 step 1: 200-case claim-understander benchmark | `12cc5fc` | `results/b7_benchmark.json` |
+| B8 kits 1–3, item 6 (time split), item 5 pre-registered and run | `2e9e2be`, `3b15a9f`, `6f4f06e`, `2e44d07` | `tools/b8_*`, `results/b8_b2_time_split.json` |
+| B9 package, datasheet, rebuild script (unpublished) | `8e0a5d0` | `results/b9_package.json` |
+| B10: headline rows, limitations, reproducibility, prompts; working paper | `6605d31`, this merge | `reports/HEADLINE_NUMBERS.md`, `docs/paper/` |
+
+#### 2. Numbers (new or changed)
+
+| Number | Old → new | n / interval | File |
+|---|---|---|---|
+| A3 health encoders | v2 0.81–0.84 → **v3 0.685–0.727** | 794 ex., 229 awards, 5 books | `results/a3_v3.json` |
+| A3 health best prompted | v2 3-shot Haiku 4.5 0.828 → **v3 3-shot Haiku 5.5 0.745** [0.707, 0.781] | 3 runs | same |
+| Fine-tuned − best prompted | v2 +0.11 to +0.14 v. zero-shot → **v3 −0.018 to −0.060, none significant after BH** | paired, clustered | same |
+| ContractNLI effect, health | "+, 4 of 4" → **−0.011** [−0.029, +0.007] | | same |
+| B3 best test cell | — → Fable 5.2 PAL **0.990** [0.971, 0.997]; Opus 5.5 PAL 0.983 | 300 claims | `results/b3_analysis.json` |
+| B6 classifier, silver-dev | — → ModernBERT **0.821**, InLegalBERT 0.751 | 1,311 texts, 5 seeds | `results/b6_models_silver_dev.json` |
+| GPU hours | 9.30 → **≈ 19.1** (+ replication) | measured | `reports/HEADLINE_NUMBERS.md` N-GPU |
+
+#### 3. Not done / cut / overrun
+
+- **B4 census and collection:** waits for the IRDAI lists; insurer-site crawl for post-FY2022-23 products not started. `LifeSpec` not started.
+- **B5 premium tables and advisor data:** not started.
+- **B7 steps 2–3 (reader comparison, end to end):** not started; needs a budget line (the plan gives B7 none; `A4A5_claims` is Track A's).
+- **B8 item 4 (counterfactual contamination):** not started.
+- **B2 Haiku 4.5 prompted arm:** refused by the cap ($4.05 estimate, $3.46 left).
+
+#### 4. Decisions made on my own
+
+- **Replication model: SmolLM3-3B-Base** (Hugging Face; ungated, same size as Qwen2.5-3B, documented training data). Llama-3.2-3B and Gemma-2-2B need a licence acceptance on an HF account; the token has not arrived. bf16 weights (SmolLM3's published dtype). The runner now takes `--awards` and `--dtype`; defaults are unchanged, so R3 reproduces as before.
+- **Replication reads `awards.with_duplicates.jsonl`**, whose hash equals the file R3 read, so the 60 sequences are identical; the duplicate-exclusion analysis is pre-registered this time.
+- **B2 analysis re-run** to include the prompted rows that completed after `a3_v3.json` was first written; the encoder numbers are unchanged.
+- **Did not move budget** between caps to finish the Haiku 4.5 arm.
+
+#### 5. Questions for the owner
+
+1. **IRDAI files:** where are they? Please copy `data/manual/irdai/` (with `SOURCES.txt`) into `C:\Users\dc163\Desktop\Minor Project_DakshAmey\data\manual\irdai\`.
+2. **Haiku 4.5 arm on A3 v3:** approve moving $0.60 into `B3_ladder` from `B6_termrisk` ($12.06 left, of which the remaining B6 zero-shot baseline needs about $5)? Recommended yes.
+3. **B7 budget:** the reader comparison needs about $6 (two LLM structurers and two image readers on 200 cases). Which cap?
+4. Carried: B9 destination (recommended a Hugging Face dataset), the professor's permission record, console reconciliation.
+
+#### 6. Spend
+
+| Task | Cap | Spent | Left |
+|---|---|---|---|
+| B3_ladder | $70 | $66.54 | $3.46 |
+| reserve_nov (approved for B3) | $30 | $26.99 | $3.01 |
+| B6_termrisk | $15 | $2.94 | $12.06 |
+| B5_r6_annotator | $5 | $0.38 | $4.62 |
+| B4B5_docs | $10 | $0.00 | $10.00 |
+| Track A caps (A1, A4A5, demo_nov) | $70 | $0.00 | $70.00 |
+
+November Track B total **$96.85**. Not reconciled with the consoles. GPU: B6 classifiers 3.0 h; replication about 1 h.
+
+#### 7. How to run what exists now
+
+```
+PYTHONPATH=src python scripts/analyse_a3_v3.py
+PYTHONPATH=src python scripts/analyse_b3.py
+PYTHONPATH=src python scripts/summarise_b6_models.py
+python docs/paper/build_paper.py
+```
+
+#### 8. Feature status (Track B rows)
+
+| # | Feature | Status |
+|---|---|---|
+| 3 | Flag bad or dicey terms | model trained (silver); human test and threshold wait for `tools/term_review`; dispute evidence table ready for A3 |
+| 6 | Claim understander | B7 benchmark built; reader comparison not run |
+| 14 | Own benchmarks and models | A3 v3 done; B3 done; kits ready |
+| 15 | Market coverage | held side done; census waits for the IRDAI lists |
+
+`NEEDS-A:` none new.
+
+#### 9. Git
+
+All on `trackB/nov-b1`, rebased on `origin/main`, merged to `main` and pushed after the suite passed.
+
 ### Track B answers for the record (B1, November plan) — 11 November 2026
 
 Answers to Part 3 of `AGENT_B_PROMPT_NOV.md`. Checked against the result and
