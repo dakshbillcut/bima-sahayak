@@ -115,6 +115,11 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--awards", default=None,
+                    help="award file to sample sequences from (default data/processed/awards.jsonl); "
+                         "R3 read the pre-dedup file, now awards.with_duplicates.jsonl")
+    ap.add_argument("--dtype", default="float16", choices=["float16", "bfloat16"],
+                    help="GPU weight dtype (R3 used float16)")
     ap.add_argument("--overwrite", action="store_true",
                     help="replace an existing results file for this model")
     ap.add_argument("--sequences", type=int, default=25)
@@ -124,6 +129,9 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true",
                     help="continue from the per-sequence checkpoint of an interrupted run")
     args = ap.parse_args()
+    global AWARDS
+    if args.awards:
+        AWARDS = Path(args.awards)
     OUT = out_path(args.model)
     # One row per finished sequence, with the generator state after it, so a
     # killed run resumes to exactly the result an uninterrupted run gives.
@@ -149,7 +157,7 @@ def main() -> None:
     print(f"loading {args.model} on {device.type} ...")
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, dtype=torch.float16 if device.type == "cuda" else torch.float32,
+        args.model, dtype=getattr(torch, args.dtype) if device.type == "cuda" else torch.float32,
     ).to(device).eval()
     n_params = sum(p.numel() for p in model.parameters())
     print(f"  {n_params / 1e6:.0f}M parameters")
