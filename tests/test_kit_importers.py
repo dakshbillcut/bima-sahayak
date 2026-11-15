@@ -1,0 +1,148 @@
+"""Every human-check importer, run end to end on fake exports (never real results).
+
+Each test writes two people's exports, marked FAKE TEST EXPORT, runs the
+importer with BIMA_KIT_RESULTS pointing at a temporary folder, and checks the
+numbers it writes. The exports are designed so the right answer is known.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from bima.eval.kits import FAKE_MARK
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
+
+
+def _write(path: Path, header: list[str], rows: list[list]) -> Path:
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(header)
+        w.writerows(rows)
+    return path
+
+
+def _run(script: str, *args, out: Path | None) -> subprocess.CompletedProcess:
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+    env.pop("BIMA_KIT_RESULTS", None)
+    if out is not None:
+        env["BIMA_KIT_RESULTS"] = str(out)
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / script), *map(str, args)],
+                          capture_output=True, text=True, env=env, cwd=ROOT)
+
+
+def _kit(folder: str) -> dict:
+    return json.loads((ROOT / "tools" / folder / "kit.json").read_text(encoding="utf-8"))
+
+
+def test_detectors_precision_and_kappa(tmp_path):
+    items = _kit("b8_detectors")["items"]
+    # Person 1 says "yes" to everything; person 2 agrees except on every 5th item.
+    a = _write(tmp_path / "a.csv", ["item_id", "answer", "note"],
+               [[x["id"], "yes", FAKE_MARK] for x in items])
+    b = _write(tmp_path / "b.csv", ["item_id", "answer", "note"],
+               [[x["id"], "no" if i % 5 == 0 else "yes", FAKE_MARK] for i, x in enumerate(items)])
+    r = _run("import_b8_kits.py", "detectors", a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b8_detectors.json").read_text(encoding="utf-8"))
+    assert res["fake_input"] is True and "D3/D4" in res["replaces"]
+    for d, v in res.items():
+        if d.startswith("D"):
+            assert v["precision"] == 1.0          # every agreed answer is "yes"
+            assert v["agreed"] == v["n"] - sum(1 for i, x in enumerate(items)
+                                               if x["detector"] == d and i % 5 == 0)
+
+
+@pytest.mark.parametrize("kit,folder", [("relevance", "b8_relevance"),
+                                        ("relevance_short", "b8_relevance_short")])
+def test_relevance_ndcg_is_one_when_every_pooled_award_is_relevant(tmp_path, kit, folder):
+    queries = _kit(folder)["queries"]
+    ids = [f"{q['qid']}|{a}" for q in queries for a in q["pool"]]
+    a = _write(tmp_path / "a.csv", ["item_id", "answer", "note"], [[i, "2", FAKE_MARK] for i in ids])
+    b = _write(tmp_path / "b.csv", ["item_id", "answer", "note"], [[i, "2", FAKE_MARK] for i in ids])
+    r = _run("import_b8_kits.py", kit, a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / f"b8_{kit}.json").read_text(encoding="utf-8"))
+    assert res["n"] == len(ids)
+    for v in res["retrievers"].values():
+        assert v["ndcg@10"] == 1.0
+
+
+def test_a_fake_export_never_lands_in_results(tmp_path):
+    items = _kit("b8_detectors")["items"]
+    a = _write(tmp_path / "a.csv", ["item_id", "answer", "note"],
+               [[x["id"], "yes", FAKE_MARK] for x in items])
+    before = (ROOT / "results" / "b8_detectors.json").exists()
+    r = _run("import_b8_kits.py", "detectors", a, a, out=None)
+    assert r.returncode != 0 and "fake" in (r.stderr + r.stdout).lower()
+    assert (ROOT / "results" / "b8_detectors.json").exists() == before
+
+
+@pytest.mark.skipif(not (DATA / "data" / "processed" / "a3_entailment_v3" / "test.jsonl").exists(),
+                    reason="A3 v3 data not in this checkout (set BIMA_DATA_ROOT)")
+def test_a3_label_error_rate(tmp_path):
+    gold = {r["example_id"]: r["label"] for r in map(
+        json.loads, (DATA / "data" / "processed" / "a3_entailment_v3" / "test.jsonl").open(encoding="utf-8"))}
+    items = _kit("b8_a3_labels")["items"]
+    # Both people agree with the dataset except on the first 10 items, where both say otherwise.
+    other = {"ENTAILED": "CONTRADICTED", "CONTRADICTED": "NOT_MENTIONED", "NOT_MENTIONED": "ENTAILED"}
+    rows = [[x["id"], other[gold[x["id"]]] if i < 10 else gold[x["id"]], FAKE_MARK]
+            for i, x in enumerate(items)]
+    a = _write(tmp_path / "a.csv", ["item_id", "answer", "note"], rows)
+    b = _write(tmp_path / "b.csv", ["item_id", "answer", "note"], rows)
+    r = _run("import_b8_kits.py", "a3", a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b8_a3.json").read_text(encoding="utf-8"))
+    assert res["kappa"] == 1.0 and res["dataset_label_errors"] == 10
+    assert res["label_error_rate"] == round(10 / len(items), 4)
+
+
+def test_handcalc_agreement_with_the_engine(tmp_path):
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    ids = kit["claim_ids"]
+    good = [[i, test[i]["payable"], "10", FAKE_MARK] for i in ids]
+    off = [[i, str(float(test[i]["payable"]) + (500 if k < 4 else 0)), "12", FAKE_MARK]
+           for k, i in enumerate(ids)]
+    header = ["claim_id", "final_payable_rupees", "minutes", "notes"]
+    a = _write(tmp_path / "alice.csv", header, good)
+    b = _write(tmp_path / "bob.csv", header, off)
+    r = _run("import_handcalc.py", a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    assert res["checkers"]["alice"]["agree_with_engine"] == len(ids)
+    assert res["checkers"]["bob"]["agree_with_engine"] == len(ids) - 4
+    assert len(res["disagreements"]) == 4 and res["fake_input"] is True
+    assert (tmp_path / "out" / "B3_handcalc.md").exists()
+
+
+@pytest.mark.skipif(not (ROOT / "runs" / "b6" / "full" / "claude.jsonl").exists(),
+                    reason="B6 pre-labels (runs/, gitignored) not in this checkout")
+def test_term_review_kappa_and_open_disagreements(tmp_path):
+    sys.path.insert(0, str(ROOT / "src"))
+    from bima.models.term_prelabel import FLAGS
+    flags = FLAGS + ["not_a_clause"]
+    items = json.loads((ROOT / "tools" / "term_review" / "gold_sample.json").read_text("utf-8"))["items"]
+    header = ["text_id", *flags, "note"]
+    rows_a = [[x["text_id"], *[1 if f == flags[0] and k % 2 else 0 for f in flags], FAKE_MARK]
+              for k, x in enumerate(items)]
+    rows_b = [list(r) for r in rows_a]
+    rows_b[0][1] = 1 - rows_b[0][1]                       # one disagreement on the first flag
+    a = _write(tmp_path / "owner.csv", header, rows_a)
+    b = _write(tmp_path / "second.csv", header, rows_b)
+    r = _run("import_term_review.py", a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b6_gold.json").read_text(encoding="utf-8"))
+    assert res["labelled_by_both"] == len(items) and len(res["disagreements"]) == 1
+    assert res["fake_input"] is True
+    assert (tmp_path / "out" / "gold.json").exists()
+    assert not (ROOT / "data" / "benchmarks" / "b6" / "gold.json").exists() or \
+        FAKE_MARK not in (ROOT / "data" / "benchmarks" / "b6" / "gold.json").read_text("utf-8")

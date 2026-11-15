@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from bima.eval.kits import REPLACES, guard_fake, results_dir  # noqa: E402
 from bima.models.term_prelabel import FLAGS  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 
@@ -41,6 +42,7 @@ def kappa(a: list[int], b: list[int]) -> float | None:
 
 def main() -> None:
     p1, p2 = (Path(x) for x in sys.argv[1:3])
+    fake = guard_fake(ROOT, p1, p2)
     a, b = read(p1), read(p2)
     sample = json.loads((ROOT / "tools" / "term_review" / "gold_sample.json").read_text("utf-8"))
     split = {x["text_id"]: x["split"] for x in sample["items"]}
@@ -84,10 +86,11 @@ def main() -> None:
             acc[f] = {"precision": round(tp / (tp + fp), 4) if tp + fp else None,
                       "recall": round(tp / (tp + fn), 4) if tp + fn else None, "n": len(pairs)}
         res[f"prelabel_vs_gold_{fam}"] = acc
-    out = ROOT / "data" / "benchmarks" / "b6"
+    res.update(kit="term_review", replaces=REPLACES["term_review"], fake_input=fake)
+    out = results_dir(ROOT) if fake else ROOT / "data" / "benchmarks" / "b6"
     out.mkdir(parents=True, exist_ok=True)
     (out / "gold.json").write_text(json.dumps(gold, indent=1), encoding="utf-8")
-    write_json(ROOT / "results" / "b6_gold.json", res, script=__file__, inputs=[p1, p2])
+    write_json(results_dir(ROOT) / "b6_gold.json", res, script=__file__, inputs=[p1, p2])
     print(json.dumps({k: v for k, v in res.items() if k != "disagreements"}, indent=1))
     print(f"{len(res['disagreements'])} clauses with an open disagreement")
 

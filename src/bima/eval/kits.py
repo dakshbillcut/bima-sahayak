@@ -11,8 +11,38 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
+import sys
 from collections import Counter
 from pathlib import Path
+
+#: A fake export carries this in its note column (tests write them); importers
+#: refuse to put a result built from one into ``results/``.
+FAKE_MARK = "FAKE TEST EXPORT"
+
+#: What each kit's result replaces in the paper (HEADLINE_NUMBERS / LIMITATIONS).
+REPLACES = {
+    "a3": "A3 labels were never checked by people (LIMITATIONS); adds the label error rate",
+    "detectors": "V1 detector precision D1 0.98; D3/D4 1.00 withdrawn as circular (HEADLINE_NUMBERS)",
+    "relevance": "B1 nDCG@10 0.3497 and Recall@50, judged by the agent's relevance rule",
+    "relevance_short": "B1 nDCG@10 on the short kit (stratified 20 queries); full kit optional",
+    "handcalc": "B3's ground truth is the engine's own reading (LIMITATIONS 8)",
+    "term_review": "N-B6-4 (classifier scored on silver labels only); the 0.80-precision threshold",
+}
+
+
+def results_dir(root: Path) -> Path:
+    """``results/``, or ``BIMA_KIT_RESULTS`` when set (tests, dry runs)."""
+    return Path(os.environ.get("BIMA_KIT_RESULTS") or root / "results")
+
+
+def guard_fake(root: Path, *paths: Path) -> bool:
+    """True if any export is a fake; stops if a fake would land in ``results/``."""
+    fake = any(FAKE_MARK in p.read_text(encoding="utf-8-sig") for p in paths)
+    if fake and not os.environ.get("BIMA_KIT_RESULTS"):
+        sys.exit("these exports are marked as fake test data; set BIMA_KIT_RESULTS to a "
+                 "scratch folder (they never go into results/)")
+    return fake
 
 
 def cohen_kappa(a: list[str], b: list[str]) -> float | None:

@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from bima.eval.kits import REPLACES, guard_fake, results_dir  # noqa: E402
 from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 
@@ -42,6 +43,7 @@ def main() -> None:
     files = [Path(p) for p in sys.argv[1:]]
     if len(files) != 2:
         sys.exit("give exactly two filled forms, one per checker")
+    fake = guard_fake(ROOT, *files)
     kit = json.loads((ROOT / "tools" / "handcalc" / "kit.json").read_text(encoding="utf-8"))
     test = {c["claim_id"]: c for c in json.loads(
         (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
@@ -77,7 +79,8 @@ def main() -> None:
                                                 for n, v in vals.items()},
                 "notes": {n: forms[n].get(i, {}).get("notes", "") for n in names},
                 "adjudication": "TO DO: engine right / checker right / ambiguous rule"})
-    write_json(ROOT / "results" / "b3_handcalc.json", res, script=__file__,
+    res.update(kit="handcalc", replaces=REPLACES["handcalc"], fake_input=fake)
+    write_json(results_dir(ROOT) / "b3_handcalc.json", res, script=__file__,
                inputs=[*files, ROOT / "data" / "benchmarks" / "b3" / "test.json"])
     lines = ["# B3: engine v. two people working by hand", "",
              f"{len(ids)} synthetic test claims (kit seed {kit['seed']}). "
@@ -94,7 +97,7 @@ def main() -> None:
     lines += [f"- `{d['claim_id']}` ({d['stratum']}): engine {d['engine']}, "
               + ", ".join(f"{n} {d[n]}" for n in names) + f"; stages {d['stages']}"
               for d in res["disagreements"]] or ["None."]
-    (ROOT / "reports" / "B3_handcalc.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (results_dir(ROOT) if fake else ROOT / "reports").joinpath("B3_handcalc.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

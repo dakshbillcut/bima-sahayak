@@ -25,7 +25,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from bima.eval.kits import cohen_kappa, read_answers  # noqa: E402
+from bima.eval.kits import (  # noqa: E402
+    REPLACES,
+    cohen_kappa,
+    guard_fake,
+    read_answers,
+    results_dir,
+)
 from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 
@@ -68,8 +74,9 @@ def detectors(a, b) -> dict:
     return out
 
 
-def relevance(a, b) -> dict:
-    kit = json.loads((ROOT / "tools" / "b8_relevance" / "kit.json").read_text(encoding="utf-8"))
+def relevance(a, b, short: bool = False) -> dict:
+    folder = "b8_relevance_short" if short else "b8_relevance"
+    kit = json.loads((ROOT / "tools" / folder / "kit.json").read_text(encoding="utf-8"))
     ids = [i for i in a if i in b and a[i]["answer"] and b[i]["answer"]]
     grade = {i: (int(a[i]["answer"]) + int(b[i]["answer"])) / 2 for i in ids}
     res = {"n": len(ids), "kappa": cohen_kappa([a[i]["answer"] for i in ids], [b[i]["answer"] for i in ids]),
@@ -95,9 +102,12 @@ def relevance(a, b) -> dict:
 
 def main() -> None:
     kit, p1, p2 = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    fake = guard_fake(ROOT, p1, p2)
     a, b = read_answers(p1), read_answers(p2)
-    out = {"a3": a3, "detectors": detectors, "relevance": relevance}[kit](a, b)
-    write_json(ROOT / "results" / f"b8_{kit}.json", out, script=__file__, inputs=[p1, p2])
+    out = {"a3": a3, "detectors": detectors, "relevance": relevance,
+           "relevance_short": lambda x, y: relevance(x, y, short=True)}[kit](a, b)
+    out.update(kit=kit, replaces=REPLACES[kit], fake_input=fake)
+    write_json(results_dir(ROOT) / f"b8_{kit}.json", out, script=__file__, inputs=[p1, p2])
     print(json.dumps(out, indent=1)[:3000])
 
 
