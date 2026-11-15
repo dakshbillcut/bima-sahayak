@@ -40,11 +40,19 @@ export type Letter = {
   notes: string[]; missing_required: string[]; disclaimer: string;
 };
 
+export type Suggestion = {
+  case_no: string; insurer_normalised: string | null; centre: string | null;
+  award_year: number | null; outcome: string; denial_grounds: string[];
+  source_doc: string | null; source_page_start: number | null; award_id: string;
+};
+
 export type AppealResponse = {
   kind: "grievance" | "ombudsman"; eligibility: Eligibility; fact_sheet: FactSheet;
   letter: Letter; source_of_rules: { instrument: string; version: string;
                                      retrieved: string; url: string };
   offline: boolean;
+  precedent_suggestions?: { available: boolean; awards: Suggestion[]; method?: string;
+                            caution?: string; reason?: string };
 };
 
 export type Exported = {

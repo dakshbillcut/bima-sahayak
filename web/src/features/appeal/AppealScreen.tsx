@@ -17,7 +17,7 @@ import { setClaimRequest, takeClaimRequest } from "../../lib/handoff";
 import { EXAMPLE, readBill, readSettlement } from "../claim/api";
 import {
   claimAppeal, download, exportLetter,
-  type AppealResponse, type Eligibility, type Exported,
+  type AppealResponse, type Eligibility, type Exported, type Suggestion,
 } from "./api";
 
 type Step = "grievance" | "ombudsman";
@@ -68,10 +68,11 @@ export function AppealScreen() {
   const [file, setFile] = useState<Exported | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [cited, setCited] = useState<Suggestion[]>([]);
 
   function request(kind: Step): Record<string, unknown> | null {
     if (!base) return null;
-    const req: Record<string, unknown> = { ...base, kind };
+    const req: Record<string, unknown> = { ...base, kind, precedents: cited };
     if (kind === "ombudsman") {
       if (sent) req.representation_sent = sent;
       req.insurer_reply = reply;
@@ -91,7 +92,12 @@ export function AppealScreen() {
     finally { setBusy(false); }
   }
 
-  useEffect(() => { if (base) void draft(step); /* eslint-disable-line */ }, [base, step]);
+  useEffect(() => { if (base) void draft(step); /* eslint-disable-line */ }, [base, step, cited]);
+
+  function toggle(s: Suggestion) {
+    setCited((c) => c.some((x) => x.case_no === s.case_no)
+      ? c.filter((x) => x.case_no !== s.case_no) : [...c, s]);
+  }
 
   async function save(format: "docx" | "pdf") {
     const req = request(step);
@@ -243,6 +249,22 @@ export function AppealScreen() {
               ))}
             </ul>
             {sheet.notes.map((n, i) => <div key={i} className="note">{n}</div>)}
+            {result.precedent_suggestions?.available && result.precedent_suggestions.awards.length > 0 && (
+              <>
+                <h3>Possibly comparable Ombudsman decisions</h3>
+                <p className="sub">{result.precedent_suggestions.caution}</p>
+                <ul className="wf">{result.precedent_suggestions.awards.map((a) => (
+                  <li key={a.case_no}>
+                    <label>
+                      <input type="checkbox" checked={cited.some((x) => x.case_no === a.case_no)}
+                             onChange={() => toggle(a)} />{" "}
+                      Case {a.case_no}{a.centre ? `, ${a.centre}` : ""}{a.award_year ? `, ${a.award_year}` : ""}:
+                      decided for the policyholder; grounds {a.denial_grounds.join(", ") || "not recorded"}.
+                    </label>
+                    <p className="why">Source: {a.source_doc}, page {a.source_page_start}.</p>
+                  </li>))}</ul>
+                <p className="sub">Found by: {result.precedent_suggestions.method}.</p>
+              </>)}
           </div>
 
           <div className="card">

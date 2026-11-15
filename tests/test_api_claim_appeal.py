@@ -136,3 +136,29 @@ def test_the_claim_path_templates_pass_their_own_lock():
                 else letters.ombudsman_template(sheet, elig))
         rules = tuple(f.rule for f in elig.findings) + ("13(1)(b)", "14(3)(a)", "17(7)")
         assert factlock.verify(text, sheet, extra_rules=rules) == [], kind
+
+
+def test_precedents_are_suggested_not_inserted():
+    """BM25 relevance is weak (B1: nDCG@10 about 0.35), so retrieved awards
+    are offered, not cited: the letter cites only what the user adds."""
+    from bima.api.models import PROVIDER
+    _, body = post("/api/claim/appeal", _request())
+    sug = body["precedent_suggestions"]
+    if not PROVIDER.status()["loaded"]:
+        assert sug["available"] is False
+        return
+    assert sug["available"] is True and "bm25" in sug["method"].lower()
+    for p in sug["awards"]:
+        assert p["case_no"] and p["outcome"] == "allowed"
+    assert body["fact_sheet"]["precedents"] == []
+
+
+def test_a_precedent_the_user_adds_is_cited_by_case_number():
+    _, body = post("/api/claim/appeal", _request())
+    awards = body["precedent_suggestions"].get("awards") or []
+    if not awards:
+        return
+    status, cited = post("/api/claim/appeal", _request(precedents=awards[:1]))
+    assert status == 200, cited
+    assert awards[0]["case_no"] in cited["letter"]["text"]
+    assert cited["letter"]["violations_after"] == []

@@ -113,7 +113,7 @@ def letter(payload: dict) -> dict:
         client, model = _model_client()
 
     draft = letters.draft(sheet, elig, kind, client=client, model=model)
-    return {
+    out = {
         "kind": kind,
         "eligibility": elig.as_dict(),
         "fact_sheet": sheet.as_dict(),
@@ -121,6 +121,46 @@ def letter(payload: dict) -> dict:
         "source_of_rules": dict(rules.SOURCE),
         "offline": client is None,
     }
+    if "bill" in payload:
+        out["precedent_suggestions"] = _suggest_precedents(payload, sheet)
+    return out
+
+
+#: How many retrieved awards are offered, and from how many hits.
+SUGGEST, RETRIEVE = 3, 25
+
+
+def _suggest_precedents(payload: dict, sheet) -> dict:
+    """Ombudsman awards that may be comparable, **offered, not cited**.
+
+    Retrieval is the offline BM25 index over the health award corpus
+    (``models/bm25``, B1), queried with the disputed deductions' labels and
+    reasons and the diagnosis. Only awards decided **for** the policyholder
+    (``outcome == "allowed"``) and carrying a real case number are offered.
+    BM25's relevance on this corpus is weak (B1: nDCG@10 about 0.35), so the
+    letter cites an award only when the user adds it (``precedents``).
+    """
+    from .models import PROVIDER
+
+    query = " ".join([*(f"{d.label} {d.because}" for d in sheet.deductions_disputed),
+                      str((payload.get("bill") or {}).get("diagnosis") or "")])
+    found = PROVIDER.precedents(query, RETRIEVE)
+    if not found.available:
+        return {"available": False, "reason": found.reason, "awards": []}
+    awards = [{"case_no": h["case_no"], "insurer_normalised": h.get("insurer_normalised"),
+               "centre": h.get("centre"), "award_year": h.get("award_year"),
+               "outcome": h["outcome"], "denial_grounds": h.get("grounds") or [],
+               "source_doc": h.get("source_doc"),
+               "source_page_start": h.get("source_page_start"),
+               "award_id": h.get("award_id")}
+              for h in found.value
+              if h.get("case_no") and h.get("outcome") == "allowed"][:SUGGEST]
+    return {"available": True, "awards": awards,
+            "method": (f"BM25 over {found.extra.get('indexed_awards')} health awards "
+                       f"(models/bm25); top {RETRIEVE} hits, kept if decided for the "
+                       f"policyholder and carrying a case number"),
+            "caution": ("Possibly comparable decisions, found by word overlap. Read one "
+                        "before citing it; the letter cites only those you add.")}
 
 
 def _sheet_and_eligibility(payload: dict):
