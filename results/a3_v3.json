@@ -166,6 +166,33 @@
       },
       "v2_macro_f1": 0.8361
     },
+    "3_shot@claude-haiku-4-5": {
+      "kind": "prompted",
+      "runs": 1,
+      "macro_f1": 0.7076,
+      "ci": [
+        0.6652,
+        0.748
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.6259,
+        "CONTRADICTED": 0.592,
+        "NOT_MENTIONED": 0.9048
+      },
+      "per_run": [
+        0.7076
+      ],
+      "seed_sd": null,
+      "item_sd": 0.0212,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.7037,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.3955,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.5582,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.8086,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.6275
+      },
+      "v2_macro_f1": 0.828
+    },
     "3_shot@claude-haiku-5-5": {
       "kind": "prompted",
       "runs": 3,
@@ -223,6 +250,33 @@
         "gic__mediclaim__mediclaim-book9.pdf": 0.517
       },
       "v2_macro_f1": 0.6932
+    },
+    "zero_shot@claude-haiku-4-5": {
+      "kind": "prompted",
+      "runs": 1,
+      "macro_f1": 0.668,
+      "ci": [
+        0.6249,
+        0.7105
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.4821,
+        "CONTRADICTED": 0.6266,
+        "NOT_MENTIONED": 0.8953
+      },
+      "per_run": [
+        0.668
+      ],
+      "seed_sd": null,
+      "item_sd": 0.0218,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.6608,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.4963,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.6709,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.6756,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.638
+      },
+      "v2_macro_f1": 0.7022
     },
     "zero_shot@claude-haiku-5-5": {
       "kind": "prompted",
@@ -369,12 +423,12 @@
     "script": "scripts\\analyse_a3_v3.py",
     "argv": [],
     "git": {
-      "commit": "2e44d07aa909",
-      "dirty": false,
+      "commit": "4292752cb67d",
+      "dirty": true,
       "branch": "trackB/nov-b1"
     },
     "seed": null,
-    "utc": "2026-11-12T22:45:09+00:00",
+    "utc": "2026-11-15T21:58:45+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

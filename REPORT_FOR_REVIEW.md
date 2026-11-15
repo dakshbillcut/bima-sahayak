@@ -892,11 +892,15 @@ people kit: `scripts/publish_award_corpus_hf.py` (dry run works).
    lists (54 of 74 read) are behind a switch until Track A moves the A2 demo
    example; when it flips, 8 of the 50 sampled items change and get re-judged.
    Report: `reports/B_parser_fixes_nov.md`.
-2. **Haiku 4.5 on A3 v3:** batch `msgbatch_01R828…` submitted (1,588
-   requests, **one run**, reserved $4.05 of the $4.06 left). Three runs would
-   cost about $8 at measured rates, which the moved $0.60 does not cover; at
-   temperature 0 one run is close to deterministic, and the deviation will be
-   stated. Result and the BH-corrected comparison follow when it ends.
+2. **Haiku 4.5 on A3 v3 (one run, $1.28):** 3-shot **0.708** [0.665, 0.748],
+   zero-shot 0.668 [0.625, 0.711]. **No fine-tuned v. prompted difference is
+   significant after BH**; the best prompted arm is still Haiku 5.5 3-shot
+   (0.745), and the comparison family is unchanged. One run, not three: three
+   would have cost about $4 at the measured rate against $4.06 free, so the
+   reservation rule allowed one; at temperature 0 it is close to
+   deterministic. Haiku 4.5 fell from 0.828 (v2) to 0.708 (v3), as the
+   encoders did, so part of the v2 → v3 drop is harder test books, not only
+   removed leakage (`reports/HEADLINE_NUMBERS.md` N-A3-7).
 3. **Census:** health **1,820 UIN rows, 1,784 UINs, 1,342 products, 30
    insurers** (FY2013-14 to FY2022-23); life **7,196 rows, 3,617 products
    (1,224 active), 27 insurers**. Held documents: 1,481 distinct UINs read,
