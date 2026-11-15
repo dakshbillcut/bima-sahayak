@@ -194,3 +194,24 @@ def test_a_model_error_falls_back_without_pretending_to_have_drafted(sheet, elig
 def test_an_unknown_kind_is_refused(sheet, elig):
     with pytest.raises(ValueError, match="kind must be"):
         letters.draft(sheet, elig, "appeal_to_supreme_court")
+
+
+def test_the_retry_prompt_carries_the_fact_sheet(sheet, elig):
+    """Each call is single-turn: the retry is a fresh request. Asking the
+    model to correct figures "using only the fact sheet" without sending the
+    sheet left it nothing to correct them against (found 16 Nov 2026)."""
+    seen = []
+
+    class Recording(_StubClient):
+        def complete(self, prompt, **kw):
+            seen.append(prompt)
+            return super().complete(prompt, **kw)
+
+    client = Recording("The amount payable is Rs 1,84,275.",
+                       "The amount payable is Rs 1,48,275. " + letters.DISCLAIMER)
+    letters.draft(sheet, elig, "grievance", client=client)
+    retry = seen[1]
+    assert '"engine_payable": 148275' in retry.replace(".0,", ",")
+    assert "Eligibility assessment" in retry
+    assert "1,84,275" in retry           # the rejected draft is still quoted
+    assert letters.DISCLAIMER in retry   # and the closing line still required

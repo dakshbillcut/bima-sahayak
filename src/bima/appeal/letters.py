@@ -350,15 +350,23 @@ def _prompt(sheet: FactSheet, elig: Eligibility, kind: str) -> str:
     )
 
 
-def _retry_prompt(previous: str, violations: list) -> str:
+def _retry_prompt(previous: str, violations: list, sheet: FactSheet,
+                  elig: Eligibility) -> str:
+    """The second attempt. Each call is single-turn, so the fact sheet and
+    the eligibility assessment are sent again: without them the model was
+    asked to correct figures against a sheet it could not see (found and
+    fixed 16 Nov 2026)."""
     listed = "\n".join(
         f"  - {v.kind} {v.raw!r}: {v.reason}" for v in violations)
     return (
+        f"Fact sheet:\n{json.dumps(sheet.as_dict(), indent=2)}\n\n"
+        f"Eligibility assessment:\n{json.dumps(elig.as_dict(), indent=2)}\n\n"
         f"The draft below was rejected by an automatic check against the fact "
-        f"sheet. Each item listed is a value in your text that the fact sheet "
-        f"does not support:\n\n{listed}\n\n"
+        f"sheet above. Each item listed is a value in your text that the fact "
+        f"sheet does not support:\n\n{listed}\n\n"
         f"Rewrite the letter. Remove or correct every item above using only "
-        f"the fact sheet. Change nothing else.\n\n"
+        f"the fact sheet. Change nothing else. End the letter with this line "
+        f"exactly: {DISCLAIMER}\n\n"
         f"Draft:\n{previous}")
 
 
@@ -425,7 +433,7 @@ def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
     found: list = []
     for attempt in (1, 2):
         prompt = (_prompt(sheet, elig, kind) if attempt == 1
-                  else _retry_prompt(text, found))
+                  else _retry_prompt(text, found, sheet, elig))
         response = client.complete(prompt, system=SYSTEM,
                                    max_tokens=max_tokens)
         if response.error:
