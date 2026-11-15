@@ -84,17 +84,60 @@ pass `product_name` (the "My policy" upload does when the user types one).
 file name, so a search for "active one max" still finds Activ One MAX; the
 insurer spells it "Activ". One-line additive change, flagged to Track A.
 
+## 4. Bonus rate and bonus earned are separate fields (commit `46d5fca`)
+
+`PolicySpec.cumulative_bonus_rate_pct` (new) holds the wording's rate per
+claim-free year. `cumulative_bonus_pct` keeps the meaning it has everywhere
+else in the code, **bonus already earned**, which the engine adds to the sum
+insured. A wording cannot know what a customer has earned, so the parser now
+leaves it absent ("earned bonus is printed on the policy schedule, not the
+wording"), and A2 fills it from the user's schedule as before.
+
+* **Migration:** the new field has a default, so specs written before 16 Nov
+  still load (tested). No caller changed: A2 already blanked the parsed value.
+* **Effect, measured** (`scripts/measure_spec_change.py`; 200 synthetic claims ×
+  133 specs = 26,600 pairs; `results/spec_change_16nov_bonus.json`): 45 specs
+  stop crediting a rate as bonus; 296 pairs change payout, all where the sum
+  insured binds. Fixtures change only in product names; suite green.
+
+## 5. Specified-disease lists (Excl02): read and measured, behind one switch
+
+`specified_list()` reads the list under the standard item "List of specific
+diseases/procedures" (or "the following listed conditions, surgeries"), up to
+the next waiting-period code or heading, and records conditions from a fixed
+vocabulary (cataract, hernia, hydrocele, hysterectomy, fibroids, piles,
+fistula, fissure, sinusitis, tonsils, adenoids, gall bladder and urinary
+stones, prostate, varicose veins, osteoarthritis, joint replacement, gout,
+spondylosis, disc, nasal septum, pancreatitis, thyroid and others), with
+synonyms, because the engine matches them as substrings of the diagnosis.
+
+* **Found:** 54 of the 74 wordings with an Excl02 waiting period. The 20
+  without are Niva Bupa's updated wordings and Aditya Birla's, whose lists sit
+  in annexures under other headings.
+* **Read by the agent**, 8 random lists against the source text: after one fix
+  ("Pilonidal Sinus" and "Umbilical Sinus" had produced "sinusitis") every
+  term was in its list. One Star top-up has two tiers (12 and 24 months)
+  merged into the first period; a known limitation.
+* **Switched off on `main`** (`ATTACH_SPECIFIED_LISTS = False`). With it on,
+  690 of 26,600 basket pairs on 54 specs become repudiated
+  (`results/spec_change_16nov_lists_on.json`), which is right by the
+  wordings, and A2's worked example (a hernia repair 20 months into a
+  24-month wait) becomes **not covered**, failing four of Track A's demo tests
+  and contradicting `DEMO_SCRIPT.md` ("we could not read the list"). The
+  example and the script are Track A's, so the switch waits for them
+  (`NEEDS-A` in `TASKS.md`).
+
+## 6. Field precision on the same 50 fields
+
+`python scripts/recheck_v1_field_sample.py` finds each of sample 3's 50 fields
+(seed 20261016) in today's specs: **50 of 50 unchanged**, so precision is
+**46/50, 0.92 [0.81, 0.97], before and after**. When the Excl02 switch flips,
+the sample's eight Excl02 items change and the script asks for them to be
+judged again before a new figure is quoted.
+
 ## Not done here, and why
 
-* **`cumulative_bonus_pct` holds the accrual rate.** Renaming it changes what
-  the engine adds to the sum insured for 45 specs, so it moves numbers in
-  Track A's engine and A2. Proposal for Track A: a product-level
-  `bonus_rate_pct_per_claim_free_year` plus `bonus_cap_pct`, and the accrued
-  amount only on `PersonalPolicy`. Not changed.
-* **Specified-disease lists (Excl02 `applies_to`).** Filling them would let the
-  engine apply a waiting period it never applies today, so estimates move.
-  Next Track B parser task, announced before the specs change.
-* **`TRAVEL_TERMS` is broken.** Line 83 of `wording_spec.py` holds literal
+* **`TRAVEL_TERMS` is broken** (silent bug 29 in `docs/EXPLAINED.md`). Line 83 of `wording_spec.py` holds literal
   backspace characters where `\b` was meant, so "travel" and "trip" never
   match (found 16 Nov). Fixing it reclassifies 5 documents: 3 parsed specs
   become "travel" (Student Explore Health Unlimited CIS and wording, Group
