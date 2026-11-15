@@ -79,3 +79,102 @@ says so).
 
 Award text is not shown on this screen. Where award text is shown (the A3
 "Terms to watch" view), it is redacted, names removed (owner's decision).
+
+## 4. The 450-letter evaluation
+
+Design fixed before any paid call (`reports/A5_design.md`, three dated
+amendments). 50 scenarios (25 to the insurer, 25 to the Ombudsman, drawn from
+122 qualifying A4 claims with seed 20261116, all seven wrongful-deduction
+kinds represented) × 3 models × 3 samples, each model at its defaults
+(adaptive thinking, default sampling), `max_tokens` 16,000. Charged to
+`A4A5_claims`: **$14.92 of $25** (pilot $0.33 included in the ledger).
+
+Reproduce: `python scripts/run_a5_letters.py --run` (resumes from the cache,
+pays nothing twice), then `--analyse`. Rows: `results/a5_letters_rows.jsonl`;
+first drafts: `results/a5_letters_first_drafts.json`; numbers:
+`results/a5_letters_eval.json`.
+
+### 4.1 First drafts rejected by the lock
+
+| Model | As run | Re-scored, fixed lock | $ / letter | Output tokens / call |
+|---|---|---|---:|---:|
+| Haiku 5.5 | 5 / 150 = 3.3% [1.4%, 7.6%] | **2 / 150 = 1.3% [0.4%, 4.7%]** | 0.0016 | 2,537 |
+| Sonnet 5.5 | 5 / 150 = 3.3% [1.4%, 7.6%] | **0 / 150 [0, 2.5%]** | 0.0319 | 2,511 |
+| Opus 5.5 | 5 / 150 = 3.3% [1.4%, 7.6%] | **0 / 150 [0, 2.5%]** | 0.0659 | 2,606 |
+
+Wilson 95% intervals. No call stopped on `max_tokens`; no call errored.
+
+**Why two columns.** Reading all 15 as-run rejections in context, 13 were the
+lock's own errors on model prose, in four patterns, and 2 were the model's
+(design amendment 3). The lock was fixed and the same 450 first drafts were
+re-scored with no new call. The 15, verbatim context, are in Part 2 of
+`tools/letter_review.html` for the owner to confirm (C7); this classification
+is the session's own reading until then.
+
+| # | Model | Flagged | Context (abridged) | Verdict |
+|---|---|---|---|---|
+| 1 | Haiku | date `2024-09-24` | "discharged on 2024-09-24. [Correction: the fact sheet gives discharge as 2024-08-24 ...]" | **model error** (wrong date) |
+| 2 | Haiku | clause `clause 13` | "falls under clause 13(1)(b) of the Insurance Ombudsman Rules" | **model error** (a rule called a clause) |
+| 3-6 | Sonnet 1, Opus 3 | clause `clause\n2` | "... including the co-payment clause / 2. Hospital bill ..." | lock: list item joined to next line's number |
+| 7-9 | Haiku 1, Sonnet 1, Opus 1 | amount `rs.\n3`, `rs.\n\n4.2` | "... where it appear**s.** / 3. Send me ..." | lock: end of a word read as "Rs." |
+| 10-14 | Haiku 2, Sonnet 2, Opus 1 | date `2026-10-22` | "The source record carries a retrieval date of 2026-10-22, which is later than [the filing deadline]" | lock: the Rules' retrieval date is in the model's input but was not allowed |
+| 15 | Sonnet | rule `4(1)(h)` | "taken in an individual capacity (rule 3; rule 4(1)(h))" | lock: the rule is in the eligibility finding's own text |
+
+By fault type (re-scored): amount 0, date 1, clause 1, rule 0, case number 0,
+all models together. **Wrong-rule rate: 0/450** re-scored (1/450 as run, a
+lock error). No model invented a case number or an amount.
+
+### 4.2 After the lock
+
+| | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 |
+|---|---:|---:|---:|
+| Delivered as the model's first draft | 145 | 145 | 145 |
+| Delivered after one regeneration | 4 | 5 | 5 |
+| Template sent instead (both drafts failed) | 1 | 0 | 0 |
+| Violations in delivered letters, re-checked independently | **0** | **0** | **0** |
+| Figures in delivered letters / traced to the fact sheet | 3,571 / 3,571 | 4,371 / 4,371 | 4,221 / 4,221 |
+| All three samples pass first time | 45/50 | 45/50 | 47/50 |
+| Ombudsman letters missing a rule 14(2) item | 0/75 | 0/75 | 0/75 |
+
+The one template fallback (Haiku) was a lock error (pattern 7-9), so the
+fixed lock would have delivered the model's letter.
+
+**Every one of the 450 delivered letters re-checks clean, and every one of
+the 12,163 figures in them is on the fact sheet's allow-list.** The lock's
+own false-positive rate on the claim path's 100 templates is 0, and V2's
+characterisation after the fixes is unchanged (0/214 on templates; recall
+per injected fault 97-100%).
+
+### 4.3 Which model the feature ships with
+
+**The product ships the template**, offline and by default: correct by
+construction, free, and what the laptop demo serves. Asked for a model, the
+cheapest that passed is **Haiku 5.5**: 2/150 real errors in first drafts,
+both caught by the lock and fixed on regeneration, at $0.0016 a letter, 20
+to 40 times cheaper than Sonnet or Opus. Its drafts carry fewer figures (3,571
+against 4,221 to 4,371): shorter letters, not missing facts (0/75 Ombudsman
+letters miss a required item).
+
+**Not wired, and an open choice for the owner:** `use_model` in the API looks
+for a `complete` method on the trained-model provider, which has none (Part 3
+answer 3), so the product cannot yet call a model. A small ledgered client
+(Haiku 5.5, `A4A5_claims`, track A, template on any refusal) is ready to add;
+the session stopped before adding it because the owner declined that step.
+The drafter's `max_tokens` was raised to the evaluated 16,000 (`a764eeb`); at
+the old 2,000 a model letter would have been cut off.
+
+### 4.4 What the lock cannot see
+
+Right numbers with the wrong argument. 30 delivered letters (5 per model ×
+kind, spread over the wrongful-deduction kinds) are in
+`tools/letter_review.html` Part 1 for the owner to read (about 90 minutes),
+with model identities in `tools/letter_review_key.json`, not on the page.
+Not done yet.
+
+## 5. Not done, and why
+
+* The owner's reading of the 30 letters and the 15 rejections (C7).
+* A live model client in the product (section 4.3).
+* Real disputes: every scenario is synthetic.
+* The insurer's claim number is not read from the settlement letter; the
+  letter leaves "[claim number]" for the user.
