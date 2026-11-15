@@ -11,8 +11,8 @@ Keep this current enough that a fresh session can resume from it alone.
 
 | | |
 |---|---|
-| Current task | **November queue.** A0, A2 and A4 done; A3 or A1 next, depending on where the second Track A session (A5, then A3 step 1) has got to. See "November" at the end of this Track A section |
-| Last green commit on `main` | the A0 merge (see `git log`); 957 passed, 22/22 bug reverts |
+| Current task | **November queue (owner's order of 16 Nov).** A0, A2, A4, A5 done; A3 built (provisional threshold); A1 next, then A6, A7, A8. One Track A session, in `Desktop/bima-sahayak` only. See "16 November" at the end of this Track A section |
+| Last green commit on `main` | see `git log` (16 Nov); 1,372+ passed, 2 skipped; 22/22 bug reverts on the A5 merge |
 | Branch | slice branches off `main`, one per task |
 | Remote | **`https://github.com/dakshbillcut/bima-sahayak` — private, pushed** |
 | Backup | `~/Desktop/bima-backup-20261014.bundle`, verified restorable |
@@ -117,7 +117,7 @@ and BM25 all verify and run on CPU.
 updated after T2. V0, W2, V1 steps 2 to 4 and the V2 core were built in
 October; `FEATURES.md` has the verified state of every row.
 
-**Queue:** A0 ✔, A2 (in progress), A5, A4, A3, A1, A6, A7, A8.
+**Queue:** A0 ✔, A2 ✔, A4 ✔, A5 ✔, A3 ✔ (provisional), A1, A6, A7, A8.
 
 #### A0 done: engine fixes
 
@@ -194,6 +194,34 @@ of `personal/policy.py`, superseded by the one on `main`.
    ledger resolves per clone, so paid calls pass the original's ledger path
    explicitly (`NEEDS-B` in `TASKS.md`).
 5. **The October laptop zip** is in the original checkout's `dist/`, not here.
+
+#### 16 November: one session; A5 finished; A3 built; owner's decisions applied
+
+* **One Track A session.** The A5 worktree's draft was committed (WIP commit
+  for tests written before their route), rebased onto `c256ee2` (one router
+  conflict, both sides kept), suite green, 22/22 reverts, merged as
+  `1ad92e9`, worktree removed. `data/raw` and `data/processed` are linked into
+  this clone read-only (gitignored junctions). The data checkout's own `main`
+  keeps a stash of a superseded A0 draft.
+* **Owner's decisions:** V1 coverage applies exclusions (24/35 moved, all via
+  Excl18; `reports/V1_exclusions_amendment.md`); exempt heads: the circulars on
+  disk do not settle it (the Product Filing Guidelines are the 2016 edition),
+  range kept; claim form checked against Annexure 30 (patient phone and e-mail
+  added; G/H not checkable on this copy; no insurer forms held); C2 kit
+  `tools/handcheck_a2/` (10 users, about 2 h); award text redacted where shown
+  (A3 excerpts, tested).
+* **Track B hand-offs taken:** bonus split (A2 workaround dropped, 30/30
+  unchanged); A2 demo example moved to 15/03/2024 for the Excl02 switch
+  (`NEEDS-B` to flip it).
+* **A5** (`reports/A5_appeal.md`, tag `v0.6-appeal`): Appeal screen, export,
+  bill -> claim -> appeal, precedents offered not inserted, 450-letter run
+  ($15.18 of `A4A5_claims` incl. pilot): under the fixed lock 2/150 Haiku,
+  0/150 Sonnet and Opus first drafts rejected; every delivered letter clean.
+  Seven defects fixed on the way (report section 2, plus four lock patterns
+  found by the run). C7 page `tools/letter_review.html` (about 105 min).
+* **A3** (`docs/TERM_FLAGS.md`): market flags (18/123 policies), B6 clause
+  flags with provisional silver-dev thresholds, dispute evidence; Terms to
+  watch screen and inside My policy. GPU used 03:49-04:01 IST.
 
 #### Decisions made on my own (November)
 

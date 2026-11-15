@@ -272,6 +272,46 @@ Click **Prepare my claim pack**:
 > for bank details. A checklist, and a cover letter. No language model wrote
 > any of it.
 
+## A5 · Appeal: from the claim to the Ombudsman (2 minutes)
+
+Stay on **My claim** after **Check my claim**. In the red note ("2 deduction(s)
+are not supported"), click **Write the appeal letter**.
+
+> Nothing is typed again. The policy pays ₹1,38,400 on these terms; the insurer
+> paid ₹1,18,260; the shortfall is ₹20,140. Two deductions are disputed: ₹4,000
+> of the proportionate deduction, and a 10% co-pay this policy does not have.
+> The ones the policy does support are conceded, not disputed.
+
+Point at the right-hand panel:
+
+> The Ombudsman's rules say: write to the insurer first. So step 1 is the
+> letter to the grievance cell.
+
+Click **2 · Insurance Ombudsman**. Enter **10/09/2026** as the date you wrote,
+**They rejected it**, reply dated **25/09/2026**, then **Check and draft**:
+
+> Now it says you can go to the Ombudsman, and file by 25 September 2027.
+> Every rule is listed, met or not, with the source.
+
+Click **Download as Word**:
+
+> The same letter as a file. Every rupee, date and rule in it is checked
+> against the fact sheet; if you edit it and add a figure that is not there,
+> the download says so. When we let three AI models draft 450 of these, every
+> letter that went out passed that check.
+
+## A3 · Terms to watch (1 minute)
+
+Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
+
+> Three things. First, terms worse than most of the 123 policies we have that
+> state the same term: for this policy, none is in the worst quarter, and it
+> says so rather than inventing a warning. Second, clauses a trained model
+> thinks can be read against you, which
+> we mark provisional, because people have not yet checked its labels. Third,
+> what happens when such terms reach the Ombudsman: how often the policyholder
+> won, with an award excerpt that has the names removed.
+
 ---
 
 ## If something goes wrong
