@@ -113,13 +113,32 @@ def _money(value) -> str:
     return f"{sign}{grouped}"
 
 
-def _deduction_lines(sheet: FactSheet) -> str:
+def _lines(items) -> str:
     out = []
-    for d in sheet.deductions_disputed:
+    for d in items:
         clause = f" under clause {d.clause_id}" if d.clause_id else ""
         out.append(f"  - Rs {_money(d.amount)}{clause}: {d.label}. "
                    f"{d.because}".rstrip())
-    return "\n".join(out) or "  - (no itemised deductions recorded)"
+    return "\n".join(out)
+
+
+#: Printed when the insurer's deductions were not itemised. The letter then
+#: asks for the itemisation instead of inventing what to dispute.
+NOT_ITEMISED = (
+    "  - The settlement did not come with a deduction-wise statement that I\n"
+    "    can match to the policy. Please send me each deduction made, its\n"
+    "    amount and the term of the policy relied on.")
+
+
+def _deduction_lines(sheet: FactSheet) -> str:
+    """The insurer's deductions that the policy does not support."""
+    return _lines(sheet.deductions_disputed) or NOT_ITEMISED
+
+
+def _supported_lines(sheet: FactSheet) -> str:
+    """The engine's own deductions: conceded, never disputed."""
+    return (_lines(sheet.deductions_supported)
+            or "  - (none: on the terms of the policy the bill is payable in full)")
 
 
 def _precedent_lines(sheet: FactSheet) -> str:
@@ -180,6 +199,11 @@ Rs {_money(sheet.insurer_paid)}.
 On the terms of this policy the amount payable is
 Rs {_money(sheet.engine_payable)}. The shortfall is
 Rs {_money(sheet.disputed)}, and I request payment of that amount.
+
+The amount payable above already allows for these deductions, which the
+policy supports and which I do not dispute:
+
+{_supported_lines(sheet)}
 
 The deductions I dispute are:
 
@@ -246,6 +270,11 @@ Complaint under rule 13(1)(b) of the Insurance Ombudsman Rules, 2017
    The hospital billed Rs {_money(sheet.gross_billed)}. The insurer settled
    Rs {_money(sheet.insurer_paid)}. On the terms of the policy the amount
    payable is Rs {_money(sheet.engine_payable)}.
+
+   That amount already allows for these deductions, which the policy
+   supports and which are not in dispute:
+
+{_supported_lines(sheet)}
 
    The deductions in dispute are:
 
@@ -346,7 +375,8 @@ def _missing_required(text: str, sheet: FactSheet) -> tuple[str, ...]:
     if sheet.insurer.lower().split()[0] not in low:
         missing.append("insurer_office")
     if not any(d.label.lower()[:12] in low
-               for d in sheet.deductions_disputed) and \
+               for d in (*sheet.deductions_disputed,
+                         *sheet.deductions_supported)) and \
             str(int(sheet.gross_billed)) not in text.replace(",", ""):
         missing.append("facts")
     if str(int(abs(sheet.disputed))) not in text.replace(",", ""):

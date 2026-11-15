@@ -60,7 +60,11 @@ class Precedent:
 
 @dataclass(frozen=True)
 class Deduction:
-    """A deduction the user disputes, with the clause the engine applied."""
+    """One deduction: the engine's own, or one the insurer made.
+
+    Which of the two it is depends on the list it sits in
+    (`FactSheet.deductions_supported` or `FactSheet.deductions_disputed`).
+    """
 
     label: str
     amount: Decimal
@@ -86,6 +90,10 @@ class FactSheet:
     engine_payable: Decimal
     insurer_paid: Decimal
     disputed: Decimal
+    #: Deductions the *insurer* made that the policy does not support. These
+    #: are what the letter disputes. They come from the claim understander
+    #: (A4) or from the user reading their settlement letter; empty when the
+    #: insurer's deductions were not itemised.
     deductions_disputed: tuple[Deduction, ...]
     precedents: tuple[Precedent, ...]
     dates: dict[str, date]
@@ -93,6 +101,9 @@ class FactSheet:
     rules_cited: tuple[str, ...]
     precedents_dropped: int = 0
     notes: tuple[str, ...] = ()
+    #: Deductions the *engine* applied: the ones the policy supports. The
+    #: letter concedes these; it must never list them as disputed.
+    deductions_supported: tuple[Deduction, ...] = ()
     #: Amounts the letter may state, each with where it came from. Keyed by the
     #: Decimal so the lock can look a value up; the label is for the violation
     #: message, which is far more useful when it can say what the number was.
@@ -110,6 +121,8 @@ class FactSheet:
             "disputed": float(self.disputed),
             "deductions_disputed": [d.as_dict()
                                     for d in self.deductions_disputed],
+            "deductions_supported": [d.as_dict()
+                                     for d in self.deductions_supported],
             "precedents": [p.as_dict() for p in self.precedents],
             "precedents_dropped": self.precedents_dropped,
             "dates": {k: v.isoformat() for k, v in self.dates.items()},
@@ -143,8 +156,22 @@ def _dec(value, label: str) -> Decimal:
 def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
           insurer_paid, dates: dict[str, date],
           precedents: list[dict] | None = None,
-          rules_cited: tuple[str, ...] = ()) -> FactSheet:
+          rules_cited: tuple[str, ...] = (),
+          disputed_items: list[dict] | None = None) -> FactSheet:
     """Build the sheet from an `/api/adjudicate` trace plus the user's facts.
+
+    `disputed_items` are the insurer's deductions that the policy does not
+    support, each `{"label", "amount", "clause_id" (optional), "because"}`.
+    The claim understander (A4) produces them by comparing the insurer's
+    settlement letter with the engine's trace; a user can also type them in.
+    Like `insurer_paid`, they are facts about what the insurer did, which the
+    engine cannot know.
+
+    The engine's own deductions go to `deductions_supported`. Until November
+    2026 they were stored as `deductions_disputed` and the letters printed
+    them under "The deductions I dispute are", which had the user disputing
+    exactly the deductions the policy supports, in a letter whose "amount
+    payable" already had them taken off.
 
     `insurer_paid` is the user's own figure for what the insurer actually
     settled, which is the one number here the engine cannot supply. The
@@ -188,8 +215,28 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
                             if awarded is not None else None),
             denial_grounds=tuple(p.get("denial_grounds") or ())))
 
-    clauses = tuple(sorted({s["clause_id"] for s in trace.get("steps", [])
-                            if s.get("clause_id")}))
+    disputed_list = []
+    for i, item in enumerate(disputed_items or []):
+        if not isinstance(item, dict):
+            raise FactSheetError(f"disputed_items[{i}]: expected an object")
+        label = str(item.get("label") or "").strip()
+        if not label:
+            raise FactSheetError(f"disputed_items[{i}].label is required")
+        amount = _dec(item.get("amount"), f"disputed_items[{i}].amount")
+        if amount <= 0:
+            raise FactSheetError(
+                f"disputed_items[{i}].amount must be more than zero")
+        disputed_list.append(Deduction(
+            label=label, amount=amount,
+            clause_id=(str(item["clause_id"]).strip()
+                       if item.get("clause_id") else None),
+            rule=item.get("rule"),
+            because=str(item.get("because") or "").strip()))
+    disputed_tuple = tuple(disputed_list)
+
+    clauses = tuple(sorted(
+        {s["clause_id"] for s in trace.get("steps", []) if s.get("clause_id")}
+        | {d.clause_id for d in disputed_tuple if d.clause_id}))
 
     sheet = FactSheet(
         insurer=insurer, policy_no=policy_no,
@@ -199,9 +246,9 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
         sum_insured=_dec(sum_insured, "sum_insured"),
         gross_billed=_dec(trace.get("gross", 0), "gross"),
         engine_payable=payable, insurer_paid=paid, disputed=disputed,
-        deductions_disputed=deductions, precedents=tuple(kept),
+        deductions_disputed=disputed_tuple, precedents=tuple(kept),
         dates=dict(dates), clauses_cited=clauses, rules_cited=rules_cited,
-        precedents_dropped=dropped)
+        precedents_dropped=dropped, deductions_supported=deductions)
 
     # The allow-list. Every entry is labelled, because "148275 is not in the
     # fact sheet" is a far less useful violation message than "148275 is not
@@ -218,6 +265,11 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
     }
     for d in deductions:
         allowed.setdefault(d.amount, f"deduction: {d.label}")
+    for d in disputed_tuple:
+        allowed.setdefault(d.amount, f"insurer's deduction: {d.label}")
+    if disputed_tuple:
+        allowed.setdefault(sum((d.amount for d in disputed_tuple), Decimal(0)),
+                           "the total of the insurer's disputed deductions")
     for p in kept:
         if p.awarded_amount is not None:
             allowed.setdefault(p.awarded_amount,
@@ -237,7 +289,7 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
     # inventing a figure; a number produced by the deterministic engine and
     # printed unaltered is exactly the kind of fact the sheet is for. Leaving
     # them out made the lock flag every real template letter.
-    for d in deductions:
+    for d in (*deductions, *disputed_tuple):
         for raw in re.findall(r"\d[\d,]*(?:\.\d+)?", d.because or ""):
             value = _dec(raw.replace(",", ""), "explanation figure")
             allowed.setdefault(
@@ -252,6 +304,14 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
         notes.append(
             f"{dropped} precedent(s) had no case number in the corpus and "
             f"were dropped rather than cited by internal hash.")
+    if disputed_tuple and disputed > 0:
+        itemised = sum((d.amount for d in disputed_tuple), Decimal(0))
+        if itemised != disputed:
+            notes.append(
+                f"The itemised deductions in dispute add up to {itemised}; "
+                f"the shortfall is {disputed}. The difference of "
+                f"{abs(disputed - itemised)} is not explained by an itemised "
+                f"deduction.")
     if disputed <= 0:
         notes.append(
             f"The insurer paid {paid}, which is not less than the "

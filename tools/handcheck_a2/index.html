@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My policy hand check</title>
+<style>
+:root { --fg:#1a1a1a; --bg:#ffffff; --muted:#555; --line:#bbb; }
+@media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#141414; --muted:#aaa; --line:#555; } }
+body { font: 15px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg);
+       max-width: 900px; margin: 0 auto; padding: 16px; }
+pre { white-space: pre-wrap; font: 12.5px/1.35 ui-monospace, Consolas, monospace;
+      border: 1px solid var(--line); padding: 8px; overflow-x: auto; }
+table { border-collapse: collapse; } td, th { border: 1px solid var(--line); padding: 6px 10px; }
+td.blank { min-width: 220px; }
+.meta { color: var(--muted); }
+.work { border: 1px dashed var(--line); min-height: 260px; padding: 6px; color: var(--muted); margin-top: 10px; }
+.answer { font-weight: 600; margin-top: 10px; }
+.sheet { break-before: page; margin-top: 40px; }
+@media print { body { max-width: none; } }
+</style></head><body>
+<h1>"My policy" hand check: 10 synthetic users</h1>
+<p>Purpose: check the personalised pre-hospitalisation estimate (task A2) by hand.
+Each sheet is one person: their policy wording as parsed, the schedule they uploaded,
+what they told us, and the hospital's written estimate. Work out what the policy pays
+for each of the three room options. <strong>Neither the product's answer nor the
+second calculator's is in this kit.</strong></p>
+<ol>
+<li>Print this page (each sheet starts on a new page) or work on screen with a calculator.</li>
+<li>Fill in <code>results_form.csv</code>: one row per user and room rate, the amount the
+policy pays in rupees, minutes for the user (on its first row), and notes on anything
+ambiguous.</li>
+<li>Hand the file back. <code>scripts/import_c2_handcheck.py</code> compares it with the
+product and lists every difference for discussion.</li>
+</ol>
+<p><strong>Time:</strong> about 12 minutes a user, about 2 hours in all; two sittings is fine.</p>
+<p>Everything here is <strong>synthetic</strong>: the people, schedules and hospital
+estimates. The policy wordings are real, as parsed.</p>
+<pre>A value on the schedule, or one the user told us, replaces the wording&#x27;s.
+The wording&#x27;s &quot;Sum insured&quot; is a placeholder from parsing; use the schedule&#x27;s.
+
+When the schedule does not state a value and the user did not give it,
+the product uses the policy wording, and so should you:
+  - room limit: the wording&#x27;s room rule (none if the wording states none)
+  - deductible: the wording&#x27;s deductible (0 if none)
+  - co-pay: the wording&#x27;s co-pay rule; a schedule saying &quot;Nil&quot; does NOT cancel
+    a co-pay the wording itself imposes
+  - cumulative bonus: 0 unless the schedule states an amount earned
+  - waiting periods run from &quot;continuous since&quot; (date of first inception)</pre>
+<pre>Order to apply (as the product does):
+ 1. waiting periods: initial, pre-existing (only if this admission is for a
+    declared condition), specified diseases. If one has not been served, pays 0.
+ 2. remove non-payable lines (IRDAI List I, e.g. surgical gloves)
+ 3. room: (charged rate - eligible rate) x days, when the charged rate is higher
+ 4. proportionate deduction, only if the wording says so and step 3 applied:
+    each non-exempt head except room x (1 - eligible / charged). Exempt heads,
+    unless the wording names its own: pharmacy, consumables, implant, ambulance
+ 5. sub-limits that name this procedure
+ 6. sum insured + cumulative bonus - claims already paid this year
+ 7. deductible
+ 8. co-pay % on what remains (only above the stated age, if age-gated)
+Round to paise (half up) at each step.</pre>
+
+<section class="sheet">
+  <h2>Sheet 01 &middot; user U05</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): co-pay; non-payable item; schedule layout B; skipped field (assumption shown); sum insured runs out.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Classic Group Health Insurance (star_health)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: 2% of sum insured per day
+ICU limit: not stated
+Proportionate deduction: not stated in the policy
+Waiting periods: ped 36 months; specific_disease 24 months; initial 1 months
+Exclusions listed in the policy: Excl04 Investigation and Evaluation; Excl05 Rest Cure, rehabilitation and respite care; Excl06 Obesity/Weight Control; Excl07 Change-of-Gender treatments; Excl08 Cosmetic or plastic surgery; Excl09 Hazardous or Adventure sports; Excl10 Breach of law; Excl11 Excluded Providers; Excl12 Alcoholism, drug or substance abuse; Excl13 Treatments in establishments not covered; Excl14 Dietary supplements and substances; Excl15 Refractive Error; Excl16 Unproven Treatments; Excl17 Sterility and Infertility; Excl18 Maternity; Excl03 30-day waiting period; Excl02 Specified disease/procedure waiting period; Excl01 Pre-Existing Diseases</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>Star Health - Certificate of Insurance
+Policy No. P/886202/2026/1471
+Policy Period: 6 December 2026 to 5 December 2027
+Insured since: 6-Dec-2024
+Total Sum Insured  Rs 15,00,000/-
+No Claim Bonus accrued  Rs 1,50,000
+Voluntary Co-pay  20%
+Total Premium  Rs 34,443
+Insured members
+Gurpreet Singh  Self  61 years
+Harleen Kaur  Spouse  65 years
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 14,25,000</li><li>Planned admission: 2027-02-14, for Cataract surgery</li><li>Expected stay: 7 day(s)</li><li>Patient: the first insured person, age 61</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 3,000, Rs 6,000, Rs 12,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Cataract surgery
+
+1. Room rent   7 days   6,000        42,000
+2. Operation theatre charges                    13,800
+3. Implant                    89,700
+4. Anaesthetist fees                    21,800
+5. Nursing charges                    3,500
+6. Surgeon fees                    43,900
+7. Surgical gloves                    600
+
+Estimated total            2,15,300
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 3,000 a day</td><td class='blank'></td></tr><tr><td>Rs 6,000 a day</td><td class='blank'></td></tr><tr><td>Rs 12,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 02 &middot; user U08</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): non-payable item; room cap binds; schedule layout C; skipped field (assumption shown).</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Health Premia (niva_bupa)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: 20% (zone_mismatch)
+Cumulative bonus: 10% of the sum insured, added to the sum insured available this year
+Room rent limit: Rs 3,000 per day
+ICU limit: not stated
+Proportionate deduction: not stated in the policy
+Waiting periods: ped 48 months; specific_disease 12 months; initial 3 months
+Exclusions listed in the policy: Excl01 Pre-Existing Diseases; Excl02 Specified disease/procedure waiting period; Excl03 30-day waiting period; Excl04 Investigation and Evaluation; Excl05 Rest Cure, rehabilitation and respite care; Excl06 Obesity/Weight Control; Excl07 Change-of-Gender treatments; Excl08 Cosmetic or plastic surgery; Excl09 Hazardous or Adventure sports; Excl10 Breach of law; Excl11 Excluded Providers; Excl12 Alcoholism, drug or substance abuse; Excl13 Treatments in establishments not covered; Excl14 Dietary supplements and substances; Excl15 Refractive Error; Excl16 Unproven Treatments; Excl17 Sterility and Infertility; Excl18 Maternity</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>Niva Bupa
+HEALTH CARD
+Policy Number: P/829535/2026/8578
+Sum Insured: 300000
+Valid From: 2026-12-29
+Valid Till: 2027-12-28
+TPA helpline 1800 000 0000
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 0</li><li>Covered continuously since: 2019-12-29</li><li>Planned admission: 2027-02-10, for Total knee replacement</li><li>Expected stay: 5 day(s)</li><li>Patient: the first insured person, age 53</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 3,000, Rs 6,000, Rs 12,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Total knee replacement
+
+1. Room rent   5 days   6,000        30,000
+2. Implant                    56,900
+3. Laboratory and imaging                    13,300
+4. Surgeon fees                    60,600
+5. Anaesthetist fees                    13,000
+6. Surgical gloves                    1,300
+
+Estimated total            1,75,100
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 3,000 a day</td><td class='blank'></td></tr><tr><td>Rs 6,000 a day</td><td class='blank'></td></tr><tr><td>Rs 12,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 03 &middot; user U12</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): co-pay; deductible; proportionate deduction; room cap binds; schedule layout A.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Oriental ART &amp; Surrogacy Policy (oriental)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: 2% of sum insured per day
+ICU limit: 5% of sum insured per day
+Proportionate deduction: APPLIES. If the room charged exceeds the eligible limit, all associated medical expenses are payable only in the ratio (eligible rate / charged rate). Exempt heads: doctor, icu
+Waiting periods: ped 36 months
+Exclusions listed in the policy: Excl06 Obesity/Weight Control</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>ORIENTAL
+POLICY SCHEDULE
+
+Policy Number: P/843174/2026/5429
+Period of Insurance: From 15/11/2026 to 14/11/2027
+Date of First Inception: 15/11/2022
+
+Sum Insured (Rs.): 3,00,000
+Cumulative Bonus: Nil
+Deductible: Rs. 10,000
+Co-payment: 10%
+
+Premium (Rs.): 23,901
+DETAILS OF INSURED PERSONS
+Sr  Name   Relationship   Date of Birth
+1   Gurpreet Singh        Self       15/06/1998
+2   Harleen Kaur        Spouse       15/06/1965
+
+Pre-existing Diseases declared: None
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 0</li><li>Planned admission: 2026-12-24, for Cataract surgery</li><li>Expected stay: 5 day(s)</li><li>Patient: the first insured person, age 28</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 4,500, Rs 9,000, Rs 18,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Cataract surgery
+
+1. Room rent   5 days   9,000        45,000
+2. Laboratory and imaging                    20,600
+3. Implant                    1,01,300
+4. Surgeon fees                    69,300
+5. Pharmacy and medicines                    6,500
+6. Nursing charges                    10,200
+
+Estimated total            2,52,900
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 4,500 a day</td><td class='blank'></td></tr><tr><td>Rs 9,000 a day</td><td class='blank'></td></tr><tr><td>Rs 18,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 04 &middot; user U13</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): co-pay; schedule layout B; skipped field (assumption shown).</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Activ One VYTL (aditya_birla_health)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: not stated
+ICU limit: not stated
+Proportionate deduction: not stated in the policy
+Exclusions listed in the policy: Excl04 Investigation and Evaluation; Excl05 Rest Cure, rehabilitation and respite care; Excl06 Obesity/Weight Control; Excl07 Change-of-Gender treatments; Excl08 Cosmetic or plastic surgery; Excl09 Hazardous or Adventure sports; Excl10 Breach of law; Excl11 Excluded Providers; Excl12 Alcoholism, drug or substance abuse; Excl13 Treatments in establishments not covered; Excl14 Dietary supplements and substances; Excl15 Refractive Error; Excl16 Unproven Treatments; Excl17 Sterility and Infertility; Excl18 Maternity</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>Aditya Birla Health - Certificate of Insurance
+Policy No. P/958316/2026/4986
+Policy Period: 24 September 2026 to 23 September 2027
+Insured since: 24-Sep-2023
+Total Sum Insured  Rs 10,00,000/-
+No Claim Bonus accrued  Rs 2,50,000
+Voluntary Co-pay  10%
+Room rent  Rs 5,000 / day
+Total Premium  Rs 33,746
+Insured members
+Farah Khan  Self  69 years
+Imran Khan  Spouse  45 years
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 0</li><li>Planned admission: 2027-01-06, for Hernia repair</li><li>Expected stay: 1 day(s)</li><li>Patient: the first insured person, age 69</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 1,250, Rs 2,500, Rs 5,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Hernia repair
+
+1. Room rent   1 days   2,500        2,500
+2. Operation theatre charges                    26,000
+3. Surgeon fees                    79,700
+4. Anaesthetist fees                    13,300
+5. Laboratory and imaging                    13,800
+6. Pharmacy and medicines                    36,500
+7. Implant                    77,400
+
+Estimated total            2,49,200
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 1,250 a day</td><td class='blank'></td></tr><tr><td>Rs 2,500 a day</td><td class='blank'></td></tr><tr><td>Rs 5,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 05 &middot; user U15</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): co-pay; deductible; proportionate deduction; room cap binds; schedule layout B.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Star Net Plus (star_health)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: 2% of sum insured per day
+ICU limit: not stated
+Proportionate deduction: APPLIES. If the room charged exceeds the eligible limit, all associated medical expenses are payable only in the ratio (eligible rate / charged rate). Exempt heads: not stated
+Waiting periods: ped 36 months; specific_disease 24 months; initial 1 months
+Exclusions listed in the policy: Excl01 Pre-Existing Diseases; Excl02 Specified disease/procedure waiting period; Excl03 30-day waiting period; Excl04 Investigation and Evaluation; Excl05 Rest Cure, rehabilitation and respite care; Excl06 Obesity/Weight Control; Excl07 Change-of-Gender treatments; Excl08 Cosmetic or plastic surgery; Excl09 Hazardous or Adventure sports; Excl14 Dietary supplements and substances; Excl15 Refractive Error; Excl18 Maternity</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>Star Health - Certificate of Insurance
+Policy No. P/274530/2026/3394
+Policy Period: 21 October 2026 to 20 October 2027
+Insured since: 21-Oct-2019
+Total Sum Insured  Rs 15,00,000/-
+No Claim Bonus accrued  Rs 1,50,000
+Aggregate Deductible  Rs 10,000
+Voluntary Co-pay  10%
+Room rent  Rs 3,000 / day
+Total Premium  Rs 10,335
+Insured members
+Meera Nair  Self  70 years
+Arun Nair  Spouse  30 years
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 0</li><li>Planned admission: 2026-12-03, for Coronary angioplasty</li><li>Expected stay: 3 day(s)</li><li>Patient: the first insured person, age 70</li><li>Is this admission for a declared pre-existing condition? yes</li><li>Room options to price (rate per day): Rs 1,250, Rs 2,500, Rs 5,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Coronary angioplasty
+
+1. Room rent   3 days   2,500        7,500
+2. Surgeon fees                    83,700
+3. Nursing charges                    5,700
+4. Operation theatre charges                    12,700
+5. Implant                    93,200
+6. Anaesthetist fees                    12,200
+
+Estimated total            2,15,000
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 1,250 a day</td><td class='blank'></td></tr><tr><td>Rs 2,500 a day</td><td class='blank'></td></tr><tr><td>Rs 5,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 06 &middot; user U18</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): schedule layout C; skipped field (assumption shown); waiting period.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Star Net Plus (star_health)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: 2% of sum insured per day
+ICU limit: not stated
+Proportionate deduction: APPLIES. If the room charged exceeds the eligible limit, all associated medical expenses are payable only in the ratio (eligible rate / charged rate). Exempt heads: not stated
+Waiting periods: ped 36 months; specific_disease 24 months; initial 1 months
+Exclusions listed in the policy: Excl01 Pre-Existing Diseases; Excl02 Specified disease/procedure waiting period; Excl03 30-day waiting period; Excl04 Investigation and Evaluation; Excl05 Rest Cure, rehabilitation and respite care; Excl06 Obesity/Weight Control; Excl07 Change-of-Gender treatments; Excl08 Cosmetic or plastic surgery; Excl09 Hazardous or Adventure sports; Excl14 Dietary supplements and substances; Excl15 Refractive Error; Excl18 Maternity</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>Star Health
+HEALTH CARD
+Policy Number: P/302880/2026/9206
+Sum Insured: 500000
+Valid From: 2027-02-23
+Valid Till: 2028-02-22
+TPA helpline 1800 000 0000
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 1,25,000</li><li>Covered continuously since: 2027-02-23</li><li>Planned admission: 2027-03-15, for Laparoscopic cholecystectomy</li><li>Expected stay: 3 day(s)</li><li>Patient: the first insured person, age 28</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 2,000, Rs 4,000, Rs 8,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Laparoscopic cholecystectomy
+
+1. Room rent   3 days   4,000        12,000
+2. Anaesthetist fees                    22,300
+3. Nursing charges                    3,400
+4. Operation theatre charges                    19,900
+5. Laboratory and imaging                    9,700
+6. Implant                    68,500
+7. Pharmacy and medicines                    23,000
+
+Estimated total            1,58,800
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 2,000 a day</td><td class='blank'></td></tr><tr><td>Rs 4,000 a day</td><td class='blank'></td></tr><tr><td>Rs 8,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 07 &middot; user U20</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): non-payable item; schedule layout A; sum insured runs out.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Care Advanced (care_health)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Cumulative bonus: 25% of the sum insured, added to the sum insured available this year
+Room rent limit: Rs 3,000 per day
+ICU limit: not stated
+Proportionate deduction: not stated in the policy</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>CARE HEALTH
+POLICY SCHEDULE
+
+Policy Number: P/228695/2026/6744
+Period of Insurance: From 14/01/2027 to 13/01/2028
+Date of First Inception: 14/01/2020
+
+Sum Insured (Rs.): 3,00,000
+Cumulative Bonus: Nil
+Deductible: Nil
+Co-payment: Nil
+Room Rent Limit: Rs. 7,500 per day
+
+Premium (Rs.): 26,571
+DETAILS OF INSURED PERSONS
+Sr  Name   Relationship   Date of Birth
+1   Joseph Dsouza        Self       15/06/1963
+2   Maria Dsouza        Spouse       15/06/1987
+
+Pre-existing Diseases declared: Type 2 Diabetes
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 1,80,000</li><li>Planned admission: 2027-02-26, for Treatment of dengue fever</li><li>Expected stay: 7 day(s)</li><li>Patient: the first insured person, age 64</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 1,250, Rs 2,500, Rs 5,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Treatment of dengue fever
+
+1. Room rent   7 days   2,500        17,500
+2. Operation theatre charges                    16,000
+3. Implant                    1,07,900
+4. Pharmacy and medicines                    29,700
+5. Nursing charges                    6,300
+6. Surgeon fees                    88,300
+7. Surgical gloves                    600
+
+Estimated total            2,66,300
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 1,250 a day</td><td class='blank'></td></tr><tr><td>Rs 2,500 a day</td><td class='blank'></td></tr><tr><td>Rs 5,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 08 &middot; user U24</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): deductible; proportionate deduction; room cap binds; schedule layout B; skipped field (assumption shown).</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Oriental ART &amp; Surrogacy Policy (oriental)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: 2% of sum insured per day
+ICU limit: 5% of sum insured per day
+Proportionate deduction: APPLIES. If the room charged exceeds the eligible limit, all associated medical expenses are payable only in the ratio (eligible rate / charged rate). Exempt heads: doctor, icu
+Waiting periods: ped 36 months
+Exclusions listed in the policy: Excl06 Obesity/Weight Control</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>Oriental - Certificate of Insurance
+Policy No. P/496127/2026/7128
+Policy Period: 27 September 2026 to 26 September 2027
+Insured since: 27-Sep-2024
+Total Sum Insured  Rs 7,50,000/-
+No Claim Bonus accrued  Rs 0
+Aggregate Deductible  Rs 25,000
+Room rent  Rs 7,500 / day
+Total Premium  Rs 36,599
+Insured members
+Rohan Mehta  Self  69 years
+Anita Mehta  Spouse  26 years
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 1,87,500</li><li>Planned admission: 2026-12-06, for Coronary angioplasty</li><li>Expected stay: 4 day(s)</li><li>Patient: the first insured person, age 69</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 4,500, Rs 9,000, Rs 18,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Coronary angioplasty
+
+1. Room rent   4 days   9,000        36,000
+2. Implant                    1,19,800
+3. Pharmacy and medicines                    7,500
+4. Anaesthetist fees                    12,500
+
+Estimated total            1,75,800
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 4,500 a day</td><td class='blank'></td></tr><tr><td>Rs 9,000 a day</td><td class='blank'></td></tr><tr><td>Rs 18,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 09 &middot; user U28</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): deductible; room cap binds; schedule layout A.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Care Opd (care_health)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: not stated
+ICU limit: not stated
+Proportionate deduction: not stated in the policy
+Exclusions listed in the policy: Excl05 Rest Cure, rehabilitation and respite care; Excl07 Change-of-Gender treatments; Excl08 Cosmetic or plastic surgery; Excl09 Hazardous or Adventure sports; Excl10 Breach of law; Excl11 Excluded Providers; Excl12 Alcoholism, drug or substance abuse; Excl13 Treatments in establishments not covered; Excl14 Dietary supplements and substances; Excl16 Unproven Treatments</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>CARE HEALTH
+POLICY SCHEDULE
+
+Policy Number: P/633126/2026/4114
+Period of Insurance: From 05/01/2027 to 04/01/2028
+Date of First Inception: 05/01/2027
+
+Sum Insured (Rs.): 5,00,000
+Cumulative Bonus: Nil
+Deductible: Rs. 25,000
+Co-payment: Nil
+Room Rent Limit: Rs. 3,000 per day
+
+Premium (Rs.): 23,169
+DETAILS OF INSURED PERSONS
+Sr  Name   Relationship   Date of Birth
+1   Suresh Iyer        Self       15/06/1983
+2   Lakshmi Iyer        Spouse       15/06/1973
+
+Pre-existing Diseases declared: None
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 3,00,000</li><li>Planned admission: 2027-01-25, for Treatment of dengue fever</li><li>Expected stay: 6 day(s)</li><li>Patient: the first insured person, age 44</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 2,000, Rs 4,000, Rs 8,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Treatment of dengue fever
+
+1. Room rent   6 days   4,000        24,000
+2. Implant                    76,000
+3. Pharmacy and medicines                    25,600
+4. Laboratory and imaging                    18,400
+5. Operation theatre charges                    17,500
+
+Estimated total            1,61,500
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 2,000 a day</td><td class='blank'></td></tr><tr><td>Rs 4,000 a day</td><td class='blank'></td></tr><tr><td>Rs 8,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+<section class="sheet">
+  <h2>Sheet 10 &middot; user U30</h2>
+  <p class="meta">About 12 minutes. Branches this user passes through (so you know
+  what to look for, not the answer): proportionate deduction; room cap binds; schedule layout A.</p>
+  <h3>1. The policy wording, as parsed</h3>
+  <pre>Policy: Oriental ART &amp; Surrogacy Policy (oriental)
+Sum insured: INR 500,000.00
+Deductible: not stated
+Co-payment: not stated
+Room rent limit: 2% of sum insured per day
+ICU limit: 5% of sum insured per day
+Proportionate deduction: APPLIES. If the room charged exceeds the eligible limit, all associated medical expenses are payable only in the ratio (eligible rate / charged rate). Exempt heads: doctor, icu
+Waiting periods: ped 36 months
+Exclusions listed in the policy: Excl06 Obesity/Weight Control</pre>
+  <h3>2. The user's schedule (as uploaded)</h3>
+  <pre>ORIENTAL
+POLICY SCHEDULE
+
+Policy Number: P/966507/2026/1984
+Period of Insurance: From 31/08/2026 to 30/08/2027
+Date of First Inception: 31/08/2023
+
+Sum Insured (Rs.): 3,00,000
+Cumulative Bonus: Rs. 30,000
+Deductible: Nil
+Co-payment: Nil
+Room Rent Limit: Rs. 7,500 per day
+
+Premium (Rs.): 33,494
+DETAILS OF INSURED PERSONS
+Sr  Name   Relationship   Date of Birth
+1   Rohan Mehta        Self       15/06/1957
+2   Anita Mehta        Spouse       15/06/1980
+
+Pre-existing Diseases declared: None
+</pre>
+  <h3>3. What the user told us</h3>
+  <ul><li>Claims already paid this policy year: Rs 0</li><li>Planned admission: 2026-12-13, for Hysterectomy</li><li>Expected stay: 4 day(s)</li><li>Patient: the first insured person, age 69</li><li>Is this admission for a declared pre-existing condition? no</li><li>Room options to price (rate per day): Rs 2,000, Rs 4,000, Rs 8,000</li></ul>
+  <h3>4. The hospital's written estimate (as uploaded)</h3>
+  <pre>CITY CARE HOSPITAL - ESTIMATE
+Procedure: Hysterectomy
+
+1. Room rent   4 days   4,000        16,000
+2. Implant                    64,400
+3. Surgeon fees                    78,000
+4. Operation theatre charges                    24,900
+
+Estimated total            1,83,300
+Advance payable            20,000
+</pre>
+  <p class="meta">The estimate's room line is at the hospital's quoted rate. For each
+  room option, replace the room line with that rate x the days above; every other
+  line stays as printed.</p>
+  <h3>5. Your answer</h3>
+  <table><tr><th>Room option</th><th>What the policy pays (Rs)</th></tr><tr><td>Rs 2,000 a day</td><td class='blank'></td></tr><tr><td>Rs 4,000 a day</td><td class='blank'></td></tr><tr><td>Rs 8,000 a day</td><td class='blank'></td></tr></table>
+  <div class="work">Working</div>
+  <p class="answer">Minutes taken: ______ &nbsp;&nbsp; Anything unclear: ____________________</p>
+</section>
+</body></html>

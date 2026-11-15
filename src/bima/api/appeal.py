@@ -104,6 +104,37 @@ def letter(payload: dict) -> dict:
     if kind not in letters.KINDS:
         raise BadRequest(f"kind must be one of {letters.KINDS}, got {kind!r}")
 
+    sheet, elig = _sheet_and_eligibility(payload)
+
+    # A model is used only when asked for and only when one is reachable.
+    client = None
+    model = ""
+    if payload.get("use_model") and SETTINGS.online:
+        client, model = _model_client()
+
+    draft = letters.draft(sheet, elig, kind, client=client, model=model)
+    return {
+        "kind": kind,
+        "eligibility": elig.as_dict(),
+        "fact_sheet": sheet.as_dict(),
+        "letter": draft.as_dict(),
+        "source_of_rules": dict(rules.SOURCE),
+        "offline": client is None,
+    }
+
+
+def _sheet_and_eligibility(payload: dict):
+    """The fact sheet and the eligibility result for one letter request.
+
+    Shared by `/api/appeal/letter` and `/api/appeal/export`, so the file a
+    user downloads is built from exactly the facts the screen showed.
+
+    A request carrying a confirmed ``bill`` is the claim understander's
+    request (A4) and takes the claim path, so bill -> claim -> appeal needs
+    nothing typed twice.
+    """
+    if "bill" in payload:
+        return _claim_sheet_and_eligibility(payload)
     if "insurer_paid" not in payload:
         raise BadRequest(
             "insurer_paid is required: it is the one figure the engine cannot "
@@ -138,28 +169,165 @@ def letter(payload: dict) -> dict:
                       sum_insured=sum_insured, insurer_paid=paid,
                       dates=dates,
                       precedents=payload.get("precedents") or [],
-                      rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"))
+                      rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"),
+                      disputed_items=payload.get("disputed_items"))
     except FactSheetError as exc:
         raise BadRequest(str(exc)) from exc
 
     elig = check_eligibility(_facts(payload, sheet.disputed))
     sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
                        ombudsman_open_from=elig.open_from)
+    return sheet, elig
 
-    # A model is used only when asked for and only when one is reachable.
-    client = None
-    model = ""
-    if payload.get("use_model") and SETTINGS.online:
-        client, model = _model_client()
 
-    draft = letters.draft(sheet, elig, kind, client=client, model=model)
+def _trace(claim, adj) -> dict:
+    """The parts of an `/api/adjudicate` trace the fact sheet reads, built
+    from an adjudication the claim understander has already run."""
     return {
-        "kind": kind,
-        "eligibility": elig.as_dict(),
-        "fact_sheet": sheet.as_dict(),
-        "letter": draft.as_dict(),
-        "source_of_rules": dict(rules.SOURCE),
-        "offline": client is None,
+        "claim_id": adj.claim_id,
+        "gross": float(adj.gross_amount),
+        "admissible": float(adj.admissible_amount),
+        "payable": float(adj.payable_amount),
+        "total_deducted": float(adj.total_deducted),
+        "steps": [{"label": s.label, "amount": float(s.amount),
+                   "running_total": float(s.running_total),
+                   "clause_id": s.clause_id, "rule": s.rule_id,
+                   "because": s.explanation} for s in adj.steps],
+        "room_charged_per_day": (float(claim.room_rate_charged)
+                                 if claim.room_rate_charged is not None
+                                 else None),
+        "length_of_stay_days": claim.length_of_stay_days,
+    }
+
+
+def _claim_sheet_and_eligibility(payload: dict):
+    """A5 step 2: the fact sheet from the claim understander's audit.
+
+    The amount payable is the engine's on the user's own policy and the bill
+    they confirmed; the amount paid is the settlement letter's; the disputed
+    deductions are exactly the audit's ``not_supported`` items. The user is
+    asked for nothing the audit already holds.
+    """
+    from bima.claims import audit as claim_audit
+
+    from . import claim as claim_api
+    from .mypolicy import build_personal
+
+    if not payload.get("settlement"):
+        raise BadRequest(
+            "settlement is required: an appeal is against what the insurer "
+            "paid. Read the settlement letter with /api/claim/settlement, "
+            "check it, and send it with confirmed: true.")
+    pp, _ = build_personal(payload)
+    bill = claim_api.build_bill(payload.get("bill") or {})
+    settlement = claim_api.build_settlement(payload.get("settlement"))
+    try:
+        audited = claim_audit.audit(pp, bill, settlement)
+        r, claim, adj, _ = claim_audit._should_pay(pp, bill)
+    except claim_audit.NeedInput as exc:
+        raise BadRequest(str(exc)) from exc
+    if not audited["disputed_items"]:
+        raise BadRequest(
+            "nothing to dispute: every deduction in the insurer's letter is "
+            "consistent with the policy or needs a document first (see "
+            "'unclear' in /api/claim/audit). An appeal letter would have no "
+            "deduction to contest.")
+
+    dates = {"admission": bill.admission_date,
+             "discharge": bill.discharge_date}
+    # Here `settlement` is the insurer's letter, so its date travels as
+    # `settlement_date`.
+    for name in DATE_FIELDS:
+        key = "settlement_date" if name == "settlement" else name
+        if (d := _date(payload.get(key), key)) is not None:
+            dates[name] = d
+
+    si = r.spec.sum_insured
+    if si is None or si.is_missing:
+        raise BadRequest("personal.sum_insured is required for an appeal")
+    try:
+        sheet = build(
+            _trace(claim, adj),
+            insurer=r.spec.insurer.replace("_", " ").title(),
+            policy_no=(pp.policy_number.value if pp.policy_number.given
+                       else "[policy number]"),
+            sum_insured=si.value.amount, insurer_paid=settlement.paid,
+            dates=dates, precedents=payload.get("precedents") or [],
+            rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"),
+            disputed_items=[{k: d[k] for k in ("label", "amount", "clause_id",
+                                               "because")}
+                            for d in audited["disputed_items"]])
+    except FactSheetError as exc:
+        raise BadRequest(str(exc)) from exc
+    elig = check_eligibility(_facts(payload, sheet.disputed))
+    sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
+                       ombudsman_open_from=elig.open_from)
+    return sheet, elig
+
+
+def export_letter(payload: dict) -> dict:
+    """The drafted letter as a .docx or .pdf file (A5 step 1).
+
+    Takes the same request as `/api/appeal/letter` plus `format`. The server
+    drafts the letter again from the engine trace rather than accepting letter
+    text on trust, so the file carries the same checked figures as the screen.
+
+    `edited_text` is the exception: the user may edit the draft, and it is
+    their letter. Their text is exported as written, and the fact lock's
+    findings on it are returned with the file, so a figure that is not in the
+    fact sheet is named before the letter is sent.
+
+    The file is returned base64-encoded in JSON and is not stored.
+    """
+    import base64
+
+    from bima.appeal import export, factlock
+
+    if not isinstance(payload, dict):
+        raise BadRequest("expected a JSON object")
+    fmt = str(payload.get("format") or "").lower()
+    if fmt not in export.FORMATS:
+        raise BadRequest(
+            f"format must be one of {sorted(export.FORMATS)}, got {fmt!r}")
+
+    request = {k: v for k, v in payload.items()
+               if k not in ("format", "edited_text")}
+    drafted = letter(request)
+    text = drafted["letter"]["text"]
+    source = drafted["letter"]["source"]
+    violations: list[dict] = list(drafted["letter"]["violations_after"])
+
+    edited = payload.get("edited_text")
+    if isinstance(edited, str) and edited.strip() and edited != text:
+        sheet, elig = _sheet_and_eligibility(request)
+        found = factlock.verify(
+            edited, sheet, extra_rules=tuple(f.rule for f in elig.findings))
+        text, source = edited, "edited by you"
+        violations = [v.as_dict() for v in found]
+
+    unsupported: list[str] = []
+    if fmt == "docx":
+        data = export.to_docx(text)
+    else:
+        data, unsupported = export.to_pdf(text)
+
+    stem = "".join(
+        c if c.isalnum() else "-"
+        for c in f"{drafted['kind']}-letter-{drafted['fact_sheet']['claim_id']}"
+    ).strip("-").lower()
+    return {
+        "filename": f"{stem}.{fmt}",
+        "mime": export.FORMATS[fmt],
+        "content_base64": base64.b64encode(data).decode("ascii"),
+        "bytes": len(data),
+        "kind": drafted["kind"],
+        "letter_source": source,
+        "violations": violations,
+        "unsupported_characters": unsupported,
+        "note": ("The PDF uses a built-in font that cannot print some "
+                 "characters in this letter; use the Word file instead."
+                 if unsupported else ""),
+        "disclaimer": letters.DISCLAIMER,
     }
 
 

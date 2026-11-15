@@ -1,0 +1,116 @@
+"""A5 step 2: the claim understander's findings become the appeal's facts.
+
+`POST /api/claim/appeal` takes the same request as `/api/claim/audit` (the
+user's policy, the confirmed bill and the confirmed settlement letter) plus
+the letter kind and the complaint dates. Nothing is typed twice: the amount
+payable is the engine's, the amount paid is the settlement letter's, and the
+deductions in dispute are exactly the ones the audit called "not supported".
+"""
+from __future__ import annotations
+
+import base64
+import io
+import zipfile
+
+from bima.api.router import dispatch
+
+from .test_api_claim import POLICY, confirmed_bill, post
+from .test_claim_audit import WRONGFUL
+
+
+def _settlement() -> dict:
+    _, letter = post("/api/claim/settlement", {"text": WRONGFUL})
+    letter["confirmed"] = True
+    return letter
+
+
+def _request(**extra) -> dict:
+    return {**POLICY, "bill": confirmed_bill(), "settlement": _settlement(),
+            **extra}
+
+
+def test_the_audit_findings_are_the_letters_disputed_items():
+    status, audit = post("/api/claim/audit", _request())
+    assert status == 200, audit
+    status, body = post("/api/claim/appeal", _request())
+    assert status == 200, body
+    sheet = body["fact_sheet"]
+    # Payable from the engine, paid from the insurer's letter.
+    assert sheet["engine_payable"] == audit["policy_should_pay"] == 117000.0
+    assert sheet["insurer_paid"] == 71775.0
+    assert sheet["disputed"] == 45225.0
+    assert {d["label"] for d in sheet["deductions_disputed"]} == {
+        d["label"] for d in audit["disputed_items"]}
+    assert {d["label"] for d in sheet["deductions_disputed"]} == {
+        "Proportionate deduction", "OT charges"}
+
+
+def test_the_engines_own_deductions_are_conceded():
+    _, body = post("/api/claim/appeal", _request())
+    supported = {d["label"] for d in body["fact_sheet"]["deductions_supported"]}
+    disputed = {d["label"] for d in body["fact_sheet"]["deductions_disputed"]}
+    assert supported, "room excess, gloves and co-pay are the policy's own"
+    assert not supported & disputed
+
+
+def test_the_drafted_letter_passes_the_fact_lock_offline():
+    _, body = post("/api/claim/appeal", _request())
+    assert body["offline"] is True
+    assert body["letter"]["source"] == "template"
+    assert body["letter"]["violations_after"] == []
+    text = body["letter"]["text"]
+    assert "Proportionate deduction" in text
+    assert "45,225" in text
+
+
+def test_the_policy_number_and_insurer_come_from_what_the_user_gave():
+    req = _request()
+    req["personal"] = {**req["personal"], "policy_number": "P/2026/778899"}
+    _, body = post("/api/claim/appeal", req)
+    assert body["fact_sheet"]["policy_no"] == "P/2026/778899"
+    assert "P/2026/778899" in body["letter"]["text"]
+    _, plain = post("/api/claim/appeal", _request())
+    assert plain["fact_sheet"]["policy_no"] == "[policy number]"
+
+
+def test_the_ombudsman_letter_uses_the_complaint_dates():
+    req = _request(kind="ombudsman", representation_sent="2026-09-01",
+                   insurer_reply="rejected", reply_received="2026-09-20",
+                   filing_on="2026-10-22")
+    status, body = post("/api/claim/appeal", req)
+    assert status == 200, body
+    assert body["kind"] == "ombudsman"
+    assert body["eligibility"]["status"] in ("eligible", "eligible_capped")
+    assert body["letter"]["violations_after"] == []
+
+
+def test_an_appeal_needs_the_insurers_settlement():
+    req = _request()
+    del req["settlement"]
+    status, body = post("/api/claim/appeal", req)
+    assert status == 400
+    assert "settlement" in body["error"]
+
+
+def test_no_appeal_is_drafted_when_nothing_is_disputed():
+    """A settlement that matches the policy leaves nothing to dispute; the
+    route says so rather than drafting a letter with an empty dispute."""
+    letter = _settlement()
+    letter["deductions"] = []
+    letter["paid"] = 117000
+    letter["claimed"] = 142500
+    letter["total_deducted"] = None
+    status, body = post("/api/claim/appeal", _request(settlement=letter))
+    assert status == 400
+    assert "nothing to dispute" in body["error"]
+
+
+def test_the_claim_appeal_exports_to_word():
+    status, body = dispatch("POST", "/api/appeal/export",
+                            _request(format="docx"))
+    assert status == 200, body
+    data = base64.b64decode(body["content_base64"])
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+    assert "Proportionate deduction" in xml
+    assert body["violations"] == []

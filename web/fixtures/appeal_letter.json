@@ -83,10 +83,26 @@
     "claim_id": "DEMO-0001",
     "sum_insured": 500000.0,
     "gross_billed": 252000.0,
-    "engine_payable": 252000.0,
+    "engine_payable": 150666.72,
     "insurer_paid": 96000.0,
-    "disputed": 156000.0,
+    "disputed": 54666.72,
     "deductions_disputed": [],
+    "deductions_supported": [
+      {
+        "label": "Room rent excess",
+        "amount": 48000.0,
+        "clause_id": "CIS.5",
+        "rule": "room_rent_cap",
+        "because": "Room charged at 18,000.00/day against an entitlement of 10,000.00/day for 6 day(s)"
+      },
+      {
+        "label": "Proportionate deduction",
+        "amount": 53333.28,
+        "clause_id": "4.3",
+        "rule": "room_rent_proportionate",
+        "because": "Associated charges scaled by 0.5556 (entitled rate / charged rate) across procedure; exempt: consumables, implant, pharmacy"
+      }
+    ],
     "precedents": [],
     "precedents_dropped": 0,
     "dates": {
@@ -97,7 +113,10 @@
       "reply_received": "2026-09-20",
       "filing_deadline": "2027-09-20"
     },
-    "clauses_cited": [],
+    "clauses_cited": [
+      "4.3",
+      "CIS.5"
+    ],
     "rules_cited": [
       "13(1)(b)",
       "14(3)(a)",
@@ -105,17 +124,23 @@
     ],
     "notes": [],
     "allowed_amounts": {
+      "0.5556": "figure in the engine's explanation of Proportionate deduction",
       "6": "length of stay in days",
       "10000.0": "eligible room per day",
+      "18000.0": "room charged per day",
+      "48000.0": "deduction: Room rent excess",
+      "53333.28": "deduction: Proportionate deduction",
+      "54666.72": "the disputed difference",
       "96000": "the amount the insurer settled",
-      "156000.0": "the disputed difference",
-      "252000.0": "the admissible amount",
+      "101333.28": "the total deducted",
+      "150666.72": "the admissible amount",
+      "252000.0": "the gross amount billed",
       "500000": "the sum insured"
     }
   },
   "letter": {
     "kind": "grievance",
-    "text": "To the Grievance Redressal Officer\nDemo General Insurance\n\nSubject: short payment of claim DEMO-0001 under policy no.\nDGI/2024/99887\n\nSir or Madam,\n\nI hold policy no. DGI/2024/99887 with a sum insured of\nRs 5,00,000. The relevant dates are:\n\n  - Admission: 2026-08-11\n  - Discharge: 2026-08-17\n  - Settlement: 2026-09-02\n  - Representation sent: 2026-09-10\n  - Reply received: 2026-09-20\n\nThe hospital billed Rs 2,52,000. You settled\nRs 96,000.\n\nOn the terms of this policy the amount payable is\nRs 2,52,000. The shortfall is\nRs 1,56,000, and I request payment of that amount.\n\nThe deductions I dispute are:\n\n  - (no itemised deductions recorded)\n\nComparable decisions of the Insurance Ombudsman:\n\n  (No comparable award from the corpus is cited. None was found with a usable case number.)\n\nThis letter is a representation under rule 14(3)(a) of the Insurance\nOmbudsman Rules, 2017. If I do not receive a reply within one month, or if\nthe reply does not resolve this, I may approach the Insurance Ombudsman under\nrule 13(1)(b), which covers any partial or total repudiation of a claim.\n\nYours faithfully,\n\n[your name]\n[your address]\n[your telephone and email]\n\nThis letter is a draft to help you. It is not legal advice.\n",
+    "text": "To the Grievance Redressal Officer\nDemo General Insurance\n\nSubject: short payment of claim DEMO-0001 under policy no.\nDGI/2024/99887\n\nSir or Madam,\n\nI hold policy no. DGI/2024/99887 with a sum insured of\nRs 5,00,000. The relevant dates are:\n\n  - Admission: 2026-08-11\n  - Discharge: 2026-08-17\n  - Settlement: 2026-09-02\n  - Representation sent: 2026-09-10\n  - Reply received: 2026-09-20\n\nThe hospital billed Rs 2,52,000. You settled\nRs 96,000.\n\nOn the terms of this policy the amount payable is\nRs 1,50,666.72. The shortfall is\nRs 54,666.72, and I request payment of that amount.\n\nThe amount payable above already allows for these deductions, which the\npolicy supports and which I do not dispute:\n\n  - Rs 48,000 under clause CIS.5: Room rent excess. Room charged at 18,000.00/day against an entitlement of 10,000.00/day for 6 day(s)\n  - Rs 53,333.28 under clause 4.3: Proportionate deduction. Associated charges scaled by 0.5556 (entitled rate / charged rate) across procedure; exempt: consumables, implant, pharmacy\n\nThe deductions I dispute are:\n\n  - The settlement did not come with a deduction-wise statement that I\n    can match to the policy. Please send me each deduction made, its\n    amount and the term of the policy relied on.\n\nComparable decisions of the Insurance Ombudsman:\n\n  (No comparable award from the corpus is cited. None was found with a usable case number.)\n\nThis letter is a representation under rule 14(3)(a) of the Insurance\nOmbudsman Rules, 2017. If I do not receive a reply within one month, or if\nthe reply does not resolve this, I may approach the Insurance Ombudsman under\nrule 13(1)(b), which covers any partial or total repudiation of a claim.\n\nYours faithfully,\n\n[your name]\n[your address]\n[your telephone and email]\n\nThis letter is a draft to help you. It is not legal advice.\n",
     "source": "template",
     "attempts": 0,
     "violations_before": [],
