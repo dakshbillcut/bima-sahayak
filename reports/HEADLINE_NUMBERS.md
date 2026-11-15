@@ -314,6 +314,7 @@ decided after seeing results.
 | N-C-4 | 384 health duplicates removed by the 14 Oct dedup (supersedes "none" and "167") | `data/processed/award_duplicates.jsonl` |
 | N-B4-1 | Held: 3,434 documents (health 307, life 2,523, general 604); Arogya Sanjeevani found for 6/20 insurer-line groups, Saral Jeevan Bima 14/21 | `results/b4_held.json` |
 | N-B7-1 | Claim-understander benchmark: 200 synthetic cases, 600 images, 87 letters with injected wrongful deductions | `results/b7_benchmark.json` |
+| N-B8-5 | Exchangeability replication, SmolLM3-3B-Base: canonical − control excess +0.303, t = +1.66, **p = 0.102** (n = 56; pre-registered secondary without duplicates p = 0.103, n = 51). Null; R3's Qwen2.5-3B result (p = 0.0105) is reported as one family's | `results/exchangeability__HuggingFaceTB-SmolLM3-3B-Base.json`, `results/b8_replication_secondary.json` |
 | N-B8-1 | B2 time split: allowed rate 63% (fit) → 15% (test years); raw models at or below majority | `results/b8_b2_time_split.json` |
 | N-GPU | GPU hours measured: 15.49 (9.30 before November + 6.19 B2 v3) + B6 classifiers **3.00** (10 runs, 180 min) + R3 ≈ 0.65 = **≈ 19.1 h**, plus the B8 replication | `results/b6_models_silver_dev.json`; `docs/REPRODUCIBILITY.md` |
 

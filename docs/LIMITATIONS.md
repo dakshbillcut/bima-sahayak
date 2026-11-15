@@ -161,7 +161,10 @@ names the file where the evidence is.
     low or medium effort stopped thinking on the direct prompt and lost about 20
     points (`reports/B3_results.md`).
 17. **Contamination:** on Qwen2.5-3B the canonical-order test rejects
-    exchangeability (p = 0.0105, not yet replicated on a second family). The
+    exchangeability (p = 0.0105). The pre-registered replication on
+    SmolLM3-3B-Base is not significant (same sign, half the size,
+    p = 0.10, n = 56; `reports/B8_exchangeability_replication.md`), so the
+    effect is one family's result, not a claim about open models. The
     Claude guided-completion gap is tiny and negative, but its per-award rows
     were lost.
 18. **Silver labels for B6** come from two LLM families that agree only

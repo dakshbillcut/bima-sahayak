@@ -233,7 +233,7 @@ of `personal/policy.py`, superseded by the one on `main`.
 
 | | |
 |---|---|
-| Current task | **November plan**: B8 item 5 (exchangeability replication, GPU) running; working paper `docs/paper/track_b_paper.html` |
+| Current task | **November plan**, 16 Nov: B8 item 5 reported (null); merge to `main`; then the NEEDS-B parser fixes, B5 premiums and advisor data, B4 insurer-site collection, LifeSpec |
 | Done (November) | B1; B2 (v3 encoders + prompted Haiku 5.5 / Gemini); B3 (ladder, M2, M3, audit, hand-calc kit); B6 steps 1–6 (clauses, labels, pre-labels, gold page, silver, 10 classifiers trained, dispute evidence); B7 step 1 (benchmark); B8 kits 1–3 and item 6; B9 package (unpublished); B10 rows; R6 annotator B |
 | Waiting on the owner | IRDAI lists (not on this machine, see disagreement 6); B9 destination + HF token; Haiku 4.5 arm on A3 v3 ($4.05 v. $3.46 left in `B3_ladder`); R6 annotator A; people for the six kits |
 | Done (October) | B1–B4, W1, W4, R2, R3, R4, R5, R7, R8, W5 research |
@@ -471,12 +471,4 @@ shipped `models/` BM25 index was built before this and is unchanged.
 
 ### RUNNING jobs
 
-* **RUNNING: B8 item 5, exchangeability replication on SmolLM3-3B-Base**
-  (GPU, RTX A4000), started 13 Nov. Pre-registered in
-  `reports/B8_exchangeability_replication_design.md` (`2e44d07`). Log
-  `runs/b8_exch_smollm3.log`; output
-  `results/exchangeability__HuggingFaceTB-SmolLM3-3B-Base.json`. About 1 h.
-  Track A: no laptop latency measurements until this line is cleared.
-* B2 v3 training and the B3 batch chain (11 Nov RUNNING lines) **finished**;
-  results committed (`84f55fe`, `305ff9d`). The chain's last run and B2's
-  Haiku 4.5 prompted arm were refused by the `B3_ladder` cap, as designed.
+(none). B8 item 5 finished 12 Nov 23:17 UTC; result in `reports/B8_exchangeability_replication.md` (null, p = 0.102). GPU free.

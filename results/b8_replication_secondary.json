@@ -1,0 +1,84 @@
+{
+  "pre_registered": true,
+  "award_file": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.with_duplicates.jsonl",
+  "Qwen/Qwen2.5-3B (check)": {
+    "all_usable": {
+      "n": 56,
+      "mean_excess": 0.5813,
+      "t": 2.65,
+      "p": 0.0105
+    },
+    "without_duplicate": {
+      "n": 51,
+      "mean_excess": 0.5184,
+      "t": 2.309,
+      "p": 0.0251
+    },
+    "with_duplicate": {
+      "n": 5,
+      "mean_excess": 1.2229,
+      "t": 1.308,
+      "p": 0.2609
+    }
+  },
+  "HuggingFaceTB/SmolLM3-3B-Base": {
+    "all_usable": {
+      "n": 56,
+      "mean_excess": 0.3034,
+      "t": 1.662,
+      "p": 0.1022
+    },
+    "without_duplicate": {
+      "n": 51,
+      "mean_excess": 0.3092,
+      "t": 1.663,
+      "p": 0.1025
+    },
+    "with_duplicate": {
+      "n": 5,
+      "mean_excess": 0.245,
+      "t": 0.287,
+      "p": 0.7883
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\b8_replication_secondary.py",
+    "argv": [],
+    "git": {
+      "commit": "bd16d8dbae47",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": 20260924,
+    "utc": "2026-11-15T20:44:16+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.with_duplicates.jsonl": {
+        "exists": true,
+        "bytes": 57423320,
+        "sha256": "34647c33651b26ea"
+      },
+      "results\\exchangeability__Qwen-Qwen2-5-3B.json": {
+        "exists": true,
+        "bytes": 34970,
+        "sha256": "65ea2d8b90e5cf33"
+      },
+      "results\\exchangeability__HuggingFaceTB-SmolLM3-3B-Base.json": {
+        "exists": true,
+        "bytes": 35227,
+        "sha256": "ff6c472556afb915"
+      }
+    }
+  }
+}

@@ -316,6 +316,7 @@ OpenRouter actually served is not persisted. Cost per call is OpenRouter's
 | **R5** v0 direct control; two 10-claim inspections | haiku-4.5 | 0.0 | as A1 | structured inspection | 1 | 150 + 20 | 0.14 + 0.08 | 14 Oct |
 | **R5** guided completion, n = 200 | haiku-4.5 | 0.0 | 700 | no | 2 per award | 400 | in the R5 ledger total (rows lost at write) | 14 Oct |
 | **R3** exchangeability | Qwen/Qwen2.5-3B, local fp16 | — | — | — | 60 × 100 shuffles | — | 0 | 14 Oct |
+| **B8.5** exchangeability replication (pre-registered) | HuggingFaceTB/SmolLM3-3B-Base, local bf16 | — | — | — | 60 × 100 shuffles (same sequences) | — | 0 | 12 Nov |
 
 R5's ledger total (`results/spend.jsonl`, task R5) is **$12.96** settled over
 3,105 calls plus $0.33 reserved for calls in flight at the 01:43 interruption;
@@ -572,7 +573,10 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
    come from 4 documents, so its intervals are too narrow.
 7. **Contamination.** On Qwen2.5-3B the exchangeability excess is
    significant (R3: t = +2.65, p = 0.0105), where 0.5B was null; open models
-   may have seen the award corpus. Claude's guided-completion gap at n = 200
+   may have seen the award corpus. The pre-registered replication on
+   SmolLM3-3B-Base (B8 item 5) has the same sign at half the size and is
+   not significant (t = +1.66, p = 0.102, n = 56), so the effect is one
+   family's result. Claude's guided-completion gap at n = 200
    is negative (−0.0051 [−0.0084, −0.0018]). Contamination cannot be ruled
    out by date, and the exchangeability test ran on 0.5B and 3B open models,
    not on the evaluated API models.
