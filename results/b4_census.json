@@ -1,0 +1,3999 @@
+{
+  "sources": {
+    "health_list": "irdai_health_products.csv (FY2013-14 to FY2022-23)",
+    "life_lists": "27 workbooks",
+    "retrieved": "2026-11-15"
+  },
+  "census": {
+    "health_uin_rows": 1820,
+    "health_distinct_uins": 1784,
+    "health_products": 1342,
+    "health_insurer_codes": 30,
+    "health_by_class": {
+      "retail_individual_health": 964,
+      "travel": 162,
+      "add_on": 29,
+      "group_health": 360,
+      "micro_group": 19,
+      "micro_individual": 10,
+      "personal_accident": 263,
+      "csc": 13
+    },
+    "health_class_from": {
+      "uin": 1097,
+      "name": 721,
+      "uin-unknown-code": 2
+    },
+    "life_uin_rows": 7196,
+    "life_distinct_uins": 7171,
+    "life_products": 3617,
+    "life_insurers": 27,
+    "life_by_class": {
+      "linked": 1725,
+      "non_linked": 4462,
+      "group": 40,
+      "rider": 943,
+      "letter_Y": 26
+    },
+    "life_products_active": 1224,
+    "life_rows_skipped_no_uin": 0
+  },
+  "held": {
+    "distinct_uins_read": 1481,
+    "in_census": 1356,
+    "not_in_census": 125,
+    "life_uins_read": 1327,
+    "life_uins_in_census": 1290,
+    "life_bases_in_census": 855
+  },
+  "coverage": {
+    "health_all": {
+      "uins": 1820,
+      "uins_held": 68,
+      "uins_held_wilson95": [
+        0.0296,
+        0.0471
+      ],
+      "products": 1342,
+      "products_held": 64,
+      "products_held_wilson95": [
+        0.0375,
+        0.0604
+      ],
+      "products_held_uin_or_name": 88,
+      "products_held_uin_or_name_wilson95": [
+        0.0535,
+        0.0801
+      ]
+    },
+    "health_retail_individual": {
+      "uins": 964,
+      "uins_held": 41,
+      "uins_held_wilson95": [
+        0.0315,
+        0.0572
+      ],
+      "products": 691,
+      "products_held": 38,
+      "products_held_wilson95": [
+        0.0403,
+        0.0746
+      ],
+      "products_held_uin_or_name": 57,
+      "products_held_uin_or_name_wilson95": [
+        0.0642,
+        0.1054
+      ]
+    },
+    "health_retail_individual_uin_classed": {
+      "uins": 555,
+      "uins_held": 37,
+      "uins_held_wilson95": [
+        0.0488,
+        0.0905
+      ],
+      "products": 436,
+      "products_held": 35,
+      "products_held_wilson95": [
+        0.0583,
+        0.1096
+      ],
+      "products_held_uin_or_name": 51,
+      "products_held_uin_or_name_wilson95": [
+        0.0901,
+        0.1505
+      ]
+    },
+    "health_group": {
+      "uins": 360,
+      "uins_held": 14,
+      "uins_held_wilson95": [
+        0.0233,
+        0.0642
+      ],
+      "products": 269,
+      "products_held": 13,
+      "products_held_wilson95": [
+        0.0285,
+        0.0809
+      ],
+      "products_held_uin_or_name": 18,
+      "products_held_uin_or_name_wilson95": [
+        0.0427,
+        0.1033
+      ]
+    },
+    "life_all": {
+      "uins": 7196,
+      "uins_held": 1296,
+      "uins_held_wilson95": [
+        0.1714,
+        0.1891
+      ],
+      "products": 3617,
+      "products_held": 846,
+      "products_held_wilson95": [
+        0.2204,
+        0.248
+      ],
+      "products_held_uin_or_name": 846,
+      "products_held_uin_or_name_wilson95": [
+        0.2204,
+        0.248
+      ]
+    },
+    "life_individual_active": {
+      "uins": 988,
+      "uins_held": 267,
+      "uins_held_wilson95": [
+        0.2435,
+        0.2988
+      ],
+      "products": 971,
+      "products_held": 265,
+      "products_held_wilson95": [
+        0.2458,
+        0.3018
+      ],
+      "products_held_uin_or_name": 265,
+      "products_held_uin_or_name_wilson95": [
+        0.2458,
+        0.3018
+      ]
+    },
+    "life_individual_all": {
+      "uins": 6187,
+      "uins_held": 1130,
+      "uins_held_wilson95": [
+        0.1732,
+        0.1925
+      ],
+      "products": 2999,
+      "products_held": 704,
+      "products_held_wilson95": [
+        0.2199,
+        0.2502
+      ],
+      "products_held_uin_or_name": 704,
+      "products_held_uin_or_name_wilson95": [
+        0.2199,
+        0.2502
+      ]
+    },
+    "life_riders": {
+      "uins": 943,
+      "uins_held": 152,
+      "uins_held_wilson95": [
+        0.1391,
+        0.186
+      ],
+      "products": 575,
+      "products_held": 132,
+      "products_held_wilson95": [
+        0.1971,
+        0.2657
+      ],
+      "products_held_uin_or_name": 132,
+      "products_held_uin_or_name_wilson95": [
+        0.1971,
+        0.2657
+      ]
+    }
+  },
+  "name_matches": [
+    {
+      "file": "CIS_Accident_Trauma_Care_Insurance_Policy_Individual_V_2_73034edd95.pdf",
+      "spec_name": "Accident Trauma Care Insurance Individual",
+      "spec_uin": null,
+      "census_product": "star_health|accident trauma care individual",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Arogya_Sanjeevani_Insurance_Policy_V_2_54bfcb3b5e.pdf",
+      "spec_name": "Arogya Sanjeevani Insurance",
+      "spec_uin": "SHAHLIP26045V042526",
+      "census_product": "star_health|group arogya sanjeevani star and allied co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Arogya_Sanjeevani_Insurance_Policy_V_2_54bfcb3b5e.pdf",
+      "spec_name": "Arogya Sanjeevani Insurance",
+      "spec_uin": "SHAHLIP26045V042526",
+      "census_product": "star_health|arogya sanjeevani star and allied co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Diabetes_Safe_Insurance_Policy_V_2_78af1f2302.pdf",
+      "spec_name": "Diabetes Safe Insurance",
+      "spec_uin": "SHAHLIP23081V082223",
+      "census_product": "star_health|diabetes safe",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Family_Health_Optima_Insurance_Plan_V_2_b5d9cdf635.pdf",
+      "spec_name": "Family Health Optima Insurance Plan",
+      "spec_uin": "SHAHLIP26046V092526",
+      "census_product": "star_health|family optima accident care",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Family_Health_Optima_Insurance_Plan_V_2_b5d9cdf635.pdf",
+      "spec_name": "Family Health Optima Insurance Plan",
+      "spec_uin": "SHAHLIP26046V092526",
+      "census_product": "star_health|family optima",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Medi_Classic_Insurance_Policy_Individual_V_2_c82b6ef8f2.pdf",
+      "spec_name": "Medi Classic Insurance Individual",
+      "spec_uin": "SHAHLIP26047V092526",
+      "census_product": "star_health|medi classic individual",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Senior_Citizens_Red_Carpet_Policy_V_4_4e26e34b21.pdf",
+      "spec_name": "Senior Citizens Red Carpet",
+      "spec_uin": "SHAHLIP26041V082526",
+      "census_product": "star_health|senior citizens red carpet",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Cancer_Care_Platinum_Insurance_Policy_V_2_79b9a7908b.pdf",
+      "spec_name": "Star Cancer Care Platinum Insurance",
+      "spec_uin": "SHAHLIP22031V022122",
+      "census_product": "star_health|star cancer care platinum",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Cardiac_Care_Insurance_Policy_Platinum_V_2_29da54730c.pdf",
+      "spec_name": "Star Cardiac Care Insurance Platinum",
+      "spec_uin": "SHAHLIP22033V022122",
+      "census_product": "star_health|star cardiac care platinum",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Cardiac_Care_Insurance_Policy_Platinum_V_2_29da54730c.pdf",
+      "spec_name": "Star Cardiac Care Insurance Platinum",
+      "spec_uin": "SHAHLIP22033V022122",
+      "census_product": "star_health|star cardiac care",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Cardiac_Care_Insurance_Policy_V_2_48bed2a044.pdf",
+      "spec_name": "Star Cardiac Care Insurance",
+      "spec_uin": "SHAHLIP22032V052122",
+      "census_product": "star_health|star cardiac care platinum",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Cardiac_Care_Insurance_Policy_V_2_48bed2a044.pdf",
+      "spec_name": "Star Cardiac Care Insurance",
+      "spec_uin": "SHAHLIP22032V052122",
+      "census_product": "star_health|star cardiac care",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Comprehensive_Insurance_Policy_V_2_69c15a9ee1.pdf",
+      "spec_name": "Star Comprehensive Insurance",
+      "spec_uin": "SHAHLIP26044V092526",
+      "census_product": "star_health|star comprehensive",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Health_Assure_Insurance_Policy_V_2_380ce4ce6b.pdf",
+      "spec_name": "Star Health Assure Insurance",
+      "spec_uin": "SHAHLIP26048V032526",
+      "census_product": "star_health|star assure",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Health_Gain_Insurance_Policy_V_2_02d304d58a.pdf",
+      "spec_name": "Star Health Gain Insurance",
+      "spec_uin": "SHAHLIP21262V032021",
+      "census_product": "star_health|star gain",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Health_Premier_Insurance_Policy_V_2_f232a015a9.pdf",
+      "spec_name": "Star Health Premier Insurance",
+      "spec_uin": "SHAHLIP22226V012122",
+      "census_product": "star_health|star premier",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Micro_Rural_And_Farmers_Care_V_2_723fa1ad09.pdf",
+      "spec_name": "Star Micro Rural and Farmers Care",
+      "spec_uin": null,
+      "census_product": "star_health|star micro",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Micro_Rural_And_Farmers_Care_V_2_723fa1ad09.pdf",
+      "spec_name": "Star Micro Rural and Farmers Care",
+      "spec_uin": null,
+      "census_product": "star_health|star micro rural and farmers care",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Out_Patient_Care_Insurance_Policy_V_2_cfc400abc5.pdf",
+      "spec_name": "Star Out Patient Care Insurance",
+      "spec_uin": "SHAHLIP22231V012122",
+      "census_product": "star_health|star out patient care",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Special_Care_Platinum_82f19f7717.pdf",
+      "spec_name": "Star Special Care Platinum",
+      "spec_uin": "SHAHLIP26042V012526",
+      "census_product": "star_health|star special care",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Special_Care_V_2_11862b3275.pdf",
+      "spec_name": "Star Special Care",
+      "spec_uin": "SHAHLIP21243V022021",
+      "census_product": "star_health|star special care",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Super_Surplus_Floater_V_2_ffe04a3d40.pdf",
+      "spec_name": "Star Super Surplus Floater",
+      "spec_uin": "SHAHLIP22034V062122",
+      "census_product": "star_health|star super surplus",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Super_Surplus_Floater_V_2_ffe04a3d40.pdf",
+      "spec_name": "Star Super Surplus Floater",
+      "spec_uin": "SHAHLIP22034V062122",
+      "census_product": "star_health|super surplus",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Super_Surplus_Floater_V_2_ffe04a3d40.pdf",
+      "spec_name": "Star Super Surplus Floater",
+      "spec_uin": "SHAHLIP22034V062122",
+      "census_product": "star_health|star super surplus floater",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Star_Super_Surplus_Floater_V_2_ffe04a3d40.pdf",
+      "spec_name": "Star Super Surplus Floater",
+      "spec_uin": "SHAHLIP22034V062122",
+      "census_product": "star_health|super surplus floater",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Star_Women_Care_Insurance_Policy_V_2_c191b434ab.pdf",
+      "spec_name": "Star Women Care Insurance",
+      "spec_uin": "SHAHLIP23132V022223",
+      "census_product": "star_health|star women care",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Super_Surplus_Insurance_Policy_V_2_16afae80fa.pdf",
+      "spec_name": "Super Surplus Insurance",
+      "spec_uin": "SHAHLIP22035V062122",
+      "census_product": "star_health|star super surplus",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Super_Surplus_Insurance_Policy_V_2_16afae80fa.pdf",
+      "spec_name": "Super Surplus Insurance",
+      "spec_uin": "SHAHLIP22035V062122",
+      "census_product": "star_health|super surplus",
+      "how": "equal"
+    },
+    {
+      "file": "CIS_Super_Surplus_Insurance_Policy_V_2_16afae80fa.pdf",
+      "spec_name": "Super Surplus Insurance",
+      "spec_uin": "SHAHLIP22035V062122",
+      "census_product": "star_health|star super surplus floater",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Super_Surplus_Insurance_Policy_V_2_16afae80fa.pdf",
+      "spec_name": "Super Surplus Insurance",
+      "spec_uin": "SHAHLIP22035V062122",
+      "census_product": "star_health|super surplus floater",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Young_Star_Extra_Protect_Add_on_Cover_V2_63c3be2fa7.pdf",
+      "spec_name": "Young Star Extra Protect Add On Cover V2",
+      "spec_uin": "SHAHLIA23171V012223",
+      "census_product": "star_health|young star",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Young_Star_Insurance_Policy_V_2_090b7cbb41.pdf",
+      "spec_name": "Young Star Insurance",
+      "spec_uin": "SHAHLIP26043V062526",
+      "census_product": "star_health|young star insuarnce",
+      "how": "contained"
+    },
+    {
+      "file": "CIS_Young_Star_Insurance_Policy_V_2_090b7cbb41.pdf",
+      "spec_name": "Young Star Insurance",
+      "spec_uin": "SHAHLIP26043V062526",
+      "census_product": "star_health|young star",
+      "how": "equal"
+    },
+    {
+      "file": "Classic_Group_CIS_01355e0ec9.pdf",
+      "spec_name": "Classic Group Health Insurance",
+      "spec_uin": "SHAHLGP21239V022021",
+      "census_product": "star_health|medi classic group",
+      "how": "contained"
+    },
+    {
+      "file": "Classic_Group_CIS_01355e0ec9.pdf",
+      "spec_name": "Classic Group Health Insurance",
+      "spec_uin": "SHAHLGP21239V022021",
+      "census_product": "star_health|classic group",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__arogya_sanjeevani_customer_information_sheet.pdf",
+      "spec_name": "Arogya Sanjeevani",
+      "spec_uin": "RHIHLIP20154V011920",
+      "census_product": "care_health|group arogya sanjeevani care",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__arogya_sanjeevani_customer_information_sheet.pdf",
+      "spec_name": "Arogya Sanjeevani",
+      "spec_uin": "RHIHLIP20154V011920",
+      "census_product": "care_health|arogya sanjeevani religare",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care---customer-information-sheet.pdf.pdf",
+      "spec_name": "Care",
+      "spec_uin": "CHIHLIP26055V092526",
+      "census_product": "care_health|care",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-advantage---customer-information-sheet.pdf",
+      "spec_name": "Care Advantage",
+      "spec_uin": "CHIHLIP27062V052627",
+      "census_product": "care_health|care advantage",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-heart---policy-terms-and-conditions-(effective-from-03-september-2025).pdf",
+      "spec_name": "Care Heart",
+      "spec_uin": "CHIHLIP26053V032526",
+      "census_product": "care_health|care heart",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-plus----policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Care Plus",
+      "spec_uin": "CHIHLIP22047V012122",
+      "census_product": "care_health|grameen care plus micro",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-plus----policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Care Plus",
+      "spec_uin": "CHIHLIP22047V012122",
+      "census_product": "care_health|care plus",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-plus---cis.pdf",
+      "spec_name": "Care Plus",
+      "spec_uin": "CHIHLIP22047V012122",
+      "census_product": "care_health|grameen care plus micro",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care-plus---cis.pdf",
+      "spec_name": "Care Plus",
+      "spec_uin": "CHIHLIP22047V012122",
+      "census_product": "care_health|care plus",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care_classic_cis.pdf",
+      "spec_name": "Care Classic",
+      "spec_uin": "CHIHLIP26048V022526",
+      "census_product": "care_health|care classic",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care_freedom_customer_information_sheet.pdf",
+      "spec_name": "Care Freedom",
+      "spec_uin": "CHIHLIP26052V032526",
+      "census_product": "care_health|care freedom",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__care_heart_customer_information_sheet.pdf",
+      "spec_name": "Care Heart",
+      "spec_uin": "CHIHLIP26053V032526",
+      "census_product": "care_health|care heart",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__domestic-staff-insurance-add-on-cis.pdf",
+      "spec_name": "Domestic Staff Insurance Add On",
+      "spec_uin": "RHIHLIP21407V022021",
+      "census_product": "care_health|domestic staff add on",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__enhance_customer_information_sheet.pdf",
+      "spec_name": "Enhance",
+      "spec_uin": "RHIHLIP21372V022021",
+      "census_product": "care_health|enhance",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Group Care",
+      "spec_uin": "CHIHLGP25041V032425",
+      "census_product": "care_health|group care",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Group Care",
+      "spec_uin": "CHIHLGP25041V032425",
+      "census_product": "care_health|group care 360",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Group Care",
+      "spec_uin": "CHIHLGP25041V032425",
+      "census_product": "care_health|group care non employer employee group",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care-360\u02da---policy-terms-and-conditions-(effective-from-30-january-2026-).pdf",
+      "spec_name": "Group Care 360\u02da",
+      "spec_uin": "CHIHLGP26057V032526",
+      "census_product": "care_health|group care",
+      "how": "contained"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-care-360\u02da---policy-terms-and-conditions-(effective-from-30-january-2026-).pdf",
+      "spec_name": "Group Care 360\u02da",
+      "spec_uin": "CHIHLGP26057V032526",
+      "census_product": "care_health|group care 360",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-global-care---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Group Global Care",
+      "spec_uin": "CHIHLGP25040V042425",
+      "census_product": "care_health|group global care",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__group-secure---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Group Secure",
+      "spec_uin": "CHIPAGP25037V022425",
+      "census_product": "care_health|group secure",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__joy_customer_information_sheet.pdf",
+      "spec_name": "Joy",
+      "spec_uin": "RHIHLIP21373V022021",
+      "census_product": "care_health|joy",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__secure---policy-terms-and-conditions-(effective-from-05-march-2025).pdf",
+      "spec_name": "Secure",
+      "spec_uin": "CHIPAIP25046V042425",
+      "census_product": "care_health|secure",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__senior-health-advantage---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Senior Health Advantage",
+      "spec_uin": "CHIHLIP22223V012122",
+      "census_product": "care_health|senior advantage",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__senior-health-advantage---policy-terms-and-conditions.pdf",
+      "spec_name": "Senior Health Advantage",
+      "spec_uin": "CHIHLIP22223V012122",
+      "census_product": "care_health|senior advantage",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__senior-health-advantage--cis.pdf",
+      "spec_name": "Senior Health Advantage",
+      "spec_uin": "CHIHLIP22223V012122",
+      "census_product": "care_health|senior advantage",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__super-mediclaim---policy-terms-and-conditions-(effective-from-29-september-2024-).pdf",
+      "spec_name": "Super Mediclaim",
+      "spec_uin": "RHIHLIP21374V022021",
+      "census_product": "care_health|super mediclaim",
+      "how": "equal"
+    },
+    {
+      "file": "cms__public__uploads__download_center__super_mediclaim_customer_information_sheet.pdf",
+      "spec_name": "Super Mediclaim",
+      "spec_uin": "RHIHLIP21374V022021",
+      "census_product": "care_health|super mediclaim",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__health-premia__Health Premia Policy Wording.pdf",
+      "spec_name": "Health Premia",
+      "spec_uin": "MAXHLIP20056V011920",
+      "census_product": "niva_bupa|premia",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__Heart-Beat__Heartbeat-Policy-Wordings.pdf",
+      "spec_name": "Heartbeat",
+      "spec_uin": "MAXHLIP20065V051920",
+      "census_product": "niva_bupa|heartbeat",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__Heart-Beat__policy wording.pdf",
+      "spec_name": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
+      "spec_uin": null,
+      "census_product": "niva_bupa|heart beat",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__reassure__ReAssure Policy Wordings.pdf",
+      "spec_name": "ReAssure",
+      "spec_uin": "MAXHLIP21060V012021",
+      "census_product": "niva_bupa|reassure",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__maxbupa__PDF__senior-first__Senior First - Policy Document_v9.pdf",
+      "spec_name": "Senior First",
+      "spec_uin": "MAXHLIP21575V012021",
+      "census_product": "niva_bupa|senior first",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__corona-kavach__CoronaKavach-PolicyWordings.pdf",
+      "spec_name": "Corona Kavach Policy",
+      "spec_uin": "NBHHLIP22152V012122",
+      "census_product": "niva_bupa|corona kavach max bupa co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__corona-kavach__CoronaKavach-PolicyWordings.pdf",
+      "spec_name": "Corona Kavach Policy",
+      "spec_uin": "NBHHLIP22152V012122",
+      "census_product": "niva_bupa|group corona kavach niva bupa co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__corona-kavach__CoronaKavach-PolicyWordings.pdf",
+      "spec_name": "Corona Kavach Policy",
+      "spec_uin": "NBHHLIP22152V012122",
+      "census_product": "niva_bupa|corona kavach niva bupa co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__corona-kavach__CoronaKavach-PolicyWordings.pdf",
+      "spec_name": "Corona Kavach Policy",
+      "spec_uin": "NBHHLIP22152V012122",
+      "census_product": "niva_bupa|group corona kavach max bupa co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__GoActive__goactive-policy-document.pdf",
+      "spec_name": "GoActive",
+      "spec_uin": "MAXHLIP21173V022021",
+      "census_product": "niva_bupa|goactive",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-companion-policy-wording.pdf",
+      "spec_name": "Health Companion",
+      "spec_uin": "MAXHLIP21509V042021",
+      "census_product": "niva_bupa|companion",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Health-Companion__health-companion-policy-wording.pdf",
+      "spec_name": "Health Companion",
+      "spec_uin": "MAXHLIP21509V042021",
+      "census_product": "niva_bupa|companion",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-premia__Health Premia Policy Wording.pdf",
+      "spec_name": "Health Premia",
+      "spec_uin": "MAXHLIP21176V022021",
+      "census_product": "niva_bupa|premia",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-premia__Health premia_Policy wordings_May 22_v3.pdf",
+      "spec_name": "Health Premia",
+      "spec_uin": "MAXHLIP21176V022021",
+      "census_product": "niva_bupa|premia",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__health-premia__NB Health Premia Policy Wording.pdf",
+      "spec_name": "Health Premia",
+      "spec_uin": "MAXHLIP21176V022021",
+      "census_product": "niva_bupa|premia",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Health-Recharge__Health Recharge_Policy Wordings_.pdf",
+      "spec_name": "Health Recharge",
+      "spec_uin": "NBHHLIP22156V032122",
+      "census_product": "niva_bupa|recharge",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Heart-Beat__Heartbeat - Policy Document.pdf",
+      "spec_name": "Heart Beat",
+      "spec_uin": "NBHHLIP23113V072223",
+      "census_product": "niva_bupa|heart beat",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Heart-Beat__Heartbeat_Policy Wordings_May 22_v2.pdf",
+      "spec_name": "Heartbeat",
+      "spec_uin": "MAXHLIP21175V062021",
+      "census_product": "niva_bupa|heartbeat",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__Heart-Beat__policy wording.pdf",
+      "spec_name": "Heartbeat",
+      "spec_uin": "MAXHLIP21175V062021",
+      "census_product": "niva_bupa|heartbeat",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__reassure-2-0__ReAssure - Policy Document.pdf",
+      "spec_name": "ReAssure",
+      "spec_uin": "NBHHLIP23107V022223",
+      "census_product": "niva_bupa|reassure",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__reassure__NB ReAssure Policy Wording.pdf",
+      "spec_name": "ReAssure",
+      "spec_uin": "MAXHLIP21060V012021",
+      "census_product": "niva_bupa|reassure",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__senior-first__Senior First - Policy Document_v9.pdf",
+      "spec_name": "Senior First",
+      "spec_uin": "MAXHLIP21575V012021",
+      "census_product": "niva_bupa|senior first",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__senior-first__Senior First_Policy_Wordings.pdf",
+      "spec_name": "Senior First",
+      "spec_uin": "NBHHLIP27053V022627",
+      "census_product": "niva_bupa|senior first",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__standard-pa__Saral Suraksha Bima, MBHI _ Policy wording_v4.pdf",
+      "spec_name": "Saral Suraksha Bima",
+      "spec_uin": "NBHPAIP22153V012122",
+      "census_product": "niva_bupa|saral suraksha bima max bupa co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__standard-pa__Saral Suraksha Bima, MBHI _ Policy wording_v4.pdf",
+      "spec_name": "Saral Suraksha Bima",
+      "spec_uin": "NBHPAIP22153V012122",
+      "census_product": "niva_bupa|saral suraksha bima niva bupa co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__updated-policy-wording__health-companion-policy-wording.pdf",
+      "spec_name": "Health Companion",
+      "spec_uin": "MAXHLIP21509V042021",
+      "census_product": "niva_bupa|companion",
+      "how": "equal"
+    },
+    {
+      "file": "content__dam__nivabupa__PDF__updated-policy-wording__NB-goactive-policy-document.pdf",
+      "spec_name": "GoActive",
+      "spec_uin": "MAXHLIP21173V022021",
+      "census_product": "niva_bupa|goactive",
+      "how": "equal"
+    },
+    {
+      "file": "Group_Arogya_Sanjeevani_CIS_e751e0905d.pdf",
+      "spec_name": "Group Arogya Sanjeevani",
+      "spec_uin": "SHAHLGP22041V022122",
+      "census_product": "star_health|group arogya sanjeevani star and allied co ltd",
+      "how": "contained"
+    },
+    {
+      "file": "Group_Domestic_Travel_Insurance_CIS_66997071da.pdf",
+      "spec_name": "Star Group Domestic Travel Insurance",
+      "spec_uin": null,
+      "census_product": "star_health|star group",
+      "how": "contained"
+    },
+    {
+      "file": "Group_Domestic_Travel_Insurance_CIS_66997071da.pdf",
+      "spec_name": "Star Group Domestic Travel Insurance",
+      "spec_uin": null,
+      "census_product": "star_health|star group domestic travel taxi",
+      "how": "contained"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Corona-kavach-policy-wording.pdf",
+      "spec_name": "Corona Kavach Policy",
+      "spec_uin": "ADIHLIP21080V012021",
+      "census_product": "aditya_birla_health|corona kavach aditya birla company limited",
+      "how": "contained"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Group-Activ-Health-Policy-wordings.pdf",
+      "spec_name": "Group Activ Health",
+      "spec_uin": "ADIHLGP22190V032122",
+      "census_product": "aditya_birla_health|group activ helath",
+      "how": "contained"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Group-Activ-Health-Policy-wordings.pdf",
+      "spec_name": "Group Activ Health",
+      "spec_uin": "ADIHLGP22190V032122",
+      "census_product": "aditya_birla_health|group activ travel",
+      "how": "contained"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Group-Activ-Health-Policy-wordings.pdf",
+      "spec_name": "Group Activ Health",
+      "spec_uin": "ADIHLGP22190V032122",
+      "census_product": "aditya_birla_health|group activ",
+      "how": "equal"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__new_updated_pdf__Group-Activ-Health-Policy-wordings.pdf",
+      "spec_name": "Group Activ Health",
+      "spec_uin": "ADIHLGP22190V032122",
+      "census_product": "aditya_birla_health|group activ secure",
+      "how": "contained"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__planpdf__Super-Top-Up-Policy-wording.pdf",
+      "spec_name": "Super Health Plus Top up",
+      "spec_uin": "ADIHLIP21061V022021",
+      "census_product": "aditya_birla_health|super plus top up",
+      "how": "equal"
+    },
+    {
+      "file": "healthinsurance__assets__pdf__policy-wording-form.pdf",
+      "spec_name": "Activ Health",
+      "spec_uin": "ADIHLIP24102V052324",
+      "census_product": "aditya_birla_health|activ",
+      "how": "equal"
+    },
+    {
+      "file": "pages__doc__policy_wording__Health-Companion-Variant2022-PolicyWording.pdf",
+      "spec_name": "Health Companion",
+      "spec_uin": "NBHHLIP26051V092526",
+      "census_product": "niva_bupa|companion",
+      "how": "equal"
+    },
+    {
+      "file": "pages__doc__policy_wording__ReAssure-Policy-Wording.pdf",
+      "spec_name": "ReAssure",
+      "spec_uin": "NBHHLIP26050V042526",
+      "census_product": "niva_bupa|reassure",
+      "how": "equal"
+    },
+    {
+      "file": "Policy_Wordings_Star_Net_Plus_1c55f132fa.pdf",
+      "spec_name": "Star Net Plus",
+      "spec_uin": "SHAHLGP21267V022021",
+      "census_product": "star_health|star net plus",
+      "how": "equal"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group gold for bank customers",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group",
+      "how": "equal"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group micro rural and farmers care",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group critical illness multipay",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group criticare platinum",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group for bank customers",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group benefit plus",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group covid",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group platinum",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group cirticare gold",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_CIS_27_09_2024_3af4929de9.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group domestic travel taxi",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group gold for bank customers",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group",
+      "how": "equal"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group micro rural and farmers care",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group critical illness multipay",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group criticare platinum",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group for bank customers",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group benefit plus",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group covid",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group platinum",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group cirticare gold",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_Health_Insurance_wording_27_9_2024_cab66f19d5.pdf",
+      "spec_name": "Star Group Health Insurance",
+      "spec_uin": "SHAHLGP23021V032223",
+      "census_product": "star_health|star group domestic travel taxi",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_OPD_Care_CIS_27_9_2024_0bd021e5f0.pdf",
+      "spec_name": "Star Group OPD Care",
+      "spec_uin": "SHAHLGP24144V012324",
+      "census_product": "star_health|star group",
+      "how": "contained"
+    },
+    {
+      "file": "Star_Group_OPD_Care_Policy_Wording_27_9_2024_40f8a36d12.pdf",
+      "spec_name": "Star Group OPD Care",
+      "spec_uin": "SHAHLGP24144V012324",
+      "census_product": "star_health|star group",
+      "how": "contained"
+    }
+  ],
+  "held_health_uins_not_in_census": [
+    {
+      "uin": "ADIHLGP22190V032122",
+      "filed_fy": "2122",
+      "insurer_key": "aditya_birla_health",
+      "spec_names": [
+        "Group Activ Health"
+      ]
+    },
+    {
+      "uin": "ADIHLIP22008V012223",
+      "filed_fy": "2223",
+      "insurer_key": "aditya_birla_health",
+      "spec_names": [
+        "Activ Fit (Young Adult Product)"
+      ]
+    },
+    {
+      "uin": "ADIHLIP24097V012324",
+      "filed_fy": "2324",
+      "insurer_key": "aditya_birla_health",
+      "spec_names": [
+        "Activ One VIP Plus"
+      ]
+    },
+    {
+      "uin": "ADIHLIP24102V052324",
+      "filed_fy": "2324",
+      "insurer_key": "aditya_birla_health",
+      "spec_names": [
+        "Activ Health"
+      ]
+    },
+    {
+      "uin": "ADIHLIP27048V022627",
+      "filed_fy": "2627",
+      "insurer_key": "aditya_birla_health",
+      "spec_names": [
+        "Activ One MAX",
+        "Activ One NXT",
+        "Activ One VIP",
+        "Activ One VIP Plus",
+        "Activ One VYTL"
+      ]
+    },
+    {
+      "uin": "BAJHLIP26073V082526",
+      "filed_fy": "2526",
+      "insurer_key": "bajaj_general",
+      "spec_names": []
+    },
+    {
+      "uin": "BAJHLIP26074V022526",
+      "filed_fy": "2526",
+      "insurer_key": "bajaj_general",
+      "spec_names": []
+    },
+    {
+      "uin": "CHIHLGA24170V012324",
+      "filed_fy": "2324",
+      "insurer_key": "care_health",
+      "spec_names": []
+    },
+    {
+      "uin": "CHIHLGP25040V042425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Group Global Care"
+      ]
+    },
+    {
+      "uin": "CHIHLGP25041V032425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Group Care"
+      ]
+    },
+    {
+      "uin": "CHIHLGP26057V032526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Group Care 360\u02da"
+      ]
+    },
+    {
+      "uin": "CHIHLIA23060V012223",
+      "filed_fy": "2223",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Opd"
+      ]
+    },
+    {
+      "uin": "CHIHLIA23083V012223",
+      "filed_fy": "2223",
+      "insurer_key": "care_health",
+      "spec_names": []
+    },
+    {
+      "uin": "CHIHLIA24167V012324",
+      "filed_fy": "2324",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Extra Care"
+      ]
+    },
+    {
+      "uin": "CHIHLIA25045V022425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Protect Plus"
+      ]
+    },
+    {
+      "uin": "CHIHLIA27059V022627",
+      "filed_fy": "2627",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Advanced"
+      ]
+    },
+    {
+      "uin": "CHIHLIP23128V012223",
+      "filed_fy": "2223",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Supreme"
+      ]
+    },
+    {
+      "uin": "CHIHLIP23186V012223",
+      "filed_fy": "2223",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Saksham"
+      ]
+    },
+    {
+      "uin": "CHIHLIP24136V012324",
+      "filed_fy": "2324",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Surrogacy Oocyte Care"
+      ]
+    },
+    {
+      "uin": "CHIHLIP25036V012425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Supreme Enhance"
+      ]
+    },
+    {
+      "uin": "CHIHLIP25044V012425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Ultimate Care"
+      ]
+    },
+    {
+      "uin": "CHIHLIP26048V022526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Classic"
+      ]
+    },
+    {
+      "uin": "CHIHLIP26052V032526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Freedom"
+      ]
+    },
+    {
+      "uin": "CHIHLIP26053V032526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Heart"
+      ]
+    },
+    {
+      "uin": "CHIHLIP26055V092526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care"
+      ]
+    },
+    {
+      "uin": "CHIHLIP26058V022526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Ultimate Care"
+      ]
+    },
+    {
+      "uin": "CHIHLIP27060V012627",
+      "filed_fy": "2627",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Ultimate Joy"
+      ]
+    },
+    {
+      "uin": "CHIHLIP27061V032627",
+      "filed_fy": "2627",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Supreme"
+      ]
+    },
+    {
+      "uin": "CHIHLIP27062V052627",
+      "filed_fy": "2627",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Care Advantage"
+      ]
+    },
+    {
+      "uin": "CHIHLIP27063V012627",
+      "filed_fy": "2627",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Ultimate Care"
+      ]
+    },
+    {
+      "uin": "CHIPAGP25037V022425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Group Secure"
+      ]
+    },
+    {
+      "uin": "CHIPAIP25046V042425",
+      "filed_fy": "2425",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Secure"
+      ]
+    },
+    {
+      "uin": "CHITGOA23168V012223",
+      "filed_fy": "2223",
+      "insurer_key": "care_health",
+      "spec_names": []
+    },
+    {
+      "uin": "CHITIOA24133V012324",
+      "filed_fy": "2324",
+      "insurer_key": "care_health",
+      "spec_names": []
+    },
+    {
+      "uin": "CHITIOP24111V012324",
+      "filed_fy": "2324",
+      "insurer_key": "care_health",
+      "spec_names": [
+        "Student Explore Health Unlimited"
+      ]
+    },
+    {
+      "uin": "CHITIOP26051V042526",
+      "filed_fy": "2526",
+      "insurer_key": "care_health",
+      "spec_names": []
+    },
+    {
+      "uin": "NICHLIP23201V012223",
+      "filed_fy": "2223",
+      "insurer_key": "national",
+      "spec_names": []
+    },
+    {
+      "uin": "NICHLIP24154V042324",
+      "filed_fy": "2324",
+      "insurer_key": "national",
+      "spec_names": []
+    },
+    {
+      "uin": "NICHLIP25037V022425",
+      "filed_fy": "2425",
+      "insurer_key": "national",
+      "spec_names": []
+    },
+    {
+      "uin": "NICHLIP25039V032425",
+      "filed_fy": "2425",
+      "insurer_key": "national",
+      "spec_names": []
+    },
+    {
+      "uin": "NICHLIP25041V022425",
+      "filed_fy": "2425",
+      "insurer_key": "national",
+      "spec_names": []
+    },
+    {
+      "uin": "NICHLIP26055V012526",
+      "filed_fy": "2526",
+      "insurer_key": "national",
+      "spec_names": []
+    },
+    {
+      "uin": "MAXHLIP21060V012021",
+      "filed_fy": "2021",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "ReAssure"
+      ]
+    },
+    {
+      "uin": "NBHHLIP23107V022223",
+      "filed_fy": "2223",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "ReAssure"
+      ]
+    },
+    {
+      "uin": "NBHHLIP23113V072223",
+      "filed_fy": "2223",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "Heart Beat"
+      ]
+    },
+    {
+      "uin": "NBHHLIP23169V012223",
+      "filed_fy": "2223",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "ReAssure 2.0"
+      ]
+    },
+    {
+      "uin": "NBHHLIP24129V012324",
+      "filed_fy": "2324",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "Aspire"
+      ]
+    },
+    {
+      "uin": "NBHHLIP25041V012425",
+      "filed_fy": "2425",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "RISE"
+      ]
+    },
+    {
+      "uin": "NBHHLIP26047V012526",
+      "filed_fy": "2526",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "ReAssure 3.0"
+      ]
+    },
+    {
+      "uin": "NBHHLIP26049V022526",
+      "filed_fy": "2526",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "Aspire"
+      ]
+    },
+    {
+      "uin": "NBHHLIP26050V042526",
+      "filed_fy": "2526",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "ReAssure"
+      ]
+    },
+    {
+      "uin": "NBHHLIP26051V092526",
+      "filed_fy": "2526",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "Health Companion"
+      ]
+    },
+    {
+      "uin": "NBHHLIP27053V022627",
+      "filed_fy": "2627",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "Senior First"
+      ]
+    },
+    {
+      "uin": "NBHHLIP27054V032627",
+      "filed_fy": "2627",
+      "insurer_key": "niva_bupa",
+      "spec_names": [
+        "ReAssure 2.0"
+      ]
+    },
+    {
+      "uin": "OICHLIP24174V012324",
+      "filed_fy": "2324",
+      "insurer_key": "oriental",
+      "spec_names": [
+        "Oriental ART & Surrogacy Policy"
+      ]
+    },
+    {
+      "uin": "OICHLIP26035V012526",
+      "filed_fy": "2526",
+      "insurer_key": "oriental",
+      "spec_names": [
+        "OSSSP"
+      ]
+    },
+    {
+      "uin": "SHAHGSP20026V011920",
+      "filed_fy": "1920",
+      "insurer_key": "star_health",
+      "spec_names": []
+    },
+    {
+      "uin": "SHAHLGP21567V012021",
+      "filed_fy": "2021",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Gorup Top Up"
+      ]
+    },
+    {
+      "uin": "SHAHLGP23146V012223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": []
+    },
+    {
+      "uin": "SHAHLGP24144V012324",
+      "filed_fy": "2324",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Group OPD Care"
+      ]
+    },
+    {
+      "uin": "SHAHLIA23061V012223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Extra Protect Add On Cover"
+      ]
+    },
+    {
+      "uin": "SHAHLIA23171V012223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Young Star Extra Protect Add On Cover V2"
+      ]
+    },
+    {
+      "uin": "SHAHLIA27050V022627",
+      "filed_fy": "2627",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Flexi"
+      ]
+    },
+    {
+      "uin": "SHAHLIP23079V062223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": []
+    },
+    {
+      "uin": "SHAHLIP23081V082223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Diabetes Safe Insurance"
+      ]
+    },
+    {
+      "uin": "SHAHLIP23132V022223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Women Care Insurance"
+      ]
+    },
+    {
+      "uin": "SHAHLIP23170V062223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "FHO Accident Care"
+      ]
+    },
+    {
+      "uin": "SHAHLIP23172V012223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Smart Health Pro"
+      ]
+    },
+    {
+      "uin": "SHAHLIP23182V012223",
+      "filed_fy": "2223",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Special Care Gold"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26041V082526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Senior Citizens Red Carpet"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26042V012526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Special Care Platinum"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26043V062526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Young Star Insurance"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26044V092526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Comprehensive Insurance"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26045V042526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Arogya Sanjeevani Insurance"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26046V092526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Family Health Optima Insurance Plan"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26047V092526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Medi Classic Insurance Individual"
+      ]
+    },
+    {
+      "uin": "SHAHLIP26048V032526",
+      "filed_fy": "2526",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Star Health Assure Insurance"
+      ]
+    },
+    {
+      "uin": "SHAHLIP27049V022627",
+      "filed_fy": "2627",
+      "insurer_key": "star_health",
+      "spec_names": [
+        "Super Star"
+      ]
+    },
+    {
+      "uin": "SHAPAGP24057V012324",
+      "filed_fy": "2324",
+      "insurer_key": "star_health",
+      "spec_names": []
+    },
+    {
+      "uin": "TATHLGP24169V012324",
+      "filed_fy": "2324",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    },
+    {
+      "uin": "TATHLIP23179V012223",
+      "filed_fy": "2223",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    },
+    {
+      "uin": "TATHLIP24113V012324",
+      "filed_fy": "2324",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    },
+    {
+      "uin": "TATHLIP24132V012324",
+      "filed_fy": "2324",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    },
+    {
+      "uin": "TATHLIP26052V052526",
+      "filed_fy": "2526",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    },
+    {
+      "uin": "TATHLIP26053V042526",
+      "filed_fy": "2526",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    },
+    {
+      "uin": "TATTIOP25045V022425",
+      "filed_fy": "2425",
+      "insurer_key": "tata_aig",
+      "spec_names": []
+    }
+  ],
+  "by_insurer": {
+    "health|acko_general": {
+      "uins": 14,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        -0.0,
+        0.2153
+      ],
+      "products": 12,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.2425
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.2425
+      ],
+      "insurer": "Acko General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 3,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.5615
+        ],
+        "products": 3,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.5615
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.5615
+        ]
+      }
+    },
+    "health|aditya_birla_health": {
+      "uins": 28,
+      "uins_held": 4,
+      "uins_held_wilson95": [
+        0.057,
+        0.3149
+      ],
+      "products": 22,
+      "products_held": 4,
+      "products_held_wilson95": [
+        0.0731,
+        0.3852
+      ],
+      "products_held_uin_or_name": 6,
+      "products_held_uin_or_name_wilson95": [
+        0.1315,
+        0.4815
+      ],
+      "insurer": "Aditya Birla Health Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 15,
+        "uins_held": 4,
+        "uins_held_wilson95": [
+          0.109,
+          0.5195
+        ],
+        "products": 10,
+        "products_held": 4,
+        "products_held_wilson95": [
+          0.1682,
+          0.6873
+        ],
+        "products_held_uin_or_name": 5,
+        "products_held_uin_or_name_wilson95": [
+          0.2366,
+          0.7634
+        ]
+      }
+    },
+    "health|bajaj_general": {
+      "uins": 108,
+      "uins_held": 3,
+      "uins_held_wilson95": [
+        0.0095,
+        0.0785
+      ],
+      "products": 80,
+      "products_held": 3,
+      "products_held_wilson95": [
+        0.0128,
+        0.1045
+      ],
+      "products_held_uin_or_name": 3,
+      "products_held_uin_or_name_wilson95": [
+        0.0128,
+        0.1045
+      ],
+      "insurer": "Bajaj Allianz General Insurance Co. Ltd",
+      "retail_individual": {
+        "uins": 64,
+        "uins_held": 2,
+        "uins_held_wilson95": [
+          0.0086,
+          0.107
+        ],
+        "products": 46,
+        "products_held": 2,
+        "products_held_wilson95": [
+          0.012,
+          0.1453
+        ],
+        "products_held_uin_or_name": 2,
+        "products_held_uin_or_name_wilson95": [
+          0.012,
+          0.1453
+        ]
+      }
+    },
+    "health|care_health": {
+      "uins": 49,
+      "uins_held": 8,
+      "uins_held_wilson95": [
+        0.0851,
+        0.2904
+      ],
+      "products": 34,
+      "products_held": 8,
+      "products_held_wilson95": [
+        0.1244,
+        0.4
+      ],
+      "products_held_uin_or_name": 18,
+      "products_held_uin_or_name_wilson95": [
+        0.3674,
+        0.6855
+      ],
+      "insurer": "Care Health Insurance Ltd.",
+      "retail_individual": {
+        "uins": 29,
+        "uins_held": 7,
+        "uins_held_wilson95": [
+          0.1222,
+          0.4211
+        ],
+        "products": 19,
+        "products_held": 7,
+        "products_held_wilson95": [
+          0.1915,
+          0.5896
+        ],
+        "products_held_uin_or_name": 13,
+        "products_held_uin_or_name_wilson95": [
+          0.4601,
+          0.8464
+        ]
+      }
+    },
+    "health|cholamandalam": {
+      "uins": 95,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0389
+      ],
+      "products": 67,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0542
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0542
+      ],
+      "insurer": "Cholamandalam MS General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 40,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0876
+        ],
+        "products": 28,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.1206
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.1206
+        ]
+      }
+    },
+    "health|generali_central": {
+      "uins": 79,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0464
+      ],
+      "products": 57,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0631
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0631
+      ],
+      "insurer": "Future Generali India Insurance Co",
+      "retail_individual": {
+        "uins": 36,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0964
+        ],
+        "products": 25,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1332
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1332
+        ]
+      }
+    },
+    "health|go_digit": {
+      "uins": 21,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.1546
+      ],
+      "products": 18,
+      "products_held": 0,
+      "products_held_wilson95": [
+        -0.0,
+        0.1759
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        -0.0,
+        0.1759
+      ],
+      "insurer": "Go Digit General Insurance Ltd.",
+      "retail_individual": {
+        "uins": 5,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.4345
+        ],
+        "products": 5,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.4345
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.4345
+        ]
+      }
+    },
+    "health|hdfc_ergo": {
+      "uins": 179,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.021
+      ],
+      "products": 129,
+      "products_held": 0,
+      "products_held_wilson95": [
+        -0.0,
+        0.0289
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        -0.0,
+        0.0289
+      ],
+      "insurer": "HDFC ERGO General Insurance Co.Ltd.",
+      "retail_individual": {
+        "uins": 94,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          -0.0,
+          0.0393
+        ],
+        "products": 62,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.0583
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.0583
+        ]
+      }
+    },
+    "health|icici_lombard": {
+      "uins": 132,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        -0.0,
+        0.0283
+      ],
+      "products": 86,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0428
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0428
+      ],
+      "insurer": "ICICI Lombard GI Co. Ltd.",
+      "retail_individual": {
+        "uins": 52,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0688
+        ],
+        "products": 39,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.0897
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.0897
+        ]
+      }
+    },
+    "health|iffco_tokio": {
+      "uins": 54,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0664
+      ],
+      "products": 41,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0857
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0857
+      ],
+      "insurer": "IFFCO TOKIO General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 36,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0964
+        ],
+        "products": 24,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.138
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.138
+        ]
+      }
+    },
+    "health|kotak_life": {
+      "uins": 1,
+      "uins_held": 1,
+      "uins_held_wilson95": [
+        0.2065,
+        1.0
+      ],
+      "products": 1,
+      "products_held": 1,
+      "products_held_wilson95": [
+        0.2065,
+        1.0
+      ],
+      "products_held_uin_or_name": 1,
+      "products_held_uin_or_name_wilson95": [
+        0.2065,
+        1.0
+      ],
+      "insurer": "Kotak Mahindra Life Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 0,
+        "uins_held": 0,
+        "uins_held_wilson95": null,
+        "products": 0,
+        "products_held": 0,
+        "products_held_wilson95": null,
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": null
+      }
+    },
+    "health|liberty": {
+      "uins": 41,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0857
+      ],
+      "products": 30,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.1135
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.1135
+      ],
+      "insurer": "Liberty General Insurance Ltd.",
+      "retail_individual": {
+        "uins": 17,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          -0.0,
+          0.1843
+        ],
+        "products": 12,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.2425
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.2425
+        ]
+      }
+    },
+    "health|magma": {
+      "uins": 20,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.1611
+      ],
+      "products": 16,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.1936
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.1936
+      ],
+      "insurer": "Magma HDI General Insurance Co. Ltd",
+      "retail_individual": {
+        "uins": 8,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.3244
+        ],
+        "products": 7,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.3543
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.3543
+        ]
+      }
+    },
+    "health|manipal_cigna": {
+      "uins": 35,
+      "uins_held": 1,
+      "uins_held_wilson95": [
+        0.0051,
+        0.1453
+      ],
+      "products": 29,
+      "products_held": 1,
+      "products_held_wilson95": [
+        0.0061,
+        0.1718
+      ],
+      "products_held_uin_or_name": 1,
+      "products_held_uin_or_name_wilson95": [
+        0.0061,
+        0.1718
+      ],
+      "insurer": "Manipal Cigna Health Insurance Company Limited",
+      "retail_individual": {
+        "uins": 20,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1611
+        ],
+        "products": 18,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.1759
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.1759
+        ]
+      }
+    },
+    "health|national": {
+      "uins": 54,
+      "uins_held": 1,
+      "uins_held_wilson95": [
+        0.0033,
+        0.0977
+      ],
+      "products": 45,
+      "products_held": 1,
+      "products_held_wilson95": [
+        0.0039,
+        0.1157
+      ],
+      "products_held_uin_or_name": 1,
+      "products_held_uin_or_name_wilson95": [
+        0.0039,
+        0.1157
+      ],
+      "insurer": "National Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 34,
+        "uins_held": 1,
+        "uins_held_wilson95": [
+          0.0052,
+          0.1492
+        ],
+        "products": 25,
+        "products_held": 1,
+        "products_held_wilson95": [
+          0.0071,
+          0.1954
+        ],
+        "products_held_uin_or_name": 1,
+        "products_held_uin_or_name_wilson95": [
+          0.0071,
+          0.1954
+        ]
+      }
+    },
+    "health|navi": {
+      "uins": 44,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0803
+      ],
+      "products": 35,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "insurer": "Navi General Insurance Ltd.",
+      "retail_individual": {
+        "uins": 21,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1546
+        ],
+        "products": 19,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1682
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1682
+        ]
+      }
+    },
+    "health|new_india": {
+      "uins": 73,
+      "uins_held": 1,
+      "uins_held_wilson95": [
+        0.0024,
+        0.0736
+      ],
+      "products": 54,
+      "products_held": 1,
+      "products_held_wilson95": [
+        0.0033,
+        0.0977
+      ],
+      "products_held_uin_or_name": 1,
+      "products_held_uin_or_name_wilson95": [
+        0.0033,
+        0.0977
+      ],
+      "insurer": "The New India Assurance Company Limited",
+      "retail_individual": {
+        "uins": 44,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0803
+        ],
+        "products": 28,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.1206
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.1206
+        ]
+      }
+    },
+    "health|niva_bupa": {
+      "uins": 54,
+      "uins_held": 13,
+      "uins_held_wilson95": [
+        0.1464,
+        0.3695
+      ],
+      "products": 43,
+      "products_held": 10,
+      "products_held_wilson95": [
+        0.1315,
+        0.3774
+      ],
+      "products_held_uin_or_name": 12,
+      "products_held_uin_or_name_wilson95": [
+        0.1675,
+        0.4269
+      ],
+      "insurer": "Niva Bupa Health Insurance co ltd",
+      "retail_individual": {
+        "uins": 34,
+        "uins_held": 11,
+        "uins_held_wilson95": [
+          0.1913,
+          0.4916
+        ],
+        "products": 24,
+        "products_held": 8,
+        "products_held_wilson95": [
+          0.1797,
+          0.5329
+        ],
+        "products_held_uin_or_name": 10,
+        "products_held_uin_or_name_wilson95": [
+          0.2447,
+          0.6117
+        ]
+      }
+    },
+    "health|oriental": {
+      "uins": 58,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        -0.0,
+        0.0621
+      ],
+      "products": 48,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0741
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0741
+      ],
+      "insurer": "The Oriental Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 38,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0918
+        ],
+        "products": 32,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1072
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1072
+        ]
+      }
+    },
+    "health|raheja_qbe": {
+      "uins": 16,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.1936
+      ],
+      "products": 12,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.2425
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.2425
+      ],
+      "insurer": "Raheja QBE General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 7,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          -0.0,
+          0.3543
+        ],
+        "products": 5,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.4345
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.4345
+        ]
+      }
+    },
+    "health|reliance_general": {
+      "uins": 40,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0876
+      ],
+      "products": 35,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "insurer": "Reliance General Insurance Co. Ltd",
+      "retail_individual": {
+        "uins": 25,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1332
+        ],
+        "products": 21,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1546
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1546
+        ]
+      }
+    },
+    "health|royal_sundaram": {
+      "uins": 98,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0377
+      ],
+      "products": 82,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0448
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0448
+      ],
+      "insurer": "Royal Sundaram Alliance Insurance Company Limited",
+      "retail_individual": {
+        "uins": 65,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0558
+        ],
+        "products": 55,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.0653
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.0653
+        ]
+      }
+    },
+    "health|sbi_general": {
+      "uins": 44,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0803
+      ],
+      "products": 35,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "insurer": "SBI General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 23,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1431
+        ],
+        "products": 15,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.2039
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.2039
+        ]
+      }
+    },
+    "health|shriram_general": {
+      "uins": 26,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.1287
+      ],
+      "products": 20,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.1611
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.1611
+      ],
+      "insurer": "Shriram General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 7,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          -0.0,
+          0.3543
+        ],
+        "products": 7,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.3543
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.3543
+        ]
+      }
+    },
+    "health|star_health": {
+      "uins": 162,
+      "uins_held": 32,
+      "uins_held_wilson95": [
+        0.1435,
+        0.2655
+      ],
+      "products": 97,
+      "products_held": 31,
+      "products_held_wilson95": [
+        0.2352,
+        0.4177
+      ],
+      "products_held_uin_or_name": 41,
+      "products_held_uin_or_name_wilson95": [
+        0.3292,
+        0.5221
+      ],
+      "insurer": "Star Health and Allied Insurance Company Limited",
+      "retail_individual": {
+        "uins": 111,
+        "uins_held": 12,
+        "uins_held_wilson95": [
+          0.0629,
+          0.1795
+        ],
+        "products": 61,
+        "products_held": 12,
+        "products_held_wilson95": [
+          0.1163,
+          0.3131
+        ],
+        "products_held_uin_or_name": 22,
+        "products_held_uin_or_name_wilson95": [
+          0.2517,
+          0.4861
+        ]
+      }
+    },
+    "health|tata_aig": {
+      "uins": 108,
+      "uins_held": 4,
+      "uins_held_wilson95": [
+        0.0145,
+        0.0914
+      ],
+      "products": 70,
+      "products_held": 4,
+      "products_held_wilson95": [
+        0.0224,
+        0.1379
+      ],
+      "products_held_uin_or_name": 4,
+      "products_held_uin_or_name_wilson95": [
+        0.0224,
+        0.1379
+      ],
+      "insurer": "Tata AIG General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 44,
+        "uins_held": 4,
+        "uins_held_wilson95": [
+          0.0359,
+          0.2116
+        ],
+        "products": 29,
+        "products_held": 4,
+        "products_held_wilson95": [
+          0.055,
+          0.3056
+        ],
+        "products_held_uin_or_name": 4,
+        "products_held_uin_or_name_wilson95": [
+          0.055,
+          0.3056
+        ]
+      }
+    },
+    "health|united_india": {
+      "uins": 74,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0493
+      ],
+      "products": 62,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0583
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0583
+      ],
+      "insurer": "United India Insurance Company Ltd",
+      "retail_individual": {
+        "uins": 37,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0941
+        ],
+        "products": 30,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1135
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1135
+        ]
+      }
+    },
+    "health|universal_sompo": {
+      "uins": 54,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0664
+      ],
+      "products": 42,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0838
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0838
+      ],
+      "insurer": "Universal Sompo General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 36,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0964
+        ],
+        "products": 28,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.1206
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.1206
+        ]
+      }
+    },
+    "health|zuno": {
+      "uins": 24,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.138
+      ],
+      "products": 18,
+      "products_held": 0,
+      "products_held_wilson95": [
+        -0.0,
+        0.1759
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        -0.0,
+        0.1759
+      ],
+      "insurer": "Edelweiss General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 8,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.3244
+        ],
+        "products": 7,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.3543
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.3543
+        ]
+      }
+    },
+    "health|zurich_kotak": {
+      "uins": 35,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0989
+      ],
+      "products": 22,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.1487
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.1487
+      ],
+      "insurer": "Kotak Mahindra General Insurance Co. Ltd.",
+      "retail_individual": {
+        "uins": 11,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.2588
+        ],
+        "products": 7,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.3543
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.3543
+        ]
+      }
+    },
+    "life|101": {
+      "uins": 633,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        -0.0,
+        0.006
+      ],
+      "products": 215,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0176
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0176
+      ],
+      "insurer": "HDFC Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 68,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          -0.0,
+          0.0535
+        ],
+        "products": 66,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.055
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.055
+        ]
+      }
+    },
+    "life|104": {
+      "uins": 416,
+      "uins_held": 119,
+      "uins_held_wilson95": [
+        0.2447,
+        0.3313
+      ],
+      "products": 161,
+      "products_held": 57,
+      "products_held_wilson95": [
+        0.2844,
+        0.4305
+      ],
+      "products_held_uin_or_name": 57,
+      "products_held_uin_or_name_wilson95": [
+        0.2844,
+        0.4305
+      ],
+      "insurer": "Axis Max Life Insurance Limited",
+      "individual_active": {
+        "uins": 34,
+        "uins_held": 13,
+        "uins_held_wilson95": [
+          0.239,
+          0.5496
+        ],
+        "products": 34,
+        "products_held": 13,
+        "products_held_wilson95": [
+          0.239,
+          0.5496
+        ],
+        "products_held_uin_or_name": 13,
+        "products_held_uin_or_name_wilson95": [
+          0.239,
+          0.5496
+        ]
+      }
+    },
+    "life|105": {
+      "uins": 499,
+      "uins_held": 55,
+      "uins_held_wilson95": [
+        0.0857,
+        0.1407
+      ],
+      "products": 232,
+      "products_held": 52,
+      "products_held_wilson95": [
+        0.1752,
+        0.282
+      ],
+      "products_held_uin_or_name": 52,
+      "products_held_uin_or_name_wilson95": [
+        0.1752,
+        0.282
+      ],
+      "insurer": "ICICI Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 48,
+        "uins_held": 10,
+        "uins_held_wilson95": [
+          0.1173,
+          0.3426
+        ],
+        "products": 46,
+        "products_held": 10,
+        "products_held_wilson95": [
+          0.1226,
+          0.3557
+        ],
+        "products_held_uin_or_name": 10,
+        "products_held_uin_or_name_wilson95": [
+          0.1226,
+          0.3557
+        ]
+      }
+    },
+    "life|107": {
+      "uins": 397,
+      "uins_held": 93,
+      "uins_held_wilson95": [
+        0.1953,
+        0.2783
+      ],
+      "products": 168,
+      "products_held": 56,
+      "products_held_wilson95": [
+        0.2665,
+        0.4076
+      ],
+      "products_held_uin_or_name": 56,
+      "products_held_uin_or_name_wilson95": [
+        0.2665,
+        0.4076
+      ],
+      "insurer": "Kotak Mahindra Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 58,
+        "uins_held": 30,
+        "uins_held_wilson95": [
+          0.3916,
+          0.6407
+        ],
+        "products": 58,
+        "products_held": 30,
+        "products_held_wilson95": [
+          0.3916,
+          0.6407
+        ],
+        "products_held_uin_or_name": 30,
+        "products_held_uin_or_name_wilson95": [
+          0.3916,
+          0.6407
+        ]
+      }
+    },
+    "life|109": {
+      "uins": 452,
+      "uins_held": 67,
+      "uins_held_wilson95": [
+        0.1184,
+        0.1839
+      ],
+      "products": 180,
+      "products_held": 57,
+      "products_held_wilson95": [
+        0.2531,
+        0.3878
+      ],
+      "products_held_uin_or_name": 57,
+      "products_held_uin_or_name_wilson95": [
+        0.2531,
+        0.3878
+      ],
+      "insurer": "Aditya Birla SunLife Insurance Company Limited",
+      "individual_active": {
+        "uins": 65,
+        "uins_held": 27,
+        "uins_held_wilson95": [
+          0.3036,
+          0.5366
+        ],
+        "products": 65,
+        "products_held": 27,
+        "products_held_wilson95": [
+          0.3036,
+          0.5366
+        ],
+        "products_held_uin_or_name": 27,
+        "products_held_uin_or_name_wilson95": [
+          0.3036,
+          0.5366
+        ]
+      }
+    },
+    "life|110": {
+      "uins": 477,
+      "uins_held": 54,
+      "uins_held_wilson95": [
+        0.0878,
+        0.1448
+      ],
+      "products": 216,
+      "products_held": 42,
+      "products_held_wilson95": [
+        0.1472,
+        0.2524
+      ],
+      "products_held_uin_or_name": 42,
+      "products_held_uin_or_name_wilson95": [
+        0.1472,
+        0.2524
+      ],
+      "insurer": "TATA AIA Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 49,
+        "uins_held": 17,
+        "uins_held_wilson95": [
+          0.2292,
+          0.4869
+        ],
+        "products": 48,
+        "products_held": 17,
+        "products_held_wilson95": [
+          0.2343,
+          0.4956
+        ],
+        "products_held_uin_or_name": 17,
+        "products_held_uin_or_name_wilson95": [
+          0.2343,
+          0.4956
+        ]
+      }
+    },
+    "life|111": {
+      "uins": 350,
+      "uins_held": 49,
+      "uins_held_wilson95": [
+        0.1075,
+        0.1803
+      ],
+      "products": 171,
+      "products_held": 37,
+      "products_held_wilson95": [
+        0.1613,
+        0.284
+      ],
+      "products_held_uin_or_name": 37,
+      "products_held_uin_or_name_wilson95": [
+        0.1613,
+        0.284
+      ],
+      "insurer": "SBI Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 34,
+        "uins_held": 2,
+        "uins_held_wilson95": [
+          0.0163,
+          0.1909
+        ],
+        "products": 34,
+        "products_held": 2,
+        "products_held_wilson95": [
+          0.0163,
+          0.1909
+        ],
+        "products_held_uin_or_name": 2,
+        "products_held_uin_or_name_wilson95": [
+          0.0163,
+          0.1909
+        ]
+      }
+    },
+    "life|114": {
+      "uins": 165,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0228
+      ],
+      "products": 119,
+      "products_held": 0,
+      "products_held_wilson95": [
+        -0.0,
+        0.0313
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        -0.0,
+        0.0313
+      ],
+      "insurer": "Exide Life Insurance Co. Ltd.",
+      "individual_active": {
+        "uins": 30,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1135
+        ],
+        "products": 30,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1135
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1135
+        ]
+      }
+    },
+    "life|116": {
+      "uins": 492,
+      "uins_held": 68,
+      "uins_held_wilson95": [
+        0.1105,
+        0.1715
+      ],
+      "products": 250,
+      "products_held": 52,
+      "products_held_wilson95": [
+        0.1623,
+        0.2625
+      ],
+      "products_held_uin_or_name": 52,
+      "products_held_uin_or_name_wilson95": [
+        0.1623,
+        0.2625
+      ],
+      "insurer": "Bajaj Life Insurance Limited",
+      "individual_active": {
+        "uins": 58,
+        "uins_held": 16,
+        "uins_held_wilson95": [
+          0.1775,
+          0.402
+        ],
+        "products": 57,
+        "products_held": 16,
+        "products_held_wilson95": [
+          0.1808,
+          0.4083
+        ],
+        "products_held_uin_or_name": 16,
+        "products_held_uin_or_name_wilson95": [
+          0.1808,
+          0.4083
+        ]
+      }
+    },
+    "life|117": {
+      "uins": 318,
+      "uins_held": 37,
+      "uins_held_wilson95": [
+        0.0856,
+        0.1563
+      ],
+      "products": 155,
+      "products_held": 24,
+      "products_held_wilson95": [
+        0.1063,
+        0.2201
+      ],
+      "products_held_uin_or_name": 24,
+      "products_held_uin_or_name_wilson95": [
+        0.1063,
+        0.2201
+      ],
+      "insurer": "PNB MetLife India Insurance Company Limited",
+      "individual_active": {
+        "uins": 39,
+        "uins_held": 7,
+        "uins_held_wilson95": [
+          0.0898,
+          0.3267
+        ],
+        "products": 37,
+        "products_held": 7,
+        "products_held_wilson95": [
+          0.0948,
+          0.342
+        ],
+        "products_held_uin_or_name": 7,
+        "products_held_uin_or_name_wilson95": [
+          0.0948,
+          0.342
+        ]
+      }
+    },
+    "life|121": {
+      "uins": 260,
+      "uins_held": 142,
+      "uins_held_wilson95": [
+        0.4854,
+        0.6056
+      ],
+      "products": 173,
+      "products_held": 84,
+      "products_held_wilson95": [
+        0.4122,
+        0.5595
+      ],
+      "products_held_uin_or_name": 84,
+      "products_held_uin_or_name_wilson95": [
+        0.4122,
+        0.5595
+      ],
+      "insurer": "IndusInd Nippon Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 44,
+        "uins_held": 41,
+        "uins_held_wilson95": [
+          0.8177,
+          0.9765
+        ],
+        "products": 43,
+        "products_held": 41,
+        "products_held_wilson95": [
+          0.8454,
+          0.9872
+        ],
+        "products_held_uin_or_name": 41,
+        "products_held_uin_or_name_wilson95": [
+          0.8454,
+          0.9872
+        ]
+      }
+    },
+    "life|122": {
+      "uins": 270,
+      "uins_held": 72,
+      "uins_held_wilson95": [
+        0.2175,
+        0.3224
+      ],
+      "products": 173,
+      "products_held": 54,
+      "products_held_wilson95": [
+        0.2478,
+        0.3846
+      ],
+      "products_held_uin_or_name": 54,
+      "products_held_uin_or_name_wilson95": [
+        0.2478,
+        0.3846
+      ],
+      "insurer": "Aviva Life Insurance Company India Limited",
+      "individual_active": {
+        "uins": 29,
+        "uins_held": 23,
+        "uins_held_wilson95": [
+          0.6161,
+          0.9015
+        ],
+        "products": 29,
+        "products_held": 23,
+        "products_held_wilson95": [
+          0.6161,
+          0.9015
+        ],
+        "products_held_uin_or_name": 23,
+        "products_held_uin_or_name_wilson95": [
+          0.6161,
+          0.9015
+        ]
+      }
+    },
+    "life|127": {
+      "uins": 47,
+      "uins_held": 4,
+      "uins_held_wilson95": [
+        0.0336,
+        0.1993
+      ],
+      "products": 40,
+      "products_held": 4,
+      "products_held_wilson95": [
+        0.0396,
+        0.2305
+      ],
+      "products_held_uin_or_name": 4,
+      "products_held_uin_or_name_wilson95": [
+        0.0396,
+        0.2305
+      ],
+      "insurer": "Sahara India Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 12,
+        "uins_held": 3,
+        "uins_held_wilson95": [
+          0.0889,
+          0.5323
+        ],
+        "products": 12,
+        "products_held": 3,
+        "products_held_wilson95": [
+          0.0889,
+          0.5323
+        ],
+        "products_held_uin_or_name": 3,
+        "products_held_uin_or_name_wilson95": [
+          0.0889,
+          0.5323
+        ]
+      }
+    },
+    "life|128": {
+      "uins": 191,
+      "uins_held": 35,
+      "uins_held_wilson95": [
+        0.1348,
+        0.2442
+      ],
+      "products": 109,
+      "products_held": 28,
+      "products_held_wilson95": [
+        0.1841,
+        0.3462
+      ],
+      "products_held_uin_or_name": 28,
+      "products_held_uin_or_name_wilson95": [
+        0.1841,
+        0.3462
+      ],
+      "insurer": "Shriram Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 33,
+        "uins_held": 7,
+        "uins_held_wilson95": [
+          0.1068,
+          0.3775
+        ],
+        "products": 33,
+        "products_held": 7,
+        "products_held_wilson95": [
+          0.1068,
+          0.3775
+        ],
+        "products_held_uin_or_name": 7,
+        "products_held_uin_or_name_wilson95": [
+          0.1068,
+          0.3775
+        ]
+      }
+    },
+    "life|130": {
+      "uins": 243,
+      "uins_held": 71,
+      "uins_held_wilson95": [
+        0.2386,
+        0.3522
+      ],
+      "products": 122,
+      "products_held": 50,
+      "products_held_wilson95": [
+        0.3266,
+        0.4986
+      ],
+      "products_held_uin_or_name": 50,
+      "products_held_uin_or_name_wilson95": [
+        0.3266,
+        0.4986
+      ],
+      "insurer": "Bharti Life Ins Co Ltd",
+      "individual_active": {
+        "uins": 43,
+        "uins_held": 28,
+        "uins_held_wilson95": [
+          0.5017,
+          0.7758
+        ],
+        "products": 43,
+        "products_held": 28,
+        "products_held_wilson95": [
+          0.5017,
+          0.7758
+        ],
+        "products_held_uin_or_name": 28,
+        "products_held_uin_or_name_wilson95": [
+          0.5017,
+          0.7758
+        ]
+      }
+    },
+    "life|133": {
+      "uins": 218,
+      "uins_held": 96,
+      "uins_held_wilson95": [
+        0.3761,
+        0.5067
+      ],
+      "products": 116,
+      "products_held": 46,
+      "products_held_wilson95": [
+        0.3122,
+        0.4875
+      ],
+      "products_held_uin_or_name": 46,
+      "products_held_uin_or_name_wilson95": [
+        0.3122,
+        0.4875
+      ],
+      "insurer": "Generali Central Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 18,
+        "uins_held": 1,
+        "uins_held_wilson95": [
+          0.0099,
+          0.2576
+        ],
+        "products": 18,
+        "products_held": 1,
+        "products_held_wilson95": [
+          0.0099,
+          0.2576
+        ],
+        "products_held_uin_or_name": 1,
+        "products_held_uin_or_name_wilson95": [
+          0.0099,
+          0.2576
+        ]
+      }
+    },
+    "life|135": {
+      "uins": 170,
+      "uins_held": 3,
+      "uins_held_wilson95": [
+        0.006,
+        0.0506
+      ],
+      "products": 102,
+      "products_held": 3,
+      "products_held_wilson95": [
+        0.0101,
+        0.0829
+      ],
+      "products_held_uin_or_name": 3,
+      "products_held_uin_or_name_wilson95": [
+        0.0101,
+        0.0829
+      ],
+      "insurer": "Ageas Federal Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 31,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1103
+        ],
+        "products": 30,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1135
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1135
+        ]
+      }
+    },
+    "life|136": {
+      "uins": 218,
+      "uins_held": 149,
+      "uins_held_wilson95": [
+        0.619,
+        0.7416
+      ],
+      "products": 88,
+      "products_held": 78,
+      "products_held_wilson95": [
+        0.8033,
+        0.9371
+      ],
+      "products_held_uin_or_name": 78,
+      "products_held_uin_or_name_wilson95": [
+        0.8033,
+        0.9371
+      ],
+      "insurer": "Canara HSBC Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 26,
+        "uins_held": 10,
+        "uins_held_wilson95": [
+          0.2243,
+          0.5747
+        ],
+        "products": 26,
+        "products_held": 10,
+        "products_held_wilson95": [
+          0.2243,
+          0.5747
+        ],
+        "products_held_uin_or_name": 10,
+        "products_held_uin_or_name_wilson95": [
+          0.2243,
+          0.5747
+        ]
+      }
+    },
+    "life|138": {
+      "uins": 163,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.023
+      ],
+      "products": 105,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0353
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0353
+      ],
+      "insurer": "Bandhan Life Insurance Limited",
+      "individual_active": {
+        "uins": 23,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.1431
+        ],
+        "products": 23,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.1431
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.1431
+        ]
+      }
+    },
+    "life|140": {
+      "uins": 179,
+      "uins_held": 142,
+      "uins_held_wilson95": [
+        0.7281,
+        0.8462
+      ],
+      "products": 100,
+      "products_held": 87,
+      "products_held_wilson95": [
+        0.7902,
+        0.9224
+      ],
+      "products_held_uin_or_name": 87,
+      "products_held_uin_or_name_wilson95": [
+        0.7902,
+        0.9224
+      ],
+      "insurer": "Pramerica Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 41,
+        "uins_held": 19,
+        "uins_held_wilson95": [
+          0.3206,
+          0.6125
+        ],
+        "products": 38,
+        "products_held": 17,
+        "products_held_wilson95": [
+          0.3015,
+          0.6029
+        ],
+        "products_held_uin_or_name": 17,
+        "products_held_uin_or_name_wilson95": [
+          0.3015,
+          0.6029
+        ]
+      }
+    },
+    "life|142": {
+      "uins": 175,
+      "uins_held": 30,
+      "uins_held_wilson95": [
+        0.1228,
+        0.2342
+      ],
+      "products": 101,
+      "products_held": 25,
+      "products_held_wilson95": [
+        0.1736,
+        0.3399
+      ],
+      "products_held_uin_or_name": 25,
+      "products_held_uin_or_name_wilson95": [
+        0.1736,
+        0.3399
+      ],
+      "insurer": "Star Union Dai-Ichi Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 43,
+        "uins_held": 4,
+        "uins_held_wilson95": [
+          0.0368,
+          0.216
+        ],
+        "products": 42,
+        "products_held": 4,
+        "products_held_wilson95": [
+          0.0377,
+          0.2207
+        ],
+        "products_held_uin_or_name": 4,
+        "products_held_uin_or_name_wilson95": [
+          0.0377,
+          0.2207
+        ]
+      }
+    },
+    "life|143": {
+      "uins": 184,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.0205
+      ],
+      "products": 84,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0437
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0437
+      ],
+      "insurer": "IndiaFirst Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 37,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0941
+        ],
+        "products": 37,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.0941
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.0941
+        ]
+      }
+    },
+    "life|147": {
+      "uins": 211,
+      "uins_held": 10,
+      "uins_held_wilson95": [
+        0.0259,
+        0.085
+      ],
+      "products": 98,
+      "products_held": 10,
+      "products_held_wilson95": [
+        0.0564,
+        0.1777
+      ],
+      "products_held_uin_or_name": 10,
+      "products_held_uin_or_name_wilson95": [
+        0.0564,
+        0.1777
+      ],
+      "insurer": "Edelweiss Life Insurance Company Limited",
+      "individual_active": {
+        "uins": 36,
+        "uins_held": 9,
+        "uins_held_wilson95": [
+          0.1375,
+          0.4107
+        ],
+        "products": 35,
+        "products_held": 9,
+        "products_held_wilson95": [
+          0.1416,
+          0.4207
+        ],
+        "products_held_uin_or_name": 9,
+        "products_held_uin_or_name_wilson95": [
+          0.1416,
+          0.4207
+        ]
+      }
+    },
+    "life|163": {
+      "uins": 21,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.1546
+      ],
+      "products": 16,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.1936
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.1936
+      ],
+      "insurer": "CreditAccess Life Insurance Limited",
+      "individual_active": {
+        "uins": 14,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          -0.0,
+          0.2153
+        ],
+        "products": 14,
+        "products_held": 0,
+        "products_held_wilson95": [
+          -0.0,
+          0.2153
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          -0.0,
+          0.2153
+        ]
+      }
+    },
+    "life|164": {
+      "uins": 12,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.2425
+      ],
+      "products": 10,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.2775
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.2775
+      ],
+      "insurer": "Acko Life Insurance Limited",
+      "individual_active": {
+        "uins": 5,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.4345
+        ],
+        "products": 5,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.4345
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.4345
+        ]
+      }
+    },
+    "life|165": {
+      "uins": 12,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        0.0,
+        0.2425
+      ],
+      "products": 9,
+      "products_held": 0,
+      "products_held_wilson95": [
+        -0.0,
+        0.2991
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        -0.0,
+        0.2991
+      ],
+      "insurer": "Go Digit Life Insurance Limited.",
+      "individual_active": {
+        "uins": 8,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.3244
+        ],
+        "products": 8,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.3244
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.3244
+        ]
+      }
+    },
+    "life|512": {
+      "uins": 423,
+      "uins_held": 0,
+      "uins_held_wilson95": [
+        -0.0,
+        0.009
+      ],
+      "products": 304,
+      "products_held": 0,
+      "products_held_wilson95": [
+        0.0,
+        0.0125
+      ],
+      "products_held_uin_or_name": 0,
+      "products_held_uin_or_name_wilson95": [
+        0.0,
+        0.0125
+      ],
+      "insurer": "Life Insurance Corporation of India",
+      "individual_active": {
+        "uins": 62,
+        "uins_held": 0,
+        "uins_held_wilson95": [
+          0.0,
+          0.0583
+        ],
+        "products": 60,
+        "products_held": 0,
+        "products_held_wilson95": [
+          0.0,
+          0.0602
+        ],
+        "products_held_uin_or_name": 0,
+        "products_held_uin_or_name_wilson95": [
+          0.0,
+          0.0602
+        ]
+      }
+    }
+  },
+  "note": "Coverage is a count over the whole census, not a sample: the Wilson intervals are given as asked and treat products as exchangeable; they are indicative only.",
+  "_provenance": {
+    "script": "scripts\\build_census.py",
+    "argv": [],
+    "git": {
+      "commit": "7a9e5a7a1787",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-15T21:29:56+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\manual\\irdai\\lists\\irdai_health_products.csv": {
+        "exists": true,
+        "bytes": 778061,
+        "sha256": "69a12489dd9bd2ab"
+      },
+      "data\\census\\held_uins.csv": {
+        "exists": true,
+        "bytes": 480536,
+        "sha256": "b37009a1e9f8f856"
+      }
+    }
+  }
+}
