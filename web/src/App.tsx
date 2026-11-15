@@ -7,6 +7,7 @@ import { ScorecardScreen } from "./features/scorecard/ScorecardScreen";
 import { PreauthScreen } from "./features/preauth/PreauthScreen";
 import { MyPolicyScreen } from "./features/mypolicy/MyPolicyScreen";
 import { ClaimScreen } from "./features/claim/ClaimScreen";
+import { AppealScreen } from "./features/appeal/AppealScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
@@ -18,6 +19,7 @@ import { getHealth, type Health } from "./lib/api";
 const SCREENS = [
   { id: "mypolicy", label: "My policy", render: () => <MyPolicyScreen /> },
   { id: "myclaim", label: "My claim", render: () => <ClaimScreen /> },
+  { id: "appeal", label: "Appeal", render: () => <AppealScreen /> },
   { id: "estimate", label: "Before admission", render: () => <EstimateScreen /> },
   { id: "preauth", label: "Pre-authorisation pack", render: () => <PreauthScreen /> },
   { id: "policies", label: "Policy scores", render: () => <PoliciesScreen /> },
@@ -36,6 +38,16 @@ export function App() {
     const h = window.location.hash.replace("#", "");
     return SCREENS.some((s) => s.id === h) ? h : "claim";
   });
+
+  // "My claim" hands off to "Appeal" by setting the hash.
+  useEffect(() => {
+    const go = () => {
+      const h = window.location.hash.replace("#", "");
+      if (SCREENS.some((s) => s.id === h)) setScreen(h);
+    };
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
 
   useEffect(() => {
     getHealth().then(setHealth).catch((e) => setFailed(String(e)));

@@ -316,10 +316,10 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
         itemised = sum((d.amount for d in disputed_tuple), Decimal(0))
         if itemised != disputed:
             notes.append(
-                f"The itemised deductions in dispute add up to {itemised}; "
-                f"the shortfall is {disputed}. The difference of "
-                f"{abs(disputed - itemised)} is not explained by an itemised "
-                f"deduction.")
+                f"The itemised deductions in dispute add up to Rs "
+                f"{itemised:,.2f}; the shortfall is Rs {disputed:,.2f}. The "
+                f"difference of Rs {abs(disputed - itemised):,.2f} is not "
+                f"explained by an itemised deduction.")
     if disputed <= 0:
         notes.append(
             f"The insurer paid {paid}, which is not less than the "

@@ -20,6 +20,7 @@
  */
 import { useState } from "react";
 import { inr } from "../../lib/api";
+import { setClaimRequest } from "../../lib/handoff";
 import { searchLibrary, type LibraryHit } from "../mypolicy/api";
 import {
   auditClaim,
@@ -416,6 +417,10 @@ export function ClaimScreen() {
                       <b>{audit.disputed_items.length} deduction(s) are not supported by your policy as parsed.</b>
                       <p>These go to the appeal letter as the disputed items:
                         {" "}{audit.disputed_items.map((d) => `${d.label} (${inr(d.amount)})`).join("; ")}.</p>
+                      <button className="scn" onClick={() => {
+                        const req = request();
+                        if (req) { setClaimRequest(req); window.location.hash = "appeal"; }
+                      }}>Write the appeal letter</button>
                     </div>
                   )}
                 </div>

@@ -184,7 +184,9 @@ def _trace(claim, adj) -> dict:
     """The parts of an `/api/adjudicate` trace the fact sheet reads, built
     from an adjudication the claim understander has already run."""
     return {
-        "claim_id": adj.claim_id,
+        # The claim path's internal id is "bill"; the insurer's claim number
+        # is not read from the settlement letter, so the letter leaves a blank.
+        "claim_id": "[claim number]",
         "gross": float(adj.gross_amount),
         "admissible": float(adj.admissible_amount),
         "payable": float(adj.payable_amount),

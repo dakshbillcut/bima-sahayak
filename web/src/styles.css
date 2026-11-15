@@ -262,3 +262,15 @@ td .chip { margin-left: 8px; }
 .defaults { font-style: normal; font-size: 10px; color: var(--ink-3); }
 .findings { white-space: normal; }
 .findings .chip { margin: 1px 3px 1px 0; }
+
+/* A5 appeal screen: letter, facts, eligibility side by side on wide screens. */
+.appeal-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 1100px) { .appeal-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+.field-grid .field { display: flex; flex-direction: column; gap: 4px; }
+textarea.letter { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.45; padding: 10px; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--surface); color: var(--ink); resize: vertical; margin-top: 10px; }
+.appeal-grid { margin-top: 20px; }
+.appeal-grid .clause { overflow-wrap: anywhere; }
+.appeal-grid .wfhead { grid-template-columns: minmax(0, 1fr) auto auto; }
