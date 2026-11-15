@@ -982,6 +982,66 @@ people kit: `scripts/publish_award_corpus_hf.py` (dry run works).
 `NEEDS-A`: in `TASKS.md` (Excl02 switch and the demo example; fixtures
 changed; ledger setting).
 
+#### Report 5, continued (16 Nov, later)
+
+**KIT READY: retrieval relevance, short (C8 short; 20 queries from all 19
+books, 442 pairs, about 4.3 h a person) at `tools/b8_relevance_short/index.html`.**
+The full kit stays as the optional long version. The short kit supports
+nDCG@10 per retriever and the hybrid − BM25 difference on human grades; it
+cannot give narrow intervals, per-book results or a meaningful Recall@50.
+
+**Answers updated.**
+
+* **Q5, B7.** The 0.50 audit precision in the interim report was the
+  benchmark's answer key, not the audit: the v1 letters were priced with the
+  generator's own non-payable flags, which disagree with IRDAI's list (for
+  example "Oxygen mask adult"), in 92 of 200 cases. Letters v2 re-price every
+  letter through the audit's own conversion (`reports/B7_design.md`,
+  amendment). On v2 the audit with perfect reading scores precision **1.00**
+  [0.92, 1.00] and recall 0.65; every miss is a "consumables excluded"
+  deduction it marks unclear because the insurer named no items. A control arm
+  (true lines, heads from the shared classifier) puts the payout exact on
+  194/200, so heading costs about 3 points. **Readers so far:** Haiku 5.5
+  reading the image: payout exact 462/600 (clean 162, scanned 163, poor
+  137 of 200), wrongful-deduction precision 0.81, recall 0.62, $0.0004 a
+  bill, 2.5 s a bill in batch. The rule reader after OCR, Gemini Flash-Lite on
+  images, and both OCR-then-LLM arms are still running; the recommendation
+  to Track A waits for them.
+* **Q6, B8 item 4.** Pre-registration `5ba4240`; result `e11fae1`: published −
+  rewritten accuracy +0.007 (Haiku 5.5), +0.015 (Haiku 4.5), +0.015 (Gemini
+  Flash-Lite), all intervals include zero, none significant after BH; power
+  was lower than planned (2–10% discordant pairs). $0.81 of $4.
+  `reports/B8_counterfactual.md`.
+* **Q4, crawl.** HDFC Life and ICICI Lombard answer even `robots.txt` with a
+  firewall page (HTTP 403), so nothing was fetched from them (recorded as
+  blocked, `results/b4_crawl.json`). LIC (robots: everything allowed) and HDFC
+  ERGO (robots allows crawlers) are being collected politely now; first LIC
+  policy documents are arriving, named with their UINs.
+
+**Also done.**
+
+| Item | Commit | Evidence |
+|---|---|---|
+| B5 advisor data: NSS 75th round Tables A10 and A16 (admissions per 1,000 by age; cost per admission by ailment, public/private, 2017-18 rupees), cross-checked against the report's own statements; `bima.advisor_data` loader for A1 | `202712b` | `results/nss75_extract.json`, `NEEDS-A` |
+| Premium-table survey: none of 3,392 held PDFs prints one | `202712b` | `scripts/survey_premium_tables.py` |
+| Kit plumbing: every importer writes kappa, agreed labels, Wilson intervals and the paper row it replaces; fake exports refused for `results/`; tests on fake exports for all five kits | `4b320c9` | `tests/test_kit_importers.py` |
+| Regulations check: 18/18 standard exclusion codes and kinds; 145 of 146 Annexure-A items; "Ambulance" missing (`NEEDS-A`) | `139555c` | `reports/B4_regulations_check.md` |
+| `LifeSpec` schema and parser, with tests; run over all held life documents in progress | `e02e3b0` | `results/life_specs_summary.json` when done |
+| Polite crawler (robots first, honest agent, 2 s, every URL logged, stops on blocks) | `e02e3b0`, `60d9e8f` | `data/census/crawl_log.csv` |
+| PAPER_FACTS §20, HEADLINE_NUMBERS N-B8-4, LIMITATIONS | `54829d9`, `e11fae1` | — |
+
+**Mistake to report.** At about 05:00 I pushed `b816925` to `main` while one
+test was failing, because my command joined the push to the test run with `;`
+instead of `&&`. The failing test is the rendered-page smoke test, and it fails
+because this machine's headless Chrome no longer exits after printing a page
+(reproduced on Track A's own head, `b754157`, and on `about:blank`). No code
+of ours caused it, and every other test passed (1,479), but the push broke my
+own rule. Since then every push is joined with `&&`. `NEEDS-A` asks Track A
+to make that test kill Chrome after the page prints.
+
+**Spend now:** `B7_readers` $0.35 of $6 (running), `B8_counterfactual` $0.81
+of $4 (done), `B3_ladder` $2.78 left, `B6_termrisk` $1.46 left.
+
 ### Track B answers for the record (B1, November plan) — 11 November 2026
 
 Answers to Part 3 of `AGENT_B_PROMPT_NOV.md`. Checked against the result and

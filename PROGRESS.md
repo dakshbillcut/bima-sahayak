@@ -267,15 +267,15 @@ of `personal/policy.py`, superseded by the one on `main`.
 | Worktree / branch | `../bima-trackB`, branch `trackB/nov-b1` (on `origin` as `trackB/nov-b2` after a rebase; `origin/trackB/nov-b1` is stale) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 5 |
 
-### RUNNING (16 Nov)
+### RUNNING (16 Nov, later)
 
-* **RUNNING: B7 `ocr_rules` arm**, CPU, 600 images, about 10 s each, started
-  about 03:30 IST 16 Nov. `scripts/run_b7_readers.py --arm ocr_rules --resume`;
-  log `runs/b7_ocr_rules.log`; resumes per image.
-* **RUNNING: Haiku 4.5 prompted arm on A3 v3**, Anthropic batch
-  `msgbatch_01R828MAvs35FN6CrY2iURDj`, 1,588 requests, $4.05 reserved on
-  `B3_ladder`. `scripts/run_a3_v3_prompted.py --models claude-haiku-4-5 --runs 1`
-  (re-running it collects the results); log `runs/a3_v3_haiku45.log`.
+* **RUNNING: B7 readers.** `ocr_rules` (CPU, `scripts/run_b7_readers.py --arm ocr_rules --resume`,
+  log `runs/b7_ocr_rules.log`), `vision_flashlite` and `ocr_llm_haiku55`
+  (`scripts/run_b7_llm_readers.py --arm <arm>`; logs `runs/b7_<arm>.log`). All resume.
+  Then `ocr_llm_flashlite`, and `--summarise --letters v2`.
+* **RUNNING: LifeSpec over held life documents** (`scripts/parse_life_specs.py`, log `runs/life_specs.log`).
+* **RUNNING: B4 crawl, LIC then HDFC ERGO** (`scripts/b4_collect.py lic hdfc_ergo`, log
+  `data/census/crawl_log.csv`); downloads to the data checkout's `data/raw/b4_crawl/`.
 
 ### November plan, 11 Nov 2026
 
