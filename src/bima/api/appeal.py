@@ -104,6 +104,31 @@ def letter(payload: dict) -> dict:
     if kind not in letters.KINDS:
         raise BadRequest(f"kind must be one of {letters.KINDS}, got {kind!r}")
 
+    sheet, elig = _sheet_and_eligibility(payload)
+
+    # A model is used only when asked for and only when one is reachable.
+    client = None
+    model = ""
+    if payload.get("use_model") and SETTINGS.online:
+        client, model = _model_client()
+
+    draft = letters.draft(sheet, elig, kind, client=client, model=model)
+    return {
+        "kind": kind,
+        "eligibility": elig.as_dict(),
+        "fact_sheet": sheet.as_dict(),
+        "letter": draft.as_dict(),
+        "source_of_rules": dict(rules.SOURCE),
+        "offline": client is None,
+    }
+
+
+def _sheet_and_eligibility(payload: dict):
+    """The fact sheet and the eligibility result for one letter request.
+
+    Shared by `/api/appeal/letter` and `/api/appeal/export`, so the file a
+    user downloads is built from exactly the facts the screen showed.
+    """
     if "insurer_paid" not in payload:
         raise BadRequest(
             "insurer_paid is required: it is the one figure the engine cannot "
@@ -138,28 +163,80 @@ def letter(payload: dict) -> dict:
                       sum_insured=sum_insured, insurer_paid=paid,
                       dates=dates,
                       precedents=payload.get("precedents") or [],
-                      rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"))
+                      rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"),
+                      disputed_items=payload.get("disputed_items"))
     except FactSheetError as exc:
         raise BadRequest(str(exc)) from exc
 
     elig = check_eligibility(_facts(payload, sheet.disputed))
     sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
                        ombudsman_open_from=elig.open_from)
+    return sheet, elig
 
-    # A model is used only when asked for and only when one is reachable.
-    client = None
-    model = ""
-    if payload.get("use_model") and SETTINGS.online:
-        client, model = _model_client()
 
-    draft = letters.draft(sheet, elig, kind, client=client, model=model)
+def export_letter(payload: dict) -> dict:
+    """The drafted letter as a .docx or .pdf file (A5 step 1).
+
+    Takes the same request as `/api/appeal/letter` plus `format`. The server
+    drafts the letter again from the engine trace rather than accepting letter
+    text on trust, so the file carries the same checked figures as the screen.
+
+    `edited_text` is the exception: the user may edit the draft, and it is
+    their letter. Their text is exported as written, and the fact lock's
+    findings on it are returned with the file, so a figure that is not in the
+    fact sheet is named before the letter is sent.
+
+    The file is returned base64-encoded in JSON and is not stored.
+    """
+    import base64
+
+    from bima.appeal import export, factlock
+
+    if not isinstance(payload, dict):
+        raise BadRequest("expected a JSON object")
+    fmt = str(payload.get("format") or "").lower()
+    if fmt not in export.FORMATS:
+        raise BadRequest(
+            f"format must be one of {sorted(export.FORMATS)}, got {fmt!r}")
+
+    request = {k: v for k, v in payload.items()
+               if k not in ("format", "edited_text")}
+    drafted = letter(request)
+    text = drafted["letter"]["text"]
+    source = drafted["letter"]["source"]
+    violations: list[dict] = list(drafted["letter"]["violations_after"])
+
+    edited = payload.get("edited_text")
+    if isinstance(edited, str) and edited.strip() and edited != text:
+        sheet, elig = _sheet_and_eligibility(request)
+        found = factlock.verify(
+            edited, sheet, extra_rules=tuple(f.rule for f in elig.findings))
+        text, source = edited, "edited by you"
+        violations = [v.as_dict() for v in found]
+
+    unsupported: list[str] = []
+    if fmt == "docx":
+        data = export.to_docx(text)
+    else:
+        data, unsupported = export.to_pdf(text)
+
+    stem = "".join(
+        c if c.isalnum() else "-"
+        for c in f"{drafted['kind']}-letter-{drafted['fact_sheet']['claim_id']}"
+    ).strip("-").lower()
     return {
-        "kind": kind,
-        "eligibility": elig.as_dict(),
-        "fact_sheet": sheet.as_dict(),
-        "letter": draft.as_dict(),
-        "source_of_rules": dict(rules.SOURCE),
-        "offline": client is None,
+        "filename": f"{stem}.{fmt}",
+        "mime": export.FORMATS[fmt],
+        "content_base64": base64.b64encode(data).decode("ascii"),
+        "bytes": len(data),
+        "kind": drafted["kind"],
+        "letter_source": source,
+        "violations": violations,
+        "unsupported_characters": unsupported,
+        "note": ("The PDF uses a built-in font that cannot print some "
+                 "characters in this letter; use the Word file instead."
+                 if unsupported else ""),
+        "disclaimer": letters.DISCLAIMER,
     }
 
 
