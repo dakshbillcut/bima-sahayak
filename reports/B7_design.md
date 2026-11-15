@@ -1,0 +1,67 @@
+# B7 steps 2–3: reader comparison and end to end (design, fixed before any reading)
+
+Track B, 16 Nov 2026. Benchmark: `data/benchmarks/b7/cases.json` (200
+synthetic cases, built at `12cc5fc`; 600 PNGs in the data checkout,
+`data/processed/b7/images/`, sha256 per image in the case file). **Every
+result is synthetic.**
+
+## Arms
+
+| Arm | Reader | Cost | Status |
+|---|---|---|---|
+| `truth` | The generator's own lines (no reading). The ceiling: isolates the audit from reading errors | $0 | run now |
+| `ocr_rules` | RapidOCR 1.4.4 (CPU) → rows grouped after undoing tilt (`bima.bills.reader`) → Track A's rule-based line reader (`bima.bills.lines.parse_bill_text`). What A4 ships today | $0 | run now |
+| `ocr_llm` × 2 models | Same OCR text → an LLM structures it into lines (JSON) | ≈ $3 | **waits for a budget line** (Report 4, question 3) |
+| `vision_llm` × 2 models | The image goes straight to a vision LLM, which returns lines | ≈ $3 | **waits for a budget line** |
+
+No arm is tuned on these images: every reader is used as committed. The
+LLM arms will use one fixed prompt, written into this note before their
+first call.
+
+## Units and n
+
+200 cases × 3 scan qualities = 600 readings per arm. Independent units are
+the 200 cases (the three images of a case share a bill); intervals are
+cluster-bootstrapped by case (10,000 resamples) or Wilson by quality.
+n is fixed by the benchmark, so no power calculation chooses it; with 200
+cases, a rate near 0.8 carries a 95% interval of about ±0.06.
+
+## Metrics (per arm, per quality)
+
+1. **Line recall:** true lines found with the exact amount and description
+   similarity ≥ 0.8 (R7's rule, also A4's).
+2. **Head accuracy:** among payable lines found, the charge head is right.
+3. **Spurious lines:** lines read that match no true line.
+4. **Reconciliation pass:** the lines read add up (±₹1) to the total read
+   from the bill.
+5. **Latency:** seconds per image, wall clock, this machine (CPU), reported
+   with the machine.
+6. **Payable exact (end to end):** the engine's payable on the lines read
+   equals the engine's payable on the true lines (both through
+   `bima.claims.audit`'s line conversion, so non-payable status comes from
+   the IRDAI table in both). Isolates the reader's effect on the rupees.
+7. **Wrongful-deduction detection (end to end):** the letter's deductions
+   go through `bima.claims.audit.compare`; a deduction is *flagged* when its
+   verdict is `not_supported`. Precision and recall against the injected
+   wrongful deductions (87 letters, 103 injections), and for clean letters
+   the rate of false flags.
+8. **Amount-owed error:** |owed computed − owed true| in rupees, mean and
+   share exact (±₹1).
+
+**Primary metric:** line recall on `poor` images, `ocr_rules` v. each LLM
+arm, paired by case (McNemar on "all lines found", BH within B7).
+
+## What would weaken the recommendation
+
+* If `ocr_rules` is within 0.05 of the best LLM arm on poor-image recall and
+  end-to-end payable exact, the recommendation is to keep the free reader.
+* If the `truth` arm itself misses wrongful deductions, those misses are the
+  audit's, not the reader's, and are reported separately.
+
+## Commands
+
+```
+BIMA_DATA_ROOT=<data checkout> python scripts/run_b7_readers.py --arm truth
+BIMA_DATA_ROOT=<data checkout> python scripts/run_b7_readers.py --arm ocr_rules --resume
+python scripts/run_b7_readers.py --summarise
+```
