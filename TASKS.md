@@ -287,6 +287,8 @@ NEEDS-A: the ledger's October tasks are closed (`V2V3`, `demo`, `claude_direct_A
 * **B3** next: generator fixes (ICU, exclusions, interacting rules, stage tags), dev 60 / test 300 stratified / hard 100.
 
 ### NEEDS-A
+NEEDS-A (16 Nov): **parser fixes are on `main`** (`reports/B_parser_fixes_nov.md`). All 133 specs regenerated; only `product_name`, exclusion quotes and `permanent` (False for Excl01-03) changed; no engine field moved. (1) `search_library` in `bima/personal/policy.py` now also matches the spec's file name, a one-line additive change in your file so "active one max" still finds Activ One MAX; revert or move it if you prefer. (2) `web/fixtures/mypolicy_*.json` and `claim_audit*.json` embed the old file-stem product names; re-record them with `scripts/make_fixtures.py` when convenient. (3) Decide whether the `TRAVEL_TERMS` fix may drop 3 travel/student specs from the library (report section "Not done"). Still open from your list: bonus rate field (proposal in the report), Excl02 disease lists (next), B7 reader (needs budget).
+
 
 - `NEEDS-A:` **The owner's Anthropic key: one $190 credit, both tracks (22 Oct).**
   Track B found `scripts/run_model_ladder.py` + `src/bima/models/anthropic_client.py`

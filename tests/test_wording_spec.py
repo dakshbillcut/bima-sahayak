@@ -286,3 +286,94 @@ def test_fifteen_day_initial_wait_is_not_rounded_to_a_month():
                               "within 15 days from the first policy commencement")
     r = build_spec(_doc(HEALTH_BODY, text), insurer="t")
     assert "initial" not in {w.kind for w in r.spec.waiting_periods.value}
+
+
+# ---------------------------------------------------------------------------
+# Track A's NEEDS-B (16 Nov): the waiting-period flag, the clause each
+# exclusion quotes, and a readable product name.
+
+def _excl(*pages: str) -> dict:
+    spec = build_spec(_doc(HEALTH_BODY, *pages), insurer="t").spec
+    return {e.code: e for e in spec.exclusions.value}
+
+
+def test_waiting_period_codes_are_not_permanent():
+    ex = _excl(EXCLUSIONS + "Excl10 Breach of law: expenses arising from a crime. ")
+    assert [ex[c].permanent for c in ("Excl01", "Excl02", "Excl03")] == [False] * 3
+    assert ex["Excl10"].permanent is True
+
+
+def test_cis_table_quote_is_its_own_title_not_the_next_one():
+    # CIS layout: "Title ExclNN Next title ExclMM" (Star CIS sheets).
+    ex = _excl("Standard Exclusions Rest Cure, rehabilitation and respite care Excl 05 "
+               "Obesity / Weight Control Excl 06 Change-of-Gender treatments Excl 07 ")
+    assert ex["Excl05"].text.startswith("Rest Cure")
+    assert "Obesity" not in ex["Excl05"].text
+    assert ex["Excl06"].text.startswith("Obesity")
+    assert ex["Excl06"].text.endswith("Excl 06")
+    assert "Change-of-Gender" not in ex["Excl06"].text
+
+
+def test_title_code_body_layout_keeps_the_body_and_stops_at_the_next_title():
+    ex = _excl("V. Obesity/ Weight Control (Code- Excl06) Expenses related to the "
+               "surgical treatment of obesity that does not fulfil all the conditions. "
+               "VI. Change-of-Gender treatments (Code- Excl07) Expenses related to any "
+               "treatment to change characteristics of the body. ")
+    six = ex["Excl06"].text
+    assert six.startswith("Obesity/ Weight Control (Code- Excl06) Expenses related")
+    assert "Change-of-Gender" not in six and not six.endswith("VI.")
+
+
+def test_code_after_body_layout_quotes_the_body_before_the_code():
+    ex = _excl("4.1.12 Treatments received in health hydros, nature cure clinics, spas "
+               "or similar establishments. (Code- Excl13) 4.1.13. Refractive Error "
+               "(Code- Excl15) Expenses related to correction of eye sight. ")
+    thirteen = ex["Excl13"].text
+    assert thirteen.startswith("Treatments received in health hydros")
+    assert thirteen.rstrip(") ").endswith("Excl13")
+    assert "Refractive" not in thirteen
+
+
+def test_a_hazardous_or_adventure_title_starts_at_its_first_word():
+    ex = _excl("Hazardous or Adventure sports Excl 09 Breach of law Excl 10 ")
+    assert ex["Excl09"].text == "Hazardous or Adventure sports Excl 09"
+
+
+def test_the_last_standard_exclusion_stops_at_the_specific_exclusions_heading():
+    ex = _excl("Maternity Excl 18 Specific Exclusions 16. Circumcision unless necessary. ")
+    assert ex["Excl18"].text == "Maternity Excl 18"
+
+
+def _named(first_page: str, file: str = "Test-Policy-Wording.pdf"):
+    doc = Document(path=Path(file), doc_id="test0000", pages=[first_page + HEALTH_BODY, EXCLUSIONS])
+    r = build_spec(doc, insurer="t")
+    return r.spec.product_name, r.product_name_source[0]
+
+
+def test_product_name_from_the_label_drops_the_uin_and_the_company():
+    assert _named("Product Name: ReAssure 2.0 | Product UIN: NBHHLIP23169V012223 ") == (
+        "ReAssure 2.0", "label")
+    assert _named("Product Name: Corona Kavach Policy, Niva Bupa Health Insurance Co. Ltd. "
+                  "| Product UIN: X ") == ("Corona Kavach Policy", "label")
+
+
+def test_product_name_from_the_preamble():
+    assert _named("1. Preamble This ‘Health Premia’ policy is a contract of insurance. ") == (
+        "Health Premia", "preamble")
+
+
+def test_product_name_from_the_file_name_without_storage_noise():
+    assert _named("", "CIS_Star_Health_Assure_Insurance_Policy_V_2_380ce4ce6b.pdf") == (
+        "Star Health Assure Insurance", "file-name")
+    assert _named("", "care-plus----policy-terms-and-conditions-(effective-from-"
+                      "september-2024).pdf") == ("Care Plus", "file-name")
+
+
+def test_an_uploaded_wording_with_no_name_keeps_its_stem_and_says_so():
+    assert _named("", "uploaded-wording.pdf") == ("uploaded-wording", "file-stem")
+
+
+def test_a_given_product_name_wins():
+    doc = _doc("Product Name: Something Else | UIN: X " + HEALTH_BODY, EXCLUSIONS)
+    r = build_spec(doc, insurer="t", product_name="My Plan")
+    assert r.spec.product_name == "My Plan" and r.product_name_source[0] == "given"

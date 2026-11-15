@@ -106,7 +106,7 @@ def main() -> None:
             ledger.append(entry)
             continue
         entry["pages"] = len(doc.pages)
-        result = build_spec(doc, insurer=insurer, product_name=_slug(path.stem, 80),
+        result = build_spec(doc, insurer=insurer,
                             source_kind="cis" if entry["doc_type"] == "cis" else "wording")
         entry.update(line=result.line, line_evidence=result.line_evidence)
         if result.spec is None:
@@ -129,8 +129,12 @@ def main() -> None:
         informative = sorted(f for f in found if f in ENGINE_FIELDS)
         out_name = f"{insurer}__{_slug(path.stem)}__{spec.doc_id}.json"
         (OUT_SPECS / out_name).write_text(spec.model_dump_json(indent=1), encoding="utf-8")
+        how, name_page, name_quote = result.product_name_source
         entry.update(status="parsed", spec=f"data/policy_specs/wordings/{out_name}",
-                     uin=spec.uin, fields_found=sorted(found),
+                     uin=spec.uin, product_name=spec.product_name,
+                     product_name_source={"method": how, "page": name_page,
+                                          "quote": name_quote},
+                     fields_found=sorted(found),
                      engine_fields_found=informative,
                      executable=not problems, engine_problems=problems[:3],
                      notes=result.notes)
@@ -160,6 +164,8 @@ def main() -> None:
                            if parsed else {},
         "by_insurer": {k: dict(v) for k, v in sorted(by_insurer.items())},
         "with_uin": sum(bool(e.get("uin")) for e in parsed),
+        "product_name_method": dict(Counter(e["product_name_source"]["method"]
+                                            for e in parsed)),
     }
     write_json(OUT_JSON, {"summary": summary, "documents": ledger}, script=__file__,
                inputs=[MANIFEST])

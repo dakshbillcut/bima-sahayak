@@ -234,7 +234,10 @@ def search_library(query: str, limit: int = 20) -> list[dict]:
     words = q.replace("-", " ").replace("_", " ").split()
     hits = []
     for row in _index():
-        hay = " ".join(str(row[k] or "") for k in ("uin", "insurer", "product_name"))
+        # The file name is searched too: it carries the insurer's URL words
+        # ("active-one", a variant), which people also type (Track B, 16 Nov).
+        hay = " ".join([*(str(row[k] or "") for k in ("uin", "insurer", "product_name")),
+                        Path(row["path"]).stem])
         hay = hay.lower().replace("-", " ").replace("_", " ")
         if all(w in hay for w in words):
             hits.append({k: row[k] for k in ("doc_id", "uin", "insurer", "product_name")})

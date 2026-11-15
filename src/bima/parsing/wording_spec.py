@@ -573,6 +573,84 @@ def sub_limits(doc: Document) -> list[tuple[SubLimit, Hit]]:
     return out
 
 
+# ------------------------------------------------------------- product name
+
+PRODUCT_LABEL = re.compile(r"(?i)\bproduct\s+name\s*[:\-–]\s*([^\n|]{3,90})")
+QUOTED_NAME = re.compile(
+    r"(?i)\bthis\s+[‘'\"“]([^’'\"”\n]{3,50})[’'\"”]\s+(?:policy|product|plan)\b")
+TITLE_BEFORE_UIN = re.compile(
+    r"([A-Z][A-Za-z0-9&'’.\- ]{2,60}?\b(?:Policy|Plan|Care|Insurance))"
+    r"\s*(?:[-–:]\s*)?(?:Policy\s+)?(?:Wordings?|Document|Terms\s*(?:&|and)\s*Conditions)?"
+    r"\s*(?:[-–:]\s*)?UIN\b")
+_NAME_CUT = re.compile(
+    r"(?i)\s*(?:[,:]?\s*product\s+uin\b.*|[,:]?\s*\buin\b.*|\|.*|,\s*[^,]*\b(?:co\.?|company|"
+    r"ltd\.?|limited)\b.*)$")
+_NAME_JUNK = re.compile(r"(?i)policy\s+number|type\s+of\s+insurance|^\W*$|sum\s+insured")
+_STEM_NOISE = re.compile(
+    r"(?i)\b(?:cis|customer|information|sheet|policy|wordings?|document|terms|and|"
+    r"conditions|effective|from|form|pdf|nb|en|hindi|assets|planpdf|new|updated|"
+    r"product|upload|uploaded|master|landingpages|download|center|uploads|public|cms|content|"
+    r"dam|nivabupa|maxbupa|healthinsurance|pages|doc|userfiles|file|v|\d{1,2}|"
+    r"[0-9a-f]{10}|(?:19|20)\d\d|january|february|march|april|may|june|july|august|"
+    r"september|october|november|december|with|logo|sites|default|files)\b")
+
+
+def _clean_name(raw: str) -> str | None:
+    name = re.sub(r"\s+", " ", raw).strip()
+    name = _NAME_CUT.sub("", name).strip(" .,:;-–")
+    name = re.sub(r"(?i)^.*?\b(?:ltd|limited)\.?\s+", "", name)
+    name = re.sub(r"(?i)^policy\s+", "", name).strip()
+    if not 3 <= len(name) <= 70 or _NAME_JUNK.search(name):
+        return None
+    return name
+
+
+def _name_from_stem(stem: str) -> str | None:
+    last = stem.split("__")[-1] if "__" in stem else stem
+    if "active-one" in stem:  # Aditya Birla keeps the variant one folder up
+        parts = stem.split("__")
+        i = parts.index("active-one") if "active-one" in parts else -1
+        last = " ".join(parts[i:i + 2]) if i >= 0 else last
+    words = re.split(r"[\s_\-().]+", last)
+    kept = [w for w in words if w and not _STEM_NOISE.fullmatch(w)]
+    if not kept:
+        return None
+    name = " ".join(w if any(c.isupper() for c in w[1:]) or w.isupper() and len(w) <= 4
+                    else w.capitalize() for w in kept)
+    return name if len(name) >= 3 else None
+
+
+def product_name_of(doc: Document, stem: str) -> tuple[str, str, int, str]:
+    """A readable product name, with how it was found: (name, method, page, quote).
+
+    Tried in order: the document's own "Product Name:" label; the preamble's
+    "This 'X' policy"; a title line just before the UIN on the first page;
+    the file name with its storage noise removed. The last resort is the
+    file stem itself, said to be so.
+    """
+    head = doc.full[:8000]
+    m = PRODUCT_LABEL.search(head)
+    if m and (name := _clean_name(m.group(1))):
+        # Aditya Birla publishes Activ One's variants in one folder each and
+        # prints only "Activ One" inside; the folder is the only place the
+        # variant is named.
+        variant = re.search(r"active-one__(MAX|NXT|VIPplus|VIP|VYTL)__", stem)
+        if variant and variant.group(1).lower() not in name.lower():
+            name = f"{name} {variant.group(1).replace('plus', ' Plus')}"
+        return name, "label", doc.page_of(m.start()), _clean(m.group(0))[:160]
+    m = QUOTED_NAME.search(head)
+    if m and (name := _clean_name(m.group(1))):
+        return name, "preamble", doc.page_of(m.start()), _clean(m.group(0))[:160]
+    first = doc.pages[0] if doc.pages else ""
+    m = TITLE_BEFORE_UIN.search(re.sub(r"\s+", " ", first[:1500]))
+    if m and (name := _clean_name(m.group(1))) and len(name.split()) >= 2:
+        return name, "title-before-uin", 1, _clean(m.group(0))[:160]
+    name = _name_from_stem(stem)
+    if name:
+        return name, "file-name", 0, stem
+    return stem, "file-stem", 0, stem
+
+
 def _standard_titles() -> dict[str, str]:
     path = Path(__file__).resolve().parents[3] / "data" / "reference" / "irdai_standard_exclusions.csv"
     if not path.exists():
@@ -586,19 +664,120 @@ def _standard_titles() -> dict[str, str]:
     return {r[code_key].strip(): r[title_key].strip() for r in rows}
 
 
+def _standard_kinds() -> dict[str, str]:
+    """Code -> kind ("waiting_period" or "permanent_exclusion") from the reference table."""
+    path = Path(__file__).resolve().parents[3] / "data" / "reference" / "irdai_standard_exclusions.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as fh:
+        return {r["code"].strip(): (r.get("kind") or "").strip() for r in csv.DictReader(fh)}
+
+
+# A word or two every wording uses in the title of each standard exclusion.
+# Used only to find where a clause starts; the code still decides which it is.
+EXCLUSION_TITLE_CUES = {
+    "Excl01": r"pre[\s-]*existing", "Excl02": r"specifi(?:ed|c)\b",
+    "Excl03": r"(?:30|thirty)[\s-]*days?", "Excl04": r"investigation",
+    "Excl05": r"rest\s*cure", "Excl06": r"obesity", "Excl07": r"change[\s-]*of[\s-]*gender",
+    "Excl08": r"cosmetic", "Excl09": r"hazardous|adventure", "Excl10": r"breach\s+of\s+law",
+    "Excl11": r"excluded\s+providers?", "Excl12": r"alcohol",
+    "Excl13": r"hydros|establishments?|nature\s+cure",
+    "Excl14": r"dietary\s+supplements?", "Excl15": r"refractive", "Excl16": r"unproven",
+    "Excl17": r"sterility|infertility", "Excl18": r"maternity",
+}
+_CUE = {k: re.compile(r"(?i)\b(?:" + v + r")") for k, v in EXCLUSION_TITLE_CUES.items()}
+_TRAILING_NUMBERING = re.compile(
+    r"(?i)[\s(\[]*(?:\d+(?:\.\d+)*\.?|[ivxlc]{1,6}[.)]|[a-z][.)])\s*$")
+_QUOTE_MAX = 400
+# A heading that ends the standard list: the clause before it stops there.
+_LIST_END = re.compile(r"(?i)\b(?:specific|non[\s-]*standard|other|additional)\s+exclusions?\b")
+_TITLE_START = re.compile(r"[.;:)]\s+(?:\d+(?:\.\d+)*\.?\s+|[ivxlc]{1,6}[.)]\s+)?|\n")
+_ENDS_WITH_CODE = re.compile(r"(?i)excl\s?\d{2}\s*\)?$")
+
+
+def _code_of(m: re.Match[str]) -> str:
+    return f"Excl{int(m.group(1)):02d}"
+
+
+def _exclusion_span(full: str, markers: list[re.Match[str]], i: int) -> tuple[int, int, str]:
+    """Where the clause for ``markers[i]`` starts and ends, and how that was decided.
+
+    Wordings put the code in three places: before the title ("Excl06 Obesity
+    ..."), between title and body ("Obesity (Code- Excl06) Expenses ..."), or
+    after the body ("... domestic reasons. (Code- Excl13)"). CIS tables list
+    "Title Excl05 Next title Excl06". The clause therefore starts at its own
+    title where one is found shortly before the code, else at the code; it
+    ends where the next exclusion's title begins, else at the next code.
+    """
+    m = markers[i]
+    code = _code_of(m)
+    prev_end = markers[i - 1].end() if i else 0
+    nxt = markers[i + 1] if i + 1 < len(markers) else None
+    cue = _CUE.get(code)
+
+    start, how = m.start(), "code"
+    if cue:
+        lo = max(prev_end, m.start() - _QUOTE_MAX)
+        before = list(cue.finditer(full, lo, m.start()))
+        if before:
+            # A title can carry the cue twice ("Hazardous or Adventure sports"):
+            # walk back to the first cue of that title.
+            k = len(before) - 1
+            while k and before[k].start() - before[k - 1].end() <= 40:
+                k -= 1
+            start, how = before[k].start(), "title-before-code"
+            if full[start].islower():
+                # Mid-title ("Treatments received in health hydros"): go back to
+                # where that title starts, after a full stop, numbering or code.
+                lo2 = max(prev_end, start - 120)
+                cuts = list(_TITLE_START.finditer(full, lo2, start))
+                start = cuts[-1].end() if cuts else lo2
+                while start < m.start() and full[start].isspace():
+                    start += 1
+        elif cue.search(full, m.end(), m.end() + 80):
+            how = "title-after-code"
+
+    end = nxt.start() if nxt else len(full)
+    if nxt is not None:
+        ncue = _CUE.get(_code_of(nxt))
+        hit = ncue.search(full, m.end(), nxt.start()) if ncue else None
+        if hit:
+            end = hit.start()
+            if full[end].islower():
+                # The next title starts before its cue word ("10. Treatments
+                # received in heath hydros"): end at that title's start, or
+                # right after this code if no boundary separates them.
+                cuts = list(_TITLE_START.finditer(full, max(m.end(), end - 120), end))
+                end = cuts[-1].start() + 1 if cuts else m.end()
+    stop = _LIST_END.search(full, m.end(), end)
+    if stop:
+        end = stop.start()
+    end = min(end, start + _QUOTE_MAX)
+    end = max(end, min(m.end(), len(full)))
+    return start, end, how
+
+
 def exclusions(doc: Document) -> list[tuple[Exclusion, Hit]]:
     titles = _standard_titles()
+    kinds = _standard_kinds()
     full = doc.full
+    # Every code is a boundary, including insurer-specific ones above Excl18.
+    markers = list(STANDARD_EXCLUSION_CODE.finditer(full))
     seen, out = set(), []
-    for m in STANDARD_EXCLUSION_CODE.finditer(full):
-        code = f"Excl{int(m.group(1)):02d}"
-        if code in seen or not 1 <= int(code[-2:]) <= 18:
+    for i, m in enumerate(markers):
+        code = _code_of(m)
+        if code in seen or not 1 <= int(m.group(1)) <= 18:
             continue
         seen.add(code)
-        page = doc.page_of(m.start())
-        quote = _clean(full[m.start(): min(m.start() + 240, doc.page_span(m.start())[1])])
+        start, end, _how = _exclusion_span(full, markers, i)
+        page = doc.page_of(start)
+        quote = _clean(full[start:end], limit=_QUOTE_MAX)
+        if not _ENDS_WITH_CODE.search(quote):
+            quote = _TRAILING_NUMBERING.sub("", quote)
         out.append((Exclusion(code=code, title=titles.get(code, code), text=quote,
-                              is_standard=True), Hit(code, page, quote)))
+                              is_standard=True,
+                              permanent=kinds.get(code) != "waiting_period"),
+                    Hit(code, page, quote)))
     return out
 
 
@@ -613,6 +792,9 @@ class ParseResult:
     fields_found: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     failure: str | None = None
+    # How the product name was found: method ("given", "label", "preamble",
+    # "title-before-uin", "file-name", "file-stem"), page (0 = not from text), quote.
+    product_name_source: tuple[str, int, str] | None = None
 
 
 def _src(doc: Document, hit: Hit, clause: str | None, value=None) -> Sourced:
@@ -640,6 +822,11 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         return result
 
     found = result.fields_found
+    if product_name:
+        result.product_name_source = ("given", 0, product_name)
+    else:
+        product_name, how, name_page, name_quote = product_name_of(doc, doc.path.stem)
+        result.product_name_source = (how, name_page, name_quote)
     notes = result.notes
 
     normal, icu, category = room_limits(doc, notes)
@@ -730,7 +917,7 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
                                 "not stated in document"))
     spec = PolicySpec(
         insurer=insurer,
-        product_name=product_name or doc.path.stem,
+        product_name=product_name,
         uin=uin.group(1) if uin else None,
         doc_id=doc.doc_id,
         source_kind=source_kind,
