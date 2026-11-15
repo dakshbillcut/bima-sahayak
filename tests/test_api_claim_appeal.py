@@ -114,3 +114,25 @@ def test_the_claim_appeal_exports_to_word():
         xml = z.read("word/document.xml").decode("utf-8")
     assert "Proportionate deduction" in xml
     assert body["violations"] == []
+
+
+def test_the_claim_path_templates_pass_their_own_lock():
+    """A template letter is not re-checked when it is served, so
+    `violations_after == []` says nothing about it. Check the text itself:
+    A4's reasons ("no clause allowing ...") are quoted verbatim."""
+    from bima.api.appeal import _claim_sheet_and_eligibility
+    from bima.appeal import factlock, letters
+    from bima.appeal.factsheet import with_dates
+
+    for kind, extra in (("grievance", {}),
+                        ("ombudsman", {"representation_sent": "2026-09-01",
+                                       "insurer_reply": "rejected",
+                                       "reply_received": "2026-09-20",
+                                       "filing_on": "2026-10-22"})):
+        sheet, elig = _claim_sheet_and_eligibility(_request(**extra))
+        sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
+                           ombudsman_open_from=elig.open_from)
+        text = (letters.grievance_template(sheet) if kind == "grievance"
+                else letters.ombudsman_template(sheet, elig))
+        rules = tuple(f.rule for f in elig.findings) + ("13(1)(b)", "14(3)(a)", "17(7)")
+        assert factlock.verify(text, sheet, extra_rules=rules) == [], kind

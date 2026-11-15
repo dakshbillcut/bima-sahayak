@@ -129,3 +129,12 @@ def test_an_itemisation_that_explains_the_shortfall_adds_no_note():
 def test_bad_items_are_refused_with_the_field_named(bad, message):
     with pytest.raises(FactSheetError, match=message):
         _sheet(disputed_items=bad)
+
+
+def test_the_unexplained_difference_in_the_notes_is_an_allowed_figure():
+    """The sheet's own note prints the gap between the itemised deductions
+    and the shortfall; a letter that repeats it must not fail the lock
+    (found by the A5 pilot, 16 Nov 2026)."""
+    sheet = _sheet(disputed_items=ITEMS)
+    gap = abs(sheet.disputed - Decimal("7300"))
+    assert gap in sheet.allowed_amounts

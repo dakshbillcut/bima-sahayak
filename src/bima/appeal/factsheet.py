@@ -268,8 +268,16 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
     for d in disputed_tuple:
         allowed.setdefault(d.amount, f"insurer's deduction: {d.label}")
     if disputed_tuple:
-        allowed.setdefault(sum((d.amount for d in disputed_tuple), Decimal(0)),
+        itemised_total = sum((d.amount for d in disputed_tuple), Decimal(0))
+        allowed.setdefault(itemised_total,
                            "the total of the insurer's disputed deductions")
+        # The sheet's own note prints this gap when the itemisation does not
+        # explain the shortfall; a letter repeating the sheet must pass
+        # (found by the A5 pilot, 16 Nov 2026).
+        if disputed > 0 and itemised_total != disputed:
+            allowed.setdefault(abs(disputed - itemised_total),
+                               "the shortfall not explained by an itemised "
+                               "deduction")
     for p in kept:
         if p.awarded_amount is not None:
             allowed.setdefault(p.awarded_amount,

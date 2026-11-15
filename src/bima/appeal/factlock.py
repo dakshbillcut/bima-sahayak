@@ -131,8 +131,15 @@ TEXT_DATE_MDY = re.compile(
     r"\b(" + "|".join(m[:3] for m in MONTHS)
     + r")[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.IGNORECASE)
 
+#: A clause identifier must contain a digit (4.3, 7.12, Excl18, 3a) or an
+#: underscore (the engine's own ids, room_rent). Without that condition
+#: "the clause that ..." in model prose was read as clause "that" and failed
+#: the lock; templates never write such prose, so V2's characterisation on
+#: templates could not see it (found by the A5 pilot, 16 Nov 2026). The cost:
+#: an unnumbered reference ("clause IV") is not checked.
 CLAUSE_REF = re.compile(
-    r"\bclause\s+(?P<id>[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)", re.IGNORECASE)
+    r"\bclause\s+(?P<id>(?=[0-9A-Za-z._]*[0-9_])[0-9A-Za-z_]+(?:\.[0-9A-Za-z_]+)*)",
+    re.IGNORECASE)
 RULE_REF = re.compile(
     r"\brule\s+(?P<id>\d+(?:\([0-9a-z]+\))*)", re.IGNORECASE)
 CASE_REF = re.compile(

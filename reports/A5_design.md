@@ -101,3 +101,27 @@ Reproduce: `python scripts/run_a5_letters.py --pilot`, then `--run`, then
 ---
 
 Amendments (dated, with reasons) go below this line.
+
+**Amendment 1, 16 November 2026, after the pilot and before the main run.**
+The pilot (2 scenarios × 3 models × 1 sample, $0.33) showed that every first
+draft "failed", and on inspection most failures were the lock's own errors on
+model prose, which V2's characterisation (on templates) could not see:
+
+1. `CLAUSE_REF` read any word after "clause" as a clause id ("the clause
+   that ...", "clause for", "clause relied on"). A clause id must now contain
+   a digit or an underscore (4.3, Excl18, room_rent). Cost: an unnumbered
+   reference ("clause IV") is not checked.
+2. The sheet's own note prints the shortfall not explained by an itemised
+   deduction; that figure was not on the allow-list, so a model repeating the
+   sheet failed. It is now allowed, labelled.
+3. On the claim path the **template itself** failed the lock (A4's reasons
+   say "no clause allowing ..."). Templates are never re-checked when served,
+   so this was invisible; the analysis now checks all 100 claim-path
+   templates (50 scenarios × 2 kinds): 0 fail after the fixes.
+
+V2's characterisation was re-run after the fixes and is unchanged: 0 false
+positives on 214 templates; recall per injected fault identical (e.g.
+transposed amounts 104/107, invented case numbers 107/107). The pilot rows
+are re-scored under the fixed lock by re-running the pilot (first drafts
+from cache); the main run starts only after that. Pilot rows are not part of
+the 450.

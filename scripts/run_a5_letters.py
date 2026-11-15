@@ -268,6 +268,43 @@ def run(scenarios: list[dict], samples: int, workers: int) -> None:
 # ------------------------------------------------------------------- analyse
 
 
+def template_check() -> dict:
+    """The lock on the product's own templates, every scenario, both kinds.
+
+    A template is never re-checked when served, so a template that fails its
+    own lock would be invisible in the rows. This is the instrument's false-
+    positive rate on the claim path (the A5 pilot found such a case)."""
+    from bima.appeal import factlock, letters
+    from bima.appeal.factsheet import with_dates
+
+    scenarios = json.loads(SCENARIOS.read_text(encoding="utf-8"))
+    checked, failing = 0, []
+    for s in scenarios:
+        for kind in ("grievance", "ombudsman"):
+            req = dict(s["request"], kind=kind)
+            if kind == "ombudsman" and "representation_sent" not in req:
+                settled = req["settlement_date"]
+                from datetime import date
+                d = date.fromisoformat(settled)
+                req.update(representation_sent=(d + timedelta(days=7)).isoformat(),
+                           insurer_reply="rejected",
+                           reply_received=(d + timedelta(days=27)).isoformat(),
+                           filing_on=(d + timedelta(days=40)).isoformat())
+            sheet, elig = sheet_for({"request": req})
+            sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
+                               ombudsman_open_from=elig.open_from)
+            text = (letters.grievance_template(sheet) if kind == "grievance"
+                    else letters.ombudsman_template(sheet, elig))
+            extra = tuple(f.rule for f in elig.findings) + ("13(1)(b)", "14(3)(a)", "17(7)")
+            found = factlock.verify(text, sheet, extra_rules=extra)
+            checked += 1
+            if found:
+                failing.append({"scenario": s["scenario"], "kind": kind,
+                                "violations": [v.as_dict() for v in found]})
+    return {"templates_checked": checked, "templates_failing": len(failing),
+            "failing": failing}
+
+
 def analyse() -> None:
     from bima.eval.stats import wilson
     from bima.runprov import write_json
@@ -336,6 +373,7 @@ def analyse() -> None:
             "errors": sum(1 for c in calls if c["error"]),
         }
     out["total_cost_usd"] = round(sum(v["cost_usd"] for v in out["per_model"].values()), 4)
+    out["lock_on_templates"] = template_check()
     write_json(OUT, out, script=__file__, seed=SEED, inputs=[ROWS])
     print(json.dumps(out, indent=1)[:4000])
 

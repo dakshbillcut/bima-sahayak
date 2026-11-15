@@ -244,3 +244,28 @@ def test_overpayment_is_flagged_in_the_notes():
               insurer_paid=200000, dates={}, precedents=[])
     assert s.disputed < 0
     assert any("no short payment" in n for n in s.notes)
+
+
+# ---- found by the A5 pilot (16 Nov 2026): false positives on model prose ----
+
+def test_clause_followed_by_an_ordinary_word_is_not_a_clause_reference():
+    """Model prose says "the clause that the insurer relied on"; templates
+    never did, so V2's characterisation on templates could not see this."""
+    text = ("The insurer has not shown the clause that allows this, nor any "
+            "clause for it, nor the clause relied on.")
+    assert [m for m in factlock.extract(text) if m.kind == "clause"] == []
+
+
+@pytest.mark.parametrize("ref", ["clause 4.3", "Clause 7.12", "clause Excl18",
+                                 "clause 3a"])
+def test_numbered_clause_references_are_still_checked(ref):
+    found = [m for m in factlock.extract(f"Under {ref} the cut was made.")
+             if m.kind == "clause"]
+    assert len(found) == 1
+
+
+def test_an_unapplied_numbered_clause_is_still_a_violation():
+    sheet = build(TRACE, insurer="Acme", policy_no="1", sum_insured=500000,
+                  insurer_paid=96000, dates={})
+    v = factlock.verify("Under clause 9.9 nothing is payable.", sheet)
+    assert [x.kind for x in v] == ["clause"]
