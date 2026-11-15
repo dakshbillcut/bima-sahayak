@@ -255,8 +255,16 @@ def test_a_library_policy_with_an_assumed_sum_insured_says_so():
 def test_the_wordings_bonus_rate_is_not_credited_as_a_bonus_you_have():
     """A wording says "10% of sum insured per claim-free year". That is a
     rate. With 5,00,000 already paid on a 5,00,000 policy nothing is left,
-    whatever the rate; only a bonus printed on the schedule adds cover."""
-    spec = base_spec(cumulative_bonus=Decimal("10"))
+    whatever the rate; only a bonus printed on the schedule adds cover.
+
+    Since Track B's parser split (46d5fca) the wording's rate lives in
+    ``cumulative_bonus_rate_pct`` and ``cumulative_bonus_pct`` means bonus
+    earned, so the rate is set there; before, the test put it in
+    ``cumulative_bonus_pct``, which is what parsed specs then held."""
+    from bima.schemas.build import sourced
+    spec = base_spec()
+    spec.cumulative_bonus_rate_pct = sourced(Decimal("10"), doc_id="t", page=3,
+                                             quote="10% per claim-free year")
     pp = complete(spec, claims_paid_this_year=Decimal("500000"))
     pp.cumulative_bonus = from_user(None)
     result = estimate(pp, adm())
