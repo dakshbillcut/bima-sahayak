@@ -120,13 +120,20 @@ names the file where the evidence is.
    this is which books and centres fall in which year, not real-world
    change. B2's 0.82 grouped-fold accuracy does not survive a time split
    (`results/b8_b2_time_split.json`).
-6. **Personal data:** the corpus names complainants and states medical
-   conditions. It is to be published unredacted on the owner's decision (N3);
-   see `docs/PERMISSIONS.md` §0 and the datasheet.
-7. **Coverage of Indian products is unknown** until IRDAI's lists are
-   downloaded. The documents held cover 14 health and 21 life insurers;
-   Arogya Sanjeevani is found for only 6 of 20 insurer-line groups
-   (`reports/B4_coverage.md`).
+6. **Personal data, two rules.** (a) The research corpus names complainants
+   and states medical conditions, and is to be published **unredacted** as a
+   dataset on the owner's decision (N3); see `docs/PERMISSIONS.md` §0 and the
+   datasheet. (b) Inside the app, award text is **always redacted** first
+   (`bima.privacy.redact.redact_award`, owner's decision of 14 Oct, confirmed
+   16 Nov): no screen, letter or precedent snippet shows a complainant's name.
+   The redactor's held-out recall is 0.835, so about one mention in six can
+   still leak; anything shown publicly needs a human look as well.
+7. **Market coverage is measured, and low for health** (16 Nov, against the
+   owner's IRDAI downloads): 57 of 691 retail individual health products
+   (8.2%) and 265 of 971 active individual life products (27.3%) have a held
+   document. The health list stops at FY2022-23 and marks nothing withdrawn,
+   so health coverage is a floor; 86 held health UINs were filed after the
+   list ends (`reports/B4_coverage.md`).
 8. **The B1 benchmark cannot be regenerated as run:** query ids were not
    saved, the run used the pre-dedup corpus, and the code of the day is not
    recoverable.

@@ -1,0 +1,107 @@
+"""B9: upload the award corpus package to a Hugging Face dataset. Dry run by default.
+
+Nothing is published unless every gate below passes AND --publish is given:
+
+1. the package exists (``python scripts/package_award_corpus.py`` builds
+   ``dist/award_corpus/``) and every file's SHA-256 matches
+   ``results/b9_package.json``;
+2. ``docs/PERMISSIONS.md`` records the professor's permission (the line
+   ``PROFESSOR PERMISSION: RECORDED`` is present, written by the owner);
+3. the datasheet's takedown contact is filled in (no "to be supplied");
+4. ``HF_TOKEN`` is in the environment or the checkout's ``.env``.
+
+The token is read, used and never printed, logged or written anywhere; the
+dry run says only whether one was found. The dataset is created private
+first and stays private unless --public is given, so the owner can look at
+it on the website before anyone else can.
+
+    python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name>          # dry run
+    python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --publish
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "dist" / "award_corpus"
+RECORD = ROOT / "results" / "b9_package.json"
+PERMISSIONS = ROOT / "docs" / "PERMISSIONS.md"
+DATASHEET = ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md"
+PERMISSION_LINE = "PROFESSOR PERMISSION: RECORDED"
+
+
+def token() -> str | None:
+    value = os.environ.get("HF_TOKEN", "").strip()
+    if value:
+        return value
+    data_root = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
+    for env in (ROOT / ".env", data_root / ".env"):
+        if not env.exists():
+            continue
+        for line in env.read_text(encoding="utf-8").splitlines():
+            name, sep, val = line.partition("=")
+            if sep and name.strip() == "HF_TOKEN" and val.strip():
+                return val.strip().strip('"').strip("'")
+    return None
+
+
+def checks() -> list[tuple[str, bool, str]]:
+    out = []
+    record = json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.exists() else {}
+    files = record.get("files", {})
+    bad = []
+    for name, meta in files.items():
+        path = PACKAGE / name
+        if not path.exists():
+            bad.append(f"{name} missing")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
+            bad.append(f"{name} hash differs")
+    out.append(("package built and hashes match results/b9_package.json",
+                bool(files) and not bad, "; ".join(bad) or f"{len(files)} files"))
+    perm = PERMISSIONS.read_text(encoding="utf-8") if PERMISSIONS.exists() else ""
+    out.append(("professor's permission recorded in docs/PERMISSIONS.md",
+                PERMISSION_LINE in perm, f"needs the line '{PERMISSION_LINE}'"))
+    sheet = DATASHEET.read_text(encoding="utf-8") if DATASHEET.exists() else ""
+    out.append(("takedown contact filled in the datasheet",
+                "to be supplied" not in sheet.lower(), "datasheet still says 'to be supplied'"))
+    out.append(("HF_TOKEN available", token() is not None, "add HF_TOKEN to .env"))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", required=True, help="<hf-user>/<dataset-name>")
+    ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--public", action="store_true", help="make the dataset public (default private)")
+    args = ap.parse_args()
+    results = checks()
+    for name, ok, why in results:
+        print(f"  [{'ok' if ok else '  '}] {name}" + ("" if ok else f"  ({why})"))
+    files = sorted(p for p in PACKAGE.glob("*") if p.is_file()) if PACKAGE.exists() else []
+    print(f"would upload {len(files)} files to datasets/{args.repo} "
+          f"({'public' if args.public else 'private'}):")
+    for p in files:
+        print(f"    {p.name}  {p.stat().st_size:,} bytes")
+    if not args.publish:
+        print("dry run: nothing uploaded")
+        return 0
+    if not all(ok for _, ok, _ in results):
+        print("refused: a gate above is not met")
+        return 2
+    from huggingface_hub import HfApi
+    api = HfApi(token=token())
+    api.create_repo(args.repo, repo_type="dataset", private=not args.public, exist_ok=True)
+    api.upload_folder(folder_path=str(PACKAGE), repo_id=args.repo, repo_type="dataset",
+                      commit_message="Award corpus release (see DATASHEET.md)")
+    print(f"uploaded to https://huggingface.co/datasets/{args.repo} "
+          f"({'public' if args.public else 'private'})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

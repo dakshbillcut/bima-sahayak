@@ -86,6 +86,11 @@ The map of every dropped id is released as `award_duplicates.jsonl`.
 * Many awards state a medical condition, which is sensitive personal data under India's Digital Personal Data Protection Act, 2023.
 * The awards were published by the Council for Insurance Ombudsmen itself.
 
+**Two rules, both by the owner's decision.** The dataset is released with
+names (N3, 11 Nov 2026). The Bima Sahayak app never shows award text without
+first passing it through its redactor (`bima.privacy.redact.redact_award`;
+held-out recall 0.835), so the app and this dataset deliberately differ.
+
 See "Uses" and `docs/PERMISSIONS.md`.
 
 ## Collection process
