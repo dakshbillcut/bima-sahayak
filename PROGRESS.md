@@ -223,7 +223,8 @@ of `personal/policy.py`, superseded by the one on `main`.
 
 ### RUNNING jobs
 
-(none)
+* **RUNNING (16 Nov, from about 04:30 IST): A5 450-letter evaluation**, Anthropic API, task `A4A5_claims`, expected to finish about 07:00 IST. No GPU.
+* **RUNNING (16 Nov, from about 05:00 IST): A3 clause probabilities**, GPU (B6 ModernBERT-large, 5 seeds, read-only from Track B's worktree), about 10 minutes.
 
 ---
 
