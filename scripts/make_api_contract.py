@@ -184,6 +184,21 @@ DESCRIPTIONS = {
         "`not_supported` items, so nothing is typed twice.\n\n"
         "`400` when there is no settlement, or when nothing in it is "
         "disputed."),
+    ("POST", "/api/terms"): (
+        "A3. Terms to watch for one policy: `{\"policy\": {\"doc_id\"}}` (or `uin`, "
+        "or a whole `spec` for an uploaded wording). Three parts (definitions in "
+        "`docs/TERM_FLAGS.md`).\n\n"
+        "`market.flags[]`: terms worse than at least 75% of the parsed in-patient "
+        "policies that state the same term, each with `worse_than`, `n`, "
+        "`worse_than_pct` (floored), `reason`, `page` and `quote`; "
+        "`market.not_stated[]` names terms the wording does not state. "
+        "`wording.flags{}`: the B6 model's clause flags by kind, `flagged[]` "
+        "(at or above the threshold) and `possible[]`, each with page, heading, "
+        "text and probability; every one is `provisional: true` (threshold set on "
+        "silver labels). `wording.available` is false for an uploaded wording. "
+        "`evidence.grounds{}`: Ombudsman health complaints mentioning each ground "
+        "and the share won by the policyholder with a 95% interval, and award "
+        "excerpts with names removed. Show `disclaimer`."),
     ("POST", "/api/claim/pack"): (
         "A4. The reimbursement claim pack. Same request as `/api/claim/audit` "
         "plus `who` (`policyholder`, `patient`, `hospital`, and optional "

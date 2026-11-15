@@ -1,0 +1,113 @@
+{
+  "config": {
+    "precision_target": 0.8,
+    "threshold_set": "silver_dev",
+    "threshold_status": "provisional: silver-dev labels are two models' agreement; switch threshold_set to the human dev set when C4 is done",
+    "threshold_floor": 0.5,
+    "min_predictions_above_threshold": 10,
+    "market_worse_than_pct": 75
+  },
+  "flags": {
+    "ambiguous": {
+      "labelled": 780,
+      "positives": 185,
+      "precision_at_0.5": 0.7688,
+      "chosen": {
+        "threshold": 0.63,
+        "precision": 0.8027,
+        "precision_ci95": [
+          0.731,
+          0.859
+        ],
+        "predicted": 147,
+        "recall": 0.6378
+      }
+    },
+    "discretionary": {
+      "labelled": 1159,
+      "positives": 78,
+      "precision_at_0.5": 0.9012,
+      "chosen": {
+        "threshold": 0.5,
+        "precision": 0.9012,
+        "precision_ci95": [
+          0.817,
+          0.9491
+        ],
+        "predicted": 81,
+        "recall": 0.9359
+      }
+    },
+    "undefined_term": {
+      "labelled": 794,
+      "positives": 402,
+      "precision_at_0.5": 0.9002,
+      "chosen": {
+        "threshold": 0.5,
+        "precision": 0.9002,
+        "precision_ci95": [
+          0.8675,
+          0.9256
+        ],
+        "predicted": 411,
+        "recall": 0.9204
+      }
+    },
+    "hidden_limitation": {
+      "labelled": 769,
+      "positives": 50,
+      "precision_at_0.5": 0.8222,
+      "chosen": {
+        "threshold": 0.5,
+        "precision": 0.8222,
+        "precision_ci95": [
+          0.6867,
+          0.9071
+        ],
+        "predicted": 45,
+        "recall": 0.74
+      }
+    }
+  },
+  "model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4",
+  "_provenance": {
+    "script": "scripts\\build_term_flags.py",
+    "argv": [],
+    "git": {
+      "commit": "2090a521db28",
+      "dirty": true,
+      "branch": "main"
+    },
+    "seed": null,
+    "utc": "2026-11-15T22:32:07+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\a3_clause_probs.json": {
+        "exists": true,
+        "bytes": 1381274,
+        "sha256": "b98305a23c369d5a"
+      },
+      "data\\benchmarks\\b6\\silver_dev.json": {
+        "exists": true,
+        "bytes": 1373361,
+        "sha256": "fd5dd1698adea5c4"
+      },
+      "configs\\term_flags.json": {
+        "exists": true,
+        "bytes": 304,
+        "sha256": "2acd92c53f2a710c"
+      }
+    }
+  }
+}

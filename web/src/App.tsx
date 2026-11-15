@@ -8,6 +8,7 @@ import { PreauthScreen } from "./features/preauth/PreauthScreen";
 import { MyPolicyScreen } from "./features/mypolicy/MyPolicyScreen";
 import { ClaimScreen } from "./features/claim/ClaimScreen";
 import { AppealScreen } from "./features/appeal/AppealScreen";
+import { TermsScreen } from "./features/terms/TermsScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
@@ -22,6 +23,7 @@ const SCREENS = [
   { id: "appeal", label: "Appeal", render: () => <AppealScreen /> },
   { id: "estimate", label: "Before admission", render: () => <EstimateScreen /> },
   { id: "preauth", label: "Pre-authorisation pack", render: () => <PreauthScreen /> },
+  { id: "terms", label: "Terms to watch", render: () => <TermsScreen /> },
   { id: "policies", label: "Policy scores", render: () => <PoliciesScreen /> },
   { id: "scorecard", label: "Insurer scorecard", render: () => <ScorecardScreen /> },
   { id: "porting", label: "Switching and porting", render: () => <PortingScreen /> },

@@ -245,6 +245,12 @@ def main() -> None:
     assert not exported["violations"], exported["violations"]
     write("appeal_export", exported)
 
+    # A3: terms to watch, on the claim example's policy (Star Net Plus).
+    status, terms = dispatch("POST", "/api/terms",
+                             {"policy": {"doc_id": "a8c45d23cf55f1c0"}})
+    assert status == 200, terms
+    write("terms", terms)
+
     # V1: the policy scores.
     status, psum = dispatch("GET", "/api/policies/summary")
     assert status == 200, psum

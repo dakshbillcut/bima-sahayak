@@ -17,6 +17,7 @@
  * No money is computed here.
  */
 import { useState } from "react";
+import { TermsPanel } from "../terms/TermsPanel";
 import { inr } from "../../lib/api";
 import {
   EXAMPLE,
@@ -444,6 +445,8 @@ export function MyPolicyScreen() {
                 </div>
                 <div className="note">{result.disclaimer} {result.privacy}</div>
               </div>
+
+              {policy && <TermsPanel docId={policy.doc_id} />}
             </>
           )}
         </section>

@@ -34,6 +34,7 @@ from .porting import porting
 from .preauth import build_pack
 from .scorecard import scorecard
 from .settings import SETTINGS
+from .terms import terms as terms_of
 from .voice import LANGUAGES, transcribe
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -196,6 +197,11 @@ def appeal_export_route(payload: dict) -> tuple[int, dict]:
     return 200, appeal_export(payload)
 
 
+def terms_route(payload: dict) -> tuple[int, dict]:
+    """A3: terms to watch: market comparison, dicey wording, dispute evidence."""
+    return 200, terms_of(payload)
+
+
 def policies(payload: dict) -> tuple[int, dict]:
     """V1: every scored policy, with its clarity and coverage scores."""
     return 200, policy_listing(payload)
@@ -257,6 +263,7 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("GET", "/api/policies/summary"): policy_summary,
     ("POST", "/api/policies"): policies,
     ("POST", "/api/policy"): policy_detail,
+    ("POST", "/api/terms"): terms_route,
     # Track B's screens (W1, W4). Registered here because the router is
     # Track A-owned; the handlers are entirely Track B's.
     ("POST", "/api/scorecard"): scorecard,

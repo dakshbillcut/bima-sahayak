@@ -196,5 +196,55 @@
     },
     "principal_published": "Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i), 27 April 2017"
   },
-  "offline": true
+  "offline": true,
+  "precedent_suggestions": {
+    "available": true,
+    "awards": [
+      {
+        "case_no": "OIC/1/131",
+        "insurer_normalised": "Oriental Insurance",
+        "centre": "Ahmedabad",
+        "award_year": 2004,
+        "outcome": "allowed",
+        "denial_grounds": [
+          "policy_exclusion"
+        ],
+        "source_doc": "GIC__mediclaim__MediClaim-Book2.pdf",
+        "source_page_start": 5,
+        "award_id": "17d7b0b8b5575ae9"
+      },
+      {
+        "case_no": "11-008-0182",
+        "insurer_normalised": null,
+        "centre": "Bhubaneswar",
+        "award_year": 2007,
+        "outcome": "allowed",
+        "denial_grounds": [
+          "pre_existing_disease"
+        ],
+        "source_doc": "GIC__mediclaim__MediClaim-Book8.pdf",
+        "source_page_start": 42,
+        "award_id": "de9db40dceb589b2"
+      },
+      {
+        "case_no": "11-002-0295-10",
+        "insurer_normalised": null,
+        "centre": "Ahmedabad",
+        "award_year": 2009,
+        "outcome": "allowed",
+        "denial_grounds": [
+          "late_submission",
+          "not_medically_necessary",
+          "policy_exclusion",
+          "pre_existing_disease",
+          "waiting_period"
+        ],
+        "source_doc": "GIC__mediclaim__MediClaim-Book12.pdf",
+        "source_page_start": 19,
+        "award_id": "54be6fff3e8ead8b"
+      }
+    ],
+    "method": "BM25 over 1356 health awards (models/bm25); top 25 hits, kept if decided for the policyholder and carrying a case number",
+    "caution": "Possibly comparable decisions, found by word overlap. Read one before citing it; the letter cites only those you add."
+  }
 }
