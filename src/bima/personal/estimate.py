@@ -29,7 +29,6 @@ from ..engine.claims import adjudicate
 from ..engine.exclusions import find_exclusions
 from ..eval.gate import gate
 from ..reference.non_payable import match as match_non_payable
-from ..schemas.build import absent
 from ..schemas.claim import ChargeHead, ClaimInput, ClaimLine
 from ..schemas.policy_spec import LimitBasis, PolicySpec
 from .policy import PersonalPolicy, effective_spec, from_user
@@ -131,13 +130,10 @@ def _resolve(pp: PersonalPolicy, adm: Admission) -> _Resolved:
         assumed.append("sum_insured")
 
     if not pp.cumulative_bonus.given:
-        # The parsed wording's figure is the rate a bonus *accrues* at ("5% of
-        # sum insured per claim-free year"), not a bonus this customer has.
-        # The engine would add it to the sum insured as if earned. How much
-        # has accrued is on the schedule, so without it none is credited.
-        if not spec.cumulative_bonus_pct.is_missing:
-            spec.cumulative_bonus_pct = absent(
-                "accrual rate in the wording; the accrued bonus was not given")
+        # How much bonus has accrued is on the schedule, so without it none is
+        # credited. (The wording's accrual rate is cumulative_bonus_rate_pct
+        # since Track B's parser split, 46d5fca; A2's workaround that blanked
+        # a rate held in cumulative_bonus_pct was dropped on 16 Nov 2026.)
         assumed.append("cumulative_bonus")
     if not pp.deductible.given and spec.deductible.is_missing:
         assumed.append("deductible")
