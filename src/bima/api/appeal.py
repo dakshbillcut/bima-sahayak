@@ -342,8 +342,8 @@ def export_letter(payload: dict) -> dict:
     edited = payload.get("edited_text")
     if isinstance(edited, str) and edited.strip() and edited != text:
         sheet, elig = _sheet_and_eligibility(request)
-        found = factlock.verify(
-            edited, sheet, extra_rules=tuple(f.rule for f in elig.findings))
+        checked, extra = letters.lock_inputs(sheet, elig)
+        found = factlock.verify(edited, checked, extra_rules=extra)
         text, source = edited, "edited by you"
         violations = [v.as_dict() for v in found]
 

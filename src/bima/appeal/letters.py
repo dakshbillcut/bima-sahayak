@@ -30,7 +30,9 @@ whole project argues against.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
+from datetime import date
 
 from . import factlock, rules
 from .eligibility import Eligibility
@@ -397,6 +399,33 @@ def _missing_required(text: str, sheet: FactSheet) -> tuple[str, ...]:
     return tuple(missing)
 
 
+#: Rule references inside an eligibility finding's own words, e.g. "4(1)(h)".
+_RULE_IN_TEXT = re.compile(r"\b\d+(?:\([0-9a-z]+\))+")
+
+
+def lock_inputs(sheet: FactSheet, elig: Eligibility) -> tuple[FactSheet, tuple[str, ...]]:
+    """The sheet and extra rules the fact lock checks a letter against.
+
+    Everything the model is shown may be repeated: the dates the checker
+    derived, the Rules' retrieval date, and every rule the eligibility result
+    names, including those inside a finding's own words ("4(1)(h) an
+    insurance policy taken ... in an individual capacity"). The returned
+    sheet is for checking only (the templates print every date on the sheet
+    they are given). One function for the drafter, the export re-check and
+    the evaluation, so they cannot drift (the 450-letter run found the lock
+    flagging both, 16 Nov 2026).
+    """
+    retrieved = (getattr(elig, "source", None) or {}).get("retrieved")
+    checked = with_dates(sheet, filing_deadline=elig.filing_deadline,
+                         ombudsman_open_from=elig.open_from,
+                         rules_retrieved=(date.fromisoformat(retrieved)
+                                          if retrieved else None))
+    extra = [f.rule for f in elig.findings]
+    for f in elig.findings:
+        extra += _RULE_IN_TEXT.findall(f"{f.requirement} {f.detail}")
+    return checked, tuple(dict.fromkeys(extra))
+
+
 def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
           client=None, model: str = "", max_tokens: int = 2000,
           allow_approximations: bool = False) -> Draft:
@@ -409,6 +438,7 @@ def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
     # and the lock can still verify them.
     sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
                        ombudsman_open_from=elig.open_from)
+    checked, extra = lock_inputs(sheet, elig)
     if kind == "ombudsman":
         missing = uncovered_dates(sheet, elig)
         if missing:
@@ -418,7 +448,6 @@ def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
                 f"the letter's figures stay checkable")
     template = (grievance_template(sheet) if kind == "grievance"
                 else ombudsman_template(sheet, elig))
-    extra = tuple(f.rule for f in elig.findings)
 
     if client is None:
         return Draft(kind=kind, text=template, source="template",
@@ -443,7 +472,7 @@ def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
                          model=model or getattr(response, "model", ""),
                          notes=(f"model call failed: {response.error}",))
         text = response.text
-        found = factlock.verify(text, sheet, extra_rules=extra)
+        found = factlock.verify(text, checked, extra_rules=extra)
         if allow_approximations:
             found = [v for v in found if v.severity != "approximation"]
         if attempt == 1:

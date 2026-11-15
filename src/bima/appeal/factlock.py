@@ -104,13 +104,15 @@ CURRENCY_MARKS = ("₹", "rs.", "rs", "inr", "rupees", "rupee")
 #: fabricated amount. Sentence punctuation is not a thousands separator.
 _NUM = r"\d+(?:,\d+)*(?:\.\d+)?"
 
+#: The mark must not follow a letter: "appears.\n3." is not "Rs. 3"
+#: (found in the 450-letter run, 16 Nov 2026).
 AMOUNT_WITH_MARK = re.compile(
-    rf"(?:(?P<pre>₹|Rs\.?|INR|rupees?)\s*(?P<a>{_NUM})"
+    rf"(?:(?P<pre>₹|(?<![A-Za-z])(?:Rs\.?|INR|rupees?))\s*(?P<a>{_NUM})"
     rf"|(?P<b>{_NUM})\s*(?P<post>/-|rupees?|₹))",
     re.IGNORECASE)
 
 SCALED = re.compile(
-    rf"(?:(?P<mark>₹|Rs\.?|INR|rupees?)\s*)?"
+    rf"(?:(?P<mark>₹|(?<![A-Za-z])(?:Rs\.?|INR|rupees?))\s*)?"
     rf"(?P<num>{_NUM}|[a-z]+(?:-[a-z]+)?)\s*"
     rf"(?P<scale>lakhs?|lacs?|crores?|cr)\b",
     re.IGNORECASE)
@@ -136,9 +138,11 @@ TEXT_DATE_MDY = re.compile(
 #: "the clause that ..." in model prose was read as clause "that" and failed
 #: the lock; templates never write such prose, so V2's characterisation on
 #: templates could not see it (found by the A5 pilot, 16 Nov 2026). The cost:
-#: an unnumbered reference ("clause IV") is not checked.
+#: an unnumbered reference ("clause IV") is not checked. "clause" and its id
+#: must be on one line: "... the co-payment clause\n2. Hospital bill" is a
+#: list, not clause 2 (found in the 450-letter run, 16 Nov 2026).
 CLAUSE_REF = re.compile(
-    r"\bclause\s+(?P<id>(?=[0-9A-Za-z._]*[0-9_])[0-9A-Za-z_]+(?:\.[0-9A-Za-z_]+)*)",
+    r"\bclause[ \t]+(?P<id>(?=[0-9A-Za-z._]*[0-9_])[0-9A-Za-z_]+(?:\.[0-9A-Za-z_]+)*)",
     re.IGNORECASE)
 RULE_REF = re.compile(
     r"\brule\s+(?P<id>\d+(?:\([0-9a-z]+\))*)", re.IGNORECASE)
@@ -441,7 +445,7 @@ def _looks_rounded(raw: str, value: Decimal) -> bool:
     the figure was written with a scale word, which is itself a statement of
     granularity ("1.48 lakh" claims precision to the thousand).
     """
-    if re.search(r"(?:lakhs?|lacs?|crores?|cr)", raw, re.IGNORECASE):
+    if re.search(r"\b(?:lakhs?|lacs?|crores?|cr)\b", raw, re.IGNORECASE):
         return True
     digits = str(int(value)) if value == value.to_integral_value() else ""
     return len(digits) > 3 and digits.endswith("000")

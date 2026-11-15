@@ -305,6 +305,47 @@ def template_check() -> dict:
             "failing": failing}
 
 
+FIRST_DRAFTS = ROOT / "results" / "a5_letters_first_drafts.json"
+
+
+def rescore() -> dict:
+    """The same 450 first drafts under the current lock (amendment 3).
+
+    ``results/a5_letters_first_drafts.json`` holds each row's first draft,
+    recovered from the response cache with the as-run code's prompts; the
+    as-run lock on it reproduces every row's recorded violations (450/450).
+    No call is made."""
+    from bima.appeal import factlock, letters
+    from bima.eval.stats import wilson
+
+    if not FIRST_DRAFTS.exists():
+        return {"available": False}
+    drafts = json.loads(FIRST_DRAFTS.read_text(encoding="utf-8"))
+    scenarios = {s["scenario"]: s for s in json.loads(SCENARIOS.read_text(encoding="utf-8"))}
+    rows = [json.loads(x) for x in ROWS.read_text(encoding="utf-8").splitlines()]
+    per_model: dict[str, dict] = {}
+    remaining = []
+    for r in rows:
+        sheet, elig = sheet_for(scenarios[r["scenario"]])
+        checked, extra = letters.lock_inputs(sheet, elig)
+        text = drafts[f"{r['scenario']}|{r['model']}|{r['sample']}"]
+        found = [v for v in factlock.verify(text, checked, extra_rules=extra)
+                 if v.severity != "approximation"]
+        m = per_model.setdefault(r["model"], {"n": 0, "k": 0, "kinds": {}})
+        m["n"] += 1
+        if found:
+            m["k"] += 1
+            for v in found:
+                m["kinds"][v.kind] = m["kinds"].get(v.kind, 0) + 1
+            remaining.append({"scenario": r["scenario"], "model": r["model"],
+                              "sample": r["sample"], "violations": [v.as_dict() for v in found]})
+    for m in per_model.values():
+        w = wilson(m["k"], m["n"])
+        m["rate"] = round(m["k"] / m["n"], 4)
+        m["ci95"] = [round(w.lo, 4), round(w.hi, 4)]
+    return {"available": True, "per_model": per_model, "remaining": remaining}
+
+
 def analyse() -> None:
     from bima.eval.stats import wilson
     from bima.runprov import write_json
@@ -374,6 +415,7 @@ def analyse() -> None:
         }
     out["total_cost_usd"] = round(sum(v["cost_usd"] for v in out["per_model"].values()), 4)
     out["lock_on_templates"] = template_check()
+    out["rescored_under_fixed_lock"] = rescore()
     write_json(OUT, out, script=__file__, seed=SEED, inputs=[ROWS])
     print(json.dumps(out, indent=1)[:4000])
 

@@ -215,3 +215,17 @@ def test_the_retry_prompt_carries_the_fact_sheet(sheet, elig):
     assert "Eligibility assessment" in retry
     assert "1,84,275" in retry           # the rejected draft is still quoted
     assert letters.DISCLAIMER in retry   # and the closing line still required
+
+
+def test_what_the_eligibility_result_tells_the_model_may_be_repeated(sheet, elig):
+    """The model is given the eligibility result, including the Rules'
+    retrieval date and the rule references in each finding's detail
+    ("4(1)(h) an insurance policy taken ... in an individual capacity"). A
+    letter repeating them is not inventing anything (found in the 450-letter
+    run, 16 Nov 2026)."""
+    from bima.appeal import rules
+    checked, extra = letters.lock_inputs(sheet, elig)
+    retrieved = rules.SOURCE["retrieved"]
+    text = (f"The Rules (retrieved {retrieved}) apply; the policy was taken in an "
+            f"individual capacity (rule 3; rule 4(1)(h)). " + letters.DISCLAIMER)
+    assert factlock.verify(text, checked, extra_rules=extra) == []

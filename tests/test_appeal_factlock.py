@@ -269,3 +269,25 @@ def test_an_unapplied_numbered_clause_is_still_a_violation():
                   insurer_paid=96000, dates={})
     v = factlock.verify("Under clause 9.9 nothing is payable.", sheet)
     assert [x.kind for x in v] == ["clause"]
+
+
+# ---- found in the 450-letter run (16 Nov 2026): 13 of 15 flags were the lock's ----
+
+@pytest.mark.parametrize("text", [
+    "send me the exact clause where it appears.\n3. Send me a written reply.",
+    "on a claim the policy covers.\n\n4.2 Of that amount, part relates to co-pay.",
+])
+def test_a_word_ending_in_rs_is_not_a_rupee_mark(text):
+    assert [m for m in factlock.extract(text) if m.kind == "amount"] == []
+
+
+def test_a_list_item_ending_in_clause_is_not_joined_to_the_next_number():
+    text = "1. Copy of the policy, including the co-payment clause\n2. Hospital bill"
+    assert [m for m in factlock.extract(text) if m.kind == "clause"] == []
+
+
+@pytest.mark.parametrize("text, kind", [("You paid Rs. 4,000 less.", "amount"),
+                                        ("You paid Rs\n4,000 less.", "amount"),
+                                        ("under clause 4.3 of the policy", "clause")])
+def test_real_references_are_still_found(text, kind):
+    assert [m.kind for m in factlock.extract(text)] == [kind]

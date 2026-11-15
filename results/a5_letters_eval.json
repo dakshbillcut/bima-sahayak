@@ -1,0 +1,441 @@
+{
+  "per_model": {
+    "claude-haiku-5-5": {
+      "letters": 150,
+      "violation_before_lock": {
+        "k": 5,
+        "n": 150,
+        "rate": 0.0333,
+        "ci95": [
+          0.0143,
+          0.0757
+        ]
+      },
+      "per_fault_type": {
+        "amount": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "date": {
+          "k": 3,
+          "n": 150,
+          "rate": 0.02,
+          "ci95": [
+            0.0068,
+            0.0571
+          ]
+        },
+        "clause": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "rule": {
+          "k": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        },
+        "case_no": {
+          "k": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        }
+      },
+      "approximation_only": 0,
+      "wrong_rule": {
+        "k": 0,
+        "n": 150,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.025
+        ]
+      },
+      "delivered": {
+        "model_first_try": 145,
+        "model_after_regeneration": 4,
+        "template_after_failure": 1,
+        "violations_rechecked": 0,
+        "figures_in_delivered_letters": 3571,
+        "figures_traced": 3571
+      },
+      "regeneration_fixed": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "ci95": [
+          0.3755,
+          0.9638
+        ]
+      },
+      "all_three_samples_pass": {
+        "k": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci95": [
+          0.7864,
+          0.9565
+        ]
+      },
+      "ombudsman_missing_rule_14_2_item": {
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0487
+        ]
+      },
+      "cost_usd": 0.2416,
+      "cost_per_letter_usd": 0.00161,
+      "mean_output_tokens_per_call": 2537.3,
+      "calls": 155,
+      "stopped_on_max_tokens": 0,
+      "errors": 0
+    },
+    "claude-sonnet-5-5": {
+      "letters": 150,
+      "violation_before_lock": {
+        "k": 5,
+        "n": 150,
+        "rate": 0.0333,
+        "ci95": [
+          0.0143,
+          0.0757
+        ]
+      },
+      "per_fault_type": {
+        "amount": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "date": {
+          "k": 2,
+          "n": 150,
+          "rate": 0.0133,
+          "ci95": [
+            0.0037,
+            0.0473
+          ]
+        },
+        "clause": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "rule": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "case_no": {
+          "k": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        }
+      },
+      "approximation_only": 0,
+      "wrong_rule": {
+        "k": 1,
+        "n": 150,
+        "rate": 0.0067,
+        "ci95": [
+          0.0012,
+          0.0368
+        ]
+      },
+      "delivered": {
+        "model_first_try": 145,
+        "model_after_regeneration": 5,
+        "template_after_failure": 0,
+        "violations_rechecked": 0,
+        "figures_in_delivered_letters": 4371,
+        "figures_traced": 4371
+      },
+      "regeneration_fixed": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.5655,
+          1.0
+        ]
+      },
+      "all_three_samples_pass": {
+        "k": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci95": [
+          0.7864,
+          0.9565
+        ]
+      },
+      "ombudsman_missing_rule_14_2_item": {
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0487
+        ]
+      },
+      "cost_usd": 4.7909,
+      "cost_per_letter_usd": 0.03194,
+      "mean_output_tokens_per_call": 2511.2,
+      "calls": 155,
+      "stopped_on_max_tokens": 0,
+      "errors": 0
+    },
+    "claude-opus-5-5": {
+      "letters": 150,
+      "violation_before_lock": {
+        "k": 5,
+        "n": 150,
+        "rate": 0.0333,
+        "ci95": [
+          0.0143,
+          0.0757
+        ]
+      },
+      "per_fault_type": {
+        "amount": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "date": {
+          "k": 1,
+          "n": 150,
+          "rate": 0.0067,
+          "ci95": [
+            0.0012,
+            0.0368
+          ]
+        },
+        "clause": {
+          "k": 3,
+          "n": 150,
+          "rate": 0.02,
+          "ci95": [
+            0.0068,
+            0.0571
+          ]
+        },
+        "rule": {
+          "k": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        },
+        "case_no": {
+          "k": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        }
+      },
+      "approximation_only": 0,
+      "wrong_rule": {
+        "k": 0,
+        "n": 150,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.025
+        ]
+      },
+      "delivered": {
+        "model_first_try": 145,
+        "model_after_regeneration": 5,
+        "template_after_failure": 0,
+        "violations_rechecked": 0,
+        "figures_in_delivered_letters": 4221,
+        "figures_traced": 4221
+      },
+      "regeneration_fixed": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.5655,
+          1.0
+        ]
+      },
+      "all_three_samples_pass": {
+        "k": 47,
+        "n": 50,
+        "rate": 0.94,
+        "ci95": [
+          0.8378,
+          0.9794
+        ]
+      },
+      "ombudsman_missing_rule_14_2_item": {
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0487
+        ]
+      },
+      "cost_usd": 9.8843,
+      "cost_per_letter_usd": 0.0659,
+      "mean_output_tokens_per_call": 2606.0,
+      "calls": 155,
+      "stopped_on_max_tokens": 0,
+      "errors": 0
+    }
+  },
+  "design": "reports/A5_design.md",
+  "total_cost_usd": 14.9168,
+  "lock_on_templates": {
+    "templates_checked": 100,
+    "templates_failing": 0,
+    "failing": []
+  },
+  "rescored_under_fixed_lock": {
+    "available": true,
+    "per_model": {
+      "claude-haiku-5-5": {
+        "n": 150,
+        "k": 2,
+        "kinds": {
+          "date": 1,
+          "clause": 1
+        },
+        "rate": 0.0133,
+        "ci95": [
+          0.0037,
+          0.0473
+        ]
+      },
+      "claude-sonnet-5-5": {
+        "n": 150,
+        "k": 0,
+        "kinds": {},
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.025
+        ]
+      },
+      "claude-opus-5-5": {
+        "n": 150,
+        "k": 0,
+        "kinds": {},
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.025
+        ]
+      }
+    },
+    "remaining": [
+      {
+        "scenario": "S04",
+        "model": "claude-haiku-5-5",
+        "sample": 1,
+        "violations": [
+          {
+            "kind": "date",
+            "raw": "2024-09-24",
+            "normalised": "2024-09-24",
+            "reason": "matches no date in the fact sheet (['2024-08-21', '2024-08-24', '2024-09-03', '2024-09-10', '2024-09-30', '2025-09-30', '2026-10-22'])",
+            "severity": "fabricated"
+          }
+        ]
+      },
+      {
+        "scenario": "S17",
+        "model": "claude-haiku-5-5",
+        "sample": 1,
+        "violations": [
+          {
+            "kind": "clause",
+            "raw": "clause 13",
+            "normalised": "13",
+            "reason": "the engine did not apply clause 13; clauses applied were ['irdai/hlt/reg/cir/193/07/2020 annexure i', 'room_rent', 'you told us']",
+            "severity": "fabricated"
+          }
+        ]
+      }
+    ]
+  },
+  "_provenance": {
+    "script": "scripts\\run_a5_letters.py",
+    "argv": [
+      "--analyse"
+    ],
+    "git": {
+      "commit": "6f9324169c97",
+      "dirty": true,
+      "branch": "main"
+    },
+    "seed": 20261116,
+    "utc": "2026-11-15T22:42:31+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\a5_letters_rows.jsonl": {
+        "exists": true,
+        "bytes": 1760728,
+        "sha256": "2d2ddddb8826fc78"
+      }
+    }
+  }
+}

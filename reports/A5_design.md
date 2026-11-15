@@ -132,3 +132,21 @@ regeneration): Haiku 5.5 about $0.0018, Sonnet 5.5 about $0.030, Opus 5.5
 about $0.065; output tokens per call 1,758 to 4,020 (thinking included), no
 call stopped on `max_tokens`. Projected for 450 letters: about $14.70 plus
 regenerations, under the $20 line, so the main run keeps **3 samples**.
+
+**Amendment 3, 16 November 2026, after the main run (recorded before the
+report).** The run made 450 first drafts; the lock rejected 15 (5 per model).
+Reading all 15 in context: **2 are model errors** (both Haiku 5.5: a wrong
+discharge date; "clause 13(1)(b)" for rule 13(1)(b)) and **13 are the lock's
+own errors** on model prose: a list item ending in "clause" read together
+with the next line's number (4); the end of "appears." or "covers." read as
+"Rs." (3); the Rules' retrieval date, which the model is shown, not on the
+date allow-list (5); a rule reference inside an eligibility finding's own
+text, not on the rule allow-list (1). The lock was fixed for those four
+patterns (tests first; V2's characterisation re-run: 0/214 false positives,
+recall unchanged; 100/100 claim-path templates pass), and the same 450 first
+drafts were **re-scored without any new call**: they were recovered from the
+response cache with the as-run code's prompts (the as-run lock on them
+reproduces all 450 rows' recorded violations exactly). Both numbers are
+reported: as run (15/450) and re-scored (2/450). The classification of the 15
+is the session's own reading, quoted in full in the report for the owner to
+confirm (C7).
