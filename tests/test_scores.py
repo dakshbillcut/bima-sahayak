@@ -291,3 +291,49 @@ def test_the_published_run_matches_what_scores_md_promises():
         assert (c["score"] is None) == bool(c["reason"])
         if c["score"] is not None:
             assert c["n_defaults"] == len(c["defaults_used"])
+
+
+# ---------------------------- exclusions in the coverage score (16 Nov 2026)
+#
+# Owner's decision of 16 November: the coverage score applies each policy's
+# own exclusions. Until then `_policy_dict` -> `build_policy` gave every
+# scored policy an empty exclusion list, so the basket's maternity claim was
+# paid on policies that exclude maternity (reports/A0_engine_fixes.md §5).
+
+def _with_exclusions(s: PolicySpec, codes: list[str], *, maternity_wait=None):
+    from bima.schemas.policy_spec import Exclusion, WaitingPeriod
+    s.exclusions = sourced(
+        [Exclusion(code=c, title=TITLES[c], text=TITLES[c], is_standard=True)
+         for c in codes], doc_id=DOC, page=2, quote="Exclusions")
+    waits = [w for w in s.waiting_periods.value if w.kind != "maternity"]
+    if maternity_wait is not None:
+        waits.append(WaitingPeriod(kind="maternity", months=maternity_wait))
+    s.waiting_periods = sourced(waits, doc_id=DOC, page=2, quote="Waiting periods")
+    return s
+
+
+def _maternity_row(c):
+    return next(r for r in c.claims if r["key"] == "maternity")
+
+
+def test_a_maternity_exclusion_repudiates_the_baskets_maternity_claim():
+    base = coverage(_with_exclusions(spec(), []))
+    excluded = coverage(_with_exclusions(spec(), ["Excl18"]))
+    row = _maternity_row(excluded)
+    assert row["repudiated"] and row["policy_pays"] == 0
+    assert any("Excl18" in g for g in row["grounds"])
+    assert excluded.score < base.score
+
+
+def test_a_policy_with_maternity_cover_is_not_barred_by_excl18():
+    """A maternity waiting period means maternity is covered once served; the
+    basket's maternity claim falls at 48 months, after a 24-month wait."""
+    covered = coverage(_with_exclusions(spec(), ["Excl18"], maternity_wait=24))
+    row = _maternity_row(covered)
+    assert not any("Excl18" in g for g in row["grounds"])
+
+
+def test_an_exclusion_never_raises_the_coverage_score():
+    for codes in (["Excl18"], ["Excl04", "Excl18"], ["Excl08", "Excl15"]):
+        assert (coverage(_with_exclusions(spec(), codes)).score
+                <= coverage(_with_exclusions(spec(), [])).score)

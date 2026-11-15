@@ -114,6 +114,23 @@ same number is a monotone transform of the total and cannot reorder anything.
 
 ## 3. Coverage, 35 of 133 scored
 
+> **Amendment, 16 November 2026 (owner's decision): the coverage score now
+> applies each policy's own exclusions.** Until then every scored policy was
+> built with an empty exclusion list, so the basket's maternity claim was
+> paid on policies that exclude maternity (`reports/A0_engine_fixes.md` §5).
+> The policy's maternity waiting period is carried with the exclusions, since
+> it is what lifts Excl18 on a policy that covers maternity.
+>
+> **24 of the 35 scores moved, every one through the maternity claim
+> (Excl18), each down by 4.0 to 8.4 points.** Mean **65.4 → 60.6**; range
+> **41.4 – 84.1 → 37.4 – 84.1**; distinct scores **8 → 12**; Kendall tau-b
+> against basket B (which has no maternity claim, so its scores do not move)
+> **+0.976 → +0.930**. Clarity scores are untouched. Before the change the
+> scores were re-run on Track B's parser fixes (`c256ee2`) and moved
+> nothing, so the whole difference is the exclusions. The 24, with old and
+> new scores: `reports/V1_exclusions_amendment.md`. The figures below this
+> box are the pre-amendment ones and are kept as written.
+
 Mean **65.4**, range **41.4 – 84.1**, mean **3.54 assumed fields** per scored
 policy.
 

@@ -160,6 +160,21 @@ Edit a line amount and watch everything recompute.
 
 ---
 
+## V1 · Policy scores (1 minute)
+
+Open **Policy scores** and sort by **coverage**. Say:
+
+> Two scores, never merged: how clearly the wording is written, and how much
+> it pays on the same standard set of claims. 98 of 133 wordings state no
+> room-rent rule, so they get no coverage score, not a zero.
+
+Find **Care Plus** (Care Health, `CHIHLIP22047V012122`): coverage **71.6**.
+
+> Until 16 November this read 80.0. The policy excludes maternity (IRDAI
+> code Excl18), and the score now applies each policy's own exclusions, so
+> the standard maternity claim pays nothing here. 24 of the 35 scored
+> policies moved this way.
+
 ## A2 · My policy: the estimate on your own policy (2 minutes)
 
 Open **My policy** and click **Load the worked example**. Say what it is:

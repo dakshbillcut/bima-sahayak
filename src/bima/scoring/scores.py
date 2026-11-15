@@ -268,6 +268,18 @@ def coverage(spec: PolicySpec, basket: list[BasketClaim] | None = None
 
     policy_dict, defaults = _policy_dict(spec)
     engine_spec = build_policy(policy_dict)
+    # The policy's own exclusions (owner's decision, 16 November 2026; before
+    # it every scored policy had an empty list, reports/A0_engine_fixes.md
+    # §5). Its maternity waiting period goes with them: that is what lifts
+    # Excl18 on a policy that covers maternity once the wait is served.
+    if spec.exclusions is not None and not spec.exclusions.is_missing:
+        engine_spec.exclusions = spec.exclusions.model_copy(deep=True)
+    maternity = [w for w in (spec.waiting_periods.value or [])
+                 if w.kind == "maternity"]
+    if maternity:
+        engine_spec.waiting_periods.value = [
+            *engine_spec.waiting_periods.value,
+            *(w.model_copy() for w in maternity)]
 
     rows, shares = [], []
     for c in (basket or BASKET):
