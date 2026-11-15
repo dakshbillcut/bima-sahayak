@@ -1,0 +1,48 @@
+{
+  "pdfs": 3392,
+  "pdfs_by_folder": {
+    "health_wordings": 214,
+    "life_wordings": 2525,
+    "cis": 251,
+    "wordings": 402
+  },
+  "pdfs_with_a_uin": {
+    "health_wordings": 113,
+    "life_wordings": 2069,
+    "cis": 25,
+    "wordings": 6
+  },
+  "distinct_shas": 1944,
+  "distinct_uins": 1434,
+  "uins_by_pattern": {
+    "life": 1318,
+    "old": 15,
+    "nonlife": 101
+  },
+  "read_errors": 2,
+  "pages_read": 3,
+  "_provenance": {
+    "script": "scripts\\extract_held_uins.py",
+    "argv": [],
+    "git": {
+      "commit": "727d0b8c0d8f",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-15T21:26:17+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

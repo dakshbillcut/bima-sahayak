@@ -14,6 +14,7 @@ from bima.llm.budget import (
     NEEDS_APPROVAL,
     TOTAL_CAP,
     ApprovalRequired,
+    BudgetError,
     BudgetExceeded,
     Ledger,
     LedgerCorrupt,
@@ -37,7 +38,9 @@ TEST_TOTAL = Decimal("25")
 def test_caps_match_the_november_plan():
     """Part 1, section 1.4 of the November plan: $200 of new Anthropic budget."""
     new = {k: v for k, v in CAPS.items() if k not in LEGACY_CAPS}
-    assert new == {"B3_ladder": Decimal("70"), "B6_termrisk": Decimal("15"),
+    # 16 Nov moves out of B6_termrisk: 0.60 to B3_ladder, B7_readers 6, B8_counterfactual 4.
+    assert new == {"B3_ladder": Decimal("70.60"), "B6_termrisk": Decimal("4.40"),
+                   "B7_readers": Decimal("6"), "B8_counterfactual": Decimal("4"),
                    "B4B5_docs": Decimal("10"), "B5_r6_annotator": Decimal("5"),
                    "A1_advisor": Decimal("40"), "A4A5_claims": Decimal("25"),
                    "demo_nov": Decimal("5"), "reserve_nov": Decimal("30")}
@@ -49,7 +52,7 @@ def test_caps_match_the_november_plan():
 def test_legacy_tasks_are_closed_at_what_they_committed():
     """October tasks keep their history but take no new spend."""
     assert set(LEGACY_CAPS) == {"R5", "V2V3", "demo", "reserve",
-                                "claude_direct", "claude_direct_A"}
+                                "claude_direct", "claude_direct_A", "oct22_trackA_untracked"}
     assert LEGACY_CAPS["V2V3"] == LEGACY_CAPS["demo"] == LEGACY_CAPS["claude_direct_A"] == 0
     for task, cap in LEGACY_CAPS.items():
         assert CAPS[task] == cap
@@ -286,3 +289,35 @@ def test_estimate_errs_high():
 def test_zero_estimate_is_refused(path):
     with pytest.raises(ValueError):
         Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL).reserve("demo", 0, model="m")
+
+
+def test_outside_spend_is_recorded_only_on_a_closed_task_and_counts(path):
+    led = Ledger(path)
+    with pytest.raises(BudgetError):
+        led.record_outside_ledger("B3_ladder", 1, model="m", note="x")
+    led.record_outside_ledger("oct22_trackA_untracked", "30", model="ladder",
+                              note="estimated from tokens")
+    s = led.summary().tasks["oct22_trackA_untracked"]
+    assert s.settled == Decimal("30") and s.remaining == 0
+    with pytest.raises(BudgetExceeded):
+        led.reserve("oct22_trackA_untracked", Decimal("0.01"), model="m")
+
+
+def test_close_stale_settles_open_reservations_at_their_estimate(path):
+    led = Ledger(path, caps=TEST_CAPS, total_cap=TEST_TOTAL)
+    rid = led.reserve("demo", Decimal("0.25"), model="m")
+    before = led.summary().tasks["demo"]
+    assert before.reserved == Decimal("0.25")
+    assert led.close_stale("demo", "test") == [rid]
+    after = led.summary().tasks["demo"]
+    assert after.reserved == 0 and after.settled == Decimal("0.25")
+    assert after.committed == before.committed
+
+
+def test_the_ledger_path_can_come_from_dotenv(monkeypatch, tmp_path):
+    import bima.llm.budget as b
+    monkeypatch.delenv("BIMA_SPEND_LEDGER", raising=False)
+    monkeypatch.setattr(b, "_from_dotenv", lambda key: str(tmp_path / "shared.jsonl"))
+    assert b.default_ledger_path() == tmp_path / "shared.jsonl"
+    monkeypatch.setenv("BIMA_SPEND_LEDGER", str(tmp_path / "env.jsonl"))
+    assert b.default_ledger_path() == tmp_path / "env.jsonl"

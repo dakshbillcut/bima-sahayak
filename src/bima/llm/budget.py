@@ -80,14 +80,23 @@ LEGACY_CAPS: dict[str, Decimal] = {
     "reserve": Decimal("1.52707283"),
     "claude_direct": Decimal("84.33959415000005236987"),
     "claude_direct_A": Decimal("0"),
+    # Track A's 22 Oct model ladder ran outside the ledger. Recorded on 16 Nov
+    # (owner's instruction) as one settle event marked "estimated, outside
+    # ledger", so the paper's total is honest. Closed: nothing new is charged.
+    "oct22_trackA_untracked": Decimal("30"),
 }
 
 #: The November plan (Part 1, section 1.4), in US dollars: $200 of Anthropic
 #: budget decided by the owner on 11 Nov 2026 (decision N4). Gemini and Sarvam
 #: credits are separate and not capped here.
+#: Moves of 16 Nov 2026 (owner's defaults, inside the $200): B6_termrisk gave
+#: $0.60 to B3_ladder (Haiku 4.5 arm on A3 v3), $6 to B7_readers and $4 to
+#: B8_counterfactual, leaving it $4.40 (it had spent $2.94).
 NOVEMBER_CAPS: dict[str, Decimal] = {
-    "B3_ladder": Decimal("70"),        # B3: fresh-claim model ladder, M2, M3
-    "B6_termrisk": Decimal("15"),      # B6: clause pre-labels, two families
+    "B3_ladder": Decimal("70.60"),     # B3: fresh-claim model ladder, M2, M3; B2 prompted arms
+    "B6_termrisk": Decimal("4.40"),    # B6: clause pre-labels, two families; zero-shot baseline
+    "B7_readers": Decimal("6"),        # B7: LLM bill readers, end to end
+    "B8_counterfactual": Decimal("4"),  # B8 item 4: counterfactual contamination; hard stop
     "B4B5_docs": Decimal("10"),        # B4/B5: document classification, premium tables
     "B5_r6_annotator": Decimal("5"),   # B5: R6 second annotator (Gemini first)
     "A1_advisor": Decimal("40"),       # A1: advisor chatbot and explainer
@@ -137,9 +146,27 @@ class LedgerCorrupt(BudgetError):
     """A ledger line does not parse. Fix the file; do not skip the line."""
 
 
+def _from_dotenv(key: str) -> str | None:
+    """``key`` from the checkout's ``.env`` (gitignored), if set there.
+
+    One setting makes every clone and worktree on a machine share one ledger:
+    put ``BIMA_SPEND_LEDGER=<path to the shared results/spend.jsonl>`` in each
+    checkout's ``.env``. The environment variable still wins.
+    """
+    env = Path(__file__).resolve().parents[3] / ".env"
+    try:
+        for line in env.read_text(encoding="utf-8").splitlines():
+            name, sep, value = line.partition("=")
+            if sep and name.strip() == key and value.strip():
+                return value.strip().strip('"').strip("'")
+    except OSError:
+        return None
+    return None
+
+
 def default_ledger_path() -> Path:
     """``results/spend.jsonl`` in the main checkout, shared by every worktree."""
-    override = os.environ.get("BIMA_SPEND_LEDGER")
+    override = os.environ.get("BIMA_SPEND_LEDGER") or _from_dotenv("BIMA_SPEND_LEDGER")
     if override:
         return Path(override)
     here = Path(__file__).resolve().parent
@@ -411,6 +438,42 @@ class Ledger:
         self._close(reservation_id, "settle", cost_usd=str(_money(cost_usd)),
                     prompt_tokens=prompt_tokens,
                     completion_tokens=completion_tokens, note=note)
+
+    def record_outside_ledger(self, task: str, cost_usd: float | Decimal, *,
+                              model: str, note: str) -> None:
+        """Record spend that happened without a reservation (estimated).
+
+        For history only: the task must be a closed legacy task, the note says
+        how the figure was estimated, and the event is marked so a
+        reconciliation never mistakes it for a billed figure.
+        """
+        if task not in LEGACY_CAPS:
+            raise BudgetError("only a closed legacy task can carry outside spend")
+        if not note.strip():
+            raise ValueError("say how the figure was estimated")
+        with self._locked():
+            self._append({"event": "settle", "id": f"outside-{uuid.uuid4().hex}",
+                          "task": task, "model": model,
+                          "cost_usd": str(_money(cost_usd)),
+                          "estimated_outside_ledger": True, "note": note,
+                          "utc": self._clock().isoformat()})
+
+    def close_stale(self, task: str, note: str) -> list[str]:
+        """Settle every open reservation of ``task`` at its estimate.
+
+        An unsettled reservation is already counted at its estimate; this only
+        stops it showing as "open". Returns the ids closed.
+        """
+        with self._locked():
+            events = self._events()
+        closed_ids = {e["id"] for e in events if e["event"] in ("settle", "cancel")}
+        open_ = [e for e in events if e["event"] == "reserve" and e["task"] == task
+                 and e["id"] not in closed_ids]
+        for e in open_:
+            self._close(e["id"], "settle", cost_usd=e["estimate_usd"],
+                        prompt_tokens=None, completion_tokens=None,
+                        note=f"stale reservation closed at its estimate: {note}")
+        return [e["id"] for e in open_]
 
     def cancel(self, reservation_id: str, note: str = "") -> None:
         """Release a reservation for a call that was never sent."""
