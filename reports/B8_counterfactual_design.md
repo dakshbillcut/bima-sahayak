@@ -77,3 +77,26 @@ BIMA_DATA_ROOT=<data> python scripts/b8_counterfactual.py build
 BIMA_DATA_ROOT=<data> python scripts/b8_counterfactual.py run
 python scripts/b8_counterfactual.py analyse
 ```
+
+## Amendment before any call (16 Nov 2026)
+
+Building the pairs exposed three defects in my rewriter; each was fixed and
+the pairs rebuilt **before any model saw either version**:
+
+1. Insurer names were replaced while the text was being scanned, so a name
+   just inserted could be replaced again (71 of 200 failed the "insurer left"
+   check). Now every insurer is found on the original text and all are
+   replaced in one pass, never with an insurer already named in the award.
+   Where an award names every insurer of its kind, an insurer of the other
+   kind is used and recorded (`insurer_kind_changed`, 5 examples).
+2. **Policy numbers** were left as published, an identifier a model could
+   have memorised. Now rewritten like case numbers (digits replaced, shape
+   kept), with a check that none is left.
+3. Replacement names now follow the honorific (Shri/Mr: male list;
+   Smt/Mrs/Ms/Kum: female list).
+
+**Frozen sample:** 196 of 200 kept (3 case numbers and 1 name could not be
+replaced cleanly and were dropped, not replaced); labels 51 contradicted, 33
+entailed, 112 not mentioned; 124 awards. Pairs:
+`data/benchmarks/b8_counterfactual/pairs.jsonl`, hash in
+`results/b8_counterfactual_build.json`.

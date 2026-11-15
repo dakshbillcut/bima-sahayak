@@ -1,0 +1,49 @@
+{
+  "pool": 794,
+  "eligible": 563,
+  "sampled": 200,
+  "kept": 196,
+  "dropped_by_check": {
+    "case number left": 3,
+    "name left": 1
+  },
+  "labels": {
+    "CONTRADICTED": 51,
+    "ENTAILED": 33,
+    "NOT_MENTIONED": 112
+  },
+  "awards": 123,
+  "sha256": "b1e926214dd6a264b19922aff3b7ec9374156b62f8e2df6553f62369daad3f85",
+  "_provenance": {
+    "script": "scripts\\b8_counterfactual.py",
+    "argv": [
+      "build"
+    ],
+    "git": {
+      "commit": "5ba424019cff",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-15T22:31:14+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment_v3\\test.jsonl": {
+        "exists": true,
+        "bytes": 2397757,
+        "sha256": "c0012f1f33a19dc4"
+      }
+    }
+  }
+}
