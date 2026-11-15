@@ -34,8 +34,13 @@ import httpx
 USER_AGENT = "BimaSahayakResearch/0.1 (academic research project; robots.txt respected)"
 HREF = re.compile(r'<a\b[^>]*href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
+#: A document link: a .pdf, or a document-store address without an extension
+#: (LIC serves /documents/d/guest/<name>); saved only if the bytes are a PDF.
+DOC_LINK = re.compile(r"(?i)\.pdf|/documents/d/|/documents/\d+/\d+/")
+IMAGE = re.compile(r"(?i)\.(?:png|jpe?g|gif|svg|webp|ico)(?:[/?]|$)")
 WANTED_DOC = re.compile(
-    r"(?i)(?<![a-z])cis(?![a-z])|customer[\s_%-]*information|wording|policy[\s_%-]*(?:document|doc|terms)|"
+    r"(?i)(?<![a-z0-9])\d{3}[nlgb]\d{3}v\d{2}(?![0-9])|"   # a life UIN in the name
+    r"(?<![a-z])cis(?![a-z])|customer[\s_%-]*information|wording|policy[\s_%-]*(?:document|doc|terms)|"
     r"terms[\s_%-]*(?:and|&|%26)[\s_%-]*conditions|t[\s_-]*&[\s_-]*c|brochure|prospectus|sales[\s_%-]*literature|"
     r"benefit[\s_%-]*illustration")
 SKIP_DOC = re.compile(r"(?i)claim[\s_%-]*form|proposal[\s_%-]*form|annual[\s_%-]*report|"
@@ -155,7 +160,7 @@ class PoliteCrawler:
             for href, text in HREF.findall(r.text):
                 link = urldefrag(urljoin(url, href.strip()))[0]
                 label = TAG.sub(" ", text)
-                if ".pdf" in link.lower():
+                if DOC_LINK.search(link) and not IMAGE.search(link):
                     if link in seen_pdfs:
                         continue
                     seen_pdfs.add(link)
