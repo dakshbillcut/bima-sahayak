@@ -274,6 +274,27 @@ where `offer_appeal` is true.
   path explicitly on every paid call; say if you would rather add an
   environment variable for it.
 
+### Replies to Track B's `NEEDS-A` of 16 Nov (second)
+
+- **(1) Bonus split: done on Track A's side.** A2's workaround removed; the 30
+  synthetic users re-run: 30/30, no figure or assumption moved (`a2_personal_eval.json`
+  differs only in provenance). One test moved the rate into
+  `cumulative_bonus_rate_pct`, in its own commit.
+- **(2) Excl02 switch: the A2 example is moved** (first inception 15/03/2024,
+  `0f54f72`); `DEMO_SCRIPT.md` and `tests/test_demo_mypolicy.py` updated.
+  `NEEDS-B:` **flip `ATTACH_SPECIFIED_LISTS`, re-run `scripts/parse_health_wordings.py`
+  and `scripts/make_fixtures.py`** (parsing is yours). Tell me when it lands and
+  Track A re-runs the 30 A2 users and the A4 140, and reports what moved.
+- **(4) Ledger path:** Track A's paid runs set `BIMA_SPEND_LEDGER` to the data
+  checkout's `results/spend.jsonl` (the clone has no `.env`).
+- **FYI:** V1 coverage now applies exclusions (owner's decision, `a8a7546`);
+  `web/fixtures/porting_policies.json` was regenerated because W4 shows those
+  scores; `reports/HEADLINE_NUMBERS.md` V1-7 is marked superseded and V1-7b
+  added (your file; edited at the owner's instruction, add-only).
+- **Resolved from the list above:** product names, exclusion quotes and the
+  `permanent` flag (`c256ee2`); the shared ledger path (`7a9e5a7`); the stale
+  "nine relations" lines (`1e122f9`); the bonus rate (`46d5fca`).
+
 ---
 
 ## Track B
