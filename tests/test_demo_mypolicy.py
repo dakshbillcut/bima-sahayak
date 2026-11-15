@@ -40,7 +40,7 @@ def test_the_schedule_is_read_with_pages():
     got = {f["field"]: (f["value"], f["page"]) for f in body["fields"]}
     assert got["sum_insured"] == (750000.0, 1)
     assert got["room_limit_per_day"] == (7500.0, 1)
-    assert got["continuous_since"] == ("2025-03-15", 1)
+    assert got["continuous_since"] == ("2024-03-15", 1)
     assert got["declared_conditions"] == (["Hypertension"], 2)
 
 
@@ -61,10 +61,15 @@ def test_the_two_figures_the_script_reads_aloud():
 
 
 def test_the_dated_flag_the_script_points_at():
+    """The worked example's first inception is 15 March 2024 (moved from
+    2025 on 16 Nov 2026, so the 24-month specified-disease wait, which
+    includes hernia, is served before the 1 December 2026 admission once
+    Track B attaches the Excl02 lists)."""
     flags = run("mypolicy_estimate")["flags"]
-    dated = [f for f in flags if f["date"] == "2027-03-15"]
-    assert len(dated) == 1 and dated[0]["severity"] == "warn"
-    assert "15 March 2027" in dated[0]["title"]
+    dated = [f for f in flags if f["date"] == "2024-04-15"]
+    assert len(dated) == 1 and dated[0]["severity"] == "info"
+    assert "served on 15 April 2024" in dated[0]["title"]
+    assert not any(f["date"] and f["date"] > "2026-12-01" for f in flags)
 
 
 def test_with_a_complete_schedule_nothing_is_assumed():

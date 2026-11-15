@@ -205,11 +205,13 @@ Click the **One category up** row:
 > still pays ₹1,36,530. You pay ₹39,470, because ₹22,500 of room rent is above
 > your limit. Each deduction names the clause or the schedule page.
 
-Point at the yellow flag dated 15 March 2027:
+Point at the waiting-period flag dated 15 April 2024:
 
-> This policy has a 24-month waiting period for a list of specified diseases.
-> We could not read the list from the wording, so we have not applied it, and
-> we say so, with the date to check against.
+> Every waiting period is checked against your own dates. You have been
+> covered since 15 March 2024, so the 30-day wait for any illness was served
+> on 15 April 2024, and the two-year wait for listed diseases, which includes
+> hernia, on 15 March 2026. This admission is after both, so it is covered.
+> Had you joined a year later, the same screen would say it is not.
 
 Point at **What we assumed**: it says *Nothing*. Then clear the schedule box and
 estimate again:
