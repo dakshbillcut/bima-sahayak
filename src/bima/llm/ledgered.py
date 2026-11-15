@@ -39,17 +39,36 @@ def _not_billed(error: str | None) -> bool:
     return bool(error) and (error.startswith("HTTP ") or error.startswith("429"))
 
 
+#: An image part counted as this many characters when estimating (about 2,000
+#: tokens at 4 characters a token): a page-sized image is 1,000–1,600 tokens on
+#: the models used here, so the estimate stays on the high side.
+IMAGE_CHARS = 8_000
+
+
+def prompt_chars(prompt: str | list) -> int:
+    """Characters for the estimate: a plain prompt, or OpenAI-style content parts."""
+    if isinstance(prompt, str):
+        return len(prompt)
+    total = 0
+    for part in prompt:
+        if part.get("type") == "text":
+            total += len(part.get("text", ""))
+        elif part.get("type") == "image_url":
+            total += IMAGE_CHARS
+    return total
+
+
 def ledgered_client(task: str, *, track: str | None = None,
                     approval: str | None = None, ledger: Ledger | None = None):
     """A drop-in LlmClient class bound to one budget task."""
     book = ledger or Ledger()
 
     class LedgeredClient(LlmClient):
-        def complete(self, prompt: str, *, system: str | None = None,
+        def complete(self, prompt: str | list, *, system: str | None = None,
                      max_tokens: int = 2_000, temperature: float = 0.0,
                      json_mode: bool = False) -> LlmResponse:
             price_in, price_out = PRICES.get(self.model, DEFAULT_PRICE)
-            chars = len(prompt) + len(system or "")
+            chars = prompt_chars(prompt) + len(system or "")
             estimate = estimate_usd(chars, max_tokens, input_per_million=price_in,
                                     output_per_million=price_out)
             try:

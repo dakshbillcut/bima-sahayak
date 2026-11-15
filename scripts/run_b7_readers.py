@@ -56,6 +56,9 @@ IMAGES = DATA / "data" / "processed" / "b7" / "images"
 RUNS = ROOT / "runs" / "b7"
 QUALITIES = ("clean", "scan", "poor")
 ARMS = ("truth", "ocr_rules")
+#: Scored by --summarise when their rows exist (scripts/run_b7_llm_readers.py).
+LLM_ARMS = ("ocr_llm_haiku55", "ocr_llm_flashlite", "vision_haiku55", "vision_flashlite",
+            "vision_sonnet55")
 D = Decimal
 TOL = D("1")
 
@@ -127,7 +130,8 @@ def read_one(case: dict, arm: str, quality: str) -> dict:
             row.update(error=reading.reason, lines=[], reconciliation_status="unread")
         else:
             parsed = parse_bill_text(reading.text)
-            row.update(lines=[ln.as_dict() for ln in parsed.lines],
+            # The OCR text is kept so the OCR-then-LLM arms reuse this reading.
+            row.update(text=reading.text, lines=[ln.as_dict() for ln in parsed.lines],
                        reconciliation_status=parsed.reconciliation()["status"],
                        skew_degrees=[round(a, 2) for a in reading.skew_degrees])
     row["seconds"] = round(time.perf_counter() - t0, 2)
@@ -270,7 +274,7 @@ def summarise(letters: str) -> None:
                abs(D(str(letter_set[k]["correct_payable"])) - refs[k]) <= TOL for k in cases),
            "arms": {}}
     inputs = [CASES] + ([LETTERS_V2] if letters == "v2" else [])
-    for arm in ARMS:
+    for arm in ARMS + LLM_ARMS:
         path = RUNS / f"{arm}.rows.jsonl"
         if not path.exists():
             continue
