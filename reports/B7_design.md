@@ -96,3 +96,35 @@ or audit result.
 1.00 [0.92, 1.00], recall 0.65 [0.53, 0.75] (45 of 69); every miss is a
 "consumables excluded" deduction the audit marks unclear because the insurer
 did not name the items; owed exact 200/200.
+
+## Amendment 2, 16 Nov 2026: the LLM arms, fixed before their first call
+
+**Arms** (cap `B7_readers`, $6; every call through the ledger):
+
+| Arm | Input | Model |
+|---|---|---|
+| `ocr_llm_haiku55` | the OCR text stored by `ocr_rules` (same reading, no second OCR) | Claude Haiku 5.5, Message Batches, default effort |
+| `ocr_llm_flashlite` | same | Gemini 2.5 Flash-Lite via OpenRouter, temperature 0 |
+| `vision_haiku55` | the PNG itself | Claude Haiku 5.5, Message Batches (chunks of 50 images) |
+| `vision_flashlite` | the PNG itself | Gemini 2.5 Flash-Lite via OpenRouter, temperature 0 |
+
+Estimated about $1.80 for all four (measured prices in the ledger). If at
+least $3.50 is left afterwards, one more arm: `vision_sonnet55` (Claude Sonnet
+5.5, poor images only, 200 calls), decided by that rule and nothing else.
+
+**The prompt (identical for every arm; for OCR arms the text follows it, for
+vision arms the image is attached):**
+
+> You are reading a hospital bill. List every charge line on it, in order.
+> For each line give the description exactly as printed and the amount in
+> rupees as a number. Do not include subtotals, totals, taxes shown as
+> totals, advances, deposits or discounts as lines. Also give the bill's
+> printed grand total. Reply with JSON only, in this form:
+> {"lines": [{"description": "...", "amount": 1234.50}], "total": 56789.00}
+> If a value cannot be read, leave the line out rather than guess.
+
+**Scoring is unchanged.** The model's lines go through the same scorer; each
+line's charge head comes from `bima.bills.lines.classify_head`, as for the
+rule reader, so arms differ only in reading. Reconciliation compares the sum
+of lines with the model's own "total" (±₹1). A reply that is not valid JSON
+counts as a bill with no lines read.
