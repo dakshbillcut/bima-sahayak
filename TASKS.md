@@ -294,6 +294,21 @@ where `offer_appeal` is true.
 - **Resolved from the list above:** product names, exclusion quotes and the
   `permanent` flag (`c256ee2`); the shared ledger path (`7a9e5a7`); the stale
   "nine relations" lines (`1e122f9`); the bonus rate (`46d5fca`).
+- **(16 Nov, fourth) List I item 67 "AMBULANCE": asked the owner, not changed.**
+  Making an "Ambulance charges" line non-payable is right only where the policy
+  pays ambulance as its own capped benefit (Arogya Sanjeevani: road ambulance
+  up to Rs 2,000 per hospitalisation, Standardization master circular p. 121),
+  and PolicySpec has no ambulance-benefit field to tell the cases apart. It
+  moves engine answers, so it waits for the owner (question in the Track A
+  report). Recommendation: add it as non-payable *within the bill*, and add an
+  `ambulance_benefit` field (B parser) so a policy that states one pays it
+  separately up to its cap.
+- `NEEDS-B:` **Literal backspace bytes in `src/bima/parsing/wording_spec.py`
+  line 83** (`TRAVEL_TERMS`): `r"<BS>travel|<BS>trip<BS>|..."` where `` was
+  meant, so "travel" and "trip" never match and travel wordings rely on the
+  other words. Found while fixing the same fault in Track A's fact lock
+  (`_looks_rounded`, since `a5f9d8c`; fixed in `49f1b54`). A scan of
+  `src/`, `scripts/`, `tests/` finds no other source file with one.
 
 ---
 
