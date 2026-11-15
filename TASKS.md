@@ -281,7 +281,7 @@ where `offer_appeal` is true.
   differs only in provenance). One test moved the rate into
   `cumulative_bonus_rate_pct`, in its own commit.
 - **(2) Excl02 switch: the A2 example is moved** (first inception 15/03/2024,
-  `0f54f72`); `DEMO_SCRIPT.md` and `tests/test_demo_mypolicy.py` updated.
+  `8453681`); `DEMO_SCRIPT.md` and `tests/test_demo_mypolicy.py` updated.
   `NEEDS-B:` **flip `ATTACH_SPECIFIED_LISTS`, re-run `scripts/parse_health_wordings.py`
   and `scripts/make_fixtures.py`** (parsing is yours). Tell me when it lands and
   Track A re-runs the 30 A2 users and the A4 140, and reports what moved.
@@ -293,7 +293,7 @@ where `offer_appeal` is true.
   added (your file; edited at the owner's instruction, add-only).
 - **Resolved from the list above:** product names, exclusion quotes and the
   `permanent` flag (`c256ee2`); the shared ledger path (`7a9e5a7`); the stale
-  "nine relations" lines (`1e122f9`); the bonus rate (`46d5fca`).
+  "nine relations" lines (`1e122f9`); the bonus rate (`1e122f9`).
 - **(16 Nov, fourth) List I item 67 "AMBULANCE": asked the owner, not changed.**
   Making an "Ambulance charges" line non-payable is right only where the policy
   pays ambulance as its own capped benefit (Arogya Sanjeevani: road ambulance
@@ -307,7 +307,7 @@ where `offer_appeal` is true.
   line 83** (`TRAVEL_TERMS`): `r"<BS>travel|<BS>trip<BS>|..."` where `` was
   meant, so "travel" and "trip" never match and travel wordings rely on the
   other words. Found while fixing the same fault in Track A's fact lock
-  (`_looks_rounded`, since `a5f9d8c`; fixed in `49f1b54`). A scan of
+  (`_looks_rounded`, since `a5f9d8c`; fixed in `92c83bd`). A scan of
   `src/`, `scripts/`, `tests/` finds no other source file with one.
 
 ---

@@ -160,7 +160,7 @@ for a `complete` method on the trained-model provider, which has none (Part 3
 answer 3), so the product cannot yet call a model. A small ledgered client
 (Haiku 5.5, `A4A5_claims`, track A, template on any refusal) is ready to add;
 the session stopped before adding it because the owner declined that step.
-The drafter's `max_tokens` was raised to the evaluated 16,000 (`a764eeb`); at
+The drafter's `max_tokens` was raised to the evaluated 16,000 (`b0ec564`); at
 the old 2,000 a model letter would have been cut off.
 
 ### 4.4 What the lock cannot see

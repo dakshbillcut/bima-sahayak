@@ -132,7 +132,7 @@ def _resolve(pp: PersonalPolicy, adm: Admission) -> _Resolved:
     if not pp.cumulative_bonus.given:
         # How much bonus has accrued is on the schedule, so without it none is
         # credited. (The wording's accrual rate is cumulative_bonus_rate_pct
-        # since Track B's parser split, 46d5fca; A2's workaround that blanked
+        # since Track B's parser split, 1e122f9; A2's workaround that blanked
         # a rate held in cumulative_bonus_pct was dropped on 16 Nov 2026.)
         assumed.append("cumulative_bonus")
     if not pp.deductible.given and spec.deductible.is_missing:
