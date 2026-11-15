@@ -114,6 +114,10 @@ def claim_requests() -> dict[str, tuple[str, dict]]:
         # letter is added, and the two shapes differ (comparison is null).
         "claim_audit_no_letter": ("/api/claim/audit", base),
         "claim_audit": ("/api/claim/audit", with_letter),
+        # A5: the same request goes straight on to the appeal letter.
+        "claim_appeal": ("/api/claim/appeal",
+                         {**with_letter, "kind": "grievance",
+                          "settlement_date": demo["today"]}),
         "claim_pack": ("/api/claim/pack",
                        {**with_letter, "who": demo["who"],
                         "documents_held": demo["documents_held"],
@@ -210,7 +214,7 @@ def main() -> None:
             {"description": "Surgery", "head": "procedure", "amount": 120000},
             {"description": "Consumables", "head": "consumables",
              "amount": 24000}],
-            "room_rate_charged": 18000, "length_of_stay_days": 6,
+            "room_charged_per_day": 18000,
             "admission_date": "2026-08-11",
             "discharge_date": "2026-08-17"},
         "insurer_paid": 96000,
@@ -231,6 +235,15 @@ def main() -> None:
     # would be showing the one thing this feature exists to prevent.
     assert not letter["letter"]["violations_before"], letter["letter"]
     write("appeal_letter", letter)
+
+    # A5: the same letter as a Word file. The .docx bytes are reproducible
+    # (fixed zip timestamps), so the fixture does not churn.
+    status, exported = dispatch("POST", "/api/appeal/export",
+                                {**appeal_request, "kind": "grievance",
+                                 "format": "docx"})
+    assert status == 200, exported
+    assert not exported["violations"], exported["violations"]
+    write("appeal_export", exported)
 
     # V1: the policy scores.
     status, psum = dispatch("GET", "/api/policies/summary")

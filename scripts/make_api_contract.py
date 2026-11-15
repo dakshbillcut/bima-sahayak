@@ -138,6 +138,52 @@ DESCRIPTIONS = {
         "`regulatory_notes[]` quotes the regulator with the document, date, "
         "URL and its present status. `disputed_items[]` is the input for the "
         "appeal writer; `offer_appeal` is true when there is any."),
+    ("POST", "/api/appeal/eligibility"): (
+        "V2. Can this complaint go to the Insurance Ombudsman yet, and on what "
+        "rule. Deterministic, free, no engine run. Send `ground`, "
+        "`policy_capacity`, `disputed_amount`, `filing_on`, "
+        "`representation_sent`, `insurer_reply` (`none` / `rejected` / "
+        "`partial`), `reply_received`, `elsewhere`.\n\n"
+        "`status` is one of `eligible`, `eligible_capped` (above the "
+        "Ombudsman's limit), `representation_first` (write to the insurer "
+        "first), `not_yet` (with `open_from`), `out_of_time` (with "
+        "`filing_deadline`) or `barred`. Every finding names its rule of the "
+        "Insurance Ombudsman Rules, 2017; `source_of_rules` has the URL and "
+        "retrieval date."),
+    ("POST", "/api/appeal/letter"): (
+        "V2/A5. The fact sheet, the eligibility result and one drafted letter "
+        "(`kind`: `grievance` to the insurer, or `ombudsman`). Either the V2 "
+        "request (`policy`, `claim`, `insurer_paid`, dates) or the A4 claim "
+        "request (see `/api/claim/appeal`). The engine computes the payable; "
+        "a caller cannot post one.\n\n"
+        "`fact_sheet.deductions_supported[]` are the engine's own deductions, "
+        "which the letter concedes; `deductions_disputed[]` are the insurer's "
+        "deductions the policy does not support. `letter.source` is "
+        "`template` unless `use_model: true` and a model is reachable; "
+        "`violations_before` / `violations_after` are the fact lock's "
+        "findings on the model draft and on the letter returned "
+        "(`violations_after` is always empty)."),
+    ("POST", "/api/appeal/export"): (
+        "A5. The letter as a file: the `/api/appeal/letter` request (either "
+        "shape) plus `format` (`docx` or `pdf`). The server drafts again from "
+        "the engine; it never accepts letter text on trust, except "
+        "`edited_text`, the user's own edit, which is exported as written and "
+        "re-checked: its fact-lock findings come back in `violations`.\n\n"
+        "Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF uses a "
+        "built-in font: no rupee sign (printed as `Rs`) and no Devanagari; "
+        "`unsupported_characters[]` and `note` say when to use the Word file "
+        "instead. Not stored."),
+    ("POST", "/api/claim/appeal"): (
+        "A5. The appeal letter straight from the claim understander: the "
+        "`/api/claim/audit` request (with a confirmed `settlement`) plus "
+        "`kind` and the complaint dates (`settlement_date`, "
+        "`representation_sent`, `insurer_reply`, `reply_received`, "
+        "`filing_on`). Same response as `/api/appeal/letter`. The payable is "
+        "the engine's on the user's policy, the amount paid is the "
+        "settlement's, and the disputed deductions are exactly the audit's "
+        "`not_supported` items, so nothing is typed twice.\n\n"
+        "`400` when there is no settlement, or when nothing in it is "
+        "disputed."),
     ("POST", "/api/claim/pack"): (
         "A4. The reimbursement claim pack. Same request as `/api/claim/audit` "
         "plus `who` (`policyholder`, `patient`, `hospital`, and optional "

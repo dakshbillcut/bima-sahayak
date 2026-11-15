@@ -181,8 +181,8 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
                     "/api/mypolicy/wording"}
     fixtured_routes = known_routes - MODEL_BACKED
     # 13 until November; A2 added five /api/mypolicy routes, A4 four
-    # /api/claim routes.
-    assert len(fixtured_routes) == 22, (
+    # /api/claim routes; A5 /api/appeal/export and /api/claim/appeal.
+    assert len(fixtured_routes) == 24, (
         f"fixtured routes changed to {sorted(fixtured_routes)}; add fixtures "
         f"in scripts/make_fixtures.py and update this count")
     assert expected <= recorded, f"missing fixtures: {sorted(expected - recorded)}"

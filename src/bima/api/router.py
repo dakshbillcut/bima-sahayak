@@ -184,6 +184,13 @@ def claim_pack(payload: dict) -> tuple[int, dict]:
     return 200, claim_api.pack(payload)
 
 
+def claim_appeal_route(payload: dict) -> tuple[int, dict]:
+    """A5: the appeal letter from the claim understander's request (A4)."""
+    if not isinstance(payload, dict) or "bill" not in payload:
+        raise BadRequest("bill: the confirmed bill is required")
+    return 200, appeal_letter(payload)
+
+
 def appeal_export_route(payload: dict) -> tuple[int, dict]:
     """A5: the drafted letter as a .docx or .pdf, base64 in JSON."""
     return 200, appeal_export(payload)
@@ -245,6 +252,7 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/claim/pack"): claim_pack,
     ("POST", "/api/appeal/eligibility"): appeal_eligibility_route,
     ("POST", "/api/appeal/letter"): appeal_letter_route,
+    ("POST", "/api/claim/appeal"): claim_appeal_route,
     ("POST", "/api/appeal/export"): appeal_export_route,
     ("GET", "/api/policies/summary"): policy_summary,
     ("POST", "/api/policies"): policies,

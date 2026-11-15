@@ -128,7 +128,13 @@ def _sheet_and_eligibility(payload: dict):
 
     Shared by `/api/appeal/letter` and `/api/appeal/export`, so the file a
     user downloads is built from exactly the facts the screen showed.
+
+    A request carrying a confirmed ``bill`` is the claim understander's
+    request (A4) and takes the claim path, so bill -> claim -> appeal needs
+    nothing typed twice.
     """
+    if "bill" in payload:
+        return _claim_sheet_and_eligibility(payload)
     if "insurer_paid" not in payload:
         raise BadRequest(
             "insurer_paid is required: it is the one figure the engine cannot "
@@ -168,6 +174,91 @@ def _sheet_and_eligibility(payload: dict):
     except FactSheetError as exc:
         raise BadRequest(str(exc)) from exc
 
+    elig = check_eligibility(_facts(payload, sheet.disputed))
+    sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
+                       ombudsman_open_from=elig.open_from)
+    return sheet, elig
+
+
+def _trace(claim, adj) -> dict:
+    """The parts of an `/api/adjudicate` trace the fact sheet reads, built
+    from an adjudication the claim understander has already run."""
+    return {
+        "claim_id": adj.claim_id,
+        "gross": float(adj.gross_amount),
+        "admissible": float(adj.admissible_amount),
+        "payable": float(adj.payable_amount),
+        "total_deducted": float(adj.total_deducted),
+        "steps": [{"label": s.label, "amount": float(s.amount),
+                   "running_total": float(s.running_total),
+                   "clause_id": s.clause_id, "rule": s.rule_id,
+                   "because": s.explanation} for s in adj.steps],
+        "room_charged_per_day": (float(claim.room_rate_charged)
+                                 if claim.room_rate_charged is not None
+                                 else None),
+        "length_of_stay_days": claim.length_of_stay_days,
+    }
+
+
+def _claim_sheet_and_eligibility(payload: dict):
+    """A5 step 2: the fact sheet from the claim understander's audit.
+
+    The amount payable is the engine's on the user's own policy and the bill
+    they confirmed; the amount paid is the settlement letter's; the disputed
+    deductions are exactly the audit's ``not_supported`` items. The user is
+    asked for nothing the audit already holds.
+    """
+    from bima.claims import audit as claim_audit
+
+    from . import claim as claim_api
+    from .mypolicy import build_personal
+
+    if not payload.get("settlement"):
+        raise BadRequest(
+            "settlement is required: an appeal is against what the insurer "
+            "paid. Read the settlement letter with /api/claim/settlement, "
+            "check it, and send it with confirmed: true.")
+    pp, _ = build_personal(payload)
+    bill = claim_api.build_bill(payload.get("bill") or {})
+    settlement = claim_api.build_settlement(payload.get("settlement"))
+    try:
+        audited = claim_audit.audit(pp, bill, settlement)
+        r, claim, adj, _ = claim_audit._should_pay(pp, bill)
+    except claim_audit.NeedInput as exc:
+        raise BadRequest(str(exc)) from exc
+    if not audited["disputed_items"]:
+        raise BadRequest(
+            "nothing to dispute: every deduction in the insurer's letter is "
+            "consistent with the policy or needs a document first (see "
+            "'unclear' in /api/claim/audit). An appeal letter would have no "
+            "deduction to contest.")
+
+    dates = {"admission": bill.admission_date,
+             "discharge": bill.discharge_date}
+    # Here `settlement` is the insurer's letter, so its date travels as
+    # `settlement_date`.
+    for name in DATE_FIELDS:
+        key = "settlement_date" if name == "settlement" else name
+        if (d := _date(payload.get(key), key)) is not None:
+            dates[name] = d
+
+    si = r.spec.sum_insured
+    if si is None or si.is_missing:
+        raise BadRequest("personal.sum_insured is required for an appeal")
+    try:
+        sheet = build(
+            _trace(claim, adj),
+            insurer=r.spec.insurer.replace("_", " ").title(),
+            policy_no=(pp.policy_number.value if pp.policy_number.given
+                       else "[policy number]"),
+            sum_insured=si.value.amount, insurer_paid=settlement.paid,
+            dates=dates, precedents=payload.get("precedents") or [],
+            rules_cited=("13(1)(b)", "14(3)(a)", "17(3)"),
+            disputed_items=[{k: d[k] for k in ("label", "amount", "clause_id",
+                                               "because")}
+                            for d in audited["disputed_items"]])
+    except FactSheetError as exc:
+        raise BadRequest(str(exc)) from exc
     elig = check_eligibility(_facts(payload, sheet.disputed))
     sheet = with_dates(sheet, filing_deadline=elig.filing_deadline,
                        ombudsman_open_from=elig.open_from)
