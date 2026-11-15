@@ -74,3 +74,9 @@ models/*
 
 # per-sequence checkpoints of resumable runs (run_exchangeability --resume)
 /results/*.partial.jsonl
+
+# IRDAI downloads: lists, SOURCES.txt and the manifest are committed;
+# the 27 life-product workbooks and the 12 regulation PDFs stay in the data
+# checkout (hashed in data/manual/irdai/MANIFEST.sha256).
+data/manual/irdai/life_products/
+data/manual/irdai/regulations/
