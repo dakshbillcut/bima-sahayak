@@ -1,0 +1,47 @@
+{
+  "letters": 200,
+  "sha256": "a56ea8290a64372f69ecf9615c428e7705744b8bf1564de41a06ac78175d2ac3",
+  "clean": 114,
+  "injections": {
+    "payable_marked_non_payable": 34,
+    "arithmetic": 32,
+    "consumables_excluded": 24,
+    "proportionate_scope": 3,
+    "copay_on_gross": 8
+  },
+  "wrongful_deductions": 69,
+  "v1_injections_not_realised_in_v2": {
+    "copay_on_gross": 1,
+    "consumables_excluded": 1
+  },
+  "_provenance": {
+    "script": "scripts\\build_b7_letters_v2.py",
+    "argv": [],
+    "git": {
+      "commit": "ae674af0f1c2",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-15T22:06:53+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      }
+    }
+  }
+}

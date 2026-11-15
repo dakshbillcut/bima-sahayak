@@ -1,19 +1,28 @@
 """B7 steps 2-3: bill readers compared on the synthetic claim-understander benchmark.
 
-Design (fixed before any reading): reports/B7_design.md.
+Design (fixed before any reading): reports/B7_design.md, with its amendment of
+16 Nov (letters v2; reading and scoring are separate steps).
 
-Arms run here at no cost:
-  truth      the generator's own lines; the ceiling for the audit
-  ocr_rules  RapidOCR (vendor/r7) -> rows after deskew -> bima.bills.lines
+Two steps:
 
-Every case's room rate, days, dates, age and diagnosis are taken from the case,
-as the user confirms them on the "My claim" screen; only the bill lines are read.
-Rows are appended per reading to runs/b7/<arm>.rows.jsonl, so a killed run
-resumes where it stopped (--resume). Every result is synthetic.
+1. ``--arm <arm>`` reads every image once and stores, per reading, the lines
+   read, the reconciliation status and the time taken
+   (``runs/b7/<arm>.rows.jsonl``, appended per reading; ``--resume`` skips
+   what exists). Free arms here: ``truth`` (the generator's lines; the
+   ceiling) and ``ocr_rules`` (RapidOCR from vendor/r7 -> rows after deskew ->
+   ``bima.bills.lines``).
+2. ``--summarise [--letters v1|v2]`` scores every stored reading against the
+   true lines, then end to end: the engine on the lines read (everything else
+   as the case states it, as the user confirms it on "My claim") and the
+   audit against a letter set. Letters v1 are the benchmark's original
+   letters; v2 are priced by the engine through the audit's own line
+   conversion (``scripts/build_b7_letters_v2.py``).
+
+Every result is synthetic.
 
     BIMA_DATA_ROOT=<data checkout> python scripts/run_b7_readers.py --arm truth
     BIMA_DATA_ROOT=<data checkout> python scripts/run_b7_readers.py --arm ocr_rules --resume
-    python scripts/run_b7_readers.py --summarise
+    python scripts/run_b7_readers.py --summarise --letters v2
 """
 from __future__ import annotations
 
@@ -42,9 +51,9 @@ from bima.schemas.policy_spec import PolicySpec  # noqa: E402
 
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
 CASES = ROOT / "data" / "benchmarks" / "b7" / "cases.json"
+LETTERS_V2 = ROOT / "data" / "benchmarks" / "b7" / "letters_v2.json"
 IMAGES = DATA / "data" / "processed" / "b7" / "images"
 RUNS = ROOT / "runs" / "b7"
-OUT = ROOT / "results" / "b7_readers.json"
 QUALITIES = ("clean", "scan", "poor")
 ARMS = ("truth", "ocr_rules")
 D = Decimal
@@ -79,14 +88,14 @@ def _bill(claim: ClaimInput, lines: list[dict]) -> Bill:
                 discharge_date=claim.discharge_date, diagnosis=claim.diagnosis)
 
 
-def _engine(spec: PolicySpec, claim: ClaimInput, lines: list[dict]):
+def engine_on(spec: PolicySpec, claim: ClaimInput, lines: list[dict]):
     """The engine on these lines, everything else as the case states it."""
     converted = _claim_lines(_bill(claim, lines))
     c = claim.model_copy(update={"lines": converted})
     return c, adjudicate(spec, c)
 
 
-def _settlement(letter: dict) -> Settlement:
+def settlement_of(letter: dict) -> Settlement:
     ds = [InsurerDeduction(description=d["reason"], amount=D(d["amount"]),
                            category=categorise(d["reason"]), reason=d["reason"],
                            source_line=i)
@@ -95,83 +104,46 @@ def _settlement(letter: dict) -> Settlement:
                       total_deducted=sum((d.amount for d in ds), D(0)), deductions=ds)
 
 
-def _true_lines(claim: ClaimInput) -> list[dict]:
+def true_lines(claim: ClaimInput) -> list[dict]:
     return [{"description": ln.description, "head": ln.head.value, "amount": float(ln.amount),
              "qty": float(ln.qty) if ln.qty is not None else None,
              "rate": float(ln.rate) if ln.rate is not None else None}
             for ln in claim.lines]
 
 
-def run_one(case: dict, arm: str, quality: str, reference: dict) -> dict:
-    spec = PolicySpec.model_validate(case["spec"])
-    claim = ClaimInput.model_validate(case["claim"])
-    truth = [(ln.description, ln.head.value, ln.amount, ln.is_non_payable) for ln in claim.lines]
+# ------------------------------------------------------------------ step 1
+
+
+def read_one(case: dict, arm: str, quality: str) -> dict:
     row = {"case": case["claim_id"], "arm": arm, "quality": quality,
            "stratum": case["stratum"]}
     t0 = time.perf_counter()
     if arm == "truth":
-        lines, recon = _true_lines(claim), {"status": "ok"}
-    else:
-        img = IMAGES / case["images"][quality]["file"]
-        reading = read_document(data=img.read_bytes())
-        if not reading.ok:
-            row.update(error=reading.reason, seconds=round(time.perf_counter() - t0, 2))
-            return row
-        parsed = parse_bill_text(reading.text)
-        lines = [ln.as_dict() for ln in parsed.lines]
-        recon = parsed.reconciliation()
-        row["skew_degrees"] = [round(a, 2) for a in reading.skew_degrees]
-    row["seconds"] = round(time.perf_counter() - t0, 2)
-    row["lines"] = score_lines(truth, lines)
-    row["reconciled"] = recon["status"] == "ok"
-    row["reconciliation_status"] = recon["status"]
-
-    try:
-        c, adj = _engine(spec, claim, lines)
-    except NeedInput as exc:
-        row.update(payable=None, payable_exact=False, error=str(exc))
-        return row
-    row["payable"] = float(adj.payable_amount)
-    row["payable_reference"] = reference["payable"]
-    row["payable_exact"] = abs(adj.payable_amount - D(str(reference["payable"]))) <= TOL
-
-    letter = case["letter"]
-    cmp = compare(spec, c, adj, _settlement(letter))
-    by_index = {i["letter_index"]: i for i in cmp["items"]}
-    row["deductions"] = [
-        {"rule": d["rule"], "wrongful": d["wrongful"], "amount": float(D(d["amount"])),
-         "verdict": by_index[i]["verdict"] if i in by_index else "missing",
-         "unsupported_amount": by_index[i]["unsupported_amount"] if i in by_index else None}
-        for i, d in enumerate(letter["deductions"])]
-    owed_true = D(letter["owed"])
-    got = cmp["amount_you_may_be_owed"]
-    row["owed_true"] = float(owed_true)
-    row["owed_got"] = got
-    row["owed_error"] = float(abs(D(str(got)) - owed_true)) if got is not None else None
-    return row
-
-
-def _references(cases: list[dict]) -> dict[str, dict]:
-    """The engine's payable on the true lines, through the same conversion."""
-    out = {}
-    for case in cases:
-        spec = PolicySpec.model_validate(case["spec"])
         claim = ClaimInput.model_validate(case["claim"])
-        _, adj = _engine(spec, claim, _true_lines(claim))
-        out[case["claim_id"]] = {"payable": float(adj.payable_amount)}
-    return out
+        row.update(lines=true_lines(claim), reconciliation_status="ok")
+    else:
+        reading = read_document(data=(IMAGES / case["images"][quality]["file"]).read_bytes())
+        if not reading.ok:
+            row.update(error=reading.reason, lines=[], reconciliation_status="unread")
+        else:
+            parsed = parse_bill_text(reading.text)
+            row.update(lines=[ln.as_dict() for ln in parsed.lines],
+                       reconciliation_status=parsed.reconciliation()["status"],
+                       skew_degrees=[round(a, 2) for a in reading.skew_degrees])
+    row["seconds"] = round(time.perf_counter() - t0, 2)
+    return row
 
 
 def run(arm: str, resume: bool, limit: int | None) -> None:
     cases = json.loads(CASES.read_text(encoding="utf-8"))
-    refs = _references(cases)
     RUNS.mkdir(parents=True, exist_ok=True)
     path = RUNS / f"{arm}.rows.jsonl"
     done = set()
     if resume and path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
-            done.add((r["case"], r["quality"]))
+            if "lines" in r and isinstance(r["lines"], list):
+                done.add((r["case"], r["quality"]))
     elif path.exists():
         path.unlink()
     qualities = ("text",) if arm == "truth" else QUALITIES
@@ -181,16 +153,37 @@ def run(arm: str, resume: bool, limit: int | None) -> None:
     print(f"{arm}: {len(done)} done, {len(todo)} to do", flush=True)
     with path.open("a", encoding="utf-8") as fh:
         for k, (case, q) in enumerate(todo, 1):
-            row = run_one(case, arm, q, refs[case["claim_id"]])
+            row = read_one(case, arm, q)
             fh.write(json.dumps(row) + "\n")
             fh.flush()
             if k % 10 == 0 or k == len(todo):
-                print(f"  {k}/{len(todo)}  {case['claim_id']} {q}  "
-                      f"{row.get('seconds')}s  found {row.get('lines', {}).get('found')}"
-                      f"/{row.get('lines', {}).get('true')}", flush=True)
+                print(f"  {k}/{len(todo)}  {case['claim_id']} {q}  {row['seconds']}s  "
+                      f"{len(row['lines'])} lines", flush=True)
 
 
-# ------------------------------------------------------------------ summary
+# ------------------------------------------------------------------ step 2
+
+
+def end_to_end(case: dict, lines: list[dict], letter: dict, reference: Decimal) -> dict:
+    spec = PolicySpec.model_validate(case["spec"])
+    claim = ClaimInput.model_validate(case["claim"])
+    try:
+        c, adj = engine_on(spec, claim, lines)
+    except NeedInput as exc:
+        return {"payable": None, "payable_exact": False, "e2e_error": str(exc), "deductions": [],
+                "owed_error": None}
+    out = {"payable": float(adj.payable_amount),
+           "payable_exact": abs(adj.payable_amount - reference) <= TOL}
+    cmp = compare(spec, c, adj, settlement_of(letter))
+    by_index = {i["letter_index"]: i for i in cmp["items"]}
+    out["deductions"] = [
+        {"rule": d["rule"], "wrongful": d["wrongful"],
+         "verdict": by_index[i]["verdict"] if i in by_index else "missing"}
+        for i, d in enumerate(letter["deductions"])]
+    got = cmp["amount_you_may_be_owed"]
+    owed_true = D(letter["owed"])
+    out["owed_error"] = float(abs(D(str(got)) - owed_true)) if got is not None else None
+    return out
 
 
 def wilson(k: int, n: int) -> list[float] | None:
@@ -220,38 +213,35 @@ def cluster_ci(values_by_case: dict[str, list[float]], seed: int = 20261116,
 
 def summarise_rows(rows: list[dict]) -> dict:
     n = len(rows)
-    errors = sum(1 for r in rows if "lines" not in r)
-    ok = [r for r in rows if "lines" in r]
-    true_lines = sum(r["lines"]["true"] for r in ok)
-    found = sum(r["lines"]["found"] for r in ok)
-    all_found = sum(r["lines"]["found"] == r["lines"]["true"] for r in ok)
-    recall_by_case: dict[str, list[float]] = {}
-    for r in ok:
-        recall_by_case.setdefault(r["case"], []).append(r["lines"]["found"] / r["lines"]["true"])
-    pf = sum(r["lines"]["payable_found"] for r in ok)
-    head_ok = sum(r["lines"]["head_ok"] for r in ok)
-    spurious = sum(r["lines"]["spurious"] for r in ok)
-    reconciled = sum(r["reconciled"] for r in ok)
-    pay_exact = sum(bool(r.get("payable_exact")) for r in rows)
-    flags = [d for r in rows for d in r.get("deductions", [])]
+    read = [r for r in rows if r["lines"]]
+    tl = sum(r["score"]["true"] for r in rows)
+    found = sum(r["score"]["found"] for r in rows)
+    by_case: dict[str, list[float]] = {}
+    for r in rows:
+        by_case.setdefault(r["case"], []).append(r["score"]["found"] / r["score"]["true"])
+    pf = sum(r["score"]["payable_found"] for r in rows)
+    head_ok = sum(r["score"]["head_ok"] for r in rows)
+    all_found = sum(r["score"]["found"] == r["score"]["true"] for r in rows)
+    recon = sum(r["reconciliation_status"] == "ok" for r in rows)
+    pay = sum(bool(r["e2e"]["payable_exact"]) for r in rows)
+    flags = [d for r in rows for d in r["e2e"]["deductions"]]
     tp = sum(d["wrongful"] and d["verdict"] == "not_supported" for d in flags)
     fp = sum((not d["wrongful"]) and d["verdict"] == "not_supported" for d in flags)
     fn = sum(d["wrongful"] and d["verdict"] != "not_supported" for d in flags)
-    unclear_wrongful = sum(d["wrongful"] and d["verdict"] == "unclear" for d in flags)
-    owed = [r["owed_error"] for r in rows if r.get("owed_error") is not None]
-    secs = sorted(r["seconds"] for r in rows if r.get("seconds") is not None)
+    unclear = sum(d["wrongful"] and d["verdict"] == "unclear" for d in flags)
+    owed = [r["e2e"]["owed_error"] for r in rows if r["e2e"]["owed_error"] is not None]
+    secs = sorted(r["seconds"] for r in rows)
     return {
-        "readings": n, "reader_errors": errors,
-        "line_recall": round(found / true_lines, 4) if true_lines else None,
-        "line_recall_cluster95": cluster_ci(recall_by_case),
-        "bills_all_lines_found": {"k": all_found, "n": len(ok), "wilson95": wilson(all_found, len(ok))},
+        "readings": n, "unread": n - len(read),
+        "line_recall": round(found / tl, 4) if tl else None,
+        "line_recall_cluster95": cluster_ci(by_case),
+        "bills_all_lines_found": {"k": all_found, "n": n, "wilson95": wilson(all_found, n)},
         "head_accuracy_payable_found": round(head_ok / pf, 4) if pf else None,
-        "spurious_lines_per_bill": round(spurious / len(ok), 3) if ok else None,
-        "reconciled": {"k": reconciled, "n": len(ok), "wilson95": wilson(reconciled, len(ok))},
-        "payable_exact": {"k": pay_exact, "n": n, "wilson95": wilson(pay_exact, n)},
+        "spurious_lines_per_bill": round(sum(r["score"]["spurious"] for r in rows) / n, 3) if n else None,
+        "reconciled": {"k": recon, "n": n, "wilson95": wilson(recon, n)},
+        "payable_exact": {"k": pay, "n": n, "wilson95": wilson(pay, n)},
         "wrongful_deductions": {
-            "flagged_true": tp, "flagged_false": fp, "missed": fn,
-            "missed_as_unclear": unclear_wrongful,
+            "flagged_true": tp, "flagged_false": fp, "missed": fn, "missed_as_unclear": unclear,
             "precision": round(tp / (tp + fp), 4) if tp + fp else None,
             "precision_wilson95": wilson(tp, tp + fp),
             "recall": round(tp / (tp + fn), 4) if tp + fn else None,
@@ -264,22 +254,43 @@ def summarise_rows(rows: list[dict]) -> dict:
     }
 
 
-def summarise() -> None:
-    out = {"synthetic": True, "design": "reports/B7_design.md", "arms": {}}
-    inputs = [CASES]
+def summarise(letters: str) -> None:
+    cases = {c["claim_id"]: c for c in json.loads(CASES.read_text(encoding="utf-8"))}
+    if letters == "v2":
+        letter_set = json.loads(LETTERS_V2.read_text(encoding="utf-8"))["letters"]
+    else:
+        letter_set = {k: c["letter"] for k, c in cases.items()}
+    refs = {}
+    for k, case in cases.items():
+        spec = PolicySpec.model_validate(case["spec"])
+        claim = ClaimInput.model_validate(case["claim"])
+        refs[k] = engine_on(spec, claim, true_lines(claim))[1].payable_amount
+    out = {"synthetic": True, "design": "reports/B7_design.md", "letters": letters,
+           "letters_consistent_with_engine": sum(
+               abs(D(str(letter_set[k]["correct_payable"])) - refs[k]) <= TOL for k in cases),
+           "arms": {}}
+    inputs = [CASES] + ([LETTERS_V2] if letters == "v2" else [])
     for arm in ARMS:
         path = RUNS / f"{arm}.rows.jsonl"
         if not path.exists():
             continue
         inputs.append(path)
         rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
-        by_q = {}
-        for q in sorted({r["quality"] for r in rows}):
-            by_q[q] = summarise_rows([r for r in rows if r["quality"] == q])
+        rows = [r for r in rows if isinstance(r.get("lines"), list)]
+        for r in rows:
+            case = cases[r["case"]]
+            claim = ClaimInput.model_validate(case["claim"])
+            truth = [(ln.description, ln.head.value, ln.amount, ln.is_non_payable)
+                     for ln in claim.lines]
+            r["score"] = score_lines(truth, r["lines"])
+            r["e2e"] = end_to_end(case, r["lines"], letter_set[r["case"]], refs[r["case"]])
+        by_q = {q: summarise_rows([r for r in rows if r["quality"] == q])
+                for q in sorted({r["quality"] for r in rows})}
         out["arms"][arm] = {"all": summarise_rows(rows), "by_quality": by_q}
     out["machine"] = "lab PC, CPU only for OCR (RapidOCR 1.4.4, onnxruntime 1.20.1)"
-    write_json(OUT, out, script=__file__, inputs=inputs)
-    print(json.dumps(out, indent=1)[:6000])
+    target = ROOT / "results" / f"b7_readers_{letters}.json"
+    write_json(target, out, script=__file__, inputs=inputs)
+    print(json.dumps({a: v["all"] for a, v in out["arms"].items()}, indent=1)[:5000])
 
 
 def main() -> None:
@@ -288,9 +299,10 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--summarise", action="store_true")
+    ap.add_argument("--letters", choices=("v1", "v2"), default="v2")
     args = ap.parse_args()
     if args.summarise:
-        summarise()
+        summarise(args.letters)
     elif args.arm:
         run(args.arm, args.resume, args.limit)
     else:

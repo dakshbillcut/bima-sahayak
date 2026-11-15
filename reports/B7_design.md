@@ -65,3 +65,34 @@ BIMA_DATA_ROOT=<data checkout> python scripts/run_b7_readers.py --arm truth
 BIMA_DATA_ROOT=<data checkout> python scripts/run_b7_readers.py --arm ocr_rules --resume
 python scripts/run_b7_readers.py --summarise
 ```
+
+## Amendment, 16 Nov 2026 (before any LLM reader; the OCR arm had read 169 images and was stopped)
+
+**Why.** The ceiling arm (true lines) scored the audit at wrongful-deduction
+precision 0.50 against the v1 letters. Cause: v1 letters were priced by the
+engine on the generator's own non-payable flags, while the audit re-derives
+them from IRDAI's list, and the generator bills some IRDAI items as payable
+("Oxygen mask adult"). In 92 of 200 cases the v1 letter's correct payable
+differed from the engine on the same bill, so correct co-pays, deductibles and
+caps looked like over-deductions. This is an answer-key defect, not a reader
+or audit result.
+
+**What changes.**
+1. **Letters v2** (`scripts/build_b7_letters_v2.py` →
+   `data/benchmarks/b7/letters_v2.json`, sha256 `a56ea829…2ac3`): same
+   cases, bills and images; each letter re-priced by the engine on the claim
+   whose lines went through `bima.claims.audit`'s conversion; the v1
+   letter's realised injection types, in order; injected amounts from a
+   per-case stream (seed 20261116 + case number). 114 clean letters, 69
+   wrongful deductions (2 of v1's injections could not be realised).
+2. **Reading and scoring are separate steps.** Readings store the lines
+   read; `--summarise --letters v2` scores them. The primary end-to-end
+   results use letters v2; v1 is kept and can be scored the same way.
+3. The 169 OCR readings made before this change are kept as
+   `runs/b7/ocr_rules.v1_partial.rows.jsonl` (they lacked the stored lines);
+   the OCR arm restarts from the beginning.
+
+**Ceiling arm on v2** (true lines; this is the audit alone): precision
+1.00 [0.92, 1.00], recall 0.65 [0.53, 0.75] (45 of 69); every miss is a
+"consumables excluded" deduction the audit marks unclear because the insurer
+did not name the items; owed exact 200/200.
