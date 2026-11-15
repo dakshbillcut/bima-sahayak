@@ -427,7 +427,7 @@ def lock_inputs(sheet: FactSheet, elig: Eligibility) -> tuple[FactSheet, tuple[s
 
 
 def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
-          client=None, model: str = "", max_tokens: int = 2000,
+          client=None, model: str = "", max_tokens: int = 16000,
           allow_approximations: bool = False) -> Draft:
     """Draft one letter. Falls back to the template rather than sending prose
     that the fact lock rejected twice."""

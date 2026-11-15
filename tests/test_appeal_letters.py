@@ -229,3 +229,10 @@ def test_what_the_eligibility_result_tells_the_model_may_be_repeated(sheet, elig
     text = (f"The Rules (retrieved {retrieved}) apply; the policy was taken in an "
             f"individual capacity (rule 3; rule 4(1)(h)). " + letters.DISCLAIMER)
     assert factlock.verify(text, checked, extra_rules=extra) == []
+
+
+def test_the_drafter_leaves_room_for_thinking():
+    """The 450-letter run measured about 2,550 output tokens a call, thinking
+    included; the old default of 2,000 would have cut letters off."""
+    import inspect
+    assert inspect.signature(letters.draft).parameters["max_tokens"].default == 16000
