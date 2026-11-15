@@ -125,3 +125,10 @@ transposed amounts 104/107, invented case numbers 107/107). The pilot rows
 are re-scored under the fixed lock by re-running the pilot (first drafts
 from cache); the main run starts only after that. Pilot rows are not part of
 the 450.
+
+**Amendment 2, 16 November 2026: pilot projection.** Re-run under the fixed
+lock, all 6 pilot first drafts pass. Measured cost per letter (no
+regeneration): Haiku 5.5 about $0.0018, Sonnet 5.5 about $0.030, Opus 5.5
+about $0.065; output tokens per call 1,758 to 4,020 (thinking included), no
+call stopped on `max_tokens`. Projected for 450 letters: about $14.70 plus
+regenerations, under the $20 line, so the main run keeps **3 samples**.
