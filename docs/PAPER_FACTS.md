@@ -612,6 +612,29 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 - Prices quoted for Gemini Flash-Lite differ between `llm.py` ($0.05/$0.20
   per M) and `docs/API_KEYS.md` ($0.10/$0.40); recorded costs come from the
   API, so only estimates are affected.
+- **16 Nov: the IRDAI reference tables are now checked against the circular
+  itself** (`reports/B4_regulations_check.md`): all 18 standard exclusion codes
+  and kinds, and 145 of 146 Annexure-A items, match; List I "Ambulance" is
+  missing (with Track A). The `verified` column in the CSVs was not changed.
+
+### 20. Added on 16 November 2026 (Track B)
+
+| Item | What | n / interval | File |
+|---|---|---|---|
+| Census, health | 1,820 UIN rows, 1,342 products, 30 insurers (IRDAI list, FY2013-14 to FY2022-23) | — | `results/b4_census.json` |
+| Census, life | 7,196 UIN rows, 3,617 products (1,224 active), 27 insurers (to 2025) | — | same |
+| Coverage | retail individual health 57/691 products (8.2% [6.4, 10.5], a floor); active individual life 265/971 (27.3% [24.6, 30.2]) | whole census | `reports/B4_coverage.md` |
+| Census source | owner's hand downloads of 15 Nov 2026, 44 files, SHA-256 each | — | `data/manual/irdai/MANIFEST.sha256` |
+| Parser fixes | exclusion quotes clean 388 → 1,552 / 1,638 (proxy); 34/40 held-out, agent-read; field precision on the same 50 fields 46/50 before and after | — | `reports/B_parser_fixes_nov.md` |
+| Bonus split | 45 specs stop crediting a rate as bonus; 296 of 26,600 basket pairs change payout | — | `results/spec_change_16nov_bonus.json` |
+| Excl02 lists (switch off) | 54 of 74 read; with them, 690 of 26,600 pairs repudiated | — | `results/spec_change_16nov_lists_on.json` |
+| A3 v3, Haiku 4.5 | 3-shot 0.708 [0.665, 0.748], zero-shot 0.668; one run | 794 ex. | `results/a3_v3.json` |
+| B8 item 4 | published − rewritten accuracy: +0.007, +0.015, +0.015 (Haiku 5.5, Haiku 4.5, Gemini Flash-Lite); none significant | 196 pairs | `reports/B8_counterfactual.md` |
+| B8 item 5 | SmolLM3-3B-Base exchangeability excess p = 0.102 | 56 seq. | `reports/B8_exchangeability_replication.md` |
+| B7 answer key | v1 letters disagreed with the engine in 92/200 cases; letters v2 built; ceiling arm on v2 precision 1.00 [0.92, 1.00], recall 0.65 | 200 cases | `reports/B7_design.md` |
+| Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
+| Premium tables | none in 3,392 held PDFs | — | `scripts/survey_premium_tables.py` |
+| Spend | all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |
 
 ---
 

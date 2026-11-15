@@ -43,6 +43,8 @@ SKIP_DOC = re.compile(r"(?i)claim[\s_%-]*form|proposal[\s_%-]*form|annual[\s_%-]
 SKIP_PAGE = re.compile(r"(?i)/(login|signin|payment|pay|cart|buy|quote|careers?|investor|"
                        r"news|blog|media|press|tender)s?(/|$)|\?.*(?:redirect|token)=")
 BLOCK = {403, 429, 503}
+PRODUCT_PAGE = re.compile(r"(?i)plan|polic(?:y|ies)|product|term|endowment|pension|annuity|ulip|"
+                          r"money[\s_-]*back|jeevan|health|mediclaim|optima|wording|download|brochure")
 
 
 @dataclass
@@ -123,11 +125,14 @@ class PoliteCrawler:
         res.note = why
         held_sha = held_sha or set()
         out_dir.mkdir(parents=True, exist_ok=True)
+        # Two queues: pages whose address looks like a product go first, so the
+        # page budget is spent on plans rather than on payment or help pages.
         queue = deque(s for s in seeds)
+        later: deque[str] = deque()
         seen_pages, seen_pdfs = set(), set()
         blocked_run = 0
-        while queue and res.pages < max_pages and res.pdfs_downloaded < max_pdfs:
-            url = urldefrag(queue.popleft())[0]
+        while (queue or later) and res.pages < max_pages and res.pdfs_downloaded < max_pdfs:
+            url = urldefrag((queue or later).popleft())[0]
             if url in seen_pages or urlparse(url).netloc != host or SKIP_PAGE.search(url):
                 continue
             seen_pages.add(url)
@@ -179,5 +184,5 @@ class PoliteCrawler:
                     if res.pdfs_downloaded >= max_pdfs:
                         break
                 elif urlparse(link).netloc == host and link not in seen_pages:
-                    queue.append(link)
+                    (queue if PRODUCT_PAGE.search(link) else later).append(link)
         return res
