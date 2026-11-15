@@ -397,7 +397,7 @@ def analyse() -> None:
         adj[model] = prev
     for model, v in out["models"].items():
         v["p_bh"] = round(adj[model], 4)
-        v["significant_bh"] = adj[model] < 0.05
+        v["significant_bh"] = bool(adj[model] < 0.05)
     write_json(ROOT / "results" / "b8_counterfactual.json", out, script=__file__,
                inputs=[OUT_DIR / "pairs.jsonl", RUNS / "rows.jsonl"])
     print(json.dumps(out, indent=1))

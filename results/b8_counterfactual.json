@@ -1,0 +1,102 @@
+{
+  "design": "reports/B8_counterfactual_design.md",
+  "models": {
+    "claude-haiku-4-5": {
+      "n_pairs": 196,
+      "awards": 123,
+      "runs": 1,
+      "acc_original": 0.7602,
+      "acc_rewritten": 0.7449,
+      "diff_original_minus_rewritten": 0.0153,
+      "ci95_award_cluster": [
+        -0.0102,
+        0.043
+      ],
+      "mcnemar_run0": {
+        "orig_only_right": 5,
+        "rewritten_only_right": 2,
+        "p_exact": 0.4531
+      },
+      "cost": 0.5091,
+      "p_bh": 0.9714,
+      "significant_bh": false
+    },
+    "claude-haiku-5-5": {
+      "n_pairs": 196,
+      "awards": 123,
+      "runs": 3,
+      "acc_original": 0.8061,
+      "acc_rewritten": 0.7993,
+      "diff_original_minus_rewritten": 0.0068,
+      "ci95_award_cluster": [
+        -0.0072,
+        0.0219
+      ],
+      "mcnemar_run0": {
+        "orig_only_right": 4,
+        "rewritten_only_right": 3,
+        "p_exact": 1.0
+      },
+      "cost": 0.2693,
+      "p_bh": 1.0,
+      "significant_bh": false
+    },
+    "google/gemini-2.5-flash-lite": {
+      "n_pairs": 196,
+      "awards": 123,
+      "runs": 1,
+      "acc_original": 0.7347,
+      "acc_rewritten": 0.7194,
+      "diff_original_minus_rewritten": 0.0153,
+      "ci95_award_cluster": [
+        -0.0265,
+        0.0582
+      ],
+      "mcnemar_run0": {
+        "orig_only_right": 11,
+        "rewritten_only_right": 8,
+        "p_exact": 0.6476
+      },
+      "cost": 0.0269,
+      "p_bh": 0.9714,
+      "significant_bh": false
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\b8_counterfactual.py",
+    "argv": [
+      "analyse"
+    ],
+    "git": {
+      "commit": "9da4f0b5d816",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-15T23:19:02+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b8_counterfactual\\pairs.jsonl": {
+        "exists": true,
+        "bytes": 1127684,
+        "sha256": "b1e926214dd6a264"
+      },
+      "runs\\b8_counterfactual\\rows.jsonl": {
+        "exists": true,
+        "bytes": 460682,
+        "sha256": "a8b6a223cd1a00f3"
+      }
+    }
+  }
+}

@@ -171,7 +171,10 @@ names the file where the evidence is.
     exchangeability (p = 0.0105). The pre-registered replication on
     SmolLM3-3B-Base is not significant (same sign, half the size,
     p = 0.10, n = 56; `reports/B8_exchangeability_replication.md`), so the
-    effect is one family's result, not a claim about open models. The
+    effect is one family's result, not a claim about open models. A
+    pre-registered counterfactual test (B8 item 4) found no advantage for
+    published over rewritten award text on Haiku 5.5, Haiku 4.5 or Gemini
+    Flash-Lite, but with low power and only small models. The
     Claude guided-completion gap is tiny and negative, but its per-award rows
     were lost.
 18. **Silver labels for B6** come from two LLM families that agree only
