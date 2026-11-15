@@ -210,7 +210,7 @@ def test_accident_section_bonus_is_not_the_health_bonus():
     # sample #15
     r = _spec("Cumulative Bonus (Section II): payable for Accidental Death or Permanent "
               "total disablement 5% for each claim-free year. ")
-    assert r.spec.cumulative_bonus_pct.is_missing
+    assert r.spec.cumulative_bonus_rate_pct.is_missing
 
 
 def test_flattened_sub_limit_table_is_not_attributed():
@@ -268,9 +268,26 @@ def test_deductible_options_table_is_not_a_product_term():
 def test_bonus_ceiling_is_not_the_rate():
     # sample 2 #41
     r = _spec("The accumulated No Claim Bonus shall not exceed 50% of the Sum Insured. ")
-    assert r.spec.cumulative_bonus_pct.is_missing
+    assert r.spec.cumulative_bonus_rate_pct.is_missing
     r2 = _spec("Cumulative Bonus: 10% per annum upto 100% of Sum insured. ")
-    assert r2.spec.cumulative_bonus_pct.value == Decimal(10)
+    assert r2.spec.cumulative_bonus_rate_pct.value == Decimal(10)
+
+
+def test_the_bonus_rate_is_never_read_as_bonus_earned():
+    # Track A's NEEDS-B (A2): the engine adds cumulative_bonus_pct to the sum
+    # insured, so a wording's rate must not land there.
+    r2 = _spec("Cumulative Bonus: 10% per annum upto 100% of Sum insured. ")
+    assert r2.spec.cumulative_bonus_pct.is_missing
+    assert "schedule" in r2.spec.cumulative_bonus_pct.extractor
+
+
+def test_a_spec_written_before_the_split_still_loads():
+    from bima.schemas.policy_spec import PolicySpec
+    spec = _spec("Cumulative Bonus: 10% per annum upto 100% of Sum insured. ").spec
+    old = spec.model_dump(mode="json")
+    del old["cumulative_bonus_rate_pct"]
+    loaded = PolicySpec.model_validate(old)
+    assert loaded.cumulative_bonus_rate_pct.is_missing
 
 
 def test_plan_or_band_dependent_sub_limit_is_skipped():
@@ -377,3 +394,40 @@ def test_a_given_product_name_wins():
     doc = _doc("Product Name: Something Else | UIN: X " + HEALTH_BODY, EXCLUSIONS)
     r = build_spec(doc, insurer="t", product_name="My Plan")
     assert r.spec.product_name == "My Plan" and r.product_name_source[0] == "given"
+
+
+# ---- Excl02 lists (16 Nov; attached to the spec once Track A flips the switch)
+
+STAR_LIST = (
+    "Specified disease / procedure waiting period; A. Expenses related to the treatment of "
+    "the following listed Conditions, surgeries/treatments shall be excluded until the expiry "
+    "of 24 months of continuous coverage after the date of inception of the first policy with "
+    "us. F. List of specific diseases/procedures; 1. Treatment of Cataract, Diseases of ENT "
+    "2. Pilonidal Sinus, Umbilical Sinus, Lipoma 3. All types of Hernia and Hydrocele "
+    "4. Hemorrhoids, Fissure or Fistula Excl 02 Pre-Existing Diseases (Code- Excl01) "
+    "Expenses related to Gout shall be excluded. ")
+
+
+def test_the_specified_list_is_read_up_to_the_next_waiting_period():
+    from bima.parsing.wording_spec import specified_list
+    terms, hit = specified_list(_doc(HEALTH_BODY, STAR_LIST))
+    assert {"cataract", "hernia", "hydrocele", "lipoma", "fistula", "fissure",
+            "haemorrhoid", "hemorrhoid", "piles"} <= set(terms)
+    assert "sinusitis" not in terms          # "Pilonidal Sinus" is not sinusitis
+    assert "gout" not in terms               # after the list ends
+    assert hit.page == 2
+
+
+def test_no_list_heading_means_no_list():
+    from bima.parsing.wording_spec import specified_list
+    assert specified_list(_doc(HEALTH_BODY, EXCLUSIONS)) is None
+
+
+def test_the_list_is_attached_only_when_switched_on(monkeypatch):
+    import bima.parsing.wording_spec as ws
+    def wp(on):
+        monkeypatch.setattr(ws, "ATTACH_SPECIFIED_LISTS", on)
+        spec = build_spec(_doc(HEALTH_BODY, EXCLUSIONS + STAR_LIST), insurer="t").spec
+        return next(w for w in spec.waiting_periods.value if w.kind == "specific_disease")
+    assert wp(False).applies_to == []
+    assert "hernia" in wp(True).applies_to

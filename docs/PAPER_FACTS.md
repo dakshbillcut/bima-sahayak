@@ -416,9 +416,10 @@ raw log-likelihoods, no prompt.
 - **Rules:** waiting periods by kind (initial, PED, specific disease,
   maternity) with the accident carve-out; the 145 IRDAI non-payable items (in
   code, `src/bima/reference/non_payable.py`).
-- **Metamorphic relations: 9** (MR1, 2, 3, 6, 7, 8, 10, 11, 12; the plan's
-  MR4, 5, 9, 13 do not exist). Pass counts over 200 claims: MR1, 2, 3, 6, 7,
-  12 200/200; MR10 176/176; MR11 81/81; MR8 41/41. (`reports/03` says MR8
+- **Metamorphic relations: 13** since A0 (11 Nov 2026; before that 9: MR1, 2,
+  3, 6, 7, 8, 10, 11, 12). Pass counts over 200 claims (seed 11): MR1, 2, 3, 4,
+  5, 6, 7, 9, 12, 13 200/200; MR10 176/176; MR11 81/81; MR8 41/41. On 300
+  claims (seed 7) MR4, 5, 9, 13 300/300 (`reports/A0_engine_fixes.md` §2). (`reports/03` says MR8
   skips 80% "because most claims are pre-existing"; in fact 41 of 200 are
   pre-existing, MR8 checks exactly those and skips the 159 that are not.)
   Six deliberately injected engine defects are each caught by a relation and

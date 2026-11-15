@@ -238,6 +238,86 @@ def _months(number: str, unit: str) -> int:
     return n * 12 if unit.lower().startswith("year") else n
 
 
+#: The list under Excl02 ("f. List of specific diseases/procedures: i. ...").
+SPECIFIED_LIST_HEAD = re.compile(
+    r"(?i)\blist\s+of\s+(?:the\s+)?specifi(?:c|ed)\s+(?:diseases?|illness(?:es)?|conditions?)"
+    r"(?:\s*/\s*(?:procedures?|surgeries|treatments?))?"
+    r"|following\s+listed\s+conditions?,?\s+surgeries")
+#: Where the list ends: the next standard waiting period or exclusion block.
+SPECIFIED_LIST_END = re.compile(
+    r"(?i)\bExcl\s?0?[13]\b(?!\d)|\b30[\s-]*days?\s+waiting\s+period|pre[\s-]*existing\s+diseases?\s*"
+    r"(?:\(|:|-|–|code)|\bpermanent\s+exclusions?\b|\bstandard\s+exclusions?\b")
+#: Conditions IRDAI's standard list and the wordings name. Each pattern maps to
+#: the words recorded in ``applies_to``; the engine matches those as
+#: substrings of the claim's diagnosis, so synonyms are recorded together and
+#: nothing shorter than a specific word is used.
+SPECIFIED_VOCAB: list[tuple[re.Pattern[str], tuple[str, ...]]] = [
+    (re.compile(p, re.I), terms) for p, terms in (
+        (r"\bcataract", ("cataract",)),
+        (r"\bglaucoma", ("glaucoma",)),
+        (r"\bhernia", ("hernia",)),
+        (r"\bhydrocele", ("hydrocele",)),
+        (r"\bhysterectomy", ("hysterectomy",)),
+        (r"\bfibroids?\b|\bmyoma", ("fibroid", "myoma")),
+        (r"\bendometriosis", ("endometriosis",)),
+        (r"\bpcod\b|\bpolycystic\s+ovar", ("polycystic ovar", "pcod")),
+        (r"\bprostat", ("prostat",)),
+        (r"\bh(?:a)?emorrhoids?|\bpiles\b", ("haemorrhoid", "hemorrhoid", "piles")),
+        (r"\bfistula", ("fistula",)),
+        (r"\bfissure", ("fissure",)),
+        # Not bare "sinus": "Pilonidal Sinus" and "Umbilical Sinus" are other things.
+        (r"\bsinusitis|\bnasal\s+sinus|\bparanasal\s+sinus", ("sinusitis",)),
+        (r"\btonsil", ("tonsil",)),
+        (r"\badenoid", ("adenoid",)),
+        (r"\bgall\s*(?:bladder|stones?)|\bcholecyst|\bbiliary", ("gall bladder", "gallstone", "cholecyst", "biliary")),
+        (r"\b(?:kidney|renal|urinary|ureteric)\s+(?:stones?|calcul)|\burolithiasis|stones?\s+in\s+(?:the\s+)?(?:biliary\s+and\s+)?urinary",
+         ("kidney stone", "renal calcul", "urinary calcul", "ureteric calcul", "urolithiasis")),
+        (r"\bvaricose", ("varicose",)),
+        (r"\bosteoarthritis", ("osteoarthritis",)),
+        (r"\bjoint\s+replacement|\barthroplasty", ("joint replacement", "arthroplasty")),
+        (r"\bgout\b", ("gout",)),
+        (r"\brheumat", ("rheumatoid",)),
+        (r"\bspondyl", ("spondylosis", "spondylitis")),
+        (r"\bintervertebral\s+dis[ck]|\bdis[ck]\s+prolapse", ("intervertebral disc", "disc prolapse")),
+        (r"\b(?:deviated\s+)?nasal\s+septum|\bseptoplasty", ("nasal septum", "septoplasty")),
+        (r"\bpancreatitis", ("pancreatitis",)),
+        (r"\bthyroid", ("thyroid",)),
+        (r"\blipoma", ("lipoma",)),
+        (r"\bcurettage", ("curettage",)),
+        (r"\bretina", ("retina",)),
+        (r"\btympan|\bmastoid", ("tympanoplasty", "mastoid")),
+    )
+]
+
+
+#: Attach the Excl02 list to the parsed waiting period. Off on 16 Nov 2026
+#: only because Track A's A2 demo example (a hernia repair 20 months into a
+#: 24-month wait) becomes "not covered" once the list applies, and the demo
+#: script and its tests are Track A's (NEEDS-A in TASKS.md). Measured effect
+#: of turning it on: 54 of 74 lists found; 690 of 26,600 basket pairs newly
+#: repudiated (results/spec_change_16nov_lists_on.json). Flip, re-run
+#: scripts/parse_health_wordings.py and scripts/make_fixtures.py.
+ATTACH_SPECIFIED_LISTS = False
+
+
+def specified_list(doc: Document) -> tuple[list[str], Hit] | None:
+    """The conditions named in the Excl02 list, or None when no list is found."""
+    full = doc.full
+    m = SPECIFIED_LIST_HEAD.search(full)
+    if not m:
+        return None
+    end = SPECIFIED_LIST_END.search(full, m.end(), m.end() + 4000)
+    window = full[m.end(): end.start() if end else m.end() + 3000]
+    terms: list[str] = []
+    for rx, words in SPECIFIED_VOCAB:
+        if rx.search(window):
+            terms.extend(w for w in words if w not in terms)
+    if not terms:
+        return None
+    quote = _clean(full[m.start(): m.start() + 300])
+    return terms, Hit(terms, doc.page_of(m.start()), quote)
+
+
 def waiting_periods(doc: Document) -> list[tuple[WaitingPeriod, Hit]]:
     out: list[tuple[WaitingPeriod, Hit]] = []
     for kind, code, pattern, lo, hi in (
@@ -249,7 +329,13 @@ def waiting_periods(doc: Document) -> list[tuple[WaitingPeriod, Hit]]:
             m, page, quote = found
             months = _months(m.group(1), m.group(2))
             if lo <= months <= hi:
-                out.append((WaitingPeriod(kind=kind, months=months, exclusion_code=code),
+                applies: list[str] = []
+                if (kind == "specific_disease" and ATTACH_SPECIFIED_LISTS
+                        and (listed := specified_list(doc))):
+                    applies = listed[0]
+                    quote = f"{quote} | list (p.{listed[1].page}): {listed[1].quote}"[:600]
+                out.append((WaitingPeriod(kind=kind, months=months, exclusion_code=code,
+                                          applies_to=applies),
                             Hit(months, page, quote)))
     found = doc.search(EXCL03)
     if found:
@@ -862,13 +948,16 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         found.append("co_pay")
         co_pay_field = _src(doc, cp, "co_pay", value=CoPay(percent=Decimal(0), applies_when="always"))
 
-    bonus_field = absent()
+    # The wording states the bonus *rate* per claim-free year. The bonus a
+    # customer has *earned* is on their schedule, so it stays absent here.
+    bonus_rate_field = absent()
     if bonus:
         pct = Decimal(bonus[0].group(1))
         if 0 < pct <= 100:
-            found.append("cumulative_bonus_pct")
-            bonus_field = sourced(pct, doc_id=doc.doc_id, page=bonus[1], quote=bonus[2],
-                                  clause_id="cumulative_bonus", extractor=EXTRACTOR)
+            found.append("cumulative_bonus_rate_pct")
+            bonus_rate_field = sourced(pct, doc_id=doc.doc_id, page=bonus[1], quote=bonus[2],
+                                       clause_id="cumulative_bonus", extractor=EXTRACTOR)
+    bonus_field = absent("earned bonus is printed on the policy schedule, not the wording")
 
     def presence(pattern: re.Pattern[str], clause: str):
         hit = doc.search(pattern, window=40)
@@ -923,6 +1012,7 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         source_kind=source_kind,
         sum_insured=assumed_sum_insured(),
         cumulative_bonus_pct=bonus_field,
+        cumulative_bonus_rate_pct=bonus_rate_field,
         restoration_available=presence(RESTORE, "restoration"),
         deductible=opt(ded, "deductible", ded_note or "not stated in document"),
         co_pay=co_pay_field,

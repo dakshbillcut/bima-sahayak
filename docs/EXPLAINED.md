@@ -291,9 +291,11 @@ changes in a known way. It needs no correct answer. Source:
 | MR11 | Charging the room at exactly the cap never pays less than above it | 81 | 81 | 119 |
 | MR12 | A policy at least as generous on every term never pays less | 200 | 200 | 0 |
 
-**Numbering:** the build plan asks for "MR1 to MR13"; the repository has
-**nine** relations, numbered with gaps (no MR4, 5, 9 or 13 anywhere). Recorded
-in `PROGRESS.md`; the repository wins. MR8 checks the 41 pre-existing claims
+**Numbering:** the build plan asks for "MR1 to MR13". Until 11 Nov 2026 the
+repository had nine (no MR4, 5, 9 or 13); Track A's A0 added the four, so there
+are **thirteen**, each killing a planted mutant. MR4, 5, 9 and 13 pass 200/200
+on the seed-11 claims and 300/300 on seed 7 (`reports/A0_engine_fixes.md` §2;
+the table above lists the original nine). MR8 checks the 41 pre-existing claims
 and skips the 159 that are not (`reports/03` §7 gives the reason the other way
 round).
 
@@ -728,6 +730,8 @@ on 14 October, are fixed and documented but not yet in that harness.
 | 25 | The scorecard said cashless approval time is "not published by IRDAI or insurers" | the extractor's own scope note: no source says so | an unsupported claim on every card. **Fixed**: each gap states only what its source supports |
 | 26 | **My own data loss.** The first version of `dedupe_awards.py` treated a missing stamp file as "a fresh parse" and moved the deduplicated `awards.jsonl` over the kept original; both originals (with duplicates) and the duplicate map were overwritten | the kept original's hash equalled the deduplicated file's right after the second run | the only copies of the original award files. **Recovered byte for byte** from the DuckDB databases built from them (hashes 34647c33…, 17ce2a78… and sizes match those recorded before the run). **Fixed**: a kept original is never overwritten; no stamp means refuse; a fresh parse keeps the old original under a timestamp; four tests, one of them the failing case |
 | 27 | `run_a3_llm.py` splits `--budget` evenly across arms and stops an arm silently when its share runs out, then prints a macro-F1 on the examples it reached | A3 v2: 3-shot Claude reported n = 165 of 351 | a partial score (0.704) in place of the full one (**0.828**). **Fixed** (`db7adb2`): incomplete arms print a warning and the analysis refuses them; the arm was re-run in full. Phase 2's arms were all complete |
+| 28 | The engine never read `PolicySpec.exclusions` (found by Track A, A0, 11 Nov) | a policy that excludes maternity paid a maternity claim in full | every parsed exclusion was ignored at settlement. **Fixed** (`ad480fa`): the engine applies the 18 IRDAI codes the policy lists; 44 known-answer tests; harness entry "28" |
+| 29 | Literal backspace characters in a regex: `TRAVEL_TERMS` in `wording_spec.py` holds `travel` where `travel` was meant, so "travel" and "trip" never match (found 16 Nov, while my own edit of the same file made the same mistake twice; both of mine were caught by tests and fixed) | a count of control characters in the file; the fix would reclassify 5 documents | 3 travel and student-travel documents parsed as health specs. **Not fixed yet**: fixing it removes 3 specs from Track A's library (`reports/B_parser_fixes_nov.md`) |
 | *open* | A casing-variant duplicate book crossed the A3 health train/test split (and B2's folds); ids hash the filename, so every by-id check passed | 14 Oct data audit; `scripts/audit_a3_leakage.py` | 60% of the A3 health test set seen in training; headline A3 comparison changed (section 4). **Measured, not yet fixed**: fixing it means re-splitting a test set, which is on the plan's ask-first list |
 
 Numbering follows the harness. (`docs/STATUS_REPORT.md` §3 calls the A1

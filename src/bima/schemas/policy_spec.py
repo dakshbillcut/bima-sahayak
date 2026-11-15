@@ -186,7 +186,18 @@ class PolicySpec(BaseModel):
 
     # ---- financial core --------------------------------------------------
     sum_insured: Sourced[Money | None]
+    #: Bonus already **earned** by this customer, as a percentage of the sum
+    #: insured; the engine adds it to the sum insured. Printed only on the
+    #: policy schedule, so a product wording leaves it absent.
     cumulative_bonus_pct: Sourced[Decimal | None]
+    #: The product's bonus **rate**: percentage of the sum insured added per
+    #: claim-free year, as the wording states it. Never added to the sum
+    #: insured. (Until 16 Nov 2026 the parser wrote this rate into
+    #: ``cumulative_bonus_pct``; specs written before then still load, with
+    #: this field absent.)
+    cumulative_bonus_rate_pct: Sourced[Decimal | None] = Field(
+        default_factory=lambda: Sourced(value=None, evidence=[], confidence=1.0,
+                                        extractor="not stated in document"))
     restoration_available: Sourced[bool | None]
     deductible: Sourced[Money | None]
     co_pay: Sourced[CoPay | None]
