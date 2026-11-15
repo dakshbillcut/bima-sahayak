@@ -197,6 +197,11 @@ def build_form(pp: PersonalPolicy, bill: Bill, audit: dict, who: dict) -> list[d
         _f(c, "e) Relationship to Primary insured", patient.get("relationship"), told),
         _f(c, "f) Occupation", patient.get("occupation"), told),
         _f(c, "g) Address (if different from above)", patient.get("address"), told),
+        # h) and i) are on the printed form and in its guidance (Annexure 30,
+        # TPA Master Circular 2020, pp. 84-85); added after the field-by-field
+        # check of 16 November 2026.
+        _f(c, "h) Phone No", patient.get("phone"), told),
+        _f(c, "i) E-mail ID", patient.get("email"), told),
     ]
 
     d = "D. Details of hospitalization"
