@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 os.environ.setdefault("BIMA_OCR_VENDOR", str(ROOT / "vendor" / "r7"))
 
-from bima.bills.lines import parse_bill_text  # noqa: E402
+from bima.bills.lines import classify_head, parse_bill_text  # noqa: E402
 from bima.bills.reader import read_document  # noqa: E402
 from bima.claims.audit import Bill, NeedInput, _claim_lines, compare  # noqa: E402
 from bima.claims.settlement import InsurerDeduction, Settlement, categorise  # noqa: E402
@@ -55,7 +55,7 @@ LETTERS_V2 = ROOT / "data" / "benchmarks" / "b7" / "letters_v2.json"
 IMAGES = DATA / "data" / "processed" / "b7" / "images"
 RUNS = ROOT / "runs" / "b7"
 QUALITIES = ("clean", "scan", "poor")
-ARMS = ("truth", "ocr_rules")
+ARMS = ("truth", "truth_classified", "ocr_rules")
 #: Scored by --summarise when their rows exist (scripts/run_b7_llm_readers.py).
 LLM_ARMS = ("ocr_llm_haiku55", "ocr_llm_flashlite", "vision_haiku55", "vision_flashlite",
             "vision_sonnet55")
@@ -124,6 +124,12 @@ def read_one(case: dict, arm: str, quality: str) -> dict:
     if arm == "truth":
         claim = ClaimInput.model_validate(case["claim"])
         row.update(lines=true_lines(claim), reconciliation_status="ok")
+    elif arm == "truth_classified":
+        # Control: perfect reading, heads from the same rule classifier every
+        # reading arm uses, so reading errors and heading errors separate.
+        claim = ClaimInput.model_validate(case["claim"])
+        lines = [{**ln, "head": classify_head(ln["description"])} for ln in true_lines(claim)]
+        row.update(lines=lines, reconciliation_status="ok")
     else:
         reading = read_document(data=(IMAGES / case["images"][quality]["file"]).read_bytes())
         if not reading.ok:
@@ -150,7 +156,7 @@ def run(arm: str, resume: bool, limit: int | None) -> None:
                 done.add((r["case"], r["quality"]))
     elif path.exists():
         path.unlink()
-    qualities = ("text",) if arm == "truth" else QUALITIES
+    qualities = ("text",) if arm.startswith("truth") else QUALITIES
     todo = [(c, q) for c in cases for q in qualities if (c["claim_id"], q) not in done]
     if limit:
         todo = todo[:limit]
