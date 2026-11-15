@@ -868,6 +868,116 @@ python docs/paper/build_paper.py
 
 All on `trackB/nov-b1`, rebased on `origin/main`, merged to `main` and pushed after the suite passed.
 
+> **Correction (16 Nov):** that last sentence was wrong. The 19 commits behind
+> Report 4 were on `trackB/nov-b1` and `origin/trackB/nov-b1` but **not** on
+> `main`; `main` stopped at `f931da1`. They reached `main` on 16 Nov
+> (`a41951c`) after the suite passed.
+
+### Report 5: 16 November 2026 (owner's 16 Nov instructions; interim, work continues)
+
+Progress page (artifact): https://claude.ai/artifact/NGE32yvobP7XAZQUzdz6kH
+
+**KIT READY lines** unchanged from Report 4 (six kits). New tool, not a
+people kit: `scripts/publish_award_corpus_hf.py` (dry run works).
+
+#### Answers to the owner's nine questions
+
+1. **Field precision, same 50 fields (seed 20261016), before and after the
+   parser fixes: 46/50 both, 0.92 [0.81, 0.97].** All 50 sampled values are
+   unchanged (`scripts/recheck_v1_field_sample.py`,
+   `results/v1_field_sample_v3_recheck.json`). The fixes changed other fields:
+   exclusion quotes (clean 388 → 1,552 of 1,638 by proxy; 34/40 on a held-out
+   sample read by me, not a person), `permanent` (247 waiting-period codes now
+   false), product names (133), and the bonus rate split (45). The Excl02
+   lists (54 of 74 read) are behind a switch until Track A moves the A2 demo
+   example; when it flips, 8 of the 50 sampled items change and get re-judged.
+   Report: `reports/B_parser_fixes_nov.md`.
+2. **Haiku 4.5 on A3 v3:** batch `msgbatch_01R828…` submitted (1,588
+   requests, **one run**, reserved $4.05 of the $4.06 left). Three runs would
+   cost about $8 at measured rates, which the moved $0.60 does not cover; at
+   temperature 0 one run is close to deterministic, and the deviation will be
+   stated. Result and the BH-corrected comparison follow when it ends.
+3. **Census:** health **1,820 UIN rows, 1,784 UINs, 1,342 products, 30
+   insurers** (FY2013-14 to FY2022-23); life **7,196 rows, 3,617 products
+   (1,224 active), 27 insurers**. Held documents: 1,481 distinct UINs read,
+   **1,356 in the census** (91.6%). **Retail individual health: 57 of 691
+   products held, 8.2% [6.4, 10.5]** (38 by UIN alone; 51 of 436, 11.7%, when
+   classed from the UIN only). **Active individual life: 265 of 971, 27.3%
+   [24.6, 30.2].** The health figure is a floor because the list stops at
+   FY2022-23. `reports/B4_coverage.md`.
+4. **Post-FY2022-23 products already held:** 86 health UINs not in the list
+   (62 filed FY2023-24 or later), from Care (29), Star (23), Niva Bupa (12),
+   Tata AIG (7), National (6), Aditya Birla (5), Bajaj (2), Oriental (2);
+   named products include Activ One, Aspire, RISE, ReAssure 2.0, Group Care
+   360°. **The new insurer-site crawl has not started yet**, so no new blocks
+   to report; it is next after B5.
+5. **B7:** the free arm (OCR with deskew, then rules) is running on all 600
+   images (about 10 s an image). The ceiling arm (true lines) is done and has
+   a finding of its own: **with perfect reading, the audit flags 46 of 71
+   wrongful deductions on B7's letters and 46 correct ones wrongly**
+   (precision 0.50, recall 0.65), against A4's own 122/123 on A4's letters.
+   Being investigated before anything is recommended; it is either a
+   mismatch between the B7 letter generator and the audit's categories, or a
+   real weakness of the audit. LLM arms (cap `B7_readers`, $6) after that.
+6. **B8 item 4:** not pre-registered yet (next after B5).
+7. **Reconciliation:** `reports/SPEND_RECONCILIATION.md`. By provider: Anthropic
+   direct **$179.31** (22 Oct $78.50, 11 Nov $100.81), OpenRouter **$17.34**,
+   Track A's 22 Oct ladder **$30.00 estimated, outside ledger** (now a closed
+   ledger row). R5's $0.33 closed at its estimate. Balances now: `B3_ladder`
+   $0.01 free ($4.05 reserved for the Haiku 4.5 batch), `B6_termrisk` $1.46,
+   `B7_readers` $6.00, `B8_counterfactual` $4.00, `B4B5_docs` $10.00,
+   `B5_r6_annotator` $4.62, `reserve_nov` $3.01, Track A's caps $70.00 unused.
+8. **Why Care and Star were held:** nothing in the figures looked wrong; the
+   *source* was the doubt. Care's public-disclosure NL forms were fetched from
+   `cms.careinsurance.com` because `www.careinsurance.com` answered every
+   automated request, robots.txt included, with HTTP 403. Star's came from an
+   unbranded CloudFront host found by search, because `www.starhealth.in`
+   timed out. Both hosts allow it under robots.txt and the forms are
+   disclosures IRDAI requires insurers to publish, but we could not show the
+   files were the insurers' own copies. **To release them:** the owner opens
+   each insurer's public-disclosures page in a browser, downloads the same
+   quarter's NL-37/NL-39 by hand into `data/manual/disclosures/`, and Track B
+   checks the SHA-256 against what we hold. Equal hashes settle it (about 10
+   minutes); different files mean we re-extract from the owner's copies.
+9. **Needs the owner** (time each):
+   1. Line `PROFESSOR PERMISSION: RECORDED` plus the permission email's
+      date in `docs/PERMISSIONS.md` (5 min).
+   2. Takedown contact address in `docs/AWARD_CORPUS_DATASHEET.md` (2 min).
+   3. `HF_TOKEN` in `.env`, and the dataset name (2 min).
+   4. Care and Star NL forms by hand, as in 8 (10 min).
+   5. People for the six kits (2 to 11 h each person; short C8 version coming).
+   6. R6 annotator A in Cowork (`tools/r6/`, about 1 h).
+
+#### Done since Report 4
+
+| Item | Commit | Evidence |
+|---|---|---|
+| B8 item 5 replication result (null, p = 0.102) | `a41951c` | `reports/B8_exchangeability_replication.md` |
+| 20 unmerged Track B commits put on `main` | `a41951c` | suite 1,280 passed |
+| Parser: names, exclusion quotes, `permanent` | `c256ee2` | `reports/B_parser_fixes_nov.md` §1–3 |
+| Ledger moves, outside-spend row, R5 close, `.env` ledger path, reconciliation | `7a9e5a7` | `reports/SPEND_RECONCILIATION.md` |
+| IRDAI files verified and hashed | `727d0b8` | `data/manual/irdai/MANIFEST.sha256` |
+| UINs read from 3,392 held PDFs | `7a9e5a7` | `results/b4_held_uins.json` |
+| Census, coverage | `31fb557` | `reports/B4_coverage.md` |
+| B7 design, runner (before any reading) | `d380a4e` | `reports/B7_design.md` |
+| Bonus split, Excl02 lists (switched off), same-50 recheck, fixtures, 13 relations, bugs 28–29 | `1e122f9` | report §4–6 |
+| B9 upload script; both redaction rules | `433b61e` | `scripts/publish_award_corpus_hf.py` |
+
+#### Decisions made on my own
+
+- **Excl02 lists are off on `main`** until Track A moves its demo example; the
+  alternative was breaking four of their demo tests or editing their demo.
+- **One Haiku 4.5 run, not three** (cap).
+- **Health coverage counts exact name matches as held**, reported beside
+  UIN-only, because most held health documents are newer filings of listed
+  products. Looser ("contained") matches are listed, not counted.
+- **The `TRAVEL_TERMS` fix waits** for Track A (it removes 3 specs).
+- **I did not force-push** the rebased branch; it is on `origin` as
+  `trackB/nov-b2`, and `trackB/nov-b1` on `origin` is stale.
+
+`NEEDS-A`: in `TASKS.md` (Excl02 switch and the demo example; fixtures
+changed; ledger setting).
+
 ### Track B answers for the record (B1, November plan) — 11 November 2026
 
 Answers to Part 3 of `AGENT_B_PROMPT_NOV.md`. Checked against the result and

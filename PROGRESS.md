@@ -233,13 +233,21 @@ of `personal/policy.py`, superseded by the one on `main`.
 
 | | |
 |---|---|
-| Current task | **November plan**, 16 Nov: B8 item 5 reported (null); merge to `main`; then the NEEDS-B parser fixes, B5 premiums and advisor data, B4 insurer-site collection, LifeSpec |
-| Done (November) | B1; B2 (v3 encoders + prompted Haiku 5.5 / Gemini); B3 (ladder, M2, M3, audit, hand-calc kit); B6 steps 1–6 (clauses, labels, pre-labels, gold page, silver, 10 classifiers trained, dispute evidence); B7 step 1 (benchmark); B8 kits 1–3 and item 6; B9 package (unpublished); B10 rows; R6 annotator B |
-| Waiting on the owner | IRDAI lists (not on this machine, see disagreement 6); B9 destination + HF token; Haiku 4.5 arm on A3 v3 ($4.05 v. $3.46 left in `B3_ladder`); R6 annotator A; people for the six kits |
-| Done (October) | B1–B4, W1, W4, R2, R3, R4, R5, R7, R8, W5 research |
-| Worktree / branch | `../bima-trackB` (worktree of `Minor Project_DakshAmey`, where the data lives), `trackB/nov-b1` |
-| Report | `REPORT_FOR_REVIEW.md` → Track B → Report 3 and "Track B answers for the record" |
-| Only Track B session | owner's decision, 11 Nov: one other session that also took Track B has stood down |
+| Current task (16 Nov) | Owner's 16 Nov instructions, in order: 2.1 parser fixes done (Excl02 lists behind a switch for Track A); B4 census done (coverage report), crawl next; 2.2 Haiku 4.5 batch RUNNING; B7 OCR arm RUNNING; then B5 premiums and claim data, B7 LLM arms, B8.4, kit importers |
+| Done (16 Nov) | B8.5 result; 20 commits merged; parser names, quotes, `permanent`, bonus split; ledger moves and reconciliation; IRDAI files verified; census and coverage; B7 design; B9 upload script |
+| Waiting on the owner | professor's permission line, takedown contact, HF_TOKEN, Care/Star NL copies by hand, people for six kits, R6 annotator A |
+| Worktree / branch | `../bima-trackB`, branch `trackB/nov-b1` (on `origin` as `trackB/nov-b2` after a rebase; `origin/trackB/nov-b1` is stale) |
+| Report | `REPORT_FOR_REVIEW.md` → Track B → Report 5 |
+
+### RUNNING (16 Nov)
+
+* **RUNNING: B7 `ocr_rules` arm**, CPU, 600 images, about 10 s each, started
+  about 03:30 IST 16 Nov. `scripts/run_b7_readers.py --arm ocr_rules --resume`;
+  log `runs/b7_ocr_rules.log`; resumes per image.
+* **RUNNING: Haiku 4.5 prompted arm on A3 v3**, Anthropic batch
+  `msgbatch_01R828MAvs35FN6CrY2iURDj`, 1,588 requests, $4.05 reserved on
+  `B3_ladder`. `scripts/run_a3_v3_prompted.py --models claude-haiku-4-5 --runs 1`
+  (re-running it collects the results); log `runs/a3_v3_haiku45.log`.
 
 ### November plan, 11 Nov 2026
 
