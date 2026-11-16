@@ -58,3 +58,15 @@ def test_duplicate_texts_are_counted_once(tmp_path):
 
 def test_warning_travels_with_the_numbers():
     assert "Only disputed claims reach the Ombudsman" in metrics([])["warning"]
+
+
+def test_grounds_stored_as_a_json_string_are_counted_as_grounds():
+    # awards_recent.jsonl stores the list JSON-encoded; before 16 Nov 2026 the
+    # card counted its characters ("[", "]", '"').
+    listed = _a(1, "Star Health", "dismissed", grounds=["pre_existing_disease"])
+    encoded = _a(2, "Star Health", "dismissed")
+    encoded["denial_grounds"] = '["pre_existing_disease", "non_disclosure"]'
+    empty = _a(3, "Star Health", "dismissed")
+    empty["denial_grounds"] = "[]"
+    card = metrics([listed, encoded, empty])["insurers"]["Star Health"]["lines"]["health"]
+    assert dict(card["top_grounds"]) == {"pre_existing_disease": 2, "non_disclosure": 1}

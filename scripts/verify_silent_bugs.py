@@ -220,6 +220,14 @@ REVERTS = [
         "    return grounds",
         "tests/test_engine_exclusions.py -k repudiates",
     ),
+    (
+        "30. The scorecard counted the characters of JSON-encoded denial grounds "
+        "(awards_recent.jsonl): cards showed '[' and ']' as most-cited grounds",
+        "src/bima/scorecard/awards.py",
+        "        grounds = Counter(g for r in rows for g in grounds_of(r))",
+        '        grounds = Counter(g for r in rows for g in (r.get("denial_grounds") or []))',
+        "tests/test_scorecard_awards.py -k json_string",
+    ),
 ]
 
 

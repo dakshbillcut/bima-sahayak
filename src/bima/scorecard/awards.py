@@ -44,6 +44,20 @@ def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float] 
     return max(0.0, centre - half), min(1.0, centre + half)
 
 
+def grounds_of(award: dict) -> list[str]:
+    """The award's denial grounds as a list.
+
+    ``awards.jsonl`` stores a list; ``awards_recent.jsonl`` stores the same list
+    JSON-encoded as a string ('["pre_existing_disease"]'). Until 16 Nov 2026 the
+    string was iterated character by character, so cards showed "[" and "]"
+    as the most-cited grounds.
+    """
+    g = award.get("denial_grounds") or []
+    if isinstance(g, str):
+        g = json.loads(g) if g.strip().startswith("[") else [g]
+    return [x for x in g if isinstance(x, str) and x]
+
+
 def load_awards(paths: Iterable[Path]) -> tuple[list[dict], int]:
     """All awards from the files, first copy of each text only. (rows, dropped)."""
     seen, rows, dropped = set(), [], 0
@@ -86,7 +100,7 @@ def metrics(awards: list[dict]) -> dict:
         ci = wilson(favour, determined)
         years = sorted(r["award_year"] for r in rows
                        if isinstance(r.get("award_year"), int) and 2000 <= r["award_year"] <= 2030)
-        grounds = Counter(g for r in rows for g in (r.get("denial_grounds") or []))
+        grounds = Counter(g for r in rows for g in grounds_of(r))
         ent = entities[name]
         card = out.setdefault(name, {"entity": name, "sector": ent.sector,
                                      "successor_note": ent.successor_note,
