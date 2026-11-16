@@ -261,8 +261,8 @@ of `personal/policy.py`, superseded by the one on `main`.
 
 | | |
 |---|---|
-| Current task (16 Nov) | Owner's 16 Nov instructions, in order: 2.1 parser fixes done (Excl02 lists behind a switch for Track A); B4 census done (coverage report), crawl next; 2.2 Haiku 4.5 batch RUNNING; B7 OCR arm RUNNING; then B5 premiums and claim data, B7 LLM arms, B8.4, kit importers |
-| Done (16 Nov) | B8.5 result; 20 commits merged; parser names, quotes, `permanent`, bonus split; ledger moves and reconciliation; IRDAI files verified; census and coverage; B7 design; B9 upload script |
+| Current task (16 Nov) | 2.1 parser fixes done, Excl02 lists ON (45/50 as measured); B4 census, crawl and coverage done (health 10.3%, life 27.3%); 2.2 Haiku 4.5 arm done; B8.4 done; B7 readers: last arms RUNNING; LifeSpec re-run RUNNING |
+| Done (16 Nov) | B8.5 result; parser names, quotes, `permanent`, bonus split, Excl02 lists; ledger moves and reconciliation; IRDAI files verified; census, crawl and coverage; B5 NSS data and loader; B8.4; kit importers; regulations check; B9 upload script |
 | Waiting on the owner | professor's permission line, takedown contact, HF_TOKEN, Care/Star NL copies by hand, people for six kits, R6 annotator A |
 | Worktree / branch | `../bima-trackB`, branch `trackB/nov-b1` (on `origin` as `trackB/nov-b2` after a rebase; `origin/trackB/nov-b1` is stale) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 5 |
@@ -270,12 +270,11 @@ of `personal/policy.py`, superseded by the one on `main`.
 ### RUNNING (16 Nov, later)
 
 * **RUNNING: B7 readers.** `ocr_rules` (CPU, `scripts/run_b7_readers.py --arm ocr_rules --resume`,
-  log `runs/b7_ocr_rules.log`), `vision_flashlite` and `ocr_llm_haiku55`
-  (`scripts/run_b7_llm_readers.py --arm <arm>`; logs `runs/b7_<arm>.log`). All resume.
-  Then `ocr_llm_flashlite`, and `--summarise --letters v2`.
+  log `runs/b7_ocr_rules.log`) and `vision_sonnet55` (`scripts/run_b7_llm_readers.py --arm <arm>`;
+  logs `runs/b7_<arm>.log`). `vision_haiku55`, `vision_flashlite` done; `ocr_llm_haiku55` done on the
+  texts so far. Then `ocr_llm_*` on the rest, and `--summarise --letters v2`. All resume.
 * **RUNNING: LifeSpec over held life documents** (`scripts/parse_life_specs.py`, log `runs/life_specs.log`).
-* **RUNNING: B4 crawl, LIC then HDFC ERGO** (`scripts/b4_collect.py lic hdfc_ergo`, log
-  `data/census/crawl_log.csv`); downloads to the data checkout's `data/raw/b4_crawl/`.
+* Done: B4 crawl (HDFC ERGO collected; LIC 503 after 24; HDFC Life and ICICI Lombard blocked).
 
 ### November plan, 11 Nov 2026
 

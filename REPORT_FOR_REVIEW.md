@@ -1042,6 +1042,26 @@ to make that test kill Chrome after the page prints.
 **Spend now:** `B7_readers` $0.35 of $6 (running), `B8_counterfactual` $0.81
 of $4 (done), `B3_ladder` $2.78 left, `B6_termrisk` $1.46 left.
 
+#### Report 5, later on 16 November
+
+* **Excl02 lists attached** (`1bce868`). Track A moved the A2 example to a
+  2024 first inception (`8453681`), so the switch is on. The re-check of the
+  same 50 fields found one wrong list: Star's "diseases of the Eye (other than
+  retinal detachment)" had produced "retina". **As measured: 45/50, 0.90
+  [0.79, 0.96]** (46/50 before the lists). The parser now skips a condition
+  named only as an exception; after that fix the item is right (46/50), but
+  that figure is post-hoc because this sample found the defect. Fixtures
+  re-recorded; `NEEDS-A` asks Track A to re-run the 30 A2 users and the A4
+  set, since about 690 of 26,600 basket pairs now repudiate on 54 specs.
+* **Coverage with the crawl** (`048caad`). Two defects in the held-UIN read:
+  LIC's UINs start with registration 512, which the life pattern (1xx) never
+  matched, and brochures often print the UIN only on the last page. Fixed, and
+  the crawl folder added. **Retail individual health: 71 of 691 products,
+  10.3% [8.2, 12.8]** (was 57, 8.2%). Active individual life unchanged at
+  27.3%: the 24 LIC documents fetched before LIC answered 503 are all
+  withdrawn plans. HDFC ERGO collected (96 PDFs); HDFC Life and ICICI Lombard
+  blocked at `robots.txt`. Every URL is in `data/census/crawl_log.csv`.
+
 ### Track B answers for the record (B1, November plan) — 11 November 2026
 
 Answers to Part 3 of `AGENT_B_PROMPT_NOV.md`. Checked against the result and
