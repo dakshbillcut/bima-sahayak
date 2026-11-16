@@ -82,3 +82,12 @@ def test_surrender_after_premiums_for_two_full_years():
     s = build_life_spec(_doc("Surrender Value: The Policy will acquire a Surrender Value after payment "
                              "of premiums for at least two full consecutive years."))
     assert s.surrender_after_years.value == 2
+
+
+def test_classification_does_not_backtrack_on_long_runs_of_class_words():
+    # 16 Nov 2026: an empty alternative inside the repeat made one document take minutes.
+    import time
+    text = ("Individual Non Linked Non Par Savings Life Insurance " * 600) + "Rider"
+    t = time.perf_counter()
+    build_life_spec(_doc(text[:30000]))
+    assert time.perf_counter() - t < 5

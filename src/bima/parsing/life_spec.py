@@ -25,8 +25,11 @@ _CLASS_WORD = (r"(?:an?|the|individual|group|non[\s-]*linked|unit[\s-]*linked|li
                r"non[\s-]*par(?:ticipating)?|participating|par|with(?:out)?[\s-]*profits?|"
                r"pure\s+risk(?:\s+premium)?|savings?|term|annuity|pension|general|deferred|immediate|"
                r"life|insurance|health|protection|endowment|whole[\s-]*life|money[\s-]*back|variable|"
-               r"micro|single\s+premium|non[\s-]*single\s+premium|[,&/()\-]|and|(?:\(|\))?)")
-CLASS_LINE = re.compile(rf"(?i)\b(?:{_CLASS_WORD}\s*){{2,16}}?(?:plan|product|policy)\b")
+               r"micro|single\s+premium|non[\s-]*single\s+premium|and)(?![a-z0-9])|[,&/()\-]")
+#: Each word is an atomic group and none can match empty: an earlier version
+#: allowed an empty alternative inside the repeat, which backtracked
+#: exponentially (a single document took over five minutes, 16 Nov 2026).
+CLASS_LINE = re.compile(rf"(?i)\b(?:(?>{_CLASS_WORD})\s*){{2,16}}?(?:plan|product|policy)\b")
 LINKED_WORD = re.compile(r"(?i)non[\s-]*linked|unit[\s-]*linked|\blinked\b")
 PARTICIPATING = re.compile(
     r"(?i)\b(non[\s-]*par(?:ticipating)?|participating|par|with[\s-]*profits?|without[\s-]*profits?)\b")
