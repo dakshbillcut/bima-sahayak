@@ -1,62 +1,72 @@
 {
- "insurers": {
-  "hdfc_life": {
-   "insurer": "hdfc_life",
-   "host": "www.hdfclife.com",
-   "status": "blocked_firewall",
-   "note": "robots.txt answered 403 with a firewall page",
-   "pages": 0,
-   "pdfs_seen": 0,
-   "pdfs_downloaded": 0,
-   "pdfs_skipped_robots": 0,
-   "files": 0
+  "insurers": {
+    "hdfc_life": {
+      "insurer": "hdfc_life",
+      "host": "www.hdfclife.com",
+      "status": "blocked_firewall",
+      "note": "robots.txt answered 403 with a firewall page",
+      "pages": 0,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "icici_lombard": {
+      "insurer": "icici_lombard",
+      "host": "www.icicilombard.com",
+      "status": "blocked_firewall",
+      "note": "robots.txt answered 403 with a firewall page",
+      "pages": 0,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "lic": {
+      "insurer": "lic",
+      "host": "licindia.in",
+      "status": "blocked_after_partial",
+      "note": "robots.txt allows everything; 24 policy documents downloaded (one request every 2 s), then from 23:52 UTC every document request answered HTTP 503 (19 in a row); crawl stopped by hand at 23:59 UTC and the crawler now stops itself after three blocked document responses",
+      "pdfs_downloaded": 24,
+      "blocked_responses": 19
+    },
+    "hdfc_ergo": {
+      "insurer": "hdfc_ergo",
+      "host": "www.hdfcergo.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 372,
+      "pdfs_downloaded": 96,
+      "pdfs_skipped_robots": 5,
+      "files": 96
+    }
   },
-  "icici_lombard": {
-   "insurer": "icici_lombard",
-   "host": "www.icicilombard.com",
-   "status": "blocked_firewall",
-   "note": "robots.txt answered 403 with a firewall page",
-   "pages": 0,
-   "pdfs_seen": 0,
-   "pdfs_downloaded": 0,
-   "pdfs_skipped_robots": 0,
-   "files": 0
-  },
-  "lic": {
-   "insurer": "lic",
-   "host": "licindia.in",
-   "status": "blocked_after_partial",
-   "note": "robots.txt allows everything; 24 policy documents downloaded (one request every 2 s), then from 23:52 UTC every document request answered HTTP 503 (19 in a row); crawl stopped by hand at 23:59 UTC and the crawler now stops itself after three blocked document responses",
-   "pdfs_downloaded": 24,
-   "blocked_responses": 19
+  "log": "data\\census\\crawl_log.csv",
+  "_provenance": {
+    "script": "scripts\\b4_collect.py",
+    "argv": [
+      "hdfc_ergo"
+    ],
+    "git": {
+      "commit": "2fb09dbb74a4",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-16T00:09:12+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
   }
- },
- "log": "data\\census\\crawl_log.csv",
- "_provenance": {
-  "script": "scripts\\b4_collect.py",
-  "argv": [
-   "hdfc_life",
-   "icici_lombard"
-  ],
-  "git": {
-   "commit": "f43c549868a5",
-   "dirty": true,
-   "branch": "trackB/nov-b1"
-  },
-  "seed": null,
-  "utc": "2026-11-15T23:43:54+00:00",
-  "versions": {
-   "python": "3.11.16",
-   "platform": "Windows-10-10.0.26200-SP0",
-   "numpy": "2.4.6",
-   "scipy": "1.17.1",
-   "scikit-learn": "1.9.0",
-   "torch": "2.14.0+cu126",
-   "transformers": "5.16.1",
-   "pydantic": "2.13.5",
-   "duckdb": "1.5.5",
-   "lightgbm": "4.7.0"
-  },
-  "inputs": {}
- }
 }
