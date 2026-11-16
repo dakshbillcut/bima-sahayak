@@ -13,8 +13,11 @@ What exists (16 Nov 2026):
   expenditure during the stay per case, by ailment category, public or private
   hospital, rural/urban, in **2017-18 rupees** (not inflated here; the year is
   returned with every figure so the screen can say so).
-* **Premiums**: none yet. No document we hold carries an insurer's premium
-  table (B5 survey); ``premium_rows()`` returns an empty list and says why.
+* **Premiums**: tables printed as text in insurers' own prospectuses, from
+  the 16 Nov polite crawl (HDFC ERGO so far; ``scripts/extract_premium_tables.py``
+  into ``data/premiums/``). ``premium_rows()`` returns one row per printed cell
+  with the document, page, the table's own label (plan, city tier, deductible,
+  members) and its tax basis as printed. Never from quote engines.
 
 Built by ``scripts/extract_nss75.py`` into ``data/reference/nss75_*.csv``.
 
@@ -25,6 +28,7 @@ Built by ``scripts/extract_nss75.py`` into ``data/reference/nss75_*.csv``.
 from __future__ import annotations
 
 import csv
+import re
 from dataclasses import asdict, dataclass
 from decimal import Decimal
 from functools import cache
@@ -137,15 +141,61 @@ def household_basket(members: list[tuple[int, str]], *, sector: str = "urban",
             ]}
 
 
-def premium_rows() -> tuple[list[dict], str]:
-    """Published premium-table rows, or none with the reason."""
-    files = sorted(PREMIUMS.glob("*.csv")) if PREMIUMS.exists() else []
-    if not files:
-        return [], ("no insurer premium table has been collected yet: none of the documents "
-                    "held prints one (B5 survey, 16 Nov 2026); premiums come from the "
+def age_range(band: str) -> tuple[int, int] | None:
+    """Years covered by an age-band label as printed: "18-35" -> (18, 35),
+    ">80" -> (81, 120), "76+" -> (76, 120), "60" -> (60, 60),
+    "91 Days -17 Year" -> (0, 17). None when the label cannot be read."""
+    b = band.lower().replace("–", "-").strip()
+    nums = [int(x) for x in re.findall(r"\d+", b)]
+    if not nums:
+        return None
+    if "day" in b or "month" in b:
+        return (0, nums[-1]) if len(nums) > 1 else (0, 0)
+    if b.startswith(">"):
+        return (nums[0] + (0 if b.startswith(">=") else 1), 120)
+    if b.startswith("<") or b.startswith("up"):
+        return (0, nums[0] - (0 if ("=" in b or b.startswith("up")) else 1))
+    if b.endswith("+") or "above" in b:
+        return (nums[0], 120)
+    if len(nums) >= 2:
+        return (nums[0], nums[1])
+    return (nums[0], nums[0])
+
+
+def premium_rows(*, uin: str | None = None, age: int | None = None,
+                 sum_insured: int | None = None) -> tuple[list[dict], str]:
+    """Published premium-table cells, optionally for one UIN, age and sum insured.
+
+    Each row: insurer, uin, product, in_census, label (the table's own heading:
+    plan, city tier, deductible, members, verbatim), tax_basis ("excluding GST"
+    or "unstated", as printed), age_band, sum_insured, premium (rupees a year,
+    as printed), file, page, source_url, retrieved_utc, table_id.
+    """
+    tables_csv, cells_csv = PREMIUMS / "tables.csv", PREMIUMS / "cells.csv"
+    if not (tables_csv.exists() and cells_csv.exists()):
+        return [], ("no insurer premium table has been collected yet; premiums come from the "
                     "user or from insurers' own published tables, never from quote engines")
+    with tables_csv.open(encoding="utf-8") as fh:
+        tables = {r["table_id"]: r for r in csv.DictReader(fh)}
+    keep = ("insurer", "uin", "product", "in_census", "label", "tax_basis", "file", "page",
+            "source_url", "retrieved_utc")
     rows = []
-    for f in files:
-        with f.open(encoding="utf-8") as fh:
-            rows.extend(csv.DictReader(fh))
-    return rows, f"{len(rows)} rows from {len(files)} published tables"
+    with cells_csv.open(encoding="utf-8") as fh:
+        for c in csv.DictReader(fh):
+            t = tables[c["table_id"]]
+            if uin and t["uin"] != uin:
+                continue
+            if sum_insured is not None and int(c["sum_insured"]) != sum_insured:
+                continue
+            if age is not None:
+                span = age_range(c["age_band"])
+                if span is None or not span[0] <= age <= span[1]:
+                    continue
+            row = {k: t[k] for k in keep}
+            row.update(table_id=c["table_id"], age_band=c["age_band"],
+                       sum_insured=int(c["sum_insured"]), premium=int(c["premium"]),
+                       in_census=t["in_census"] == "True", page=int(t["page"]))
+            rows.append(row)
+    insurers = sorted({r["insurer"] for r in rows})
+    return rows, (f"{len(rows)} printed premiums from {len({r['table_id'] for r in rows})} tables "
+                  f"in insurers' own prospectuses ({', '.join(insurers) or 'none match'})")

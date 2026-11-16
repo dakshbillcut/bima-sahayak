@@ -1,0 +1,68 @@
+"""Known-answer tests for premium tables read from prospectus text (B5.2)."""
+from __future__ import annotations
+
+from bima.parsing.premium_tables import AGE_LABEL, monotonic_breaks, tables_on_page
+
+# As PyMuPDF prints HDFC ERGO's Arogya Sanjeevani prospectus, p.25 (cut short).
+AROGYA = "\n".join([
+    "Arogya Sanjeevani Policy, HDFC ERGO. I UIN - HDFHLIP20175V011920", "Premium Chart",
+    "Gross Premium Table excluding tax:", "Age-", "Band", "50,000", "100,000", "150,000",
+    "0-17", "2,494", "2,785", "3,011",
+    "18-35", "3,219", "3,594", "3,886",
+    ">80", "19,985", "22,317", "24,127",
+    "Age-", "Band", "400,000 450,000 500,000",
+    "0-17", "3,729", "3,806", "4,004",
+    "18-35", "4,812", "4,912", "5,166",
+    "36-45", "5,718", "5,836", "6,139",
+])
+# Health Wallet, p.29: Indian digit grouping, a non-age row, an age in days.
+WALLET = "\n".join([
+    "Annexure 2. Gross Premium exclusive of GST", "Tier 1: Delhi, Gurgaon", "A.",
+    "Zero Deductible", "i.", "1 Adult", "Age Bands/Sum", "Insured", "3,00,000", "5,00,000",
+    "Reserve Benefit", "5,000", "5,000",
+    "91 Days -17 Year", "11077", "12176",
+    "18-25", "13021", "13980",
+    "60", "22995", "27363",
+    "Some closing note",
+])
+
+
+def test_two_tables_on_one_page_with_their_columns():
+    ts = tables_on_page(AROGYA, page=25)
+    assert [t.sums_insured for t in ts] == [[50000, 100000, 150000], [400000, 450000, 500000]]
+    assert ts[0].rows[0] == ("0-17", [2494, 2785, 3011])
+    assert ts[0].rows[-1] == (">80", [19985, 22317, 24127])
+    assert ts[1].rows[2] == ("36-45", [5718, 5836, 6139])
+    assert ts[0].tax_basis == "excluding GST" and "Premium Chart" in ts[0].label
+    assert [t.index for t in ts] == [0, 1] and monotonic_breaks(ts[0]) == 0
+
+
+def test_indian_grouping_a_skipped_row_and_the_label_kept_verbatim():
+    (t,) = tables_on_page(WALLET, page=29)
+    assert t.sums_insured == [300000, 500000]
+    assert t.skipped_rows == ["Reserve Benefit"]
+    assert [r[0] for r in t.rows] == ["91 Days -17 Year", "18-25", "60"]
+    assert "Zero Deductible" in t.label and "1 Adult" in t.label and "Tier 1" in t.label
+
+
+def test_a_misaligned_table_is_dropped_not_partly_read():
+    text = "\n".join(["Age", "50,000", "100,000", "0-17", "2,494", "18-35", "3,219", "3,594"])
+    assert tables_on_page(text, page=1) == []
+
+
+def test_age_labels():
+    for ok in ["0-17", "18 - 35", "> 70", ">80", "91 Days -17 Year", "60", "76+", "36 to 45"]:
+        assert AGE_LABEL.match(ok), ok
+    for bad in ["Reserve Benefit", "Tier 1: Delhi", "5,000"]:
+        assert not AGE_LABEL.match(bad), bad
+
+
+def test_wrapped_headings_and_cells_not_offered():
+    # Health Wallet p.52/63: "10,00,00" + "0" is one heading; "-" or "0" is not offered.
+    text = "\n".join(["Age Bands/Sum", "Insured", "3,00,000", "10,00,00", "0",
+                      "91 Days -17 Year", "-", "-", "18-25", "13021", "22433",
+                      "26-35", "13873", "0", "36-45", "15483", "25512"])
+    (t,) = tables_on_page(text, page=52)
+    assert t.sums_insured == [300000, 1000000]
+    assert t.rows[0] == ("91 Days -17 Year", [None, None])
+    assert t.rows[2] == ("26-35", [13873, None])

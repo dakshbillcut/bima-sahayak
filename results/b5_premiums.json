@@ -1,0 +1,71 @@
+{
+  "source": "insurers' own prospectuses and brochures from the 16 Nov polite crawl (data/census/crawl_log.csv); no quote engine or aggregator",
+  "documents_with_tables": 8,
+  "tables": 147,
+  "cells": 14658,
+  "by_insurer": {
+    "hdfc_ergo": 8
+  },
+  "uins": [
+    "HDFHLIP20175V011920",
+    "HDFHLIP23192V012223",
+    "HDFHLIP24079V072324",
+    "HDFHLIP25041V062425",
+    "HDFHLIP26048V052526",
+    "HDFHLIP26055V102526",
+    "HDFHLIP26058V082526",
+    "HDFHLIP27065V032627"
+  ],
+  "uins_in_census": [
+    "HDFHLIP20175V011920"
+  ],
+  "census_products_with_premiums": 1,
+  "cells_without_uin": 0,
+  "tax_basis_by_cell": {
+    "excluding GST": 5935,
+    "unstated": 8723
+  },
+  "checks": {
+    "cells_cheaper_than_the_smaller_sum_insured_beside_them": 0,
+    "non_age_rows_skipped": {
+      "Reserve Benefit": 35
+    },
+    "cells_printed_as_not_offered": 188
+  },
+  "not_read": "premium tables printed as images (scripts/survey_premium_tables.py b4_crawl lists the candidate pages); they need OCR",
+  "_provenance": {
+    "script": "scripts\\extract_premium_tables.py",
+    "argv": [],
+    "git": {
+      "commit": "4fc1a37373b9",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-16T01:23:24+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\census\\products.csv": {
+        "exists": true,
+        "bytes": 2624607,
+        "sha256": "4cf81c90685e5465"
+      },
+      "data\\census\\crawl_log.csv": {
+        "exists": true,
+        "bytes": 71781,
+        "sha256": "87c69b036342745a"
+      }
+    }
+  }
+}

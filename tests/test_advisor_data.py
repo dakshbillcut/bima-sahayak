@@ -7,6 +7,7 @@ import pytest
 
 from bima.advisor_data import (
     age_group,
+    age_range,
     ailment_categories,
     cost_per_case,
     hospitalisation_rate,
@@ -58,6 +59,18 @@ def test_household_basket_adds_member_rates_and_says_what_it_is():
     assert any("2017-18" in c for c in b["caveats"])
 
 
-def test_premiums_say_why_there_are_none():
-    rows, why = premium_rows()
-    assert rows == [] and "quote engines" in why
+def test_premiums_come_from_printed_tables_with_their_source():
+    # HDFC ERGO Arogya Sanjeevani prospectus p.25: age 18-35, Rs 1,00,000 -> Rs 3,594 excl. tax.
+    rows, why = premium_rows(uin="HDFHLIP20175V011920", age=30, sum_insured=100000)
+    assert "prospectuses" in why
+    assert [r["premium"] for r in rows] == [3594]
+    (r,) = rows
+    assert r["age_band"] == "18-35" and r["page"] == 25 and r["tax_basis"] == "excluding GST"
+    assert r["in_census"] and r["source_url"].startswith("https://")
+
+
+@pytest.mark.parametrize("band,span", [("18-35", (18, 35)), (">80", (81, 120)), ("> 70", (71, 120)),
+                                       ("76+", (76, 120)), ("60", (60, 60)),
+                                       ("91 Days -17 Year", (0, 17)), ("Reserve Benefit", None)])
+def test_age_band_labels(band, span):
+    assert age_range(band) == span
