@@ -48,3 +48,21 @@ def test_every_rule_names_a_known_sector():
 
 def test_not_an_insurer_is_unmatched():
     assert match("Mis-sale") is None
+
+
+@pytest.mark.parametrize("name,entity", [
+    ("Acko Life Insurance Limited", "Acko Life"),
+    ("Go Digit Life Insurance Limited.", "Go Digit Life"),
+    ("Bajaj Life Insurance Limited", "Bajaj Allianz Life"),
+    ("ICICI Life Insurance Company Limited", "ICICI Prudential Life"),
+    ("IndusInd Nippon Life Insurance Company Limited", "Reliance Nippon Life"),
+    ("Generali Central Life Insurance Company Limited", "Future Generali Life"),
+    ("Bharti Life Ins Co Ltd", "Bharti AXA Life"),
+    ("CignaTTK Health Insurance Company Limited", "ManipalCigna"),
+    ("Royal Sundram General Insurance Co Ltd", "Royal Sundaram"),
+    ("Acko General Insurance Co. Ltd.", "Acko General"),
+    ("Go Digit General Insurance Ltd", "Go Digit"),
+])
+def test_names_in_irdai_2026_lists(name, entity):
+    # 16 Nov 2026: census names; renames merged only where the registration number matches.
+    assert match(name).name == entity

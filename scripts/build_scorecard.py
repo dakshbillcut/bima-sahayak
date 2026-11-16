@@ -10,6 +10,8 @@ Inputs (each optional; a missing one leaves its section marked unavailable):
     results/w1_disclosures.json         insurers' own public disclosures
                                         (scripts/extract_disclosures.py)
     results/v1_clarity.json             V1 clarity scores (Track A), if present
+    data/census/products.csv            B4 census: every insurer in IRDAI's lists
+                                        gets a card, even with no awards
 
     python scripts/build_scorecard.py   -> results/w1_scorecard.json
 """
@@ -34,6 +36,10 @@ AWARD_FILES = [DATA / "awards.jsonl", DATA / "awards_recent.jsonl"]
 DISCLOSURES = ROOT / "results" / "w1_disclosures.json"
 CLARITY = ROOT / "results" / "v1_clarity.json"
 MANIFEST = ROOT / "data" / "manifests" / "insurer_disclosures.csv"
+CENSUS = ROOT / "data" / "census" / "products.csv"
+NOT_COLLECTED = ("not collected: public disclosures (NL-37/39/45) were read for the insurers "
+                 "collected in Oct 2026; the 16 Nov collection covers wordings, CIS and "
+                 "brochures only")
 
 
 
@@ -74,6 +80,32 @@ def main() -> None:
             card["published"] = part["figures"]
             card["held_back"] = part["held_back"]
 
+    if CENSUS.exists():
+        with CENSUS.open(encoding="utf-8") as fh:
+            census_rows = list(csv.DictReader(fh))
+        products: dict[tuple[str, str], dict[str, bool]] = {}
+        listed_as: dict[str, set[str]] = {}
+        for r in census_rows:
+            ent = match(r["insurer"])
+            if ent is None:
+                print(f"  census: no entity for {r['insurer']!r}; skipped")
+                continue
+            card = cards.setdefault(ent.name, {
+                "entity": ent.name, "sector": ent.sector,
+                "successor_note": ent.successor_note,
+                "successor_verified": ent.successor_verified,
+                "ombudsman_awards": {}, "published": [], "clarity": None})
+            held = any(r[k] == "True" for k in ("held_exact", "held_same_product", "held_by_name"))
+            per_line = products.setdefault((ent.name, r["line"]), {})
+            per_line[r["product_id"]] = per_line.get(r["product_id"], False) or held
+            listed_as.setdefault(ent.name, set()).add(r["insurer"])
+        for (name, line), prods in products.items():
+            census = cards[name].setdefault("census", {"listed_as": sorted(listed_as[name])})
+            census[line] = {"products": len(prods), "with_a_held_document": sum(prods.values())}
+        for card in cards.values():
+            if "census" in card and not card["published"]:
+                card["published_status"] = NOT_COLLECTED
+
     clarity = _load(CLARITY)
     if clarity:
         for name, value in (clarity.get("by_insurer") or {}).items():
@@ -108,9 +140,10 @@ def main() -> None:
                               "insurer_disclosures": disclosures is not None,
                               "v1_clarity": clarity is not None},
         "insurers": dict(sorted(cards.items())),
+        "census_insurers": sum("census" in c for c in cards.values()),
     }
     write_json(ROOT / "results" / "w1_scorecard.json", out, script=__file__,
-               inputs=[p for p in AWARD_FILES + [DISCLOSURES, CLARITY] if p.exists()])
+               inputs=[p for p in AWARD_FILES + [DISCLOSURES, CLARITY, CENSUS] if p.exists()])
     print(f"{len(cards)} insurers; awards {len(awards)} (dropped {dropped} duplicate texts); "
           f"unmatched {award_part['unmatched_by_line']}; disclosures "
           f"{'yes' if disclosures else 'no'}; clarity {'yes' if clarity else 'no'}")

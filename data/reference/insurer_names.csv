@@ -1,18 +1,18 @@
 pattern,entity,sector,successor_note,successor_verified
 "\blife\s+ins(?:urance)?\s+corp|\bl\s*i\s*c\b|\blic\s+of\s+india",LIC,life,,
-"bhara?ti?\s*axa\s+life",Bharti AXA Life,life,,no
+"bhara?ti?\s*(?:axa\s+)?life",Bharti AXA Life,life,renamed Bharti Life (IRDAI list 2026),"yes: same IRDAI registration 130 in the 2026 life list's UINs and in held documents under the old name (16 Nov 2026)"
 "hdfc\s+(?:standard|std)\s+life|hdfc\s+life",HDFC Life,life,,
-"bajaj\s+allianz\s+life",Bajaj Allianz Life,life,renamed Bajaj Life (2025),no
+"bajaj\s+(?:allianz\s+)?life",Bajaj Allianz Life,life,renamed Bajaj Life (2025),"yes: same IRDAI registration 116 in the 2026 life list's UINs and in held documents under the old name (16 Nov 2026)"
 "sbi\s+life",SBI Life,life,,
-"reliance\s+(?:nippon\s+)?li+fe",Reliance Nippon Life,life,,
-"icici\s+pru(?:dential)?\s+life",ICICI Prudential Life,life,,
+"(?:reliance|indusind)\s+(?:nippon\s+)?li+fe",Reliance Nippon Life,life,renamed IndusInd Nippon Life (IRDAI list 2026),"yes: same IRDAI registration 121 in the 2026 life list's UINs and in held documents under the old name (16 Nov 2026)"
+"icici\s+(?:pru(?:dential)?\s+)?life",ICICI Prudential Life,life,listed by IRDAI (2026) as ICICI Life Insurance Company Limited,"yes: same IRDAI registration 105 in the 2026 life list's UINs and in held documents under the old name (16 Nov 2026)"
 "max\s+(?:new\s+york\s+)?life",Max Life,life,renamed Axis Max Life (2024),no
 "exide\s+life",Exide Life,life,merged into HDFC Life (2022),no
 "(?:aditya\s+)?birla\s+sun\s*life",Aditya Birla Sun Life,life,,
 "(?:p\s*n\s*b\s+)?met\s*life",PNB MetLife,life,,
-"aegon(?:\s+religare)?\s+life",Aegon Life,life,renamed Bandhan Life (2024),no
+"(?:aegon(?:\s+religare)?|bandhan)\s+life",Aegon Life,life,renamed Bandhan Life (2024),no: registration 138 in the IRDAI list; no held document to confirm
 "(?:dhfl\s+)?pramerica\s+life",Pramerica Life,life,,
-"future\s+generali\w*\s+(?:india\s+)?life",Future Generali Life,life,renamed Generali Central Life (2025),no
+"(?:future\s+generali\w*\s+(?:india\s+)?|generali\s+central\s+)life",Future Generali Life,life,renamed Generali Central Life (2025),"yes: same IRDAI registration 133 in the 2026 life list's UINs and in held documents under the old name (16 Nov 2026)"
 "india\s*first\s+life",IndiaFirst Life,life,,
 "tata\s+aia\s+life|tata\s+aig\s+life",Tata AIA Life,life,,
 "kotak(?:\s+mahindra)?(?:\s+old\s+mutual)?\s+life",Kotak Life,life,,
@@ -24,6 +24,9 @@ pattern,entity,sector,successor_note,successor_verified
 "idbi\s+federal\s+life|ageas\s+federal\s+life",IDBI Federal / Ageas Federal Life,life,IDBI Federal renamed Ageas Federal (2022),no
 "canara\s+hsbc",Canara HSBC Life,life,,
 "sahara\s+(?:india\s+)?life",Sahara Life,life,,
+"acko\s+life",Acko Life,life,,
+"credit\s*access\s+life",CreditAccess Life,life,,
+"go\s*digit\s+life",Go Digit Life,life,,
 "new\s*india\s+ass",New India Assurance,general,,
 "united\s*india\s+ins",United India Insurance,general,,
 "national\s+ins",National Insurance,general,,
@@ -37,8 +40,8 @@ pattern,entity,sector,successor_note,successor_verified
 "reliance\s+gen",Reliance General,general,,
 "cholamandal?a?m|chola\s+ms",Cholamandalam MS,general,,
 "iffco[\s-]*tokio",IFFCO Tokio,general,,
-"royal\s+sundaram",Royal Sundaram,general,,
-"cigna\s+ttk|manipal\s*cigna",ManipalCigna,health,Cigna TTK renamed ManipalCigna (2019),no
+"royal\s+sund(?:a)?ram",Royal Sundaram,general,,
+"cigna\s*ttk|manipal\s*cigna",ManipalCigna,health,Cigna TTK renamed ManipalCigna (2019),no
 "max\s+bupa|niva\s+bupa",Niva Bupa,health,Max Bupa renamed Niva Bupa (2021),no
 "religare\s+health|care\s+health",Care Health,health,Religare Health renamed Care Health (2020),no
 "future\s+generali",Future Generali General,general,renamed Generali Central (2025),no
@@ -51,6 +54,10 @@ pattern,entity,sector,successor_note,successor_verified
 "magma\s+hdi",Magma HDI,general,,
 "go\s+digit|digit\s+general",Go Digit,general,,
 "acko",Acko General,general,,
+"navi\s+gen",Navi General,general,,
+"dhfl\s+gen",DHFL General,general,renamed Navi General (2021),no
+"edelweiss\s+gen",Edelweiss General,general,renamed Zuno General (2022),no
+"reliance\s+health",Reliance Health,health,portfolio transferred to Reliance General (2021),no
 "kotak\s+(?:mahindra\s+)?general",Kotak General,general,,
 "raheja\s+qbe",Raheja QBE,general,,
 "shriram\s+gen",Shriram General,general,,

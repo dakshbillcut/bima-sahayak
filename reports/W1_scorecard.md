@@ -111,6 +111,29 @@ interrupted mid-edit by the 01:43 shutdown and then reviewed here.
   could not be guaranteed. NL-45 grievances were read but are not on the
   cards, because the form is not split by line of business.
 
+## Every insurer in the census (16 Nov 2026)
+
+`scripts/build_scorecard.py` now reads the B4 census (`data/census/products.csv`)
+and gives every insurer in IRDAI's health and life lists a card, with its
+product count and how many products have a held document. **61 census
+entities have cards** (62 cards in all; the Ombudsman office has none). 47
+have Ombudsman awards; **9 have published returns**; the other 52 cards say
+"not collected", because the 16 Nov collection rule covers wordings, CIS and
+brochures only. Collecting NL-37/39 for the rest needs the owner's OK (asked
+in `REPORT_FOR_REVIEW.md`).
+
+The name map (`data/reference/insurer_names.csv`) gained the names IRDAI's
+2026 lists use. Renames are merged only where the IRDAI registration number
+proves the same company: Bajaj Life (116), Bharti Life (130), Generali
+Central Life (133), ICICI Life (105) and IndusInd Nippon Life (121) each carry
+the registration of held documents filed under the old name. Bandhan Life
+(Aegon, 138) is mapped but marked unverified (no held document). New
+entities: Acko Life, Go Digit Life and CreditAccess Life (previously sent to
+the general insurer of the same brand, or unmatched), Navi General, DHFL
+General, Edelweiss General and Reliance Health (kept separate; successors
+noted). 20 awards that were unmatched now match ("Bajaj Life Insurance Co.
+Ltd." 11, "ICICI Life Insurance Co." 9).
+
 ## Held back for the owner
 
 Care Health's NL forms came from `cms.careinsurance.com` while
