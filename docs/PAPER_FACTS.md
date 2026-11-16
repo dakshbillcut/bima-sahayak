@@ -625,7 +625,7 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | Census, life | 7,196 UIN rows, 3,617 products (1,224 active), 27 insurers (to 2025) | — | same |
 | Coverage | retail individual health 57/691 products (8.2% [6.4, 10.5], a floor); active individual life 265/971 (27.3% [24.6, 30.2]) | whole census | `reports/B4_coverage.md` |
 | Census source | owner's hand downloads of 15 Nov 2026, 44 files, SHA-256 each | — | `data/manual/irdai/MANIFEST.sha256` |
-| Parser fixes | exclusion quotes clean 388 → 1,552 / 1,638 (proxy); 34/40 held-out, agent-read; field precision on the same 50 fields 46/50 before and after | — | `reports/B_parser_fixes_nov.md` |
+| Parser fixes | exclusion quotes clean 388 → 1,552 / 1,638 (proxy); 34/40 held-out, agent-read; field precision on the same 50 fields 46/50 before and after; with Excl02 lists attached 45/50 as measured (46/50 post-hoc after the exception fix) | — | `reports/B_parser_fixes_nov.md` |
 | Bonus split | 45 specs stop crediting a rate as bonus; 296 of 26,600 basket pairs change payout | — | `results/spec_change_16nov_bonus.json` |
 | Excl02 lists (switch off) | 54 of 74 read; with them, 690 of 26,600 pairs repudiated | — | `results/spec_change_16nov_lists_on.json` |
 | A3 v3, Haiku 4.5 | 3-shot 0.708 [0.665, 0.748], zero-shot 0.668; one run | 794 ex. | `results/a3_v3.json` |

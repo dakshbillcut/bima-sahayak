@@ -118,22 +118,38 @@ synonyms, because the engine matches them as substrings of the diagnosis.
   ("Pilonidal Sinus" and "Umbilical Sinus" had produced "sinusitis") every
   term was in its list. One Star top-up has two tiers (12 and 24 months)
   merged into the first period; a known limitation.
-* **Switched off on `main`** (`ATTACH_SPECIFIED_LISTS = False`). With it on,
-  690 of 26,600 basket pairs on 54 specs become repudiated
-  (`results/spec_change_16nov_lists_on.json`), which is right by the
-  wordings, and A2's worked example (a hernia repair 20 months into a
-  24-month wait) becomes **not covered**, failing four of Track A's demo tests
-  and contradicting `DEMO_SCRIPT.md` ("we could not read the list"). The
-  example and the script are Track A's, so the switch waits for them
-  (`NEEDS-A` in `TASKS.md`).
+* **Switched on (16 Nov)** after Track A moved the A2 worked example's first
+  inception to 15/03/2024 (`8453681`). With it on, 690 of 26,600 basket pairs
+  on 54 specs become repudiated (`results/spec_change_16nov_lists_on.json`,
+  measured before the exception fix below), which is right by the wordings.
+  The A2 example now reads "Waiting period for 'hernia' was served on
+  15 March 2026". Fixtures re-recorded: `mypolicy_estimate.json`,
+  `mypolicy_estimate_no_schedule.json`, `mypolicy_preauth.json`,
+  `_PROVENANCE.json`.
+* **Exception fix (16 Nov, found by the re-check below).** Star's list reads
+  "diseases of the ... Eye (other than retinal detachment)" and the parser had
+  recorded "retina". A condition preceded by "other than", "except",
+  "excluding" or "but not" is now skipped (test
+  `test_a_condition_named_only_as_an_exception_is_not_on_the_list`).
 
 ## 6. Field precision on the same 50 fields
 
 `python scripts/recheck_v1_field_sample.py` finds each of sample 3's 50 fields
-(seed 20261016) in today's specs: **50 of 50 unchanged**, so precision is
-**46/50, 0.92 [0.81, 0.97], before and after**. When the Excl02 switch flips,
-the sample's eight Excl02 items change and the script asks for them to be
-judged again before a new figure is quoted.
+(seed 20261016) in today's specs.
+
+* **Bonus split and exclusion fixes only:** 50 of 50 unchanged, **46/50, 0.92
+  [0.81, 0.97], before and after**.
+* **Lists switched on, as measured:** 45 unchanged, 5 Excl02 items changed and
+  re-read against their source lists: 4 right, 1 wrong (#32, "retina" from
+  "(other than retinal detachment)"). **45/50, 0.90 [0.79, 0.96]**
+  (`results/v1_field_sample_v3_recheck_lists_on.json`).
+* **After the exception fix, post-hoc:** #32's 20 terms are all in the Star
+  Medi Classic list (p.7), so 46/50. This sample found the defect, so this
+  figure is not an independent measure; the as-measured 45/50 is the one to
+  quote. The script keeps post-hoc judgements in `POST_HOC`, tied to the exact
+  value judged, and marks those rows `post_hoc`.
+
+Judgements are the Track B agent's, against the source text, not a person's.
 
 ## Not done here, and why
 

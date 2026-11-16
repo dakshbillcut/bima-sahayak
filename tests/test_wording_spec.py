@@ -431,3 +431,14 @@ def test_the_list_is_attached_only_when_switched_on(monkeypatch):
         return next(w for w in spec.waiting_periods.value if w.kind == "specific_disease")
     assert wp(False).applies_to == []
     assert "hernia" in wp(True).applies_to
+
+
+def test_a_condition_named_only_as_an_exception_is_not_on_the_list():
+    # sample 3 #32 (16 Nov): "(other than retinal detachment)" had produced "retina".
+    from bima.parsing.wording_spec import specified_list
+    text = ("F. List of specific diseases/procedures; 1. Treatment of Cataract and diseases of the "
+            "anterior and posterior chamber of the Eye(other than retinal detachment), Diseases of "
+            "ENT 2. All types of Hernia Excl 02 Pre-Existing Diseases (Code- Excl01) ")
+    terms, _ = specified_list(_doc(HEALTH_BODY, text))
+    assert "cataract" in terms and "hernia" in terms
+    assert "retina" not in terms

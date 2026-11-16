@@ -29,7 +29,24 @@ SPECS = ROOT / "data" / "policy_specs" / "wordings"
 OUT = ROOT / "results" / "v1_field_sample_v3_recheck.json"
 RENAMED = {"cumulative_bonus_pct": "cumulative_bonus_rate_pct"}
 #: id -> (correct, reason) for items whose value changed; empty until one does.
-RELABELS: dict[int, tuple[bool, str]] = {}
+RELABELS: dict[int, tuple[bool, str]] = {
+    # 16 Nov 2026, after ATTACH_SPECIFIED_LISTS was switched on; read by the
+    # Track B agent against the list text of each source document.
+    3: (True, "months right; every listed term is in the ReAssure 2.0 list"),
+    15: (True, "months right; every term in the list (kidney calculi listed but not recorded: a miss, not an error)"),
+    24: (True, "months right; every term in the list ('fistula' also listed as 'Fistula, Fissure in Ano')"),
+    26: (True, "months right; every term in the list"),
+    32: (False, "'retina' recorded from '(other than retinal detachment)', an exception to the list"),
+}
+#: Judgements made after a parser fix that this sample itself prompted, so they
+#: are post-hoc and reported apart from the as-measured figure. Each holds the
+#: exact list it judged; a different value goes back to RELABELS / needs judging.
+POST_HOC: dict[int, tuple[list[str], bool, str]] = {
+    32: (["cataract", "hernia", "hydrocele", "prostat", "haemorrhoid", "hemorrhoid", "piles", "fistula",
+          "fissure", "gall bladder", "gallstone", "cholecyst", "biliary", "varicose", "joint replacement",
+          "arthroplasty", "intervertebral disc", "disc prolapse", "thyroid", "lipoma"],
+         True, "post-hoc (after the 'other than' fix): every term is in the Star Medi Classic CIS list, p.7"),
+}
 
 
 def current(spec: dict, field: str, old_value):
@@ -60,14 +77,20 @@ def main() -> None:
         state = "unchanged" if now == item["value"] else ("gone" if now is None else "changed")
         correct = labels[item["id"]]["correct"]
         why = labels[item["id"]]["why"]
+        post_hoc = False
         if state != "unchanged":
-            if item["id"] not in RELABELS:
+            ph = POST_HOC.get(item["id"])
+            if ph and isinstance(now, dict) and now.get("applies_to") == ph[0]:
+                _, correct, why = ph
+                post_hoc = True
+            elif item["id"] not in RELABELS:
                 print(f"#{item['id']} {item['field']} needs judging: {item['value']} -> {now}")
                 correct = None
             else:
                 correct, why = RELABELS[item["id"]]
         rows.append({"id": item["id"], "field": item["field"], "state": state,
-                     "old": item["value"], "now": now, "correct": correct, "why": why})
+                     "old": item["value"], "now": now, "correct": correct, "why": why,
+                     "post_hoc": post_hoc})
     judged = [r for r in rows if r["correct"] is not None]
     k = sum(r["correct"] for r in judged)
     out = {"sample": SAMPLE.name, "n": len(rows),
@@ -76,6 +99,9 @@ def main() -> None:
            "gone": sum(r["state"] == "gone" for r in rows),
            "awaiting_judgement": len(rows) - len(judged),
            "correct": k, "judged": len(judged),
+           "post_hoc_ids": [r["id"] for r in rows if r["post_hoc"]],
+           "correct_as_measured_before_post_hoc_fixes": k - sum(
+               1 for r in rows if r["post_hoc"] and r["correct"]),
            "before": sample["precision"], "rows": rows}
     write_json(OUT, out, script=__file__, inputs=[SAMPLE])
     print({x: out[x] for x in ("n", "unchanged", "changed", "gone", "awaiting_judgement",

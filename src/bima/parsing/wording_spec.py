@@ -297,7 +297,10 @@ SPECIFIED_VOCAB: list[tuple[re.Pattern[str], tuple[str, ...]]] = [
 #: of turning it on: 54 of 74 lists found; 690 of 26,600 basket pairs newly
 #: repudiated (results/spec_change_16nov_lists_on.json). Flip, re-run
 #: scripts/parse_health_wordings.py and scripts/make_fixtures.py.
-ATTACH_SPECIFIED_LISTS = False
+ATTACH_SPECIFIED_LISTS = True
+
+
+EXCEPTED = re.compile(r"(?i)(?:other\s+than|except(?:ing)?|excluding|but\s+not)\s*(?:for\s+)?(?:the\s+)?$")
 
 
 def specified_list(doc: Document) -> tuple[list[str], Hit] | None:
@@ -310,7 +313,10 @@ def specified_list(doc: Document) -> tuple[list[str], Hit] | None:
     window = full[m.end(): end.start() if end else m.end() + 3000]
     terms: list[str] = []
     for rx, words in SPECIFIED_VOCAB:
-        if rx.search(window):
+        # A condition named only as an exception ("other than retinal
+        # detachment", "except cataract") is not on the list.
+        if any(not EXCEPTED.search(window[max(0, m.start() - 25): m.start()])
+               for m in rx.finditer(window)):
             terms.extend(w for w in words if w not in terms)
     if not terms:
         return None

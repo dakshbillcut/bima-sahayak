@@ -1,0 +1,894 @@
+{
+  "sample": "v1_field_sample_v3.json",
+  "n": 50,
+  "unchanged": 45,
+  "changed": 5,
+  "gone": 0,
+  "awaiting_judgement": 0,
+  "correct": 45,
+  "judged": 50,
+  "before": {
+    "correct": 46,
+    "n": 50,
+    "point": 0.92,
+    "wilson95": [
+      0.812,
+      0.968
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 2,
+      "field": "room_rent.icu",
+      "state": "unchanged",
+      "old": {
+        "basis": "pct_sum_insured",
+        "amount": null,
+        "percent": "2",
+        "per": "day"
+      },
+      "now": {
+        "basis": "pct_sum_insured",
+        "amount": null,
+        "percent": "2",
+        "per": "day"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 3,
+      "field": "waiting_periods",
+      "state": "changed",
+      "old": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [
+          "cataract",
+          "glaucoma",
+          "hernia",
+          "hydrocele",
+          "hysterectomy",
+          "fibroid",
+          "myoma",
+          "endometriosis",
+          "polycystic ovar",
+          "pcod",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "sinusitis",
+          "tonsil",
+          "adenoid",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "kidney stone",
+          "renal calcul",
+          "urinary calcul",
+          "ureteric calcul",
+          "urolithiasis",
+          "varicose",
+          "osteoarthritis",
+          "joint replacement",
+          "arthroplasty",
+          "gout",
+          "rheumatoid",
+          "intervertebral disc",
+          "disc prolapse",
+          "nasal septum",
+          "septoplasty",
+          "pancreatitis",
+          "retina",
+          "tympanoplasty",
+          "mastoid"
+        ],
+        "exclusion_code": "Excl02"
+      },
+      "correct": true,
+      "why": "months right; every listed term is in the ReAssure 2.0 list"
+    },
+    {
+      "id": 4,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "ped",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "now": {
+        "kind": "ped",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 5,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "20",
+        "applies_when": "age_above_60",
+        "age_threshold": 60
+      },
+      "now": {
+        "percent": "20",
+        "applies_when": "age_above_60",
+        "age_threshold": 60
+      },
+      "correct": true,
+      "why": "correct for the Family Health Optima section of a combined CIS"
+    },
+    {
+      "id": 6,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 7,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 90,
+      "now": 90,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 8,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 180,
+      "now": 180,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 9,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 10,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "initial",
+        "months": 3,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "now": {
+        "kind": "initial",
+        "months": 3,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "correct": true,
+      "why": "90-day initial wait for this product; correct"
+    },
+    {
+      "id": 11,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "20",
+        "applies_when": "age_above_61",
+        "age_threshold": 61
+      },
+      "now": {
+        "percent": "20",
+        "applies_when": "age_above_61",
+        "age_threshold": 61
+      },
+      "correct": false,
+      "why": "'aged 61 years or above' should give threshold 60 (age > 60); recorded 61"
+    },
+    {
+      "id": 12,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "ped",
+        "months": 36,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "now": {
+        "kind": "ped",
+        "months": 36,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 13,
+      "field": "cumulative_bonus_pct",
+      "state": "unchanged",
+      "old": "50",
+      "now": "50",
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 14,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 180,
+      "now": 180,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 15,
+      "field": "waiting_periods",
+      "state": "changed",
+      "old": {
+        "kind": "specific_disease",
+        "months": 12,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 12,
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "sinusitis",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
+        "exclusion_code": "Excl02"
+      },
+      "correct": true,
+      "why": "months right; every term in the list (kidney calculi listed but not recorded: a miss, not an error)"
+    },
+    {
+      "id": 16,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 30,
+      "now": 30,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 17,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "initial",
+        "months": 1,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "now": {
+        "kind": "initial",
+        "months": 1,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 18,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "initial",
+        "months": 3,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "now": {
+        "kind": "initial",
+        "months": 3,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 19,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 20,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 180,
+      "now": 180,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 21,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 22,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 30,
+      "now": 30,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 23,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 24,
+      "field": "waiting_periods",
+      "state": "changed",
+      "old": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "kidney stone",
+          "renal calcul",
+          "urinary calcul",
+          "ureteric calcul",
+          "urolithiasis",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
+        "exclusion_code": "Excl02"
+      },
+      "correct": true,
+      "why": "months right; every term in the list ('fistula' also listed as 'Fistula, Fissure in Ano')"
+    },
+    {
+      "id": 25,
+      "field": "room_rent.proportionate_deduction_excluded_heads",
+      "state": "unchanged",
+      "old": "doctor",
+      "now": "doctor",
+      "correct": false,
+      "why": "the clause lists heads proportionate deduction APPLIES to; only ICU is exempt"
+    },
+    {
+      "id": 26,
+      "field": "waiting_periods",
+      "state": "changed",
+      "old": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "kidney stone",
+          "renal calcul",
+          "urinary calcul",
+          "ureteric calcul",
+          "urolithiasis",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
+        "exclusion_code": "Excl02"
+      },
+      "correct": true,
+      "why": "months right; every term in the list"
+    },
+    {
+      "id": 27,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 90,
+      "now": 90,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 28,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "5",
+        "applies_when": "always",
+        "age_threshold": null
+      },
+      "now": {
+        "percent": "5",
+        "applies_when": "always",
+        "age_threshold": null
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 29,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 30,
+      "now": 30,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 30,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 90,
+      "now": 90,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 31,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "10",
+        "applies_when": "always",
+        "age_threshold": null
+      },
+      "now": {
+        "percent": "10",
+        "applies_when": "always",
+        "age_threshold": null
+      },
+      "correct": false,
+      "why": "'additional co-payment of 10%' belongs to one benefit (follows a 90-day home-care limit); recorded as 'always'"
+    },
+    {
+      "id": 32,
+      "field": "waiting_periods",
+      "state": "changed",
+      "old": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma",
+          "retina"
+        ],
+        "exclusion_code": "Excl02"
+      },
+      "correct": false,
+      "why": "'retina' recorded from '(other than retinal detachment)', an exception to the list"
+    },
+    {
+      "id": 33,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 34,
+      "field": "post_hospitalisation_days",
+      "state": "unchanged",
+      "old": 90,
+      "now": 90,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 35,
+      "field": "sub_limits",
+      "state": "unchanged",
+      "old": {
+        "name": "cataract",
+        "limit": {
+          "basis": "absolute",
+          "amount": "30000",
+          "percent": null,
+          "per": "event"
+        },
+        "applies_to_codes": []
+      },
+      "now": {
+        "name": "cataract",
+        "limit": {
+          "basis": "absolute",
+          "amount": "30000",
+          "percent": null,
+          "per": "event"
+        },
+        "applies_to_codes": []
+      },
+      "correct": false,
+      "why": "cataract limit is for sum insured up to 4 lakh only (band-dependent)"
+    },
+    {
+      "id": 36,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "now": {
+        "kind": "specific_disease",
+        "months": 24,
+        "applies_to": [],
+        "exclusion_code": "Excl02"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 37,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "20",
+        "applies_when": "zone_mismatch",
+        "age_threshold": null
+      },
+      "now": {
+        "percent": "20",
+        "applies_when": "zone_mismatch",
+        "age_threshold": null
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 38,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "initial",
+        "months": 1,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "now": {
+        "kind": "initial",
+        "months": 1,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 39,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "20",
+        "applies_when": "zone_mismatch",
+        "age_threshold": null
+      },
+      "now": {
+        "percent": "20",
+        "applies_when": "zone_mismatch",
+        "age_threshold": null
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 40,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 41,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "ped",
+        "months": 36,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "now": {
+        "kind": "ped",
+        "months": 36,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 42,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "ped",
+        "months": 36,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "now": {
+        "kind": "ped",
+        "months": 36,
+        "applies_to": [],
+        "exclusion_code": "Excl01"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 43,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 90,
+      "now": 90,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 44,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "initial",
+        "months": 1,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "now": {
+        "kind": "initial",
+        "months": 1,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 45,
+      "field": "co_pay",
+      "state": "unchanged",
+      "old": {
+        "percent": "20",
+        "applies_when": "zone_mismatch",
+        "age_threshold": null
+      },
+      "now": {
+        "percent": "20",
+        "applies_when": "zone_mismatch",
+        "age_threshold": null
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 46,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 47,
+      "field": "cumulative_bonus_pct",
+      "state": "unchanged",
+      "old": "50",
+      "now": "50",
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 48,
+      "field": "waiting_periods",
+      "state": "unchanged",
+      "old": {
+        "kind": "initial",
+        "months": 3,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "now": {
+        "kind": "initial",
+        "months": 3,
+        "applies_to": [],
+        "exclusion_code": "Excl03"
+      },
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 49,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 30,
+      "now": 30,
+      "correct": true,
+      "why": null
+    },
+    {
+      "id": 50,
+      "field": "pre_hospitalisation_days",
+      "state": "unchanged",
+      "old": 60,
+      "now": 60,
+      "correct": true,
+      "why": null
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\recheck_v1_field_sample.py",
+    "argv": [],
+    "git": {
+      "commit": "2fb09dbb74a4",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-16T00:14:47+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\v1_field_sample_v3.json": {
+        "exists": true,
+        "bytes": 27943,
+        "sha256": "3261594c54b1a259"
+      }
+    }
+  }
+}

@@ -1,12 +1,16 @@
 {
   "sample": "v1_field_sample_v3.json",
   "n": 50,
-  "unchanged": 50,
-  "changed": 0,
+  "unchanged": 45,
+  "changed": 5,
   "gone": 0,
   "awaiting_judgement": 0,
   "correct": 46,
   "judged": 50,
+  "post_hoc_ids": [
+    32
+  ],
+  "correct_as_measured_before_post_hoc_fixes": 45,
   "before": {
     "correct": 46,
     "n": 50,
@@ -24,7 +28,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 2,
@@ -43,12 +48,13 @@
         "per": "day"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 3,
       "field": "waiting_periods",
-      "state": "unchanged",
+      "state": "changed",
       "old": {
         "kind": "specific_disease",
         "months": 24,
@@ -58,11 +64,55 @@
       "now": {
         "kind": "specific_disease",
         "months": 24,
-        "applies_to": [],
+        "applies_to": [
+          "cataract",
+          "glaucoma",
+          "hernia",
+          "hydrocele",
+          "hysterectomy",
+          "fibroid",
+          "myoma",
+          "endometriosis",
+          "polycystic ovar",
+          "pcod",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "sinusitis",
+          "tonsil",
+          "adenoid",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "kidney stone",
+          "renal calcul",
+          "urinary calcul",
+          "ureteric calcul",
+          "urolithiasis",
+          "varicose",
+          "osteoarthritis",
+          "joint replacement",
+          "arthroplasty",
+          "gout",
+          "rheumatoid",
+          "intervertebral disc",
+          "disc prolapse",
+          "nasal septum",
+          "septoplasty",
+          "pancreatitis",
+          "retina",
+          "tympanoplasty",
+          "mastoid"
+        ],
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": "months right; every listed term is in the ReAssure 2.0 list",
+      "post_hoc": false
     },
     {
       "id": 4,
@@ -81,7 +131,8 @@
         "exclusion_code": "Excl01"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 5,
@@ -98,7 +149,8 @@
         "age_threshold": 60
       },
       "correct": true,
-      "why": "correct for the Family Health Optima section of a combined CIS"
+      "why": "correct for the Family Health Optima section of a combined CIS",
+      "post_hoc": false
     },
     {
       "id": 6,
@@ -107,7 +159,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 7,
@@ -116,7 +169,8 @@
       "old": 90,
       "now": 90,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 8,
@@ -125,7 +179,8 @@
       "old": 180,
       "now": 180,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 9,
@@ -134,7 +189,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 10,
@@ -153,7 +209,8 @@
         "exclusion_code": "Excl03"
       },
       "correct": true,
-      "why": "90-day initial wait for this product; correct"
+      "why": "90-day initial wait for this product; correct",
+      "post_hoc": false
     },
     {
       "id": 11,
@@ -170,7 +227,8 @@
         "age_threshold": 61
       },
       "correct": false,
-      "why": "'aged 61 years or above' should give threshold 60 (age > 60); recorded 61"
+      "why": "'aged 61 years or above' should give threshold 60 (age > 60); recorded 61",
+      "post_hoc": false
     },
     {
       "id": 12,
@@ -189,7 +247,8 @@
         "exclusion_code": "Excl01"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 13,
@@ -198,7 +257,8 @@
       "old": "50",
       "now": "50",
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 14,
@@ -207,12 +267,13 @@
       "old": 180,
       "now": 180,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 15,
       "field": "waiting_periods",
-      "state": "unchanged",
+      "state": "changed",
       "old": {
         "kind": "specific_disease",
         "months": 12,
@@ -222,11 +283,34 @@
       "now": {
         "kind": "specific_disease",
         "months": 12,
-        "applies_to": [],
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "sinusitis",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": "months right; every term in the list (kidney calculi listed but not recorded: a miss, not an error)",
+      "post_hoc": false
     },
     {
       "id": 16,
@@ -235,7 +319,8 @@
       "old": 30,
       "now": 30,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 17,
@@ -254,7 +339,8 @@
         "exclusion_code": "Excl03"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 18,
@@ -273,7 +359,8 @@
         "exclusion_code": "Excl03"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 19,
@@ -282,7 +369,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 20,
@@ -291,7 +379,8 @@
       "old": 180,
       "now": 180,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 21,
@@ -300,7 +389,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 22,
@@ -309,7 +399,8 @@
       "old": 30,
       "now": 30,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 23,
@@ -318,12 +409,13 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 24,
       "field": "waiting_periods",
-      "state": "unchanged",
+      "state": "changed",
       "old": {
         "kind": "specific_disease",
         "months": 24,
@@ -333,11 +425,38 @@
       "now": {
         "kind": "specific_disease",
         "months": 24,
-        "applies_to": [],
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "kidney stone",
+          "renal calcul",
+          "urinary calcul",
+          "ureteric calcul",
+          "urolithiasis",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": "months right; every term in the list ('fistula' also listed as 'Fistula, Fissure in Ano')",
+      "post_hoc": false
     },
     {
       "id": 25,
@@ -346,12 +465,13 @@
       "old": "doctor",
       "now": "doctor",
       "correct": false,
-      "why": "the clause lists heads proportionate deduction APPLIES to; only ICU is exempt"
+      "why": "the clause lists heads proportionate deduction APPLIES to; only ICU is exempt",
+      "post_hoc": false
     },
     {
       "id": 26,
       "field": "waiting_periods",
-      "state": "unchanged",
+      "state": "changed",
       "old": {
         "kind": "specific_disease",
         "months": 24,
@@ -361,11 +481,38 @@
       "now": {
         "kind": "specific_disease",
         "months": 24,
-        "applies_to": [],
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "kidney stone",
+          "renal calcul",
+          "urinary calcul",
+          "ureteric calcul",
+          "urolithiasis",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": "months right; every term in the list",
+      "post_hoc": false
     },
     {
       "id": 27,
@@ -374,7 +521,8 @@
       "old": 90,
       "now": 90,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 28,
@@ -391,7 +539,8 @@
         "age_threshold": null
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 29,
@@ -400,7 +549,8 @@
       "old": 30,
       "now": 30,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 30,
@@ -409,7 +559,8 @@
       "old": 90,
       "now": 90,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 31,
@@ -426,12 +577,13 @@
         "age_threshold": null
       },
       "correct": false,
-      "why": "'additional co-payment of 10%' belongs to one benefit (follows a 90-day home-care limit); recorded as 'always'"
+      "why": "'additional co-payment of 10%' belongs to one benefit (follows a 90-day home-care limit); recorded as 'always'",
+      "post_hoc": false
     },
     {
       "id": 32,
       "field": "waiting_periods",
-      "state": "unchanged",
+      "state": "changed",
       "old": {
         "kind": "specific_disease",
         "months": 24,
@@ -441,11 +593,33 @@
       "now": {
         "kind": "specific_disease",
         "months": 24,
-        "applies_to": [],
+        "applies_to": [
+          "cataract",
+          "hernia",
+          "hydrocele",
+          "prostat",
+          "haemorrhoid",
+          "hemorrhoid",
+          "piles",
+          "fistula",
+          "fissure",
+          "gall bladder",
+          "gallstone",
+          "cholecyst",
+          "biliary",
+          "varicose",
+          "joint replacement",
+          "arthroplasty",
+          "intervertebral disc",
+          "disc prolapse",
+          "thyroid",
+          "lipoma"
+        ],
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": "post-hoc (after the 'other than' fix): every term is in the Star Medi Classic CIS list, p.7",
+      "post_hoc": true
     },
     {
       "id": 33,
@@ -464,7 +638,8 @@
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 34,
@@ -473,7 +648,8 @@
       "old": 90,
       "now": 90,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 35,
@@ -500,7 +676,8 @@
         "applies_to_codes": []
       },
       "correct": false,
-      "why": "cataract limit is for sum insured up to 4 lakh only (band-dependent)"
+      "why": "cataract limit is for sum insured up to 4 lakh only (band-dependent)",
+      "post_hoc": false
     },
     {
       "id": 36,
@@ -519,7 +696,8 @@
         "exclusion_code": "Excl02"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 37,
@@ -536,7 +714,8 @@
         "age_threshold": null
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 38,
@@ -555,7 +734,8 @@
         "exclusion_code": "Excl03"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 39,
@@ -572,7 +752,8 @@
         "age_threshold": null
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 40,
@@ -581,7 +762,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 41,
@@ -600,7 +782,8 @@
         "exclusion_code": "Excl01"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 42,
@@ -619,7 +802,8 @@
         "exclusion_code": "Excl01"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 43,
@@ -628,7 +812,8 @@
       "old": 90,
       "now": 90,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 44,
@@ -647,7 +832,8 @@
         "exclusion_code": "Excl03"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 45,
@@ -664,7 +850,8 @@
         "age_threshold": null
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 46,
@@ -673,7 +860,8 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 47,
@@ -682,7 +870,8 @@
       "old": "50",
       "now": "50",
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 48,
@@ -701,7 +890,8 @@
         "exclusion_code": "Excl03"
       },
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 49,
@@ -710,7 +900,8 @@
       "old": 30,
       "now": 30,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     },
     {
       "id": 50,
@@ -719,19 +910,20 @@
       "old": 60,
       "now": 60,
       "correct": true,
-      "why": null
+      "why": null,
+      "post_hoc": false
     }
   ],
   "_provenance": {
     "script": "scripts\\recheck_v1_field_sample.py",
     "argv": [],
     "git": {
-      "commit": "d8a6b189cc72",
+      "commit": "2fb09dbb74a4",
       "dirty": true,
       "branch": "trackB/nov-b1"
     },
     "seed": null,
-    "utc": "2026-11-15T21:46:16+00:00",
+    "utc": "2026-11-16T00:22:16+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
