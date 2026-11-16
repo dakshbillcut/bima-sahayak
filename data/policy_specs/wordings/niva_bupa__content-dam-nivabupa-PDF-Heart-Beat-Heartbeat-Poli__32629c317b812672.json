@@ -202,6 +202,25 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "32629c317b812672",
+    "page": 48,
+    "clause_id": "ambulance",
+    "quote": "Emergency Ambulance Network Hospital: Covered up to Sum Insured Non-network Hospital: Covered up to Rs. 2,000 per event Re-fill benefit Rei",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "waiting_periods": {
   "value": [
    {

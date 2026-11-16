@@ -153,6 +153,25 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "policy_year"
+  },
+  "evidence": [
+   {
+    "doc_id": "c583f97c060d7211",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "Emergency Ambulance: Up to Rs. 2,000/- per policy period II(a)(D) 3. Pre-Hos",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "waiting_periods": {
   "value": [
    {

@@ -4,6 +4,8 @@ from __future__ import annotations
 from decimal import Decimal
 from pathlib import Path
 
+import pytest
+
 from bima.engine.claims import adjudicate
 from bima.parsing.wording_spec import Document, build_spec, classify
 from bima.schemas.policy_spec import LimitBasis
@@ -442,3 +444,22 @@ def test_a_condition_named_only_as_an_exception_is_not_on_the_list():
     terms, _ = specified_list(_doc(HEALTH_BODY, text))
     assert "cataract" in terms and "hernia" in terms
     assert "retina" not in terms
+
+
+@pytest.mark.parametrize("text,amount,per", [
+    ("Road Ambulance: Up to Rs. 750/- per hospitalization and Up to Rs.1,500/- per Policy Period",
+     "750", "hospitalisation"),
+    ("Expenses incurred on road ambulance subject to a maximum of Rs.2000/- per hospitalisation.",
+     "2000", "hospitalisation"),
+    ("Emergency Ambulance: Up to Rs. 2,000/- per policy period", "2000", "policy_year"),
+    ("Ambulance Cover: in an emergency situation covered up to Rs.1000. 4. Maternity", "1000", "unstated"),
+])
+def test_ambulance_cap_and_basis(text, amount, per):
+    from bima.parsing.wording_spec import ambulance_benefit
+    hit = ambulance_benefit(_doc(HEALTH_BODY, text))
+    assert str(hit.value.amount) == amount and hit.value.per == per and hit.page == 2
+
+
+def test_ambulance_collar_is_not_an_ambulance_benefit():
+    from bima.parsing.wording_spec import ambulance_benefit
+    assert ambulance_benefit(_doc(HEALTH_BODY, "List I: Ambulance collar, up to Rs 500 each")) is None

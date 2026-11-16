@@ -132,6 +132,17 @@ synonyms, because the engine matches them as substrings of the diagnosis.
   "excluding" or "but not" is now skipped (test
   `test_a_condition_named_only_as_an_exception_is_not_on_the_list`).
 
+## 5b. Road ambulance cap (16 Nov, for List I item 67)
+
+`ambulance_benefit()` reads the first rupee cap on road or emergency ambulance
+and what it is per ("Up to Rs. 750/- per hospitalization"; "subject to a
+maximum of Rs.2000/- per hospitalisation"); "Ambulance collar" and "Ambulance
+equipment" (List I items) are not read as a benefit. Found in **32 of 130**
+wordings; 14 random quotes read by the agent were all right (Niva Bupa Heart
+Beat's Rs 2,000 is its non-network cap, which the quote shows). A per-basis
+the wording does not state is recorded as "unstated", not guessed. Not used by
+the engine.
+
 ## 6. Field precision on the same 50 fields
 
 `python scripts/recheck_v1_field_sample.py` finds each of sample 3's 50 fields

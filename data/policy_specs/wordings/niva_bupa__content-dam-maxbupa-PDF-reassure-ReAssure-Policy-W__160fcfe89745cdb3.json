@@ -177,6 +177,25 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "160fcfe89745cdb3",
+    "page": 22,
+    "clause_id": "ambulance",
+    "quote": "Emergency Ambulance Covered upto Rs.2,000 per hospitalization Air Ambulance Cashl",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "waiting_periods": {
   "value": [
    {

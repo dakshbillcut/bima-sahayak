@@ -210,6 +210,13 @@ class PolicySpec(BaseModel):
     day_care_covered: Sourced[bool | None]
     ayush_covered: Sourced[bool | None]
     domiciliary_covered: Sourced[bool | None]
+    #: Rupee cap on road ambulance and what it is per (hospitalisation,
+    #: policy_year, event, or "unstated"). Read since 16 Nov 2026 for List I
+    #: item 67 ("AMBULANCE"); the engine does not use it yet. Older specs load
+    #: with it absent.
+    ambulance_benefit: Sourced[Limit | None] = Field(
+        default_factory=lambda: Sourced(value=None, evidence=[], confidence=1.0,
+                                        extractor="not stated in document"))
 
     # ---- time bars and exclusions ---------------------------------------
     waiting_periods: Sourced[list[WaitingPeriod]]

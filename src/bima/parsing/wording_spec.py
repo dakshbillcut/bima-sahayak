@@ -620,6 +620,39 @@ def _days(doc: Document, which: str, lo: int, hi: int) -> Hit | None:
     return None
 
 
+#: A rupee cap on road ambulance: "Road Ambulance: Up to Rs. 750/- per
+#: hospitalization", "road ambulance subject to maximum of Rs 2,000/- per
+#: hospitalization" (Arogya Sanjeevani). Read for Track A's List I item 67
+#: question (16 Nov 2026); the engine does not use it yet.
+AMBULANCE = re.compile(
+    r"(?is)\b(?:road\s+|emergency\s+)?ambulance\b(?![\s-]*(?:collar|equipment))"
+    r"[^.;]{0,160}?"
+    r"(?:up\s*to|maximum\s+(?:of\s+)?|max\.?\s+|limited\s+to|limit\s+of|capped\s+at)\s*"
+    r"(?:rs\.?|inr|₹|rupees)\s*([\d,]{3,9})(?:\s*/-)?"
+    r"(?:[^.;]{0,40}?\bper\s+(hospitali[sz]ation|claim|policy\s+(?:year|period)|admission|event))?")
+
+
+def ambulance_benefit(doc: Document) -> Hit | None:
+    """The first rupee cap on road ambulance, and what it is per."""
+    full = doc.full
+    for m in AMBULANCE.finditer(full):
+        try:
+            amount = Decimal(m.group(1).replace(",", ""))
+        except InvalidOperation:
+            continue
+        if not 100 <= amount <= 100000:
+            continue
+        per = (m.group(2) or "").lower()
+        per = ("hospitalisation" if per.startswith("hospital") or per == "admission" else
+               "policy_year" if per.startswith("policy") else
+               "event" if per in ("claim", "event") else "unstated")
+        lo_page, hi_page = doc.page_span(m.start())
+        return Hit(Limit(basis=LimitBasis.ABSOLUTE, amount=amount, per=per),
+                   doc.page_of(m.start()),
+                   _clean(full[max(m.start(), lo_page): min(m.end() + 20, hi_page)]))
+    return None
+
+
 #: Procedure sub-limits that are written per procedure: "Cataract ... Rs 40,000
 #: per eye" or "... 10% of sum insured". The name is what the engine matches
 #: against a claim's diagnosis.
@@ -930,6 +963,7 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
     excl = exclusions(doc)
     pre = _days(doc, "pre", 15, 180)
     post = _days(doc, "post", 15, 365)
+    amb = ambulance_benefit(doc)
     bonus = next((b for b in doc.search_all(BONUS, window=60)
                   if not re.search(r"(?i)accidental\s+death|disablement", b[2])
                   and not re.search(r"(?i)(?:not\s+exceed|maximum|max\.?|up\s*to|upto|"
@@ -1035,6 +1069,7 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         day_care_covered=presence(DAY_CARE, "day_care"),
         ayush_covered=presence(AYUSH, "ayush"),
         domiciliary_covered=absent(),
+        ambulance_benefit=opt(amb, "ambulance"),
         waiting_periods=wait_field,
         exclusions=excl_field,
         claims_procedure=ClaimsProcedure(

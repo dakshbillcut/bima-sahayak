@@ -145,6 +145,25 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "c8a55619e1003300",
+    "page": 5,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance: We will pay you up to INR 2000 per hospitalization. Note: This will b",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "waiting_periods": {
   "value": [
    {
