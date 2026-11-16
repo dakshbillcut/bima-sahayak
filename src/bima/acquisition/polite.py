@@ -114,6 +114,11 @@ class PoliteCrawler:
         if r.status_code == 404:
             rp.parse([])
             return rp, "no robots.txt (404): no rules"
+        ctype = r.headers.get("content-type", "")
+        if r.status_code == 200 and ctype and not ctype.startswith("text/"):
+            # An asset host answering with an image or a binary: it publishes no robots.txt.
+            rp.parse([])
+            return rp, f"no robots.txt ({ctype} returned): no rules"
         if r.status_code != 200 or "<html" in r.text[:200].lower():
             return None, f"robots.txt answered {r.status_code} with a firewall page"
         rp.parse(r.text.splitlines())
@@ -135,6 +140,7 @@ class PoliteCrawler:
         queue = deque(s for s in seeds)
         later: deque[str] = deque()
         seen_pages, seen_pdfs = set(), set()
+        other_robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         blocked_run = 0
         while (queue or later) and res.pages < max_pages and res.pdfs_downloaded < max_pdfs \
                 and res.status == "ok":
@@ -172,7 +178,11 @@ class PoliteCrawler:
                     if urlparse(link).netloc != host and not urlparse(link).netloc.endswith(
                             host.split(".", 1)[-1]):
                         continue
-                    if not rp.can_fetch(USER_AGENT, link):
+                    link_host = urlparse(link).netloc
+                    if link_host != host and link_host not in other_robots:
+                        other_robots[link_host] = self.robots(insurer, f"https://{link_host}/")[0]
+                    link_rp = rp if link_host == host else other_robots[link_host]
+                    if link_rp is None or not link_rp.can_fetch(USER_AGENT, link):
                         res.pdfs_skipped_robots += 1
                         self._row(insurer, link, "pdf", "skipped", 0, "", "disallowed", "")
                         continue
