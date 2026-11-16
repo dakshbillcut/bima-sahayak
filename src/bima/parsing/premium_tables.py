@@ -40,6 +40,12 @@ WRAPPED = re.compile(r"^\d{1,3}(?:,\d{2})*,\d{2}$")
 EXCL_TAX = re.compile(r"(?i)excl(?:uding|usive\s+of|\.)?\s*(?:of\s+)?(?:gst|tax|service\s+tax)")
 INCL_TAX = re.compile(r"(?i)inclusive\s+of\s+(?:gst|tax)|including\s+(?:gst|tax)")
 UIN = re.compile(r"[A-Z]{3}[A-Z]{4}\d{5}V\d{6}")
+#: Family-composition column headings: "1A", "2A 1C", "2A+2C", "Additional Child".
+MEMBERS = re.compile(r"(?i)^(?:\d\s*[AC](?:\s*\+?\s*\d\s*[AC])*|additional(?:\s+child)?|child)$")
+#: Deductible columns printed on one line before the age header:
+#: "Deductible 100000 200000 300000".
+DEDUCTIBLE_LINE = re.compile(r"(?i)^deductibles?\s*((?:[\d,]{5,}\s*){2,})$")
+AFTER_AGE = re.compile(r"(?i)^(?:group|band|bands|/)$")
 
 
 @dataclass
@@ -48,11 +54,19 @@ class Table:
     index: int
     label: str
     tax_basis: str
+    #: Sums insured when the columns are sums insured (most tables); else empty.
     sums_insured: list[int]
     #: Premiums per age row; None where the page prints "-", "NA" or "0"
     #: (a combination not offered).
     rows: list[tuple[str, list[int | None]]] = field(default_factory=list)
     skipped_rows: list[str] = field(default_factory=list)
+    #: What the columns are: "sum_insured", "deductible" (a top-up's
+    #: deductible at one sum insured) or "members" ("1A", "2A 1C" ...).
+    column_kind: str = "sum_insured"
+    #: Column headings as printed.
+    columns: list[str] = field(default_factory=list)
+    #: The one sum insured the table is for, when its columns are something else.
+    fixed_sum_insured: int | None = None
 
 
 def _int(s: str) -> int:
@@ -93,6 +107,53 @@ def _cells(text: str) -> list[str]:
     return joined
 
 
+def _columns(cells: list[str], i: int) -> tuple[str, list[str], list[int], int]:
+    """Column headings for the age header at ``cells[i]``: kind, headings as
+    printed, sums insured (for that kind only), and where the rows start."""
+    # 1. Sums insured after the header, skipping words like "Sum Insured".
+    j, sis, heads = i + 1, [], []
+    while j < len(cells):
+        v = _si(cells[j])
+        if v is not None:
+            sis.append(v)
+            heads.append(cells[j])
+        elif not SKIP_IN_HEADER.match(cells[j]) or sis:
+            break
+        j += 1
+    if len(sis) >= 2:
+        return "sum_insured", heads, sis, j
+    # 2. Family compositions after the header ("1A | 2A | 2A 1C | Additional | Child").
+    j, heads = i + 1, []
+    while j < len(cells) and AFTER_AGE.match(cells[j]):
+        j += 1
+    while j < len(cells) and MEMBERS.match(cells[j]):
+        if heads and heads[-1].lower() == "additional" and cells[j].lower() == "child":
+            heads[-1] = "Additional Child"
+        else:
+            heads.append(cells[j])
+        j += 1
+    if len(heads) >= 2:
+        return "members", heads, [], j
+    # 3. Deductibles on the line before the header ("Deductible 100000 200000 ...").
+    for back in (1, 2):
+        m = DEDUCTIBLE_LINE.match(cells[i - back]) if i - back >= 0 else None
+        if m:
+            heads = m.group(1).split()
+            j = i + 1
+            while j < len(cells) and AFTER_AGE.match(cells[j]):
+                j += 1
+            return "deductible", heads, [], j
+    return "sum_insured", [], [], i + 1
+
+
+def _fixed_si(cells: list[str]) -> int | None:
+    """The sum insured printed above a table whose columns are not sums insured."""
+    for a, b in zip(cells, cells[1:], strict=False):
+        if re.search(r"(?i)insured\s*$", a) and _si(b) is not None:
+            return _si(b)
+    return None
+
+
 def tables_on_page(text: str, page: int, start_index: int = 0) -> list[Table]:
     cells = _cells(text)
     found: list[Table] = []
@@ -102,16 +163,8 @@ def tables_on_page(text: str, page: int, start_index: int = 0) -> list[Table]:
         if not HEADER.match(cells[i]):
             i += 1
             continue
-        # Column headings: sums insured, skipping words like "Sum Insured".
-        j, sis = i + 1, []
-        while j < len(cells):
-            v = _si(cells[j])
-            if v is not None:
-                sis.append(v)
-            elif not SKIP_IN_HEADER.match(cells[j]) or sis:
-                break
-            j += 1
-        n = len(sis)
+        kind, columns, sis, j = _columns(cells, i)
+        n = len(columns)
         if n < 2:
             i += 1
             continue
@@ -120,7 +173,8 @@ def tables_on_page(text: str, page: int, start_index: int = 0) -> list[Table]:
         tax = ("excluding GST" if EXCL_TAX.search(label) or EXCL_TAX.search(text) else
                "including GST" if INCL_TAX.search(label) else "unstated")
         t = Table(page=page, index=start_index + len(found), label=label, tax_basis=tax,
-                  sums_insured=sis)
+                  sums_insured=sis, column_kind=kind, columns=columns,
+                  fixed_sum_insured=None if kind == "sum_insured" else _fixed_si(cells[last_end:i]))
         k = j
         while k + n < len(cells) + 1:
             head, vals = cells[k], cells[k + 1: k + 1 + n]
@@ -153,6 +207,10 @@ def uin_on(text: str) -> str | None:
 
 
 def monotonic_breaks(t: Table) -> int:
-    """Cells where a larger sum insured costs less than the one before, in the same row."""
+    """Cells priced against the grain, in the same row: a larger sum insured
+    costing less, or a larger deductible costing more. Members: not checked."""
+    sign = {"sum_insured": 1, "deductible": -1}.get(t.column_kind)
+    if sign is None:
+        return 0
     return sum(1 for _, ps in t.rows for a, b in zip(ps, ps[1:], strict=False)
-               if a is not None and b is not None and b < a)
+               if a is not None and b is not None and (b - a) * sign < 0)

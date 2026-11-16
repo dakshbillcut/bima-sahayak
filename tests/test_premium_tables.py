@@ -66,3 +66,28 @@ def test_wrapped_headings_and_cells_not_offered():
     assert t.sums_insured == [300000, 1000000]
     assert t.rows[0] == ("91 Days -17 Year", [None, None])
     assert t.rows[2] == ("26-35", [13873, None])
+
+
+def test_top_up_columns_are_deductibles_at_one_sum_insured():
+    # Optima Super Secure prospectus p.19 (cut short).
+    text = "\n".join(["Gross Premium Tables (Exclusive of Taxes) -", "Individual sum Insured",
+                      "Sum", "Insured", "500000", "Deductible 100000 200000 300000", "Age", "Group",
+                      "0-17", "2,315", "1,850", "1,690", "18-35", "2,570", "2,055", "1,880",
+                      "36-45", "2,900", "2,300", "2,100"])
+    (t,) = tables_on_page(text, page=19)
+    assert t.column_kind == "deductible" and t.columns == ["100000", "200000", "300000"]
+    assert t.fixed_sum_insured == 500000 and t.sums_insured == []
+    assert t.rows[0] == ("0-17", [2315, 1850, 1690]) and monotonic_breaks(t) == 0
+
+
+def test_family_composition_columns():
+    # my:health Koti Suraksha p.63 (cut short).
+    text = "\n".join(["Gross Premium (Excl. GST) for Section A.", "Tier 1a", "Sum Insured",
+                      "50,00,000", "Age", "1A", "2A", "2A 1C", "Additional", "Child",
+                      "0-17", "11,285", "NA", "NA", "NA",
+                      "18-35", "14,456", "21,684", "25,298", "3,615",
+                      "36-45", "17,110", "25,665", "29,942", "4,278"])
+    (t,) = tables_on_page(text, page=63)
+    assert t.column_kind == "members" and t.columns == ["1A", "2A", "2A 1C", "Additional Child"]
+    assert t.fixed_sum_insured == 5000000 and t.tax_basis == "excluding GST"
+    assert t.rows[0] == ("0-17", [11285, None, None, None])

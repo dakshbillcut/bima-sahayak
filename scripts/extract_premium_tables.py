@@ -9,7 +9,11 @@ writes one row per cell:
                                    census), file, sha256, source url, retrieved,
                                    page, label (verbatim plan / tier /
                                    deductible / members), tax basis
-    data/premiums/cells.csv        table_id, age band, sum insured, premium
+    data/premiums/cells.csv        table_id, age band, column as printed, sum
+                                   insured, deductible, members, premium
+                                   (columns are sums insured in most tables; a
+                                   top-up's are deductibles at one sum insured;
+                                   some are family compositions such as "2A 1C")
     results/b5_premiums.json       counts, census join, checks
 
 Premium tables printed as pictures are not read (counted from
@@ -42,8 +46,9 @@ OUT_TABLES = ROOT / "data" / "premiums" / "tables.csv"
 OUT_CELLS = ROOT / "data" / "premiums" / "cells.csv"
 OUT_JSON = ROOT / "results" / "b5_premiums.json"
 TABLE_FIELDS = ["table_id", "insurer", "uin", "product", "in_census", "file", "sha256",
-                "source_url", "retrieved_utc", "page", "label", "tax_basis", "ages", "sums_insured"]
-CELL_FIELDS = ["table_id", "age_band", "sum_insured", "premium"]
+                "source_url", "retrieved_utc", "page", "label", "tax_basis", "column_kind",
+                "fixed_sum_insured", "ages", "columns"]
+CELL_FIELDS = ["table_id", "age_band", "column", "sum_insured", "deductible", "members", "premium"]
 
 
 def main() -> None:
@@ -85,14 +90,23 @@ def main() -> None:
                     "product": c["product_name"] if c else "", "in_census": bool(c),
                     "file": pdf.name, "sha256": sha, "source_url": url, "retrieved_utc": utc,
                     "page": pno, "label": t.label, "tax_basis": t.tax_basis,
-                    "ages": len(t.rows), "sums_insured": len(t.sums_insured)})
+                    "column_kind": t.column_kind, "fixed_sum_insured": t.fixed_sum_insured or "",
+                    "ages": len(t.rows), "columns": len(t.columns)})
                 for age, premiums in t.rows:
-                    for si, prem in zip(t.sums_insured, premiums, strict=True):
+                    for ci, prem in enumerate(premiums):
                         if prem is None:
                             not_offered += 1
                             continue
-                        rows.append({"table_id": tid, "age_band": age, "sum_insured": si,
-                                     "premium": prem, "_uin": uin or "", "_tax": t.tax_basis})
+                        head = t.columns[ci]
+                        si = (t.sums_insured[ci] if t.column_kind == "sum_insured"
+                              else t.fixed_sum_insured)
+                        rows.append({"table_id": tid, "age_band": age, "column": head,
+                                     "sum_insured": si if si is not None else "",
+                                     "deductible": (int(head.replace(",", ""))
+                                                    if t.column_kind == "deductible" else ""),
+                                     "members": head if t.column_kind == "members" else "",
+                                     "premium": prem, "_uin": uin or "", "_tax": t.tax_basis,
+                                     "_kind": t.column_kind})
     OUT_TABLES.parent.mkdir(parents=True, exist_ok=True)
     with OUT_TABLES.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=TABLE_FIELDS)
@@ -112,8 +126,11 @@ def main() -> None:
         "census_products_with_premiums": len({census[u]["product_id"] for u in uins if u in census}),
         "cells_without_uin": sum(1 for r in rows if not r["_uin"]),
         "tax_basis_by_cell": dict(Counter(r["_tax"] for r in rows)),
+        "column_kind_by_table": dict(Counter(t["column_kind"] for t in table_rows)),
         "checks": {
-            "cells_cheaper_than_the_smaller_sum_insured_beside_them": breaks,
+            "cells_priced_against_the_grain": breaks,
+            "against_the_grain_means": "a larger sum insured costing less, or a larger "
+                                       "deductible costing more, in the same row",
             "non_age_rows_skipped": dict(skipped),
             "cells_printed_as_not_offered": not_offered,
         },

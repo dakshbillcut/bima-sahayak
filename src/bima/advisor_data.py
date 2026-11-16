@@ -168,8 +168,11 @@ def premium_rows(*, uin: str | None = None, age: int | None = None,
 
     Each row: insurer, uin, product, in_census, label (the table's own heading:
     plan, city tier, deductible, members, verbatim), tax_basis ("excluding GST"
-    or "unstated", as printed), age_band, sum_insured, premium (rupees a year,
-    as printed), file, page, source_url, retrieved_utc, table_id.
+    or "unstated", as printed), age_band, column (heading as printed),
+    column_kind ("sum_insured", "deductible" or "members"), sum_insured (None
+    when the table does not print one), deductible, members ("2A 1C"),
+    premium (rupees a year, as printed), file, page, source_url,
+    retrieved_utc, table_id.
     """
     tables_csv, cells_csv = PREMIUMS / "tables.csv", PREMIUMS / "cells.csv"
     if not (tables_csv.exists() and cells_csv.exists()):
@@ -185,15 +188,19 @@ def premium_rows(*, uin: str | None = None, age: int | None = None,
             t = tables[c["table_id"]]
             if uin and t["uin"] != uin:
                 continue
-            if sum_insured is not None and int(c["sum_insured"]) != sum_insured:
+            if sum_insured is not None and (not c["sum_insured"]
+                                            or int(c["sum_insured"]) != sum_insured):
                 continue
             if age is not None:
                 span = age_range(c["age_band"])
                 if span is None or not span[0] <= age <= span[1]:
                     continue
             row = {k: t[k] for k in keep}
-            row.update(table_id=c["table_id"], age_band=c["age_band"],
-                       sum_insured=int(c["sum_insured"]), premium=int(c["premium"]),
+            row.update(table_id=c["table_id"], age_band=c["age_band"], column=c["column"],
+                       column_kind=t["column_kind"],
+                       sum_insured=int(c["sum_insured"]) if c["sum_insured"] else None,
+                       deductible=int(c["deductible"]) if c["deductible"] else None,
+                       members=c["members"] or None, premium=int(c["premium"]),
                        in_census=t["in_census"] == "True", page=int(t["page"]))
             rows.append(row)
     insurers = sorted({r["insurer"] for r in rows})
