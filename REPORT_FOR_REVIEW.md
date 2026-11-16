@@ -1062,6 +1062,56 @@ of $4 (done), `B3_ladder` $2.78 left, `B6_termrisk` $1.46 left.
   withdrawn plans. HDFC ERGO collected (96 PDFs); HDFC Life and ICICI Lombard
   blocked at `robots.txt`. Every URL is in `data/census/crawl_log.csv`.
 
+* **Two silent bugs fixed.** (29) `TRAVEL_TERMS` held backspace bytes, so
+  "travel" never matched; fixed after Track A's `NEEDS-B` (`a91c075`): three
+  travel specs leave the library (133 → 130), and a test now fails on any
+  control byte in our source. One of the three (Care Student Explore) is in
+  R6's pre-drawn 25; it stays and will be scored "not parsed: travel". (30)
+  The scorecard counted the *characters* of grounds stored as JSON strings in
+  `awards_recent.jsonl`, so the app showed "Most-cited grounds: [ (1381), ]
+  (1381)" for LIC; volumes and favour rates were unaffected (`9d040c7`).
+* **W1 for every census insurer** (`f7d8797`): 61 cards; 47 with awards, 9
+  with published returns. Renamed insurers are merged only where the IRDAI
+  registration number proves it (Bajaj Life 116, Bharti Life 130, Generali
+  Central Life 133, ICICI Life 105, IndusInd Nippon Life 121); Acko Life and
+  Go Digit Life were being sent to the general insurers of the same brand.
+* **`PolicySpec.ambulance_benefit`** (`4fc1a37`): rupee cap and basis read
+  from 32 of 130 wordings, for List I item 67; the engine does not use it.
+* **Premiums (B5.2)** (`f42b57e`): HDFC ERGO's own prospectuses print premium
+  tables as text: **17,304 premiums in 208 tables, 11 products**, every one
+  with file, page and URL; none priced against the grain. Three of the 11
+  are in IRDAI's list (the rest were filed after FY2022-23).
+  `reports/B5_premiums.md`.
+
+* **B7 done** (`reports/B7_readers.md`, $2.90 of $6). Payable exact of 600:
+  OCR + rules 204, OCR + Haiku 5.5 350, OCR + Flash-Lite 345, Haiku 5.5 on
+  the image 462, **Gemini Flash-Lite on the image 471**; Sonnet 5.5 on poor
+  images 161/200. Every LLM arm beats the free reader on the pre-registered
+  primary test after BH. Recommended to Track A: Flash-Lite on the image,
+  with OCR + rules as the offline fallback. Found on the way: on scans the
+  OCR joins words ("CBCwithESR"), and the head classifier then files the
+  line as "other"; that one fix in Track A's module would help the free
+  reader most.
+* **LifeSpec measured** (`reports/B4_lifespec.md`): 2,127 life documents,
+  field precision **43/50 = 0.86 [0.74, 0.93]** as measured. Four defects
+  fixed after (most "revival periods" were Section 45's three-year rule).
+
+**Mistakes to report.** (1) My widening of the LifeSpec classification
+pattern (`58a6b36`) let one alternative match the empty string inside a
+repeat, so it backtracked exponentially: the re-run sat for about two hours
+on its first documents. Found because its log stayed empty; fixed with atomic
+words and a timing test (`e7a42ed`), then re-run in minutes. (2) Two copies
+of the B7 OCR arm ran at once for a while and appended identical readings to
+one file; the summariser now keeps one reading per bill and image and records
+how many it dropped (318). No reading differed.
+
+**Question for the owner (W1).** Extending the published-returns columns to
+every insurer needs each insurer's NL-37/NL-39 public disclosures, from its
+own site. Your 16 Nov rule limits collection to wordings, CIS and brochures,
+so I have not fetched them. May the polite crawler also fetch the
+public-disclosure PDFs (same posture: robots.txt, 2 s, logged, stop on
+blocks)? Until then 52 cards say "not collected".
+
 ### Track B answers for the record (B1, November plan) — 11 November 2026
 
 Answers to Part 3 of `AGENT_B_PROMPT_NOV.md`. Checked against the result and

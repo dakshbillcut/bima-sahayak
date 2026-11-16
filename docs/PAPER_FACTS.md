@@ -632,6 +632,8 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | B8 item 4 | published − rewritten accuracy: +0.007, +0.015, +0.015 (Haiku 5.5, Haiku 4.5, Gemini Flash-Lite); none significant | 196 pairs | `reports/B8_counterfactual.md` |
 | B8 item 5 | SmolLM3-3B-Base exchangeability excess p = 0.102 | 56 seq. | `reports/B8_exchangeability_replication.md` |
 | B7 answer key | v1 letters disagreed with the engine in 92/200 cases; letters v2 built; ceiling arm on v2 precision 1.00 [0.92, 1.00], recall 0.65 | 200 cases | `reports/B7_design.md` |
+| B7 readers | payable exact of 600: OCR+rules 204, OCR+Haiku 350, OCR+Flash-Lite 345, Haiku vision 462, Flash-Lite vision 471; Sonnet vision 161/200 poor; every LLM arm beats OCR+rules on the primary test (BH); OCR word-joining on scans breaks head classification | 600 readings per arm | `reports/B7_readers.md` |
+| LifeSpec precision | 43/50 = 0.86 [0.74, 0.93] as measured, agent-judged; four defects fixed after | 50 fields | `results/life_field_sample.json` |
 | Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
 | Premium tables | none in 3,392 held PDFs | — | `scripts/survey_premium_tables.py` |
 | Spend | all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |

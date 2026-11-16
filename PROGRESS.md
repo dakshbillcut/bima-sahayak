@@ -261,19 +261,15 @@ of `personal/policy.py`, superseded by the one on `main`.
 
 | | |
 |---|---|
-| Current task (16 Nov) | 2.1 parser fixes done, Excl02 lists ON (45/50 as measured); B4 census, crawl and coverage done (health 10.3%, life 27.3%); 2.2 Haiku 4.5 arm done; B8.4 done; B7 readers: last arms RUNNING; LifeSpec re-run RUNNING |
-| Done (16 Nov) | B8.5 result; parser names, quotes, `permanent`, bonus split, Excl02 lists; ledger moves and reconciliation; IRDAI files verified; census, crawl and coverage; B5 NSS data and loader; B8.4; kit importers; regulations check; B9 upload script |
+| Current task (16 Nov) | Owner's 16 Nov queue done except what waits on people or the owner; next: premium tables in brochure layouts and images, more insurers where sites allow |
+| Done (16 Nov) | 2.1 parser fixes and Excl02 lists (45/50); B4 census, crawl, coverage (health 10.3%, life 27.3%), LifeSpec (0.86); B5 NSS data and premiums (17,304 printed); B7 readers (Flash-Lite vision recommended); B8.4, B8.5; W1 for 61 insurers; kits and importers; B9 upload script; silent bugs 29, 30 |
 | Waiting on the owner | professor's permission line, takedown contact, HF_TOKEN, Care/Star NL copies by hand, people for six kits, R6 annotator A |
 | Worktree / branch | `../bima-trackB`, branch `trackB/nov-b1` (on `origin` as `trackB/nov-b2` after a rebase; `origin/trackB/nov-b1` is stale) |
 | Report | `REPORT_FOR_REVIEW.md` → Track B → Report 5 |
 
 ### RUNNING (16 Nov, later)
 
-* **RUNNING: B7 readers.** `ocr_rules` (CPU, `scripts/run_b7_readers.py --arm ocr_rules --resume`,
-  log `runs/b7_ocr_rules.log`) and `vision_sonnet55` (`scripts/run_b7_llm_readers.py --arm <arm>`;
-  logs `runs/b7_<arm>.log`). `vision_haiku55`, `vision_flashlite` done; `ocr_llm_haiku55` done on the
-  texts so far. Then `ocr_llm_*` on the rest, and `--summarise --letters v2`. All resume.
-* **RUNNING: LifeSpec over held life documents** (`scripts/parse_life_specs.py`, log `runs/life_specs.log`).
+* Nothing running (B7 and LifeSpec finished 16 Nov).
 * Done: B4 crawl (HDFC ERGO collected; LIC 503 after 24; HDFC Life and ICICI Lombard blocked).
 
 ### November plan, 11 Nov 2026
