@@ -45,6 +45,7 @@ from bima.bills.reader import read_document  # noqa: E402
 from bima.claims.audit import Bill, NeedInput, _claim_lines, compare  # noqa: E402
 from bima.claims.settlement import InsurerDeduction, Settlement, categorise  # noqa: E402
 from bima.engine.claims import adjudicate  # noqa: E402
+from bima.eval.stats import benjamini_hochberg, mcnemar_correctness  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.schemas.claim import ClaimInput  # noqa: E402
 from bima.schemas.policy_spec import PolicySpec  # noqa: E402
@@ -259,9 +260,48 @@ def summarise_rows(rows: list[dict]) -> dict:
         "owed_exact": {"k": sum(e <= 1 for e in owed), "n": len(owed),
                        "wilson95": wilson(sum(e <= 1 for e in owed), len(owed))},
         "owed_mean_abs_error_rs": round(sum(owed) / len(owed), 2) if owed else None,
+        "cost_usd_total": round(sum(float(r.get("cost") or 0) for r in rows), 4),
+        "cost_usd_per_bill": round(sum(float(r.get("cost") or 0) for r in rows) / n, 5) if n else None,
         "seconds_median": secs[len(secs) // 2] if secs else None,
         "seconds_p95": secs[int(0.95 * (len(secs) - 1))] if secs else None,
     }
+
+
+def primary_test(per_case: dict[str, dict[tuple[str, str], dict]]) -> dict:
+    """The pre-registered primary comparison (reports/B7_design.md): on poor
+    images, bills with every line found, ocr_rules v. each LLM arm, paired by
+    case, McNemar, Benjamini-Hochberg across the LLM arms. End-to-end payable
+    exact is compared the same way as the secondary (its own BH family)."""
+    base = per_case.get("ocr_rules", {})
+    out, p_lines, p_pay, labels = {}, [], [], []
+    for arm in LLM_ARMS:
+        rows = per_case.get(arm)
+        if not rows:
+            continue
+        cases = sorted(c for (c, q) in rows if q == "poor" and (c, "poor") in base)
+        if not cases:
+            continue
+        a = [base[(c, "poor")] for c in cases]
+        b = [rows[(c, "poor")] for c in cases]
+        all_a = [r["score"]["found"] == r["score"]["true"] for r in a]
+        all_b = [r["score"]["found"] == r["score"]["true"] for r in b]
+        pay_a = [bool(r["e2e"]["payable_exact"]) for r in a]
+        pay_b = [bool(r["e2e"]["payable_exact"]) for r in b]
+        m1, m2 = mcnemar_correctness(all_a, all_b), mcnemar_correctness(pay_a, pay_b)
+        out[arm] = {
+            "n_cases": len(cases),
+            "all_lines_found": {"ocr_rules": sum(all_a), arm: sum(all_b),
+                                "ocr_rules_only": m1.b, f"{arm}_only": m1.c, "p": m1.p_value},
+            "payable_exact": {"ocr_rules": sum(pay_a), arm: sum(pay_b),
+                              "ocr_rules_only": m2.b, f"{arm}_only": m2.c, "p": m2.p_value}}
+        p_lines.append(m1.p_value)
+        p_pay.append(m2.p_value)
+        labels.append(arm)
+    for fam, ps in (("all_lines_found", p_lines), ("payable_exact", p_pay)):
+        for c in benjamini_hochberg(ps, labels):
+            out[c.label][fam].update(p_bh=float(f"{c.p_adj:.3g}"), significant_bh=bool(c.significant))
+    return {"test": "McNemar, poor images, paired by case; BH across LLM arms "
+                    "(primary: all lines found; secondary: payable exact)", "arms": out}
 
 
 def summarise(letters: str) -> None:
@@ -279,6 +319,7 @@ def summarise(letters: str) -> None:
            "letters_consistent_with_engine": sum(
                abs(D(str(letter_set[k]["correct_payable"])) - refs[k]) <= TOL for k in cases),
            "arms": {}}
+    per_case: dict[str, dict[tuple[str, str], dict]] = {}
     inputs = [CASES] + ([LETTERS_V2] if letters == "v2" else [])
     for arm in ARMS + LLM_ARMS:
         path = RUNS / f"{arm}.rows.jsonl"
@@ -304,6 +345,8 @@ def summarise(letters: str) -> None:
         by_q = {q: summarise_rows([r for r in rows if r["quality"] == q])
                 for q in sorted({r["quality"] for r in rows})}
         out["arms"][arm] = {"all": summarise_rows(rows), "by_quality": by_q}
+        per_case[arm] = {(r["case"], r["quality"]): r for r in rows}
+    out["primary"] = primary_test(per_case)
     out["machine"] = "lab PC, CPU only for OCR (RapidOCR 1.4.4, onnxruntime 1.20.1)"
     target = ROOT / "results" / f"b7_readers_{letters}.json"
     write_json(target, out, script=__file__, inputs=inputs)

@@ -1,0 +1,85 @@
+# B7: which bill reader should the product use? (16 Nov 2026)
+
+Design, arms, prompt and primary test were fixed before any paid call
+(`reports/B7_design.md` and its two amendments). 200 synthetic bills, each
+as a clean, a scanned and a poor image (600 readings per arm; Sonnet 5.5 read
+the 200 poor images only, by the amendment's rule). Scoring against letters
+v2. Results: `results/b7_readers_v2.json` (`python scripts/run_b7_readers.py
+--summarise --letters v2`). Spend: **$2.90 of the $6 `B7_readers` cap**.
+
+## Results
+
+| Arm | Bills with every line found, clean / scan / poor | Payable exact, clean / scan / poor | Wrongful deductions: precision / recall | Cost per bill | Median seconds |
+|---|---|---|---|---|---|
+| Ceiling: true lines | 200 | 200 | 1.00 / 0.65 | — | — |
+| Ceiling: true lines, heads from the classifier | 200 | 194 | 0.94 / 0.65 | — | — |
+| `ocr_rules` (free, offline; what A4 ships) | 177 / 160 / 129 | 71 / 52 / 81 | 0.74 / 0.50 | $0 | 15.3 (CPU) |
+| `ocr_llm_haiku55` | 183 / 168 / 162 | 159 / 74 / 117 | 0.78 / 0.55 | $0.00036 | 2.5 |
+| `ocr_llm_flashlite` | 173 / 164 / 155 | 155 / 72 / 118 | 0.77 / 0.55 | $0.00041 | 0.8 |
+| `vision_haiku55` | 188 / 188 / 147 | 162 / 163 / 137 | 0.81 / 0.62 | $0.00054 | 2.5 |
+| **`vision_flashlite`** | 171 / 182 / 166 | **163 / 162 / 146** | **0.86 / 0.62** | **$0.00029** | 2.6 |
+| `vision_sonnet55` (poor only) | — / — / **189** | — / — / **161** | 0.94 / 0.64 | $0.0097 | 2.5 |
+
+Precision and recall pool all readings of an arm (three images per bill), so
+their intervals in the JSON are approximate; the by-quality figures, which
+are independent by bill, are in the JSON too. Recall is capped at 0.65 by the
+audit itself: with perfect reading it marks "consumables excluded" deductions
+unclear when the insurer names no items.
+
+## The pre-registered primary test
+
+Poor images, bills with every line found, `ocr_rules` against each LLM arm,
+paired by bill (McNemar), Benjamini-Hochberg across the five arms:
+
+| Arm | `ocr_rules` / arm (of 200) | Only `ocr_rules` / only arm | p (BH) |
+|---|---|---|---|
+| `ocr_llm_haiku55` | 129 / 162 | 2 / 35 | 3.6e-07 |
+| `ocr_llm_flashlite` | 129 / 155 | 11 / 37 | 3.9e-04 |
+| `vision_haiku55` | 129 / 147 | 27 / 45 | 0.045 |
+| `vision_flashlite` | 129 / 166 | 15 / 52 | 1.8e-05 |
+| `vision_sonnet55` | 129 / 189 | 0 / 60 | 1.3e-13 |
+
+All five are better than the free reader after correction. On payable exact
+(secondary, same test) every arm is better too (BH p ≤ 5e-09). The design's
+"keep the free reader" rule needed `ocr_rules` within 0.05 of the best arm on
+**both** poor-image recall and payable exact: it is within 0.05 on line
+recall (0.974 against 0.995) but 0.40 behind on payable exact (0.41 against
+0.81), so the rule does not apply.
+
+## Why the OCR arms lose money on scans
+
+On scanned images every OCR-based arm finds nearly all lines (160–168 of 200)
+but gets the payable right on only 52–74. The cause is not missing or extra
+lines (0.17 spurious lines a bill; 195 of 200 reconcile). It is spacing: the
+OCR joins words on scans ("CBCwithESR", "Oxygenmaskadult",
+"Roomcharges-SinglePrivate ACRoom(day1)"), and the shared head classifier
+(`bima.bills.lines.classify_head`, Track A's) then finds no keyword and files
+the line as "other": 260 investigation lines, 99 consumables and 95 room
+lines on scans. Head accuracy for OCR arms is 0.98 on clean images and
+0.87–0.90 on scans; for vision arms it is 0.99 on all three. The OCR-then-LLM
+arms copy the OCR's joined words, so the LLM does not repair them. A
+classifier that also matches the text with spaces removed would likely close
+most of this gap for the free reader; that is Track A's module, so it is a
+`NEEDS-A`, not changed here.
+
+## Recommendation to Track A
+
+* **Default reader: Gemini 2.5 Flash-Lite on the image** (`vision_flashlite`):
+  the best payable-exact of the full arms (471 of 600), the best precision on
+  wrongful deductions (0.86), the cheapest per bill ($0.00029), about 2.6 s.
+* **Keep `ocr_rules` as the offline fallback**, and fix the classifier's
+  spacing sensitivity (above): it costs nothing and runs without a network.
+* **Sonnet 5.5 on poor images only** is the most accurate reader measured
+  (189/200 all lines, 161/200 payable on poor images) at about 33 times
+  Flash-Lite's cost; worth it only as a second pass when the first reading
+  does not reconcile.
+* A vision reader sends the bill image to an outside model. For real users
+  that needs consent and the provider's data terms; all bills here are
+  synthetic.
+
+## Limits
+
+Synthetic bills from one generator and one layout family; one run per arm
+(temperature 0 for Flash-Lite; Haiku and Sonnet at default); latency from
+batch calls for Claude arms is per request inside a batch, not a user's wait;
+the OCR arm ran on this lab PC's CPU.
