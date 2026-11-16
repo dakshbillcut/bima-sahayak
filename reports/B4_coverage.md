@@ -38,41 +38,41 @@ Life rows by class: non linked 4,462, linked 1,725, rider 943, group 40, letter 
 
 ## What we hold, joined to the census
 
-* 3,434 held documents; 1,481 distinct UINs read from their first three pages, file names and URLs, and the parsed specs.
-* 1,356 of those UINs are in the census; 125 are not (mostly health filings after FY2022-23, below).
-* Life: 1,327 UINs read, 1,290 in the census, covering 855 products.
+* 3,434 held documents; 1,545 distinct UINs read from their first three and last two pages, file names and URLs, and the parsed specs (held folders plus the 16 Nov polite crawl in `b4_crawl`).
+* 1,404 of those UINs are in the census; 141 are not (mostly health filings after FY2022-23, below).
+* Life: 1,356 UINs read, 1,318 in the census, covering 881 products.
 
 ## Coverage
 
 | Segment | Products | Held, by UIN | Held, by UIN or name [95%] | UINs | UINs held |
 |---|---|---|---|---|---|
-| **Health, retail individual** (headline) | 691 | 38 (5.5%) | 57 (8.2%) [6.4, 10.5] | 964 | 41 |
-| Health, retail individual, classed from the UIN only (HLIP) | 436 | 35 (8.0%) | 51 (11.7%) [9.0, 15.0] | 555 | 37 |
-| Health, group | 269 | 13 (4.8%) | 18 (6.7%) [4.3, 10.3] | 360 | 14 |
-| Health, everything in the list (incl. PA, travel, micro, add-ons) | 1,342 | 64 (4.8%) | 88 (6.6%) [5.3, 8.0] | 1,820 | 68 |
+| **Health, retail individual** (headline) | 691 | 52 (7.5%) | 71 (10.3%) [8.2, 12.8] | 964 | 55 |
+| Health, retail individual, classed from the UIN only (HLIP) | 436 | 49 (11.2%) | 65 (14.9%) [11.9, 18.6] | 555 | 51 |
+| Health, group | 269 | 15 (5.6%) | 20 (7.4%) [4.9, 11.2] | 360 | 16 |
+| Health, everything in the list (incl. PA, travel, micro, add-ons) | 1,342 | 84 (6.3%) | 108 (8.0%) [6.7, 9.6] | 1,820 | 88 |
 | **Life, individual, active** (headline) | 971 | 265 (27.3%) | 265 (27.3%) [24.6, 30.2] | 988 | 267 |
-| Life, individual, all (incl. withdrawn) | 2,999 | 704 (23.5%) | 704 (23.5%) [22.0, 25.0] | 6,187 | 1,130 |
-| Life, riders | 575 | 132 (23.0%) | 132 (23.0%) [19.7, 26.6] | 943 | 152 |
-| Life, everything | 3,617 | 846 (23.4%) | 846 (23.4%) [22.0, 24.8] | 7,196 | 1,296 |
+| Life, individual, all (incl. withdrawn) | 2,999 | 725 (24.2%) | 725 (24.2%) [22.7, 25.7] | 6,187 | 1,153 |
+| Life, riders | 575 | 137 (23.8%) | 137 (23.8%) [20.5, 27.5] | 943 | 157 |
+| Life, everything | 3,617 | 872 (24.1%) | 872 (24.1%) [22.7, 25.5] | 7,196 | 1,324 |
 
-The denominator changes the headline: retail individual health is 8.2% of products, and active individual life 27.3%.
+The denominator changes the headline: retail individual health is 10.3% of products, and active individual life 27.3%.
 
 ## By insurer
 
 | Line | Insurer | Products | Held (UIN or name) | Segment | Segment held |
 |---|---|---|---|---|---|
-| health | HDFC ERGO General Insurance Co.Ltd. | 129 | 0 (0.0%) | retail individual 62 | 0 |
+| health | HDFC ERGO General Insurance Co.Ltd. | 129 | 18 (14.0%) | retail individual 62 | 13 |
 | health | Star Health and Allied Insurance Company Limited | 97 | 41 (42.3%) | retail individual 61 | 22 |
 | health | ICICI Lombard GI Co. Ltd. | 86 | 0 (0.0%) | retail individual 39 | 0 |
 | health | Royal Sundaram Alliance Insurance Company Limite | 82 | 0 (0.0%) | retail individual 55 | 0 |
 | health | Bajaj Allianz General Insurance Co. Ltd | 80 | 3 (3.8%) | retail individual 46 | 2 |
-| health | Tata AIG General Insurance Co. Ltd. | 70 | 4 (5.7%) | retail individual 29 | 4 |
+| health | Tata AIG General Insurance Co. Ltd. | 70 | 5 (7.1%) | retail individual 29 | 4 |
 | health | Cholamandalam MS General Insurance Co. Ltd. | 67 | 0 (0.0%) | retail individual 28 | 0 |
 | health | United India Insurance Company Ltd | 62 | 0 (0.0%) | retail individual 30 | 0 |
 | health | Future Generali India Insurance Co | 57 | 0 (0.0%) | retail individual 25 | 0 |
 | health | The New India Assurance Company Limited | 54 | 1 (1.9%) | retail individual 28 | 0 |
 | health | The Oriental Insurance Co. Ltd. | 48 | 0 (0.0%) | retail individual 32 | 0 |
-| health | National Insurance Co. Ltd. | 45 | 1 (2.2%) | retail individual 25 | 1 |
+| health | National Insurance Co. Ltd. | 45 | 2 (4.4%) | retail individual 25 | 2 |
 | health | Niva Bupa Health Insurance co ltd | 43 | 12 (27.9%) | retail individual 24 | 10 |
 | health | Universal Sompo General Insurance Co. Ltd. | 42 | 0 (0.0%) | retail individual 28 | 0 |
 | health | IFFCO TOKIO General Insurance Co. Ltd. | 41 | 0 (0.0%) | retail individual 24 | 0 |
@@ -91,13 +91,13 @@ The denominator changes the headline: retail individual health is 8.2% of produc
 | health | Acko General Insurance Co. Ltd. | 12 | 0 (0.0%) | retail individual 3 | 0 |
 | health | Raheja QBE General Insurance Co. Ltd. | 12 | 0 (0.0%) | retail individual 5 | 0 |
 | health | Kotak Mahindra Life Insurance Co. Ltd. | 1 | 1 (100.0%) | retail individual 0 | 0 |
-| life | Life Insurance Corporation of India | 304 | 0 (0.0%) | individual, active 60 | 0 |
+| life | Life Insurance Corporation of India | 304 | 20 (6.6%) | individual, active 60 | 0 |
 | life | Bajaj Life Insurance Limited | 250 | 52 (20.8%) | individual, active 57 | 16 |
-| life | ICICI Life Insurance Company Limited | 232 | 52 (22.4%) | individual, active 46 | 10 |
+| life | ICICI Life Insurance Company Limited | 232 | 53 (22.8%) | individual, active 46 | 10 |
 | life | TATA AIA Life Insurance Company Limited | 216 | 42 (19.4%) | individual, active 48 | 17 |
 | life | HDFC Life Insurance Company Limited | 215 | 0 (0.0%) | individual, active 66 | 0 |
-| life | Aditya Birla SunLife Insurance Company Limited | 180 | 57 (31.7%) | individual, active 65 | 27 |
-| life | IndusInd Nippon Life Insurance Company Limited | 173 | 84 (48.6%) | individual, active 43 | 41 |
+| life | Aditya Birla SunLife Insurance Company Limited | 180 | 58 (32.2%) | individual, active 65 | 27 |
+| life | IndusInd Nippon Life Insurance Company Limited | 173 | 86 (49.7%) | individual, active 43 | 41 |
 | life | Aviva Life Insurance Company India Limited | 173 | 54 (31.2%) | individual, active 29 | 23 |
 | life | SBI Life Insurance Company Limited | 171 | 37 (21.6%) | individual, active 34 | 2 |
 | life | Kotak Mahindra Life Insurance Company Limited | 168 | 56 (33.3%) | individual, active 58 | 30 |
@@ -113,7 +113,7 @@ The denominator changes the headline: retail individual health is 8.2% of produc
 | life | Pramerica Life Insurance Company Limited | 100 | 87 (87.0%) | individual, active 38 | 17 |
 | life | Edelweiss Life Insurance Company Limited | 98 | 10 (10.2%) | individual, active 35 | 9 |
 | life | Canara HSBC Life Insurance Company Limited | 88 | 78 (88.6%) | individual, active 26 | 10 |
-| life | IndiaFirst Life Insurance Company Limited | 84 | 0 (0.0%) | individual, active 37 | 0 |
+| life | IndiaFirst Life Insurance Company Limited | 84 | 2 (2.4%) | individual, active 37 | 0 |
 | life | Sahara India Life Insurance Company Limited | 40 | 4 (10.0%) | individual, active 12 | 3 |
 | life | CreditAccess Life Insurance Limited | 16 | 0 (0.0%) | individual, active 14 | 0 |
 | life | Acko Life Insurance Limited | 10 | 0 (0.0%) | individual, active 5 | 0 |
@@ -121,16 +121,18 @@ The denominator changes the headline: retail individual health is 8.2% of produc
 
 ## Health documents we hold that the census cannot count
 
-86 held health UINs are not in IRDAI's list. By the filing year in the UIN (last four digits):
+101 held health UINs are not in IRDAI's list. By the filing year in the UIN (last four digits):
 
 | Insurer | UINs | Filed in | Products named (parsed specs) |
 |---|---|---|---|
 | care_health | 29 | FY22-23, FY23-24, FY24-25, FY25-26, FY26-27 | Care; Care Advanced; Care Advantage; Care Classic; Care Freedom; Care Heart; Care Opd; Care Saksham; Care Supreme; Extra Care; Group Care; Group Care 360˚; Group Global Care; Group Secure; Protect Plus; Secure; Student Explore Health Unlimited; Supreme Enhance; Surrogacy Oocyte Care; Ultimate Care; Ultimate Joy |
 | star_health | 23 | FY19-20, FY20-21, FY22-23, FY23-24, FY25-26, FY26-27 | Arogya Sanjeevani Insurance; Diabetes Safe Insurance; FHO Accident Care; Family Health Optima Insurance Plan; Gorup Top Up; Medi Classic Insurance Individual; Senior Citizens Red Carpet; Smart Health Pro; Special Care Gold; Star Comprehensive Insurance; Star Extra Protect Add On Cover; Star Flexi; Star Group OPD Care; Star Health Assure Insurance; Star Special Care Platinum; Star Women Care Insurance; Super Star; Young Star Extra Protect Add On Cover V2; Young Star Insurance |
 | niva_bupa | 12 | FY20-21, FY22-23, FY23-24, FY24-25, FY25-26, FY26-27 | Aspire; Health Companion; Heart Beat; RISE; ReAssure; ReAssure 2.0; ReAssure 3.0; Senior First |
-| tata_aig | 7 | FY22-23, FY23-24, FY24-25, FY25-26 | — |
-| national | 6 | FY22-23, FY23-24, FY24-25, FY25-26 | — |
+| hdfc_ergo | 10 | FY22-23, FY23-24, FY24-25, FY25-26 | — |
+| tata_aig | 8 | FY22-23, FY23-24, FY24-25, FY25-26 | — |
+| national | 7 | FY22-23, FY23-24, FY24-25, FY25-26 | — |
 | aditya_birla_health | 5 | FY21-22, FY22-23, FY23-24, FY26-27 | Activ Fit (Young Adult Product); Activ Health; Activ One MAX; Activ One NXT; Activ One VIP; Activ One VIP Plus; Activ One VYTL; Group Activ Health |
+| united_india | 3 | FY24-25, FY25-26 | — |
 | bajaj_general | 2 | FY25-26 | — |
 | oriental | 2 | FY23-24, FY25-26 | OSSSP; Oriental ART & Surrogacy Policy |
 
@@ -138,13 +140,14 @@ These are the post-FY2022-23 products already collected from insurers' own sites
 
 ## Gaps and their reasons
 
-* **Life insurers with no held documents at all** include LIC and HDFC Life (by
-  products, the two largest gaps); see the by-insurer table. Their documents were
-  never collected (not a block), so they are first in the collection queue.
+* **Crawl of insurers' own sites (16 Nov 2026, `results/b4_crawl.json`, every URL in
+  `data/census/crawl_log.csv`):** HDFC ERGO collected; LIC answered HTTP 503 after 24
+  documents (all withdrawn plans, so LIC's active individual segment is still 0 held);
+  HDFC Life and ICICI Lombard answer robots.txt with a firewall page, so nothing was
+  fetched from them. Blocked sites are reported, not retried.
 * **Health:** the census holds 30 insurers' filings; we hold documents from 14.
   The others were never crawled (general insurers' health lines).
-* Reasons per document (robots-disallowed, firewall, not published, withdrawn
-  and not archived) are recorded by the collection step, which is next.
+* Reasons per request (robots-disallowed, firewall, HTTP status) are in the crawl log.
 
 ## Not done yet
 

@@ -16,7 +16,7 @@ from ..schemas.life_spec import LifeCharges, LifeSpec
 from .wording_spec import Document, _clean, product_name_of
 
 EXTRACTOR = "life-regex"
-UIN_LIFE = re.compile(r"\b(1\d{2})\s?([A-Z])\s?(\d{3})\s?V\s?(\d{2})(?!\d)", re.I)
+UIN_LIFE = re.compile(r"\b(1\d{2}|512)\s?([A-Z])\s?(\d{3})\s?V\s?(\d{2})(?!\d)", re.I)
 #: The IRDAI classification phrase, in any order: a run of classification words
 #: ending in Plan / Product / Policy ("A Non-Linked Non-Participating Individual
 #: Savings Life Insurance Plan", "An Individual Non Linked Non Par General

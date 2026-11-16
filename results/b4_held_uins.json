@@ -1,36 +1,38 @@
 {
-  "pdfs": 3392,
+  "pdfs": 3512,
   "pdfs_by_folder": {
     "health_wordings": 214,
     "life_wordings": 2525,
     "cis": 251,
-    "wordings": 402
+    "wordings": 402,
+    "b4_crawl": 120
   },
   "pdfs_with_a_uin": {
-    "health_wordings": 113,
-    "life_wordings": 2069,
-    "cis": 25,
-    "wordings": 6
+    "health_wordings": 120,
+    "life_wordings": 2077,
+    "cis": 30,
+    "wordings": 9,
+    "b4_crawl": 54
   },
-  "distinct_shas": 1944,
-  "distinct_uins": 1434,
+  "distinct_shas": 2018,
+  "distinct_uins": 1503,
   "uins_by_pattern": {
-    "life": 1318,
-    "old": 15,
-    "nonlife": 101
+    "life": 1347,
+    "old": 16,
+    "nonlife": 140
   },
   "read_errors": 2,
-  "pages_read": 3,
+  "pages_read": "first 3 and last 2",
   "_provenance": {
     "script": "scripts\\extract_held_uins.py",
     "argv": [],
     "git": {
-      "commit": "727d0b8c0d8f",
+      "commit": "97f80d4c632d",
       "dirty": true,
       "branch": "trackB/nov-b1"
     },
     "seed": null,
-    "utc": "2026-11-15T21:26:17+00:00",
+    "utc": "2026-11-16T00:42:01+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

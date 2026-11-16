@@ -623,7 +623,7 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 |---|---|---|---|
 | Census, health | 1,820 UIN rows, 1,342 products, 30 insurers (IRDAI list, FY2013-14 to FY2022-23) | — | `results/b4_census.json` |
 | Census, life | 7,196 UIN rows, 3,617 products (1,224 active), 27 insurers (to 2025) | — | same |
-| Coverage | retail individual health 57/691 products (8.2% [6.4, 10.5], a floor); active individual life 265/971 (27.3% [24.6, 30.2]) | whole census | `reports/B4_coverage.md` |
+| Coverage | retail individual health 71/691 products (10.3% [8.2, 12.8], a floor; 57/691 before the 16 Nov crawl and the last-page UIN read); active individual life 265/971 (27.3% [24.6, 30.2]) | whole census | `reports/B4_coverage.md` |
 | Census source | owner's hand downloads of 15 Nov 2026, 44 files, SHA-256 each | — | `data/manual/irdai/MANIFEST.sha256` |
 | Parser fixes | exclusion quotes clean 388 → 1,552 / 1,638 (proxy); 34/40 held-out, agent-read; field precision on the same 50 fields 46/50 before and after; with Excl02 lists attached 45/50 as measured (46/50 post-hoc after the exception fix) | — | `reports/B_parser_fixes_nov.md` |
 | Bonus split | 45 specs stop crediting a rate as bonus; 296 of 26,600 basket pairs change payout | — | `results/spec_change_16nov_bonus.json` |

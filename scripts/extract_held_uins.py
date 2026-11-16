@@ -28,17 +28,22 @@ from bima.runprov import write_json  # noqa: E402
 
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
 RAW = DATA / "data" / "raw"
-FOLDERS = ("health_wordings", "life_wordings", "cis", "wordings")
+#: b4_crawl holds the polite crawl of insurers' own sites (16 Nov 2026); LIC's
+#: document store serves PDFs without a .pdf name, so files are tested by header.
+FOLDERS = ("health_wordings", "life_wordings", "cis", "wordings", "b4_crawl")
 OUT_CSV = ROOT / "data" / "census" / "held_uins.csv"
 OUT_JSON = ROOT / "results" / "b4_held_uins.json"
 PAGES = 3
+#: Brochures often print the UIN only at the back, so the last pages are read too.
+LAST_PAGES = 2
 
 #: Non-life UINs since 2016 (CHIHLIP26055V092526, BAJHLIP23020V012223,
 #: SHAPAIP..., TATTIOP...): three letters, a four-letter class, five digits,
 #: V, two version digits, four year digits.
 UIN_NONLIFE = re.compile(r"\b([A-Z]{3}[A-Z]{4}\d{5}V\d{6})\b")
 #: Life UINs: registration number, class letter, serial, version (512N001V01).
-UIN_LIFE = re.compile(r"\b(1\d{2}[A-Z]\d{3}V\d{2})\b")
+#: Private life insurers are registered 101-163; LIC is 512 (missed before 16 Nov).
+UIN_LIFE = re.compile(r"\b((?:1\d{2}|512)[A-Z]\d{3}V\d{2})\b")
 #: The pre-2016 non-life format: IRDA/NL-HLT/CHI/P-H/V.I/146/13-14.
 UIN_OLD = re.compile(r"\b(IRDAI?/(?:NL-)?HLT/[A-Z0-9&\-]+/[A-Z\-]+/V\.?[IVX0-9]+/\d+/\d{2,4}-\d{2,4})",
                      re.I)
@@ -55,17 +60,18 @@ def main() -> None:
         base = RAW / folder
         if not base.exists():
             continue
-        for pdf in sorted(base.rglob("*.pdf")):
+        for pdf in sorted(f for f in base.rglob("*") if f.is_file()):
             data = pdf.read_bytes()
+            if not data.startswith(b"%PDF"):
+                continue
             sha = hashlib.sha256(data).hexdigest()
             found: dict[str, tuple[int, str]] = {}
             err = ""
             try:
                 with fitz.open(stream=data, filetype="pdf") as doc:
-                    for i, page in enumerate(doc):
-                        if i >= PAGES:
-                            break
-                        text = page.get_text()
+                    n = len(doc)
+                    for i in sorted(set(range(min(PAGES, n))) | set(range(max(0, n - LAST_PAGES), n))):
+                        text = doc[i].get_text()
                         compact = re.sub(r"\s+", "", text)  # "SHAHLIP 23172 V012223" splits
                         for name, rx, src in (("nonlife", UIN_NONLIFE, compact),
                                               ("life", UIN_LIFE, text),
@@ -92,7 +98,7 @@ def main() -> None:
            "distinct_uins": len({r["uin"] for r in rows}),
            "uins_by_pattern": dict(Counter(r["pattern"] for r in {r["uin"]: r for r in rows}.values())),
            "read_errors": sum(1 for f in per_file if f["error"]),
-           "pages_read": PAGES}
+           "pages_read": f"first {PAGES} and last {LAST_PAGES}"}
     write_json(OUT_JSON, out, script=__file__)
     print(json.dumps(out, indent=1))
 

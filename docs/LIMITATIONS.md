@@ -129,11 +129,13 @@ names the file where the evidence is.
    The redactor's held-out recall is 0.835, so about one mention in six can
    still leak; anything shown publicly needs a human look as well.
 7. **Market coverage is measured, and low for health** (16 Nov, against the
-   owner's IRDAI downloads): 57 of 691 retail individual health products
-   (8.2%) and 265 of 971 active individual life products (27.3%) have a held
-   document. The health list stops at FY2022-23 and marks nothing withdrawn,
-   so health coverage is a floor; 86 held health UINs were filed after the
-   list ends (`reports/B4_coverage.md`).
+   owner's IRDAI downloads, plus the 16 Nov crawl of insurers' own sites): 71
+   of 691 retail individual health products (10.3%) and 265 of 971 active
+   individual life products (27.3%) have a held document. The health list
+   stops at FY2022-23 and marks nothing withdrawn, so health coverage is a
+   floor; held health UINs filed after the list ends are counted separately
+   (`reports/B4_coverage.md`). LIC, HDFC Life and ICICI Lombard blocked the
+   crawler (HTTP 503 or a firewall on robots.txt), so their gaps remain.
 8. **The B1 benchmark cannot be regenerated as run:** query ids were not
    saved, the run used the pre-dedup corpus, and the code of the day is not
    recoverable.

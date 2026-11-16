@@ -83,7 +83,8 @@ def main() -> None:
         "## What we hold, joined to the census",
         "",
         f"* {held['documents']:,} held documents; {h['distinct_uins_read']:,} distinct UINs read "
-        "from their first three pages, file names and URLs, and the parsed specs.",
+        "from their first three and last two pages, file names and URLs, and the parsed specs "
+        "(held folders plus the 16 Nov polite crawl in `b4_crawl`).",
         f"* {h['in_census']:,} of those UINs are in the census; {h['not_in_census']:,} are not "
         "(mostly health filings after FY2022-23, below).",
         f"* Life: {h['life_uins_read']:,} UINs read, {h['life_uins_in_census']:,} in the census, "
@@ -138,13 +139,14 @@ def main() -> None:
         "",
         "## Gaps and their reasons",
         "",
-        "* **Life insurers with no held documents at all** include LIC and HDFC Life (by",
-        "  products, the two largest gaps); see the by-insurer table. Their documents were",
-        "  never collected (not a block), so they are first in the collection queue.",
+        "* **Crawl of insurers' own sites (16 Nov 2026, `results/b4_crawl.json`, every URL in",
+        "  `data/census/crawl_log.csv`):** HDFC ERGO collected; LIC answered HTTP 503 after 24",
+        "  documents (all withdrawn plans, so LIC's active individual segment is still 0 held);",
+        "  HDFC Life and ICICI Lombard answer robots.txt with a firewall page, so nothing was",
+        "  fetched from them. Blocked sites are reported, not retried.",
         "* **Health:** the census holds 30 insurers' filings; we hold documents from 14.",
         "  The others were never crawled (general insurers' health lines).",
-        "* Reasons per document (robots-disallowed, firewall, not published, withdrawn",
-        "  and not archived) are recorded by the collection step, which is next.",
+        "* Reasons per request (robots-disallowed, firewall, HTTP status) are in the crawl log.",
         "",
         "## Not done yet",
         "",
