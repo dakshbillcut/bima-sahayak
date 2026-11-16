@@ -17,19 +17,29 @@ from .wording_spec import Document, _clean, product_name_of
 
 EXTRACTOR = "life-regex"
 UIN_LIFE = re.compile(r"\b(1\d{2})\s?([A-Z])\s?(\d{3})\s?V\s?(\d{2})(?!\d)", re.I)
-CLASS_LINE = re.compile(
-    r"(?is)\b(individual|group)\b[\s,/-]{1,6}(?:\w+[\s,/-]{1,6}){0,2}?"
-    r"(non[\s-]*linked|unit[\s-]*linked|linked)\b.{0,200}?life\s+insurance\s+(?:plan|product|savings|policy)")
-PARTICIPATING = re.compile(r"(?i)\b(non[\s-]*participating|participating|with[\s-]*profits?|without[\s-]*profits?)\b")
+#: The IRDAI classification phrase, in any order: a run of classification words
+#: ending in Plan / Product / Policy ("A Non-Linked Non-Participating Individual
+#: Savings Life Insurance Plan", "An Individual Non Linked Non Par General
+#: Annuity Plan", "Non Linked Non Participating Group Term Insurance Plan").
+_CLASS_WORD = (r"(?:an?|the|individual|group|non[\s-]*linked|unit[\s-]*linked|linked|"
+               r"non[\s-]*par(?:ticipating)?|participating|par|with(?:out)?[\s-]*profits?|"
+               r"pure\s+risk(?:\s+premium)?|savings?|term|annuity|pension|general|deferred|immediate|"
+               r"life|insurance|health|protection|endowment|whole[\s-]*life|money[\s-]*back|variable|"
+               r"micro|single\s+premium|non[\s-]*single\s+premium|[,&/()\-]|and|(?:\(|\))?)")
+CLASS_LINE = re.compile(rf"(?i)\b(?:{_CLASS_WORD}\s*){{2,16}}?(?:plan|product|policy)\b")
+LINKED_WORD = re.compile(r"(?i)non[\s-]*linked|unit[\s-]*linked|\blinked\b")
+PARTICIPATING = re.compile(
+    r"(?i)\b(non[\s-]*par(?:ticipating)?|participating|par|with[\s-]*profits?|without[\s-]*profits?)\b")
 KIND_WORDS = [("annuity", r"\bannuity\b"), ("pension", r"\bpension\b"), ("health", r"\bhealth\b"),
               ("term", r"pure\s+risk|\bterm\b|protection"), ("savings", r"\bsavings?\b|endowment|money[\s-]*back")]
 FREE_LOOK = re.compile(r"(?is)free[\s-]*look.{0,300}?(\d{1,2})\s*days")
 GRACE = re.compile(r"(?is)grace\s+period.{0,250}?(\d{1,2})\s*days")
 SURRENDER = re.compile(
-    r"(?is)surrender\s+value.{0,200}?(?:acquire|payable|available|eligible).{0,200}?"
-    r"(?:after|on|upon)\s+(?:(?:payment|completion)\s+of\s+)?(?:at\s+least\s+)?(?:(?:the\s+)?first\s+)?"
+    r"(?is)surrender\s+value.{0,200}?(?:acquire|payable|available|eligible|surrender).{0,250}?"
+    r"(?:after|on|upon|if|once)\s+(?:(?:the\s+)?(?:payment|completion)\s+of\s+)?(?:premiums?\s+for\s+)?"
+    r"(?:at\s+least\s+|a\s+minimum\s+of\s+)?(?:(?:the\s+)?first\s+)?"
     r"(\d|one|two|three|four|five)"
-    r"\s*(?:\(\d\)\s*)?(?:full\s+|complete\s+|consecutive\s+)*(?:policy\s+)?years?")
+    r"\s*(?:\(\d\)\s*)?(?:full\s+|complete\s+|consecutive\s+|policy\s+|premium\s+)*years?")
 REVIVAL = re.compile(r"(?is)reviv\w*.{0,200}?within\s+(?:a\s+period\s+of\s+)?(\d|one|two|three|four|five)\s*"
                      r"(?:\(\d\)\s*)?(?:consecutive\s+)?years")
 LOAN = re.compile(r"(?i)\bpolicy\s+loans?\b|\bloan\s+(?:is\s+)?(?:available|allowed|can be availed)")
@@ -65,18 +75,23 @@ def build_life_spec(doc: Document) -> LifeSpec:
            if uin_m else None)
     name, _how, _p, _q = product_name_of(doc, doc.path.stem)
 
-    cls = _hit(doc, CLASS_LINE, head=30000)
+    head = doc.full[:30000]
+    cls = next((m for m in CLASS_LINE.finditer(head) if LINKED_WORD.search(m.group(0))), None)
     if cls:
-        m, page, quote = cls
-        individual = _src(doc, m.group(1).lower() == "individual", page, quote, "classification")
-        linked = _src(doc, not m.group(2).lower().startswith("non"), page, quote, "classification")
-        par = PARTICIPATING.search(m.group(0))
+        phrase = cls.group(0)
+        page, quote = doc.page_of(cls.start()), _clean(phrase, limit=300)
+        who = re.search(r"(?i)\b(individual|group)\b", phrase)
+        individual = (_src(doc, who.group(1).lower() == "individual", page, quote, "classification")
+                      if who else absent("classification phrase does not say individual or group"))
+        lw = LINKED_WORD.search(phrase).group(0).lower()
+        linked = _src(doc, not lw.startswith("non"), page, quote, "classification")
+        par = PARTICIPATING.search(phrase)
         participating = (_src(doc, not re.match(r"(?i)non|without", par.group(1)), page, quote, "classification")
-                         if par else absent("classification line does not say"))
-        kind = next((k for k, rx in KIND_WORDS if re.search(rx, m.group(0), re.I)), "other")
+                         if par else absent("classification phrase does not say"))
+        kind = next((k for k, rx in KIND_WORDS if re.search(rx, phrase, re.I)), "other")
         plan_kind = _src(doc, kind, page, quote, "classification")
     else:
-        individual = linked = participating = plan_kind = absent("no IRDAI classification line found")
+        individual = linked = participating = plan_kind = absent("no IRDAI classification phrase found")
     if uin and linked.is_missing:
         letter = uin[3]
         if letter in "LN":

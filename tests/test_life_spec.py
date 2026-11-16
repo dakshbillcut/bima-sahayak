@@ -52,3 +52,33 @@ def test_a_rider_uin_marks_a_rider_and_missing_fields_say_why():
     s = build_life_spec(_doc("Group Accidental Death Benefit Rider UIN: 116B005V04 some text"))
     assert s.is_rider and s.uin == "116B005V04"
     assert s.free_look_days.is_missing and "not stated" in s.free_look_days.extractor
+
+
+import pytest  # noqa: E402
+
+PHRASINGS = [
+    # (text as printed in a held document, individual, linked, participating, kind)
+    ("Type of Insurance Policy A Non-Linked Non-Participating Individual Savings Life Insurance Plan",
+     True, False, False, "savings"),
+    ("Pension4life Plan An Individual Non Linked Non Par General Annuity Plan UIN- 136N071V08",
+     True, False, False, "annuity"),
+    ("UIN-142N046V03 Non Linked Non Participating Group Term Insurance Plan Registered Office",
+     False, False, False, "term"),
+    ("ICICI Pru Signature A Non Participating Linked Individual Savings Life Insurance Plan PART-B",
+     True, True, False, "savings"),
+    ("Type of Insurance Policy A Participating Non-Linked Life Individual Savings Product Policy",
+     True, False, True, "savings"),
+]
+
+
+@pytest.mark.parametrize("text,individual,linked,par,kind", PHRASINGS)
+def test_classification_phrases_in_any_order(text, individual, linked, par, kind):
+    s = build_life_spec(_doc(text))
+    assert (s.individual.value, s.linked.value, s.participating.value, s.plan_kind.value) == (
+        individual, linked, par, kind)
+
+
+def test_surrender_after_premiums_for_two_full_years():
+    s = build_life_spec(_doc("Surrender Value: The Policy will acquire a Surrender Value after payment "
+                             "of premiums for at least two full consecutive years."))
+    assert s.surrender_after_years.value == 2

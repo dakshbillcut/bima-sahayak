@@ -136,7 +136,8 @@ class PoliteCrawler:
         later: deque[str] = deque()
         seen_pages, seen_pdfs = set(), set()
         blocked_run = 0
-        while (queue or later) and res.pages < max_pages and res.pdfs_downloaded < max_pdfs:
+        while (queue or later) and res.pages < max_pages and res.pdfs_downloaded < max_pdfs \
+                and res.status == "ok":
             url = urldefrag((queue or later).popleft())[0]
             if url in seen_pages or urlparse(url).netloc != host or SKIP_PAGE.search(url):
                 continue
@@ -176,6 +177,14 @@ class PoliteCrawler:
                         self._row(insurer, link, "pdf", "skipped", 0, "", "disallowed", "")
                         continue
                     pr = self._get(insurer, link, "pdf", "allowed")
+                    if pr is not None and pr.status_code in BLOCK:
+                        blocked_run += 1
+                        if blocked_run >= 3:
+                            res.status = "blocked_firewall"
+                            res.note = f"documents answered {pr.status_code} three times in a row; stopped"
+                            break
+                        continue
+                    blocked_run = 0
                     if pr is None or pr.status_code != 200 or not pr.content.startswith(b"%PDF"):
                         continue
                     sha = hashlib.sha256(pr.content).hexdigest()
