@@ -287,6 +287,13 @@ def summarise(letters: str) -> None:
         inputs.append(path)
         rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
         rows = [r for r in rows if isinstance(r.get("lines"), list)]
+        # One reading per (case, quality): two runs once appended to the same
+        # file (16 Nov); their readings were identical, the first is kept.
+        firsts: dict[tuple[str, str], dict] = {}
+        for r in rows:
+            firsts.setdefault((r["case"], r["quality"]), r)
+        out.setdefault("duplicate_readings_dropped", {})[arm] = len(rows) - len(firsts)
+        rows = list(firsts.values())
         for r in rows:
             case = cases[r["case"]]
             claim = ClaimInput.model_validate(case["claim"])
