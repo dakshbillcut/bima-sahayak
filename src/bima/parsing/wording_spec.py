@@ -80,7 +80,7 @@ MOTOR_TERMS = re.compile(
     r"(?i)insured\s+declared\s+value|\bIDV\b|own\s+damage|private\s+car|two[\s-]*wheeler"
 )
 PA_TERMS = re.compile(r"(?i)accidental\s+death|permanent\s+total\s+disab")
-TRAVEL_TERMS = re.compile(r"(?i)travel|trip|overseas|passport|baggage")
+TRAVEL_TERMS = re.compile(r"(?i)\btravel|\btrip\b|overseas|passport|baggage")
 #: Fixed-benefit products pay a set amount on an event, not the bill, so the
 #: claims engine does not apply to them.
 BENEFIT_TERMS = re.compile(

@@ -153,11 +153,13 @@ Judgements are the Track B agent's, against the source text, not a person's.
 
 ## Not done here, and why
 
-* **`TRAVEL_TERMS` is broken** (silent bug 29 in `docs/EXPLAINED.md`). Line 83 of `wording_spec.py` holds literal
-  backspace characters where `\b` was meant, so "travel" and "trip" never
-  match (found 16 Nov). Fixing it reclassifies 5 documents: 3 parsed specs
-  become "travel" (Student Explore Health Unlimited CIS and wording, Group
-  Domestic Travel; all three are already on V1's "not in-patient" list), one
-  personal-accident and one unclear document become "travel". Parsed would
-  fall from 133 to 130. Left as is until Track A says whether A2's library
-  may lose those three.
+* **`TRAVEL_TERMS` fixed (16 Nov, after Track A's `NEEDS-B`).** Line 83 of
+  `wording_spec.py` held literal backspace characters where a word boundary
+  was meant, so "travel" and "trip" never matched (silent bug 29). Fixed;
+  `tests/test_no_control_bytes.py` now fails on any control byte in `src/`,
+  `scripts/` or `tests/`. Parsed specs fall from 133 to **130**: Student
+  Explore Health Unlimited (CIS and wording) and Group Domestic Travel are
+  classed as travel, as V1 had already listed them as not in-patient. One of
+  them (Student Explore, UIN CHITIOP24111V012324) is in R6's pre-drawn set of
+  25; it stays there and is reported as "not parsed: travel", because
+  dropping a pre-drawn item would bias R6.
