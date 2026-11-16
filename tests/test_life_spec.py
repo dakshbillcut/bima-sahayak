@@ -91,3 +91,33 @@ def test_classification_does_not_backtrack_on_long_runs_of_class_words():
     t = time.perf_counter()
     build_life_spec(_doc(text[:30000]))
     assert time.perf_counter() - t < 5
+
+
+# Field sample of 16 Nov 2026 (results/life_field_sample.json): four defects,
+# each with the text that showed it.
+def test_section_45_is_not_a_revival_period():
+    s = build_life_spec(_doc(
+        "the date of Revival of the Policy or the Date of Commencement of Rider; whichever is later. "
+        "2. On the ground of fraud, a Policy of life insurance may be called in question within three (3) "
+        "years from the date of issuance. ... A lapsed policy may be revived within five consecutive years "
+        "from the date of first unpaid premium."))
+    assert s.revival_years.value == 5
+
+
+def test_free_look_figure_in_brackets_is_read():
+    s = build_life_spec(_doc(
+        "Free Look Period: You must exercise the option to cancel the Policy within fifteen (15) days "
+        "(30 days in case Policy is issued through distance marketing mode) of receipt."))
+    assert s.free_look_days.value == 15
+
+
+def test_policy_loan_not_applicable():
+    s = build_life_spec(_doc("12 Revival: Not Applicable 13 Policy Loan Not Applicable Part D (Clause 4.2)"))
+    assert s.policy_loan.value is False
+
+
+def test_grace_period_for_other_modes_when_monthly_comes_first():
+    s = build_life_spec(_doc(
+        "7. Premium discontinuance A grace period of 15 days from the premium due date applies for monthly "
+        "frequency of premium payment, and 30 days applies for other frequencies."))
+    assert s.grace_period_days.value == 30

@@ -1,0 +1,64 @@
+{
+  "pdfs": 2525,
+  "parsed": 2127,
+  "skipped": {
+    "duplicate": 326,
+    "no_text": 70,
+    "FileDataError": 2
+  },
+  "with_uin": 1839,
+  "uin_in_census": 1780,
+  "riders": 156,
+  "fill_rate": {
+    "individual": 0.351,
+    "linked": 0.856,
+    "participating": 0.482,
+    "plan_kind": 0.602,
+    "free_look_days": 0.808,
+    "grace_period_days": 0.608,
+    "surrender_after_years": 0.095,
+    "revival_years": 0.273,
+    "policy_loan": 0.636
+  },
+  "plan_kind": {
+    "annuity": 85,
+    "savings": 471,
+    "other": 472,
+    "health": 29,
+    "pension": 31,
+    "term": 193
+  },
+  "linked_documents": 617,
+  "linked_charge_fill_rate": {
+    "fund_management_pct_pa": 0.405,
+    "premium_allocation": 0.603,
+    "policy_administration": 0.585,
+    "mortality": 0.643,
+    "discontinuance": 0.569
+  },
+  "specs_file": "data/processed/life_specs.jsonl (data checkout)",
+  "_provenance": {
+    "script": "scripts\\parse_life_specs.py",
+    "argv": [],
+    "git": {
+      "commit": "e7a42ed651ed",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-16T01:47:01+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

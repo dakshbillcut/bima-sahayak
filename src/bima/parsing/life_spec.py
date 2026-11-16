@@ -35,7 +35,9 @@ PARTICIPATING = re.compile(
     r"(?i)\b(non[\s-]*par(?:ticipating)?|participating|par|with[\s-]*profits?|without[\s-]*profits?)\b")
 KIND_WORDS = [("annuity", r"\bannuity\b"), ("pension", r"\bpension\b"), ("health", r"\bhealth\b"),
               ("term", r"pure\s+risk|\bterm\b|protection"), ("savings", r"\bsavings?\b|endowment|money[\s-]*back")]
-FREE_LOOK = re.compile(r"(?is)free[\s-]*look.{0,300}?(\d{1,2})\s*days")
+#: "within fifteen (15) days (30 days if bought through distance marketing)":
+#: the bracketed figure counts (it was skipped before 16 Nov, so 30 was read).
+FREE_LOOK = re.compile(r"(?is)free[\s-]*look.{0,300}?\(?(\d{1,2})\)?\s*days")
 GRACE = re.compile(r"(?is)grace\s+period.{0,250}?(\d{1,2})\s*days")
 SURRENDER = re.compile(
     r"(?is)surrender\s+value.{0,200}?(?:acquire|payable|available|eligible|surrender).{0,250}?"
@@ -46,7 +48,14 @@ SURRENDER = re.compile(
 REVIVAL = re.compile(r"(?is)reviv\w*.{0,200}?within\s+(?:a\s+period\s+of\s+)?(\d|one|two|three|four|five)\s*"
                      r"(?:\(\d\)\s*)?(?:consecutive\s+)?years")
 LOAN = re.compile(r"(?i)\bpolicy\s+loans?\b|\bloan\s+(?:is\s+)?(?:available|allowed|can be availed)")
-NO_LOAN = re.compile(r"(?i)\b(?:no\s+(?:policy\s+)?loans?|loans?\s+(?:is|are)\s+not\s+(?:available|allowed))")
+NO_LOAN = re.compile(r"(?i)\b(?:no\s+(?:policy\s+)?loans?|loans?\s+(?:is|are)\s+not\s+(?:available|allowed)|"
+                     r"policy\s+loans?\W{0,3}(?:not\s+(?:applicable|available|allowed)|nil\b|n\.?\s?a\.?(?!\w)))")
+#: Section 45 of the Insurance Act ("called in question ... within three years
+#: from ... the date of revival") names revival but is not a revival period.
+SECTION_45 = re.compile(r"(?i)called\s+in\s+question|fraud|section\s+45")
+#: A grace period stated for monthly payers only, with another for other modes.
+MONTHLY_ONLY = re.compile(r"(?i)^(?:(?!annual|yearly|quarterly|half|other).){0,45}monthly")
+DAYS = re.compile(r"\(?(\d{1,2})\)?\s*days")
 FMC = re.compile(r"(?is)fund\s+management\s+charges?.{0,300}?(\d(?:\.\d{1,2})?)\s*%\s*(?:p\.?\s*a\.?|per\s+annum)")
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 
@@ -55,12 +64,28 @@ def _num(s: str) -> int:
     return WORDS.get(s.lower()) or int(s)
 
 
-def _hit(doc: Document, rx: re.Pattern[str], head: int | None = None):
+def _hit(doc: Document, rx: re.Pattern[str], head: int | None = None, skip=None):
+    """First match of ``rx`` (whose span ``skip`` does not match), its page and quote."""
     text = doc.full if head is None else doc.full[:head]
-    m = rx.search(text)
-    if not m:
-        return None
-    return m, doc.page_of(m.start()), _clean(text[max(0, m.start()): m.end()], limit=300)
+    for m in rx.finditer(text):
+        if skip is not None and skip.search(m.group(0)):
+            continue
+        return m, doc.page_of(m.start()), _clean(text[max(0, m.start()): m.end()], limit=300)
+    return None
+
+
+def _grace(doc: Document):
+    """The grace period, skipping a figure stated for monthly payers only when
+    the clause also gives one for the other modes (15 days monthly, 30 others)."""
+    full = doc.full
+    for m in GRACE.finditer(full):
+        window = full[m.start(1) - 1: m.start(1) + 300]
+        for d in DAYS.finditer(window):
+            if MONTHLY_ONLY.search(window[d.end(): d.end() + 70]) and DAYS.search(window[d.end():]):
+                continue
+            end = m.start(1) - 1 + d.end()
+            return int(d.group(1)), doc.page_of(m.start()), _clean(full[m.start(): end + 60], limit=300)
+    return None
 
 
 def _src(doc: Document, value, page: int, quote: str, clause: str):
@@ -108,8 +133,15 @@ def build_life_spec(doc: Document) -> LifeSpec:
         v = int(h[0].group(1))
         return _src(doc, v, h[1], h[2], clause) if lo <= v <= hi else absent(f"value {v} outside {lo}-{hi}")
 
-    def years(rx, clause, hi):
-        h = _hit(doc, rx)
+    def grace():
+        g = _grace(doc)
+        if not g:
+            return absent("not stated in document")
+        v, page, quote = g
+        return _src(doc, v, page, quote, "grace_period") if 15 <= v <= 31 else absent(f"value {v} outside 15-31")
+
+    def years(rx, clause, hi, skip=None):
+        h = _hit(doc, rx, skip=skip)
         if not h:
             return absent("not stated in document")
         v = _num(h[0].group(1))
@@ -145,7 +177,7 @@ def build_life_spec(doc: Document) -> LifeSpec:
         individual=individual, linked=linked, participating=participating, plan_kind=plan_kind,
         is_rider=is_rider,
         free_look_days=days(FREE_LOOK, "free_look", 10, 30),
-        grace_period_days=days(GRACE, "grace_period", 15, 31),
+        grace_period_days=grace(),
         surrender_after_years=years(SURRENDER, "surrender", 5),
-        revival_years=years(REVIVAL, "revival", 5),
+        revival_years=years(REVIVAL, "revival", 5, skip=SECTION_45),
         policy_loan=policy_loan, charges=charges)
