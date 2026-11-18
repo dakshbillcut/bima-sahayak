@@ -209,6 +209,94 @@ by line, which insurer deductions hold, and gets the claim form and checklist.
 the fact sheet's disputed items, and link the appeal screen from "My claim"
 where `offer_appeal` is true.
 
+### A1 — advisor chatbot, policy explainer, voice — **IN PROGRESS** (`slice/A1-advisor`)
+
+**User-visible outcome.** One assistant, in English or Hindi, typed or spoken,
+that (a) builds a household's needs profile and shows a fit report of eligible
+policies ordered by a criterion the user picks, and (b) answers questions about
+a policy with the clause cited, or says the policy does not say.
+
+**Shape.** The deterministic path is the backbone and works offline: a
+profile form and a keyword router call the tools and fill templates. A model
+(Anthropic Messages API, tool use, charged to `A1_advisor`) is an optional
+layer that picks tools and phrases what they return. Every reply passes a fact
+lock built from the facts the tools returned *in that turn*. A failure is
+regenerated once, and then the template answer is used.
+
+**Order (walking skeleton first; one commit or more per step):**
+
+1. **Explainer skeleton, offline.** `bima.assistant.tools`: `get_field`,
+   `get_clause`, `search_clauses` (BM25 over one policy's clauses), `define`
+   (IRDAI standard definitions, from the source with URL and date) and
+   `run_scenario` (the engine). `bima.assistant.lock` reuses
+   `appeal.factlock.extract`, with an allow-list from tool results.
+   Keyword router plus templates. `POST /api/assistant/ask`, an "Ask" screen,
+   a fixture, the contract and a demo step.
+2. **Advisor tools.** A `NeedsProfile` where every slot carries its source
+   (you told us / not provided). `bima.household.basket` holds the household's
+   likely claims by member age and sex (older members: cataract day care and a
+   cardiac event; a couple planning a child: maternity; everyone: a standard
+   surgery and an ICU stay). They are priced from CGHS by city, with source,
+   page and year. NSS 75 admission rates weight them.
+   `filter_eligible`, `simulate` (engine over the basket at the user's sum
+   insured), `premium` (`advisor_data.premium_rows` or the user's own figure),
+   `term_flags` (A3) and `porting` (W4). Fit report ordered by the user's
+   criterion (lowest expected out-of-pocket; lowest premium meeting a minimum
+   cover), with three terms to watch and the trade-off against the next option.
+   The advisor statement (Part 1 rule 3) is on screen. `POST /api/advisor/fit`
+   and a profile screen.
+3. **Conversation.** Slot filling from free text (deterministic parser
+   offline; the model online), with the profile shown and editable. Model
+   tool-use loop, lock on every reply, regenerate once, then the template.
+   Responses are cached to disk by (model, prompt hash, parameters), so tests
+   never call a live API. `POST /api/assistant/turn`.
+4. **Voice.** Speech-to-text: `saaras:v4`, 30 s per REST call. Text-to-speech:
+   `bulbul`. Both verified on 18 Nov 2026 against docs.sarvam.ai, and recorded at
+   the top of `voice.py`. The current file sends `saarika:v2`, which is no longer
+   listed. Keys stay on the server, and the text box remains the fallback.
+5. **Evaluations** (`reports/A1_*.md`): 100 profiles against an independent
+   shortlist script; 50 scripted dialogues (25 English, 25 Hindi/Hinglish)
+   for slot accuracy; the 350 explainer questions × 3 samples (answer and
+   citation accuracy, abstention precision and recall, consistency); the
+   fact-lock violation rate before the lock, per fault type; and the voice
+   clips (the owner records 30). Two orchestrator models, one cheap and one
+   strong. A pilot projects the cost before the full run, as in A5. Ship the
+   cheapest model that passes.
+
+**Acceptance criteria.**
+- Offline (no key, no network), every A1 screen answers from tools and
+  templates without a crash. No number reaches the user unless a tool produced
+  it in that turn (the lock, tested with planted fabrications).
+- Each explainer answer cites document, section and page, or says "the policy
+  does not say".
+- The fit report never lists a policy as eligible on a fact that was not
+  checked. An unchecked eligibility condition (entry age; see the `NEEDS-B`
+  below) is shown as "not checked: confirm on the insurer's page".
+- Metamorphic: raising the sum insured never raises expected out-of-pocket;
+  changing the criterion only reorders the eligible set and never changes it;
+  adding a member never lowers the basket's cost; and a policy's
+  numbers never depend on which other policies are in the list.
+- Shortlist exact match against the independent script on all 100 profiles,
+  or every mismatch explained.
+
+**Files I expect to touch.** New: `src/bima/assistant/**`,
+`src/bima/household/**`, `src/bima/api/assistant.py`,
+`src/bima/api/advisor.py`, `web/src/features/assistant/`,
+`web/src/features/advisor/`, `scripts/eval_a1_*.py`, `tests/test_assistant_*.py`,
+`tests/test_household_*.py`, `tests/test_advisor_*.py`, `reports/A1_*.md`.
+Shared, add-only: `src/bima/api/router.py`, `src/bima/api/voice.py`,
+`web/src/App.tsx`, `scripts/make_fixtures.py`, `web/API_CONTRACT.md`,
+`tests/test_api_contract.py`, `DEMO_SCRIPT.md`.
+
+**Measured on what.** The 130 parsed health specs (the evaluation's specs are
+kept out of any prompt tuning). Synthetic profiles and dialogues are marked
+synthetic in every result.
+
+**Budget.** `A1_advisor`, $40. No paid call before a pilot projection is
+written here.
+
+**Time box.** 8 days of work (V3's 4, plus 4 for the advisor). Stop at 12.
+
 ### NEEDS-B (November)
 
 - `NEEDS-B:` **Budget caps for the November plan (section 1.4).**
@@ -273,6 +361,15 @@ where `offer_appeal` is true.
   `results/spend.jsonl`. Track A will pass the original checkout's ledger
   path explicitly on every paid call; say if you would rather add an
   environment variable for it.
+
+- `NEEDS-B:` **(A1) Eligibility facts are not parsed.** `PolicySpec` has no
+  entry ages (minimum and maximum, adult and child), no sum-insured options and
+  no maternity, OPD or restoration-condition fields beyond
+  `restoration_available`. `data/census/products.csv` has none either. A1's
+  fit report shows these as "not checked" until they exist. Asked for:
+  `entry_age_min`, `entry_age_max` (adult and child where stated),
+  `sum_insured_options` (a list) and `maternity_covered`, each `Sourced` with
+  page and quote, read from the wordings. Not blocking.
 
 ### Replies to Track B's `NEEDS-A` of 16 Nov (second)
 
