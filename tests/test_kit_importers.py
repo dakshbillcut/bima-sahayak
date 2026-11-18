@@ -146,3 +146,27 @@ def test_term_review_kappa_and_open_disagreements(tmp_path):
     assert (tmp_path / "out" / "gold.json").exists()
     assert not (ROOT / "data" / "benchmarks" / "b6" / "gold.json").exists() or \
         FAKE_MARK not in (ROOT / "data" / "benchmarks" / "b6" / "gold.json").read_text("utf-8")
+
+
+def test_r6_review_audit_rate_and_owner_answers_override(tmp_path):
+    comp = json.loads((ROOT / "results" / "r6_compare.json").read_text(encoding="utf-8"))
+    items = [c for c in comp["cells"] if c.get("review")]
+    audit = [c for c in items if c["review"] == "audit"]
+    rows = []
+    for c in items:
+        if c["review"] == "audit":
+            wrong = c["id"] in {audit[0]["id"], audit[1]["id"]}
+            rows.append([c["id"], c["policy"], c["field"], "not_stated" if wrong else "both",
+                         "" if wrong else c["a"]["raw"], FAKE_MARK])
+        else:
+            rows.append([c["id"], c["policy"], c["field"], "not_stated", "", FAKE_MARK])
+    f = _write(tmp_path / "r6_review_fake.csv", ["item_id", "policy", "field", "answer", "value", "note"], rows)
+    assert _run("import_r6_review.py", f, out=None).returncode != 0      # fakes never reach results/
+    r = _run("import_r6_review.py", f, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "r6_review.json").read_text(encoding="utf-8"))
+    assert res["fake_input"] is True and "R6" in res["replaces"]
+    assert res["audit"]["judged"] == len(audit) and res["audit"]["not_confirmed"] == 2
+    assert res["coverage"]["answered"] == len(items)
+    # every reviewed disagreement is now "not stated"; nothing is left undecided
+    assert res["silver_after_review"].get("undecided", 0) == 0

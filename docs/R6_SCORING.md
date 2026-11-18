@@ -172,4 +172,28 @@ silver after review. Wilson per field; policy-cluster bootstrap overall.
 
 ## Amendments
 
-None yet.
+Both were made after the first run (18 Nov), from reading why quotes failed,
+before any parser score was looked at beyond the one summary line the first
+run printed. The first run's numbers are not kept; they rested on the defect
+in amendment 2.
+
+1. **A placeholder quote is an empty quote.** Annotator B wrote the quote
+   `"unknown"` (page null or −1) where it had nothing to quote, 47 times,
+   while still giving a value (16 cataract "none", 8 co-pay 0, 7 co-pay
+   condition "none", 6 proportionate deduction `false`, and others). Quotes
+   `""`, `"unknown"`, `"n/a"`, `"na"`, `"none"`, `"-"`, `"null"`,
+   `"not stated"` are now empty, so view N treats B's unquoted 0 / "none" on
+   the three fields exactly as it treats A's. Values on other fields with such
+   a quote stay unanchored.
+2. **A value given but not anchored is not "not stated".** As written, a cell
+   where both annotators gave a value and neither quote anchored scored as
+   agree-unknown, became silver "not stated" and never reached the owner
+   (for example p13 room rent, where both said Rs 2,000 per day from a table;
+   p18 cataract Rs 40,000 per eye). Such a cell is now **unanchored**: it
+   counts as not agreed, is undecided in the silver set, and goes on the
+   review page. In the single-annotator references, a value that did not
+   anchor is undecided rather than "not stated". Why quotes failed: annotator
+   A, 10 quotes, all from tables, whose cells `pdftotext` on this machine
+   orders differently from the text A used; annotator B, 29 real quotes, 15
+   of them exactly one page after the stated page and 14 not found on any
+   page, plus 5 whose number is not in the quote.

@@ -28,6 +28,8 @@ REPLACES = {
     "relevance_short": "B1 nDCG@10 on the short kit (stratified 20 queries); full kit optional",
     "handcalc": "B3's ground truth is the engine's own reading (LIMITATIONS 8)",
     "term_review": "N-B6-4 (classifier scored on silver labels only); the 0.80-precision threshold",
+    "r6": "V1 field precision 46/50 (agent-judged sample); adds parser precision and recall per field "
+          "against the human-audited silver set (R6)",
 }
 
 
