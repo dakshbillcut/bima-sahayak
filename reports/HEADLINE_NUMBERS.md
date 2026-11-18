@@ -325,11 +325,26 @@ decided after seeing results.
 | N-B8-1 | B2 time split: allowed rate 63% (fit) → 15% (test years); raw models at or below majority | `results/b8_b2_time_split.json` |
 | N-GPU | GPU hours measured: 15.49 (9.30 before November + 6.19 B2 v3) + B6 classifiers **3.00** (10 runs, 180 min) + R3 ≈ 0.65 = **≈ 19.1 h**, plus the B8 replication | `results/b6_models_silver_dev.json`; `docs/REPRODUCIBILITY.md` |
 
+### R6 silver PolicySpecs and the spec product-line check (18 Nov)
+
+`results/r6_compare.json`, `BIMA_DATA_ROOT=<data checkout> python scripts/run_r6_compare.py` (no API; rule
+`docs/R6_SCORING.md`). Intervals: policy-cluster bootstrap, 10,000 resamples. **Provisional until the owner's
+review (C1)**; the final rows come from `python scripts/import_r6_review.py tools/r6/r6_review_<name>.csv`.
+
+| ID | Number | n / interval | File |
+|---|---|---|---|
+| N-R6-1 | Annotators: A Claude (owner's Cowork session) filled 240/375, anchored 203; B Gemini 2.5 Flash ($0.38) filled 276/375, anchored 195 | 25 policies | `tools/r6/annotator_{a,b}.json` |
+| N-R6-2 | Agreement before review, **hosp21** (without the 4 non-hospitalisation policies): cell agreement **0.648 [0.568, 0.714]** strict (U) / **0.708 [0.638, 0.768]** with unquoted "none" accepted (N); value agreement 0.573 [0.480, 0.652] / 0.646 [0.563, 0.718] | 315 cells, 21 policies | `results/r6_compare.json` → `agreement` |
+| N-R6-3 | Same, all 25: cell 0.624 [0.555, 0.683] / 0.685 [0.624, 0.741]; hosp19: 0.646 [0.561, 0.719] / 0.712 [0.635, 0.779] | 375 / 285 cells | same |
+| N-R6-4 | Parser v. pre-review silver, hosp21: precision **0.788 [0.726, 0.845]** (U, n 99) / **0.822 [0.769, 0.874]** (N, n 118); recall **0.524 [0.430, 0.614]** (n 149) / **0.577 [0.491, 0.665]** (n 168). Per family (N): v. Claude P 0.744, R 0.552; v. Gemini P 0.782, R 0.562 | hosp21 | same → `parser` |
+| N-R6-5 | C1 review page: 161 items (141 undecided cells, 30 of them optional; 20 agreed cells for the audit) | — | `tools/r6/review.html` |
+| N-SPEC-1 | Of 130 parsed specs, **110** are standalone hospitalisation products; 8 not hospitalisation (4 PA, 3 out-patient, 1 drone), 8 add-ons, 3 narrow in-patient (2 surrogacy, PM-JAY), 1 home-and-health package. Agent-judged. **Pending the owner:** V1-1 ("133 parsed, 123 in-patient indemnity") is not restated | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
+
 ### Superseded or withdrawn (November)
 
 | Old | New | Reason |
 |---|---|---|
-| V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); human recheck kit `tools/b8_detectors` |
+| V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); the human re-check (C6) was dropped by the owner on 18 Nov, so they stay withdrawn; D1 and D2 are builder-checked only |
 | GPU hours 4.78 | 15.49 + | omitted A3 v2 and R2; now includes B2 v3 |
 | K4 67.8% outcome-known | 69.7% | pre-dedup figure |
 | "health has no duplicates" / "167 health duplicates" | 384 | by text, not id |

@@ -106,7 +106,9 @@ names the file where the evidence is.
    grounds, A3 entailment labels, B1 relevance, V1 detector precision and
    W5's filter check all come from rules or from Claude agents. The human
    kits now exist (`tools/b8_*`, `tools/term_review`, `tools/handcalc`,
-   `tools/r6`) but have not been filled in.
+   `tools/r6`) but have not been filled in. On 18 Nov the owner kept five
+   checks (C1 R6 review, C2, C3 hand calculation, C4 term labels, C7 letter
+   review) and dropped three (items 21 to 23).
 2. **Grounds are mentions, not reasons.** A denial ground is any regex match
    in the award, including the complainant's and insurer's submissions
    (`src/bima/parsing/award_parser.py`).
@@ -189,3 +191,48 @@ names the file where the evidence is.
 20. **Spend outside the ledger:** Track A's 22 Oct model ladder (about $30) was
     computed from tokens, not billed figures. No spend has been reconciled
     with a provider console.
+
+### Human checks dropped, and R6 (owner's decision, 18 Nov)
+
+The owner and Amey do C1, C2, C3, C4 and C7. C5, C6 and C8 were dropped; their
+kits stay in the repository as future work.
+
+21. **A3 label noise is unmeasured (C5 dropped).** The A3 entailment labels
+    are made by a script from the award's outcome (ENTAILED from "dismissed",
+    CONTRADICTED from "allowed", NOT_MENTIONED from grounds not pleaded;
+    `src/bima/eval/entailment.py`), and no person has checked a sample. Every
+    A3 accuracy and F1 is agreement with those labels, so label errors cap and
+    blur every comparison between models on A3. The kit that would measure the
+    error rate (200 test examples, two people) is `tools/b8_a3_labels`.
+22. **Detector precision for D3 and D4 stays withdrawn; D1 and D2 are
+    builder-checked only (C6 dropped).** D1 49/50 and D2 50/50 were judged by a
+    rule written by the people who built the detectors (D2's check is close to
+    tautological); D3 and D4's 50/50 were withdrawn as circular. No detector's
+    precision has been judged by a person (`reports/HEADLINE_NUMBERS.md` V1-6;
+    kit `tools/b8_detectors`).
+23. **B1 relevance is a proxy only (C8 dropped).** Retrieval is scored by
+    Jaccard overlap of regex-read denial grounds (≥ 0.5), under which 41.2% of
+    the corpus counts as relevant to a query; no person has judged whether a
+    retrieved award would help the case. B1's nDCG@10 and Recall@50 measure
+    agreement with that proxy, not usefulness (kits `tools/b8_relevance`,
+    `tools/b8_relevance_short`).
+24. **R6 is silver, not gold.** The reference values for 15 PolicySpec fields
+    on 25 wordings come from two LLM annotators (Claude in the owner's Cowork
+    session; Gemini 2.5 Flash) plus one person's review of the cells where
+    they differ and 20 cells where they agree. Cells both annotators agree on
+    are accepted without review except for that sample of 20, whose error rate
+    is the only check on them; a value both annotators missed in the same way
+    is invisible. Before review the two agree on 0.65 to 0.71 of cells
+    (hosp21, view U to view N; `results/r6_compare.json`), and quote anchoring
+    fails for 10 of A's and 34 of B's real quotes (tables, and B's page
+    numbers one page off). The parser is regex-based (no LLM), so there is no
+    model-family overlap with either annotator. Rule: `docs/R6_SCORING.md`.
+25. **Not every parsed "health" spec is a hospitalisation product.** Of the
+    130 specs, 8 are not hospitalisation cover at all (4 personal accident,
+    3 out-patient only, 1 drone policy), 8 are add-ons to a base policy, 3
+    are narrow in-patient covers (2 surrogacy, 1 PM-JAY scheme) and 1 is a
+    home-and-health package; 110 are standalone hospitalisation products
+    (`results/spec_product_lines.json`, agent-judged on 18 Nov). V1's line
+    classifier counts keywords and let them through. Coverage scores and any
+    "133 / 123 policies" figure include products a hospitalisation claim
+    basket does not apply to, until the owner decides how to restate them.

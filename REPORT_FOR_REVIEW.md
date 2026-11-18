@@ -1530,3 +1530,132 @@ These are not precision estimates. B8 item 2 replaces them with two human labell
 6. **Engine coverage:** synthetic claims exercise four rules in one fixed pattern. Every LLM "accuracy" so far is on that pattern, which is why B3's stratified, interacting-rule sets matter.
 7. **R2 has 8 effect intervals and no multiplicity correction.** Its primary metric is a count of intervals that exclude zero.
 8. **Dirty provenance:** several result files were written from dirty working trees (R2 dataset, W5, V1 precision, model ladder M1), so their exact code is not recoverable.
+
+### Report 6: 18 November 2026 (hand checks: R6, C1 page, dropped checks)
+
+From `AGENT_B_MSG_HANDCHECKS.md`. No API spend this session ($0).
+
+#### Answers to the four questions
+
+1. **C1 page:** `tools/r6/review.html` (single file, offline; open it in a
+   browser, enter a name, set the PDF folder if the links don't open, answer,
+   **Export CSV**, put the file in `tools/r6/`). 161 items: 141 cells the
+   annotators don't settle (one-sided, disagree, or a value whose quote failed
+   the page check, in either view) and 20 agreed cells drawn at seed 20261118
+   for the audit. The 30 items on the four non-hospitalisation policies come
+   last and are optional, so **131 are required (about 2 h 10 min at a minute
+   each)**. Each item shows both values, both quotes and pages, the page text
+   with the quote highlighted, and a PDF link; no parser output. Then:
+   `python scripts/import_r6_review.py tools/r6/r6_review_<name>.csv`.
+2. **R6 agreement before the owner's review** (policy-cluster bootstrap,
+   `results/r6_compare.json`). Headline set **hosp21** (without p02, p03, p04,
+   p08), 315 cells:
+
+   | | View U (empty quotes = unknown) | View N (unquoted 0 / "none" = none) |
+   |---|---|---|
+   | Cell agreement | **0.648 [0.568, 0.714]** | **0.708 [0.638, 0.768]** |
+   | Value agreement (cells where either gave a value) | 0.573 [0.480, 0.652] | 0.646 [0.563, 0.718] |
+   | All 25 (cell) | 0.624 [0.555, 0.683] | 0.685 [0.624, 0.741] |
+   | hosp19, also without p06 travel and p17 OPD (cell) | 0.646 [0.561, 0.719] | 0.712 [0.635, 0.779] |
+
+   Parser against the pre-review silver set, hosp21: precision 0.788
+   [0.726, 0.845] (U) / 0.822 [0.769, 0.874] (N); recall 0.524 [0.430,
+   0.614] / 0.577 [0.491, 0.665]. Against each family alone (N): Claude
+   P 0.744, R 0.552; Gemini P 0.782, R 0.562. Per field, with Wilson
+   intervals, in the file. These are provisional: disagreements are left out
+   until the review, and the final per-field precision and recall come from
+   the importer.
+3. **Specs that are not hospitalisation products: 20 of the 130** (the 133
+   less the 3 travel specs removed on 16 Nov). **8 are not hospitalisation
+   cover at all** (4 personal accident, 3 out-patient only, 1 drone policy),
+   8 are add-ons to a base policy, 3 are narrow in-patient covers (two
+   surrogacy, PM-JAY) and 1 is a home-and-health package whose in-patient
+   cover is an optional section. **110 are standalone hospitalisation
+   products.** Against the 133 at V1 step 1: 11 not hospitalisation with the
+   3 travel specs. That is more than a handful, so **I have not changed V1-1
+   ("133 parsed, 123 in-patient indemnity") or any coverage figure**; your
+   decision below. Agent-judged (UIN product codes, then each candidate's
+   title and cover clause read), `results/spec_product_lines.json`,
+   `python scripts/check_spec_product_lines.py`.
+4. **The three limitation entries** (`docs/LIMITATIONS.md`, Track B 21 to 23;
+   short forms in `docs/PAPER_FACTS.md` §18 items 12 to 14):
+
+   > **21. A3 label noise is unmeasured (C5 dropped).** The A3 entailment labels
+   > are made by a script from the award's outcome (ENTAILED from "dismissed",
+   > CONTRADICTED from "allowed", NOT_MENTIONED from grounds not pleaded;
+   > `src/bima/eval/entailment.py`), and no person has checked a sample. Every
+   > A3 accuracy and F1 is agreement with those labels, so label errors cap and
+   > blur every comparison between models on A3. The kit that would measure the
+   > error rate (200 test examples, two people) is `tools/b8_a3_labels`.
+   >
+   > **22. Detector precision for D3 and D4 stays withdrawn; D1 and D2 are
+   > builder-checked only (C6 dropped).** D1 49/50 and D2 50/50 were judged by a
+   > rule written by the people who built the detectors (D2's check is close to
+   > tautological); D3 and D4's 50/50 were withdrawn as circular. No detector's
+   > precision has been judged by a person (`reports/HEADLINE_NUMBERS.md` V1-6;
+   > kit `tools/b8_detectors`).
+   >
+   > **23. B1 relevance is a proxy only (C8 dropped).** Retrieval is scored by
+   > Jaccard overlap of regex-read denial grounds (≥ 0.5), under which 41.2% of
+   > the corpus counts as relevant to a query; no person has judged whether a
+   > retrieved award would help the case. B1's nDCG@10 and Recall@50 measure
+   > agreement with that proxy, not usefulness (kits `tools/b8_relevance`,
+   > `tools/b8_relevance_short`).
+
+#### What was done
+
+1. **Annotator A committed** unchanged from Track A's checkout (`e8bb5e3`,
+   sha256 `1a9548…951e`) with its notes, before anything compared it.
+2. **Scoring rule written and committed before the first run**
+   (`docs/R6_SCORING.md`, `1431969`). The owner's point 2: a percentage of
+   the deductible is its own basis (`pct_ded`) and never matches a percentage
+   of the sum insured; a room category ("single private room", "shared")
+   reduces to one of five categories and never matches a rupee or percentage
+   cap (which one is operative is for the review); "Covered up to Sum
+   Insured" is no limit; "Rs 3,000 or Shared Room" matches only the same
+   pair. Anchoring v2 accepts a quote found in either PyMuPDF's text (what B
+   saw) or `pdftotext`'s (what A used), and lets category labels through on
+   the quote alone (v1 rejected the guide's own "voluntary", "zone",
+   "age above N" whenever the clause words them differently).
+3. **Two amendments after the first run**, recorded in the rule with reasons.
+   (1) B wrote the quote "unknown" 47 times; such quotes now count as empty,
+   so view N treats B's unquoted "none" like A's. (2) **A defect in my rule:**
+   when both annotators gave a value and both quotes failed the page check,
+   the cell scored "both unknown" and went into the silver set as "not
+   stated" without review (p13 room rent, both Rs 2,000; p18 cataract
+   Rs 40,000 per eye). Such cells are now "unanchored", undecided, and on the
+   review page. The first run's numbers rested on the defect and are not kept.
+4. **Why quotes fail:** A's 10 are all table text that this machine's
+   `pdftotext` orders differently; B has 29 real quotes off the stated page
+   (15 exactly one page later) and 5 whose number isn't in the quote.
+5. **Importer** `scripts/import_r6_review.py`: final silver (owner's answer
+   overrides), audit error rate on the 20 agreed cells (Wilson), parser and
+   each annotator against the final silver per field and set. Tested end to
+   end on a fake export; a fake can't be written to `results/`.
+6. **Parser weak spots the comparison shows** (hosp21, N): room limit
+   precision 1/9 (five times the parser filled a room category where neither
+   annotator found a room limit stated); ICU recall 0/7; exempt heads 0/5;
+   proportionate deduction recall 5/16. Strong: day care 11/11, AYUSH 12/12,
+   specific-disease waiting 9/9 precision.
+7. **C5, C6, C8** recorded in `docs/LIMITATIONS.md` and `docs/PAPER_FACTS.md`;
+   the D3/D4 withdrawal row in `HEADLINE_NUMBERS.md` now says the re-check
+   was dropped. Kits left in place, untouched.
+8. **C3 and C4:** no result file has arrived in Track A's checkout
+   (`tools/handcalc/` and `tools/term_review/` hold only the kits). Nothing
+   was run that would reveal the engine's or the other person's answers.
+
+#### Decisions needed from the owner
+
+1. **Restate the library count?** 110 of 130 specs are standalone
+   hospitalisation products. Options: (a) restate V1-1 and every coverage
+   figure on the 110, keeping 130 as "parsed"; (b) keep 130 and add a
+   footnote; (c) also remove the 8 non-hospitalisation specs from the
+   library the demo searches. I recommend (a) plus (c) for the 8, keeping
+   add-ons labelled as riders. Track A has a `NEEDS-A` for the advisor.
+2. **C1 time:** 131 required items, about 2 h 10 min; the 30 optional items
+   on the four non-hospitalisation policies add about 30 min.
+
+#### Feature rows changed
+
+None in `FEATURES.md` (R6 is research, not a feature). `NEEDS-A` added in
+`TASKS.md` (18 Nov).

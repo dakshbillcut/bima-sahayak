@@ -205,6 +205,12 @@ trace: 11 awards whose outcome label changed on reclassification were "each
 read individually" (`docs/STATUS_REPORT.md` §2); who read them is not
 recorded.
 
+**18 Nov update.** The first human-reviewed annotation is R6 (section 21):
+two LLM annotators on 25 policy wordings, the owner reviewing every
+disagreement and 20 agreed cells (pending). Of the eight human checks planned
+(C1 to C8), the owner kept C1, C2, C3, C4 and C7 and dropped C5 (A3 labels),
+C6 (detector re-check) and C8 (B1 relevance); see section 18, items 12 to 14.
+
 ### 5. Synthetic bills
 
 Source: `src/bima/synth/bills.py` (270 lines). `generate_corpus(n, seed)` runs
@@ -591,6 +597,22 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
    (A2 model, A1 n = 12 token limits).
 10. **Personal data** in the corpus blocks release until redaction exists.
 11. **Model versions behind OpenRouter IDs** are not pinned or recorded.
+12. **A3 label noise is unmeasured.** The owner dropped the human label check
+    (C5, 18 Nov); A3 labels stay script-made from award outcomes with no
+    checked sample (`docs/LIMITATIONS.md` Track B 21).
+13. **Detector precision for D3 and D4 stays withdrawn; D1 and D2 are
+    builder-checked only.** The human re-check (C6) was dropped; D1 49/50 and
+    D2 50/50 were judged by the builders' own rule (`docs/LIMITATIONS.md`
+    Track B 22).
+14. **B1 relevance is a proxy only.** The human relevance check (C8) was
+    dropped; nDCG@10 and Recall@50 are against regex-ground Jaccard ≥ 0.5
+    (`docs/LIMITATIONS.md` Track B 23).
+15. **R6 is silver, human-audited** (two LLM families plus one person's review
+    of disagreements and 20 agreed cells), not gold (`docs/LIMITATIONS.md`
+    Track B 24).
+16. **20 of the 130 parsed "health" specs are not standalone hospitalisation
+    products** (agent-judged; `docs/LIMITATIONS.md` Track B 25); headline
+    counts are unchanged pending the owner's decision.
 
 ### 19. Things worth knowing that no task covers
 
@@ -637,6 +659,30 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
 | Premium tables | none in 3,392 held PDFs | — | `scripts/survey_premium_tables.py` |
 | Spend | all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |
+
+### 21. Added on 18 November 2026 (Track B): R6 silver PolicySpecs and the spec product-line check
+
+**R6 design** (`docs/BUILD_PLAN.md` R6; `scripts/build_r6_kit.py`): 25 policy
+wordings chosen at seed 20261118 before any extractor output was read,
+stratified by how many fields V1 found (0-3: 8, 4-6: 9, 7+: 8) and
+round-robin over insurers (`tools/r6/selection.json`). 15 fields
+(`docs/POLICYSPEC_ANNOTATION_GUIDE.md`), each with a verbatim quote and page.
+
+| Item | What | n / interval | File |
+|---|---|---|---|
+| Annotator A | Claude, in the owner's Cowork session (16 Nov), five helper sessions of five policies; read the PDFs via `pdftotext`; blind to B and to every parser output; 240 of 375 values filled, 27 with an empty quote (co-pay 0 / "none", cataract "none") | 25 policies | `tools/r6/annotator_a.json`, `annotator_a_NOTES.md` |
+| Annotator B | Gemini 2.5 Flash via OpenRouter, temperature 0, guide + PyMuPDF page text; $0.38 (ledger `B5_r6_annotator`); 276 of 375 filled, 47 with the quote "unknown" | 25 policies | `tools/r6/annotator_b.json`, `scripts/run_r6_annotator_b.py` |
+| Non-hospitalisation policies in the 25 | p02 Care Group Secure, p03 Niva Bupa Saral Suraksha Bima, p08 Care Secure (personal accident), p04 Oriental drone policy (found by annotator A); also p06 Care Student Explore (travel, removed 16 Nov) and p17 Star Group OPD Care (out-patient) | — | `results/spec_product_lines.json` → `r6_policies` |
+| Scoring rule | fixed before the first run, two amendments after it with reasons; sets all25, **hosp21** (headline: without p02, p03, p04, p08), hosp19 (also without p06, p17); views U (strict) and N (unquoted 0 / "none" on co-pay and cataract counts) | — | `docs/R6_SCORING.md` |
+| Anchoring (v2) | A 203/240 (27 empty quotes, 10 table quotes not found); B 195/276 (47 placeholder quotes, 29 not on the stated page, 15 of them one page later, 5 number not in quote). v1 (`anchor()`): A 163, B 170 | — | `results/r6_compare.json` → `anchoring` |
+| Agreement before review, hosp21 | cell agreement **U 0.648 [0.568, 0.714]**, **N 0.708 [0.638, 0.768]**; value agreement (cells where either gave a value) U 0.573 [0.480, 0.652], N 0.646 [0.563, 0.718]. Outcomes (N): 168 agree on a value, 55 both "not stated", 61 one-sided, 17 disagree, 14 unanchored | 315 cells, 21 policies; policy-cluster bootstrap | same → `agreement.hosp21` |
+| Agreement, other sets | all25 U 0.624 [0.555, 0.683], N 0.685 [0.624, 0.741]; hosp19 U 0.646 [0.561, 0.719], N 0.712 [0.635, 0.779] | 375 / 285 cells | same |
+| Lowest-agreement fields (hosp21, N) | cataract sub-limit 5/21, co-pay % 11/21, exempt heads 12/21, room limit 14/21, maternity 14/21 | 21 each, Wilson in file | same → `per_field` |
+| Parser v. pre-review silver, hosp21 | **U: P 0.788 [0.726, 0.845] (n 99), R 0.524 [0.430, 0.614] (n 149); N: P 0.822 [0.769, 0.874] (n 118), R 0.577 [0.491, 0.665] (n 168)**. Provisional: cells the annotators disagree on are left out until the owner's review | policy-cluster bootstrap | same → `parser.hosp21` |
+| Parser v. each family alone, hosp21, N | v. annotator A (Claude): P 0.744 [0.673, 0.810], R 0.552 [0.478, 0.625]; v. annotator B (Gemini): P 0.782 [0.722, 0.841], R 0.562 [0.486, 0.638] | — | same |
+| Parser weak spots (hosp21, N) | room limit P 1/9 (5 of the misses are a room category the parser filled where neither annotator found a room limit stated); ICU R 0/7; exempt heads R 0/5; proportionate deduction R 5/16 | Wilson in file | same |
+| C1 review page | 161 items: 141 undecided cells (one-sided, disagree or unanchored in either view; 30 of them on the four non-hospitalisation policies, optional) + 20 agreed cells at seed 20261118; about one minute each | — | `tools/r6/review.html`; importer `scripts/import_r6_review.py` |
+| Specs that are not hospitalisation products | of 130: 110 standalone hospitalisation; 8 not hospitalisation (4 personal accident, 3 out-patient, 1 drone); 8 add-ons; 3 narrow (2 surrogacy, PM-JAY); 1 home-and-health package. UIN codes: HLIP 98, HLGP 15, HLIA 7, PAIP 2, PAGP 1, none 7. Agent-judged; V1-1 not restated (owner asked first) | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
 
 ---
 
