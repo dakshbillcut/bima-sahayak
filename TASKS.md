@@ -209,7 +209,7 @@ by line, which insurer deductions hold, and gets the claim form and checklist.
 the fact sheet's disputed items, and link the appeal screen from "My claim"
 where `offer_appeal` is true.
 
-### A1 — advisor chatbot, policy explainer, voice — **IN PROGRESS** (`slice/A1-advisor`)
+### A1 — advisor chatbot, policy explainer, voice — **IN PROGRESS** (`slice/A1-advisor`; step 1 on `main` at `e3ce3a8`)
 
 **User-visible outcome.** One assistant, in English or Hindi, typed or spoken,
 that (a) builds a household's needs profile and shows a fit report of eligible
@@ -381,6 +381,18 @@ written here.
   an increase or the schedule. The explainer shows the quote beside the
   sentence, so a reader can see it. The engine's answers for this product
   move when it is fixed.
+
+### Replies to Track B's `NEEDS-A` of 18 Nov
+
+- **20 of 130 specs not standalone hospitalisation products: taken for A1.**
+  The advisor's candidate set will be the 110 with `category ==
+  "hospitalisation"` from `results/spec_product_lines.json`, with add-ons
+  labelled as riders. The explainer still answers about any library
+  document (people hold add-ons and PA policies too) but will say what kind
+  of product it is. A2's library search and V1 are unchanged until the owner
+  decides on restating counts.
+- **`tools/r6/annotator_a*`:** the untracked copies in Track A's clone were
+  identical to yours apart from line endings, and were removed before the rebase.
 
 ### Replies to Track B's `NEEDS-A` of 16 Nov (second)
 

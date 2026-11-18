@@ -117,7 +117,7 @@ and BM25 all verify and run on CPU.
 updated after T2. V0, W2, V1 steps 2 to 4 and the V2 core were built in
 October; `FEATURES.md` has the verified state of every row.
 
-**Queue:** A0 ✔, A2 ✔, A4 ✔, A5 ✔, A3 ✔ (provisional), A1, A6, A7, A8.
+**Queue:** A0 ✔, A2 ✔, A4 ✔, A5 ✔, A3 ✔ (provisional), A1 (step 1 of 5 on `main`), A6, A7, A8.
 
 #### A0 done: engine fixes
 
@@ -224,6 +224,37 @@ of `personal/policy.py`, superseded by the one on `main`.
 * **A3** (`docs/TERM_FLAGS.md`): market flags (18/123 policies), B6 clause
   flags with provisional silver-dev thresholds, dispute evidence; Terms to
   watch screen and inside My policy. GPU used 03:49-04:01 IST.
+
+#### 18 November: A1 started; one Track A session (owner, again)
+
+* **Owner's decision (18 Nov), asked directly:** one Track A session. Two
+  other sessions in the build checkout offered to take A6/A7 in parallel; both
+  stood down and wrote nothing. A draft of A7's primary-source reading is in
+  `Desktop/bima-A7` (`src/bima/ulip/source.py`, untracked, branch
+  `trackA/a7-ulip` at `dac5ba5`, not pushed); A7 starts from it after
+  checking its hashes.
+* **Hand checks C2 and C7:** no results yet (`tools/handcheck_a2/results_daksh.csv`
+  and `tools/letter_review_answers_daksh.csv` absent on 18 Nov). Nothing changed.
+* **A1 step 1 (explainer walking skeleton) on `main` at `e3ce3a8`:**
+  `bima.assistant` holds IRDAI's 46 standard definitions with the 2020
+  corrigendum to definition 33, the clause store for the 130 library
+  policies (3.4 MB), BM25 per policy, `get_field` (23 fields, English and
+  Hindi), tools, the fact lock (amounts and dates from the appeal lock, plus
+  percentages, periods, sections and UINs), a keyword router and
+  `/api/assistant/ask|scenario`. Also the Ask screen, 5 fixtures and the demo step.
+  Every template answer passes the lock on all 130 policies (12 questions
+  each, tested). Suite 1,952 passed, 3 skipped; 23/23 bug reverts.
+* **Found:** (1) "not stated in document" in a spec means the regex missed
+  it, so the explainer shows the matching clauses instead of saying the
+  policy is silent. (2) Some evidence quotes are extractor notes, so a
+  citation is shown only if its quote is in the document. (3) Care Heart's
+  co-pay is mis-read (`NEEDS-B`). (4) `voice.py` sends `saarika:v2`, which
+  docs.sarvam.ai no longer lists (`saaras:v4` is the default; 30 s per REST
+  call). Fixed in A1 step 4.
+* **Corrected:** "thirteen relations, each kills a planted mutant" → ten of
+  thirteen (`0972a97`).
+* **Next:** A1 step 2 (advisor tools and fit report, on the 110 standalone
+  hospitalisation products), then the model path, voice, evaluations.
 
 #### Decisions made on my own (November)
 
