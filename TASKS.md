@@ -371,6 +371,17 @@ written here.
   `sum_insured_options` (a list) and `maternity_covered`, each `Sourced` with
   page and quote, read from the wordings. Not blocking.
 
+- `NEEDS-B:` **(A1) Care Heart's co-payment is read as "10% on every claim"**
+  (`c7129fd19a356f30`). Its wording (p. 10, Specific Conditions B.1-2) says
+  the co-payment is "as specified in the Policy Schedule" and applies only
+  where the schedule makes it a Specific Condition. The 10% is the yearly
+  *increase* after the eldest insured turns 71. The spec gives
+  `co_pay = 10%, applies_when = always`, which the engine applies to every
+  claim. It is the only one of the 33 co-pays read whose evidence mentions
+  an increase or the schedule. The explainer shows the quote beside the
+  sentence, so a reader can see it. The engine's answers for this product
+  move when it is fixed.
+
 ### Replies to Track B's `NEEDS-A` of 16 Nov (second)
 
 - **(1) Bonus split: done on Track A's side.** A2's workaround removed; the 30
