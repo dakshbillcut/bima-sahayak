@@ -123,7 +123,9 @@ October; `FEATURES.md` has the verified state of every row.
 
 - The engine reads `PolicySpec.exclusions` (`src/bima/engine/exclusions.py`).
   44 known-answer tests, all 18 IRDAI codes.
-- MR4, MR5, MR9, MR13 added; thirteen relations, each kills a planted mutant.
+- MR4, MR5, MR9, MR13 added, each killing a planted mutant; thirteen relations.
+  Ten of the thirteen have a mutant test (`tests/test_metamorphic.py`);
+  MR2, MR8 and MR11 have none (corrected 18 Nov; `PARKING_LOT.md`).
 - ICU branch under test; mixed ward-plus-ICU stays are a pinned limitation.
 - **No headline number moved**: fixtures and 133/133 coverage scores
   regenerated and compared. Report: `reports/A0_engine_fixes.md`.

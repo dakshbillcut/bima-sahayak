@@ -54,6 +54,10 @@ its own heading; the owning track decides.
 4. **Exclusion phrase lists are unscored.** No real claim diagnoses exist to
    measure false positives against. If Track B's award corpus yields
    diagnosis strings with the repudiation ground, score the lists on them.
+9. **MR2, MR8 and MR11 have no planted-mutant test.** The other ten relations
+   each kill one in `tests/test_metamorphic.py`. A relation never shown to fail
+   could be vacuous. Add one mutant each (found by another session's read of
+   the tests, 18 Nov 2026).
 
 ---
 

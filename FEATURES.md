@@ -33,7 +33,7 @@ are in the second table and in `PROGRESS.md`.
 | 17 | Score for every policy | **built**: clarity 133/133, coverage 35/133 (98 state no room rule, reported as not available) | V1 | — | `test_scores.py` (23) | `reports/V1_scores.md` | "Policy scores" |
 | 18 | Synthetic hospital bills | **built** | `bima.synth.bills` | `v0.1-demo` | `test_wording_and_synth.py` | — | — |
 | 19 | Our own benchmarks | **built**; November: B3 stratified claim sets (300 test / 60 dev / 100 stress, hashed) with answer-key audit, A3 health v3 (5 test books), B7 claim-understander benchmark (200 cases), six human kits ready | A1, A2, A3, B1, B2, B3, B4, B7, phases 4/6/7 | `v0.1-demo` | across the suite | `reports/00`–`08`, `reports/B3_results.md`, `results/a3_v3.json`; working paper `docs/paper/` | — |
-| 20 | Deterministic engine and verification gate | **built**; thirteen metamorphic relations since A0 (was nine), each killing a planted mutant | `bima.engine.claims`, `bima.eval.gate` | `v0.1-demo` | `test_claims_engine.py`, `test_gate.py`, `test_metamorphic.py` | `reports/03_verification.md`, `reports/A0_engine_fixes.md` | §1, §4 |
+| 20 | Deterministic engine and verification gate | **built**; thirteen metamorphic relations since A0 (was nine); ten of them kill a planted mutant in `test_metamorphic.py` (MR2, MR8, MR11 have no mutant test) | `bima.engine.claims`, `bima.eval.gate` | `v0.1-demo` | `test_claims_engine.py`, `test_gate.py`, `test_metamorphic.py` | `reports/03_verification.md`, `reports/A0_engine_fixes.md` | §1, §4 |
 | 21 | Bima Sugam integration | **out of scope** | no public API exists | — | — | — | — |
 
 ---
