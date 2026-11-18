@@ -1,0 +1,54 @@
+{
+  "policy": {
+    "doc_id": "c7129fd19a356f30",
+    "insurer": "care_health",
+    "product_name": "Care Heart",
+    "uin": "CHIHLIP26053V032526"
+  },
+  "answer": {
+    "question": "Does it cover space travel?",
+    "lang": "en",
+    "route": "search",
+    "text": "The policy does not say anything we could find about this.",
+    "citations": [],
+    "clauses": [],
+    "facts": {
+      "amounts": [],
+      "percents": [],
+      "periods": [],
+      "dates": [],
+      "sections": [],
+      "uins": []
+    },
+    "tool_calls": [
+      {
+        "tool": "search_clauses",
+        "args": {
+          "query": "Does it cover space travel?"
+        },
+        "ok": true,
+        "data": {
+          "found": false,
+          "clauses": []
+        },
+        "facts": {
+          "amounts": [],
+          "percents": [],
+          "periods": [],
+          "dates": [],
+          "sections": [],
+          "uins": []
+        },
+        "citations": []
+      }
+    ],
+    "abstained": true,
+    "needs": [],
+    "source": "template",
+    "lock": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  "disclaimer": "Answers come from this policy's text as we parsed it, with the clause shown. Read the clause: the policy document and your schedule decide. This is not a recommendation by a licensed adviser."
+}

@@ -16,6 +16,7 @@ import traceback
 from collections.abc import Callable
 from pathlib import Path
 
+from . import assistant as assistant_api
 from . import claim as claim_api
 from . import mypolicy
 from .adjudication import BadRequest
@@ -197,6 +198,16 @@ def appeal_export_route(payload: dict) -> tuple[int, dict]:
     return 200, appeal_export(payload)
 
 
+def assistant_ask(payload: dict) -> tuple[int, dict]:
+    """A1: a question about one policy, answered from tools with the clause."""
+    return 200, assistant_api.ask(payload)
+
+
+def assistant_scenario(payload: dict) -> tuple[int, dict]:
+    """A1: what a policy would pay on a bill, at the user's own sum insured."""
+    return 200, assistant_api.scenario(payload)
+
+
 def terms_route(payload: dict) -> tuple[int, dict]:
     """A3: terms to watch: market comparison, dicey wording, dispute evidence."""
     return 200, terms_of(payload)
@@ -264,6 +275,8 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/policies"): policies,
     ("POST", "/api/policy"): policy_detail,
     ("POST", "/api/terms"): terms_route,
+    ("POST", "/api/assistant/ask"): assistant_ask,
+    ("POST", "/api/assistant/scenario"): assistant_scenario,
     # Track B's screens (W1, W4). Registered here because the router is
     # Track A-owned; the handlers are entirely Track B's.
     ("POST", "/api/scorecard"): scorecard,

@@ -199,6 +199,23 @@ DESCRIPTIONS = {
         "`evidence.grounds{}`: Ombudsman health complaints mentioning each ground "
         "and the share won by the policyholder with a 95% interval, and award "
         "excerpts with names removed. Show `disclaimer`."),
+    ("POST", "/api/assistant/ask"): (
+        "A1. A question about one policy: `{\"policy\": {\"doc_id\" | \"uin\" | \"spec\"}, "
+        "\"question\", \"lang\"?: \"en\" | \"hi\" | \"auto\"}`. `answer.text` is the reply; "
+        "every figure in it is in `answer.facts` and came from a tool in this turn "
+        "(`answer.lock.passed`). `answer.citations[]` are clauses whose quoted words the "
+        "document contains (document, `section`, `page`, `quote`); IRDAI definitions cite "
+        "the circular with its `url`. `answer.clauses[]` are search results shown beneath. "
+        "`answer.abstained` true means the policy says nothing we could find. "
+        "`answer.route` is `fields`, `define`, `search` or `scenario_needs` (then "
+        "`answer.needs[]` lists what to collect for `/api/assistant/scenario`). "
+        "`answer.source` is `template` offline. Show `disclaimer`."),
+    ("POST", "/api/assistant/scenario"): (
+        "A1. What the policy would pay on a bill, at the user's own sum insured: "
+        "`policy` plus `procedure_cost`, `sum_insured` (required: the wording does not "
+        "state it), `days`, optional `room_rate` and `city_tier`. `result` is the "
+        "`/api/mypolicy/estimate` response (engine steps with clauses, gate interval); "
+        "`answer` is as in `/api/assistant/ask`."),
     ("POST", "/api/claim/pack"): (
         "A4. The reimbursement claim pack. Same request as `/api/claim/audit` "
         "plus `who` (`policyholder`, `patient`, `hospital`, and optional "

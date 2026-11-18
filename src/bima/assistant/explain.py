@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal
 
 from ..schemas.policy_spec import PolicySpec
 from . import fields, tools
@@ -247,3 +248,28 @@ def _dedupe(clauses: list[dict]) -> list[dict]:
 
 
 __all__ = ["Answer", "answer", "language", "route_fields", "fields"]
+
+
+def scenario_answer(spec: PolicySpec, result: tools.ToolResult, lang: str = "en") -> Answer:
+    """The template sentence for a ``run_scenario`` result."""
+    from ..personal.estimate import inr
+    question = "scenario"
+    if not result.ok:
+        return _finish(spec, question, lang, "scenario_needs", [result.data["need"]],
+                       [result], [], Facts(), needs=[result.data["need"].split(":")[0]])
+    opt = result.data["options"][0]
+    bill, pays, you = (_rupees(opt[k]) for k in ("bill", "policy_pays", "you_pay"))
+    if lang == "hi":
+        text = (f"₹{inr(bill)} के बिल पर पॉलिसी ₹{inr(pays)} देगी और आपको "
+                f"₹{inr(you)} देने होंगे।")
+    else:
+        text = (f"On a bill of ₹{inr(bill)}, the policy would pay ₹{inr(pays)} and you "
+                f"would pay ₹{inr(you)}.")
+    if opt.get("repudiated"):
+        text += (" इस दावे को अस्वीकार किया जा सकता है; कारण नीचे हैं।" if lang == "hi"
+                 else " The claim could be rejected; the reasons are below.")
+    return _finish(spec, question, lang, "scenario", [text], [result], [], Facts())
+
+
+def _rupees(x) -> Decimal:
+    return Decimal(str(x)).quantize(Decimal("1"))

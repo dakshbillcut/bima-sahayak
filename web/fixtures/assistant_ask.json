@@ -1,0 +1,141 @@
+{
+  "policy": {
+    "doc_id": "c7129fd19a356f30",
+    "insurer": "care_health",
+    "product_name": "Care Heart",
+    "uin": "CHIHLIP26053V032526"
+  },
+  "answer": {
+    "question": "What is the room rent limit?",
+    "lang": "en",
+    "route": "fields",
+    "text": "Room rent is covered up to 1% of the sum insured per day. Room category: Single Private Room.",
+    "citations": [
+      {
+        "doc_id": "c7129fd19a356f30",
+        "product_name": "Care Heart",
+        "clause_id": "c7129fd19a35:c6.p4",
+        "section": "10",
+        "page": 10,
+        "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+      }
+    ],
+    "clauses": [],
+    "facts": {
+      "amounts": [],
+      "percents": [
+        "1"
+      ],
+      "periods": [],
+      "dates": [],
+      "sections": [
+        "10"
+      ],
+      "uins": [
+        "CHIHLIP26053V032526"
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "define",
+        "args": {
+          "term": "room rent limit"
+        },
+        "ok": true,
+        "data": {
+          "found": false,
+          "note": "not one of the 46 terms IRDAI standardises; the policy's own definitions section may define it"
+        },
+        "facts": {
+          "amounts": [],
+          "percents": [],
+          "periods": [],
+          "dates": [],
+          "sections": [],
+          "uins": []
+        },
+        "citations": []
+      },
+      {
+        "tool": "get_field",
+        "args": {
+          "key": "room_rent"
+        },
+        "ok": true,
+        "data": {
+          "key": "room_rent",
+          "label": "Room rent limit",
+          "label_hi": "\u0915\u092e\u0930\u0947 \u0915\u0947 \u0915\u093f\u0930\u093e\u092f\u0947 \u0915\u0940 \u0938\u0940\u092e\u093e",
+          "read": true,
+          "en": "Room rent is covered up to 1% of the sum insured per day. Room category: Single Private Room.",
+          "hi": "\u0915\u092e\u0930\u0947 \u0915\u093e \u0915\u093f\u0930\u093e\u092f\u093e \u092c\u0940\u092e\u093e \u0930\u093e\u0936\u093f \u0915\u093e 1% \u092a\u094d\u0930\u0924\u093f \u0926\u093f\u0928 \u0924\u0915 \u0915\u0935\u0930 \u0939\u0948\u0964 \u0915\u092e\u0930\u0947 \u0915\u0940 \u0936\u094d\u0930\u0947\u0923\u0940: Single Private Room\u0964",
+          "value": {
+            "basis": "pct_sum_insured",
+            "amount": null,
+            "percent": "1",
+            "per": "day"
+          },
+          "facts": {
+            "amounts": [],
+            "percents": [
+              "1"
+            ],
+            "periods": [],
+            "dates": [],
+            "sections": [
+              "10"
+            ],
+            "uins": [
+              "CHIHLIP26053V032526"
+            ]
+          },
+          "citations": [
+            {
+              "doc_id": "c7129fd19a356f30",
+              "product_name": "Care Heart",
+              "clause_id": "c7129fd19a35:c6.p4",
+              "section": "10",
+              "page": 10,
+              "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+            }
+          ],
+          "unverified_evidence": 1,
+          "search": "room rent room charges limit per day single private room category proportionate",
+          "note": null
+        },
+        "facts": {
+          "amounts": [],
+          "percents": [
+            "1"
+          ],
+          "periods": [],
+          "dates": [],
+          "sections": [
+            "10"
+          ],
+          "uins": [
+            "CHIHLIP26053V032526"
+          ]
+        },
+        "citations": [
+          {
+            "doc_id": "c7129fd19a356f30",
+            "product_name": "Care Heart",
+            "clause_id": "c7129fd19a35:c6.p4",
+            "section": "10",
+            "page": 10,
+            "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+          }
+        ]
+      }
+    ],
+    "abstained": false,
+    "needs": [],
+    "source": "template",
+    "lock": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  "disclaimer": "Answers come from this policy's text as we parsed it, with the clause shown. Read the clause: the policy document and your schedule decide. This is not a recommendation by a licensed adviser."
+}

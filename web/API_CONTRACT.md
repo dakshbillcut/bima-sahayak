@@ -138,6 +138,18 @@ V2/A5. The fact sheet, the eligibility result and one drafted letter (`kind`: `g
 
 ---
 
+## `POST /api/assistant/ask`
+
+A1. A question about one policy: `{"policy": {"doc_id" | "uin" | "spec"}, "question", "lang"?: "en" | "hi" | "auto"}`. `answer.text` is the reply; every figure in it is in `answer.facts` and came from a tool in this turn (`answer.lock.passed`). `answer.citations[]` are clauses whose quoted words the document contains (document, `section`, `page`, `quote`); IRDAI definitions cite the circular with its `url`. `answer.clauses[]` are search results shown beneath. `answer.abstained` true means the policy says nothing we could find. `answer.route` is `fields`, `define`, `search` or `scenario_needs` (then `answer.needs[]` lists what to collect for `/api/assistant/scenario`). `answer.source` is `template` offline. Show `disclaimer`.
+
+---
+
+## `POST /api/assistant/scenario`
+
+A1. What the policy would pay on a bill, at the user's own sum insured: `policy` plus `procedure_cost`, `sum_insured` (required: the wording does not state it), `days`, optional `room_rate` and `city_tier`. `result` is the `/api/mypolicy/estimate` response (engine steps with clauses, gate interval); `answer` is as in `/api/assistant/ask`.
+
+---
+
 ## `POST /api/claim/appeal`
 
 A5. The appeal letter straight from the claim understander: the `/api/claim/audit` request (with a confirmed `settlement`) plus `kind` and the complaint dates (`settlement_date`, `representation_sent`, `insurer_reply`, `reply_received`, `filing_on`). Same response as `/api/appeal/letter`. The payable is the engine's on the user's policy, the amount paid is the settlement's, and the disputed deductions are exactly the audit's `not_supported` items, so nothing is typed twice.

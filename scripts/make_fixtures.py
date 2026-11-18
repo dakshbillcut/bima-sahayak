@@ -39,6 +39,29 @@ def write(name: str, body: dict) -> None:
     print(f"  {path.relative_to(ROOT)}  ({path.stat().st_size:,} bytes)")
 
 
+#: A1's demo policy: Care Heart, whose room rent, waiting periods and
+#: pre-hospitalisation days are all read and cited (DEMO_SCRIPT.md, Ask).
+ASSISTANT_POLICY = {"doc_id": "c7129fd19a356f30"}
+
+
+def assistant_requests() -> dict[str, tuple[str, dict]]:
+    """A1: the explainer requests the fixtures are recorded from."""
+    ask = "/api/assistant/ask"
+    return {
+        "assistant_ask": (ask, {"policy": ASSISTANT_POLICY,
+                                "question": "What is the room rent limit?"}),
+        "assistant_ask_hi": (ask, {"policy": ASSISTANT_POLICY,
+                                   "question": "प्रतीक्षा अवधि कितनी है?"}),
+        "assistant_ask_define": (ask, {"policy": ASSISTANT_POLICY,
+                                       "question": "What does co-payment mean?"}),
+        "assistant_ask_abstain": (ask, {"policy": ASSISTANT_POLICY,
+                                        "question": "Does it cover space travel?"}),
+        "assistant_scenario": ("/api/assistant/scenario", {
+            "policy": ASSISTANT_POLICY, "procedure_cost": 200000, "sum_insured": 500000,
+            "days": 4, "room_rate": 8000}),
+    }
+
+
 MYPOLICY_DEMO = ROOT / "prototype" / "mypolicy_demo.json"
 
 
@@ -250,6 +273,13 @@ def main() -> None:
                              {"policy": {"doc_id": "a8c45d23cf55f1c0"}})
     assert status == 200, terms
     write("terms", terms)
+
+    # A1: the policy explainer, offline (template answers, every one locked).
+    for name, (path, request) in assistant_requests().items():
+        status, body = dispatch("POST", path, request)
+        assert status == 200, body
+        assert body["answer"]["lock"]["passed"], body["answer"]["lock"]
+        write(name, body)
 
     # V1: the policy scores.
     status, psum = dispatch("GET", "/api/policies/summary")

@@ -314,6 +314,33 @@ Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
 
 ---
 
+## A1 · Ask about a policy (1 minute)
+
+Open **Ask about a policy** and click **Use the worked example** (Care Heart).
+Click **What is the room rent limit?**
+
+> "Room rent is covered up to 1% of the sum insured per day. Room category:
+> Single Private Room." Under it is the clause: page 10 of the wording, in the
+> policy's own words. Every figure in the answer came from the policy's parsed
+> fields, and a check refuses any figure that did not.
+
+Click **प्रतीक्षा अवधि कितनी है?**
+
+> The same tools, answered in Hindi: 30 days initial and 24 months for
+> pre-existing diseases. The two waiting periods we could not read are said to be
+> unread, not absent, and the clauses that mention them are shown.
+
+Click **Does it cover space travel?**
+
+> When nothing in the policy matches, it says the policy does not say. It
+> does not guess.
+
+Under **What would I pay?**, leave ₹2,00,000, ₹5,00,000, 4 days, ₹8,000 a day,
+and click **Work it out**: the engine's figure with every deduction and its
+clause. The sum insured is asked for, because a wording never states yours.
+
+---
+
 ## If something goes wrong
 
 | | |
