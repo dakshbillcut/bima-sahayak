@@ -167,11 +167,14 @@ def load(path: Path = STORE) -> Table:
                  definitions=tuple(Definition(**x) for x in raw["definitions"]))
 
 
-def define(query: str, table: Table | None = None) -> Definition | None:
+def define(query: str, table: Table | None = None, *, exact: bool = False
+           ) -> Definition | None:
     """The standard definition the user is asking about, or None.
 
     Never returns a near miss: "restoration benefit" is not defined by the
     circular, and answering with "Renewal" would be worse than saying so.
+    ``exact`` accepts only the term itself or an alias: "room rent limit"
+    contains "Room Rent" but asks about a policy's limit, not the definition.
     """
     table = table or load()
     by_norm = {_norm(x.term): x for x in table.definitions}
@@ -183,6 +186,8 @@ def define(query: str, table: Table | None = None) -> Definition | None:
         return by_term.get(ALIASES[q])
     if q in by_norm:
         return by_norm[q]
+    if exact:
+        return None
     padded = f" {q} "
     hits = [x for n, x in by_norm.items() if f" {n} " in padded]
     hits += [by_term[t] for a, t in ALIASES.items() if f" {a} " in padded and t in by_term]
