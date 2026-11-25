@@ -1,7 +1,12 @@
 /** A1 — "Ask about a policy": a question in English or Hindi, answered with the clause. */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getHealth } from "../../lib/api";
 import { searchLibrary, type LibraryHit } from "../mypolicy/api";
 import { ask, scenario, type AskReply } from "./api";
+import { canRecord, MAX_SECONDS, play, Recorder, speak, transcribe } from "./voice";
+
+/** The reply-language choice, as a speech-to-text language code. */
+const STT_LANG: Record<string, string> = { auto: "unknown", en: "en-IN", hi: "hi-IN" };
 
 const EXAMPLE: LibraryHit = { doc_id: "c7129fd19a356f30", uin: null, insurer: "care_health",
                               product_name: "Care Heart" };
@@ -20,6 +25,59 @@ export function AskScreen() {
   const [error, setError] = useState<string | null>(null);
   const [scn, setScn] = useState({ procedure_cost: "200000", sum_insured: "500000",
                                    days: "4", room_rate: "8000" });
+  // Voice: on only when the server says so; otherwise the reason is shown.
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const [recording, setRecording] = useState(false);
+  const [listening, setListening] = useState(false);
+  const recorder = useRef<Recorder | null>(null);
+
+  useEffect(() => {
+    getHealth().then((h) => {
+      setVoiceOn(h.capabilities.voice && canRecord());
+      if (!h.capabilities.voice) setVoiceNote(`Voice is off: ${h.capabilities.reason} Type your question.`);
+      else if (!canRecord()) setVoiceNote("This browser cannot record audio here. Type your question.");
+    }).catch(() => setVoiceNote("Voice is off: the server did not answer. Type your question."));
+  }, []);
+
+  async function toggleRecording() {
+    if (!recorder.current) {
+      try {
+        const r = new Recorder();
+        await r.start(() => void toggleRecording());
+        recorder.current = r;
+        setRecording(true);
+        setVoiceNote(`Listening (up to ${MAX_SECONDS} s). Press Stop when done.`);
+      } catch (e) {
+        setVoiceNote(`The microphone could not be used (${String((e as Error).message ?? e)}). Type your question.`);
+      }
+      return;
+    }
+    const r = recorder.current;
+    recorder.current = null;
+    setRecording(false);
+    const clip = await r.stop();
+    if (clip.size === 0) { setVoiceNote("Nothing was recorded. Try again, or type."); return; }
+    setVoiceNote("Working out what you said...");
+    try {
+      const t = await transcribe(clip, STT_LANG[lang] ?? "unknown");
+      if (!t.available) { setVoiceNote(t.reason); return; }
+      setVoiceNote(`Heard: "${t.text}". If that is wrong, edit the box and press Ask.`);
+      setQuestion(t.text);
+      void run(t.text);
+    } catch (e) { setVoiceNote(String((e as Error).message ?? e)); }
+  }
+
+  async function listen(text: string, language: string) {
+    setListening(true);
+    try {
+      const s = await speak(text, language);
+      if (!s.available) { setVoiceNote(s.reason); return; }
+      if (s.truncated) setVoiceNote("The answer is long, so only its first part is read aloud.");
+      await play(s);
+    } catch (e) { setVoiceNote(String((e as Error).message ?? e)); }
+    finally { setListening(false); }
+  }
 
   async function search() {
     try { setHits(await searchLibrary(query)); setError(null); }
@@ -75,7 +133,12 @@ export function AskScreen() {
               <option value="en">English</option><option value="hi">हिन्दी</option>
             </select>
             <button className="scn" disabled={busy} onClick={() => run(question)}>Ask</button>
+            <button className="scn" disabled={!voiceOn || busy} aria-pressed={recording}
+                    title={voiceOn ? "Ask by speaking (English or Hindi)" : voiceNote ?? "Voice is off"}
+                    onClick={() => void toggleRecording()}>
+              {recording ? "Stop" : "Speak"}</button>
           </div>
+          {voiceNote && <p className="sub" role="status">{voiceNote}</p>}
           <div className="scenarios">{SAMPLES.map((s) => (
             <button key={s} className="scn" onClick={() => { setQuestion(s); void run(s); }}>{s}</button>
           ))}</div>
@@ -95,6 +158,9 @@ export function AskScreen() {
         <div className="card">
           <h3>Answer</h3>
           <p lang={a.lang}>{a.text}</p>
+          {voiceOn && (
+            <button className="scn" disabled={listening} onClick={() => void listen(a.text, a.lang)}>
+              {listening ? "Reading aloud..." : "Listen"}</button>)}
           {a.abstained && <p className="sub">Nothing in this policy's text matched the question.</p>}
           <p className="sub">
             {a.source === "template" ? "Answer built from the policy's parsed fields (no AI model)." :
