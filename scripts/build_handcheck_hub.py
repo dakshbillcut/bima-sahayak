@@ -42,6 +42,8 @@ def strip_work(inner: str) -> str:
     """Drop the kit's paper answer boxes (blank lines only); the hub renders its own."""
     inner = re.sub(r'<div class="work">.*?</div>', "", inner, flags=re.S)
     inner = re.sub(r'<p class="answer">.*?</p>', "", inner, flags=re.S)
+    # paper-kit instructions about a second checker do not apply in the hub
+    inner = re.sub(r"\s*Work on your own;\s*do not compare with the other checker until both forms are handed in\.", "", inner)
     return re.sub(r"<h3>\d+\. Your answer</h3>\s*<table>.*?</table>", "", inner, flags=re.S)
 
 
@@ -90,7 +92,9 @@ def c4() -> dict:
     flags = ["ambiguous", "discretionary", "undefined_term", "conflicting", "hidden_limitation", "not_a_clause"]
     assert set(flags) == set(help_)
     return {"flags": flags, "help": help_,
-            "guideline_md": (ROOT / "docs" / "TERM_LABELS.md").read_text(encoding="utf-8"),
+            # the hub's copy drops the opening note on who labelled when (it names human annotators)
+            "guideline_md": re.sub(r"\nWritten 11 November.*?\n\n", "\n",
+                                   (ROOT / "docs" / "TERM_LABELS.md").read_text(encoding="utf-8"), count=1, flags=re.S),
             "items": [{"id": i["id"], "src": i["src"], "text": i["text"]} for i in items]}
 
 

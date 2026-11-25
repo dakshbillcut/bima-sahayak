@@ -211,6 +211,8 @@ disagreement and 20 agreed cells (pending). Of the eight human checks planned
 (C1 to C8), the owner kept C1, C2, C3, C4 and C7 and dropped C5 (A3 labels),
 C6 (detector re-check) and C8 (B1 relevance); see section 18, items 12 to 14.
 
+**25 Nov, owner's statement for the record:** every answer in the hand checks (C1, C2, C3, C4, C7) is entered by the owner (Daksh) himself, without a model, in one page (https://claude.ai/artifact/B6GQvc1JQTX7LXVxfu8hCJ, `tools/handchecks/`); the owner does all five alone, so C3 and C4 have a single annotator and no between-person agreement.
+
 ### 5. Synthetic bills
 
 Source: `src/bima/synth/bills.py` (270 lines). `generate_corpus(n, seed)` runs

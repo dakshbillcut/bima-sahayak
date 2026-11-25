@@ -178,15 +178,15 @@ const SHORT = { co_pay_percent: "CP", co_pay_condition: "CC", room_rent_limit: "
   ayush_covered: "AY", cataract_sub_limit: "CT" };
 
 const KITS = {
-  c1: { code: "C1", title: "Policy fields (R6)", who: "Daksh", time: "about 2 h 10 min (131 required; 30 optional)",
-        what: "Two AI annotators read 25 policy wordings and disagreed on some fields. Pick what each document really says, and check 20 fields they agreed on." },
-  c2: { code: "C2", title: "“My policy” estimate", who: "one of you", time: "about 2 h (12 min a person)",
-        what: "Ten invented users with real policies. Work out by hand what each policy pays for three room options." },
-  c3: { code: "C3", title: "Claim hand calculation", who: "Daksh and Amey, each on your own", time: "about 6 h 50 min each (6 to 15 min a claim)",
-        what: "Forty synthetic claims. Compute the final payable by hand, to check the claims engine. The engine's answer is not shown." },
-  c4: { code: "C4", title: "Clause labels", who: "Daksh and Amey, each on your own", time: "about 2 h 30 min to 3 h 30 min each",
+  c1: { code: "C1", title: "Policy fields (R6)", time: "about 2 h 10 min (131 required; 30 optional)",
+        what: "Two annotators read 25 policy wordings and disagreed on some fields. Pick what each document really says, and check 20 fields they agreed on." },
+  c2: { code: "C2", title: "“My policy” estimate", time: "about 2 h (12 min a user)",
+        what: "Ten invented users with real policies. Work out what each policy pays for three room options." },
+  c3: { code: "C3", title: "Claim calculation", time: "about 6 h 50 min (6 to 15 min a claim)",
+        what: "Forty synthetic claims. Compute the final payable, to check the claims engine. The engine's answer is not shown." },
+  c4: { code: "C4", title: "Clause labels", time: "about 2 h 30 min to 3 h 30 min",
         what: "Three hundred policy clauses. Tick every way a clause is dicey (ambiguous, discretionary, undefined term, conflicting, hidden limitation), or none." },
-  c7: { code: "C7", title: "Appeal letter review", who: "one of you", time: "about 1 h 45 min",
+  c7: { code: "C7", title: "Appeal letter review", time: "about 1 h 45 min",
         what: "Thirty AI-drafted appeal letters, and fifteen things the fact check rejected. Say whether each letter argues the right thing." },
 };
 const ORDER = ["c1", "c2", "c3", "c4", "c7"];
@@ -255,7 +255,9 @@ async function saveMe(label) {
 
 /* ---------- views ---------- */
 function renderWho() {
-  const c = $("whoChip"); c.hidden = !me.label; c.textContent = me.label ? `Checking as ${me.label}` : "";
+  const c = $("whoChip"); c.hidden = !me.label;
+  c.textContent = me.label ? `Checking as ${me.label}` : "";
+  c.title = "Change the name";
 }
 function route() {
   const h = location.hash.replace("#", "");
@@ -269,11 +271,11 @@ function renderAskWho() {
   $("crumb").textContent = ""; $("meterBox").hidden = true;
   const v = $("view"); v.textContent = "";
   const box = el("div", "card whobox");
-  box.append(el("h2", null, "Who is checking?"));
-  box.append(el("p", "hint", "Your answers are saved under your own account, so two people's answers never mix and neither of you sees the other's. This name only labels them for Track B."));
+  box.append(el("h2", null, "Who is answering?"));
+  box.append(el("p", "hint", "Answers are saved under your account; this name labels them for Track B."));
   const row = el("div", "row");
   for (const n of ["Daksh", "Amey"]) { const b = el("button", "btn primary", n); b.type = "button"; b.addEventListener("click", () => { saveMe(n); route(); }); row.append(b); }
-  const other = el("input", "txt"); other.id = "whoOther"; other.placeholder = "Someone else: your name"; other.style.maxWidth = "220px";
+  const other = el("input", "txt"); other.id = "whoOther"; other.placeholder = "Another name"; other.style.maxWidth = "220px";
   const ok = el("button", "btn", "Continue"); ok.type = "button";
   ok.addEventListener("click", () => { const n = other.value.trim(); if (n) { saveMe(n); route(); } else other.focus(); });
   row.append(other, ok); box.append(row); v.append(box);
@@ -282,13 +284,13 @@ function renderAskWho() {
 function renderHome() {
   $("crumb").textContent = ""; $("meterBox").hidden = true;
   const v = $("view"); v.textContent = "";
-  v.append(el("p", "intro", "Five checks of Bima Sahayak's results by people, not models. Pick one, work through it at your own pace and stop whenever you like: every answer is saved here as you go, and nothing needs downloading or sending. Track B reads the saved answers directly."));
+  v.append(el("p", "intro", "Five checks of Bima Sahayak's results. Pick one, work through it at your own pace and stop whenever you like: every answer is saved here as you go, and nothing needs downloading or sending. Track B reads the saved answers directly."));
   const cards = el("div", "cards");
   for (const k of ORDER) {
     const K = KITS[k], p = progress(k);
     const c = el("article", "ck");
     c.append(el("div", "ck-code", K.code), el("h2", null, K.title), el("p", null, K.what));
-    const f = el("div", "facts"); f.append(el("span", null, "Who: " + K.who), el("span", null, "Time: " + K.time)); c.append(f);
+    const f = el("div", "facts"); f.append(el("span", null, `${items(k).length} items`), el("span", null, "Time: " + K.time)); c.append(f);
     const pct = p.req ? p.reqDone / p.req : 0;
     c.append(el("div", "meter-text", items(k).length ? `${p.reqDone} of ${p.req} done` + (p.all > p.req ? ` · ${p.done - p.reqDone} of ${p.all - p.req} optional` : "") : "Loading…"));
     const bar = el("div", "bar"); const fill = el("div"); fill.style.width = (100 * pct) + "%"; bar.append(fill); c.append(bar);
@@ -369,13 +371,11 @@ function howTo(k) {
     add("Each sheet is one invented user: their policy as parsed, the schedule they uploaded, what they told us, and the hospital's estimate.");
     add("For each of the three room options, enter what the policy pays in rupees. Use the rules below, in that order. The product's own answer is not shown.");
   } else if (k === "c3") {
-    add("Work <b>on your own</b>: don't compare with the other checker until you have both finished. Neither of you can see the other's answers here.");
     add("Compute what the insurer pays, using the sheet's policy terms, the bill and the rule order on the sheet. If the claim is repudiated, tick it and give the ground.");
-    add("Minutes fill in from the time you spend on the sheet; correct them if you took a break.");
+    add("Minutes fill in from the time spent on the sheet; correct them if there was a break.");
   } else if (k === "c4") {
-    add("Tick <b>every</b> flag that applies, and copy the words that earn it into the box beside it. No flag ticked means the clause is <b>clear</b>.");
-    add("Work <b>on your own</b>; neither of you can see the other's labels here. About 30 to 40 seconds a clause.");
-    add("Read the guideline once before you start (below). Judge the clause as written, not how insurers usually apply it.");
+    add("Tick <b>every</b> flag that applies, and copy the words that earn it into the box beside it. No flag ticked means the clause is <b>clear</b>. About 30 to 40 seconds a clause.");
+    add("Read the guideline once before starting (below). Judge the clause as written, not how insurers usually apply it.");
   } else {
     add("Part 1: read the fact sheet and the letter. A computer check already matched every figure, date, rule and clause number to the fact sheet; you judge whether the letter <b>argues the right thing</b>.");
     add("Part 2: for each item the check rejected, say whether the letter really got it wrong or the check misread it.");

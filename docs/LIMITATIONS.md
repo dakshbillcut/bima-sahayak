@@ -236,3 +236,9 @@ kits stay in the repository as future work.
     classifier counts keywords and let them through. Coverage scores and any
     "133 / 123 policies" figure include products a hospitalisation claim
     basket does not apply to, until the owner decides how to restate them.
+26. **One person does every hand check (owner's statement, 25 Nov).** The owner
+    enters all answers himself, without a model. C3 (hand calculation) and C4
+    (clause labels) were planned with two people; with one, there is no
+    between-person agreement (kappa), so their error rates rest on a single
+    reader and cannot separate his slips from real disagreements with the
+    engine or the labels.
