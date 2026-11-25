@@ -256,6 +256,27 @@ of `personal/policy.py`, superseded by the one on `main`.
 * **Next:** A1 step 2 (advisor tools and fit report, on the 110 standalone
   hospitalisation products), then the model path, voice, evaluations.
 
+#### 26 November: A1 voice evaluation run (owner asked the data-checkout session)
+
+* **Clips:** 30 (15 en, 15 hi), from several speakers, not the owner, in
+  `data/voice/daksh/` and committed at the owner's request. The script they
+  read is in `data/voice/references.csv`; the owner says about 95% follow it.
+* **Sarvam:** `saaras:v4`, `mode=transcribe`, checked against docs.sarvam.ai
+  on 26 Nov. Cost $0.0147 for 138 s, through the `A1_advisor` ledger.
+  `SARVAM_API_KEY` is in `.env` (gitignored).
+* **Result** (`reports/A1_voice.md`): the transcript gives the same answer as
+  the script on all 130 policies for **24/30** clips (17/18 in explainer
+  scope). With the script's number words written as digits ("64" for "sixty
+  four"), **28/30**. The remaining two are `hi_10`, heard as "डिस्कशन" for
+  "डिडक्शन" (Whisper hears the same), and `en_08`, "from a bill" for "from
+  my bill" (Whisper too, so probably the speaker). Local Whisper large-v3 as
+  a comparison: 20/30, and 23/30 with digits.
+* **Found:** the explainer's clause search answers "64" and "sixty four"
+  differently. Speech-to-text writes digits, so this costs voice users.
+* **Still open (A1 step 4):** `src/bima/api/voice.py` still sends
+  `saarika:v2`. Change it to `saaras:v4` and add `mode=transcribe`, as in
+  `scripts/voice_sarvam_transcribe.py`.
+
 #### Decisions made on my own (November)
 
 | Decision | Reason |
