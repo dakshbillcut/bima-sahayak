@@ -20,6 +20,27 @@ OUT = ROOT / "web" / "API_CONTRACT.md"
 FIXTURES = ROOT / "web" / "fixtures"
 
 DESCRIPTIONS = {
+    ("POST", "/api/voice"): (
+        "A1. Speech to text through Sarvam (`saaras:v4`, `mode=transcribe`). "
+        "Send `{audio_base64, language?, mime?}`: `language` is a code from "
+        "`/api/languages` (default `unknown`, Sarvam detects it); `mime` is "
+        "the recorder's type (`audio/webm`, `audio/ogg`, `audio/mp4`, ...). "
+        "Keep clips under 30 s and 10 MB.\n\n"
+        "Returns `{available, text, language, reason}`. With no key, offline, "
+        "or any Sarvam failure, `available` is false and `reason` says why: "
+        "show it and keep the text box. It never errors, except `400` for "
+        "missing or invalid base64. No fixture: the answer depends on the "
+        "key (`tests/test_api_voice.py` covers it against a fake Sarvam)."),
+    ("POST", "/api/voice/speak"): (
+        "A1. Text to speech through Sarvam (`bulbul:v4-flash`) for reading an "
+        "answer aloud. Send `{text, language}` (`en`, `hi` or a BCP-47 code). "
+        "Text over 2,500 characters is cut at a sentence end, and "
+        "`truncated` says so.\n\n"
+        "Returns `{available, audio_base64, mime, language, chars, truncated, "
+        "reason}`. `audio_base64` is a WAV (`mime: audio/wav`). When "
+        "`available` is false, show `reason`; the text answer stays on screen. "
+        "`400` when `text` is empty. No fixture, for the same reason as "
+        "`/api/voice`."),
     ("GET", "/api/health"): (
         "What the backend can do right now, and why it cannot do the rest. The "
         "UI calls this once on load to decide which banners and buttons to "

@@ -195,7 +195,7 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     # machine, and pinning one of those states would make the test lie on the
     # other. tests/test_api_models.py covers them directly.
     MODEL_BACKED = {"/api/entailment", "/api/outcome", "/api/precedents",
-                    "/api/voice", "/api/porting", "/api/policy",
+                    "/api/voice", "/api/voice/speak", "/api/porting", "/api/policy",
                     # Needs the pymupdf package, which the laptop demo does
                     # not install; tests/test_api_mypolicy.py covers it.
                     "/api/mypolicy/wording"}
