@@ -49,6 +49,7 @@ R6 = ROOT / "tools" / "r6"
 SPECS = ROOT / "data" / "policy_specs" / "wordings"
 OUT = ROOT / "results" / "r6_compare.json"
 PAGE_OUT = R6 / "review.html"
+ART = ROOT / "tools" / "handchecks"     # the published hand-check hub (C1 data)
 SEED = 20261118
 N_AUDIT = 20
 
@@ -320,6 +321,23 @@ function exportCsv() { capture(); const q = v => '"' + String(v ?? "").replace(/
 </script></body></html>"""
 
 
+def write_artifact_data(out: list[dict], pages: dict[str, str]) -> None:
+    """The same items and page texts as JSON beside tools/handchecks/index.html (the
+    published hand-check hub, C1): one record per line; each item gains the insurer's own PDF URL
+    from the V1 parse ledger, since a published page cannot open local files."""
+    ledger = json.loads((ROOT / "results" / "v1_step1_parse.json").read_text(encoding="utf-8"))
+    url_of = {d["file"]: d.get("url") for d in ledger["documents"]}
+    ART.mkdir(parents=True, exist_ok=True)
+    rows = [{**o, "source_url": url_of.get(o["file"]) if str(url_of.get(o["file"]) or "").startswith("https://")
+             else None} for o in out]
+    def one_per_line(records) -> str:
+        return "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n]\n"
+
+    (ART / "c1_items.json").write_text(one_per_line(rows), encoding="utf-8")
+    (ART / "c1_pages.json").write_text(
+        one_per_line({"key": k, "text": t} for k, t in sorted(pages.items())), encoding="utf-8")
+
+
 def build_page(items: list[dict], texts_by_policy: dict, nonhosp: set[str]) -> int:
     pages: dict[str, str] = {}
     out = []
@@ -344,6 +362,7 @@ def build_page(items: list[dict], texts_by_policy: dict, nonhosp: set[str]) -> i
                     "same": c["a"]["canon"] is not None and agree(c["field"], c["a"]["canon"], c["b"]["canon"]),
                     "a": {k: c["a"][k] for k in ("raw", "quote", "page", "anchored", "why", "U", "N")},
                     "b": {k: c["b"][k] for k in ("raw", "quote", "page", "anchored", "why", "U", "N")}})
+    write_artifact_data(out, pages)
     minutes = round(len(out) * 1.0)
     intro = (f"<p>For each field below, two annotators (A: Claude; B: Gemini) read the same policy "
              f"wording and gave a value with a quote and page. Pick what the document actually says. "

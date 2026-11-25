@@ -1,0 +1,618 @@
+<title>Bima Hand Checks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: a work queue. Overview of five checks; each check is an item rail on the left
+   (stacks under the work on phones) and one item at a time with its own answer form. */
+:root {
+  --bg: #f5f6f4; --panel: #ffffff; --ink: #1c2326; --muted: #5d686c; --rule: #d6dbd9; --soft: #eef1ef;
+  --accent: #0f6b62; --accent-ink: #ffffff; --a: #4b3fa6; --b: #9a5b00; --ok: #2f7d32; --warn: #a6450f;
+  --mark: #ffe6a3; --mark-ink: #1c2326;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-doc: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131716; --panel: #1b2120; --ink: #e6ebe9; --muted: #9aa6a3; --rule: #313a38; --soft: #222a28;
+  --accent: #4fc3b4; --accent-ink: #0d1413; --a: #a99cf5; --b: #e8a94a; --ok: #78c27b; --warn: #f0965c;
+  --mark: #6b5514; --mark-ink: #fff6da; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #131716; --panel: #1b2120; --ink: #e6ebe9; --muted: #9aa6a3; --rule: #313a38; --soft: #222a28;
+  --accent: #4fc3b4; --accent-ink: #0d1413; --a: #a99cf5; --b: #e8a94a; --ok: #78c27b; --warn: #f0965c;
+  --mark: #6b5514; --mark-ink: #fff6da; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-ui); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+a { color: var(--accent); }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-bottom: 1px solid var(--rule); padding-block: 10px; }
+.top-row { display: flex; gap: 10px 18px; align-items: center; flex-wrap: wrap; max-width: 1280px; margin: 0 auto; }
+.brand { font-size: 17px; font-weight: 600; margin: 0; white-space: nowrap; }
+.brand a { color: inherit; text-decoration: none; }
+.crumb { font-size: 15px; color: var(--muted); }
+.meter { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.meter-text { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.bar > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.status { font-size: 13px; color: var(--muted); }
+.status.bad { color: var(--warn); }
+.who-chip { font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; background: transparent; cursor: pointer; }
+
+.page { max-width: 1280px; margin: 0 auto; padding-block: 18px 56px; }
+.intro { max-width: 72ch; margin: 0 0 16px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.ck { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.ck-code { font: 500 12px var(--font-data); color: var(--muted); letter-spacing: .04em; }
+.ck h2 { margin: 0; font-size: 18px; text-wrap: balance; }
+.ck p { margin: 0; }
+.ck .facts { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.ck .go { justify-self: start; }
+.ck .bar { margin-top: 2px; }
+
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); } .rail { order: 2; } }
+.rail { min-width: 0; }
+.rail-box { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); max-height: calc(100vh - 96px); overflow: auto;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; }
+@media (max-width: 900px) { .rail-box { position: static; max-height: none; } }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.chip { border: 1px solid var(--rule); background: transparent; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.grp { margin-top: 8px; }
+.grp-head { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.grp-items { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dot { min-width: 28px; height: 22px; border-radius: 4px; border: 1px solid var(--rule); background: transparent; cursor: pointer;
+  font: 500 10.5px/1 var(--font-data); color: var(--muted); padding: 0 3px; }
+.dot.done { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); }
+.dot.audit { border-style: dashed; }
+.dot.cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+main { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.howto summary, details.ref summary { cursor: pointer; font-weight: 600; }
+.howto ul { margin: 8px 0 0; padding-left: 20px; } .howto li { margin: 4px 0; }
+.head-meta { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); }
+.pid { font: 600 13px var(--font-data); color: var(--ink); }
+.tag { font-size: 12px; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--rule); color: var(--ink); }
+.tag.differ { border-color: var(--warn); color: var(--warn); }
+.tag.audit { border-color: var(--ok); color: var(--ok); }
+.field { font: 600 20px/1.3 var(--font-data); margin: 6px 0 2px; text-wrap: balance; }
+.fdesc { color: var(--muted); margin: 0; max-width: 70ch; }
+.file { font: 12px var(--font-data); color: var(--muted); margin-top: 4px; }
+
+/* sheets and letters from the kits */
+.sheet h2 { font-size: 18px; margin: 0 0 8px; } .sheet h3 { font-size: 15px; margin: 16px 0 6px; }
+.sheet pre { white-space: pre-wrap; font: 13px/1.5 var(--font-data); background: var(--soft); padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin: 6px 0; }
+.sheet table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sheet .tbl { overflow-x: auto; }
+.sheet td, .sheet th { padding: 3px 12px 3px 0; text-align: left; vertical-align: top; }
+.sheet td.n { text-align: right; }
+.sheet .meta, .sheet .muted { color: var(--muted); font-size: 13.5px; }
+.sheet .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1000px) { .sheet .two { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.sheet .two > * { min-width: 0; }
+.sheet details { margin: 8px 0; } .sheet summary { cursor: pointer; font-weight: 600; }
+.clause { font: 16px/1.6 var(--font-doc); white-space: pre-wrap; margin: 8px 0 0; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.ann { border-top: 3px solid var(--rule); }
+.ann.a { border-top-color: var(--a); } .ann.b { border-top-color: var(--b); }
+.who { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+.ann.a .who { color: var(--a); } .ann.b .who { color: var(--b); }
+.val { font: 500 18px/1.35 var(--font-data); margin: 4px 0 8px; }
+.val.none { color: var(--muted); font-style: italic; font-family: var(--font-ui); font-size: 15px; }
+.quote { font: 15px/1.55 var(--font-doc); border-left: 2px solid var(--rule); padding-left: 10px; margin: 0; }
+.check { font-size: 13px; margin-top: 6px; } .check.ok { color: var(--ok); } .check.bad { color: var(--warn); }
+.ann details { margin-top: 8px; } .ann summary { cursor: pointer; font-size: 13.5px; }
+.pagetext { white-space: pre-wrap; font: 13.5px/1.5 var(--font-doc); max-height: 300px; overflow: auto; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin-top: 6px; }
+mark { background: var(--mark); color: var(--mark-ink); border-radius: 2px; }
+.src { font-size: 13px; margin-top: 6px; display: inline-block; }
+
+.decide h2 { font-size: 15px; margin: 0 0 6px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; margin-top: 6px; cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.opt input[type=radio], .opt input[type=checkbox] { margin-top: 4px; accent-color: var(--accent); }
+.opt .k { font: 500 11px var(--font-data); color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; margin-left: auto; align-self: center; }
+.opt b { font-family: var(--font-data); font-weight: 500; }
+.opt small { color: var(--muted); display: block; }
+.grid-in { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 6px; }
+.lbl { display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
+.txt, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--bg); }
+.txt.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.btn { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn:disabled { opacity: .5; cursor: default; }
+.hint { font-size: 12.5px; color: var(--muted); }
+.empty { color: var(--muted); }
+.guide { font-size: 14px; } .guide table { border-collapse: collapse; } .guide td, .guide th { border: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; }
+.guide .tbl { overflow-x: auto; }
+.whobox { max-width: 520px; }
+.whobox .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+</style>
+
+<header class="top gutter">
+  <div class="top-row">
+    <p class="brand"><a href="#">Bima Hand Checks</a></p>
+    <span class="crumb" id="crumb"></span>
+    <div class="meter" id="meterBox" hidden>
+      <div class="meter-text" id="meterText"></div>
+      <div class="bar" aria-hidden="true"><div id="meterBar"></div></div>
+    </div>
+    <span class="status" id="saveStatus">Connecting…</span>
+    <button class="who-chip" id="whoChip" type="button" hidden></button>
+  </div>
+</header>
+
+<div class="page gutter" id="view"><p class="empty">Loading the checks…</p></div>
+
+<script>
+/* ---------- the five checks ---------- */
+const FIELDS = {
+  co_pay_percent: "co-payment percentage on admissible claims (0 if none stated as applying to all claims)",
+  co_pay_condition: "when the co-pay applies: 'always', 'age above N', 'zone', 'voluntary', or 'none'",
+  room_rent_limit: "normal room limit per day: 'N% of sum insured', 'Rs N', or 'no limit'",
+  icu_limit: "ICU limit per day: 'N% of sum insured', 'Rs N', or 'no limit'",
+  proportionate_deduction: "do associated expenses reduce proportionately when the room limit is exceeded?",
+  proportionate_exempt_heads: "heads exempt from proportionate deduction, comma-separated (e.g. pharmacy, consumables, implants)",
+  initial_waiting_days: "initial waiting period in days (30 if '30 days')",
+  ped_waiting_months: "pre-existing disease waiting period in months",
+  specific_disease_waiting_months: "specified disease/procedure waiting period in months",
+  maternity_waiting_months: "maternity waiting period in months, or 'not covered'",
+  pre_hospitalisation_days: "days of pre-hospitalisation expenses covered",
+  post_hospitalisation_days: "days of post-hospitalisation expenses covered",
+  day_care_covered: "are day-care procedures covered?",
+  ayush_covered: "is AYUSH treatment covered?",
+  cataract_sub_limit: "cataract sub-limit, e.g. 'Rs 40,000 per eye', or 'none'",
+};
+const SHORT = { co_pay_percent: "CP", co_pay_condition: "CC", room_rent_limit: "RR", icu_limit: "IC", proportionate_deduction: "PD",
+  proportionate_exempt_heads: "EH", initial_waiting_days: "IW", ped_waiting_months: "PE", specific_disease_waiting_months: "SD",
+  maternity_waiting_months: "MA", pre_hospitalisation_days: "PR", post_hospitalisation_days: "PO", day_care_covered: "DC",
+  ayush_covered: "AY", cataract_sub_limit: "CT" };
+
+const KITS = {
+  c1: { code: "C1", title: "Policy fields (R6)", who: "Daksh", time: "about 2 h 10 min (131 required; 30 optional)",
+        what: "Two AI annotators read 25 policy wordings and disagreed on some fields. Pick what each document really says, and check 20 fields they agreed on." },
+  c2: { code: "C2", title: "“My policy” estimate", who: "one of you", time: "about 2 h (12 min a person)",
+        what: "Ten invented users with real policies. Work out by hand what each policy pays for three room options." },
+  c3: { code: "C3", title: "Claim hand calculation", who: "Daksh and Amey, each on your own", time: "about 6 h 50 min each (6 to 15 min a claim)",
+        what: "Forty synthetic claims. Compute the final payable by hand, to check the claims engine. The engine's answer is not shown." },
+  c4: { code: "C4", title: "Clause labels", who: "Daksh and Amey, each on your own", time: "about 2 h 30 min to 3 h 30 min each",
+        what: "Three hundred policy clauses. Tick every way a clause is dicey (ambiguous, discretionary, undefined term, conflicting, hidden limitation), or none." },
+  c7: { code: "C7", title: "Appeal letter review", who: "one of you", time: "about 1 h 45 min",
+        what: "Thirty AI-drafted appeal letters, and fifteen things the fact check rejected. Say whether each letter argues the right thing." },
+};
+const ORDER = ["c1", "c2", "c3", "c4", "c7"];
+
+let DATA = {}, PAGES = {}, answers = { c1: {}, c2: {}, c3: {}, c4: {}, c7: {} }, me = { label: "" };
+let db = null, uid = null, writable = true, connected = false;
+let kit = null, idx = 0, filter = "todo", openedAt = Date.now();
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const filled = v => !(v === null || v === undefined || v === "" || v === "unknown");
+const LOCAL = "bima_handchecks_v1";
+function loadLocal() { try { const v = JSON.parse(localStorage.getItem(LOCAL) || "{}"); if (v.answers) answers = { ...answers, ...v.answers }; if (v.me) me = v.me; } catch (e) {} }
+function saveLocal() { try { localStorage.setItem(LOCAL, JSON.stringify({ answers, me })); } catch (e) {} }
+function setStatus(text, bad) { const s = $("saveStatus"); s.textContent = text; s.classList.toggle("bad", !!bad); }
+
+/* ---------- per-check behaviour ---------- */
+function items(k) { return (DATA[k] && DATA[k].items) || []; }
+function isDone(k, it) {
+  const a = answers[k][it.id]; if (!a) return false;
+  if (k === "c1" || k === "c7") return !!a.answer;
+  if (k === "c2") return it.rates.every(r => filled(a["pays_" + r]));
+  if (k === "c3") return a.repudiated === true || filled(a.payable);
+  if (k === "c4") return !!a.saved;
+  return false;
+}
+function isRequired(k, it) { return k === "c1" ? !it.nonhosp : true; }
+function group(k, it, n) {
+  if (k === "c1") return [it.policy, it.insurer.replace(/_/g, " ") + (it.nonhosp ? " · optional" : "")];
+  if (k === "c7") return [it.part === 1 ? "Part 1 · letters" : "Part 2 · check rejections", ""];
+  if (k === "c4") { const b = Math.floor(n / 50); return [`Clauses ${b * 50 + 1}–${Math.min(b * 50 + 50, items(k).length)}`, ""]; }
+  if (k === "c3") { const b = Math.floor(n / 10); return [`Sheets ${b * 10 + 1}–${b * 10 + 10}`, ""]; }
+  return ["Users", ""];
+}
+function dotLabel(k, it, n) {
+  if (k === "c1") return SHORT[it.field] || "?";
+  if (k === "c2" || k === "c7") return it.id;
+  return String(n + 1).padStart(k === "c4" ? 3 : 2, "0");
+}
+function progress(k) {
+  const all = items(k), req = all.filter(it => isRequired(k, it));
+  return { req: req.length, reqDone: req.filter(it => isDone(k, it)).length, all: all.length, done: all.filter(it => isDone(k, it)).length };
+}
+
+/* ---------- store ---------- */
+async function persist(k, it, rec) {
+  answers[k][it.id] = rec; saveLocal();
+  if (!db || !uid || !writable) return;
+  const ref = db.doc(`reviews/${uid}/${k}/${String(it.id).replace(/:/g, "~")}`);   /* ':' cannot be a file name on Windows */
+  const body = { ...rec, item: it.id, by: me.label || "", at: new Date().toISOString() };
+  setStatus("Saving…");
+  try { await ref.set(body); setStatus("Saved"); }
+  catch (e) {
+    if (e && e.code === "unavailable") {
+      await new Promise(r => setTimeout(r, 600 + Math.random() * 800));
+      try { await ref.set(body); setStatus("Saved"); return; } catch (e2) { e = e2; }
+    }
+    if (e && e.code === "invalid_argument") { writable = false; setStatus("You can only read here, so answers stay in this browser. Ask Daksh for Contributor access.", true); }
+    else setStatus("Not saved to the artifact (" + ((e && e.code) || "error") + "); kept in this browser for now.", true);
+  }
+}
+async function saveMe(label) {
+  me = { label }; saveLocal(); renderWho();
+  if (db && uid && writable) { try { await db.doc(`reviews/${uid}/meta/me`).set({ label, at: new Date().toISOString() }); } catch (e) {} }
+}
+
+/* ---------- views ---------- */
+function renderWho() {
+  const c = $("whoChip"); c.hidden = !me.label; c.textContent = me.label ? `Checking as ${me.label}` : "";
+}
+function route() {
+  const h = location.hash.replace("#", "");
+  if (!me.label) return renderAskWho();
+  if (KITS[h]) { if (kit !== h) { kit = h; filter = "todo"; idx = firstTodo(h); } renderKit(); }
+  else { kit = null; renderHome(); }
+}
+function firstTodo(k) { const list = items(k); let n = list.findIndex(it => !isDone(k, it) && isRequired(k, it)); if (n < 0) n = list.findIndex(it => !isDone(k, it)); return n < 0 ? 0 : n; }
+
+function renderAskWho() {
+  $("crumb").textContent = ""; $("meterBox").hidden = true;
+  const v = $("view"); v.textContent = "";
+  const box = el("div", "card whobox");
+  box.append(el("h2", null, "Who is checking?"));
+  box.append(el("p", "hint", "Your answers are saved under your own account, so two people's answers never mix and neither of you sees the other's. This name only labels them for Track B."));
+  const row = el("div", "row");
+  for (const n of ["Daksh", "Amey"]) { const b = el("button", "btn primary", n); b.type = "button"; b.addEventListener("click", () => { saveMe(n); route(); }); row.append(b); }
+  const other = el("input", "txt"); other.id = "whoOther"; other.placeholder = "Someone else: your name"; other.style.maxWidth = "220px";
+  const ok = el("button", "btn", "Continue"); ok.type = "button";
+  ok.addEventListener("click", () => { const n = other.value.trim(); if (n) { saveMe(n); route(); } else other.focus(); });
+  row.append(other, ok); box.append(row); v.append(box);
+}
+
+function renderHome() {
+  $("crumb").textContent = ""; $("meterBox").hidden = true;
+  const v = $("view"); v.textContent = "";
+  v.append(el("p", "intro", "Five checks of Bima Sahayak's results by people, not models. Pick one, work through it at your own pace and stop whenever you like: every answer is saved here as you go, and nothing needs downloading or sending. Track B reads the saved answers directly."));
+  const cards = el("div", "cards");
+  for (const k of ORDER) {
+    const K = KITS[k], p = progress(k);
+    const c = el("article", "ck");
+    c.append(el("div", "ck-code", K.code), el("h2", null, K.title), el("p", null, K.what));
+    const f = el("div", "facts"); f.append(el("span", null, "Who: " + K.who), el("span", null, "Time: " + K.time)); c.append(f);
+    const pct = p.req ? p.reqDone / p.req : 0;
+    c.append(el("div", "meter-text", items(k).length ? `${p.reqDone} of ${p.req} done` + (p.all > p.req ? ` · ${p.done - p.reqDone} of ${p.all - p.req} optional` : "") : "Loading…"));
+    const bar = el("div", "bar"); const fill = el("div"); fill.style.width = (100 * pct) + "%"; bar.append(fill); c.append(bar);
+    const a = el("a", "btn primary go", p.reqDone ? (p.reqDone === p.req ? "Review answers" : "Continue") : "Start"); a.href = "#" + k; c.append(a);
+    cards.append(c);
+  }
+  v.append(cards);
+}
+
+function renderMeter() {
+  const p = progress(kit);
+  $("meterBox").hidden = false;
+  $("meterText").textContent = `${p.reqDone} of ${p.req} done` + (p.all > p.req ? ` · ${p.done - p.reqDone} of ${p.all - p.req} optional` : "");
+  $("meterBar").style.width = (p.req ? 100 * p.reqDone / p.req : 0) + "%";
+}
+
+function renderRail(box) {
+  box.textContent = "";
+  const f = el("div", "filters"); f.setAttribute("role", "group"); f.setAttribute("aria-label", "Which items to list");
+  for (const [key, label] of [["todo", "To do"], ["all", "All " + items(kit).length]]) {
+    const b = el("button", "chip", label); b.type = "button"; b.setAttribute("aria-pressed", String(filter === key));
+    b.addEventListener("click", () => { filter = key; renderRail(box); }); f.append(b);
+  }
+  box.append(f);
+  const list = items(kit).map((it, n) => [it, n]).filter(([it]) => filter === "all" || !isDone(kit, it));
+  if (!list.length) { box.append(el("p", "empty", "Nothing left to do here.")); return; }
+  const groups = new Map();
+  for (const [it, n] of list) { const [g, sub] = group(kit, it, n); if (!groups.has(g)) groups.set(g, { sub, rows: [] }); groups.get(g).rows.push([it, n]); }
+  for (const [g, { sub, rows }] of groups) {
+    const gr = el("div", "grp"); const h = el("div", "grp-head"); h.append(el("span", null, g), el("span", null, sub));
+    const row = el("div", "grp-items");
+    for (const [it, n] of rows) {
+      const b = el("button", "dot" + (isDone(kit, it) ? " done" : "") + (it.review === "audit" ? " audit" : "") + (n === idx ? " cur" : ""), dotLabel(kit, it, n));
+      b.type = "button"; b.title = (kit === "c1" ? `${it.policy} · ${it.field}` : it.id) + (isDone(kit, it) ? " · done" : "");
+      b.addEventListener("click", () => go(n)); row.append(b);
+    }
+    gr.append(h, row); box.append(gr);
+  }
+}
+
+function go(n) { idx = Math.max(0, Math.min(items(kit).length - 1, n)); openedAt = Date.now(); renderKit(); window.scrollTo({ top: 0 }); }
+
+function renderKit() {
+  const K = KITS[kit], list = items(kit), it = list[idx];
+  $("crumb").textContent = `· ${K.code} ${K.title}`;
+  const v = $("view"); v.textContent = "";
+  if (!it) { v.append(el("p", "empty", "Loading…")); return; }
+  const wrap = el("div", "wrap"); const rail = el("aside", "rail"); const rb = el("div", "rail-box"); rail.append(rb);
+  const main = el("main"); wrap.append(rail, main); v.append(wrap);
+  main.append(howTo(kit));
+  const form = el("form", "card decide"); form.id = "decideForm"; form.noValidate = true;
+  ({ c1: viewC1, c2: viewC2, c3: viewC3, c4: viewC4, c7: viewC7 })[kit](main, form, it);
+  const note = el("label", "lbl"); note.htmlFor = "noteBox"; note.append("Note (optional)");
+  const ta = el("textarea"); ta.id = "noteBox"; ta.rows = 2; ta.value = (answers[kit][it.id] || {}).note || ""; note.append(ta); note.style.marginTop = "10px";
+  form.append(note);
+  const act = el("div", "actions");
+  const back = el("button", "btn", "Back"); back.type = "button"; back.disabled = idx === 0; back.addEventListener("click", () => go(idx - 1));
+  const next = el("button", "btn primary", "Save and next"); next.type = "submit";
+  const home = el("a", "btn", "All checks"); home.href = "#";
+  const msg = el("span", "hint"); msg.id = "formMsg";
+  act.append(back, next, home, msg); form.append(act);
+  form.addEventListener("submit", onSubmit);
+  main.append(form);
+  renderRail(rb); renderMeter();
+}
+
+function howTo(k) {
+  const d = el("details", "card howto"); d.append(el("summary", null, "How to do this check"));
+  const ul = el("ul"); const add = t => { const li = el("li"); li.innerHTML = t; ul.append(li); };
+  if (k === "c1") {
+    add("Two annotators read each wording: <b>A</b> is Claude, <b>B</b> is Gemini. Pick what the <b>document</b> says; neither is assumed right.");
+    add("<b>Base product only</b>, not optional covers or add-ons. If a value differs by plan or sum insured, take the <b>lowest sum insured</b>.");
+    add("When two clauses disagree, take the <b>operative section</b>, not the definitions. If the wording points to a schedule or table not in the PDF, answer <b>Not stated</b>.");
+    add("Room limits may be a category (\"single private room\") or a % of the deductible: type them as stated.");
+    add("Dashed boxes are fields both annotators <b>agree</b> on: confirm or correct them. The 30 items on p02, p03, p04 and p08 are optional.");
+    add("Keys: <b>1</b>–<b>5</b> pick an answer; <b>Enter</b> saves and moves on (outside text boxes).");
+  } else if (k === "c2") {
+    add("Each sheet is one invented user: their policy as parsed, the schedule they uploaded, what they told us, and the hospital's estimate.");
+    add("For each of the three room options, enter what the policy pays in rupees. Use the rules below, in that order. The product's own answer is not shown.");
+  } else if (k === "c3") {
+    add("Work <b>on your own</b>: don't compare with the other checker until you have both finished. Neither of you can see the other's answers here.");
+    add("Compute what the insurer pays, using the sheet's policy terms, the bill and the rule order on the sheet. If the claim is repudiated, tick it and give the ground.");
+    add("Minutes fill in from the time you spend on the sheet; correct them if you took a break.");
+  } else if (k === "c4") {
+    add("Tick <b>every</b> flag that applies, and copy the words that earn it into the box beside it. No flag ticked means the clause is <b>clear</b>.");
+    add("Work <b>on your own</b>; neither of you can see the other's labels here. About 30 to 40 seconds a clause.");
+    add("Read the guideline once before you start (below). Judge the clause as written, not how insurers usually apply it.");
+  } else {
+    add("Part 1: read the fact sheet and the letter. A computer check already matched every figure, date, rule and clause number to the fact sheet; you judge whether the letter <b>argues the right thing</b>.");
+    add("Part 2: for each item the check rejected, say whether the letter really got it wrong or the check misread it.");
+  }
+  d.append(ul);
+  if (k === "c2" && DATA.c2.rules_html) { const r = el("div", "sheet"); r.innerHTML = DATA.c2.rules_html; d.append(r); d.open = idx === 0; }
+  if (k === "c4" && DATA.c4.guideline_md) { const g = el("details", "ref"); g.append(el("summary", null, "The labelling guideline (about 10 minutes)")); g.append(markdown(DATA.c4.guideline_md)); d.append(g); }
+  if (k === "c1") d.open = false;
+  return d;
+}
+
+/* minimal Markdown for the guideline: headings, tables, lists, paragraphs, **bold**, `code` */
+function markdown(md) {
+  const out = el("div", "guide");
+  const inline = (node, text) => { const parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    for (const p of parts) { if (/^\*\*.+\*\*$/.test(p)) node.append(el("b", null, p.slice(2, -2))); else if (/^`.+`$/.test(p)) node.append(el("code", null, p.slice(1, -1))); else if (p) node.append(document.createTextNode(p)); } };
+  const lines = md.split(/\r?\n/); let i = 0;
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (/^#{1,4} /.test(ln)) { const lvl = ln.match(/^#+/)[0].length; const h = el("h" + Math.min(6, lvl + 2)); inline(h, ln.replace(/^#+ /, "")); out.append(h); i++; }
+    else if (/^\|/.test(ln)) { const wrapT = el("div", "tbl"); const t = el("table"); let first = true;
+      while (i < lines.length && /^\|/.test(lines[i])) { const cells = lines[i].replace(/^\||\|$/g, "").split("|").map(s => s.trim());
+        if (!cells.every(c => /^:?-+:?$/.test(c))) { const tr = el("tr"); for (const c of cells) { const td = el(first ? "th" : "td"); inline(td, c); tr.append(td); } t.append(tr); first = false; } i++; }
+      wrapT.append(t); out.append(wrapT); }
+    else if (/^\s*[-*] |^\s*\d+\. /.test(ln)) { const ul = el("ul"); while (i < lines.length && /^\s*[-*] |^\s*\d+\. /.test(lines[i])) { const li = el("li"); inline(li, lines[i].replace(/^\s*([-*]|\d+\.) /, "")); ul.append(li); i++; } out.append(ul); }
+    else if (ln.trim() === "") i++;
+    else { const p = el("p"); let buf = []; while (i < lines.length && lines[i].trim() && !/^(#|\||\s*[-*] |\s*\d+\. )/.test(lines[i])) { buf.push(lines[i]); i++; } inline(p, buf.join(" ")); out.append(p); }
+  }
+  return out;
+}
+
+function head(main, bits, title, sub) {
+  const h = el("section", "card"); const m = el("div", "head-meta");
+  for (const b of bits) m.append(b);
+  m.append(el("span", null, `${idx + 1} of ${items(kit).length}`));
+  h.append(m); if (title) h.append(el("div", "field", title)); if (sub) h.append(el("p", "fdesc", sub));
+  main.append(h); return h;
+}
+function radios(form, opts, current) {
+  opts.forEach(([v, label, value], k) => {
+    const lab = el("label", "opt"); lab.htmlFor = "opt_" + v;
+    const r = document.createElement("input"); r.type = "radio"; r.name = "ans"; r.value = v; r.id = "opt_" + v; r.checked = current === v;
+    const body = el("div"); body.style.minWidth = "0"; body.style.flex = "1";
+    body.append(document.createTextNode(label + (value != null ? ": " : ""))); if (value != null) body.append(el("b", null, String(value)));
+    lab.append(r, body, el("span", "k", String(k + 1))); form.append(lab);
+    if (v === "other") {
+      const inp = el("input", "txt"); inp.type = "text"; inp.id = "otherVal"; inp.placeholder = "e.g. Rs 5,000 per day, 2% of sum insured, 24"; inp.style.marginTop = "6px";
+      const a = answers[kit][items(kit)[idx].id]; inp.value = a && a.answer === "other" ? (a.value || "") : "";
+      inp.addEventListener("input", () => { r.checked = true; }); body.append(inp);
+    }
+  });
+}
+
+/* C1 */
+function highlight(container, text, quote) {
+  if (!text) { container.append(el("span", "empty", "Page text not available.")); return; }
+  const words = String(quote || "").match(/[A-Za-z0-9%]+/g); let m = null;
+  if (words && words.length) { const re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^A-Za-z0-9%]+"), "i"); m = re.exec(text); }
+  if (!m) { container.append(document.createTextNode(text)); return; }
+  container.append(document.createTextNode(text.slice(0, m.index)), el("mark", null, m[0]), document.createTextNode(text.slice(m.index + m[0].length)));
+  requestAnimationFrame(() => { const mk = container.querySelector("mark"); if (mk) container.scrollTop = Math.max(0, mk.offsetTop - container.offsetTop - 40); });
+}
+function annBox(name, it, x) {
+  const box = el("section", "card ann " + name.toLowerCase());
+  box.append(el("div", "who", `Annotator ${name} · ${name === "A" ? "Claude" : "Gemini"}`));
+  box.append(filled(x.raw) ? el("div", "val", String(x.raw)) : el("div", "val none", "says not stated"));
+  if (x.quote) box.append(el("blockquote", "quote", "“" + x.quote + "”")); else box.append(el("div", "hint", "No quote given."));
+  if (filled(x.raw)) {
+    const why = x.anchored ? "Quote found on the page." : x.why === "quote not on page" ? `Quote not found on page ${x.page ?? "?"}.` :
+      x.why === "empty quote" ? "No quote to check." : x.why === "number check" ? "The number is not in the quote." : `Check: ${x.why}`;
+    box.append(el("div", "check " + (x.anchored ? "ok" : "bad"), why));
+  }
+  if (x.page) {
+    const d = el("details"); const pt = el("div", "pagetext");
+    d.append(el("summary", null, `Page ${x.page} text` + (x.quote ? ", quote marked" : "")), pt);
+    d.addEventListener("toggle", () => { if (d.open && !pt.childNodes.length) highlight(pt, PAGES[it.policy + ":" + x.page], x.quote); });
+    if (!x.anchored && x.quote) { d.open = true; highlight(pt, PAGES[it.policy + ":" + x.page], x.quote); }
+    box.append(d);
+    if (it.source_url) { const a = el("a", "src", `Insurer's PDF, page ${x.page} ↗`); a.href = it.source_url + "#page=" + x.page; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
+  }
+  return box;
+}
+function viewC1(main, form, it) {
+  const bits = [el("span", "pid", it.policy), el("span", null, it.insurer.replace(/_/g, " ")),
+    el("span", "tag " + (it.review === "audit" ? "audit" : "differ"), it.review === "audit" ? "Agreed: check it" : "Annotators differ")];
+  if (it.nonhosp) bits.push(el("span", "tag", "Optional: not a hospitalisation policy"));
+  const h = head(main, bits, it.field, FIELDS[it.field]); h.append(el("div", "file", it.file));
+  const pair = el("div", "pair"); pair.append(annBox("A", it, it.a), annBox("B", it, it.b)); main.append(pair);
+  form.append(el("h2", null, "What does the document say?"));
+  const o = [];
+  if (it.same) o.push(["both", "Both are right", it.a.raw]);
+  else { if (filled(it.a.raw)) o.push(["a", "A is right", it.a.raw]); if (filled(it.b.raw)) o.push(["b", "B is right", it.b.raw]); }
+  o.push(["other", "Another value", null], ["not_stated", "Not stated in the document", null], ["cant_tell", "Can't tell", null]);
+  radios(form, o, (answers.c1[it.id] || {}).answer);
+}
+/* C2 */
+function viewC2(main, form, it) {
+  head(main, [el("span", "pid", it.id), el("span", null, "synthetic user")]);
+  const s = el("section", "card sheet"); s.innerHTML = it.html; wrapTables(s); main.append(s);
+  form.append(el("h2", null, "What the policy pays, for each room option"));
+  const a = answers.c2[it.id] || {}; const g = el("div", "grid-in");
+  for (const r of it.rates) {
+    const l = el("label", "lbl"); l.htmlFor = "pay_" + r; l.append(`Room at Rs ${r.toLocaleString("en-IN")} a day: policy pays (Rs)`);
+    const inp = el("input", "txt num"); inp.id = "pay_" + r; inp.inputMode = "decimal"; inp.value = a["pays_" + r] ?? ""; l.append(inp); g.append(l);
+  }
+  g.append(minutesInput(a)); form.append(g);
+}
+/* C3 */
+function viewC3(main, form, it) {
+  head(main, [el("span", "pid", it.id), el("span", null, it.minutes ? `about ${it.minutes} minutes` : "")]);
+  const s = el("section", "card sheet"); s.innerHTML = it.html; wrapTables(s); main.append(s);
+  form.append(el("h2", null, "Your answer"));
+  const a = answers.c3[it.id] || {}; const g = el("div", "grid-in");
+  const l1 = el("label", "lbl"); l1.htmlFor = "payable"; l1.append("Final payable (Rs)");
+  const p = el("input", "txt num"); p.id = "payable"; p.inputMode = "decimal"; p.value = a.payable ?? ""; l1.append(p); g.append(l1);
+  g.append(minutesInput(a)); form.append(g);
+  const rep = el("label", "opt"); rep.htmlFor = "repudiated";
+  const cb = el("input"); cb.type = "checkbox"; cb.id = "repudiated"; cb.checked = !!a.repudiated;
+  const body = el("div"); body.style.flex = "1"; body.style.minWidth = "0"; body.append("Repudiated (payable is 0)");
+  const ground = el("input", "txt"); ground.id = "ground"; ground.placeholder = "Ground, e.g. initial waiting period, Excl12"; ground.value = a.ground || ""; ground.style.marginTop = "6px";
+  ground.hidden = !cb.checked; body.append(ground);
+  cb.addEventListener("change", () => { ground.hidden = !cb.checked; if (cb.checked) { p.value = "0"; ground.focus(); } });
+  rep.append(cb, body); form.append(rep);
+}
+function minutesInput(a) {
+  const l = el("label", "lbl"); l.htmlFor = "minutes"; l.append("Minutes taken");
+  const m = el("input", "txt num"); m.id = "minutes"; m.inputMode = "numeric"; m.value = a.minutes ?? ""; m.placeholder = "filled in on save";
+  l.append(m); return l;
+}
+function wrapTables(root) { root.querySelectorAll("table").forEach(t => { if (!t.parentElement.classList.contains("tbl")) { const w = el("div", "tbl"); t.replaceWith(w); w.append(t); } }); }
+/* C4 */
+function viewC4(main, form, it) {
+  const h = head(main, [el("span", "pid", "Clause " + (idx + 1)), el("span", null, it.src)]);
+  h.append(el("div", "clause", it.text));
+  form.append(el("h2", null, "Tick every flag that applies (none = clear)"));
+  const a = answers.c4[it.id] || { flags: {}, spans: {} };
+  for (const f of DATA.c4.flags) {
+    const lab = el("label", "opt"); lab.htmlFor = "f_" + f;
+    const cb = el("input"); cb.type = "checkbox"; cb.id = "f_" + f; cb.checked = !!(a.flags && a.flags[f]);
+    const body = el("div"); body.style.flex = "1"; body.style.minWidth = "0";
+    body.append(el("b", null, f.replace(/_/g, " ")), el("small", null, DATA.c4.help[f]));
+    if (f !== "not_a_clause") {
+      const sp = el("input", "txt"); sp.id = "s_" + f; sp.placeholder = "the words that earn it"; sp.value = (a.spans && a.spans[f]) || ""; sp.style.marginTop = "6px";
+      sp.hidden = !cb.checked; cb.addEventListener("change", () => { sp.hidden = !cb.checked; if (cb.checked) sp.focus(); }); body.append(sp);
+    }
+    lab.append(cb, body); form.append(lab);
+  }
+}
+/* C7 */
+function viewC7(main, form, it) {
+  head(main, [el("span", "pid", it.id), el("span", "tag", it.part === 1 ? "Part 1 · letter" : "Part 2 · check rejection")]);
+  const s = el("section", "card sheet"); s.innerHTML = it.html; wrapTables(s); main.append(s);
+  form.append(el("h2", null, it.part === 1 ? "Is the letter right?" : "Was the check right?"));
+  radios(form, it.choices.map(([v, l]) => [v, l, null]), (answers.c7[it.id] || {}).answer);
+}
+
+/* ---------- saving ---------- */
+function elapsedMinutes() { return Math.max(1, Math.round((Date.now() - openedAt) / 60000)); }
+async function onSubmit(ev) {
+  ev.preventDefault();
+  const it = items(kit)[idx], note = $("noteBox").value.trim(), msg = $("formMsg"); let rec;
+  if (kit === "c1" || kit === "c7") {
+    const c = document.querySelector('input[name="ans"]:checked');
+    if (!c) { if (note) await persist(kit, it, { ...(answers[kit][it.id] || {}), answer: "", value: "", note }); msg.textContent = "Pick an answer to move on, or use the list to skip."; return; }
+    let value = "";
+    if (kit === "c1") {
+      if (c.value === "a") value = String(it.a.raw); else if (c.value === "b") value = String(it.b.raw); else if (c.value === "both") value = String(it.a.raw);
+      else if (c.value === "other") { value = ($("otherVal").value || "").trim(); if (!value) { msg.textContent = "Type the value, or pick another answer."; $("otherVal").focus(); return; } }
+    }
+    rec = { answer: c.value, value, note };
+  } else if (kit === "c2") {
+    rec = { note, minutes: $("minutes").value.trim() || String(elapsedMinutes()) };
+    for (const r of it.rates) { const v = $("pay_" + r).value.replace(/[,\s₹]/g, "").replace(/^rs\.?/i, ""); if (v && isNaN(+v)) { msg.textContent = "Amounts must be numbers."; $("pay_" + r).focus(); return; } rec["pays_" + r] = v; }
+    if (!it.rates.every(r => rec["pays_" + r] !== "")) { await persist(kit, it, rec); msg.textContent = "Saved. Fill all three amounts to mark this user done."; renderRail(document.querySelector(".rail-box")); renderMeter(); return; }
+  } else if (kit === "c3") {
+    const rep = $("repudiated").checked, v = $("payable").value.replace(/[,\s₹]/g, "").replace(/^rs\.?/i, "");
+    if (!rep && !v) { msg.textContent = "Enter the final payable, or tick Repudiated."; $("payable").focus(); return; }
+    if (v && isNaN(+v)) { msg.textContent = "The payable must be a number."; $("payable").focus(); return; }
+    rec = { payable: rep ? "0" : v, repudiated: rep, ground: rep ? $("ground").value.trim() : "", minutes: $("minutes").value.trim() || String(elapsedMinutes()), note };
+  } else if (kit === "c4") {
+    const flags = {}, spans = {};
+    for (const f of DATA.c4.flags) { if ($("f_" + f).checked) { flags[f] = 1; const s = $("s_" + f); if (s && s.value.trim()) spans[f] = s.value.trim(); } }
+    rec = { flags, spans, note, saved: true };
+  }
+  await persist(kit, it, rec);
+  const list = items(kit); let j = idx + 1;
+  while (j < list.length && isDone(kit, list[j])) j++;
+  if (j >= list.length) { j = list.findIndex(x => !isDone(kit, x) && isRequired(kit, x)); if (j < 0) j = list.findIndex(x => !isDone(kit, x)); }
+  if (j < 0) { renderKit(); $("formMsg").textContent = "Everything in this check is done. Thank you."; return; }
+  go(j);
+}
+
+document.addEventListener("keydown", e => {
+  if (!kit) return; const t = e.target;
+  if (t && (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && (t.type === "text" || t.type === "number")))) return;
+  if ((kit === "c1" || kit === "c7") && /^[1-6]$/.test(e.key)) { const r = document.querySelectorAll('input[name="ans"]')[+e.key - 1]; if (r) { r.checked = true; r.focus(); if (r.value === "other") $("otherVal").focus(); } }
+  else if (e.key === "Enter" && !e.metaKey && !e.ctrlKey && t.tagName !== "BUTTON" && t.tagName !== "A") { const f = $("decideForm"); if (f) { e.preventDefault(); f.requestSubmit(); } }
+});
+$("whoChip").addEventListener("click", () => { me = { label: "" }; renderAskWho(); });
+window.addEventListener("hashchange", route);
+
+/* ---------- connect ---------- */
+async function connect() {
+  const claude = window.claude;
+  if (!claude || !claude.use) { setStatus("Answers are kept in this browser only.", true); return; }
+  const [dbNs, userNs] = await Promise.all([claude.use("db"), claude.use("user")]);
+  uid = userNs ? await userNs.id() : null;
+  if (!dbNs || !uid) { setStatus("Sign in to claude.ai to save answers here; for now they stay in this browser.", true); return; }
+  db = dbNs;
+  const can = userNs ? await userNs.can("data.write") : null;
+  if (can === false) { writable = false; setStatus("You can only read here, so answers stay in this browser. Ask Daksh for Contributor access.", true); }
+  try { const m = await db.doc(`reviews/${uid}/meta/me`).get(); if (m.exists && m.data().label && !me.label) { me = { label: m.data().label }; renderWho(); } } catch (e) {}
+  let pending = ORDER.length;
+  const timer = setTimeout(() => { if (pending) setStatus("Saved answers can't be reached yet; new answers are kept in this browser.", true); }, 10000);
+  for (const k of ORDER) {
+    let first = true;
+    db.collection(`reviews/${uid}/${k}`).onSnapshot(snap => {
+      for (const d of snap.docs) { const v = d.data(); if (!v || !v.item) continue; const { item, by, at, ...rest } = v; answers[k][item] = rest; }
+      saveLocal();
+      if (!snap.metadata.fromCache && first) {
+        first = false; pending--;
+        if (!pending) { clearTimeout(timer); if (writable) setStatus("All answers saved here"); connected = true; route(); }
+      } else if (kit === k) { renderRail(document.querySelector(".rail-box")); renderMeter(); }
+      else if (!kit) renderHome();
+    }, err => { clearTimeout(timer); setStatus("Lost the link to saved answers (" + err.code + "); new answers stay in this browser.", true); });
+  }
+}
+
+async function boot() {
+  loadLocal(); renderWho();
+  try {
+    const get = n => fetch(n).then(r => { if (!r.ok) throw new Error(n); return r.json(); });
+    const [c1, pages, c2, c3, c4, c7] = await Promise.all(["c1_items.json", "c1_pages.json", "c2.json", "c3.json", "c4.json", "c7.json"].map(get));
+    DATA = { c1: { items: c1 }, c2, c3, c4, c7 }; PAGES = Object.fromEntries(pages.map(p => [p.key, p.text]));
+  } catch (e) { $("view").textContent = ""; $("view").append(el("p", "empty", "The checks didn't load. Reload the page to try again.")); return; }
+  route();
+  connect();
+}
+boot();
+</script>
