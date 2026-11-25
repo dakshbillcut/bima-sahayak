@@ -198,7 +198,7 @@ let kit = null, idx = 0, filter = "todo", openedAt = Date.now();
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const filled = v => !(v === null || v === undefined || v === "" || v === "unknown");
-const LOCAL = "bima_handchecks_v1";
+const LOCAL = "bima_handchecks_v2";   /* v1 copies are ignored after the 26 Nov reset */
 function loadLocal() { try { const v = JSON.parse(localStorage.getItem(LOCAL) || "{}"); if (v.answers) answers = { ...answers, ...v.answers }; if (v.me) me = v.me; } catch (e) {} }
 function saveLocal() { try { localStorage.setItem(LOCAL, JSON.stringify({ answers, me })); } catch (e) {} }
 function setStatus(text, bad) { const s = $("saveStatus"); s.textContent = text; s.classList.toggle("bad", !!bad); }
@@ -372,7 +372,6 @@ function howTo(k) {
     add("For each of the three room options, enter what the policy pays in rupees. Use the rules below, in that order. The product's own answer is not shown.");
   } else if (k === "c3") {
     add("Compute what the insurer pays, using the sheet's policy terms, the bill and the rule order on the sheet. If the claim is repudiated, tick it and give the ground.");
-    add("Minutes fill in from the time spent on the sheet; correct them if there was a break.");
   } else if (k === "c4") {
     add("Tick <b>every</b> flag that applies, and copy the words that earn it into the box beside it. No flag ticked means the clause is <b>clear</b>. About 30 to 40 seconds a clause.");
     add("Read the guideline once before starting (below). Judge the clause as written, not how insurers usually apply it.");
@@ -481,7 +480,7 @@ function viewC2(main, form, it) {
     const l = el("label", "lbl"); l.htmlFor = "pay_" + r; l.append(`Room at Rs ${r.toLocaleString("en-IN")} a day: policy pays (Rs)`);
     const inp = el("input", "txt num"); inp.id = "pay_" + r; inp.inputMode = "decimal"; inp.value = a["pays_" + r] ?? ""; l.append(inp); g.append(l);
   }
-  g.append(minutesInput(a)); form.append(g);
+  form.append(g);
 }
 /* C3 */
 function viewC3(main, form, it) {
@@ -491,7 +490,7 @@ function viewC3(main, form, it) {
   const a = answers.c3[it.id] || {}; const g = el("div", "grid-in");
   const l1 = el("label", "lbl"); l1.htmlFor = "payable"; l1.append("Final payable (Rs)");
   const p = el("input", "txt num"); p.id = "payable"; p.inputMode = "decimal"; p.value = a.payable ?? ""; l1.append(p); g.append(l1);
-  g.append(minutesInput(a)); form.append(g);
+  form.append(g);
   const rep = el("label", "opt"); rep.htmlFor = "repudiated";
   const cb = el("input"); cb.type = "checkbox"; cb.id = "repudiated"; cb.checked = !!a.repudiated;
   const body = el("div"); body.style.flex = "1"; body.style.minWidth = "0"; body.append("Repudiated (payable is 0)");
@@ -547,14 +546,14 @@ async function onSubmit(ev) {
     }
     rec = { answer: c.value, value, note };
   } else if (kit === "c2") {
-    rec = { note, minutes: $("minutes").value.trim() || String(elapsedMinutes()) };
+    rec = { note };
     for (const r of it.rates) { const v = $("pay_" + r).value.replace(/[,\s₹]/g, "").replace(/^rs\.?/i, ""); if (v && isNaN(+v)) { msg.textContent = "Amounts must be numbers."; $("pay_" + r).focus(); return; } rec["pays_" + r] = v; }
     if (!it.rates.every(r => rec["pays_" + r] !== "")) { await persist(kit, it, rec); msg.textContent = "Saved. Fill all three amounts to mark this user done."; renderRail(document.querySelector(".rail-box")); renderMeter(); return; }
   } else if (kit === "c3") {
     const rep = $("repudiated").checked, v = $("payable").value.replace(/[,\s₹]/g, "").replace(/^rs\.?/i, "");
     if (!rep && !v) { msg.textContent = "Enter the final payable, or tick Repudiated."; $("payable").focus(); return; }
     if (v && isNaN(+v)) { msg.textContent = "The payable must be a number."; $("payable").focus(); return; }
-    rec = { payable: rep ? "0" : v, repudiated: rep, ground: rep ? $("ground").value.trim() : "", minutes: $("minutes").value.trim() || String(elapsedMinutes()), note };
+    rec = { payable: rep ? "0" : v, repudiated: rep, ground: rep ? $("ground").value.trim() : "", note };
   } else if (kit === "c4") {
     const flags = {}, spans = {};
     for (const f of DATA.c4.flags) { if ($("f_" + f).checked) { flags[f] = 1; const s = $("s_" + f); if (s && s.value.trim()) spans[f] = s.value.trim(); } }
@@ -593,7 +592,10 @@ async function connect() {
   for (const k of ORDER) {
     let first = true;
     db.collection(`reviews/${uid}/${k}`).onSnapshot(snap => {
-      for (const d of snap.docs) { const v = d.data(); if (!v || !v.item) continue; const { item, by, at, ...rest } = v; answers[k][item] = rest; }
+      /* the store is the record once connected: rebuild from it, never merge an old browser copy */
+      const fresh = {};
+      for (const d of snap.docs) { const v = d.data(); if (!v || !v.item) continue; const { item, by, at, ...rest } = v; fresh[item] = rest; }
+      answers[k] = fresh;
       saveLocal();
       if (!snap.metadata.fromCache && first) {
         first = false; pending--;
