@@ -339,6 +339,19 @@ Under **What would I pay?**, leave ₹2,00,000, ₹5,00,000, 4 days, ₹8,000 a 
 and click **Work it out**: the engine's figure with every deduction and its
 clause. The sum insured is asked for, because a wording never states yours.
 
+**Voice (only with `BIMA_MODE=online` and `SARVAM_API_KEY`; otherwise skip
+it).** Click **Speak**, say "मेरी पॉलिसी में रूम रेंट की लिमिट कितनी है?",
+then click **Stop**.
+
+> The words heard appear in the box, so you can see what the system understood,
+> and they are answered like typed text. Speech goes to Sarvam through our
+> server, and the key never reaches the browser. On 30 recorded questions from
+> several speakers, 24 got the same answer as the typed question, and 28 when
+> the script's spelled-out numbers count as digits (`reports/A1_voice.md`).
+
+Click **Listen** under the answer: it is read aloud in the answer's language.
+With voice off, both buttons explain why and the text box works as before.
+
 ---
 
 ## If something goes wrong

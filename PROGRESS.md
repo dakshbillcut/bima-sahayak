@@ -273,9 +273,21 @@ of `personal/policy.py`, superseded by the one on `main`.
   a comparison: 20/30, and 23/30 with digits.
 * **Found:** the explainer's clause search answers "64" and "sixty four"
   differently. Speech-to-text writes digits, so this costs voice users.
-* **Still open (A1 step 4):** `src/bima/api/voice.py` still sends
-  `saarika:v2`. Change it to `saaras:v4` and add `mode=transcribe`, as in
-  `scripts/voice_sarvam_transcribe.py`.
+* **A1 step 4 (voice) done, same day** (`24b31e4`, `6b4964a`): `voice.py`
+  now sends `saaras:v4` with `mode=transcribe` (the retired `saarika:v2` is
+  gone), records the Sarvam facts with the date, and passes on the browser's
+  audio type. Text to speech is new: `POST /api/voice/speak` (`bulbul:v4-flash`,
+  2,500 characters max, cut at a sentence end). The Ask screen has **Speak**
+  and **Listen**, both off with the server's reason when voice is
+  unavailable. `tests/test_api_voice.py` (27 tests, fake Sarvam, no network);
+  suite 1,979 passed, 3 skipped. Live check through the routes: m4a and
+  WebM/Opus (auto-detected Hindi) transcribed right; read-aloud in English and
+  Hindi transcribes back to the exact sentence.
+* **No voice model is trained.** Decision D2 is "voice input through a
+  Sarvam API key; no voice model running on the laptop". The 30 clips are the
+  test set.
+* **Cost per minute (prompt T2):** speech to text Rs 0.49 a minute of audio;
+  read-aloud Rs 2 per 1,000 characters (`docs/LAPTOP_SETUP.md` §7).
 
 #### Decisions made on my own (November)
 

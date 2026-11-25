@@ -250,10 +250,12 @@ regenerated once, and then the template answer is used.
    tool-use loop, lock on every reply, regenerate once, then the template.
    Responses are cached to disk by (model, prompt hash, parameters), so tests
    never call a live API. `POST /api/assistant/turn`.
-4. **Voice.** Speech-to-text: `saaras:v4`, 30 s per REST call. Text-to-speech:
-   `bulbul`. Both verified on 18 Nov 2026 against docs.sarvam.ai, and recorded at
-   the top of `voice.py`. The current file sends `saarika:v2`, which is no longer
-   listed. Keys stay on the server, and the text box remains the fallback.
+4. **Voice. DONE 26 Nov** (`24b31e4`, `6b4964a`). Speech to text: `saaras:v4`,
+   `mode=transcribe`. Text to speech: `bulbul:v4-flash` at `POST /api/voice/speak`.
+   Both re-checked on 26 Nov 2026 against docs.sarvam.ai and recorded at the top
+   of `voice.py`. The Ask screen has Speak and Listen. Keys stay on the server,
+   and the text box remains the fallback. The voice part of step 5's evaluation
+   is also done (`reports/A1_voice.md`: 24/30, or 28/30 with digits).
 5. **Evaluations** (`reports/A1_*.md`): 100 profiles against an independent
    shortlist script; 50 scripted dialogues (25 English, 25 Hindi/Hinglish)
    for slot accuracy; the 350 explainer questions × 3 samples (answer and

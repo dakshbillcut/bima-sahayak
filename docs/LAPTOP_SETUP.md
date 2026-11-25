@@ -151,6 +151,16 @@ Set `BIMA_MODE=offline` to go back to templates without deleting your keys —
 which is what you should do before presenting, so a bad wifi connection cannot
 interrupt you.
 
+**Voice** needs only `SARVAM_API_KEY` and `BIMA_MODE=online`, not the Anthropic
+key. On **Ask about a policy**, **Speak** records up to 25 seconds and
+**Listen** reads an answer aloud. The browser asks for the microphone the
+first time. Open the demo at `http://127.0.0.1:8000` (as the server prints it),
+because browsers only allow the microphone on this machine's own address or
+https. Cost (Sarvam prices on 26 Nov 2026,
+before GST): speech to text Rs 0.49 per minute of audio, so a 5-second question
+costs about 4 paise; read-aloud Rs 2 per 1,000 characters, so a 200-character
+answer costs about 40 paise.
+
 ---
 
 ## 8. Editing the user interface
