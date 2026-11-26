@@ -805,3 +805,18 @@ set), and A1 paraphrases v1–v4 (written after the n = 12 run). Whether the
 **prompt wording** itself was tuned on these claims is not recorded. The
 honest framing: the LLM experiments have no held-out tuning set, and their
 debug claims are the first claims of every test set.
+
+### 22. Hand checks imported (26 Nov 2026, Track B)
+
+**Provenance:** one set of answers per check, entered under the owner's account; the owner's statement (26 Nov): every answer was worked out by hand and loaded into the page together with a script. Checks C1, C2, C3, C4 and C7 have one reader; C5, C6 and C8 were dropped (section 18).
+
+| Item | What | n / interval | File |
+|---|---|---|---|
+| C1 (R6 review) | 161 items reviewed (131 required, 30 optional); audit of 20 agreed cells: 1 not confirmed (0.05 [0.009, 0.236]); silver 254 values, 119 "not stated", 2 undecided | 375 cells | `results/r6_review.json`, `tools/r6/r6_review_Daksh.csv` |
+| C1 parser score | v. silver after review, hosp21: P 0.752 [0.665, 0.829], R 0.529 [0.452, 0.603]; annotator A P 0.950 / R 0.871, B P 0.885 / R 0.771 | policy-cluster bootstrap | same |
+| C3 | engine agrees with the hand calculation on 40 / 40 claims (within Rs 1), Wilson [0.912, 1.0]; minutes are the kit's estimates | 40 claims | `results/b3_handcalc.json`, `reports/B3_handcalc.md`, `tools/handcalc/results_daksh.csv` |
+| C4 labels | 300 clauses (102 dev, 198 test), one labeller; prevalence: undefined term 16%, ambiguous 6%, not a clause 4.7%, discretionary 4%, hidden limitation 2.7%, conflicting 0 | 300 | `data/benchmarks/b6/gold.json`, `results/b6_gold.json` |
+| C4 classifier | B6 ModernBERT-large (mean of 5 seeds) on the human test set: macro-F1 0.368 (4 flags with positives); Claude pre-labels 0.399; Gemini 0.280. No flag reaches 0.80 precision on human dev with >= 10 predictions, so no display threshold | 198 test / 102 dev | `results/b6_gold_scores.json`, `scripts/score_b6_on_gold.py` |
+| C2, C7 | answers converted for Track A's importers (A2 estimate, A5 letters) | 10 users, 45 items | `tools/handcheck_a2/results_daksh.csv`, `tools/letter_review_answers_daksh.csv` |
+| Not done | LLM zero-shot baseline for B6 (planned within the $1.46 left in `B6_termrisk`); rule-detector baseline | — | — |
+

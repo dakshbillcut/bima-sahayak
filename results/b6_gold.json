@@ -1,0 +1,136 @@
+{
+  "labelled_by_both": 300,
+  "kappa": {
+    "ambiguous": null,
+    "discretionary": null,
+    "undefined_term": null,
+    "conflicting": null,
+    "hidden_limitation": null,
+    "not_a_clause": null
+  },
+  "kappa_dev": {
+    "ambiguous": null,
+    "discretionary": null,
+    "undefined_term": null,
+    "conflicting": null,
+    "hidden_limitation": null,
+    "not_a_clause": null
+  },
+  "kappa_test": {
+    "ambiguous": null,
+    "discretionary": null,
+    "undefined_term": null,
+    "conflicting": null,
+    "hidden_limitation": null,
+    "not_a_clause": null
+  },
+  "disagreements": [],
+  "prevalence": {
+    "ambiguous": 0.06,
+    "discretionary": 0.04,
+    "undefined_term": 0.16,
+    "conflicting": 0.0,
+    "hidden_limitation": 0.0267,
+    "not_a_clause": 0.0467
+  },
+  "readers": 1,
+  "prelabel_vs_gold_claude": {
+    "ambiguous": {
+      "precision": 0.193,
+      "recall": 0.6111,
+      "n": 300
+    },
+    "discretionary": {
+      "precision": 0.55,
+      "recall": 0.9167,
+      "n": 300
+    },
+    "undefined_term": {
+      "precision": 0.3435,
+      "recall": 0.9375,
+      "n": 300
+    },
+    "conflicting": {
+      "precision": 0.0,
+      "recall": null,
+      "n": 300
+    },
+    "hidden_limitation": {
+      "precision": 0.0893,
+      "recall": 0.625,
+      "n": 300
+    },
+    "not_a_clause": {
+      "precision": 0.75,
+      "recall": 0.4286,
+      "n": 300
+    }
+  },
+  "prelabel_vs_gold_gemini": {
+    "ambiguous": {
+      "precision": 0.1176,
+      "recall": 0.3333,
+      "n": 300
+    },
+    "discretionary": {
+      "precision": 0.5333,
+      "recall": 0.6667,
+      "n": 300
+    },
+    "undefined_term": {
+      "precision": 0.2923,
+      "recall": 0.7917,
+      "n": 300
+    },
+    "conflicting": {
+      "precision": null,
+      "recall": null,
+      "n": 300
+    },
+    "hidden_limitation": {
+      "precision": 0.0435,
+      "recall": 0.125,
+      "n": 300
+    },
+    "not_a_clause": {
+      "precision": 0.0435,
+      "recall": 0.0714,
+      "n": 300
+    }
+  },
+  "kit": "term_review",
+  "replaces": "N-B6-4 (classifier scored on silver labels only); the 0.80-precision threshold",
+  "fake_input": false,
+  "_provenance": {
+    "script": "scripts\\import_term_review.py",
+    "argv": [
+      "tools/term_review/term_labels_Daksh.csv"
+    ],
+    "git": {
+      "commit": "76df3d6896ce",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-26T05:40:41+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "tools\\term_review\\term_labels_Daksh.csv": {
+        "exists": true,
+        "bytes": 21543,
+        "sha256": "d324aa5dd0b50a06"
+      }
+    }
+  }
+}

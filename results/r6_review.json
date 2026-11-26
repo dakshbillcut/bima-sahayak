@@ -1,0 +1,5707 @@
+{
+  "kit": "r6_review",
+  "replaces": "V1 field precision 46/50 (agent-judged sample); adds parser precision and recall per field against the human-audited silver set (R6)",
+  "fake_input": false,
+  "review_file": "r6_review_Daksh.csv",
+  "coverage": {
+    "items_on_page": 161,
+    "answered": 161,
+    "required_hosp21": 131,
+    "required_answered": 131,
+    "answers": {
+      "both": 72,
+      "b": 19,
+      "not_stated": 34,
+      "other": 7,
+      "a": 27,
+      "cant_tell": 2
+    }
+  },
+  "audit": {
+    "n": 20,
+    "judged": 20,
+    "not_confirmed": 1,
+    "error_rate": 0.05,
+    "ci": [
+      0.0089,
+      0.2361
+    ],
+    "ids": [
+      "p17:proportionate_deduction"
+    ]
+  },
+  "silver_after_review": {
+    "ns": 119,
+    "value": 254,
+    "undecided": 2
+  },
+  "sets": {
+    "all25": {
+      "silver": {
+        "ns": 119,
+        "value": 254,
+        "undecided": 2
+      },
+      "parser": {
+        "precision": {
+          "point": 0.7377,
+          "ci": [
+            0.6522,
+            0.8125
+          ],
+          "n": 183,
+          "clusters": 24,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.5315,
+          "ci": [
+            0.4569,
+            0.6024
+          ],
+          "n": 254,
+          "clusters": 25,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 17,
+            "pred": 24,
+            "ref_values": 20,
+            "precision": 0.7083,
+            "precision_ci": [
+              0.5083,
+              0.8509
+            ],
+            "recall": 0.85,
+            "recall_ci": [
+              0.6396,
+              0.9476
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 18,
+            "pred": 23,
+            "ref_values": 25,
+            "precision": 0.7826,
+            "precision_ci": [
+              0.581,
+              0.9034
+            ],
+            "recall": 0.72,
+            "recall_ci": [
+              0.5242,
+              0.8572
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 3,
+            "pred": 13,
+            "ref_values": 12,
+            "precision": 0.2308,
+            "precision_ci": [
+              0.0818,
+              0.5026
+            ],
+            "recall": 0.25,
+            "recall_ci": [
+              0.0889,
+              0.5323
+            ]
+          },
+          "icu_limit": {
+            "tp": 1,
+            "pred": 2,
+            "ref_values": 13,
+            "precision": 0.5,
+            "precision_ci": [
+              0.0945,
+              0.9055
+            ],
+            "recall": 0.0769,
+            "recall_ci": [
+              0.0137,
+              0.3331
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 4,
+            "pred": 5,
+            "ref_values": 19,
+            "precision": 0.8,
+            "precision_ci": [
+              0.3755,
+              0.9638
+            ],
+            "recall": 0.2105,
+            "recall_ci": [
+              0.0851,
+              0.4333
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 0,
+            "pred": 0,
+            "ref_values": 12,
+            "precision": null,
+            "precision_ci": null,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 10,
+            "pred": 11,
+            "ref_values": 19,
+            "precision": 0.9091,
+            "precision_ci": [
+              0.6226,
+              0.9838
+            ],
+            "recall": 0.5263,
+            "recall_ci": [
+              0.3171,
+              0.7267
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 10,
+            "pred": 11,
+            "ref_values": 16,
+            "precision": 0.9091,
+            "precision_ci": [
+              0.6226,
+              0.9838
+            ],
+            "recall": 0.625,
+            "recall_ci": [
+              0.3864,
+              0.8152
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 0.6471,
+            "recall_ci": [
+              0.413,
+              0.8269
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 11,
+            "pred": 14,
+            "ref_values": 21,
+            "precision": 0.7857,
+            "precision_ci": [
+              0.5241,
+              0.9243
+            ],
+            "recall": 0.5238,
+            "recall_ci": [
+              0.3237,
+              0.7166
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 6,
+            "pred": 6,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.6097,
+              1.0
+            ],
+            "recall": 0.5455,
+            "recall_ci": [
+              0.2801,
+              0.7873
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 7,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 0.7778,
+            "precision_ci": [
+              0.4526,
+              0.9368
+            ],
+            "recall": 0.6364,
+            "recall_ci": [
+              0.3538,
+              0.8483
+            ]
+          },
+          "day_care_covered": {
+            "tp": 12,
+            "pred": 15,
+            "ref_values": 22,
+            "precision": 0.8,
+            "precision_ci": [
+              0.5481,
+              0.9295
+            ],
+            "recall": 0.5455,
+            "recall_ci": [
+              0.3466,
+              0.7308
+            ]
+          },
+          "ayush_covered": {
+            "tp": 14,
+            "pred": 16,
+            "ref_values": 22,
+            "precision": 0.875,
+            "precision_ci": [
+              0.6398,
+              0.965
+            ],
+            "recall": 0.6364,
+            "recall_ci": [
+              0.4295,
+              0.8027
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 11,
+            "pred": 23,
+            "ref_values": 14,
+            "precision": 0.4783,
+            "precision_ci": [
+              0.2924,
+              0.6704
+            ],
+            "recall": 0.7857,
+            "recall_ci": [
+              0.5241,
+              0.9243
+            ]
+          }
+        }
+      },
+      "annotator_a": {
+        "precision": {
+          "point": 0.952,
+          "ci": [
+            0.9213,
+            0.9793
+          ],
+          "n": 229,
+          "clusters": 25,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.8583,
+          "ci": [
+            0.8229,
+            0.8927
+          ],
+          "n": 254,
+          "clusters": 25,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 17,
+            "pred": 22,
+            "ref_values": 20,
+            "precision": 0.7727,
+            "precision_ci": [
+              0.5656,
+              0.8988
+            ],
+            "recall": 0.85,
+            "recall_ci": [
+              0.6396,
+              0.9476
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 23,
+            "pred": 25,
+            "ref_values": 25,
+            "precision": 0.92,
+            "precision_ci": [
+              0.7503,
+              0.9778
+            ],
+            "recall": 0.92,
+            "recall_ci": [
+              0.7503,
+              0.9778
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 7,
+            "pred": 8,
+            "ref_values": 12,
+            "precision": 0.875,
+            "precision_ci": [
+              0.5291,
+              0.9776
+            ],
+            "recall": 0.5833,
+            "recall_ci": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "icu_limit": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 13,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.6923,
+            "recall_ci": [
+              0.4237,
+              0.8732
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 17,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.9444,
+            "precision_ci": [
+              0.7424,
+              0.9901
+            ],
+            "recall": 0.8947,
+            "recall_ci": [
+              0.6861,
+              0.9706
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 10,
+            "pred": 12,
+            "ref_values": 12,
+            "precision": 0.8333,
+            "precision_ci": [
+              0.552,
+              0.953
+            ],
+            "recall": 0.8333,
+            "recall_ci": [
+              0.552,
+              0.953
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 19,
+            "pred": 19,
+            "ref_values": 19,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8318,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8318,
+              1.0
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 16,
+            "pred": 16,
+            "ref_values": 16,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8064,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 0.8824,
+            "recall_ci": [
+              0.6566,
+              0.9671
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 18,
+            "pred": 18,
+            "ref_values": 21,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8241,
+              1.0
+            ],
+            "recall": 0.8571,
+            "recall_ci": [
+              0.6536,
+              0.9502
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "day_care_covered": {
+            "tp": 20,
+            "pred": 20,
+            "ref_values": 22,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8389,
+              1.0
+            ],
+            "recall": 0.9091,
+            "recall_ci": [
+              0.7219,
+              0.9747
+            ]
+          },
+          "ayush_covered": {
+            "tp": 20,
+            "pred": 20,
+            "ref_values": 22,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8389,
+              1.0
+            ],
+            "recall": 0.9091,
+            "recall_ci": [
+              0.7219,
+              0.9747
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 5,
+            "pred": 5,
+            "ref_values": 14,
+            "precision": 1.0,
+            "precision_ci": [
+              0.5655,
+              1.0
+            ],
+            "recall": 0.3571,
+            "recall_ci": [
+              0.1634,
+              0.6124
+            ]
+          }
+        }
+      },
+      "annotator_b": {
+        "precision": {
+          "point": 0.8489,
+          "ci": [
+            0.7742,
+            0.9057
+          ],
+          "n": 225,
+          "clusters": 25,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.752,
+          "ci": [
+            0.6553,
+            0.8326
+          ],
+          "n": 254,
+          "clusters": 25,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 13,
+            "pred": 17,
+            "ref_values": 20,
+            "precision": 0.7647,
+            "precision_ci": [
+              0.5274,
+              0.9044
+            ],
+            "recall": 0.65,
+            "recall_ci": [
+              0.4329,
+              0.8188
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 19,
+            "pred": 22,
+            "ref_values": 25,
+            "precision": 0.8636,
+            "precision_ci": [
+              0.6667,
+              0.9525
+            ],
+            "recall": 0.76,
+            "recall_ci": [
+              0.5657,
+              0.885
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 12,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.75,
+            "recall_ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "icu_limit": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 13,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.6923,
+            "recall_ci": [
+              0.4237,
+              0.8732
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 16,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.8889,
+            "precision_ci": [
+              0.672,
+              0.969
+            ],
+            "recall": 0.8421,
+            "recall_ci": [
+              0.6243,
+              0.9448
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 5,
+            "pred": 10,
+            "ref_values": 12,
+            "precision": 0.5,
+            "precision_ci": [
+              0.2366,
+              0.7634
+            ],
+            "recall": 0.4167,
+            "recall_ci": [
+              0.1933,
+              0.6805
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 19,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 0.7895,
+            "recall_ci": [
+              0.5667,
+              0.9149
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 13,
+            "pred": 13,
+            "ref_values": 16,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7719,
+              1.0
+            ],
+            "recall": 0.8125,
+            "recall_ci": [
+              0.5699,
+              0.9341
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 13,
+            "pred": 14,
+            "ref_values": 17,
+            "precision": 0.9286,
+            "precision_ci": [
+              0.6853,
+              0.9873
+            ],
+            "recall": 0.7647,
+            "recall_ci": [
+              0.5274,
+              0.9044
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 16,
+            "pred": 20,
+            "ref_values": 21,
+            "precision": 0.8,
+            "precision_ci": [
+              0.584,
+              0.9193
+            ],
+            "recall": 0.7619,
+            "recall_ci": [
+              0.5491,
+              0.8937
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 9,
+            "pred": 10,
+            "ref_values": 11,
+            "precision": 0.9,
+            "precision_ci": [
+              0.5958,
+              0.9821
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "day_care_covered": {
+            "tp": 18,
+            "pred": 22,
+            "ref_values": 22,
+            "precision": 0.8182,
+            "precision_ci": [
+              0.6148,
+              0.9269
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.6148,
+              0.9269
+            ]
+          },
+          "ayush_covered": {
+            "tp": 17,
+            "pred": 19,
+            "ref_values": 22,
+            "precision": 0.8947,
+            "precision_ci": [
+              0.6861,
+              0.9706
+            ],
+            "recall": 0.7727,
+            "recall_ci": [
+              0.5656,
+              0.8988
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 10,
+            "pred": 18,
+            "ref_values": 14,
+            "precision": 0.5556,
+            "precision_ci": [
+              0.3372,
+              0.7544
+            ],
+            "recall": 0.7143,
+            "recall_ci": [
+              0.4535,
+              0.8828
+            ]
+          }
+        }
+      }
+    },
+    "hosp21": {
+      "silver": {
+        "ns": 73,
+        "value": 240,
+        "undecided": 2
+      },
+      "parser": {
+        "precision": {
+          "point": 0.7515,
+          "ci": [
+            0.6646,
+            0.8291
+          ],
+          "n": 169,
+          "clusters": 20,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.5292,
+          "ci": [
+            0.4523,
+            0.6026
+          ],
+          "n": 240,
+          "clusters": 21,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 13,
+            "pred": 20,
+            "ref_values": 16,
+            "precision": 0.65,
+            "precision_ci": [
+              0.4329,
+              0.8188
+            ],
+            "recall": 0.8125,
+            "recall_ci": [
+              0.5699,
+              0.9341
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 14,
+            "pred": 19,
+            "ref_values": 21,
+            "precision": 0.7368,
+            "precision_ci": [
+              0.5121,
+              0.8819
+            ],
+            "recall": 0.6667,
+            "recall_ci": [
+              0.4537,
+              0.8281
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 3,
+            "pred": 13,
+            "ref_values": 12,
+            "precision": 0.2308,
+            "precision_ci": [
+              0.0818,
+              0.5026
+            ],
+            "recall": 0.25,
+            "recall_ci": [
+              0.0889,
+              0.5323
+            ]
+          },
+          "icu_limit": {
+            "tp": 1,
+            "pred": 2,
+            "ref_values": 13,
+            "precision": 0.5,
+            "precision_ci": [
+              0.0945,
+              0.9055
+            ],
+            "recall": 0.0769,
+            "recall_ci": [
+              0.0137,
+              0.3331
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 4,
+            "pred": 5,
+            "ref_values": 19,
+            "precision": 0.8,
+            "precision_ci": [
+              0.3755,
+              0.9638
+            ],
+            "recall": 0.2105,
+            "recall_ci": [
+              0.0851,
+              0.4333
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 0,
+            "pred": 0,
+            "ref_values": 12,
+            "precision": null,
+            "precision_ci": null,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 10,
+            "pred": 11,
+            "ref_values": 19,
+            "precision": 0.9091,
+            "precision_ci": [
+              0.6226,
+              0.9838
+            ],
+            "recall": 0.5263,
+            "recall_ci": [
+              0.3171,
+              0.7267
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 10,
+            "pred": 11,
+            "ref_values": 16,
+            "precision": 0.9091,
+            "precision_ci": [
+              0.6226,
+              0.9838
+            ],
+            "recall": 0.625,
+            "recall_ci": [
+              0.3864,
+              0.8152
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 0.6471,
+            "recall_ci": [
+              0.413,
+              0.8269
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 11,
+            "pred": 14,
+            "ref_values": 19,
+            "precision": 0.7857,
+            "precision_ci": [
+              0.5241,
+              0.9243
+            ],
+            "recall": 0.5789,
+            "recall_ci": [
+              0.3628,
+              0.7686
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 6,
+            "pred": 6,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.6097,
+              1.0
+            ],
+            "recall": 0.5455,
+            "recall_ci": [
+              0.2801,
+              0.7873
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 7,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 0.7778,
+            "precision_ci": [
+              0.4526,
+              0.9368
+            ],
+            "recall": 0.6364,
+            "recall_ci": [
+              0.3538,
+              0.8483
+            ]
+          },
+          "day_care_covered": {
+            "tp": 12,
+            "pred": 14,
+            "ref_values": 20,
+            "precision": 0.8571,
+            "precision_ci": [
+              0.6006,
+              0.9599
+            ],
+            "recall": 0.6,
+            "recall_ci": [
+              0.3866,
+              0.7812
+            ]
+          },
+          "ayush_covered": {
+            "tp": 14,
+            "pred": 15,
+            "ref_values": 20,
+            "precision": 0.9333,
+            "precision_ci": [
+              0.7018,
+              0.9881
+            ],
+            "recall": 0.7,
+            "recall_ci": [
+              0.481,
+              0.8545
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 11,
+            "pred": 19,
+            "ref_values": 14,
+            "precision": 0.5789,
+            "precision_ci": [
+              0.3628,
+              0.7686
+            ],
+            "recall": 0.7857,
+            "recall_ci": [
+              0.5241,
+              0.9243
+            ]
+          }
+        }
+      },
+      "annotator_a": {
+        "precision": {
+          "point": 0.95,
+          "ci": [
+            0.9183,
+            0.9783
+          ],
+          "n": 220,
+          "clusters": 21,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.8708,
+          "ci": [
+            0.8408,
+            0.9031
+          ],
+          "n": 240,
+          "clusters": 21,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 13,
+            "pred": 18,
+            "ref_values": 16,
+            "precision": 0.7222,
+            "precision_ci": [
+              0.4913,
+              0.875
+            ],
+            "recall": 0.8125,
+            "recall_ci": [
+              0.5699,
+              0.9341
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 19,
+            "pred": 21,
+            "ref_values": 21,
+            "precision": 0.9048,
+            "precision_ci": [
+              0.7109,
+              0.9735
+            ],
+            "recall": 0.9048,
+            "recall_ci": [
+              0.7109,
+              0.9735
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 7,
+            "pred": 8,
+            "ref_values": 12,
+            "precision": 0.875,
+            "precision_ci": [
+              0.5291,
+              0.9776
+            ],
+            "recall": 0.5833,
+            "recall_ci": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "icu_limit": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 13,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.6923,
+            "recall_ci": [
+              0.4237,
+              0.8732
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 17,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.9444,
+            "precision_ci": [
+              0.7424,
+              0.9901
+            ],
+            "recall": 0.8947,
+            "recall_ci": [
+              0.6861,
+              0.9706
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 10,
+            "pred": 12,
+            "ref_values": 12,
+            "precision": 0.8333,
+            "precision_ci": [
+              0.552,
+              0.953
+            ],
+            "recall": 0.8333,
+            "recall_ci": [
+              0.552,
+              0.953
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 19,
+            "pred": 19,
+            "ref_values": 19,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8318,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8318,
+              1.0
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 16,
+            "pred": 16,
+            "ref_values": 16,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8064,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 0.8824,
+            "recall_ci": [
+              0.6566,
+              0.9671
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 17,
+            "pred": 17,
+            "ref_values": 19,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8157,
+              1.0
+            ],
+            "recall": 0.8947,
+            "recall_ci": [
+              0.6861,
+              0.9706
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "day_care_covered": {
+            "tp": 20,
+            "pred": 20,
+            "ref_values": 20,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8389,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8389,
+              1.0
+            ]
+          },
+          "ayush_covered": {
+            "tp": 20,
+            "pred": 20,
+            "ref_values": 20,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8389,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8389,
+              1.0
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 5,
+            "pred": 5,
+            "ref_values": 14,
+            "precision": 1.0,
+            "precision_ci": [
+              0.5655,
+              1.0
+            ],
+            "recall": 0.3571,
+            "recall_ci": [
+              0.1634,
+              0.6124
+            ]
+          }
+        }
+      },
+      "annotator_b": {
+        "precision": {
+          "point": 0.8852,
+          "ci": [
+            0.8263,
+            0.9315
+          ],
+          "n": 209,
+          "clusters": 21,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.7708,
+          "ci": [
+            0.6748,
+            0.8504
+          ],
+          "n": 240,
+          "clusters": 21,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 11,
+            "pred": 14,
+            "ref_values": 16,
+            "precision": 0.7857,
+            "precision_ci": [
+              0.5241,
+              0.9243
+            ],
+            "recall": 0.6875,
+            "recall_ci": [
+              0.444,
+              0.8584
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 17,
+            "pred": 19,
+            "ref_values": 21,
+            "precision": 0.8947,
+            "precision_ci": [
+              0.6861,
+              0.9706
+            ],
+            "recall": 0.8095,
+            "recall_ci": [
+              0.6,
+              0.9233
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 12,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.75,
+            "recall_ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "icu_limit": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 13,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.6923,
+            "recall_ci": [
+              0.4237,
+              0.8732
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 16,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.8889,
+            "precision_ci": [
+              0.672,
+              0.969
+            ],
+            "recall": 0.8421,
+            "recall_ci": [
+              0.6243,
+              0.9448
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 5,
+            "pred": 10,
+            "ref_values": 12,
+            "precision": 0.5,
+            "precision_ci": [
+              0.2366,
+              0.7634
+            ],
+            "recall": 0.4167,
+            "recall_ci": [
+              0.1933,
+              0.6805
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 19,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 0.7895,
+            "recall_ci": [
+              0.5667,
+              0.9149
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 13,
+            "pred": 13,
+            "ref_values": 16,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7719,
+              1.0
+            ],
+            "recall": 0.8125,
+            "recall_ci": [
+              0.5699,
+              0.9341
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 13,
+            "pred": 14,
+            "ref_values": 17,
+            "precision": 0.9286,
+            "precision_ci": [
+              0.6853,
+              0.9873
+            ],
+            "recall": 0.7647,
+            "recall_ci": [
+              0.5274,
+              0.9044
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 15,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.8333,
+            "precision_ci": [
+              0.6078,
+              0.9416
+            ],
+            "recall": 0.7895,
+            "recall_ci": [
+              0.5667,
+              0.9149
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 9,
+            "pred": 10,
+            "ref_values": 11,
+            "precision": 0.9,
+            "precision_ci": [
+              0.5958,
+              0.9821
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "day_care_covered": {
+            "tp": 18,
+            "pred": 20,
+            "ref_values": 20,
+            "precision": 0.9,
+            "precision_ci": [
+              0.699,
+              0.9721
+            ],
+            "recall": 0.9,
+            "recall_ci": [
+              0.699,
+              0.9721
+            ]
+          },
+          "ayush_covered": {
+            "tp": 16,
+            "pred": 17,
+            "ref_values": 20,
+            "precision": 0.9412,
+            "precision_ci": [
+              0.7302,
+              0.9895
+            ],
+            "recall": 0.8,
+            "recall_ci": [
+              0.584,
+              0.9193
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 10,
+            "pred": 14,
+            "ref_values": 14,
+            "precision": 0.7143,
+            "precision_ci": [
+              0.4535,
+              0.8828
+            ],
+            "recall": 0.7143,
+            "recall_ci": [
+              0.4535,
+              0.8828
+            ]
+          }
+        }
+      }
+    },
+    "hosp19": {
+      "silver": {
+        "ns": 60,
+        "value": 224,
+        "undecided": 1
+      },
+      "parser": {
+        "precision": {
+          "point": 0.775,
+          "ci": [
+            0.6974,
+            0.8443
+          ],
+          "n": 160,
+          "clusters": 19,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.5536,
+          "ci": [
+            0.4847,
+            0.6244
+          ],
+          "n": 224,
+          "clusters": 19,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 12,
+            "pred": 19,
+            "ref_values": 15,
+            "precision": 0.6316,
+            "precision_ci": [
+              0.4104,
+              0.8085
+            ],
+            "recall": 0.8,
+            "recall_ci": [
+              0.5481,
+              0.9295
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 14,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.7778,
+            "precision_ci": [
+              0.5479,
+              0.91
+            ],
+            "recall": 0.7368,
+            "recall_ci": [
+              0.5121,
+              0.8819
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 3,
+            "pred": 12,
+            "ref_values": 11,
+            "precision": 0.25,
+            "precision_ci": [
+              0.0889,
+              0.5323
+            ],
+            "recall": 0.2727,
+            "recall_ci": [
+              0.0975,
+              0.5656
+            ]
+          },
+          "icu_limit": {
+            "tp": 1,
+            "pred": 2,
+            "ref_values": 12,
+            "precision": 0.5,
+            "precision_ci": [
+              0.0945,
+              0.9055
+            ],
+            "recall": 0.0833,
+            "recall_ci": [
+              0.0149,
+              0.3539
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 4,
+            "pred": 4,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.5101,
+              1.0
+            ],
+            "recall": 0.2222,
+            "recall_ci": [
+              0.09,
+              0.4521
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 0,
+            "pred": 0,
+            "ref_values": 11,
+            "precision": null,
+            "precision_ci": null,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.2588
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 9,
+            "pred": 10,
+            "ref_values": 18,
+            "precision": 0.9,
+            "precision_ci": [
+              0.5958,
+              0.9821
+            ],
+            "recall": 0.5,
+            "recall_ci": [
+              0.2903,
+              0.7097
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 10,
+            "pred": 11,
+            "ref_values": 15,
+            "precision": 0.9091,
+            "precision_ci": [
+              0.6226,
+              0.9838
+            ],
+            "recall": 0.6667,
+            "recall_ci": [
+              0.4171,
+              0.8482
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 0.6471,
+            "recall_ci": [
+              0.413,
+              0.8269
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 10,
+            "pred": 13,
+            "ref_values": 17,
+            "precision": 0.7692,
+            "precision_ci": [
+              0.4974,
+              0.9182
+            ],
+            "recall": 0.5882,
+            "recall_ci": [
+              0.3601,
+              0.7839
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 6,
+            "pred": 6,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.6097,
+              1.0
+            ],
+            "recall": 0.5455,
+            "recall_ci": [
+              0.2801,
+              0.7873
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 7,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 0.7778,
+            "precision_ci": [
+              0.4526,
+              0.9368
+            ],
+            "recall": 0.6364,
+            "recall_ci": [
+              0.3538,
+              0.8483
+            ]
+          },
+          "day_care_covered": {
+            "tp": 12,
+            "pred": 13,
+            "ref_values": 18,
+            "precision": 0.9231,
+            "precision_ci": [
+              0.6669,
+              0.9863
+            ],
+            "recall": 0.6667,
+            "recall_ci": [
+              0.4375,
+              0.8372
+            ]
+          },
+          "ayush_covered": {
+            "tp": 14,
+            "pred": 14,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7847,
+              1.0
+            ],
+            "recall": 0.7778,
+            "recall_ci": [
+              0.5479,
+              0.91
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 11,
+            "pred": 18,
+            "ref_values": 13,
+            "precision": 0.6111,
+            "precision_ci": [
+              0.3862,
+              0.7969
+            ],
+            "recall": 0.8462,
+            "recall_ci": [
+              0.5777,
+              0.9567
+            ]
+          }
+        }
+      },
+      "annotator_a": {
+        "precision": {
+          "point": 0.9512,
+          "ci": [
+            0.9176,
+            0.9806
+          ],
+          "n": 205,
+          "clusters": 19,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.8705,
+          "ci": [
+            0.8403,
+            0.9031
+          ],
+          "n": 224,
+          "clusters": 19,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 12,
+            "pred": 17,
+            "ref_values": 15,
+            "precision": 0.7059,
+            "precision_ci": [
+              0.4687,
+              0.8672
+            ],
+            "recall": 0.8,
+            "recall_ci": [
+              0.5481,
+              0.9295
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 17,
+            "pred": 19,
+            "ref_values": 19,
+            "precision": 0.8947,
+            "precision_ci": [
+              0.6861,
+              0.9706
+            ],
+            "recall": 0.8947,
+            "recall_ci": [
+              0.6861,
+              0.9706
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 6,
+            "pred": 7,
+            "ref_values": 11,
+            "precision": 0.8571,
+            "precision_ci": [
+              0.4869,
+              0.9743
+            ],
+            "recall": 0.5455,
+            "recall_ci": [
+              0.2801,
+              0.7873
+            ]
+          },
+          "icu_limit": {
+            "tp": 8,
+            "pred": 8,
+            "ref_values": 12,
+            "precision": 1.0,
+            "precision_ci": [
+              0.6756,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci": [
+              0.3906,
+              0.8619
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 16,
+            "pred": 16,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8064,
+              1.0
+            ],
+            "recall": 0.8889,
+            "recall_ci": [
+              0.672,
+              0.969
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 9,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 0.8182,
+            "precision_ci": [
+              0.523,
+              0.9486
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 18,
+            "pred": 18,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8241,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8241,
+              1.0
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 15,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7961,
+              1.0
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 0.8824,
+            "recall_ci": [
+              0.6566,
+              0.9671
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 16,
+            "pred": 16,
+            "ref_values": 17,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8064,
+              1.0
+            ],
+            "recall": 0.9412,
+            "recall_ci": [
+              0.7302,
+              0.9895
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 11,
+            "pred": 11,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7412,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "day_care_covered": {
+            "tp": 18,
+            "pred": 18,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8241,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8241,
+              1.0
+            ]
+          },
+          "ayush_covered": {
+            "tp": 18,
+            "pred": 18,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.8241,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci": [
+              0.8241,
+              1.0
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 5,
+            "pred": 5,
+            "ref_values": 13,
+            "precision": 1.0,
+            "precision_ci": [
+              0.5655,
+              1.0
+            ],
+            "recall": 0.3846,
+            "recall_ci": [
+              0.1771,
+              0.6448
+            ]
+          }
+        }
+      },
+      "annotator_b": {
+        "precision": {
+          "point": 0.9067,
+          "ci": [
+            0.8579,
+            0.9453
+          ],
+          "n": 193,
+          "clusters": 19,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.7812,
+          "ci": [
+            0.6803,
+            0.8673
+          ],
+          "n": 224,
+          "clusters": 19,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 11,
+            "pred": 14,
+            "ref_values": 15,
+            "precision": 0.7857,
+            "precision_ci": [
+              0.5241,
+              0.9243
+            ],
+            "recall": 0.7333,
+            "recall_ci": [
+              0.4805,
+              0.891
+            ]
+          },
+          "co_pay_condition": {
+            "tp": 16,
+            "pred": 18,
+            "ref_values": 19,
+            "precision": 0.8889,
+            "precision_ci": [
+              0.672,
+              0.969
+            ],
+            "recall": 0.8421,
+            "recall_ci": [
+              0.6243,
+              0.9448
+            ]
+          },
+          "room_rent_limit": {
+            "tp": 8,
+            "pred": 8,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.6756,
+              1.0
+            ],
+            "recall": 0.7273,
+            "recall_ci": [
+              0.4344,
+              0.9025
+            ]
+          },
+          "icu_limit": {
+            "tp": 8,
+            "pred": 8,
+            "ref_values": 12,
+            "precision": 1.0,
+            "precision_ci": [
+              0.6756,
+              1.0
+            ],
+            "recall": 0.6667,
+            "recall_ci": [
+              0.3906,
+              0.8619
+            ]
+          },
+          "proportionate_deduction": {
+            "tp": 15,
+            "pred": 16,
+            "ref_values": 18,
+            "precision": 0.9375,
+            "precision_ci": [
+              0.7167,
+              0.9889
+            ],
+            "recall": 0.8333,
+            "recall_ci": [
+              0.6078,
+              0.9416
+            ]
+          },
+          "proportionate_exempt_heads": {
+            "tp": 4,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 0.4444,
+            "precision_ci": [
+              0.1888,
+              0.7333
+            ],
+            "recall": 0.3636,
+            "recall_ci": [
+              0.1517,
+              0.6462
+            ]
+          },
+          "initial_waiting_days": {
+            "tp": 14,
+            "pred": 14,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7847,
+              1.0
+            ],
+            "recall": 0.7778,
+            "recall_ci": [
+              0.5479,
+              0.91
+            ]
+          },
+          "ped_waiting_months": {
+            "tp": 13,
+            "pred": 13,
+            "ref_values": 15,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7719,
+              1.0
+            ],
+            "recall": 0.8667,
+            "recall_ci": [
+              0.6212,
+              0.9626
+            ]
+          },
+          "specific_disease_waiting_months": {
+            "tp": 13,
+            "pred": 14,
+            "ref_values": 17,
+            "precision": 0.9286,
+            "precision_ci": [
+              0.6853,
+              0.9873
+            ],
+            "recall": 0.7647,
+            "recall_ci": [
+              0.5274,
+              0.9044
+            ]
+          },
+          "maternity_waiting_months": {
+            "tp": 14,
+            "pred": 16,
+            "ref_values": 17,
+            "precision": 0.875,
+            "precision_ci": [
+              0.6398,
+              0.965
+            ],
+            "recall": 0.8235,
+            "recall_ci": [
+              0.5897,
+              0.9381
+            ]
+          },
+          "pre_hospitalisation_days": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "post_hospitalisation_days": {
+            "tp": 9,
+            "pred": 9,
+            "ref_values": 11,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7009,
+              1.0
+            ],
+            "recall": 0.8182,
+            "recall_ci": [
+              0.523,
+              0.9486
+            ]
+          },
+          "day_care_covered": {
+            "tp": 17,
+            "pred": 18,
+            "ref_values": 18,
+            "precision": 0.9444,
+            "precision_ci": [
+              0.7424,
+              0.9901
+            ],
+            "recall": 0.9444,
+            "recall_ci": [
+              0.7424,
+              0.9901
+            ]
+          },
+          "ayush_covered": {
+            "tp": 15,
+            "pred": 15,
+            "ref_values": 18,
+            "precision": 1.0,
+            "precision_ci": [
+              0.7961,
+              1.0
+            ],
+            "recall": 0.8333,
+            "recall_ci": [
+              0.6078,
+              0.9416
+            ]
+          },
+          "cataract_sub_limit": {
+            "tp": 9,
+            "pred": 12,
+            "ref_values": 13,
+            "precision": 0.75,
+            "precision_ci": [
+              0.4677,
+              0.9111
+            ],
+            "recall": 0.6923,
+            "recall_ci": [
+              0.4237,
+              0.8732
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "id": "p01:co_pay_percent",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p01:co_pay_condition",
+      "final": [
+        "value",
+        "age:61",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p01:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p01:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p01:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p01:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p02:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p02:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p02:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:proportionate_deduction",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:initial_waiting_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:day_care_covered",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:ayush_covered",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p02:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p03:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p03:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p03:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:proportionate_deduction",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:initial_waiting_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:maternity_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:day_care_covered",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p03:ayush_covered",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p03:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p04:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p04:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p04:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:proportionate_deduction",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:initial_waiting_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:maternity_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:day_care_covered",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:ayush_covered",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p04:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p05:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p05:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p05:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:proportionate_deduction",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:initial_waiting_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:ped_waiting_months",
+      "final": [
+        "value",
+        "n:0",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:maternity_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:day_care_covered",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p05:ayush_covered",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p05:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p06:co_pay_percent",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:co_pay_condition",
+      "final": [
+        "value",
+        "always",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:room_rent_limit",
+      "final": [
+        "value",
+        "cat:single_private",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:proportionate_exempt_heads",
+      "final": [
+        "undecided",
+        null,
+        "owner: can't tell"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:initial_waiting_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:ped_waiting_months",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:maternity_waiting_months",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:ayush_covered",
+      "final": [
+        "value",
+        "false",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p06:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:co_pay_percent",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p07:co_pay_condition",
+      "final": [
+        "value",
+        "always",
+        "pre-review"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p07:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p07:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,implants,pharmacy",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p07:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p07:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:12",
+        "pre-review"
+      ],
+      "parser": "n:12"
+    },
+    {
+      "id": "p07:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p07:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p07:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p08:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p08:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p08:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:proportionate_deduction",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:initial_waiting_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:day_care_covered",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p08:ayush_covered",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p08:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p09:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p09:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p09:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p09:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p09:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p09:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,icu,implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p09:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p09:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p09:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p09:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p09:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p09:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p09:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p09:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p09:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p10:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p10:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p10:room_rent_limit",
+      "final": [
+        "value",
+        "pct_si:1",
+        "pre-review"
+      ],
+      "parser": "cat:shared"
+    },
+    {
+      "id": "p10:icu_limit",
+      "final": [
+        "value",
+        "pct_si:2",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p10:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p10:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p10:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p10:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p10:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p10:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p10:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p10:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p10:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p10:ayush_covered",
+      "final": [
+        "value",
+        "false",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p10:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p11:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p11:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p11:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "cat:shared"
+    },
+    {
+      "id": "p11:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p11:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p11:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p11:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p11:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p11:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p11:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p11:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p11:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:180",
+        "owner"
+      ],
+      "parser": "n:180"
+    },
+    {
+      "id": "p11:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p11:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p11:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p12:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p12:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p12:room_rent_limit",
+      "final": [
+        "value",
+        "pct_ded:1",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:icu_limit",
+      "final": [
+        "value",
+        "pct_ded:2",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p12:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p12:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:maternity_waiting_months",
+      "final": [
+        "value",
+        "n:12",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "owner"
+      ],
+      "parser": "n:90"
+    },
+    {
+      "id": "p12:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p12:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p12:cataract_sub_limit",
+      "final": [
+        "undecided",
+        null,
+        "owner: can't tell"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p13:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p13:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p13:room_rent_limit",
+      "final": [
+        "value",
+        "rs:2000",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p13:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p13:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:12",
+        "pre-review"
+      ],
+      "parser": "n:12"
+    },
+    {
+      "id": "p13:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p13:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p13:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p13:cataract_sub_limit",
+      "final": [
+        "value",
+        "rs:12000",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p14:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p14:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p14:room_rent_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:proportionate_deduction",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:initial_waiting_days",
+      "final": [
+        "value",
+        "n:15",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:maternity_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:15",
+        "owner"
+      ],
+      "parser": "n:15"
+    },
+    {
+      "id": "p14:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p14:day_care_covered",
+      "final": [
+        "value",
+        "false",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p14:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p14:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p15:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p15:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:room_rent_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": "cat:single_private"
+    },
+    {
+      "id": "p15:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:proportionate_deduction",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p15:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p15:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p15:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:180",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p15:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p15:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p15:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p16:co_pay_percent",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p16:co_pay_condition",
+      "final": [
+        "value",
+        "voluntary",
+        "pre-review"
+      ],
+      "parser": "voluntary"
+    },
+    {
+      "id": "p16:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "cat:single_private"
+    },
+    {
+      "id": "p16:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p16:proportionate_deduction",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p16:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p16:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p16:ped_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p16:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p16:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p16:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p16:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:180",
+        "pre-review"
+      ],
+      "parser": "n:180"
+    },
+    {
+      "id": "p16:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p16:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p16:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p17:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p17:co_pay_condition",
+      "final": [
+        "value",
+        "voluntary",
+        "pre-review"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p17:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "cat:shared"
+    },
+    {
+      "id": "p17:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p17:proportionate_deduction",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p17:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,implants,pharmacy",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p17:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p17:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p17:specific_disease_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p17:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p17:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p17:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p17:day_care_covered",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p17:ayush_covered",
+      "final": [
+        "value",
+        "false",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p17:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p18:co_pay_percent",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p18:co_pay_condition",
+      "final": [
+        "value",
+        "always",
+        "owner"
+      ],
+      "parser": "zone"
+    },
+    {
+      "id": "p18:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "cat:shared"
+    },
+    {
+      "id": "p18:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p18:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p18:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,icu,implants,pharmacy",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p18:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p18:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p18:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p18:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": "n:48"
+    },
+    {
+      "id": "p18:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p18:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p18:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p18:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p18:cataract_sub_limit",
+      "final": [
+        "value",
+        "rs:40000",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p19:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p19:co_pay_condition",
+      "final": [
+        "value",
+        "voluntary",
+        "pre-review"
+      ],
+      "parser": "voluntary"
+    },
+    {
+      "id": "p19:room_rent_limit",
+      "final": [
+        "value",
+        "pct_si:1",
+        "owner"
+      ],
+      "parser": "pct_si:1"
+    },
+    {
+      "id": "p19:icu_limit",
+      "final": [
+        "value",
+        "pct_si:2",
+        "pre-review"
+      ],
+      "parser": "pct_si:1"
+    },
+    {
+      "id": "p19:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p19:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p19:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p19:ped_waiting_months",
+      "final": [
+        "value",
+        "n:12",
+        "pre-review"
+      ],
+      "parser": "n:12"
+    },
+    {
+      "id": "p19:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p19:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p19:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "pre-review"
+      ],
+      "parser": "n:60"
+    },
+    {
+      "id": "p19:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:90",
+        "owner"
+      ],
+      "parser": "n:90"
+    },
+    {
+      "id": "p19:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p19:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p19:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p20:co_pay_percent",
+      "final": [
+        "value",
+        "n:20",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p20:co_pay_condition",
+      "final": [
+        "value",
+        "age:65",
+        "pre-review"
+      ],
+      "parser": "voluntary"
+    },
+    {
+      "id": "p20:room_rent_limit",
+      "final": [
+        "value",
+        "cat:shared",
+        "pre-review"
+      ],
+      "parser": "cat:shared"
+    },
+    {
+      "id": "p20:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:proportionate_exempt_heads",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:ped_waiting_months",
+      "final": [
+        "value",
+        "n:48",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": "n:48"
+    },
+    {
+      "id": "p20:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "pre-review"
+      ],
+      "parser": "n:60"
+    },
+    {
+      "id": "p20:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:90",
+        "pre-review"
+      ],
+      "parser": "n:180"
+    },
+    {
+      "id": "p20:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p20:ayush_covered",
+      "final": [
+        "value",
+        "false",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p20:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p21:co_pay_percent",
+      "final": [
+        "value",
+        "n:20",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p21:co_pay_condition",
+      "final": [
+        "value",
+        "zone",
+        "owner"
+      ],
+      "parser": "zone"
+    },
+    {
+      "id": "p21:room_rent_limit",
+      "final": [
+        "value",
+        "pct_si:1",
+        "pre-review"
+      ],
+      "parser": "rs:3000"
+    },
+    {
+      "id": "p21:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:ped_waiting_months",
+      "final": [
+        "value",
+        "n:48",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:maternity_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p21:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "pre-review"
+      ],
+      "parser": "n:60"
+    },
+    {
+      "id": "p21:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:90",
+        "pre-review"
+      ],
+      "parser": "n:90"
+    },
+    {
+      "id": "p21:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p21:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p21:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p22:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p22:co_pay_condition",
+      "final": [
+        "value",
+        "voluntary",
+        "pre-review"
+      ],
+      "parser": "voluntary"
+    },
+    {
+      "id": "p22:room_rent_limit",
+      "final": [
+        "value",
+        "pct_si:1",
+        "owner"
+      ],
+      "parser": "pct_si:1"
+    },
+    {
+      "id": "p22:icu_limit",
+      "final": [
+        "value",
+        "pct_si:2",
+        "owner"
+      ],
+      "parser": "pct_si:2"
+    },
+    {
+      "id": "p22:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p22:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,implants,pharmacy",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p22:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p22:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p22:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p22:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p22:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p22:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "owner"
+      ],
+      "parser": "n:60"
+    },
+    {
+      "id": "p22:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p22:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p22:cataract_sub_limit",
+      "final": [
+        "value",
+        "rs:30000",
+        "pre-review"
+      ],
+      "parser": "rs:30000"
+    },
+    {
+      "id": "p23:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p23:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p23:room_rent_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "cat:shared"
+    },
+    {
+      "id": "p23:icu_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p23:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p23:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,icu,implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p23:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p23:ped_waiting_months",
+      "final": [
+        "ns",
+        null,
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p23:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p23:maternity_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p23:pre_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p23:post_hospitalisation_days",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p23:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p23:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p23:cataract_sub_limit",
+      "final": [
+        "ns",
+        null,
+        "pre-review"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p24:co_pay_percent",
+      "final": [
+        "value",
+        "n:0",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p24:co_pay_condition",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p24:room_rent_limit",
+      "final": [
+        "value",
+        "cat:single_private",
+        "pre-review"
+      ],
+      "parser": "no_limit"
+    },
+    {
+      "id": "p24:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p24:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p24:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,devices,diagnostics,implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p24:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "owner"
+      ],
+      "parser": "n:30"
+    },
+    {
+      "id": "p24:ped_waiting_months",
+      "final": [
+        "value",
+        "n:36",
+        "owner"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p24:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "owner"
+      ],
+      "parser": "n:24"
+    },
+    {
+      "id": "p24:maternity_waiting_months",
+      "final": [
+        "value",
+        "not_covered",
+        "owner"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p24:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:60",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p24:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:90",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p24:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p24:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "owner"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p24:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    },
+    {
+      "id": "p25:co_pay_percent",
+      "final": [
+        "value",
+        "n:20",
+        "owner"
+      ],
+      "parser": "n:0"
+    },
+    {
+      "id": "p25:co_pay_condition",
+      "final": [
+        "value",
+        "zone",
+        "owner"
+      ],
+      "parser": "zone"
+    },
+    {
+      "id": "p25:room_rent_limit",
+      "final": [
+        "value",
+        "alt:cat:shared|rs:3000",
+        "owner"
+      ],
+      "parser": "rs:3000"
+    },
+    {
+      "id": "p25:icu_limit",
+      "final": [
+        "value",
+        "no_limit",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p25:proportionate_deduction",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p25:proportionate_exempt_heads",
+      "final": [
+        "value",
+        "set:consumables,diagnostics,icu,implants,pharmacy",
+        "owner"
+      ],
+      "parser": null
+    },
+    {
+      "id": "p25:initial_waiting_days",
+      "final": [
+        "value",
+        "n:30",
+        "pre-review"
+      ],
+      "parser": "n:90"
+    },
+    {
+      "id": "p25:ped_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": "n:36"
+    },
+    {
+      "id": "p25:specific_disease_waiting_months",
+      "final": [
+        "value",
+        "n:12",
+        "pre-review"
+      ],
+      "parser": "n:12"
+    },
+    {
+      "id": "p25:maternity_waiting_months",
+      "final": [
+        "value",
+        "n:24",
+        "pre-review"
+      ],
+      "parser": "not_covered"
+    },
+    {
+      "id": "p25:pre_hospitalisation_days",
+      "final": [
+        "value",
+        "n:90",
+        "pre-review"
+      ],
+      "parser": "n:90"
+    },
+    {
+      "id": "p25:post_hospitalisation_days",
+      "final": [
+        "value",
+        "n:180",
+        "pre-review"
+      ],
+      "parser": "n:180"
+    },
+    {
+      "id": "p25:day_care_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p25:ayush_covered",
+      "final": [
+        "value",
+        "true",
+        "pre-review"
+      ],
+      "parser": "true"
+    },
+    {
+      "id": "p25:cataract_sub_limit",
+      "final": [
+        "value",
+        "none",
+        "owner"
+      ],
+      "parser": "none"
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\import_r6_review.py",
+    "argv": [
+      "tools/r6/r6_review_Daksh.csv"
+    ],
+    "git": {
+      "commit": "76df3d6896ce",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": 20261118,
+    "utc": "2026-11-26T05:40:39+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\r6_compare.json": {
+        "exists": true,
+        "bytes": 601643,
+        "sha256": "351abbf25102111d"
+      },
+      "tools\\r6\\r6_review_Daksh.csv": {
+        "exists": true,
+        "bytes": 22301,
+        "sha256": "a125c58867fa71f6"
+      }
+    }
+  }
+}

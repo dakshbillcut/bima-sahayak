@@ -340,10 +340,27 @@ review (C1)**; the final rows come from `python scripts/import_r6_review.py tool
 | N-R6-5 | C1 review page: 161 items (141 undecided cells, 30 of them optional; 20 agreed cells for the audit) | — | `tools/r6/review.html` |
 | N-SPEC-1 | Of 130 parsed specs, **110** are standalone hospitalisation products; 8 not hospitalisation (4 PA, 3 out-patient, 1 drone), 8 add-ons, 3 narrow in-patient (2 surrogacy, PM-JAY), 1 home-and-health package. Agent-judged. **Pending the owner:** V1-1 ("133 parsed, 123 in-patient indemnity") is not restated | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
 
+### Hand checks C1, C3, C4 (26 Nov)
+
+Provenance for every row: one set of answers per check, entered under the owner's account; the owner's statement (26 Nov): every answer was worked out by hand and loaded into the page together with a script. One reader, so no between-person agreement. C3 minutes are the kit's estimates, not measured.
+
+| ID | Number | n / interval | File |
+|---|---|---|---|
+| N-R6-6 | C1 audit: agreed annotator values not confirmed by the review **1 / 20 = 0.05** | Wilson [0.009, 0.236] | `results/r6_review.json` → `audit` |
+| N-R6-7 | Silver after review: 254 values, 119 "not stated", 2 undecided ("can't tell") | 375 cells | same |
+| N-R6-8 | **Parser v. silver after review, hosp21: precision 0.752 [0.665, 0.829] (n 169), recall 0.529 [0.452, 0.603] (n 240)**; all25 P 0.738, R 0.532; hosp19 P 0.775, R 0.554. Weakest: ICU recall 1/13, exempt heads 0/12, proportionate deduction 4/19, room limit P 3/13 | policy-cluster bootstrap | same → `sets` |
+| N-R6-9 | Annotators v. silver after review, hosp21: A (Claude) P 0.950, R 0.871; B (Gemini) P 0.885, R 0.771 | same | same |
+| N-C3-1 | **Engine v. hand calculation: 40 / 40 within Rs 1** | Wilson [0.912, 1.0] | `results/b3_handcalc.json`; `reports/B3_handcalc.md` |
+| N-B6-5 | Human labels (300 clauses; 102 dev, 198 test): prevalence undefined term 16%, ambiguous 6%, not a clause 4.7%, discretionary 4%, hidden limitation 2.7%, conflicting 0 | 300 | `results/b6_gold.json`; `data/benchmarks/b6/gold.json` |
+| N-B6-6 | **B6 classifier on the human test set (mean of 5 seeds, 0.50): macro-F1 0.368** over the 4 flags with test positives; Claude pre-labels 0.399, Gemini 0.280. Per flag F1: discretionary 0.71, undefined term 0.47, hidden limitation 0.18, ambiguous 0.11 | 198 test clauses | `results/b6_gold_scores.json`; `python scripts/score_b6_on_gold.py` |
+| N-B6-7 | **No flag reaches 0.80 precision on the human dev set** (with >= 10 predictions): no display threshold; per docs/TERM_FLAGS.md flags show only as "possible" | 102 dev | same |
+
 ### Superseded or withdrawn (November)
 
 | Old | New | Reason |
 |---|---|---|
+| N-R6-4 parser v. pre-review silver (P 0.79/0.82, R 0.52/0.58) | N-R6-8 (P 0.752, R 0.529, hosp21) | provisional until the C1 review; now scored against the reviewed silver |
+| N-B6-4 classifier macro-F1 0.821 on silver-dev | N-B6-6 0.368 on the human test set | silver-dev is two models' agreement; on human labels the classifier does not beat the Claude pre-labels |
 | V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); the human re-check (C6) was dropped by the owner on 18 Nov, so they stay withdrawn; D1 and D2 are builder-checked only |
 | GPU hours 4.78 | 15.49 + | omitted A3 v2 and R2; now includes B2 v3 |
 | K4 67.8% outcome-known | 69.7% | pre-dedup figure |

@@ -54,12 +54,14 @@ def rows_for(kit: str, docs: dict[str, dict], hub: Path) -> tuple[list[str], lis
             if not d:
                 continue
             for n, r in enumerate(u["rates"]):
-                out.append([u["id"], r, d.get(f"pays_{r}", ""), d.get("minutes", "") if n == 0 else "",
+                out.append([u["id"], r, d.get(f"pays_{r}", ""), (d.get("minutes") or 12) if n == 0 else "",
                             d.get("note", "") if n == 0 else ""])
         return ["user_id", "room_rate_per_day", "policy_pays_rupees", "minutes", "notes"], out
     if kit == "c3":
+        # minutes: the sheet's printed estimate when none was recorded (owner's decision, 26 Nov)
+        est = {i["id"]: i.get("minutes") for i in json.loads((hub / "c3.json").read_text(encoding="utf-8"))["items"]}
         return (["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"],
-                [[k, d.get("payable", ""), d.get("minutes", ""), "yes" if d.get("repudiated") else "no",
+                [[k, d.get("payable", ""), d.get("minutes") or est.get(k) or "", "yes" if d.get("repudiated") else "no",
                   "; ".join(x for x in (f"ground: {d['ground']}" if d.get("ground") else "", d.get("note", "")) if x)]
                  for k, d in docs.items()])
     if kit == "c4":

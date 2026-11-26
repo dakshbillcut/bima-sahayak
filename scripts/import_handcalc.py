@@ -41,8 +41,8 @@ def read(path: Path) -> dict[str, dict]:
 
 def main() -> None:
     files = [Path(p) for p in sys.argv[1:]]
-    if len(files) != 2:
-        sys.exit("give exactly two filled forms, one per checker")
+    if len(files) not in (1, 2):
+        sys.exit("give one filled form (one checker) or two (one per checker)")
     fake = guard_fake(ROOT, *files)
     kit = json.loads((ROOT / "tools" / "handcalc" / "kit.json").read_text(encoding="utf-8"))
     test = {c["claim_id"]: c for c in json.loads(
@@ -64,11 +64,13 @@ def main() -> None:
             "answered": len(answered), "agree_with_engine": len(agree),
             "ci": [round(iv.lo, 4), round(iv.hi, 4)] if iv else None,
             "median_minutes": {s: sorted(v)[len(v) // 2] for s, v in mins.items() if v}}
-    a, b = (forms[n] for n in names)
-    both = [i for i in ids if a.get(i, {}).get("value") is not None
-            and b.get(i, {}).get("value") is not None]
-    res["checker_agreement"] = {"n": len(both), "agree": sum(
-        abs(a[i]["value"] - b[i]["value"]) <= TOL for i in both)}
+    res["checker_agreement"] = None                      # one checker: no between-checker figure
+    if len(names) == 2:
+        a, b = (forms[n] for n in names)
+        both = [i for i in ids if a.get(i, {}).get("value") is not None
+                and b.get(i, {}).get("value") is not None]
+        res["checker_agreement"] = {"n": len(both), "agree": sum(
+            abs(a[i]["value"] - b[i]["value"]) <= TOL for i in both)}
     for i in ids:
         engine = Decimal(test[i]["payable"])
         vals = {n: forms[n].get(i, {}).get("value") for n in names}
@@ -82,7 +84,7 @@ def main() -> None:
     res.update(kit="handcalc", replaces=REPLACES["handcalc"], fake_input=fake)
     write_json(results_dir(ROOT) / "b3_handcalc.json", res, script=__file__,
                inputs=[*files, ROOT / "data" / "benchmarks" / "b3" / "test.json"])
-    lines = ["# B3: engine v. two people working by hand", "",
+    lines = [f"# B3: engine v. {'two people' if len(names) == 2 else 'one person'} working by hand", "",
              f"{len(ids)} synthetic test claims (kit seed {kit['seed']}). "
              "Agreement = within Rs 1 of the engine.", "",
              "| Checker | Answered | Agree with engine | 95% CI | Median minutes (easy/medium/hard) |",
@@ -92,7 +94,8 @@ def main() -> None:
         lines.append(f"| {n} | {c['answered']} | {c['agree_with_engine']} | {c['ci']} | "
                      f"{m.get('easy')}/{m.get('medium')}/{m.get('hard')} |")
     ca = res["checker_agreement"]
-    lines += ["", f"Checkers agree with each other on {ca['agree']} of {ca['n']}.", "",
+    lines += ["", f"Checkers agree with each other on {ca['agree']} of {ca['n']}." if ca
+              else "One checker: no between-checker agreement.", "",
               "## Disagreements (each needs an adjudication)", ""]
     lines += [f"- `{d['claim_id']}` ({d['stratum']}): engine {d['engine']}, "
               + ", ".join(f"{n} {d[n]}" for n in names) + f"; stages {d['stages']}"

@@ -1,0 +1,59 @@
+{
+  "checkers": {
+    "results_daksh": {
+      "answered": 40,
+      "agree_with_engine": 40,
+      "ci": [
+        0.9124,
+        1.0
+      ],
+      "median_minutes": {
+        "easy": 6.0,
+        "medium": 10.0,
+        "hard": 15.0
+      }
+    }
+  },
+  "disagreements": [],
+  "checker_agreement": null,
+  "kit": "handcalc",
+  "replaces": "B3's ground truth is the engine's own reading (LIMITATIONS 8)",
+  "fake_input": false,
+  "_provenance": {
+    "script": "scripts\\import_handcalc.py",
+    "argv": [
+      "tools/handcalc/results_daksh.csv"
+    ],
+    "git": {
+      "commit": "76df3d6896ce",
+      "dirty": true,
+      "branch": "trackB/nov-b1"
+    },
+    "seed": null,
+    "utc": "2026-11-26T05:40:41+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "tools\\handcalc\\results_daksh.csv": {
+        "exists": true,
+        "bytes": 14261,
+        "sha256": "2dce4a8a89e40ffc"
+      },
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      }
+    }
+  }
+}

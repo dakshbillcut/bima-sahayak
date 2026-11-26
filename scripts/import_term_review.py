@@ -41,9 +41,12 @@ def kappa(a: list[int], b: list[int]) -> float | None:
 
 
 def main() -> None:
-    p1, p2 = (Path(x) for x in sys.argv[1:3])
-    fake = guard_fake(ROOT, p1, p2)
-    a, b = read(p1), read(p2)
+    paths = [Path(x) for x in sys.argv[1:3]]
+    single = len(paths) == 1                 # one labeller: gold = their labels, no kappa
+    p1 = paths[0]
+    fake = guard_fake(ROOT, *paths)
+    a = read(p1)
+    b = a if single else read(paths[1])
     sample = json.loads((ROOT / "tools" / "term_review" / "gold_sample.json").read_text("utf-8"))
     split = {x["text_id"]: x["split"] for x in sample["items"]}
     ids = [i for i in split if i in a and i in b]
@@ -51,7 +54,11 @@ def main() -> None:
     adj = read(adj_path) if adj_path.exists() else {}
     res = {"labelled_by_both": len(ids), "kappa": {}, "kappa_dev": {}, "kappa_test": {},
            "disagreements": [], "prevalence": {}}
+    res["readers"] = 1 if single else 2
     for f in ALL:
+        if single:
+            res["kappa"][f] = res["kappa_dev"][f] = res["kappa_test"][f] = None
+            continue
         res["kappa"][f] = kappa([a[i][f] for i in ids], [b[i][f] for i in ids])
         for s in ("dev", "test"):
             sub = [i for i in ids if split[i] == s]
@@ -90,7 +97,7 @@ def main() -> None:
     out = results_dir(ROOT) if fake else ROOT / "data" / "benchmarks" / "b6"
     out.mkdir(parents=True, exist_ok=True)
     (out / "gold.json").write_text(json.dumps(gold, indent=1), encoding="utf-8")
-    write_json(results_dir(ROOT) / "b6_gold.json", res, script=__file__, inputs=[p1, p2])
+    write_json(results_dir(ROOT) / "b6_gold.json", res, script=__file__, inputs=paths)
     print(json.dumps({k: v for k, v in res.items() if k != "disagreements"}, indent=1))
     print(f"{len(res['disagreements'])} clauses with an open disagreement")
 

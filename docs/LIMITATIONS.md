@@ -237,8 +237,16 @@ kits stay in the repository as future work.
     "133 / 123 policies" figure include products a hospitalisation claim
     basket does not apply to, until the owner decides how to restate them.
 26. **One person does every hand check (owner's statement, 25 Nov).** The owner
-    enters all answers himself, without a model. C3 (hand calculation) and C4
+    enters all answers himself, without a model; on 26 Nov he stated that the
+    answers were worked out by hand and loaded into the page together with a
+    script, so the page did not observe them being entered item by item. C3 (hand calculation) and C4
     (clause labels) were planned with two people; with one, there is no
     between-person agreement (kappa), so their error rates rest on a single
     reader and cannot separate his slips from real disagreements with the
     engine or the labels.
+27. **The B6 classifier does not hold up on human labels.** Scored on the 198
+    human-labelled test clauses it reaches macro-F1 0.37 (0.82 on the
+    models' silver-dev), below Claude's zero-shot pre-labels (0.40), and no
+    flag reaches 0.80 precision on the human dev set, so every flag is shown
+    only as "possible" (`results/b6_gold_scores.json`). Positives are few
+    (dev: 0 to 18 per flag), so the per-flag numbers are noisy.
