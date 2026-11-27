@@ -106,6 +106,17 @@ def mypolicy_requests() -> dict[str, tuple[str, dict]]:
             "personal": demo["personal"],
             "admission": {**demo["admission"], "lines": parsed["lines"]}}
     pre = demo["preauth"]
+    # The procedure picker: the first "hernia" row of the published schedules,
+    # in place of the hospital's estimate, exactly as /api/procedures returns it.
+    status, procs = dispatch("POST", "/api/procedures", {"query": "hernia", "limit": 5})
+    assert status == 200 and procs["results"], procs
+    hit = procs["results"][0]
+    picked = {"policy": demo["policy"], "schedule_text": demo["schedule_text"],
+              "personal": demo["personal"],
+              "admission": {**demo["admission"], "procedure_name": hit["name"],
+                            "procedure_code": hit["code"],
+                            "procedure_source": hit["source"],
+                            "procedure_cost": hit["cost"]}}
     return {
         "mypolicy_library": ("/api/mypolicy/library",
                              {"query": demo["library_query"]}),
@@ -127,6 +138,7 @@ def mypolicy_requests() -> dict[str, tuple[str, dict]]:
              "admission": {**base["admission"],
                            "room_rate_per_day": pre["room_rate_per_day"],
                            "room_type": pre["room_type"]}}),
+        "mypolicy_estimate_procedure": ("/api/mypolicy/estimate", picked),
     }
 
 
@@ -157,6 +169,9 @@ def claim_requests() -> dict[str, tuple[str, dict]]:
     base = {"policy": demo["policy"], "personal": demo["personal"],
             "bill": {**demo["bill"], "lines": read["lines"], "confirmed": True}}
     with_letter = {**base, "settlement": {**letter, "confirmed": True}}
+    icu = demo["icu_example"]
+    status, icu_read = dispatch("POST", "/api/claim/bill", {"text": icu["bill_text"]})
+    assert status == 200, icu_read
     return {
         "claim_bill": ("/api/claim/bill", {"text": demo["bill_text"]}),
         "claim_settlement": ("/api/claim/settlement", {"text": demo["settlement_text"]}),
@@ -164,6 +179,11 @@ def claim_requests() -> dict[str, tuple[str, dict]]:
         # letter is added, and the two shapes differ (comparison is null).
         "claim_audit_no_letter": ("/api/claim/audit", base),
         "claim_audit": ("/api/claim/audit", with_letter),
+        # An ICU-only stay, checked against the policy's ICU limit.
+        "claim_audit_icu": ("/api/claim/audit",
+                            {"policy": icu["policy"], "personal": icu["personal"],
+                             "bill": {**icu["bill"], "lines": icu_read["lines"],
+                                      "confirmed": True}}),
         # A5: the same request goes straight on to the appeal letter.
         "claim_appeal": ("/api/claim/appeal",
                          {**with_letter, "kind": "grievance",

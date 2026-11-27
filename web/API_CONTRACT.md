@@ -134,7 +134,7 @@ Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF uses a built-in f
 
 V2/A5. The fact sheet, the eligibility result and one drafted letter (`kind`: `grievance` to the insurer, or `ombudsman`). Either the V2 request (`policy`, `claim`, `insurer_paid`, dates) or the A4 claim request (see `/api/claim/appeal`). The engine computes the payable; a caller cannot post one.
 
-`fact_sheet.deductions_supported[]` are the engine's own deductions, which the letter concedes; `deductions_disputed[]` are the insurer's deductions the policy does not support. `letter.source` is `template` unless `use_model: true`, the server runs with `BIMA_MODE=online` and an Anthropic key is set: then the live letter client (`bima.appeal.live`, the pre-registered cheapest passing model, ledgered under `A4A5_claims`) drafts it, and any failure falls back to the template (`template_after_failure`); `letter.model` names the model. `violations_before` / `violations_after` are the fact lock's and the argument check's findings (kinds include `copay_unexplained`, `engine_as_insurer`, `engine_named`) on the model's first draft and on the letter returned (`violations_after` is always empty).
+`fact_sheet.deductions_supported[]` are the engine's own deductions, which the letter concedes; `deductions_disputed[]` are the insurer's deductions the policy does not support. `letter.source` is `template` unless `use_model: true` and a model is reachable; `violations_before` / `violations_after` are the fact lock's findings on the model draft and on the letter returned (`violations_after` is always empty).
 
 ---
 
@@ -162,9 +162,9 @@ A5. The appeal letter straight from the claim understander: the `/api/claim/audi
 
 A4. What the policy should pay on the confirmed bill, and which of the insurer's deductions hold.
 
-**Request.** `policy`, `schedule_text` and `personal` exactly as for `/api/mypolicy/estimate`; `bill`: `{lines, confirmed: true, admission_date, discharge_date, diagnosis, room_rate_per_day?, room_days?, member_age?, for_declared_condition?, is_accident?}`; optional `settlement`: the object `/api/claim/settlement` returned, edited as needed, with `confirmed: true`. A bill or settlement not marked confirmed is a `400`. A deduction's `category` in the request is ignored and worked out again from its words.
+**Request.** `policy`, `schedule_text` and `personal` exactly as for `/api/mypolicy/estimate`; `bill`: `{lines, confirmed: true, admission_date, discharge_date, diagnosis, room_rate_per_day?, room_days?, icu_rate_per_day?, icu_days?, member_age?, for_declared_condition?, is_accident?}`; optional `settlement`: the object `/api/claim/settlement` returned, edited as needed, with `confirmed: true`. A bill or settlement not marked confirmed is a `400`. A deduction's `category` in the request is ignored and worked out again from its words.
 
-**Response.** `bill.lines[]`: each line with `deducted`, `payable_before_claim_level` and `reasons[]` (label, amount, `clause_id`, `page`), holding only deductions that belong to that line. `claim_level[]`: deductions that belong to no line (sub-limit, sum insured, deductible, co-pay); do not spread these across lines. `policy_should_pay`, `you_bear`, the `gate` interval, dated `flags`, `notes`, `assumptions` (each priced both ways).
+**Response.** `bill.lines[]`: each line with `deducted`, `payable_before_claim_level` and `reasons[]` (label, amount, `clause_id`, `page`), holding only deductions that belong to that line. `claim_level[]`: deductions that belong to no line (sub-limit, sum insured, deductible, co-pay); do not spread these across lines. `policy_should_pay`, `you_bear`, the `gate` interval, dated `flags`, `notes`, `assumptions` (each priced both ways). `bill.stay` is `ward`, `icu`, `mixed` or `none`, with `icu_rate_per_day` and `icu_days` (read from the ICU lines' quantity and rate, or as sent) and `icu_checked`: only an ICU-only stay is checked against `eligible_icu_per_day`; a mixed stay's ICU charges are paid as billed and a note says why.
 
 `comparison` is `null` without a settlement. With one: `items[]`, each with a `verdict` of `consistent`, `not_supported` or `unclear`, the `supported_amount` and `unsupported_amount`, `why`, the clause, and for `unclear` the `needs_document`; `amount_you_may_be_owed` with its `owed_range`; `letter_reconciliation`; and `repudiation` when the insurer rejected the whole claim. `not_supported_total` need not equal `amount_you_may_be_owed`, and `explanation` says why.
 
@@ -174,9 +174,9 @@ A4. What the policy should pay on the confirmed bill, and which of the insurer's
 
 ## `POST /api/claim/bill`
 
-A4. Read the final hospital bill into line items. Send `{text}`, or `{file_base64}` holding a PDF or an image, and optionally `local_only: true`.
+A4. Read the final hospital bill into line items. Send `{text}`, or `{file_base64}` holding a PDF or an image.
 
-`reading.method` says how it was read: `text`, `pdf_text`, `vision` or `ocr`. `reading.reader` says who turned it into lines: `text_rules`, `pdf_text_rules`, `vision_flashlite` or `ocr_rules`. **A photo or a scanned PDF goes to Gemini 2.5 Flash-Lite by default** (B7's recommended reader: payable exact 471 of 600 synthetic readings, about US$0.00029 a bill, median 2.6 s); then `reading.sent_outside` is `true`, `reading.model` names the model, `reading.cost_usd` is what the call cost and `reading.measured` carries B7's figures. It falls back to OCR + rules (`ocr_rules`) in offline mode, without an OpenRouter key, with `BIMA_BILL_READER=ocr`, when the request says `local_only: true`, or when the call fails or the reply is unusable; `reading.fallback_reason` says which. Typed text, PDF text layers and settlement letters never go to a model. Without the OCR engine as well, the response is a `400` that says so, with the fallback reason, and asks for text. `reconciliation.status` is `ok`, `mismatch` (with the difference) or `no_total`; a mismatch is never repaired.
+`reading.method` says how it was read: `text`, `pdf_text` or `ocr`. An image needs the OCR engine; without it the response is a `400` that says so and asks for text. `reconciliation.status` is `ok`, `mismatch` (with the difference) or `no_total`; a mismatch is never repaired.
 
 The response is a **draft** (`confirmed: false`). Show the lines for the user to check against the paper bill and edit; nothing is computed on them until they are sent back with `confirmed: true`. Bill reading has been measured on synthetic bills only, and `check` says so.
 
@@ -244,9 +244,9 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 
 A2. The pre-hospitalisation estimate on the user's own policy.
 
-**Request.** `policy: {doc_id}` (from the library) or `{spec}`; optional `schedule_text` or `schedule_pdf_base64`; optional `personal` with anything the user typed (`sum_insured`, `cumulative_bonus`, `deductible`, `co_pay_pct`, `room_limit_per_day`, `claims_paid_this_year`, `continuous_since`, `policy_start`, `declared_conditions`, `maternity_benefit`), which overrides the schedule reading; and `admission`: `date` (required), `procedure_name`, `procedure_cost` *or* confirmed `lines`, `days`, `city_tier`, `room_rates: [{label, rate}]`, `network`, `member_age`, `for_declared_condition`, `is_accident`.
+**Request.** `policy: {doc_id}` (from the library) or `{spec}`; optional `schedule_text` or `schedule_pdf_base64`; optional `personal` with anything the user typed (`sum_insured`, `cumulative_bonus`, `deductible`, `co_pay_pct`, `room_limit_per_day`, `claims_paid_this_year`, `continuous_since`, `policy_start`, `declared_conditions`, `maternity_benefit`), which overrides the schedule reading; and `admission`: `date` (required), `procedure_name`, `procedure_cost` *or* confirmed `lines`, `days`, `city_tier`, `room_rates: [{label, rate}]`, `network`, `member_age`, `for_declared_condition`, `is_accident`. A procedure picked from `/api/procedures` is sent as `procedure_source`, `procedure_code` and `procedure_name` exactly as that search returned them; the server looks the published rate up itself (`400` if there is no such row), uses `procedure_cost` if the user changed it, and says so.
 
-**Response.** `fields[]`: every personal field with its `source_label` ("from your schedule, page 1", "you told us", "not provided"). `options[]`: one per room, with `policy_pays`, `you_pay`, `steps[]` (each with `clause_id` and `page`) and the `gate` interval. `flags[]`: dated where a waiting period is involved. `sum_insured`: what is left before and after. `assumptions[]`: one row per field that was not given, with the value assumed, a labelled illustration, and the estimate computed both ways (`you_pay_assumed`, `you_pay_alternative`, `moves_by`). `still_to_ask[]`: the questions to put to the user.
+**Response.** `fields[]`: every personal field with its `source_label` ("from your schedule, page 1", "you told us", "not provided"). `options[]`: one per room, with `policy_pays`, `you_pay`, `steps[]` (each with `clause_id` and `page`) and the `gate` interval. `flags[]`: dated where a waiting period is involved. `sum_insured`: what is left before and after. `assumptions[]`: one row per field that was not given, with the value assumed, a labelled illustration, and the estimate computed both ways (`you_pay_assumed`, `you_pay_alternative`, `moves_by`). `still_to_ask[]`: the questions to put to the user. `admission.bill_source` says where the bill came from, in words; `admission.procedure` is the picked schedule row (`source`, `year`, `schedule_cost`, `cost_used`, `edited`, `tier_multiplier`) or null.
 
 The frontend must not hide `assumptions`: a personal estimate with a silent assumption is the thing this endpoint exists to prevent.
 
@@ -264,13 +264,11 @@ A2. Read a hospital's written estimate into line items. Send `{text}` or `{pdf_b
 
 A2. Find a parsed policy by UIN, insurer or product name. Send `{query, limit?}`. Substring match on every word, no fuzzy matching: picking the wrong product silently is worse than finding nothing. `results[].doc_id` is what the other `/api/mypolicy` routes take.
 
-Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospitalisation products (4 personal accident, 3 out-patient only, 1 drone policy) are not returned, and every row carries `product_line` (`hospitalisation` | `add_on` | `narrow_hospitalisation` | `package_optional_health` | `unclassified`), `rider` (true for the 8 add-ons) and `product_line_label`, the words to show next to the name. Source: `results/spec_product_lines.json` via `bima.library`.
-
 ---
 
 ## `POST /api/mypolicy/preauth`
 
-A2. The W2 pre-authorisation pack on the user's own policy. Same request as `/api/mypolicy/estimate` plus `patient` and `admission.room_rate_per_day` (required) and `admission.room_type`. Same response shape as `/api/preauth`, with `personal_fields`, `sum_insured` and `gate` added. The expected amount comes from the personalised estimate, so the two screens cannot disagree.
+A2. The W2 pre-authorisation pack on the user's own policy. Same request as `/api/mypolicy/estimate` plus `patient` and `admission.room_rate_per_day` (required) and `admission.room_type`. Same response shape as `/api/preauth`, with `personal_fields`, `sum_insured`, `gate`, `procedure` and `bill_source` added. The expected amount comes from the personalised estimate, so the two screens cannot disagree. The pack screen uses this by default once "My policy" has been used in the session (its request is handed over in memory), and keeps `/api/preauth` for a typed-in policy.
 
 ---
 
@@ -296,13 +294,9 @@ A2. Parse the user's own policy wording PDF in memory, for a policy that is not 
 
 ## `POST /api/policies`
 
-V1. Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospitalisation products (4 personal accident, 3 out-patient only, 1 drone policy) are not returned, and every row carries `product_line` (`hospitalisation` | `add_on` | `narrow_hospitalisation` | `package_optional_health` | `unclassified`), `rider` (true for the 8 add-ons) and `product_line_label`, the words to show next to the name. Source: `results/spec_product_lines.json` via `bima.library`. `/api/policy` returns 400 for a hidden doc_id.
-
 ---
 
 ## `GET /api/policies/summary`
-
-V1. `summary` is computed on the 110 standalone hospitalisation products (`population`, `n_parsed` = 130 and `product_lines` say so).
 
 ---
 
@@ -315,8 +309,6 @@ V1. `summary` is computed on the 110 standalone hospitalisation products (`popul
 ---
 
 ## `POST /api/porting/policies`
-
-W4. Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospitalisation products (4 personal accident, 3 out-patient only, 1 drone policy) are not returned, and every row carries `product_line` (`hospitalisation` | `add_on` | `narrow_hospitalisation` | `package_optional_health` | `unclassified`), `rider` (true for the 8 add-ons) and `product_line_label`, the words to show next to the name. Source: `results/spec_product_lines.json` via `bima.library`.
 
 ---
 
@@ -418,13 +410,15 @@ A1. Speech to text through Sarvam (`saaras:v4`, `mode=transcribe`). Send `{audio
 
 Returns `{available, text, language, reason}`. With no key, offline, or any Sarvam failure, `available` is false and `reason` says why: show it and keep the text box. It never errors, except `400` for missing or invalid base64. No fixture: the answer depends on the key (`tests/test_api_voice.py` covers it against a fake Sarvam).
 
+Every call is charged to the shared spend ledger (`BIMA_SPEND_LEDGER`, task `A1_advisor`) before it is sent, at the 30-second REST maximum; with no ledger set, or no headroom under the cap, no call is made and `reason` says so (`tests/test_voice_ledger.py`).
+
 ---
 
 ## `POST /api/voice/speak`
 
 A1. Text to speech through Sarvam (`bulbul:v4-flash`) for reading an answer aloud. Send `{text, language}` (`en`, `hi` or a BCP-47 code). Text over 2,500 characters is cut at a sentence end, and `truncated` says so.
 
-Returns `{available, audio_base64, mime, language, chars, truncated, reason}`. `audio_base64` is a WAV (`mime: audio/wav`). When `available` is false, show `reason`; the text answer stays on screen. `400` when `text` is empty. No fixture, for the same reason as `/api/voice`.
+Returns `{available, audio_base64, mime, language, chars, truncated, reason}`. `audio_base64` is a WAV (`mime: audio/wav`). When `available` is false, show `reason`; the text answer stays on screen. `400` when `text` is empty. No fixture, for the same reason as `/api/voice`. Charged to the shared ledger like `/api/voice`, at the characters sent.
 
 ---
 

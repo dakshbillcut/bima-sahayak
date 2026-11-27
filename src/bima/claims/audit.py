@@ -260,7 +260,12 @@ def _icu_notes(spec: PolicySpec, stay: Stay, claim: ClaimInput, adj: Adjudicatio
             f"limit is not applied to ICU days."]
     cut = next((s.amount for s in adj.steps if s.rule_id == "room_rent_cap"), None)
     clause, page = (limit.evidence[0].clause_id, limit.evidence[0].page) if limit.evidence else (None, None)
-    where = f" (clause {clause}" + (f", page {page})" if page else ")") if clause else ""
+    # The wording parser labels its evidence with the field name ("icu"),
+    # not a clause number; only a numbered clause is called a clause.
+    if clause and any(ch.isdigit() for ch in clause):
+        where = f" (clause {clause}" + (f", page {page})" if page else ")")
+    else:
+        where = f" (page {page} of the wording)" if page else ""
     if cut is None:
         return [
             f"ICU-only stay ({days}, {rate}), read from the bill's ICU lines: "

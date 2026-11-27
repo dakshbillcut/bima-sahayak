@@ -45,5 +45,28 @@
     "Hospital Discharge Summary",
     "Pharmacy Bill"
   ],
-  "today": "2026-09-05"
+  "today": "2026-09-05",
+  "icu_example": {
+    "_note": "An ICU-only stay for the ICU check (lead/product, 27 Nov 2026). Invented bill; real parsed wording (Special Care Gold, ICU limit 2% of the sum insured a day).",
+    "policy": {
+      "doc_id": "d6b8e0206cd1e4a6"
+    },
+    "personal": {
+      "sum_insured": 500000,
+      "cumulative_bonus": 0,
+      "deductible": 0,
+      "co_pay_pct": 0,
+      "claims_paid_this_year": 0,
+      "continuous_since": "2021-04-01",
+      "declared_conditions": []
+    },
+    "bill_text": "CITY CARE HOSPITAL - FINAL BILL (invented example)\nPatient: R. Mehta          Diagnosis: Dengue fever\n1. ICU charges   3 days   15,000   45,000\n2. Intensivist visits   18,000\n3. Pharmacy and medicines   21,500\n4. Lab investigations   9,800\nTotal   94,300\n",
+    "bill": {
+      "admission_date": "2026-08-11",
+      "discharge_date": "2026-08-14",
+      "diagnosis": "Dengue fever",
+      "member_age": 42,
+      "for_declared_condition": false
+    }
+  }
 }
