@@ -8,6 +8,7 @@ sampled (it is not extracted).
 
     python scripts/sample_spec_fields.py [--n 50] [--seed 20261014]
         -> results/v1_field_sample.json (to be labelled)
+    python scripts/sample_spec_fields.py --specs data/policy_specs/wordings_b4 --seed 20261127         --out results/b4_field_sample.json      # B4, 27 Nov: the newly parsed specs
 """
 from __future__ import annotations
 
@@ -25,9 +26,9 @@ ROOM = ["normal_room", "icu", "proportionate_deduction_applies",
         "proportionate_deduction_excluded_heads"]
 
 
-def pool() -> list[dict]:
+def pool(specs: Path = SPECS) -> list[dict]:
     items = []
-    for path in sorted(SPECS.glob("*.json")):
+    for path in sorted(specs.glob("*.json")):
         spec = json.loads(path.read_text(encoding="utf-8"))
         fields = [(k, spec.get(k)) for k in TOP]
         fields += [(f"room_rent.{k}", spec["room_rent"].get(k)) for k in ROOM]
@@ -48,10 +49,12 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=20261014)
     ap.add_argument("--out", default="results/v1_field_sample.json")
+    ap.add_argument("--specs", default=str(SPECS.relative_to(ROOT)),
+                    help="spec folder (B4, 27 Nov: data/policy_specs/wordings_b4)")
     args = ap.parse_args()
-    items = pool()
+    items = pool(ROOT / args.specs)
     sample = random.Random(args.seed).sample(items, min(args.n, len(items)))
-    out = {"seed": args.seed, "pool_size": len(items), "n": len(sample),
+    out = {"seed": args.seed, "specs": args.specs, "pool_size": len(items), "n": len(sample),
            "reviewer": None, "labels": None,
            "items": [{"id": i, **it} for i, it in enumerate(sample, 1)]}
     path = ROOT / args.out
