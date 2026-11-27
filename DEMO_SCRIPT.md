@@ -321,6 +321,12 @@ are not supported"), click **Write the appeal letter**.
 > of the proportionate deduction, and a 10% co-pay this policy does not have.
 > The ones the policy does support are conceded, not disputed.
 
+Point at the line under "The facts in the letter":
+
+> The claim number, CL/2026/118822, was read from the insurer's letter, and
+> you confirmed it on the claim screen. If a letter has none, this says "not
+> found" and gives you a box to type it; it is never made up.
+
 Point at the right-hand panel:
 
 > The Ombudsman's rules say: write to the insurer first. So step 1 is the
@@ -338,6 +344,26 @@ Click **Download as Word**:
 > against the fact sheet; if you edit it and add a figure that is not there,
 > the download says so. When we let three AI models draft 450 of these, every
 > letter that went out passed that check.
+
+At the end of the letter box, type a line in Hindi, for example
+**कृपया इस शिकायत का उत्तर 15 दिनों में दें।**, then click **Download as PDF**
+and open the file:
+
+> The rupee sign and Hindi print in the PDF as typed: the fonts travel inside
+> the file. The line under the buttons says which font was used.
+
+Scroll down to **Model estimates: not a decision**:
+
+> Three things the models say, kept apart from the letter; nothing in the
+> letter changes with them. Past awards on room-rent proportionate deduction:
+> 4 of 6 decided for the policyholder, a 30% to 90% range because six is
+> few. The outcome model's estimate is 32%, and right below it, how fragile
+> that is: tell it the year is 2026 and it says 26%; write the same words
+> out eight times and it says 48%. That is why it is an estimate and not a
+> decision. Under each offered Ombudsman decision, the entailment model says
+> whether that award deals with your ground: here it reads all three as not
+> about proportionate deduction, so they are not comparable, and it marks
+> that it was trained on them.
 
 ## A3 · Terms to watch (1 minute)
 

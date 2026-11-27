@@ -25,6 +25,8 @@ OK, WARN, BAD = "  ok  ", " note ", " FAIL "
 #: (import name, why the demo needs it)
 REQUIRED = [("pydantic", "the policy and claim schemas the engine validates")]
 OPTIONAL = [
+    ("uharfbuzz", "the appeal-letter PDF with ₹ and Hindi; without it the PDF "
+                  "uses Courier and the Word file is the one to send"),
     ("torch", "the entailment model; not needed for the engine or the gate"),
     ("lightgbm", "the outcome model; not needed for the engine or the gate"),
     ("numpy", "statistics and the research scripts"),

@@ -134,7 +134,7 @@ V2. Can this complaint go to the Insurance Ombudsman yet, and on what rule. Dete
 
 A5. The letter as a file: the `/api/appeal/letter` request (either shape) plus `format` (`docx` or `pdf`). The server drafts again from the engine; it never accepts letter text on trust, except `edited_text`, the user's own edit, which is exported as written and re-checked: its fact-lock findings come back in `violations`.
 
-Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF uses a built-in font: no rupee sign (printed as `Rs`) and no Devanagari; `unsupported_characters[]` and `note` say when to use the Word file instead. Not stored.
+Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF embeds Noto Sans and Noto Sans Devanagari (OFL 1.1) and shapes Hindi with HarfBuzz, so the rupee sign and Devanagari print as written; `pdf_font` says which font was used (`null` for a .docx). Without `uharfbuzz` it falls back to built-in Courier (rupee sign as `Rs`, no Devanagari), and `unsupported_characters[]` and `note` say when to use the Word file instead. Not stored.
 
 ---
 
@@ -143,6 +143,8 @@ Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF uses a built-in f
 V2/A5. The fact sheet, the eligibility result and one drafted letter (`kind`: `grievance` to the insurer, or `ombudsman`). Either the V2 request (`policy`, `claim`, `insurer_paid`, dates) or the A4 claim request (see `/api/claim/appeal`). The engine computes the payable; a caller cannot post one.
 
 `fact_sheet.deductions_supported[]` are the engine's own deductions, which the letter concedes; `deductions_disputed[]` are the insurer's deductions the policy does not support. `letter.source` is `template` unless `use_model: true`, the server runs with `BIMA_MODE=online` and an Anthropic key is set: then the live letter client (`bima.appeal.live`, the pre-registered cheapest passing model, ledgered under `A4A5_claims`) drafts it, and any failure falls back to the template (`template_after_failure`); `letter.model` names the model. `violations_before` / `violations_after` are the fact lock's and the argument check's findings (kinds include `copay_unexplained`, `engine_as_insurer`, `engine_named`) on the model's first draft and on the letter returned (`violations_after` is always empty).
+
+`model_estimates` (A5): **model estimates, never a decision**, computed after the letter from the fact sheet and never used by it (no rupee figure or fact changes with them). `past_awards` (observed shares of health awards decided for the policyholder on the grounds read from the disputed deductions, Wilson intervals); `win_chance` (the B2 outcome model's calibrated `p_allowed`, the `inputs` it was given, `sensitivity[]` (the same model with one non-merits input changed), `measured` and `caveats`; `available: false` with a `reason` when the model is not on the machine); on the claim path, `precedent_readings` (the A3 entailment model's reading of each offered precedent on the dispute's grounds, precomputed in `data/precedents/entailment.json`, with `in_training_data` per award).
 
 ---
 
@@ -208,7 +210,7 @@ A4. The reimbursement claim pack. Same request as `/api/claim/audit` plus `who` 
 
 ## `POST /api/claim/settlement`
 
-A4. Read the insurer's settlement letter or deduction sheet. Send `{text}` or `{file_base64}`. Returns `claimed`, `paid`, `total_deducted` and `deductions[]`, each with the `category` worked out from the insurer's words, plus `reconciliation` of the letter's own figures against each other. A rejection sets `repudiated` and `repudiation_text`. Also a draft: `confirmed: false`.
+A4. Read the insurer's settlement letter or deduction sheet. Send `{text}` or `{file_base64}`. Returns `claimed`, `paid`, `total_deducted` and `deductions[]`, each with the `category` worked out from the insurer's words, plus `reconciliation` of the letter's own figures against each other. A rejection sets `repudiated` and `repudiation_text`. `claim_number` is the insurer's claim number read deterministically from a labelled line (`status`: `found`, `ambiguous` with `candidates[]`, or `not_found`; never guessed). Send it back confirmed, or a string the user typed, as `settlement.claim_number`; the appeal letter uses it in place of the `[claim number]` blank. Also a draft: `confirmed: false`.
 
 ---
 

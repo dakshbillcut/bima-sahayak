@@ -10,6 +10,12 @@
  * The facts come from "My claim": nothing is typed twice. The letter is a
  * template unless a model was asked for and reachable; either way the fact
  * lock has checked it, and an edited letter is checked again on download.
+ *
+ * Below the letter, "Model estimates" shows the win chance, past awards on the
+ * same ground and what the entailment model reads in each offered precedent,
+ * each with its measured performance and caveats. They are estimates, never a
+ * decision: the backend computes them after the letter and the letter does
+ * not use them.
  */
 import { useEffect, useState } from "react";
 import { inr } from "../../lib/api";
@@ -17,8 +23,105 @@ import { setClaimRequest, takeClaimRequest } from "../../lib/handoff";
 import { EXAMPLE, readBill, readSettlement } from "../claim/api";
 import {
   claimAppeal, download, exportLetter,
-  type AppealResponse, type Eligibility, type Exported, type Suggestion,
+  type AppealResponse, type Eligibility, type Exported, type ModelEstimates,
+  type Reading, type Suggestion,
 } from "./api";
+
+const GROUND_WORDS: Record<string, string> = {
+  room_rent_proportionate: "room rent over the limit / proportionate deduction",
+  non_payable_items: "items not payable",
+  sub_limit: "a sub-limit",
+  not_medically_necessary: "not medically necessary",
+  policy_exclusion: "an exclusion",
+  pre_existing_disease: "a pre-existing disease",
+  waiting_period: "a waiting period",
+  non_disclosure: "non-disclosure",
+  late_intimation: "late intimation",
+  late_submission: "late documents",
+  fraud_fabricated_documents: "fabricated documents",
+  policy_lapsed: "the policy had lapsed",
+  outside_scope: "outside the Ombudsman's scope",
+};
+const ground = (g: string) => GROUND_WORDS[g] ?? g.replace(/_/g, " ");
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+function Measured({ measured, caveats }: { measured: string[]; caveats: string[] }) {
+  return (
+    <details>
+      <summary>How good is this, and what it cannot see</summary>
+      <p className="sub"><b>Measured:</b></p>
+      <ul>{measured.map((m, i) => <li key={i} className="sub">{m}</li>)}</ul>
+      <p className="sub"><b>Caveats:</b></p>
+      <ul>{caveats.map((c, i) => <li key={i} className="sub">{c}</li>)}</ul>
+    </details>
+  );
+}
+
+/** Win chance, past awards: estimates beside the letter, never in it. */
+function Estimates({ est }: { est: ModelEstimates }) {
+  const w = est.win_chance;
+  const past = est.past_awards;
+  return (
+    <div className="card">
+      <h3>Model estimates: not a decision</h3>
+      <div className="note">{est.notice}</div>
+      <p className="sub">
+        Read from your disputed deductions: {est.grounds_read.length
+          ? est.grounds_read.map(ground).join("; ") : "no ground the models know"}.
+      </p>
+
+      <h3>Past Ombudsman awards on the same ground (observed)</h3>
+      {!past.available && <p className="sub">Not available: {past.reason}</p>}
+      {past.available && (
+        <>
+          <ul className="wf">
+            {(past.by_ground ?? []).map((r) => (
+              <li key={r.ground}><div className="wfhead">
+                <span>{ground(r.ground)}</span>
+                <span>{r.for_policyholder} of {r.decided} decided for the policyholder
+                  ({pct(r.share_for_policyholder)}, 95% interval {pct(r.ci95[0])} to {pct(r.ci95[1])})</span>
+              </div>
+              {r.small_sample && <p className="why">Few awards: read this as a rough range.</p>}</li>
+            ))}
+            {past.all_health && (
+              <li><div className="wfhead"><span>All decided health complaints</span>
+                <span>{pct(past.all_health.share_for_policyholder)} of {past.all_health.decided.toLocaleString("en-IN")}</span>
+              </div></li>)}
+          </ul>
+          <p className="sub">{past.what} Caveats: {(past.caveats ?? []).join("; ")}.</p>
+        </>
+      )}
+
+      <h3>Win chance (model estimate)</h3>
+      {!w.available && <p className="sub">Not shown: {w.reason}</p>}
+      {w.available && w.p_allowed !== undefined && (
+        <>
+          <div className="headline">
+            <div className="fig"><b>{pct(w.p_allowed)}</b>
+              <span>estimated share of similar past complaints allowed</span></div>
+          </div>
+          <p className="sub">{w.what} {w.model}.</p>
+          {w.inputs && <p className="sub">
+            What it was given: grounds {w.inputs.grounds_read.map(ground).join(", ") || "none found"};
+            insurer {w.inputs.insurer}; year {w.inputs.year}; centre {w.inputs.centre}.
+          </p>}
+          {w.sensitivity && w.sensitivity.length > 0 && (
+            <div className="note warn">
+              <b>How fragile this number is.</b> The same model, with one input changed:
+              <ul>{w.sensitivity.map((s, i) =>
+                <li key={i}>{s.change}: {pct(s.p_allowed)}</li>)}</ul>
+              None of these changes is about the merits of your dispute.
+            </div>)}
+        </>
+      )}
+      <Measured measured={w.measured} caveats={w.caveats} />
+    </div>
+  );
+}
+
+function ReadingLine({ r }: { r: Reading }) {
+  return <p className="why">Model reading on {ground(r.ground)}: {r.meaning} ({pct(r.confidence)} confident).</p>;
+}
 
 type Step = "grievance" | "ombudsman";
 
@@ -108,6 +211,16 @@ export function AppealScreen() {
     try { const f = await exportLetter(body); setFile(f); download(f); setError(null); }
     catch (e) { setError(String((e as Error).message ?? e)); }
     finally { setBusy(false); }
+  }
+
+  /** A claim number typed on this screen goes back into the confirmed
+   *  settlement, and the letter is drafted again with it. */
+  function setClaimNumber(value: string) {
+    if (!base) return;
+    const settlement = { ...(base.settlement as Record<string, unknown> ?? {}),
+                         claim_number: value };
+    const next = { ...base, settlement };
+    setClaimRequest(next); setBase(next);
   }
 
   async function useExample() {
@@ -219,11 +332,15 @@ export function AppealScreen() {
               </div>
             )}
             {file && file.note && <div className="note">{file.note}</div>}
+            {file && file.pdf_font && (
+              <p className="sub">PDF font: {file.pdf_font.font}
+                {file.pdf_font.embedded ? " (prints ₹ and Hindi)." : `. ${file.pdf_font.reason}.`}</p>)}
             <p className="sub">{result.letter.disclaimer}</p>
           </div>
 
           <div className="card">
             <h3>The facts in the letter</h3>
+            <ClaimNumberLine claimId={sheet.claim_id} onSet={setClaimNumber} />
             <div className="headline">
               <div className="fig"><b>{inr(sheet.gross_billed)}</b><span>billed</span></div>
               <div className="fig pay"><b>{inr(sheet.engine_payable)}</b>
@@ -262,8 +379,31 @@ export function AppealScreen() {
                       decided for the policyholder; grounds {a.denial_grounds.join(", ") || "not recorded"}.
                     </label>
                     <p className="why">Source: {a.source_doc}, page {a.source_page_start}.</p>
+                    {(() => {
+                      const pr = result.model_estimates?.precedent_readings;
+                      const row = pr?.available ? pr.by_award?.[a.award_id] : undefined;
+                      if (!row) return null;
+                      if (!row.available) return <p className="why">Model reading: not available ({row.reason}).</p>;
+                      return <>
+                        {(row.readings ?? []).map((r) => <ReadingLine key={r.ground} r={r} />)}
+                        {row.in_training_data && <p className="why">This award was in the model's
+                          training data: the reading is what it learnt, not a test of it.</p>}
+                      </>;
+                    })()}
                   </li>))}</ul>
                 <p className="sub">Found by: {result.precedent_suggestions.method}.</p>
+                {result.model_estimates?.precedent_readings && (
+                  <>
+                    {!result.model_estimates.precedent_readings.available &&
+                      <p className="sub">Model reading of these awards: not available
+                        ({result.model_estimates.precedent_readings.reason}).</p>}
+                    {result.model_estimates.precedent_readings.available &&
+                      <p className="sub">{result.model_estimates.precedent_readings.what}{" "}
+                        {result.model_estimates.precedent_readings.model}. A model estimate,
+                        not a decision.</p>}
+                    <Measured measured={result.model_estimates.precedent_readings.measured}
+                              caveats={result.model_estimates.precedent_readings.caveats} />
+                  </>)}
               </>)}
           </div>
 
@@ -293,6 +433,28 @@ export function AppealScreen() {
           </div>
         </div>
       )}
+      {result?.model_estimates && <Estimates est={result.model_estimates} />}
     </>
+  );
+}
+
+/** The insurer's claim number: as read from the letter, or a box to type it. */
+function ClaimNumberLine({ claimId, onSet }: { claimId: string; onSet: (v: string) => void }) {
+  const [typed, setTyped] = useState("");
+  if (claimId && claimId !== "[claim number]") {
+    return <p className="sub">Claim number <b>{claimId}</b> (from the insurer's letter, as you confirmed it).</p>;
+  }
+  return (
+    <div className="field-grid">
+      <label className="field">Claim number: not found in the insurer's letter. Type it if you have it.
+        <input type="text" value={typed} maxLength={40} placeholder="not found"
+               onChange={(e) => setTyped(e.target.value)} />
+      </label>
+      <div className="scenarios">
+        <button className="scn" disabled={!typed.trim()} onClick={() => onSet(typed.trim())}>
+          Use this number
+        </button>
+      </div>
+    </div>
   );
 }

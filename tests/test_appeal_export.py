@@ -118,21 +118,29 @@ def test_pdf_starts_a_new_page_when_one_is_full():
     assert f"/Count {3}".encode() in data
 
 
-def test_pdf_writes_the_rupee_sign_as_rs_and_reports_what_it_cannot_print():
-    """The built-in PDF fonts have no rupee sign and no Devanagari. The rupee
-    sign becomes 'Rs', which is what the templates print anyway. Anything else
-    outside the font is replaced and *reported*, never dropped silently."""
-    data, unsupported = export.to_pdf("Payable: ₹1,48,275")
+def test_courier_fallback_writes_the_rupee_sign_as_rs_and_reports_what_it_cannot_print():
+    """The built-in PDF fonts have no rupee sign and no Devanagari. In the
+    Courier fallback (used when uharfbuzz is missing) the rupee sign becomes
+    'Rs', which is what the templates print anyway. Anything else outside the
+    font is replaced and *reported*, never dropped silently."""
+    data, unsupported = export._to_pdf_courier("Payable: ₹1,48,275")
     assert unsupported == []
     assert b"Rs 1,48,275" in data
 
-    data, unsupported = export.to_pdf("बीमा लोकपाल")
+    data, unsupported = export._to_pdf_courier("बीमा लोकपाल")
     assert unsupported, "Devanagari cannot be printed and must be reported"
 
 
-def test_pdf_escapes_parentheses_and_backslashes():
-    data, _ = export.to_pdf(r"rule 14(3)(a) and a back\slash")
+def test_courier_fallback_escapes_parentheses_and_backslashes():
+    data, _ = export._to_pdf_courier(r"rule 14(3)(a) and a back\slash")
     assert rb"rule 14\(3\)\(a\) and a back\\slash" in data
+
+
+def test_pdf_keeps_parentheses_and_backslashes():
+    pymupdf = pytest.importorskip("pymupdf")
+    data, _ = export.to_pdf(r"rule 14(3)(a) and a back\slash")
+    got = pymupdf.open(stream=data, filetype="pdf")[0].get_text()
+    assert r"rule 14(3)(a) and a back\slash" in got
 
 
 # ------------------------------------------------------------ the endpoint

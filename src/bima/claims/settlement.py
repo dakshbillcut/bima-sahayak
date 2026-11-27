@@ -63,6 +63,74 @@ REPUDIATED = re.compile(
     r"not\s+admissible|regret\s+(?:our|to\s+inform)", re.IGNORECASE)
 
 
+#: The label an insurer or TPA prints before the claim's own number: "Claim
+#: No.", "Claim Number", "Claim ID", "Claim Ref No", "Claim Control No",
+#: "CCN", "Claim Intimation No". A policy, IPD, UHID or AL (pre-authorisation)
+#: number is a different number and has its own label, so it never matches.
+CLAIM_LABEL = re.compile(
+    r"(?<![A-Za-z])(?:"
+    r"(?:claim|clm)\s*(?:intimation\s+|control\s+|reference\s+|ref\.?\s*)?"
+    r"(?:no\b\.?|nos?\.|number|num\b\.?|#|id\b|ref(?:erence)?\b\.?)"
+    r"|ccn\b)"
+    r"\s*(?:no\b\.?|number)?\s*[:#.\-–]*\s*", re.IGNORECASE)
+#: The number itself: letters, digits and / - _ . with at least one digit.
+CLAIM_VALUE = re.compile(r"[A-Za-z0-9][A-Za-z0-9/\-_.]{2,39}")
+
+
+@dataclass(frozen=True)
+class ClaimNumber:
+    """The insurer's claim number as read from the letter, or why not.
+
+    ``status`` is ``found`` (one number, possibly printed more than once),
+    ``ambiguous`` (two or more different numbers under a claim label: the
+    user chooses, nothing is picked for them), ``not_found``, or ``given``
+    (the user confirmed or typed it on the confirmation step).
+    """
+
+    status: str
+    value: str | None = None
+    source_line: int | None = None
+    candidates: tuple[str, ...] = ()
+
+    def as_dict(self) -> dict:
+        return {"status": self.status, "value": self.value,
+                "source_line": self.source_line,
+                "candidates": list(self.candidates),
+                "message": {
+                    "found": "Read from the letter. Check it against the paper.",
+                    "ambiguous": ("The letter prints more than one claim number: "
+                                  "choose the right one or type it."),
+                    "not_found": ("not found: the letter has no line labelled as "
+                                  "the claim number. Type it from the letter if it "
+                                  "is there."),
+                    "given": "As you confirmed it.",
+                }[self.status]}
+
+
+def read_claim_number(text: str) -> ClaimNumber:
+    """The claim number from a settlement letter, deterministically.
+
+    Only a value printed straight after a claim label counts, and it must
+    contain a digit (so "Claim No: Not applicable" is not a number).
+    """
+    # Keyed case-insensitively, kept as printed (first spelling seen).
+    seen: dict[str, tuple[str, int]] = {}
+    for n, raw in enumerate(text.splitlines(), start=1):
+        for m in CLAIM_LABEL.finditer(raw):
+            v = CLAIM_VALUE.match(raw, m.end())
+            if not v:
+                continue
+            value = v.group(0).rstrip("._-/")
+            if any(c.isdigit() for c in value) and len(value) >= 3:
+                seen.setdefault(value.upper(), (value, n))
+    if not seen:
+        return ClaimNumber("not_found")
+    if len(seen) > 1:
+        return ClaimNumber("ambiguous", candidates=tuple(v for v, _ in seen.values()))
+    ((value, line),) = seen.values()
+    return ClaimNumber("found", value, line, (value,))
+
+
 def categorise(text: str) -> str:
     for category, rx in _CATEGORY_RX:
         if rx.search(text):
@@ -93,6 +161,7 @@ class Settlement:
     repudiated: bool = False
     repudiation_text: str = ""
     skipped: list[str] = field(default_factory=list)
+    claim_number: ClaimNumber = field(default_factory=lambda: ClaimNumber("not_found"))
 
     @property
     def sum_of_deductions(self) -> Decimal:
@@ -137,7 +206,8 @@ class Settlement:
             "repudiated": self.repudiated,
             "repudiation_text": self.repudiation_text,
             "reconciliation": self.reconciliation(),
-            "skipped": self.skipped, "needs_confirmation": True}
+            "skipped": self.skipped, "claim_number": self.claim_number.as_dict(),
+            "needs_confirmation": True}
 
 
 def _split_reason(desc: str) -> tuple[str, str]:
@@ -154,7 +224,7 @@ def _split_reason(desc: str) -> tuple[str, str]:
 
 
 def parse_settlement_text(text: str) -> Settlement:
-    out = Settlement()
+    out = Settlement(claim_number=read_claim_number(text))
     for n, raw in enumerate(text.splitlines(), start=1):
         line = " ".join(raw.replace("\t", "  ").split())
         if not line:

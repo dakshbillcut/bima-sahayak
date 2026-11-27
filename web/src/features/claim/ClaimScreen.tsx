@@ -92,6 +92,7 @@ export function ClaimScreen() {
   const [letter, setLetter] = useState<SettlementDraft | null>(null);
   const [deductions, setDeductions] = useState<InsurerDeduction[]>([]);
   const [paid, setPaid] = useState<number | "">("");
+  const [claimNo, setClaimNo] = useState("");
   const [letterOk, setLetterOk] = useState(false);
 
   const [names, setNames] = useState({ holder: "", patient: "", hospital: "" });
@@ -152,6 +153,7 @@ export function ClaimScreen() {
     try {
       const s = await readSettlement({ text: letterText });
       setLetter(s); setDeductions(s.deductions); setPaid(s.paid ?? "");
+      setClaimNo(s.claim_number?.value ?? "");
       setLetterOk(false); setAudit(null); setError(null);
     } catch (e) { fail(e); }
   }
@@ -179,7 +181,8 @@ export function ClaimScreen() {
       },
     };
     if (letter && letterOk) {
-      req.settlement = { ...letter, deductions, paid: paid === "" ? null : paid, confirmed: true };
+      req.settlement = { ...letter, deductions, paid: paid === "" ? null : paid,
+                         claim_number: claimNo.trim() || null, confirmed: true };
     }
     return req;
   }
@@ -372,6 +375,14 @@ export function ClaimScreen() {
                     </tbody>
                   </table>
                 </div>
+                <label className="field"><span>Claim number<i>
+                  {letter.claim_number?.status === "found" ? "read from the letter"
+                    : letter.claim_number?.status === "ambiguous"
+                      ? `more than one in the letter: ${letter.claim_number.candidates.join(" or ")}`
+                      : "not found; type it if the letter has one"}</i></span>
+                  <input type="text" value={claimNo} maxLength={40}
+                         placeholder="not found"
+                         onChange={(e) => { setClaimNo(e.target.value); setLetterOk(false); }} /></label>
                 <label className="field"><span>Amount the insurer paid<i>₹</i></span>
                   <input type="number" value={paid}
                          onChange={(e) => { setPaid(e.target.value === "" ? "" : Number(e.target.value)); setLetterOk(false); }} /></label>

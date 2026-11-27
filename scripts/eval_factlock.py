@@ -70,6 +70,90 @@ def wilson(k: int, n: int) -> tuple[float, float]:
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
+#: Bootstrap for the F1 table (owner, 27 Nov: F1 wherever P and R appear).
+F1_RESAMPLES = 1000
+F1_SEED = 20261127
+
+
+def _f1(tp: int, fp: int, fn: int) -> float | None:
+    """F1 from counts, never from rounded precision and recall."""
+    return 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else None
+
+
+def detection_f1(per_type: dict[str, tuple[int, int]], fp_letters: int,
+                 clean_letters: int, *, seed: int = F1_SEED,
+                 resamples: int = F1_RESAMPLES) -> dict:
+    """P/R/F1 of the lock as a detector, per fault type, micro and macro.
+
+    Unit: a letter. A mutated letter the lock flags at the mutation is a TP,
+    one it misses an FN; a clean (template) letter with any violation is an
+    FP. Every fault type is scored against the same clean letters, so its FP
+    is the clean letters' count. ``per_type`` is ``{type: (caught,
+    attempted)}``. Micro pools the counts (FP counted once); macro is the
+    mean of per-type F1 over types with at least 5 positives (all of them
+    here). 95% percentile bootstrap over letters, 1,000 resamples: each
+    replicate resamples each type's mutated letters and the clean letters.
+    """
+    import random as _random
+
+    def rows(caught: int, attempted: int) -> list[int]:
+        return [1] * caught + [0] * (attempted - caught)
+    clean = [1] * fp_letters + [0] * (clean_letters - fp_letters)
+
+    def score(pos: dict[str, list[int]], neg: list[int]) -> dict:
+        fp = sum(neg)
+        types = {}
+        for name, r in pos.items():
+            tp, fn = sum(r), len(r) - sum(r)
+            types[name] = {"tp": tp, "fp": fp, "fn": fn,
+                           "precision": tp / (tp + fp) if tp + fp else None,
+                           "recall": tp / (tp + fn) if tp + fn else None,
+                           "f1": _f1(tp, fp, fn)}
+        tp = sum(t["tp"] for t in types.values())
+        fn = sum(t["fn"] for t in types.values())
+        eligible = [t["f1"] for name, t in types.items()
+                    if len(pos[name]) >= 5 and t["f1"] is not None]
+        return {"per_type": types,
+                "micro": {"tp": tp, "fp": fp, "fn": fn,
+                          "precision": tp / (tp + fp) if tp + fp else None,
+                          "recall": tp / (tp + fn) if tp + fn else None,
+                          "f1": _f1(tp, fp, fn)},
+                "macro_f1": sum(eligible) / len(eligible) if eligible else None}
+
+    pos = {name: rows(c, a) for name, (c, a) in per_type.items()}
+    point = score(pos, clean)
+    rng = _random.Random(seed)
+    draws: dict[str, list[float]] = {"micro": [], "macro": []}
+    per: dict[str, list[float]] = {name: [] for name in pos}
+    for _ in range(resamples):
+        p = {name: [r[rng.randrange(len(r))] for _ in r] if r else []
+             for name, r in pos.items()}
+        n = [clean[rng.randrange(len(clean))] for _ in clean]
+        s = score(p, n)
+        draws["micro"].append(s["micro"]["f1"])
+        draws["macro"].append(s["macro_f1"])
+        for name in pos:
+            if s["per_type"][name]["f1"] is not None:
+                per[name].append(s["per_type"][name]["f1"])
+
+    def ci(v: list[float]) -> list[float] | None:
+        v = sorted(x for x in v if x is not None)
+        if not v:
+            return None
+        return [round(v[int(0.025 * len(v))], 4),
+                round(v[min(int(0.975 * len(v)), len(v) - 1)], 4)]
+    point["micro"]["f1_ci95"] = ci(draws["micro"])
+    point["macro_f1_ci95"] = ci(draws["macro"])
+    for name in pos:
+        point["per_type"][name]["f1_ci95"] = ci(per[name])
+    point["method"] = (f"letters; FP = clean template letters with any violation "
+                       f"(shared by every type); 95% percentile bootstrap, "
+                       f"{resamples:,} resamples, seed {seed}; macro over types "
+                       f"with >= 5 positives")
+    point["excluded_from_macro"] = [n for n, r in pos.items() if len(r) < 5]
+    return point
+
+
 def _trace(spec, claim) -> dict:
     """The adjudication shape `factsheet.build` consumes.
 
@@ -344,9 +428,15 @@ def main() -> None:
         print(f"  {name:<24} {rate} of {attempted:>4}  "
               f"[{lo:.3f}, {hi:.3f}]  approx={approx}{note}")
 
+    f1 = detection_f1({n: (r["caught"], r["attempted"]) for n, r in recall.items()},
+                      fp_letters, checked)
+    print(f"\n  detection F1 (letters): micro {f1['micro']['f1']:.3f} "
+          f"{f1['micro']['f1_ci95']}, macro {f1['macro_f1']:.3f} {f1['macro_f1_ci95']}")
+
     write_json(OUT, {
         "seed": SEED,
         "letters": len(corpus),
+        "f1": f1,
         "false_positives": {
             "letters_with_any": fp_letters,
             "letters_checked": checked,

@@ -35,10 +35,18 @@ export type InsurerDeduction = {
   description: string; amount: number; category: string; reason: string;
 };
 
+/** The insurer's claim number as read from the letter (A5), or why not. */
+export type ClaimNumber = {
+  status: "found" | "ambiguous" | "not_found" | "given";
+  value: string | null; source_line: number | null; candidates: string[];
+  message: string;
+};
+
 export type SettlementDraft = {
   claimed: number | null; paid: number | null; total_deducted: number | null;
   deductions: InsurerDeduction[]; repudiated: boolean; repudiation_text: string;
   reconciliation: { status: "ok" | "mismatch" | "incomplete"; message: string };
+  claim_number?: ClaimNumber;
   confirmed: boolean;
 };
 

@@ -202,11 +202,7 @@ class LocalProvider:
                    "truncated_at_tokens": MAX_PREMISE_TOKENS})
 
     def outcome(self, features: dict) -> Prediction:
-        def load():
-            import joblib
-            return joblib.load(self.dir / "outcome" / "model.joblib")
-
-        loaded, why = self._load("outcome", load)
+        loaded, why = self._load("outcome", self._outcome_loader)
         if loaded is None:
             return Prediction(False, reason=why)
         if not hasattr(loaded, "predict_facts"):
@@ -243,6 +239,16 @@ class LocalProvider:
                          "text. Calibrated on held-out documents. It is not a "
                          "prediction about this policy's wording."),
             })
+
+    def outcome_insurers(self) -> list[str]:
+        """The insurers the outcome model has a feature for (its vocabulary),
+        so a caller can pass an insurer only in the model's own spelling."""
+        loaded, _ = self._load("outcome", self._outcome_loader)
+        return list(getattr(loaded, "insurers", []) or [])
+
+    def _outcome_loader(self):
+        import joblib
+        return joblib.load(self.dir / "outcome" / "model.joblib")
 
     def precedents(self, query: str, k: int = 5) -> Prediction:
         def load():

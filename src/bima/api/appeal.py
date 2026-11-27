@@ -95,8 +95,14 @@ def eligibility(payload: dict) -> dict:
     return check_eligibility(_facts(payload, disputed)).as_dict()
 
 
-def letter(payload: dict) -> dict:
-    """The fact sheet, the eligibility result and one drafted letter."""
+def letter(payload: dict, *, with_estimates: bool = True) -> dict:
+    """The fact sheet, the eligibility result and one drafted letter.
+
+    Beside them, ``model_estimates``: the win chance, past awards on the same
+    ground and the entailment model's reading of the offered precedents
+    (`bima.appeal.estimates`). Computed after the letter, from the sheet, and
+    never passed back to it: no estimate can change a figure or a fact.
+    """
     if not isinstance(payload, dict):
         raise BadRequest("expected a JSON object")
 
@@ -121,8 +127,13 @@ def letter(payload: dict) -> dict:
         "source_of_rules": dict(rules.SOURCE),
         "offline": client is None,
     }
+    award_ids = None
     if "bill" in payload:
         out["precedent_suggestions"] = _suggest_precedents(payload, sheet)
+        award_ids = [a["award_id"] for a in out["precedent_suggestions"]["awards"]]
+    if with_estimates:
+        from bima.appeal.estimates import model_estimates
+        out["model_estimates"] = model_estimates(PROVIDER, sheet, award_ids)
     return out
 
 
@@ -220,13 +231,14 @@ def _sheet_and_eligibility(payload: dict):
     return sheet, elig
 
 
-def _trace(claim, adj) -> dict:
+def _trace(claim, adj, claim_no: str | None = None) -> dict:
     """The parts of an `/api/adjudicate` trace the fact sheet reads, built
     from an adjudication the claim understander has already run."""
     return {
-        # The claim path's internal id is "bill"; the insurer's claim number
-        # is not read from the settlement letter, so the letter leaves a blank.
-        "claim_id": "[claim number]",
+        # The claim path's internal id is "bill". The insurer's claim number
+        # is the one read from the settlement letter and confirmed by the
+        # user (A5); when the letter has none, the letter leaves a blank.
+        "claim_id": claim_no or "[claim number]",
         "gross": float(adj.gross_amount),
         "admissible": float(adj.admissible_amount),
         "payable": float(adj.payable_amount),
@@ -289,7 +301,7 @@ def _claim_sheet_and_eligibility(payload: dict):
         raise BadRequest("personal.sum_insured is required for an appeal")
     try:
         sheet = build(
-            _trace(claim, adj),
+            _trace(claim, adj, settlement.claim_number.value),
             insurer=r.spec.insurer.replace("_", " ").title(),
             policy_no=(pp.policy_number.value if pp.policy_number.given
                        else "[policy number]"),
@@ -334,7 +346,7 @@ def export_letter(payload: dict) -> dict:
 
     request = {k: v for k, v in payload.items()
                if k not in ("format", "edited_text")}
-    drafted = letter(request)
+    drafted = letter(request, with_estimates=False)
     text = drafted["letter"]["text"]
     source = drafted["letter"]["source"]
     violations: list[dict] = list(drafted["letter"]["violations_after"])
@@ -348,10 +360,12 @@ def export_letter(payload: dict) -> dict:
         violations = [v.as_dict() for v in found]
 
     unsupported: list[str] = []
+    font = None
     if fmt == "docx":
         data = export.to_docx(text)
     else:
         data, unsupported = export.to_pdf(text)
+        font = export.pdf_font()
 
     stem = "".join(
         c if c.isalnum() else "-"
@@ -366,8 +380,13 @@ def export_letter(payload: dict) -> dict:
         "letter_source": source,
         "violations": violations,
         "unsupported_characters": unsupported,
-        "note": ("The PDF uses a built-in font that cannot print some "
-                 "characters in this letter; use the Word file instead."
+        "pdf_font": font,
+        "note": (("The PDF uses a built-in font that cannot print some "
+                  "characters in this letter; use the Word file instead."
+                  if not font["embedded"] else
+                  "Some characters in this letter are in neither embedded "
+                  "font and print as a replacement mark; use the Word file "
+                  "instead.")
                  if unsupported else ""),
         "disclaimer": letters.DISCLAIMER,
     }
