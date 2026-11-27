@@ -83,8 +83,11 @@ You should see `prototype`, `src`, `scripts`, `requirements-demo.txt`.
 pip install -r requirements-demo.txt
 ```
 
-This downloads one small package (`pydantic`). It takes a few seconds. You need
-internet **for this step only** — never again.
+This downloads two small packages: `pydantic`, which the engine needs, and
+`uharfbuzz`, which prints the rupee sign and Hindi in the appeal letter's PDF
+(without it the PDF falls back to a built-in font and the Word file is the one
+to send). It takes a few seconds. You need internet **for this step only** —
+never again.
 
 ---
 
@@ -252,7 +255,7 @@ The owner's laptop was not available to measure, so these are from the lab PC
 | Memory, engine and gate only | about 300 MB |
 | `/api/adjudicate`, 17-line bill | under 100 ms |
 | Built frontend | 154 kB (50 kB gzipped) |
-| Install size, `requirements-demo.txt` | about 15 MB |
+| Install size, `requirements-demo.txt` | about 18 MB (15 MB, plus 3.4 MB for uharfbuzz since 27 Nov: the letter PDF with ₹ and Hindi) |
 
 The trained models are not included in these figures because they are not yet
 built. When they are, expect roughly 450 MB more on disk and about 600 MB more

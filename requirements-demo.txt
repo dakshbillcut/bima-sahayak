@@ -11,6 +11,8 @@
 
 # ---- required -------------------------------------------------------------
 pydantic==2.13.0          # policy and claim schemas; the engine validates with these
+uharfbuzz==0.57.0         # shapes Hindi for the appeal-letter PDF (A5); one wheel, no deps.
+                          # Without it the PDF falls back to Courier: no ₹, no Devanagari.
 
 # ---- optional, for the model-backed screens -------------------------------
 # Install with:

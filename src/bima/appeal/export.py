@@ -1,29 +1,33 @@
 """A drafted letter as a .docx or a .pdf, written with the standard library.
 
 **Why no library.** The plan says to pick one small library and record why.
-The choice recorded here is none, for one reason: the laptop demo installs
-exactly one package (`requirements-demo.txt`: pydantic) and must run in a room
-with no internet. A letter is plain paragraphs, and both formats can carry
-plain paragraphs in about a hundred lines each:
+The choice recorded here is none for the .docx and almost none for the .pdf:
+the laptop demo must run in a room with no internet, and a letter is plain
+paragraphs.
 
-* a .docx is a zip of three XML files;
-* a text-only .pdf with a built-in font is a handful of objects and a
-  cross-reference table.
+* a .docx is a zip of three XML files, written here;
+* a .pdf is a handful of objects and a cross-reference table, written here
+  too, with two embedded fonts (`bima.appeal.pdftext`).
 
-`python-docx` and `fpdf2` (which pulls in `fonttools`) were the candidates.
-Either becomes the right choice the day a letter needs a table, a letterhead
-or Hindi in the PDF; see the limit below.
+`python-docx` and `fpdf2` (which pulls in `fonttools` and Pillow) were the
+candidates. Either becomes the right choice the day a letter needs a table or
+a letterhead.
 
-**The one limit, stated on screen too.** The PDF uses Courier, a font every
-PDF reader has built in, so nothing is embedded. Built-in fonts cover Western
-European text only: no rupee sign and no Devanagari. The rupee sign is written
-as "Rs" (the templates already print "Rs"). Any other character outside the
-font is replaced with "?" and **returned in a list**, so the caller can say
-"use the Word file for this letter" instead of shipping a letter with holes.
-The .docx has no such limit.
+**The rupee sign and Hindi (A5, 27 Nov).** Built-in PDF fonts have neither.
+The PDF now embeds Noto Sans and Noto Sans Devanagari (OFL 1.1, subset to 28
+KB and 161 KB) and shapes the text with HarfBuzz (`uharfbuzz`, one wheel), so
+"₹1,48,275" and a Hindi letter print as written and copy back out as text.
+Only the shaping needs the extra package; if it is missing, `to_pdf` falls
+back to the old writer below and says so (`pdf_font()`).
 
-Courier, because it is monospaced: every character is 600/1000 of the font
-size wide, so line wrapping is exact arithmetic with no font-metrics table.
+**The fallback, and its one limit.** Courier, a font every PDF reader has
+built in, so nothing is embedded: Western European text only. The rupee sign
+is written as "Rs" (the templates already print "Rs"). Any other character
+outside the font is replaced with "?" and **returned in a list**, so the
+caller can say "use the Word file for this letter" instead of shipping a
+letter with holes. The .docx has no such limit. Courier, because it is
+monospaced: every character is 600/1000 of the font size wide, so line
+wrapping is exact arithmetic with no font-metrics table.
 
 The export changes no words. `tests/test_appeal_export.py` reads both files
 back with independent readers and compares the text.
@@ -153,8 +157,30 @@ def _pdf_string(line: str) -> bytes:
             .replace(b")", b"\\)"))
 
 
+def pdf_font() -> dict:
+    """Which PDF writer `to_pdf` will use, and why."""
+    from . import pdftext
+    ok, why = pdftext.available()
+    if ok:
+        return {"embedded": True, "font": "Noto Sans + Noto Sans Devanagari "
+                "(embedded, OFL 1.1)", "reason": ""}
+    return {"embedded": False, "font": "Courier (built in)", "reason": why}
+
+
 def to_pdf(text: str) -> tuple[bytes, list[str]]:
-    """The letter as A4 pages of 10-point Courier.
+    """The letter as A4 pages, with ₹ and Devanagari where the embedded-font
+    writer can run, else in Courier.
+
+    Returns ``(pdf bytes, characters that could not be printed)``.
+    """
+    from . import pdftext
+    if pdftext.available()[0]:
+        return pdftext.to_pdf(text)
+    return _to_pdf_courier(text)
+
+
+def _to_pdf_courier(text: str) -> tuple[bytes, list[str]]:
+    """The letter as A4 pages of 10-point Courier (the fallback).
 
     Returns ``(pdf bytes, characters that could not be printed)``.
     """
