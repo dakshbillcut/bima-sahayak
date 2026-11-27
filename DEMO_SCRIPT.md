@@ -508,7 +508,10 @@ Click **Download as Word**:
 > The same letter as a file. Every rupee, date and rule in it is checked
 > against the fact sheet; if you edit it and add a figure that is not there,
 > the download says so. When we let three AI models draft 450 of these, every
-> letter that went out passed that check.
+> letter that went out passed that check. But read by hand, 14 of 30 still had
+> a wrong argument or a wrong fact the check could not see, so we added
+> checks for the two faults that kept recurring, and the demo letter here is
+> the template, not a model's.
 
 At the end of the letter box, type a line in Hindi, for example
 **कृपया इस शिकायत का उत्तर 15 दिनों में दें।**, then click **Download as PDF**
@@ -536,7 +539,7 @@ the Hindi line in the PDF, the model estimates, the entailment readings);
 (eligible, last day 25 September 2027); render check
 `tests/test_demo_smoke.py::test_every_other_screen_renders_from_its_deep_link[appeal]`.
 Evidence: `reports/A5_appeal.md` (HEADLINE N-A5-FL, N-A5-CN, N-A5-WIN, N-A5-ENT,
-N-A5L-1, N-C7-3).
+N-A5L-1, N-C7-1, N-C7-2, N-C7-3).
 
 ---
 
