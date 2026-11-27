@@ -95,14 +95,14 @@ only when a test shows it is gone.
    reply that it is not a recommendation by a licensed adviser. **A public
    launch of a feature that helps choose a policy needs legal review or a
    licensed partner** (owner's decision L13).
-2. **Eligibility is mostly "not stated".** Entry ages and sum-insured options
-   were not in the parse when this was built, so no policy is shown as
-   eligible on them; every listed policy says "confirm on the insurer's page"
+2. **Eligibility is mostly "not stated".** Of the 110 candidates the parse
+   states entry ages for 11, sum-insured options for 11 and maternity for 90
+   (28 Nov). A fact that is not stated is never read as met or not met; such
+   policies are "listed, unconfirmed" with "confirm on the insurer's page"
    (e.g. a "Young Adult" product is listed for a 38-year-old because its entry
    age is not read). Restoration is read on 16 of the 110. OPD cover and
-   network hospitals are never checked. The fact adapter
-   (`bima.advisor.eligibility.FIELD_NAMES`) reads the new facts once the parse
-   has them.
+   network hospitals are never checked. A child with no child limits stated
+   is checked against the general range only when it starts below 18 years.
 3. **The basket is a stated model, not a forecast.** Six claims chosen by age
    and sex (ADVISOR.md section 2), priced from the CGHS 2020 Delhi/NCR list
    (government package rates, below private prices) times a price level the

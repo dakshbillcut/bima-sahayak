@@ -50,12 +50,15 @@ Every number below says whether it is **measured**, **by construction**
   depend on which other policies are in the list; adding a member never lowers
   the basket cost; `simulate` equals the engine on the same claim built by hand
   from ADVISOR.md on 40 policies; every rupee adds up.
-* **Eligibility on the current parse (measured):** on a 64-year-old with a
-  child and restoration required, 0 of 110 policies are "eligible": entry age
-  and sum-insured options read "not stated" everywhere, as they must until the
-  facts are parsed. On the 100 synthetic profiles, 0 profiles get an
-  "eligible" policy; listed policies per profile: median 110, minimum 25
-  (maternity removes up to 81).
+* **Eligibility on the current parse (measured, after rebasing on the merged
+  eligibility facts, 28 Nov):** of the 110 candidates, `entry_age_min` and
+  `entry_age_max` are stated for 11, `child_entry_age_min` for 10,
+  `sum_insured_options` for 11, `maternity_cover` for 90 and
+  `maternity_waiting_months` for 7 (the lead's note said 13 for entry ages;
+  11 here counts each field). On the 100 synthetic profiles, 94 have exactly
+  one policy that meets every condition and the rest of each listed set is
+  "listed, unconfirmed"; listed per profile: median 104, minimum 36, maximum
+  109. Before the facts were merged, 0 profiles had an eligible policy.
 * **Premiums (measured):** 0 of 110 candidates has a printed premium table.
 * **Template replies pass the lock (tested):** two full dialogues (English 6
   turns, Hindi 3 turns) and 25 random profiles in both languages.
@@ -89,6 +92,17 @@ Every number below says whether it is **measured**, **by construction**
 * The 350 explainer questions × 3 samples.
 * The lock's violation rate before the lock, per fault type: the reply now
   keeps the first attempt's violations (`reply.model_violations`).
+* **Detections are scored as P/R/F1 from counts** with a 1,000-resample
+  bootstrap interval, micro and macro (classes with 5+ positives; the rest
+  listed apart), per the owner's rule of 27 Nov: `evalkit.lock_detection`
+  (per fault type; a caught violation that was not planted is a false alarm),
+  `evalkit.eligibility_detection` ("not eligible" as the positive, unit =
+  profile, "unconfirmed" counted beside it) and `evalkit.routing_detection`
+  (intent per class, unit = dialogue). Tested on hand-made counts. The pilot
+  gives only anecdote here: in the run between the two fixes the lock raised
+  2 violations on model replies and both were false alarms (precision 0/2;
+  recall not measurable, nothing was planted); after the fixes, 0 raised on
+  18 replies.
 * Two orchestrator models (Haiku 5.5, Sonnet 5.5), shipping the cheapest that
   passes. A pre-registration is needed before those paid runs. Projection from
   the pilot: 50 dialogues × about 4 turns × $0.016 = about $3.20 on Sonnet 5.5,
