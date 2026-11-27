@@ -1,0 +1,1005 @@
+{
+ "seed": 20261127,
+ "specs": "data/policy_specs/wordings_b4",
+ "pool_size": 1273,
+ "n": 50,
+ "reviewer": "Claude (lead stream B4 agent), 28 Nov 2026: each value judged against the source PDF page's full text (pre-registered in reports/B4_collection_nov.md, commit 6103314). Agent-checked, not by hand.",
+ "labels": [
+  {
+   "id": 1,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 2,
+   "correct": false,
+   "correct_if_cap_omission_allowed": true,
+   "why": "the page also states a rupee cap ('subject to maximum of' / 'whichever is lower') that the value leaves out"
+  },
+  {
+   "id": 3,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 4,
+   "correct": false,
+   "correct_if_cap_omission_allowed": true,
+   "why": "the page also states a rupee cap ('subject to maximum of' / 'whichever is lower') that the value leaves out"
+  },
+  {
+   "id": 5,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 6,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 7,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": "value of the first plan's column (other plans 60 days); the spec names no plan"
+  },
+  {
+   "id": 8,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 9,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 10,
+   "correct": false,
+   "correct_if_cap_omission_allowed": false,
+   "why": "Rs 1,500 a day is the policy's worked example of proportionate deduction, not the room limit"
+  },
+  {
+   "id": 11,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 12,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 13,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": "value of the Basic plan's column (Plus and Premiere 60 days); the spec names no plan"
+  },
+  {
+   "id": 14,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 15,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 16,
+   "correct": false,
+   "correct_if_cap_omission_allowed": false,
+   "why": "Rs 2,000 a day applies only for sums insured of Rs 50,000 to 2 lakh; above 2 lakh there is no room limit (band-dependent)"
+  },
+  {
+   "id": 17,
+   "correct": false,
+   "correct_if_cap_omission_allowed": false,
+   "why": "'<<0, 30,60,90,120,180 days>>' is a template's list of options, under the accidental hospitalisation cover"
+  },
+  {
+   "id": 18,
+   "correct": false,
+   "correct_if_cap_omission_allowed": true,
+   "why": "the page states '10% of the Sum Insured ... subject to maximum of Rs 50,000'; the value keeps only the rupee cap"
+  },
+  {
+   "id": 19,
+   "correct": false,
+   "correct_if_cap_omission_allowed": true,
+   "why": "the page also states a rupee cap ('subject to maximum of' / 'whichever is lower') that the value leaves out"
+  },
+  {
+   "id": 20,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 21,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 22,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 23,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 24,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 25,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 26,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 27,
+   "correct": false,
+   "correct_if_cap_omission_allowed": false,
+   "why": "cataract limit 'applicable only for Gold and Senior Citizen plans', and the Rs 40,000 cap is left out"
+  },
+  {
+   "id": 28,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 29,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 30,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 31,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 32,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 33,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 34,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 35,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 36,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 37,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 38,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 39,
+   "correct": false,
+   "correct_if_cap_omission_allowed": true,
+   "why": "the page also states a rupee cap ('subject to maximum of' / 'whichever is lower') that the value leaves out"
+  },
+  {
+   "id": 40,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 41,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 42,
+   "correct": false,
+   "correct_if_cap_omission_allowed": false,
+   "why": "Plan B prints 30 days pre- and 60 days post-hospitalisation; the value 60 is the post-hospitalisation figure"
+  },
+  {
+   "id": 43,
+   "correct": false,
+   "correct_if_cap_omission_allowed": true,
+   "why": "the page also states a rupee cap ('subject to maximum of' / 'whichever is lower') that the value leaves out"
+  },
+  {
+   "id": 44,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 45,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 46,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 47,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 48,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 49,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  },
+  {
+   "id": 50,
+   "correct": true,
+   "correct_if_cap_omission_allowed": true,
+   "why": null
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__b465d543d1e02f66.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 7,
+   "clause": "pre_hospitalisation_days",
+   "quote": "al billing is not adopted based on the room category. 2. Pre-Hospitalisation Medical Expense We will indemnify You against the Reasonable and Customary Medical Expenses incurred up to 30 days as specified on the Policy Schedule up to ”In-Patient Hosp"
+  },
+  {
+   "id": 2,
+   "spec": "united_india__web-sites-default-files-Policy-Document-Policy-Wor__c484478043ec09f9.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "10",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 11,
+   "clause": "cataract",
+   "quote": "al/online transfer. 1.2 Sub-limit: a) Cataract Surgery Limit: Expenses in respect of the Cataract surgeries will be restricted to 10% of Sum Insured subject to maximum of Rs. 50,000/- per"
+  },
+  {
+   "id": 3,
+   "spec": "hdfc_ergo__documents-critical-advantage-rider-pw-cis-1-992823__fe5f6ce73f6ae915.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 8,
+   "clause": "Excl01",
+   "quote": "Pre- Existing Diseases: Code- Excl01 i. Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 4,
+   "spec": "iffco_tokio__content-dam-iffcotokio-iffco-pdf-policy-wordings-a__0f58bf1cfd383d8a.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "page": 6,
+   "clause": "room_rent",
+   "quote": "umulative Bonus specified in the policy schedule, for, i. Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000/-, per day. ii. Intensive C"
+  },
+  {
+   "id": 5,
+   "spec": "tata_aig__s3-tata-aig-medicare-reserve-policy-wordings-2250e__0c6a19e43ef87e28.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 20,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases Waiting Period (Code- Excl 01): a. Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 6,
+   "spec": "bajaj_general__download-documents-health-insurance-silver-health-__e85651b54f85f282.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 11,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first Policy commencement"
+  },
+  {
+   "id": 7,
+   "spec": "chola_ms__documents-20121-o-Chola-Healthline-CHOHLIP24153V06__68e146aa4f19e48e.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 17,
+   "clause": "pre_hospitalisation_days",
+   "quote": "res / Treatment Expenses Covered Covered Covered Covered C Pre Hospitalization Expenses 30 days 60 days 60 days 60 days D Post Hospitalization Expenses 60"
+  },
+  {
+   "id": 8,
+   "spec": "hdfc_ergo__documents-PolicyWordings-EasyHealth-114935539788__8bc1e390905fb2bb.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 23,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first policy commencement"
+  },
+  {
+   "id": 9,
+   "spec": "magma__documents-5553002-16463695-Policy-Wordings-Arogya-__ac2aacf1a2a1de78.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 48,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 9,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases (Code- Excl01) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 48 months of continuous coverage"
+  },
+  {
+   "id": 10,
+   "spec": "go_digit__content-dam-godigit-directportal-en-downloads-heal__bdaef191782112ff.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "absolute",
+    "amount": "1500",
+    "percent": null,
+    "per": "day"
+   },
+   "page": 7,
+   "clause": "room_rent",
+   "quote": "ule/Certificate of Insurance. Example, if You have opted a room rent limit of ₹1,500 per day but You go in for a room with a rent of ₹4,500 per day wh"
+  },
+  {
+   "id": 11,
+   "spec": "hdfc_ergo__documents-health-suraksha-top-up-pro-policy-wordin__34704194599b2df6.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 14,
+   "clause": "Excl02",
+   "quote": "Specified Disease/Procedure waiting period: Code - Excl02 i. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 12,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-nin__68751546083c3c4b.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "varicose",
+     "joint replacement",
+     "arthroplasty"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   "page": 12,
+   "clause": "Excl02",
+   "quote": "Specific Disease/Procedure Waiting Period (Excl02): a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.12): List of specific diseases/procedures/ surgeries/treatments is as below 1. All types of Organ Transplantation 2. Cataract and posterior segment diseases Bajaj General Insurance Limited (formerly known as Bajaj Allianz General Insurance Co. Ltd.) Bajaj Insurance House, Airport Road, Yerawada,"
+  },
+  {
+   "id": 13,
+   "spec": "chola_ms__documents-20121-o-Chola-Flexi-Health-Supreme-CHOHL__24435c275ada8616.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 15,
+   "clause": "pre_hospitalisation_days",
+   "quote": "c Covers Hospitalization Expenses Covered upto sum Insured Pre- Hospitalization Expenses Upto 30 days upto 60 days upto 60 days Post- Hospitalization Expenses U"
+  },
+  {
+   "id": 14,
+   "spec": "national_insurance__sites-default-files-2026-04-DSPN-Wordings__0e671703556858fa.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 7,
+   "clause": "Excl03",
+   "quote": "within 30 days from the first policy commencement"
+  },
+  {
+   "id": 15,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__9524af57545059ff.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 1,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Injury, longer than 24 consecutive hours.. Section C 1. Pre-Hospitalization - Up to 30 days or as per the option specified on the Policy Schedule prio"
+  },
+  {
+   "id": 16,
+   "spec": "chola_ms__documents-20121-o-Chola-Flexi-Health-Supreme-CHOHL__24435c275ada8616.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "absolute",
+    "amount": "2000",
+    "percent": null,
+    "per": "day"
+   },
+   "page": 18,
+   "clause": "room_rent",
+   "quote": "cy Air Ambulance upto Rs.5 Lakhs per policy year Sublimit Room Rent Upto Rs.2000/- per day for Sum Insured Rs.50,000/-, Rs.1 Lakh & Rs. 2 Lakhs. No"
+  },
+  {
+   "id": 17,
+   "spec": "go_digit__content-dam-godigit-directportal-en-downloads-heal__3a50dd5aa902975b.json",
+   "field": "pre_hospitalisation_days",
+   "value": 180,
+   "page": 4,
+   "clause": "pre_hospitalisation_days",
+   "quote": "dures. Routine outpatient treatments are not covered. A2. Pre-Hospitalization Expenses: <<0, 30,60,90,120,180 days>> before hospitalization, as per the plan opted A3. Post-H"
+  },
+  {
+   "id": 18,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__b8c3d387708def6f.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "50000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 4,
+   "clause": "cataract",
+   "quote": "0000/ 50000/ 1Lac/2Lacs /3Lacs Limit Cataract 10% of the Sum Insured for each eye, subject to maximum of Rs 50,000"
+  },
+  {
+   "id": 19,
+   "spec": "united_india__web-sites-default-files-Policy-Document-Policy-Wor__44edda465bf3a5ae.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "10",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 9,
+   "clause": "cataract",
+   "quote": "Sirappu Maruthuvam 1.2 Sub-Limit a) Cataract Surgery Limit Expenses in respect of the Cataract surgeries will be restricted to 10% of Sum Insured subject to maximum of Rs. 40,000/- per"
+  },
+  {
+   "id": 20,
+   "spec": "tata_aig__s3-Elder-Care-Policy-Wordings-9d18315430__6b8702f79c652e50.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 10,
+   "clause": "post_hospitalisation_days",
+   "quote": "is payable if We have admitted a claim under B1 or B7. B3. Post-Hospitalization expenses We will cover for expenses for Post-Hospitalization consultations, investigations and medicines incurred upto 60 days after discharge from the hospital. The benefit is payable"
+  },
+  {
+   "id": 21,
+   "spec": "bajaj_general__ownload-documents-health-insurance-aapke-liye-unga__01c9a455982ab3f1.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "varicose",
+     "joint replacement",
+     "arthroplasty"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   "page": 13,
+   "clause": "Excl02",
+   "quote": "Specific Disease/Procedure Waiting Period (Excl02): a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.13): List of specific diseases/procedures/ surgeries/treatments is as below 1. All types of Organ Transplantation 2. Cataract and posterior segment diseases 3. Any type of Anal Fistula, Piles, Fissure 4. All types of Hysterectomy 5. Open/Transurethral resection of Prostate 6. Hydrocele and Hernia of all"
+  },
+  {
+   "id": 22,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__7b163d2472add20b.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 1,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Injury, longer than 24 consecutive hours.. Section C 1. Pre-Hospitalization - Up to 30 days or as per the option specified on the Policy Schedule prio"
+  },
+  {
+   "id": 23,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__e17367a4a5ee9af3.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 1,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Injury, longer than 24 consecutive hours.. Section C 1. Pre-Hospitalization - Up to 30 days or as per the option specified on the Policy Schedule prio"
+  },
+  {
+   "id": 24,
+   "spec": "magma__documents-5553002-5571114-Customer-Information-She__f9994c60b5aa60d8.json",
+   "field": "pre_hospitalisation_days",
+   "value": 15,
+   "page": 1,
+   "clause": "pre_hospitalisation_days",
+   "quote": "ization for Covid for minimum period of 24 hours including pre-hospitalization expenses for a period of 15 days and post hospitalization expenses for a period of 30 days."
+  },
+  {
+   "id": 25,
+   "spec": "tata_aig__s3-medisenior-policy-wordings-725c6bed1a__a939c9e4facae81b.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "fibroid",
+     "myoma",
+     "polycystic ovar",
+     "pcod",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "osteoarthritis",
+     "joint replacement",
+     "arthroplasty",
+     "gout",
+     "rheumatoid",
+     "nasal septum",
+     "septoplasty",
+     "pancreatitis",
+     "curettage",
+     "tympanoplasty",
+     "mastoid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   "page": 4,
+   "clause": "Excl02",
+   "quote": "Specified Disease/Procedure Waiting Period (Code- Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.5): List of Specific Diseases/Procedures as furnished below: Sl No Organ / Organ System/ Disciplines Illness Surgeries a. ENT ▪ Sinusitis ▪ Rhinitis ▪ Tonsillitis ▪ adenoidectomy ▪ mastoidectomy ▪ tonsillectomy ▪ tympanoplasty ▪ surgery for nasal septum deviati"
+  },
+  {
+   "id": 26,
+   "spec": "united_india__web-sites-default-files-Policy-Document-20250708-P__329837bfc413209c.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "page": 10,
+   "clause": "room_rent",
+   "quote": "Person. 1. In-patient Hospitalisation Expenses Cover i. Room, Boarding and Nursing expenses (all inclusive) incurred as provided by the Hospital/Nursing Home up to 1% of Sum Insured per day or actual expenses whichever is less. These expens"
+  },
+  {
+   "id": 27,
+   "spec": "united_india__web-sites-default-files-Policy-Document-20230913-P__c073b3c8f4c43be5.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "25",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 7,
+   "clause": "cataract",
+   "quote": "Surgery/Hospitalisation restricted to Cataract Up to 25% of Sum Insured or Rs. 40,000 per eye, whichever is les"
+  },
+  {
+   "id": 28,
+   "spec": "hdfc_ergo__documents-optima-senior-combined-pw-cis-hegi-75726__d503fb5f08662dad.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 7,
+   "clause": "pre_hospitalisation_days",
+   "quote": "are facility NOT conforming to Hospital definition. b. Pre-Hospitalization Medical expenses for consultations, investigations and medicines incurred upto 30 days before Hospitalisation. c. Post-Hospitalization Medical e"
+  },
+  {
+   "id": 29,
+   "spec": "national_insurance__sites-default-files-2026-04-NSTUMP-Wordings__fe1ae55307cbb299.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 18,
+   "clause": "post_hospitalisation_days",
+   "quote": "ospitalisation 30 days immediately before hospitalisation Post-hospitalisation 60 days immediately after discharge Day Care Procedures 140+ day"
+  },
+  {
+   "id": 30,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__9524af57545059ff.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 1,
+   "clause": "post_hospitalisation_days",
+   "quote": "ule prior to date of admission in hospital. Section C 2. Post-Hospitalization- Up to 60 days or as per the option specified on the Policy Schedule from"
+  },
+  {
+   "id": 31,
+   "spec": "tata_aig__s3-TATA-AIG-Hope-Policy-Wordings-8ff96b98fe__ad690de81eb6703d.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   "page": 12,
+   "clause": "Excl03",
+   "quote": "within 30 days from the Policy commencement"
+  },
+  {
+   "id": 32,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-aap__7f18ffa27e805b22.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 1,
+   "clause": "post_hospitalisation_days",
+   "quote": "ule prior to date of admission in hospital. Section C 2. Post-Hospitalization- Up to 60 days or as per the option specified on the Policy Schedule from"
+  },
+  {
+   "id": 33,
+   "spec": "national_insurance__sites-default-files-2026-04-UHIP-Wordings__228e5035d4aa7b5a.json",
+   "field": "room_rent.normal_room",
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "0.5",
+    "per": "day"
+   },
+   "page": 4,
+   "clause": "room_rent",
+   "quote": "ration charges for IV fluids/blood transfusion/injection) Room Rent shall be payable up to 0.5% of Sum Insured per day ICU Charges shall be payable up to 1% of Sum Insu"
+  },
+  {
+   "id": 34,
+   "spec": "go_digit__content-dam-godigit-directportal-en-downloads-heal__e4453e01cee9952d.json",
+   "field": "pre_hospitalisation_days",
+   "value": 30,
+   "page": 7,
+   "clause": "pre_hospitalisation_days",
+   "quote": "ified in the policy schedule in any AYUSH Hospital. 4.3. Pre-Hospitalization Medical Expenses: The Company shall indemnify Pre-Hospitalization Medical Expenses incurred, related to an admissible Hospitalization requiring Inpatient care, for a fixed period of 30 days prior to the date of admissible H"
+  },
+  {
+   "id": 35,
+   "spec": "tata_aig__s3-mediprime-policy-wordings-4eaf0268e1__9ff32049f30a33da.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 1,
+   "clause": "post_hospitalisation_days",
+   "quote": "date and the place of the proposed Hospitalisation. c) Post-Hospitalisation The Medical Expenses incurred in the 60 days immediately after the Insured Person was discharged post H"
+  },
+  {
+   "id": 36,
+   "spec": "chola_ms__documents-20121-o-Chola-Surrogate-and-Oocyte-Donor__709ace9753074b7a.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 6,
+   "clause": "proportionate_deduction",
+   "quote": "whilst undergoing treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do no"
+  },
+  {
+   "id": 37,
+   "spec": "magma__documents-5553002-16463695-Customer-Information-Sh__ca0db2c1645c5be5.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 1,
+   "clause": "post_hospitalisation_days",
+   "quote": "g pre-hospitalization expenses for a period of 30 days and post hospitalization expenses for a period of 60 days D b. Day Care Procedures: Medical Expenses for day care p"
+  },
+  {
+   "id": 38,
+   "spec": "hdfc_ergo__assets-v2-docs-default-source-downloads-policy-wor__0ac87f39dd6cd1a2.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   "page": 40,
+   "clause": "Excl02",
+   "quote": "Specified Disease/Procedure waiting period: Code – Excl02 a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage"
+  },
+  {
+   "id": 39,
+   "spec": "chola_ms__documents-20121-o-Arogya-Sanjeevani-Policy-Chola-M__9117810f81f5ba68.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "25",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 3,
+   "clause": "cataract",
+   "quote": "our toll free number: 1800-208- 9100 c. Cataract - Up to 25% of Sum Insured or Rs.40,000/- whichever is lower In ca"
+  },
+  {
+   "id": 40,
+   "spec": "hdfc_ergo__documents-optima-senior-combined-pw-cis-hegi-75726__d503fb5f08662dad.json",
+   "field": "waiting_periods",
+   "value": {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   "page": 13,
+   "clause": "Excl01",
+   "quote": "Pre-Existing Diseases: Code – Excl01 a) Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+  },
+  {
+   "id": 41,
+   "spec": "magma__documents-5553002-16463922-Policy-Wording-Saksham-__5a006df67c384302.json",
+   "field": "post_hospitalisation_days",
+   "value": 60,
+   "page": 8,
+   "clause": "post_hospitalisation_days",
+   "quote": "ed under this Section on a Reimbursement basis only. 4.4 Post-Hospitalization Medical Expenses The Company shall indemnify Post Hospitalization Medical Expenses incurred, related to an admissible Hospitalization requiring Inpatient Care, for a fixed period of 60 days from the date of discharge from "
+  },
+  {
+   "id": 42,
+   "spec": "bajaj_general__download-documents-health-insurance-Health-PW-Silv__2a1a9cc2f85612bb.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 5,
+   "clause": "pre_hospitalisation_days",
+   "quote": "Plan B : The Medical Expenses Incurred during 30 days for Pre-Hospitalization & 60 Days for Post Hospitalization Definitions • Pre-Hospitalizat"
+  },
+  {
+   "id": 43,
+   "spec": "national_insurance__sites-default-files-2026-04-ASP-N-Policy-Wordings__1e9bd70c489bb3e3.json",
+   "field": "sub_limits",
+   "value": {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "25",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   "page": 14,
+   "clause": "cataract",
+   "quote": "ct to maximum of Rs. 10,000/- per day Cataract Treatment Up to 25% of Sum Insured or Rs. 40,000/-, whichever is lower, pe"
+  },
+  {
+   "id": 44,
+   "spec": "go_digit__content-dam-godigit-directportal-en-downloads-heal__bb0216f2766b5b7d.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 12,
+   "clause": "proportionate_deduction",
+   "quote": "as mentioned in Policy Schedule. The claim can be made under the following benefits as mentioned below: Accommodation/Room Rent Room Rent & Proportionate deduction: Insured Person is eligible for Room Rent category of up to Single Standard Private AC Room. In case of admission to a room exceeding th"
+  },
+  {
+   "id": 45,
+   "spec": "hdfc_ergo__documents-PolicyWordings-EasyHealth-114935539788__8bc1e390905fb2bb.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 13,
+   "clause": "post_hospitalisation_days",
+   "quote": "pital (Inpatient or Day Care or Domiciliary treatment) c) Post-Hospitalization Medical Expenses for consultations, investigations and medicines incurred upto 90 days after discharge from Hospitalisation (Inpatient or Day Car"
+  },
+  {
+   "id": 46,
+   "spec": "tata_aig__s3-mediplus-policy-wordings-f8e205f533__9010d0797a605f47.json",
+   "field": "post_hospitalisation_days",
+   "value": 90,
+   "page": 2,
+   "clause": "post_hospitalisation_days",
+   "quote": "an inpatient Hospitalisation claim under Benefit 1a). c) Post-hospitalisation The Medical Expenses incurred in the 90 days immediately after the Insured Person was discharged post H"
+  },
+  {
+   "id": 47,
+   "spec": "tata_aig__s3-TATA-AIG-Hope-Policy-Wordings-8ff96b98fe__ad690de81eb6703d.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 11,
+   "clause": "proportionate_deduction",
+   "quote": "ted. \"Associated Medical Expenses\" does not include cost of pharmacy & consumables, cost of implants & medical devices and cost of diagnostics. • Proportionate deductions are not applicable for ICU Charges. • Such proportionate deductions, if any, will not be applied in respect of the Hospital(s) wh"
+  },
+  {
+   "id": 48,
+   "spec": "bajaj_general__download-documents-health-insurance-Health-CIS-Glo__4a328c07da1a4ba1.json",
+   "field": "post_hospitalisation_days",
+   "value": 180,
+   "page": 1,
+   "clause": "post_hospitalisation_days",
+   "quote": "prior to date of admission in hospital Section C) A.I.2 Post-Hospitalization - up to 180 days from date of discharge from the hospital Section C) A.I."
+  },
+  {
+   "id": 49,
+   "spec": "hdfc_ergo__documents-health-suraksha-top-up-pro-policy-wordin__34704194599b2df6.json",
+   "field": "pre_hospitalisation_days",
+   "value": 60,
+   "page": 12,
+   "clause": "pre_hospitalisation_days",
+   "quote": "treatment expenses are not covered under this policy. 2. Pre-Hospitalisation The Pre-Hospitalization Medical Expenses incurred in the 60 days immediately before the Insured Person was Hospitalized, pr"
+  },
+  {
+   "id": 50,
+   "spec": "bajaj_general__download-documents-health-insurance-aapke-liye-tuh__94376a683fa9b52d.json",
+   "field": "room_rent.proportionate_deduction_applies",
+   "value": true,
+   "page": 8,
+   "clause": "proportionate_deduction",
+   "quote": "ed at the Hospital, with the exception of cost of Pharmacy/medicines, Medical consumables, implants, medical devices & diagnostics, shall be payable in the same proportion as the admissible rate per day bears to the actual rate per day of room rent charges. b) Proportionate deductions shall not appl"
+  }
+ ],
+ "precision": {
+  "correct": 39,
+  "n": 50,
+  "point": 0.78,
+  "wilson95": [
+   0.648,
+   0.872
+  ],
+  "rule": "strict: a value that leaves out a cap, band or plan condition printed with it is wrong",
+  "secondary": {
+   "correct": 45,
+   "point": 0.9,
+   "wilson95": [
+    0.786,
+    0.957
+   ],
+   "rule": "a value that leaves out only a printed rupee or percent cap counts as right (added after the first 24 items were read; V1-3's labels do not say how caps were judged)"
+  }
+ }
+}
