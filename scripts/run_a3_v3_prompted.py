@@ -23,6 +23,7 @@ import os
 import random
 import sys
 import time
+import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,7 +99,14 @@ def run_claude(model, test, shots, runs, task, ledger, per_call=None):
         est = len(reqs) * (per_call or PER_CALL.get(model, 0.01)) * 1.5
         rid = ledger.reserve(task, est, model=model, track="B",
                              purpose=f"B2 A3 v3 prompted ({SPLIT}), {len(reqs)} requests")
-        state = {"id": ad.submit_batch(reqs), "reservation": rid, "estimate": est}
+        try:
+            bid = ad.submit_batch(reqs)
+        except (RuntimeError, urllib.error.HTTPError):
+            # no key, or the API answered with an error status: no batch exists.
+            # A timeout is not caught: the batch may exist, so the reservation stays.
+            ledger.cancel(rid, note="batch not created (no key or HTTP error)")
+            raise
+        state = {"id": bid, "reservation": rid, "estimate": est}
         OUT.mkdir(parents=True, exist_ok=True)
         state_f.write_text(json.dumps(state), encoding="utf-8")
         print(f"{model}: submitted {state['id']} ({len(reqs)}, est ${est:.2f})", flush=True)
