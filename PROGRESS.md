@@ -5,6 +5,31 @@ Keep this current enough that a fresh session can resume from it alone.
 
 ---
 
+## Lead (one agent from 27 Nov 2026, `AGENT_LEAD_PROMPT.md`)
+
+The lead owns `main` in `Desktop/bima-sahayak`. Subagents work in worktrees `Desktop/bima-lead-<name>` on branches `lead/<name>`; the lead reviews, merges and pushes. The Track A and Track B sections below are history.
+
+### Status
+
+| | |
+|---|---|
+| Last green commit on `main` | `d9089f0`: 1,982 passed, 3 skipped; ruff clean; 23/23 bug reverts (run on `d42b0ce`) |
+| Consolidation (2.1) | `origin/main` pulled. Record-page hand-check CSVs committed (`0b2dc0f`); they replace the hub set of `387f786`. `slice/A1-advisor` merged (`d42b0ce`). The A7 WIP was cherry-picked to `lead/a7` and the `bima-A7` worktree removed (`trackA/a7-ulip` is on origin). `.gitignore` fixed. Caps `B2_frontier_arms` $40 and `A1_voice_adapt` $20 added (L10, L11). Waiting: Track B's `HANDOVER_TRACKB.md` (not pushed yet); then the `bima-trackB` worktree comes out and the merged remote branches are deleted |
+| Running streams | `lead/handchecks` (C1, C2, C3, C7, letter faults, L8a) · `lead/b6` (C4 kappa, 2.4) · `lead/engine` (L8b–e, L9, ward+ICU, A2/A4 re-runs) · `lead/library` (L6, eligibility facts, Care Heart co-pay) · `lead/claims` (Flash-Lite reader default, word-join, Oxygen mask, ICU in the generator) · `lead/a1-advisor` (steps 2–3, number words, voice in the advisor) · `lead/voice` (section 3, GPU) · `lead/research` (B2 report, L10 arms, B9 publish) · `lead/a7` (A7 ULIP) |
+
+### RUNNING jobs
+
+- GPU: `lead/voice` (Whisper LoRA) and possibly `lead/b6` (one retrain). They share `C:/Users/dc163/Desktop/GPU_LOCK.txt`.
+
+### Differences between the lead prompt and the repository (27 Nov)
+
+- `HANDOVER_TRACKB.md` is not on `origin/main` yet.
+- `387f786` (26 Nov) imported the hand checks from Track B's hub, which holds a different answer set from the record page. Against the record: C1 differs on 19/161 items, C3 on 1/40, C4 on 48/300 flag sets and C7 on 7/45; C2 matches on 30/30.
+- `bima-sahayak/.env` had only the Sarvam key. The other API keys were copied from the data checkout's `.env`. The owner's new `HF_TOKEN` (account `dakshchpra12`) and `BIMA_SPEND_LEDGER` (the shared ledger) were added. No secret is in git.
+- The rendered-page smoke test failed while a normal Chrome window was open, because headless Chrome handed the request to the running browser. Fixed with a throwaway profile (`d9089f0`).
+
+---
+
 ## Track A
 
 ### Status
