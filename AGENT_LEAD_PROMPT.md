@@ -4,6 +4,15 @@
 
 The owner wants this finished as fast as possible. **Use Claude Code subagents and extra git worktrees freely for parallel work.** You stay the single owner of `main`: subagents work on their own branches or worktrees, and you review, test, merge and push. Push after every merge. There are no dates or deadlines; everything is due as soon as possible.
 
+**Updates from the owner (27 Nov), which override anything below:**
+
+1. Don't wait for `HANDOVER_TRACKB.md`. Track B's checkout `Desktop\bima-trackB` was clean at `387f786` (only `web/node_modules` untracked), and its session is stopping. Take over Track B's remaining work directly from `TASKS.md`, `PROGRESS.md` and `REPORT_FOR_REVIEW.md`.
+2. Older Claude Code sessions may still be open. Ignore them; you own `main`.
+3. The owner puts `HF_TOKEN` in `.env` himself. Never print it. If it isn't there when you reach B9, do everything else first, then ask in one line.
+4. **The only human task left is the C3/C4 disagreement list for the owner and Amey.** Do everything else completely, without stopping to ask, within the rules and caps below.
+5. The 2020 Product Filing Guidelines PDF is now in `data/manual/irdai/regulations/` (in this repo and in `Minor Project_DakshAmey`): `Consolidated_Guidelines_Product_Filing_Health_2020_IRDAI-HLT-REG-CIR-194-07-2020.pdf`, SHA-256 `0f6d30de...cb0ee20`, 123 pages, listed in SOURCES.txt and MANIFEST.sha256. Read `PFG_2020_NOTE.md` beside it first: a full-text search found no rule on proportionate deduction, so for L9 check the 2020 non-payable circular (193/07/2020) and the 2024 master circular; if none settles it, keep the range and cite what you checked.
+6. **F1 everywhere (section 5).** Wherever you report precision and recall, report F1 too.
+
 Read this whole prompt first. Then read `docs/BUILD_PLAN.md` sections 3 (rules) and 4 (method), `PROGRESS.md`, `TASKS.md`, `FEATURES.md`, both tracks' latest `REPORT_FOR_REVIEW.md` entries, and Track B's `HANDOVER_TRACKB.md` once it is pushed. **If anything here disagrees with the repository, the repository wins.** Record the difference in `PROGRESS.md` and tell the owner in your next report.
 
 ---
@@ -171,3 +180,26 @@ The owner wants to show the voice model was trained on the questions people comm
 6. The B9 dataset URL.
 7. Spend against every cap.
 8. Anything that needs the owner, as one numbered list with the time each takes.
+
+---
+
+## 5. F1 everywhere (owner, 27 Nov)
+
+The owner wants F1 reported for every detection or extraction result, not only for B6 and A3. Rules:
+
+- Wherever precision and recall appear, add F1 next to them, with the counts (TP, FP, FN) and a 95% bootstrap interval (1,000 resamples, unit = policy, letter, bill or clause as appropriate). Never compute F1 from rounded P and R; compute it from counts.
+- Say which averaging you use: micro (pooled counts), macro (mean over fields or flags that have positives), and, for B6, weighted as well. Leave out classes with fewer than 5 positives from the macro and list them separately.
+- Put every F1 in `HEADLINE_NUMBERS.md` and the matching report; add the computation to the scoring scripts so it is reproducible, with a unit test on a hand-made example.
+
+Where it is missing today:
+
+1. **C1 / R6 policy reading:** per field and overall F1 for the parser and both annotators against the owner-reviewed set. From the rounded numbers you should get about 0.91 (Claude), 0.83 (Gemini) and 0.62 (parser); report the exact values from counts.
+2. **LifeSpec:** field precision is 43 of 50 = 0.86. Measure recall on the same sample and report F1.
+3. **A4 wrongful-deduction detection:** 122 of 123 found, none flagged wrongly, so P = 1.00, R = 0.992, F1 = 0.996. Report it with counts and the interval, and per deduction category.
+4. **B7 bill readers:** line-item extraction P/R/F1 per reader (a line matches when head and amount match within ₹1), beside the payout-exact rate.
+5. **C4 agreement:** alongside Cohen's kappa, report per-flag positive agreement (F1 of Amey against the owner; it is symmetric) and the model's per-flag F1 against each person and against the adjudicated set once the C3/C4 disagreements are settled.
+6. **B6:** per-flag P/R/F1 with counts, macro and micro (already in 2.4), on silver-dev and on the human labels.
+7. **A3 terms to watch:** keep the macro-F1, add per-flag and micro, and state that its thresholds come from silver labels until the human-based ones replace them.
+8. **A1 advisor and explainer evaluations, and the fact lock:** where a result is a detection (lock violations caught, eligibility filter, intent routing), report P/R/F1 rather than accuracy alone.
+
+Add an "F1 table" section to the combined report listing every one of these in one place.
