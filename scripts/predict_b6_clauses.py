@@ -13,6 +13,10 @@ score), for
 Weights are Track B's (``models/b6/`` in its worktree, read-only; path from
 ``B6_MODELS``); their sha256 is checked against Track B's run records.
 Writes ``results/a3_clause_probs.json``.
+
+The retrained model of B6 item 3 (relabelled silver, ``scripts/train_b6_classifier.py
+--silver v2``): ``B6_MODELS=models/b6_v2 B6_RECORDS=runs/b6_model_v2 B6_SILVER=v2``; silver-dev
+is then the v2 file.
 """
 from __future__ import annotations
 
@@ -29,9 +33,11 @@ from bima.models.term_prelabel import FLAGS  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 
 B6 = Path(os.environ.get("B6_MODELS", r"C:\Users\dc163\Desktop\bima-trackB\models\b6"))
-RECORDS = B6.parents[1] / "runs" / "b6_model"
+RECORDS = Path(os.environ.get("B6_RECORDS", B6.parents[1] / "runs" / "b6_model"))
+SILVER = os.environ.get("B6_SILVER", "v1")
 TEXTS = ROOT / "data" / "processed" / "clauses" / "distinct_texts.jsonl"
-DEV = ROOT / "data" / "benchmarks" / "b6" / "silver_dev.json"
+DEV = ROOT / "data" / "benchmarks" / "b6" / ("silver_dev_v2.json" if os.environ.get("B6_SILVER") == "v2"
+                                             else "silver_dev.json")
 OUT = ROOT / "results" / "a3_clause_probs.json"
 SEEDS = range(5)
 MAX_LEN = 512           # as trained (scripts/train_b6_classifier.py)
@@ -76,7 +82,9 @@ def main() -> None:
     mean = [[round(v / len(SEEDS), 5) for v in s] for s in sums]
     n = len(texts)
     write_json(OUT, {
-        "flags": FLAGS, "model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4",
+        "flags": FLAGS, "model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4"
+                 + (", retrained on silver v2 (B6 item 3)" if SILVER == "v2" else ""),
+        "silver": SILVER,
         "weights_sha256": shas, "max_len": MAX_LEN,
         "clauses": {rows[i][0]: mean[i] for i in range(n)},
         "silver_dev": {rows[i][0]: mean[i] for i in range(n, len(rows))},

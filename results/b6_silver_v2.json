@@ -1,0 +1,56 @@
+{
+  "rule": "ambiguous = 1 on every silver clause matching 'directly\\s+or\\s+indirectly' (case-insensitive)",
+  "silver_train": {
+    "rows": 7157,
+    "phrase_clauses": 170,
+    "from_0": 41,
+    "from_masked": 91,
+    "already_1": 38,
+    "sha256_v1": "0e6be9bf202dad742f67bb47df5e2139475f3a53f478c810ac8b097e2fca97cb",
+    "sha256_v2": "920ecd173a8d12f7f074d9f1f4afd08ac765b299d82c5e723f3cb54509aa4ebd"
+  },
+  "silver_dev": {
+    "rows": 1311,
+    "phrase_clauses": 38,
+    "from_0": 10,
+    "from_masked": 24,
+    "already_1": 4,
+    "sha256_v1": "fd5dd1698adea5c447ec05d08252a37308d6b0e7a4d4949eed4360c4e12fe419",
+    "sha256_v2": "062b5db283c5d169379758c7fde1ad63383e4c74d84edc31e2f000f8d951a029"
+  },
+  "_provenance": {
+    "script": "scripts\\relabel_b6_silver_phrase.py",
+    "argv": [],
+    "git": {
+      "commit": "bc8dede646df",
+      "dirty": true,
+      "branch": "lead/b6"
+    },
+    "seed": null,
+    "utc": "2026-11-27T06:26:50+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b6\\silver_train.json": {
+        "exists": true,
+        "bytes": 7401050,
+        "sha256": "0e6be9bf202dad74"
+      },
+      "data\\benchmarks\\b6\\silver_dev.json": {
+        "exists": true,
+        "bytes": 1373361,
+        "sha256": "fd5dd1698adea5c4"
+      }
+    }
+  }
+}
