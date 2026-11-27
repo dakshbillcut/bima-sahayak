@@ -1,0 +1,250 @@
+{
+ "insurer": "magma",
+ "product_name": "Documents 5553002 Corona Kavach",
+ "uin": "MAGHLIP21103V012021",
+ "doc_id": "f050ecbe7a540673",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 8,
+    "clause_id": "ayush",
+    "quote": "ter, Oxygen cylinder and Nebulizer  AYUSH Treatment The Company shall indemnify medical expenses incurred for inpaƟent",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 8,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance subject to a maximum of Rs.2000/- per hospitalizaƟon",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04) Expenses related to any admission primarily for diagnosƟcs and evaluaƟon purposes. Any diagnosƟc expenses which are not related or not incidental to the current diagnosis and treatment ",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitaƟon and respite care (Code- Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with acƟviƟes of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled perso",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescripƟon, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical pracƟƟoner as part of hospitalizaƟon claim or day care procedure (Code- Excl14) Ii Speciﬁc Exclusions  Unproven Treatments: Expenses related to any unproven treatment, services and supplies for or in connecƟon",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 10,
+    "clause_id": "Excl04",
+    "quote": "Excl04) Expenses related to any admission primarily for diagnosƟcs and evaluaƟon purposes. Any diagnosƟc expenses which are not related or not incidental to the current diagnosis and treatment ",
+    "bbox": null
+   },
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 10,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitaƟon and respite care (Code- Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with acƟviƟes of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled perso",
+    "bbox": null
+   },
+   {
+    "doc_id": "f050ecbe7a540673",
+    "page": 10,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescripƟon, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical pracƟƟoner as part of hospitalizaƟon claim or day care procedure (Code- Excl14) Ii Speciﬁc Exclusions  Unproven Treatments: Expenses related to any unproven treatment, services and supplies for or in connecƟon",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

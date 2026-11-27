@@ -1,0 +1,469 @@
+{
+ "insurer": "bajaj_general",
+ "product_name": "Documents Health Insurance Health My Health Care Plan1",
+ "uin": "BAJHLIP26074V022526",
+ "doc_id": "6863ab3949568e28",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "25",
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": "plicable in the policy. Section C. Optional Cover -3 6 Cumulative Bonus For SI 3 and 4Lacs - 25% increase in base sum insured per claim free policy Year m",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private AC room",
+   "evidence": [
+    {
+     "doc_id": "6863ab3949568e28",
+     "page": 6,
+     "clause_id": "room_category",
+     "quote": "ures: Sub limits Plan/Covers Limit/Category Room Rent SI 3 Lacs -10 Lacs - Single Private AC room SI 10 Lacs and above – At Actuals Maternity For SI 3 Lacs & 4 Lacs – Not Co",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "6863ab3949568e28",
+     "page": 6,
+     "clause_id": "proportionate_deduction",
+     "quote": "NR 25,000 For SI More than 10 lacs – upto INR 50,000 Cataract Limit 20% of SI for each eye, max up to INR 1,00,000/- For SI above 10 Lac- Actual ** Proportionate deduction shall be applicable on all expenses other than cost of Pharmacy/medicines, consumables, implants, medical devices & diagnostics ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "6863ab3949568e28",
+     "page": 6,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "other than cost of Pharmacy/medicines, consumables, implants, medical devices & diagnostics in case of admission to a room at rates exceeding the limit specified as per Sum insured and Plan opted. Co payments Co-payment Limit Voluntary co-payment 5%/10%/15%/20% of admissible claim amount Internation",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "100000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 6,
+    "clause_id": "cataract",
+    "quote": "SI More than 10 lacs – upto INR 50,000 Cataract Limit 20% of SI for each eye, max up to INR 1,00,000/- For SI above 10 Lac- Actual ** Propo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "cidental Bodily Injury, longer than 24 consecutive hours. Pre-Hospitalization - up to 60 days or as per the option specified on the Policy Schedule prio",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "e Policy Schedule prior to date of admission in hospital. Post-Hospitalization- up to 90 days or as per the option specified on the Policy Schedule fro",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "Hospitalization Treatment Sum Insured, AYUSH Hospitalization Cover - Hospital admission longer than 24 consecutive hours in a recognised AYUSH Hospital maximum up to In-patient Hospitalization Treatment S",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "• Any hospital admission primarily for investigation diagnostic purpose (Excl04) • Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. (",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Excl06) -",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of- gender treatments (Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "• Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) etc. (Excl08) Standard Exclusions Section D II & Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Regd. Office & Head Office: Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113 | C",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "a breach of law with criminal intent. (Excl10) • Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse. (Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "• Treatments received in heath hydros, nature cure clinics, etc. where admission is arranged wholly or partly for domestic reasons. (Excl 13) •",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances unless prescribed as part of hospitalization claim or day care procedure. (Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Excl11)(Treatments",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "• Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. (Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "• Expenses related to any unproven treatment, services and supplies. (Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "• Expenses related to sterility and infertility. (Excl17) • Medical Treatment Expenses traceable to pregnancy and its complications. (",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl 18)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases Waiting Period (Code-Excl01) a) The PED waiting period will be applicable and will be as opted would be specified on the Policy Schedule Exclusions for Doctor Consultation Cover (In clinic) 1. Other expenses of investigations, medicines, procedures or any medical, non- medical items are not covered. 2. Not transferrable to any other person unless the person is covered under",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "• Any hospital admission primarily for investigation diagnostic purpose (Excl04) • Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. (",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 3,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Excl06) -",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Change-of- gender treatments (Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 3,
+    "clause_id": "Excl08",
+    "quote": "• Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) etc. (Excl08) Standard Exclusions Section D II & Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Regd. Office & Head Office: Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113 | C",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl10",
+    "quote": "a breach of law with criminal intent. (Excl10) • Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse. (Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl13",
+    "quote": "• Treatments received in heath hydros, nature cure clinics, etc. where admission is arranged wholly or partly for domestic reasons. (Excl 13) •",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances unless prescribed as part of hospitalization claim or day care procedure. (Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Excl11)(Treatments",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl15",
+    "quote": "• Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. (Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl16",
+    "quote": "• Expenses related to any unproven treatment, services and supplies. (Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl17",
+    "quote": "• Expenses related to sterility and infertility. (Excl17) • Medical Treatment Expenses traceable to pregnancy and its complications. (",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl18",
+    "quote": "Excl 18)",
+    "bbox": null
+   },
+   {
+    "doc_id": "6863ab3949568e28",
+    "page": 4,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases Waiting Period (Code-Excl01) a) The PED waiting period will be applicable and will be as opted would be specified on the Policy Schedule Exclusions for Doctor Consultation Cover (In clinic) 1. Other expenses of investigations, medicines, procedures or any medical, non- medical items are not covered. 2. Not transferrable to any other person unless the person is covered under",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

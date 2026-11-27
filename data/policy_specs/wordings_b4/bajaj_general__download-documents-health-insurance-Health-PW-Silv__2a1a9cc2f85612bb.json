@@ -1,0 +1,565 @@
+{
+ "insurer": "bajaj_general",
+ "product_name": "Documents Health Insurance Health PW Silver Health PW",
+ "uin": "BAJHLIP23213V052223",
+ "doc_id": "2a1a9cc2f85612bb",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 5,
+    "clause_id": "cumulative_bonus",
+    "quote": "- law Sum insured type Individual Individual & Floater Cumulative bonus 10%, Max upto 100% Sum Insured 50,000 / 1 Lacs /1.5 Lacs / 2",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "absolute",
+    "amount": "7500",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "2a1a9cc2f85612bb",
+     "page": 7,
+     "clause_id": "room_rent",
+     "quote": "f You opt for this cover You will be entitled for a per day room rent limit of 1% of hospitalization Sum Insured up to maximum Rs. 7,500 per day, By opting for this cover You will be eligible for below di",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private room",
+   "evidence": [
+    {
+     "doc_id": "2a1a9cc2f85612bb",
+     "page": 4,
+     "clause_id": "room_category",
+     "quote": "r, 2nd year, 3rd year etc., shall be treated as a separate Policy Year. 15. Single Private room Single Private Room means a single occupancy air-conditioned room with an atta",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "2a1a9cc2f85612bb",
+     "page": 5,
+     "clause_id": "proportionate_deduction",
+     "quote": "s incurred at the Hospital, with the exception of cost of Pharmacy/medicines, consumables, implants, medical devices & diagnostics, shall be payable in the same proportion as the admissible rate per day bears to the actual rate per day of room rent charges b. Proportionate deductions shall not apply",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "icu"
+   ],
+   "evidence": [
+    {
+     "doc_id": "2a1a9cc2f85612bb",
+     "page": 5,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "shall not apply in respect of the Hospitals which do not follow differential billings or for those expenses in respect of which differential billing is not adopted based on the room category. c. Proportionate deductions shall not apply for ICU charges in case of admission to ICU. 2. Pre- & Post Hosp",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 5,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "Plan B : The Medical Expenses Incurred during 30 days for Pre-Hospitalization & 60 Days for Post Hospitalization Definitions • Pre-Hospitalizat",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 5,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "on C-I.1 in respect of any and all pre- Hospitalization and post Hospitalization expenses. Plan B : The Medical Expenses Incurred during 30 days for Pre-Hospitalization & 60 Days for Post Hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 5,
+    "clause_id": "day_care",
+    "quote": "0 Days Road Ambulance 1000 Per claim Day Care Procedures Covered Preventive Health Check Up After ever",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "1000",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 5,
+    "clause_id": "ambulance",
+    "quote": "Ambulance (Applicable for Plan A & Plan B) We will pay the reasonable cost to a maximum of Rs. 1000/- per claim incurred on an ambu",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "endometriosis",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "joint replacement",
+     "arthroplasty"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases waiting period (Excl01) (Applicable for Plan A & Plan B) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 7,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period (Excl02) (Applicable for Plan A & Plan B) a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage | list (p.7): List of specific diseases/procedures is as below 1. Surgery for gastric or duodenal ulcers, 14. Fissure in ano 2. Benign prostatic hypertrophy 15. Fibromyoma 3. Hydrocele 16. Hysterectomy 4. Haemorrhoids 17. Surgery on skin/ all internal or external tumours/cysts/ nodules/",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first Policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-existing Diseases waiting period (Excl01) (Applicable for Plan A & Plan B) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Silver Health Policy with us. b) In case of enhancement of Sum Insured the exclusion shall apply afresh to t",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period (Excl02) (Applicable for Plan A & Plan B) a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Silver Health Policy with Us. This exclusion shall not be applicable for claims arising due to an accident. b) In c",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period (Excl03) a) Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b) This exclusion shall not, however apply if the Insured has Continuous Coverage for more than twelve months. c) The within referred waiting period is made applica",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care- (Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled person",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or b) g",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-gender treatments (Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery (Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Excl10) Expenses for treatment directly arising from or consequent upon any Insure Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the comple",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments (Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Excl17) CIN: U66010PN2000PLC015329, UIN: BAJHLIP23213V052223 Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Regd. Office & Head Office: Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113 | CIN: U66010PN2000PLC015329 For more details, log on to: www.bajajgeneralinsurance.com | Email: ca",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Excl 18): Medical Treatment Expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. SECTION D) EXCLUSIONS UNDER THE POLICY -",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases waiting period (Excl01) (Applicable for Plan A & Plan B) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Silver Health Policy with us. b) In case of enhancement of Sum Insured the exclusion shall apply afresh to t",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 7,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period (Excl02) (Applicable for Plan A & Plan B) a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Silver Health Policy with Us. This exclusion shall not be applicable for claims arising due to an accident. b) In c",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period (Excl03) a) Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b) This exclusion shall not, however apply if the Insured has Continuous Coverage for more than twelve months. c) The within referred waiting period is made applica",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care- (Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled person",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or b) g",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl07",
+    "quote": "Change-of-gender treatments (Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery (Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Excl10) Expenses for treatment directly arising from or consequent upon any Insure Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the comple",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl13",
+    "quote": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments (Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 8,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Excl17) CIN: U66010PN2000PLC015329, UIN: BAJHLIP23213V052223 Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Regd. Office & Head Office: Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113 | CIN: U66010PN2000PLC015329 For more details, log on to: www.bajajgeneralinsurance.com | Email: ca",
+    "bbox": null
+   },
+   {
+    "doc_id": "2a1a9cc2f85612bb",
+    "page": 9,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Excl 18): Medical Treatment Expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. SECTION D) EXCLUSIONS UNDER THE POLICY -",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

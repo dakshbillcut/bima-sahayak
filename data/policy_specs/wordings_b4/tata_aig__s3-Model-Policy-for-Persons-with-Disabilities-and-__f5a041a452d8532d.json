@@ -1,0 +1,469 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "S3 Model For Persons Disabilities HIVAIDS Tata AIG",
+ "uin": "TATHLIP27062V022627",
+ "doc_id": "f5a041a452d8532d",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 5,
+    "clause_id": "co_pay",
+    "quote": "methods and Advancements in technology - Upto 50% of the Sum Insured. • Co-payment Applicable: o Mandatory Co-Payment of 20% on each and every claim • Any Other limit: o In-Patient Treatment- Upto Sum Insured o AYUSH Benefit- Upto Sum Insured o Pre-Hospitalization medical expenses- Upto 30 days, Upto Sum Insured o Post-Hospitalization medical expenses- Upto 60 days, Upto",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "f5a041a452d8532d",
+     "page": 5,
+     "clause_id": "room_rent",
+     "quote": "ocedures: Sub-limit • Benefit Specific Sub-limit: o Room Charges (Hospitalization): ▪ Room Rent – Up to 1% of Sum Insured per day ▪ ICU charges – Up to 2 % of Sum Insured per day",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "f5a041a452d8532d",
+     "page": 5,
+     "clause_id": "icu",
+     "quote": "zation): ▪ Room Rent – Up to 1% of Sum Insured per day ▪ ICU charges – Up to 2 % of Sum Insured per day o Cataract Treatment – Upto Rs. 40,000 per each e",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "40000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 5,
+    "clause_id": "cataract",
+    "quote": "– Up to 2 % of Sum Insured per day o Cataract Treatment – Upto Rs. 40,000 per each eye in one policy year. o Em",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "CIN: U85110MH2000PLC128425 UIN: TATHLIP27062V022627 4.3 Pre-Hospitalization medical expenses- Medical Expenses incurred related to an admissible Hospitalization requiring Inpatient care, for a fixed period of 30 days prior to the date of admissible Hospitalization 4.4 Post-",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "days prior to the date of admissible Hospitalization 4.4 Post-Hospitalization medical expenses- Medical Expenses incurred related to an admissible Hospitalization requiring Inpatient Care, for a fixed period of 60 days from the date of discharge from the Hospital 4.5 Emergenc",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "Consultants, Specialist Fees etc. 4.2 AYUSH Treatment– Expenses incurred for inpatient care treatment under Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homeopathy systems of medicines is covered up to 100% of Sum Insured, during each",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 5,
+    "clause_id": "ambulance",
+    "quote": "Ambulance Upto ₹2,000 per hospitalization o Modern treatmen",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation and evaluation (Code- Excl 04)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest cure, rehabilitation and respite care (Code- Excl 05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control (Code- Excl 06)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code- Excl07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code- Excl 08) 6. Hazardous or Adventure sports (Code – Excl 09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of Law (Code – Excl 10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code – Excl 11) 9. Treatment for,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof (Code- Excl 12).",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure.. (Code-Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive error (Code- Excl 15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code- Excl 16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code- Excl 17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Code - Excl 18)",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Investigation and evaluation (Code- Excl 04)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest cure, rehabilitation and respite care (Code- Excl 05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control (Code- Excl 06)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code- Excl07",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code- Excl 08) 6. Hazardous or Adventure sports (Code – Excl 09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of Law (Code – Excl 10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code – Excl 11) 9. Treatment for,",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof (Code- Excl 12).",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure.. (Code-Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Refractive error (Code- Excl 15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code- Excl 16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code- Excl 17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "f5a041a452d8532d",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Code - Excl 18)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

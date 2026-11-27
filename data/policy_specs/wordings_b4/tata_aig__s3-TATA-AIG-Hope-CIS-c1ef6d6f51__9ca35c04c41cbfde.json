@@ -1,0 +1,387 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "S3 TATA AIG Hope",
+ "uin": "TATHLIP25001V012425",
+ "doc_id": "9ca35c04c41cbfde",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "9ca35c04c41cbfde",
+     "page": 5,
+     "clause_id": "room_category",
+     "quote": "diseases/procedures: Sub-Limit: Beneﬁt Speciﬁc Sub-Limit: Room Category - Up to Single Private Room. Any Other Limit: Section (2) Page 5 of 7",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "tient Treatment - Hospitalisation for more than 24 hrs. B2. Pre-Hospitalisation Expenses - Up to 30 days. B3. Post-Hospitalisation Expenses - Up to 30 days. B4. Da",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "hrs. B2. Pre-Hospitalisation Expenses - Up to 30 days. B3. Post-Hospitalisation Expenses - Up to 30 days. B4. Day Care Treatment B5. AYUSH Beneﬁt - In-Patient or Da",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "/ Surrogacy Clinic / Day Care Centre / AYUSH Day Care Centre / AYUSH Hospital, following Medical Advice of a duly qualiﬁed Medical Practitioner, the Company shall indemnify Reasonable and Customary Charges for M",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation and evaluation (Code-Excl04) Standard Exclusion: Medical Exclusions: 6.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest cure, rehabilitation and respite care (Code-Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity (Code-Excl06)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism (Code-Excl12) V. Admission for domestic reasons. (Code -",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements (Code-Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive error (Code-Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code-Excl16) IX. Expenses related to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and infertility (Code-Excl17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Code-Excl18) I. Hazardous or Adventure Sports (Code-Excl 09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of Law (Code-Excl10) Non-Medical Exclusions: XV. Expenses related to any kind of Advance Technology Methods apart from Modern and Advanced Treatments relevant for the covered event. XVI. Expenses related to Post-Partum delivery complications incurred after six weeks of the Policy expiry date. XVII. Any claim where provisions stated in the respective prevailing Surrogacy laws such as",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code-Excl11) I. Alcoholic Pancreatitis; Congenital External Diseases, defects or anomalies; Stem Cell Therapy; II. Growth Hormone Therapy; Sleep-Apnoea; Speciﬁc Exclusions: Medical Exclusions: III. Admission primarily for administration of Intra-Articular or Intra-Lesional Injections or Intravenous Immunoglobulin Infusion or supplementary medications. IV. Venereal Di",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Investigation and evaluation (Code-Excl04) Standard Exclusion: Medical Exclusions: 6.",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest cure, rehabilitation and respite care (Code-Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity (Code-Excl06)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism (Code-Excl12) V. Admission for domestic reasons. (Code -",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements (Code-Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Refractive error (Code-Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code-Excl16) IX. Expenses related to",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl17",
+    "quote": "Sterility and infertility (Code-Excl17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Code-Excl18) I. Hazardous or Adventure Sports (Code-Excl 09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of Law (Code-Excl10) Non-Medical Exclusions: XV. Expenses related to any kind of Advance Technology Methods apart from Modern and Advanced Treatments relevant for the covered event. XVI. Expenses related to Post-Partum delivery complications incurred after six weeks of the Policy expiry date. XVII. Any claim where provisions stated in the respective prevailing Surrogacy laws such as",
+    "bbox": null
+   },
+   {
+    "doc_id": "9ca35c04c41cbfde",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code-Excl11) I. Alcoholic Pancreatitis; Congenital External Diseases, defects or anomalies; Stem Cell Therapy; II. Growth Hormone Therapy; Sleep-Apnoea; Speciﬁc Exclusions: Medical Exclusions: III. Admission primarily for administration of Intra-Articular or Intra-Lesional Injections or Intravenous Immunoglobulin Infusion or supplementary medications. IV. Venereal Di",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

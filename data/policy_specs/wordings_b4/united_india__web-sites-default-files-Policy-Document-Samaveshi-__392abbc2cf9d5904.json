@@ -1,0 +1,433 @@
+{
+ "insurer": "united_india",
+ "product_name": "Web Samaveshi Suraksha Health Insurance UIN UIIHLIP23214V012223 W E F",
+ "uin": "UIIHLIP23214V012223",
+ "doc_id": "392abbc2cf9d5904",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 6,
+    "clause_id": "co_pay",
+    "quote": "r Emergency Road Ambulance and Lump Sum Benefit for HIV) shall be subject to a Co-payment of 20% on the admissible claim amount and conditions of the Policy. NA In-patient hospitalisation expenses Proportionate Payment Clause: In case of admission to a room other than eligible room, the payment of all associated medical expenses incurred at the",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "392abbc2cf9d5904",
+     "page": 6,
+     "clause_id": "proportionate_deduction",
+     "quote": "HIV) shall be subject to a Co-payment of 20% on the admissible claim amount and conditions of the Policy. NA In-patient hospitalisation expenses Proportionate Payment Clause: In case of admission to a room other than eligible room, the payment of all associated medical expenses incurred at the Hospi",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "ambulance"
+   ],
+   "evidence": [
+    {
+     "doc_id": "392abbc2cf9d5904",
+     "page": 6,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "except claims for Emergency Road Ambulance and Lump Sum Benefit for HIV) shall be subject to a Co-payment of 20% on the admissible claim amount and conditions of the Policy. NA In-patient hospitalisation expenses Proportionate Payment Clause: In case of admission to a room other than eligible room, ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance Cover - Covers expenses incurred on transportation of the Insured Person by Road Ambulance to a Hospital for treatment in an Emergency upto Rs. 2,000/hospitalisation",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Admission primarily for investigation & evaluation (Code – Excl04)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Admission primarily for rest cure, rehabilitation, and respite care (Code – Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Expenses related to the surgical treatment of obesity that do not fulfil certain conditions (Code – Excl06) 4. Change-of-Gender treatments (Code – Code07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Expenses for cosmetic or plastic surgery (Code – Excl08) 6. Expenses related to any treatment necessitated due to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "participation in hazardous or adventure sports (Code – Excl09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of Law (Code – Excl10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code – Excl11) 9. (Code –",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12) - Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. 10. (Code –",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13) - Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds IV.B.1 IV.B.2 IV.B.3 IV.B.4 IV.B.5 IV.B.6 IV.B.7 IV.B.8 IV.B.9 IV.B.10 United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 3 | P a g e",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) - Dietary supplements and substances that can be purchased without a prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of a hospitalisation claim or daycare procedure",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code – Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments (Code – Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code – Excl17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Code- Excl18) 16. All expenses caused by or arising from or attributable to foreign invasion, an act of foreign enemies, hostilities, warlike operations (whether war be declared or not or while performing duties in the armed forces of any country), civil war, public defence, rebellion, revolution, insurrection, military or usurped power. 17. OPD Treatment 18. All Illnesses/expen",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Admission primarily for investigation & evaluation (Code – Excl04)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Admission primarily for rest cure, rehabilitation, and respite care (Code – Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Expenses related to the surgical treatment of obesity that do not fulfil certain conditions (Code – Excl06) 4. Change-of-Gender treatments (Code – Code07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Expenses for cosmetic or plastic surgery (Code – Excl08) 6. Expenses related to any treatment necessitated due to",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "participation in hazardous or adventure sports (Code – Excl09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of Law (Code – Excl10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code – Excl11) 9. (Code –",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Excl12) - Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. 10. (Code –",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "Excl13) - Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds IV.B.1 IV.B.2 IV.B.3 IV.B.4 IV.B.5 IV.B.6 IV.B.7 IV.B.8 IV.B.9 IV.B.10 United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 3 | P a g e",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Excl14) - Dietary supplements and substances that can be purchased without a prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of a hospitalisation claim or daycare procedure",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code – Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments (Code – Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code – Excl17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "392abbc2cf9d5904",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Code- Excl18) 16. All expenses caused by or arising from or attributable to foreign invasion, an act of foreign enemies, hostilities, warlike operations (whether war be declared or not or while performing duties in the armed forces of any country), civil war, public defence, rebellion, revolution, insurrection, military or usurped power. 17. OPD Treatment 18. All Illnesses/expen",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

@@ -1,0 +1,329 @@
+{
+ "insurer": "chola_ms",
+ "product_name": "Documents 20121 O Chola Super Topup Insurance",
+ "uin": null,
+ "doc_id": "8ad761cd6bf9ff2b",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "e Number/s) Inpatient Hospitalisation of more than 24 hours Pre-Hospitalization Expenses: 60 days (Applicable for Plan SUPREME only) Day care procedures requ",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "Sum Insured opted and as mentioned in the Policy Schedule Post-Hospitalization Expenses: 90 days (Applicable for Plan SUPREME only) Emergency Ambulance Expe",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. Code-Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "refractive error less than 7.5 dioptres. Code-Excl15 8",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments:Code-Excl07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports:Code-Excl09 Not Applicable • For Cashless Service: Insured can view or download the updated Hospital Network from the Company’s website www.cholainsurance.com • For Reimbursement of Claim: (i) Prior intimation of at least 48 hours for planned hospitalisation and intimation within 24 hours for emergency hospitalisation.. (ii)Claim Documents as listed in the Policy w",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code-Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code-Excl11 For complete list of exclusions please refer Policy Wordings 8. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Excl12 The policy does not cover any losses caused directly due to the following GENERAL EXCLUSIONS",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation-Code-Excl04 2. Rest Cure, rehabilitation and respite care-code-Excl05emotional and spiritual needs.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control: Code-Excl06: Classification: Internal 10 Policy Servicing 7 Grievances Redressal Mechanism 11 Grievances / Complaints 7 Grievances Redressal Mechanism 6 General Conditions 7 6 General Conditions 21 6 General Conditions 26, 25 6 General Conditions 22 6 General Conditions 9 13 Your Obligations Policy Wording can be referred from “Downloads” section on our website www.cholain",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. Code-Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl15",
+    "quote": "refractive error less than 7.5 dioptres. Code-Excl15 8",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments:Code-Excl07",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports:Code-Excl09 Not Applicable • For Cashless Service: Insured can view or download the updated Hospital Network from the Company’s website www.cholainsurance.com • For Reimbursement of Claim: (i) Prior intimation of at least 48 hours for planned hospitalisation and intimation within 24 hours for emergency hospitalisation.. (ii)Claim Documents as listed in the Policy w",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code-Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code-Excl11 For complete list of exclusions please refer Policy Wordings 8. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Excl12 The policy does not cover any losses caused directly due to the following GENERAL EXCLUSIONS",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation-Code-Excl04 2. Rest Cure, rehabilitation and respite care-code-Excl05emotional and spiritual needs.",
+    "bbox": null
+   },
+   {
+    "doc_id": "8ad761cd6bf9ff2b",
+    "page": 1,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control: Code-Excl06: Classification: Internal 10 Policy Servicing 7 Grievances Redressal Mechanism 11 Grievances / Complaints 7 Grievances Redressal Mechanism 6 General Conditions 7 6 General Conditions 21 6 General Conditions 26, 25 6 General Conditions 22 6 General Conditions 9 13 Your Obligations Policy Wording can be referred from “Downloads” section on our website www.cholain",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

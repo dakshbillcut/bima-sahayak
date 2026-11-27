@@ -1,0 +1,256 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "S3 TATA AIG Hope",
+ "uin": null,
+ "doc_id": "ad690de81eb6703d",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "ad690de81eb6703d",
+     "page": 8,
+     "clause_id": "room_category",
+     "quote": "Schedule means the Policy Schedule attached to and forming part of Policy. 47. Single Private Room Single Private Room means an air-conditioned room in a Hospital where a single",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "ad690de81eb6703d",
+     "page": 11,
+     "clause_id": "proportionate_deduction",
+     "quote": "ted. \"Associated Medical Expenses\" does not include cost of pharmacy & consumables, cost of implants & medical devices and cost of diagnostics. • Proportionate deductions are not applicable for ICU Charges. • Such proportionate deductions, if any, will not be applied in respect of the Hospital(s) wh",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 11,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "tial billing is not adopted based on the room category B2. Pre-Hospitalization expenses We will cover for expenses for Pre-Hospitalization consultations, investigations and medicines incurred upto 30 days prior to the date of admission to the Hospital/ Surrogacy C",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 11,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "is payable if We have admitted a claim under Bl or B4. B3. Post-Hospitalization expenses We will cover for expenses for Post-Hospitalization consultations, investigations and medicines incurred upto 30 days after discharge from the Hospital/ Surrogacy Clinic. The b",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 11,
+    "clause_id": "day_care",
+    "quote": "admitted a claim under Bl or B4 . B4. Day Care Treatment We will cover expenses for Day Care Treatment, due to the covered event, taken in a Hospital or a Day Ca",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 9,
+    "clause_id": "ayush",
+    "quote": "tal/ Surrogacy Clinic/ Day Care Centre/ AYUSH Day Care Centre/ AYUSH Hospital, following Medical Advice of a duly qualified Medical Practitioner, the Company shall indemnify Reasonable and Customary Charges for M",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 12,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the Policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. (Code-Excl14) vii. Unproven treatments (Code- Exel 16): Expenses related to any Unproven Treatment, services and supplies for or in connection wi",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "ad690de81eb6703d",
+    "page": 13,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. (Code-Excl14) vii. Unproven treatments (Code- Exel 16): Expenses related to any Unproven Treatment, services and supplies for or in connection wi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

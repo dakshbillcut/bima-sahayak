@@ -1,0 +1,277 @@
+{
+ "insurer": "hdfc_ergo",
+ "product_name": "Documents Policywordings Limitless 727294559278",
+ "uin": null,
+ "doc_id": "f050c2624ce7fafb",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "deductible clause without a plausible amount: '761V022627 Page 5 of 5 Illustration 2: Consider an Optima Restore Base policy wi'"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "10",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 5,
+    "clause_id": "co_pay",
+    "quote": "t 10 L C Total Claim amount 40 L D Deductible 50 K E C-D 39.5 L F Co-payment amount 3.95 L ( 39.5 L * 10% ) G E - F 35.55 L H Claim paid from Optima Restore 20 L ( Base SI + Multiplier benefit ) I Claim paid from Limitless 15.55L (35.55 L – 20 L) J Claim pay-out logic First Deductible, co-payment, Base product Sum insured utilized then Limitless tr",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private room",
+   "evidence": [
+    {
+     "doc_id": "f050c2624ce7fafb",
+     "page": 5,
+     "clause_id": "room_category",
+     "quote": "Particulars A Base Sum Insured 25 L B Room-rent capping ( Non-ICU) Upto Single Private room C Total Claim amount 70 L (Room availed by Insured – Suite room) D Admi",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "f050c2624ce7fafb",
+     "page": 5,
+     "clause_id": "proportionate_deduction",
+     "quote": "ing ( Non-ICU) Upto Single Private room C Total Claim amount 70 L (Room availed by Insured – Suite room) D Admissible Claim amount 40 L* (Proportionate deduction applicable as room category limit was exceeded) E Claim paid from Optima Select Base policy 25 L F Claim paid from Limitless 15 L (40 L – ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 3,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases – Code – Excl01 i. Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 3,
+    "clause_id": "Excl02",
+    "quote": "Specified Disease/Procedure waiting period i. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases – Code – Excl01 i. Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of this Add- on with insurer. ii. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase. iii. If the In",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "For list of specific diseases/procedures kindly refer ‘Specified Disease/Procedure waiting period – Code – Excl02’ under Policy Wording of Base Product this Add-On is attached to.",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period – Code – Excl03 i. Expenses related to the treatment of any illness within 30 days from the first buying of this add-on with us. shall be excluded except claims arising due to an accident, provided the same are covered. ii. This waiting period shall not, however, apply if the Insured Person has continuous coverage for more than twelve months. iii. The within referred w",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 3,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases – Code – Excl01 i. Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of this Add- on with insurer. ii. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase. iii. If the In",
+    "bbox": null
+   },
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 3,
+    "clause_id": "Excl02",
+    "quote": "For list of specific diseases/procedures kindly refer ‘Specified Disease/Procedure waiting period – Code – Excl02’ under Policy Wording of Base Product this Add-On is attached to.",
+    "bbox": null
+   },
+   {
+    "doc_id": "f050c2624ce7fafb",
+    "page": 3,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period – Code – Excl03 i. Expenses related to the treatment of any illness within 30 days from the first buying of this add-on with us. shall be excluded except claims arising due to an accident, provided the same are covered. ii. This waiting period shall not, however, apply if the Insured Person has continuous coverage for more than twelve months. iii. The within referred w",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

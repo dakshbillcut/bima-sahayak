@@ -1,0 +1,507 @@
+{
+ "insurer": "chola_ms",
+ "product_name": "Documents 20121 O Arogya Sanjeevani Chola MS CHOHLIP20035V021920",
+ "uin": null,
+ "doc_id": "9117810f81f5ba68",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "5",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 3,
+    "clause_id": "co_pay",
+    "quote": "ntinuous coverage Each and every claim under the policy shall be subject to a copayment of 5% applicable to claim amount admissible and payable as per the terms and conditions of the policy. Downloading/getting claim form: Please visit our website www.cholainsurance.com com and download the claim form or writ",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "absolute",
+    "amount": "5000",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "9117810f81f5ba68",
+     "page": 3,
+     "clause_id": "room_rent",
+     "quote": "Expenses exceeding the following Sub-limits: i. Room Charges (Hospitalisation): a. Room Rent - Up to 2% of SI, subject to max of INR 5,000 per day b. ICU charges - Upto 5% of SI subject to max of INR 10,000",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "absolute",
+    "amount": "10000",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "9117810f81f5ba68",
+     "page": 3,
+     "clause_id": "icu",
+     "quote": "t - Up to 2% of SI, subject to max of INR 5,000 per day b. ICU charges - Upto 5% of SI subject to max of INR 10,000 per day",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "9117810f81f5ba68",
+     "page": 3,
+     "clause_id": "proportionate_deduction",
+     "quote": "ospitals from www.cholainsurance.com or Chola MS App 8 c. In case Room/ICU/ICCU rent exceeds the limits specified the claim shall be subject to the proportionate deduction Waiting Period Time Period during which specified diseases/treatments are not covered. It is counted from the beginning of the p",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "25",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   {
+    "name": "joint replacement",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "50",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 3,
+    "clause_id": "cataract",
+    "quote": "our toll free number: 1800-208- 9100 c. Cataract - Up to 25% of Sum Insured or Rs.40,000/- whichever is lower In ca",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 3,
+    "clause_id": "joint replacement",
+    "quote": "period of 36 months : 1. Treatment for joint replacement unless arising from accident 2. Age-related Osteoarthritis and Osteoporosis d. Modern treatment methods and Advancements in technology: Up to 50% of the Sum Insured • For Cashless Service: Insured can vie",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "n hospitalisation for minimum period of 24 hours including pre-hospitalisation expenses for a period of 30 days and post hospitalisation expenses for a period of 60 days",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ng pre-hospitalisation expenses for a period of 30 days and post hospitalisation expenses for a period of 60 days b. Day Care Procedures - Medical expenses for day care proc",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "Ambulance Charges: Expenses on road Ambulance subject to a maximum of Rs.2000/- per hospitalisation Description (Please",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 3,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation-Code-Excl04: a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded Arogya Sanjeevani Policy, Chola MS Exclusions",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care-code-Excl05: a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non- skilled pers",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control: Code-Excl06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) Greater than or equal to 40 or b) Greater",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. Code-Excl07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitioner. Code- Excl08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "participation as a professional in hazardous or adventure sports, including but not limited to, para- jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. Code-Excl09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Person committing or attempting to commit a breach of law with criminal intent. Code-Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code-Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations following an accident, expenses upto the stage of stabilization are payable but not the comple",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code – Excl17 Expenses related to Sterility and infertility. This includes: (i) Any type of contraception, sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv)Reversal of sterilization Exclusions (What the policy does not cover)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: Code-Excl18: i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalisation) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period 16. War or any act of war, invasion, acts of foreign enemies, hostilities",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Excl12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code-Excl13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. Code-Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Code-Excl15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Code-Excl16 Classification: Internal 6 Waiting period 6.2 6 Waiting period 6.3.i 6 Waiting period 6.3.ii 6 Waiting period 6.1 Financial limits of coverage 4 Coverage 4.3 4 Coverage 4.6 ii. Co-Payment (It is a specified amount/percentage of the admissible claim",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation-Code-Excl04: a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded Arogya Sanjeevani Policy, Chola MS Exclusions",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care-code-Excl05: a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non- skilled pers",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control: Code-Excl06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) Greater than or equal to 40 or b) Greater",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. Code-Excl07",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 1,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitioner. Code- Excl08",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "participation as a professional in hazardous or adventure sports, including but not limited to, para- jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. Code-Excl09",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Person committing or attempting to commit a breach of law with criminal intent. Code-Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code-Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations following an accident, expenses upto the stage of stabilization are payable but not the comple",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code – Excl17 Expenses related to Sterility and infertility. This includes: (i) Any type of contraception, sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv)Reversal of sterilization Exclusions (What the policy does not cover)",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl18",
+    "quote": "Maternity: Code-Excl18: i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalisation) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period 16. War or any act of war, invasion, acts of foreign enemies, hostilities",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Excl12",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code-Excl13",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. Code-Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Code-Excl15",
+    "bbox": null
+   },
+   {
+    "doc_id": "9117810f81f5ba68",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Code-Excl16 Classification: Internal 6 Waiting period 6.2 6 Waiting period 6.3.i 6 Waiting period 6.3.ii 6 Waiting period 6.1 Financial limits of coverage 4 Coverage 4.3 4 Coverage 4.6 ii. Co-Payment (It is a specified amount/percentage of the admissible claim",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

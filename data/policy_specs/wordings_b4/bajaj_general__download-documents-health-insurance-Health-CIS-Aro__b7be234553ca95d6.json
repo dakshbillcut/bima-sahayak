@@ -1,0 +1,471 @@
+{
+ "insurer": "bajaj_general",
+ "product_name": "Documents Health Insurance Health Arogya Sanjeevani",
+ "uin": "BAJHLIP21606V022021",
+ "doc_id": "b7be234553ca95d6",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": "CIN: U66010PN2000PLC015329 | UIN: BAJHLIP21606V022021 2 Cumulative Bonus (CB) - 5% increase in base sum insured per claim free policy Year ma",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'ical devices & diagnostics in case of admission to a room at rates exceeding the limit specified as per Sum insured Co-P'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "b7be234553ca95d6",
+     "page": 3,
+     "clause_id": "proportionate_deduction",
+     "quote": "sation Cataract Limit (per eye) subject to a limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year ** Proportionate deduction shall be applicable on all expenses other than cost of Pharmacy/medicines, consumables, implants, medical devices & diagnostics in c",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "b7be234553ca95d6",
+     "page": 3,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "other than cost of Pharmacy/medicines, consumables, implants, medical devices & diagnostics in case of admission to a room at rates exceeding the limit specified as per Sum insured Co-Payment - 5% co pay on all claims Deductible – Not applicable Other Limits: up to 50% of Sum Insured, specified in t",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "each eye in one policy year will be covered. Section 4.3 Pre-Hospitalization - Pre-Hospitalization Medical Expenses incurred, related to an admissible Hospitalization requiring Inpatient Care, for a fixed period of 30 days prior to the date of admissible Hospitalization will be cov",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "f admissible Hospitalization will be covered. Section 4.4 Post-Hospitalisation - Post Hospitalization Medical Expenses incurred, related to an admissible Hospitalization requiring Inpatient Care, for a fixed period of 60 days from the date of discharge will be covered. Section 4.5 M",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": "day_care",
+    "quote": "essitated due to disease or injury, All Day Care Treatments, Expenses incurred on road ambulance subject to a maximum of Rs. 2000/- per hospitalisation will be covered. Section 4.1 Section 4.1.1 AYUSH Tre",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "specified in the Policy Schedule in any AYUSH Hospital will be covered. Section 4.2 Cataract Treatment - Med",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "road ambulance subject to a maximum of Rs. 2000/- per hospitalisation will be covered. S",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Any hospital admission primarily for investigation diagnostic purpose (Excl04) 2. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. (",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Excl06)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-gender treatments (Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) etc. (Excl08)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: ( Excl09) 7. Expenses for treatment arising from Insured committing or attempting to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "commit a breach of law with criminal intent. (Excl10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Excl11) 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse. (Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Treatments received in heath hydros, nature cure clinics, etc. where admission is arranged wholly or partly for domestic reasons. (Excl 13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances unless prescribed as part of hospitalization claim or day care procedure. (Excl14) 12. Expenses related to the treatment for correction of eye sight due to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "refractive error less than 7.5 dioptres. (Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Expenses related to any unproven treatment, services and supplies.(Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Expenses related to sterility and infertility. (Excl17) 15. Medical Treatment Expenses traceable to pregnancy and its complications. (",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Excl 18) 16. War (whether declared or not) and war like occurrence or invasion, acts of foreign enemies, hostilities, civil war, rebellion, revolutions, insurrections, mutiny, military or usurped power, seizure, capture, arrest, restraints and detainment of all kinds. 17. Nuclear, chemical or biological attack or weapons, contributed to, caused by, resulting from or from any other cause or event c",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Any hospital admission primarily for investigation diagnostic purpose (Excl04) 2. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. (",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Excl06)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change-of-gender treatments (Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) etc. (Excl08)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: ( Excl09) 7. Expenses for treatment arising from Insured committing or attempting to",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "commit a breach of law with criminal intent. (Excl10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Excl11) 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse. (Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "Treatments received in heath hydros, nature cure clinics, etc. where admission is arranged wholly or partly for domestic reasons. (Excl 13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances unless prescribed as part of hospitalization claim or day care procedure. (Excl14) 12. Expenses related to the treatment for correction of eye sight due to",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "refractive error less than 7.5 dioptres. (Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "Expenses related to any unproven treatment, services and supplies.(Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl17",
+    "quote": "Expenses related to sterility and infertility. (Excl17) 15. Medical Treatment Expenses traceable to pregnancy and its complications. (",
+    "bbox": null
+   },
+   {
+    "doc_id": "b7be234553ca95d6",
+    "page": 2,
+    "clause_id": "Excl18",
+    "quote": "Excl 18) 16. War (whether declared or not) and war like occurrence or invasion, acts of foreign enemies, hostilities, civil war, rebellion, revolutions, insurrections, mutiny, military or usurped power, seizure, capture, arrest, restraints and detainment of all kinds. 17. Nuclear, chemical or biological attack or weapons, contributed to, caused by, resulting from or from any other cause or event c",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

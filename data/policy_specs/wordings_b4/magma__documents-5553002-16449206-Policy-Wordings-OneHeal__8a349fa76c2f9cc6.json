@@ -1,0 +1,502 @@
+{
+ "insurer": "magma",
+ "product_name": "Documents 5553002 16449206 OneHealth W E F 1st Oct",
+ "uin": "MAGHLIP24088V052324",
+ "doc_id": "8a349fa76c2f9cc6",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 20,
+    "clause_id": "restoration",
+    "quote": "nsured as permiƩed under the plan; c) Recharge Sum Insured shall not be considered for calculaƟng",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "25",
+   "applies_when": "zone_mismatch",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 57,
+    "clause_id": "co_pay",
+    "quote": "gher than the applicable zone as menƟoned in Policy Schedule, You shall bear a Co-Payment on admissible claim amount as menƟoned below: a. Zone 2 to Zone 1: 25% for every claim made b. Zone 3 to Zone 2: 20% for every claim made c. Zone 3 to Zone 1: 35% for every claim made Such co-pay shall not be applicable for Emergency HospitalizaƟon and Emergency treatment required due to Accident that happens whilst the In",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "8a349fa76c2f9cc6",
+     "page": 14,
+     "clause_id": "room_rent",
+     "quote": "ent if implanted internally during a Surgical Procedure Room Rent Capping: (1) For Support plan (all Sum Insured): Reimbursement or payment of Room Rent and associated charges incurred at the Hospital shall not exceed 1% of the Sum Insured per day. In case of admission to Intensive Care Unit or Int",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "8a349fa76c2f9cc6",
+     "page": 14,
+     "clause_id": "icu",
+     "quote": "ceed 1% of the Sum Insured per day. In case of admission to Intensive Care Unit or Intensive Cardiac Care Unit (ICCU), reimbursement or payment of such Medical Expenses shall not exceed 2% of the Sum Insured per day. ProporƟonate DeducƟon:",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": "Single Private room",
+   "evidence": [
+    {
+     "doc_id": "8a349fa76c2f9cc6",
+     "page": 13,
+     "clause_id": "room_category",
+     "quote": "ke. Shared AccommodaƟon means a Hospital room with two or more paƟent beds Single Private room means basic category of Single room in the Hospital wherein a single paƟent is",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": 180,
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 43,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "e as per clause 2.28 and optional cover 7. 23. Extensive Post hospitalisation Benefit This opƟonal beneﬁt allows the Insured / Insured Person to opt for coverage of post hospitalisaƟon expenses for 180 days. This benefit can be opted only if optional cover 9 Enha",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 46,
+    "clause_id": "ayush",
+    "quote": "xcept for the Beneﬁts under SecƟon 2.8 (AYUSH Treatment) 3.2.4) Charges related to a Hospital stay not expressly menƟoned as being covered. Service charges levied by the Hospit",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 3,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 33,
+    "clause_id": "Excl03",
+    "quote": "within 90 days of the Policy Start",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days WaiƟng Period (Code- Excl03) up to the period as speciﬁed in the Policy Schedule/Product Beneﬁts Table. 20 OutpaƟent Cover We will cover the Reasonable and Customary Charges incurred for medically necessary consultaƟons with a Medical PracƟƟoner on an out-paƟent basis to assess Your health condiƟon for any Illness. We will also cover the Reasonable and Customary Charges incurred",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl01): a) Expenses related to the treatment of a pre-exisƟng Disease (PED) and its direct complicaƟons shall be excluded unƟl the expiry of pre-exisƟng disease waiƟng period menƟoned in your policy schedule/Product Beneﬁts Table as per plan opted. Expiry of pre exisƟng disease waiƟng period will be considered since conƟnuous coverage from the date of incepƟon of the ﬁrst policy with",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl02): a) Expenses related to the treatment of the following listed condiƟons, surgeries/treatments shall be excluded unƟl the expiry of 24 months of conƟnuous coverage, as may be the case aŌer the date of incepƟon of the ﬁrst policy with the Insurer. This exclusion shall not be applicable for claims arising due to an accident. Product UIN: MAGHLIP24088V052324 OneHealth b) In case of",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl04): a) Expenses related to any admission primarily for diagnosƟcs and evaluaƟon purposes only are excluded. b) Any diagnosƟc expenses which are not related or not incidental to the current diagnosis and treatment are excluded. Product UIN: MAGHLIP24088V052324 OneHealth 3.1.5)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, RehabilitaƟon and respite Care (Code Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i.Custodial care either at home or in a nursing facility for personal care such as help with acƟviƟes of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled person",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change of Gender treatment (Code Excl07) Expenses related to any treatment, including surgical management, to change characterisƟcs of the body to those of the opposite sex. 3.1.7) CosmeƟc or PlasƟc Surgery (Code",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Excl08) Expenses for cosmeƟc or plasƟc surgery or any treatment to change appearance unless for reconstrucƟon following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be cerƟﬁed by the aƩending Medical PracƟƟoner. 3.1.8)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code- Excl09) Expenses related to any treatment necessitated due to parƟcipaƟon as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, raŌing, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. 3.1.9)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person commiƫng or aƩempƟng to commit a breach of law with criminal intent. 3.1.10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code Excl11) Expenses incurred towards treatment in any hospital or by any Medical PracƟƟoner or any other provider speciﬁcally excluded by the Insurer and disclosed in its website / noƟﬁed to the policyholders are not admissible. However, in case of life threatening situaƟons or following an accident, expenses up to the stage of stabilizaƟon are payable but not the comple",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addicƟve condiƟon and consequences thereof.(Code- Excl12) 3.1.12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "beds registered as a nursing home aƩached to such establishments or where admission is arranged wholly or partly for domesƟc reasons . Code- Excl13 3.1.13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescripƟon including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical pracƟƟoner as part of hospitalizaƟon claim or day care procedure. Code- Excl14 3.1.14) RefracƟve Error (Code",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Excl15) Expenses related to the treatment for correcƟon of eye sight due to refracƟve error less than 7.5 dioptres. Product UIN: MAGHLIP24088V052324 OneHealth 3.1.15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code Excl16) Expenses related to any unproven treatment, services and supplies for or in connecƟon with any treatment. Unproven treatments are treatments, procedures or supplies that lack signiﬁcant medical documentaƟon to support their eﬀecƟveness 3.1.16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and InferƟlity (Code Excl17) Expenses related to sterility and inferƟlity. This includes: (i) Any type of contracepƟon, sterilizaƟon (ii) Assisted ReproducƟon services including arƟﬁcial inseminaƟon and advanced reproducƟve technologies such as IVF, ZIFT, GIFT, ICSI (iii) GestaƟonal Surrogacy (iv) Reversal of sterilizaƟon Note: This exclusion shall not apply for IVF treatment",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity expenses (Code Excl18) i. medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean secƟons incurred during hospitalizaƟon) except ectopic pregnancy; ii expenses towards miscarriage (unless due to an accident) and lawful medical terminaƟon of pregnancy during the policy period. Note: This exclusion does not apply to Maternity Beneﬁts (SecƟon",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 42,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days WaiƟng Period (Code- Excl03) up to the period as speciﬁed in the Policy Schedule/Product Beneﬁts Table. 20 OutpaƟent Cover We will cover the Reasonable and Customary Charges incurred for medically necessary consultaƟons with a Medical PracƟƟoner on an out-paƟent basis to assess Your health condiƟon for any Illness. We will also cover the Reasonable and Customary Charges incurred",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 43,
+    "clause_id": "Excl01",
+    "quote": "Excl01): a) Expenses related to the treatment of a pre-exisƟng Disease (PED) and its direct complicaƟons shall be excluded unƟl the expiry of pre-exisƟng disease waiƟng period menƟoned in your policy schedule/Product Beneﬁts Table as per plan opted. Expiry of pre exisƟng disease waiƟng period will be considered since conƟnuous coverage from the date of incepƟon of the ﬁrst policy with",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 43,
+    "clause_id": "Excl02",
+    "quote": "Excl02): a) Expenses related to the treatment of the following listed condiƟons, surgeries/treatments shall be excluded unƟl the expiry of 24 months of conƟnuous coverage, as may be the case aŌer the date of incepƟon of the ﬁrst policy with the Insurer. This exclusion shall not be applicable for claims arising due to an accident. Product UIN: MAGHLIP24088V052324 OneHealth b) In case of",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 44,
+    "clause_id": "Excl04",
+    "quote": "Excl04): a) Expenses related to any admission primarily for diagnosƟcs and evaluaƟon purposes only are excluded. b) Any diagnosƟc expenses which are not related or not incidental to the current diagnosis and treatment are excluded. Product UIN: MAGHLIP24088V052324 OneHealth 3.1.5)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, RehabilitaƟon and respite Care (Code Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i.Custodial care either at home or in a nursing facility for personal care such as help with acƟviƟes of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled person",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl07",
+    "quote": "Change of Gender treatment (Code Excl07) Expenses related to any treatment, including surgical management, to change characterisƟcs of the body to those of the opposite sex. 3.1.7) CosmeƟc or PlasƟc Surgery (Code",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl08",
+    "quote": "Excl08) Expenses for cosmeƟc or plasƟc surgery or any treatment to change appearance unless for reconstrucƟon following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be cerƟﬁed by the aƩending Medical PracƟƟoner. 3.1.8)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code- Excl09) Expenses related to any treatment necessitated due to parƟcipaƟon as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, raŌing, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. 3.1.9)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person commiƫng or aƩempƟng to commit a breach of law with criminal intent. 3.1.10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code Excl11) Expenses incurred towards treatment in any hospital or by any Medical PracƟƟoner or any other provider speciﬁcally excluded by the Insurer and disclosed in its website / noƟﬁed to the policyholders are not admissible. However, in case of life threatening situaƟons or following an accident, expenses up to the stage of stabilizaƟon are payable but not the comple",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addicƟve condiƟon and consequences thereof.(Code- Excl12) 3.1.12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl13",
+    "quote": "beds registered as a nursing home aƩached to such establishments or where admission is arranged wholly or partly for domesƟc reasons . Code- Excl13 3.1.13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescripƟon including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical pracƟƟoner as part of hospitalizaƟon claim or day care procedure. Code- Excl14 3.1.14) RefracƟve Error (Code",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 45,
+    "clause_id": "Excl15",
+    "quote": "Excl15) Expenses related to the treatment for correcƟon of eye sight due to refracƟve error less than 7.5 dioptres. Product UIN: MAGHLIP24088V052324 OneHealth 3.1.15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 46,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code Excl16) Expenses related to any unproven treatment, services and supplies for or in connecƟon with any treatment. Unproven treatments are treatments, procedures or supplies that lack signiﬁcant medical documentaƟon to support their eﬀecƟveness 3.1.16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 46,
+    "clause_id": "Excl17",
+    "quote": "Sterility and InferƟlity (Code Excl17) Expenses related to sterility and inferƟlity. This includes: (i) Any type of contracepƟon, sterilizaƟon (ii) Assisted ReproducƟon services including arƟﬁcial inseminaƟon and advanced reproducƟve technologies such as IVF, ZIFT, GIFT, ICSI (iii) GestaƟonal Surrogacy (iv) Reversal of sterilizaƟon Note: This exclusion shall not apply for IVF treatment",
+    "bbox": null
+   },
+   {
+    "doc_id": "8a349fa76c2f9cc6",
+    "page": 46,
+    "clause_id": "Excl18",
+    "quote": "Maternity expenses (Code Excl18) i. medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean secƟons incurred during hospitalizaƟon) except ectopic pregnancy; ii expenses towards miscarriage (unless due to an accident) and lawful medical terminaƟon of pregnancy during the policy period. Note: This exclusion does not apply to Maternity Beneﬁts (SecƟon",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

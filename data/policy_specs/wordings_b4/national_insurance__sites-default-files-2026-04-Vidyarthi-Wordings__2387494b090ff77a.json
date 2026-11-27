@@ -1,0 +1,386 @@
+{
+ "insurer": "national_insurance",
+ "product_name": "Vidyarthi",
+ "uin": "NICHLIP21113V032021",
+ "doc_id": "2387494b090ff77a",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": ", List-III and List-IV of Appendix-I respectively I.2.1 Cumulative Bonus / Discount in premium At the time of renewal, cumulative bonus allowed shall be an amount equal to 5% (five percent) of sum insured (excluding CB) of the expiri",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "nts, expenses for organ donor’s treatment. I.1.5 Pre and post hospitalisation – Expenses related to medical diagnosis or procedure that resulted in hospitalisation and incurred during the period up to 30 days prior to hospitalisation and up to 60 days after discharge from hospital and will be consid",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 2,
+    "clause_id": "ayush",
+    "quote": "full-blown disease; CD4 < 200 I.1.11 AYUSH Treatment The Company shall indemnify Medical Expenses incurred for Inpatien",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Disease (Excl 01) a) Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 (thirty six) months of continuous coverage after the date of inception of the first policy with us. b) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. c) If the In",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period (Excl 02) a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 90 days/ two year/ three years (as specified against specific disease/ procedure) of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising du",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30 days waiting period (Excl 03) a) Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b) This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than 12 (twelve) months. The within referred waiting period is mad",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "home attached to such establishments or where admission is arranged wholly or partly for domestic reasons (Excl 13) I.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and Respite Care (Excl 05) a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled persons",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Excl 17) Expenses related to sterility and infertility. This includes: i. Any type of sterilization National Insurance Co. Ltd. Regd. & Head Office: Premises No. 18-0374, Plot no. CBD-81, New Town, Kolkata - 700156 Page | 7 Vidyarthi Mediclaim for Students (UIN: NICHLIP21113V032021) ii. Assisted Reproduction services including artificial insemination and",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Excl 18) i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period I.4.8 Self Inflicted Injury: Treatment for intentional self-inflicted",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "I.4.9 Drug/alcohol abuse: Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof (Excl 12) I.4.10 General Debility, Congenital External Anomaly General debility, Congenital external anomaly. I.4.11 Circumcision Circumcision unless necessary for treatment of a disease (if not excluded otherwise) or necessitated due to an accident. I.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments (Excl 07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. I.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery (Excl 08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioners part of hospitalization claim or day care procedure (Excl 14) I.4.18 lnvestigation & Evaluation (",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Excl 04): a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded. I.4.19 Spectacles, contact lens, hearing aid, cochlear implants I.4.20 Radioactivity Nuclear, chemical or biological attack or weapons, contributed to,",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Disease (Excl 01) a) Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 (thirty six) months of continuous coverage after the date of inception of the first policy with us. b) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. c) If the In",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period (Excl 02) a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 90 days/ two year/ three years (as specified against specific disease/ procedure) of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising du",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl03",
+    "quote": "30 days waiting period (Excl 03) a) Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b) This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than 12 (twelve) months. The within referred waiting period is mad",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl13",
+    "quote": "home attached to such establishments or where admission is arranged wholly or partly for domestic reasons (Excl 13) I.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and Respite Care (Excl 05) a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled persons",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 6,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Excl 17) Expenses related to sterility and infertility. This includes: i. Any type of sterilization National Insurance Co. Ltd. Regd. & Head Office: Premises No. 18-0374, Plot no. CBD-81, New Town, Kolkata - 700156 Page | 7 Vidyarthi Mediclaim for Students (UIN: NICHLIP21113V032021) ii. Assisted Reproduction services including artificial insemination and",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 7,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Excl 18) i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period I.4.8 Self Inflicted Injury: Treatment for intentional self-inflicted",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 7,
+    "clause_id": "Excl12",
+    "quote": "I.4.9 Drug/alcohol abuse: Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof (Excl 12) I.4.10 General Debility, Congenital External Anomaly General debility, Congenital external anomaly. I.4.11 Circumcision Circumcision unless necessary for treatment of a disease (if not excluded otherwise) or necessitated due to an accident. I.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 7,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments (Excl 07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. I.",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 7,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery (Excl 08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 7,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioners part of hospitalization claim or day care procedure (Excl 14) I.4.18 lnvestigation & Evaluation (",
+    "bbox": null
+   },
+   {
+    "doc_id": "2387494b090ff77a",
+    "page": 7,
+    "clause_id": "Excl04",
+    "quote": "Excl 04): a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded. I.4.19 Spectacles, contact lens, hearing aid, cochlear implants I.4.20 Radioactivity Nuclear, chemical or biological attack or weapons, contributed to,",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

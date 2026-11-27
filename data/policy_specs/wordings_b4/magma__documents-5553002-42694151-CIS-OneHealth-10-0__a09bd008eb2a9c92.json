@@ -1,0 +1,467 @@
+{
+ "insurer": "magma",
+ "product_name": "OneHealth 10.0",
+ "uin": "MAGHLIP27040V012627",
+ "doc_id": "a09bd008eb2a9c92",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "100",
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": "rued at the rate of XX% per year. Max up to 100%. 2.14 Cumulative Bonus Recharge of Sum Insured:100% Recharge of the Sum Insured unlimited times in a Policy Ye",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 2,
+    "clause_id": "restoration",
+    "quote": "up to 100%. 2.14 Cumulative Bonus Recharge of Sum Insured:100% Recharge of the Sum Insured unlimi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "age_above_61",
+   "age_threshold": 61
+  },
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 10,
+    "clause_id": "co_pay",
+    "quote": "t shall apply: Rs. 40,000 Section 2.1 Section 2.1 2. Co-payment (it is a specified amount/ percentage of the admissible claim amount to be paid by policyholder/ insured) A 20% Co-Payment on admissible claim amount shall be applicable for each claim if the Insured Person is Aged 61 years or more at the Policy Inception Date Section 5.2",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "no_limit",
+    "amount": null,
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "a09bd008eb2a9c92",
+     "page": 5,
+     "clause_id": "room_rent",
+     "quote": "Private AC Room: A. To Modify the room rent eligibility to any room category without any restriction or B. To modify the room rent e",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private AC Room",
+   "evidence": [
+    {
+     "doc_id": "a09bd008eb2a9c92",
+     "page": 5,
+     "clause_id": "room_category",
+     "quote": "ver, the Insured Person shall have an option to below room category instead of Single Private AC Room: A. To Modify the room rent eligibility to any room category without any rest",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "omiciliary Hospitalisatio n Inpatient AYUSH Treatment: Medical expenses up to SI for in-patient AYUSH Treatment. 2.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "10000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 5,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance Cover Up to INR 10,000 per hospitalization. Optional Cover 3",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period (Code- Excl03) to XXXXX Days. Optional Cover 28 Reduction of Specific disease Waiting period: This optional benefit allows the Insured / Insured Person to opt for reduced Specific Diseases Waiting Period to the period to 1 Year Optional Cover 29 Reduction of Pre-existing disease waiting period (Other than those listed under Insta Cover): This optional benefit a",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and respite Care (Code- Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change of Gender treatment (Code - Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code - Excl08)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code - Excl09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code - Excl10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code - Excl11) 8. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Code - Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code - Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code - Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code - Excl17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity expenses (Code Excl18) Note: This exclusion does not apply to Maternity Benefits (Optional Cover 6)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01): A waiting period of 3 Years for coverage of declared and accepted Pre-existing diseases is applicable • For IVF Cover: a waiting period of 3 years from Policy Inception Date shall be applicable. • For Psychiatric treatment: 36 months from Policy Inception Date. • Bariatric Surgery Cover - A waiting period of 3 years from the Policy Inception Date",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period (Code- Excl03) to XXXXX Days. Optional Cover 28 Reduction of Specific disease Waiting period: This optional benefit allows the Insured / Insured Person to opt for reduced Specific Diseases Waiting Period to the period to 1 Year Optional Cover 29 Reduction of Pre-existing disease waiting period (Other than those listed under Insta Cover): This optional benefit a",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and respite Care (Code- Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl07",
+    "quote": "Change of Gender treatment (Code - Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code - Excl08)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code - Excl09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code - Excl10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 6,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code - Excl11) 8. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereo",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 7,
+    "clause_id": "Excl13",
+    "quote": "to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 7,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Code - Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 7,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code - Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 7,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code - Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 7,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code - Excl17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 7,
+    "clause_id": "Excl18",
+    "quote": "Maternity expenses (Code Excl18) Note: This exclusion does not apply to Maternity Benefits (Optional Cover 6)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a09bd008eb2a9c92",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01): A waiting period of 3 Years for coverage of declared and accepted Pre-existing diseases is applicable • For IVF Cover: a waiting period of 3 years from Policy Inception Date shall be applicable. • For Psychiatric treatment: 36 months from Policy Inception Date. • Bariatric Surgery Cover - A waiting period of 3 years from the Policy Inception Date",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

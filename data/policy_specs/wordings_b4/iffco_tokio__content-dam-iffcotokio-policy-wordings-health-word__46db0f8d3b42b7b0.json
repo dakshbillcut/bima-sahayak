@@ -1,0 +1,534 @@
+{
+ "insurer": "iffco_tokio",
+ "product_name": "Iffcotokio Health Arogya Sanjeevani Mi Itgi",
+ "uin": null,
+ "doc_id": "46db0f8d3b42b7b0",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 8,
+    "clause_id": "cumulative_bonus",
+    "quote": "- II, List-III and List-IV of Annexure-A respectively. 5 Cumulative Bonus (CB) Cumulative Bonus will be increased by 5% in respect of each claim free policy year (where no claims",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'ssion may be condoned on merit where delay is proved to be for reasons beyond the control of the Insured Person 9.3 Co-p'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "46db0f8d3b42b7b0",
+     "page": 7,
+     "clause_id": "proportionate_deduction",
+     "quote": "oresaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of cost of medicines, shall be affected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges. 4.2. AYUSH Treatment The Company ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "icu"
+   ],
+   "evidence": [
+    {
+     "doc_id": "46db0f8d3b42b7b0",
+     "page": 7,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "shall not apply in respect of Day Care Treatment 2. In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of cost of medicines, shall be affected in the same proportion as the admi",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "pct_sum_insured",
+     "amount": null,
+     "percent": "25",
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 19,
+    "clause_id": "cataract",
+    "quote": "ct to maximum of Rs.10,000/-, per day Cataract Treatment Up to 25% of Sum insured or Rs.40,000/-, whichever is lower, per",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 5,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "licy issued by the insurer or its reinstatement. 3.38. Pre-hospitalisation Medical Expenses means medical expenses incurred during the period of 30days preceding the hospitalisation of the Insured Person, provi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 5,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "talisation is admissible by the Insurance Company. 3.39. Post-hospitalisation Medical Expenses means medical expenses incurred during the period of 60days immediately after the insured person is discharged from th",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 7,
+    "clause_id": "ayush",
+    "quote": "of Room Rent/ICU/ICCU charges. 4.2. AYUSH Treatment The Company shall indemnify medical expenses incurred for inpatien",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 6,
+    "clause_id": "ambulance",
+    "quote": "road Ambulance subject to a maximum of Rs.2000/- per hospitalisation.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 8,
+    "clause_id": "Excl01",
+    "quote": "pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 9,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01) It means any condition, ailment, injury or disease: a) that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer; or b) for which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the polic",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period (Code- Excl03) Policy Wording – Arogya Sanjeevani Policy (Micro Insurance) IFFCO-Tokio GIC Ltd UIN: IFFPMIP23040V012223 IFFCO-Tokio General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 10 Page 9 of 43 i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be exclude",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specific Waiting Period: (Code- Excl02) a) Expenses related to the treatment of the following listed conditions, surgeries/treatments shall be excluded until the expiry of 24/36 months of continuous coverage, as may be the case after the date of inception of the first policy with the insurer. This exclusion shall not be applicable for claims arising due to an accident. b) In case of enhancemen",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care (Code- Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: Policy Wording – Arogya Sanjeevani Policy (Micro Insurance), IFFCO-Tokio General Insurance Company Limited UIN: IFFCO-Tokio General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 10 Pag",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control (Code- Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions; 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: (Code- Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: (Code- Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practit",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code- Excl09) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: (Code- Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: (Code-Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not th",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code- Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error:(Code- Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 diopters.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments:(Code- Excl16) Policy Wording – Arogya Sanjeevani Policy (Micro Insurance), IFFCO-Tokio General Insurance Company Limited UIN: IFFCO-Tokio General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 10 Page 11 of 43 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: (Code- Excl17) Expenses related to sterility and infertility. This includes: (i) Any type of sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity Expenses (Code - Excl 18): i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 7.16 War (whether declared or not) and war like occ",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 8,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01) It means any condition, ailment, injury or disease: a) that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer; or b) for which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the polic",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 8,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period (Code- Excl03) Policy Wording – Arogya Sanjeevani Policy (Micro Insurance) IFFCO-Tokio GIC Ltd UIN: IFFPMIP23040V012223 IFFCO-Tokio General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 10 Page 9 of 43 i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be exclude",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 9,
+    "clause_id": "Excl02",
+    "quote": "Specific Waiting Period: (Code- Excl02) a) Expenses related to the treatment of the following listed conditions, surgeries/treatments shall be excluded until the expiry of 24/36 months of continuous coverage, as may be the case after the date of inception of the first policy with the insurer. This exclusion shall not be applicable for claims arising due to an accident. b) In case of enhancemen",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 9,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 9,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care (Code- Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: Policy Wording – Arogya Sanjeevani Policy (Micro Insurance), IFFCO-Tokio General Insurance Company Limited UIN: IFFCO-Tokio General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 10 Pag",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control (Code- Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions; 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: (Code- Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: (Code- Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practit",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code- Excl09) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: (Code- Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: (Code-Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not th",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl13",
+    "quote": "as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code- Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error:(Code- Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 diopters.",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 10,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments:(Code- Excl16) Policy Wording – Arogya Sanjeevani Policy (Micro Insurance), IFFCO-Tokio General Insurance Company Limited UIN: IFFCO-Tokio General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 10 Page 11 of 43 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 11,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: (Code- Excl17) Expenses related to sterility and infertility. This includes: (i) Any type of sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization",
+    "bbox": null
+   },
+   {
+    "doc_id": "46db0f8d3b42b7b0",
+    "page": 11,
+    "clause_id": "Excl18",
+    "quote": "Maternity Expenses (Code - Excl 18): i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 7.16 War (whether declared or not) and war like occ",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

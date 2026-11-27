@@ -1,0 +1,446 @@
+{
+ "insurer": "go_digit",
+ "product_name": "Godigit Directportal Downloads Health Digit Health Insurance",
+ "uin": "GODHLIP25039V022425",
+ "doc_id": "b8b4224260d9f7c7",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "maternity",
+    "months": 9,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 1,
+    "clause_id": "Excl18",
+    "quote": "MATERNITY BENEFIT WALLET & NEWBORN COVER (Indemnity Cover): A. Maternity Benefit Wallet: Your policy offers a maternity benefit with a reduced waiting period of 9 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases - Code- Excl01",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code- Excl10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period- Code- Excl02",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code- Excl11",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period/ Initial Waiting Period- Code- Excl03 12. Substance Abuse – Code-",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation- Code- Excl04 13. Domestic Treatment- Code-",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care- Code- Excl05 14. Non-prescribed Medicine – Code-",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control: Code- Excl06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: Code- Excl15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code- Excl07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: Code- Excl16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code- Excl08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code- Excl17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code- Excl09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: Code Excl18",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases - Code- Excl01",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code- Excl10",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period- Code- Excl02",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code- Excl11",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period/ Initial Waiting Period- Code- Excl03 12. Substance Abuse – Code-",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl12",
+    "quote": "Excl12",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation- Code- Excl04 13. Domestic Treatment- Code-",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "Excl13",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care- Code- Excl05 14. Non-prescribed Medicine – Code-",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control: Code- Excl06",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: Code- Excl15",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code- Excl07",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: Code- Excl16",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code- Excl08",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code- Excl17",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code- Excl09",
+    "bbox": null
+   },
+   {
+    "doc_id": "b8b4224260d9f7c7",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity: Code Excl18",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

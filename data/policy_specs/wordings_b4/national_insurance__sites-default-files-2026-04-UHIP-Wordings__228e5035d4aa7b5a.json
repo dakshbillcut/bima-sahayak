@@ -1,0 +1,354 @@
+{
+ "insurer": "national_insurance",
+ "product_name": "Kolkata - 700156 Page 1 of 13 Universal Health Insurance",
+ "uin": "NICHLIP21593V042021",
+ "doc_id": "228e5035d4aa7b5a",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "0.5",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "228e5035d4aa7b5a",
+     "page": 4,
+     "clause_id": "room_rent",
+     "quote": "ration charges for IV fluids/blood transfusion/injection) Room Rent shall be payable up to 0.5% of Sum Insured per day ICU Charges shall be payable up to 1% of Sum Insu",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "228e5035d4aa7b5a",
+     "page": 4,
+     "clause_id": "icu",
+     "quote": "m Rent shall be payable up to 0.5% of Sum Insured per day ICU Charges shall be payable up to 1% of Sum Insured per day B Medical Practitioner’s Fees Fees for Medical",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 1,
+    "clause_id": "day_care",
+    "quote": "e (hereinafter called Hospital) or for Day Care Treatment at any Day Care Center, following the Medical Advice of a duly qualified Medical Practitioner, the Company shall indemnify the Hospital or the Insured, Reasonabl",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "maternity",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 4,
+    "clause_id": "Excl18",
+    "quote": "Maternity Benefit The Company shall indemnify the Medical Expenses incurred for one normal or caesarean/ extra uterine delivery during the Policy Period after a Waiting Period of 12 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Excl 04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and Respite Care (Excl 05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled person",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender Treatments (Excl 07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Excl 08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Excl 11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Company and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations following an accident, expenses up to the stage of stabilization are payable but not the complete",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcohol Abuse (Excl 12) Treatment for,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl 13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl 14) Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioners part of hospitalization claim or day care procedure. National Insurance Co. Ltd. Premises No. 18-0374, Plot no. CBD-81, New Town, Kolkata - 700156 Page 6 of 13 Universal Health Insurance P",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Excl 17) Expenses related to sterility and infertility. This includes: i. Any type of sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization 4.10. Hormone Replacement Therapy Expenses for hormone replacement",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Excl 04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and Respite Care (Excl 05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled person",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender Treatments (Excl 07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Excl 08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Excl 11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Company and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations following an accident, expenses up to the stage of stabilization are payable but not the complete",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl12",
+    "quote": "Alcohol Abuse (Excl 12) Treatment for,",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl13",
+    "quote": "Excl 13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 5,
+    "clause_id": "Excl14",
+    "quote": "Excl 14) Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioners part of hospitalization claim or day care procedure. National Insurance Co. Ltd. Premises No. 18-0374, Plot no. CBD-81, New Town, Kolkata - 700156 Page 6 of 13 Universal Health Insurance P",
+    "bbox": null
+   },
+   {
+    "doc_id": "228e5035d4aa7b5a",
+    "page": 6,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Excl 17) Expenses related to sterility and infertility. This includes: i. Any type of sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization 4.10. Hormone Replacement Therapy Expenses for hormone replacement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

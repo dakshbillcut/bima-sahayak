@@ -1,0 +1,507 @@
+{
+ "insurer": "chola_ms",
+ "product_name": "Documents 20121 O Flexi Plus CHOHLGP24033V022324 Policywording",
+ "uin": "CHOHLGP24033V022324",
+ "doc_id": "761a74d5f4f378a9",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 9,
+    "clause_id": "cumulative_bonus",
+    "quote": "ncurred and the room rent specified in the policy. 3.2 – Cumulative Bonus (CB): Cumulative Bonus will be increased by 10% in respect of each claim free policy year (where no claims",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 32,
+    "clause_id": "restoration",
+    "quote": "at this policy will provide for a 100% restoration of Sum Insured during the policy year, provided that:",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "761a74d5f4f378a9",
+     "page": 9,
+     "clause_id": "proportionate_deduction",
+     "quote": "ring the stay as in-patient solely for the purpose of harvesting the organ, excluding pre and post hospitalisation expenses for such donor. 3.1.a Proportionate Deduction Clause: If the insured person is admitted in a hospital room where the room rent incurred is higher than the eligible room rent as",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables"
+   ],
+   "evidence": [
+    {
+     "doc_id": "761a74d5f4f378a9",
+     "page": 9,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "excluding pre and post hospitalisation expenses for such donor. 3.1.a Proportionate Deduction Clause: If the insured person is admitted in a hospital room where the room rent incurred is higher than the eligible room rent as specified in the policy, then the insured person shall bear the ratable pro",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   {
+    "kind": "maternity",
+    "months": 9,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases – Code – Excl01: a) Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 11,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 39,
+    "clause_id": "Excl18",
+    "quote": "Maternity cover: On Consideration of payment of additional premium, it is hereby understood and agreed that the Waiting Period of 09 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases – Code – Excl01: a) Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insurer. b) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. c) If th",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period – Code – Excl02: a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of first 12 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. b) In case of enhancement of sum insu",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period – Code – Excl03 a) Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b) This exclusion shall not, however, apply if the Insured Person has continuous coverage for more than twelve months. c) The within referred waiting perio",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation – Code – Excl04: a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care – code – Excl05: a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non- skille",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control: Code – Excl06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); CHOLAMANDALAM MS GENERAL INSURANCE C",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code – Excl07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code – Excl08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitio",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code – Excl09: Expenses related to any treatment, necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para- jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code – Excl 10: Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code – Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses upto the stage of stabilization are payable but not the co",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12: Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. 10. Code –",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13: Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. 11. Code –",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14 Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: Code – Excl15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments Code – Excl16: Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code – Excl17: Expenses related to Sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity Expenses: Code – Excl18: CHOLAMANDALAM MS GENERAL INSURANCE COMPANY LIMITED Registered Office: 2nd Floor, “DARE House”, 2, N.S.C. Bose Road, Chennai – 600 001. Toll free: 1800 208 9100, T: +91 (0) 44 4044 5400, F: +91 (0) 44 4044 5550 E: customercare@cholams.murugappa.com; website: www.cholainsurance.com IRDA Regn. No.123; PAN AABCC6633K CIN U66030TN2001PLC047977 FLEXI P",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases – Code – Excl01: a) Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insurer. b) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. c) If th",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 10,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period – Code – Excl02: a) Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of first 12 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. b) In case of enhancement of sum insu",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 11,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period – Code – Excl03 a) Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b) This exclusion shall not, however, apply if the Insured Person has continuous coverage for more than twelve months. c) The within referred waiting perio",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 11,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation – Code – Excl04: a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 11,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care – code – Excl05: a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non- skille",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 11,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control: Code – Excl06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); CHOLAMANDALAM MS GENERAL INSURANCE C",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code – Excl07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code – Excl08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitio",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code – Excl09: Expenses related to any treatment, necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para- jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code – Excl 10: Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code – Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses upto the stage of stabilization are payable but not the co",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl12",
+    "quote": "Excl12: Treatment for Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. 10. Code –",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl13",
+    "quote": "Excl13: Treatments received in health hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. 11. Code –",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl14",
+    "quote": "Excl14 Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: Code – Excl15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments Code – Excl16: Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code – Excl17: Expenses related to Sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization",
+    "bbox": null
+   },
+   {
+    "doc_id": "761a74d5f4f378a9",
+    "page": 12,
+    "clause_id": "Excl18",
+    "quote": "Maternity Expenses: Code – Excl18: CHOLAMANDALAM MS GENERAL INSURANCE COMPANY LIMITED Registered Office: 2nd Floor, “DARE House”, 2, N.S.C. Bose Road, Chennai – 600 001. Toll free: 1800 208 9100, T: +91 (0) 44 4044 5400, F: +91 (0) 44 4044 5550 E: customercare@cholams.murugappa.com; website: www.cholainsurance.com IRDA Regn. No.123; PAN AABCC6633K CIN U66030TN2001PLC047977 FLEXI P",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

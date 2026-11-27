@@ -1,0 +1,244 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "Saral Suraksha Bima Micro Insurance",
+ "uin": null,
+ "doc_id": "ecc613dbd0f1b52f",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 22,
+    "clause_id": "cumulative_bonus",
+    "quote": "pitalisation Expenses due to Accident iii. Education grant Cumulative bonus Sum insured (excluding CB) shall be increased by 5% in respect of each claim free policy year, provided the p",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 7,
+    "clause_id": "ayush",
+    "quote": "hospitalization due to accident, under AYUSH (as defined in IRDAI (Health Insurance) Regulations, 2016) systems of medicine shall be covered without any sub-limits. Accident: The C",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 7,
+    "clause_id": "ambulance",
+    "quote": "Ambulance subject to maximum of Rs.2000/­ road a per Tat",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04) a. Expenses related to any admission primarily for diagnostics and evaluation purposes. b. ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatmen",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14) iii. Expenses incurred for treatment of accidental injuries which does not warrant hospitalization. iv. Any expenses incurred on Domiciliary Hospitalization and OPD treatment. V. Treatment taken outside the geographical limits of India. vi. All expenses listed in Annexure-B (List I) of the Policy. General Terms and Clauses I. 1. Standard General Terms and Clauses Disclosure of",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 9,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04) a. Expenses related to any admission primarily for diagnostics and evaluation purposes. b. ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatmen",
+    "bbox": null
+   },
+   {
+    "doc_id": "ecc613dbd0f1b52f",
+    "page": 10,
+    "clause_id": "Excl14",
+    "quote": "Excl14) iii. Expenses incurred for treatment of accidental injuries which does not warrant hospitalization. iv. Any expenses incurred on Domiciliary Hospitalization and OPD treatment. V. Treatment taken outside the geographical limits of India. vi. All expenses listed in Annexure-B (List I) of the Policy. General Terms and Clauses I. 1. Standard General Terms and Clauses Disclosure of",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}
