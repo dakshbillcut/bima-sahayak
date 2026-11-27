@@ -35,6 +35,7 @@ function fixtureFor(question: string): string {
   if (/[ऀ-ॿ]/.test(question)) return "assistant_ask_hi";
   if (/mean|define|matlab/i.test(question)) return "assistant_ask_define";
   if (/space|travel/i.test(question)) return "assistant_ask_abstain";
+  if (/would i pay|will i pay|how much/i.test(question)) return "assistant_ask_scenario";
   return "assistant_ask";
 }
 
