@@ -4,11 +4,11 @@ Track A, 11 November 2026. Branch `slice/A4-claim-understander`.
 
 | | |
 |---|---|
-| Code | `src/bima/bills/` (`lines.py`, `reader.py`), `src/bima/claims/` (`settlement.py`, `audit.py`, `writer.py`), `src/bima/api/claim.py`; engine: `ClaimInput.room_days` |
+| Code | `src/bima/bills/` (`lines.py`, `reader.py`, `vision.py` since 27 Nov), `src/bima/claims/` (`settlement.py`, `audit.py`, `writer.py`), `src/bima/api/claim.py`; engine: `ClaimInput.room_days` |
 | Screen | `web/src/features/claim/` ("My claim") |
 | Routes | `/api/claim/bill`, `/settlement`, `/audit`, `/pack` |
-| Tests | `test_bill_lines.py` (49), `test_bill_reader.py` (10), `test_claim_audit.py` (34), `test_api_claim.py` (10), `test_claim_writer.py` (13), `test_eval_a4.py` (8), `test_demo_claim.py` (7), five contract tests, two in `test_engine_icu.py` |
-| Evaluation | `scripts/eval_a4_claims.py` → `results/a4_claims_eval.json`; the untuned first run is kept as `results/a4_claims_eval_v0_untuned.json` |
+| Tests | `test_bill_lines.py` (49), `test_bill_reader.py` (10), `test_claim_audit.py` (34), `test_api_claim.py` (10), `test_claim_writer.py` (13), `test_eval_a4.py` (8), `test_demo_claim.py` (7), five contract tests, two in `test_engine_icu.py`; since 27 Nov `test_bill_vision.py`, `test_classify_head_joined.py`, `test_bill_text_joined.py`, `test_non_payable_joined.py` |
+| Evaluation | `scripts/eval_a4_claims.py` → `results/a4_claims_eval.json`; the untuned first run is kept as `results/a4_claims_eval_v0_untuned.json`; images by the default reader (27 Nov) → `results/a4_claims_eval_vision.json` |
 
 Reproduce:
 
@@ -164,7 +164,7 @@ my text rendering glued the longest item names to their amounts, and the
 generator bills "Oxygen mask adult" as payable though "Oxygen mask" is on the
 IRDAI list (line 63 of `data/reference/irdai_non_payable_items.csv`). The
 product was right about the mask; the truth is corrected by name and the
-generator is Track B's to fix.
+generator is Track B's to fix. (Fixed 27 Nov in generator v2, which flags it; this evaluation pins v1, and the correction by name gives the same truth either way.)
 
 ### 5.3 After those fixes (text reading)
 
@@ -250,12 +250,94 @@ these images.
 Whether the user's confirmation step repairs these in practice was not
 measured; it needs people.
 
+### 5.5 The default image reader since 27 November: Gemini 2.5 Flash-Lite (B7)
+
+Branch `lead/claims`. Pre-registered in `reports/A4_reader_default_prereg.md`
+before the paid run.
+
+**What changed.**
+
+1. **A photo or scanned PDF goes to Gemini 2.5 Flash-Lite on the image**
+   (`src/bima/bills/vision.py`), B7's recommended reader, with B7's prompt
+   word for word (a test checks it against `scripts/run_b7_llm_readers.py`)
+   and B7's way of reading the reply (descriptions and amounts from the
+   model; heads from `classify_head`; reconciliation against the total the
+   model read off the page).
+2. **OCR + rules is the fallback**: in offline mode (`BIMA_MODE` is not
+   `online`), without an OpenRouter key, with `BIMA_BILL_READER=ocr`, when
+   the user ticks "keep on this computer" (`local_only`), or when the call
+   fails or its reply is unusable. The response says which reader was used
+   (`reading.reader`), why the default was not (`reading.fallback_reason`),
+   whether the image left the machine (`reading.sent_outside`) and what the
+   call cost (`reading.cost_usd`); the screen shows all four. Typed text, PDF
+   text layers and settlement letters never go to a model.
+3. **Spend.** Every call goes through the ledger: the product charges
+   `A4A5_claims`; evaluations set `BIMA_BILL_READER_TASK=B7_readers`.
+   **Runtime cost: about US$0.00029 a bill** (B7: $0.1718 for 600 readings;
+   here $0.0164 for 60, $0.00027 a bill), median 2.6 s, 95th percentile 3.7 s
+   (B7). Replies are cached on disk only when an evaluation asks
+   (`BIMA_BILL_VISION_CACHE`): the product writes nothing.
+4. **Three OCR word-join fixes** for the fallback, all written from B7's
+   failure examples: `classify_head` matches lines whose spaces OCR lost or
+   whose serial number it glued on; the claim audit's IRDAI non-payable
+   matcher does the same (`match(..., joined=True)`); and the line reader
+   recognises glued totals and settlement labels ("GROSSTOTAL" was read as a
+   charge in 544 of B7's 600 OCR readings, doubling the bill). None changes
+   the text-path results of 5.3 or A2's 30 users: both re-run identical,
+   row for row, with and without these changes.
+
+**The same 60 images (C061 to C080), the confirmation step not simulated:**
+
+| Payout exact (n = 20 each) | Clean | Scan | Poor |
+|---|---|---|---|
+| OCR + rules, 11 Nov (section 5.4) | 5 [0.11, 0.47] | 3 [0.05, 0.36] | 4 [0.08, 0.42] |
+| OCR + rules with the word-join fixes (free; first look at images the fixes were not written from) | 16 [0.58, 0.92] | 16 [0.58, 0.92] | 11 [0.34, 0.74] |
+| **Flash-Lite on the image (the new default)** | **16 [0.58, 0.92]** | **16 [0.58, 0.92]** | **14 [0.48, 0.85]** |
+
+Flash-Lite, other measures (clean / scan / poor): lines found 0.89 / 1.00 /
+0.92; head right 0.997 / 0.995 / 0.995; reconciled 20 / 20 / 19; spurious lines
+53 / 2 / 37; wrongful deductions found 17/17, 17/17, 16/17, of those flagged
+truly wrongful 17/18, 17/18, 16/18; amount owed exact 16 / 16 / 14 of 20. No
+reading fell back to OCR. Result: `results/a4_claims_eval_vision.json`
+(`BIMA_MODE=online python scripts/eval_a4_claims.py --images --reader vision`).
+
+**Read with care.**
+
+1. **The same four bills fail on clean and scan for both readers**
+   (C065, C066, C072, C078), with every line found and nothing spurious,
+   by ₹455 to ₹1,260. So on these images the readers are not what is left:
+   the likely cause is the renderer cutting long item names (B7's OCR rows
+   show "Service charges where nursing charge als"), which then escape the
+   non-payable matcher. Not investigated: these are test cases. All four
+   reconcile, so only the user's line check would catch them; 13 of
+   Flash-Lite's 14 misses reconciled. On poor images Flash-Lite is ahead
+   (14 against 11); its extra misses there (C067, C077) are lines lost or
+   split (6 and 16 spurious lines).
+2. **OCR + rules now matches the default on clean and scan** (results
+   `results/a4_claims_eval_ocr_wordjoin.json`, RapidOCR 1.4.4 on CPU, about
+   2.5 minutes an image on the shared machine). Other OCR measures:
+   wrongful deductions found 17/17, 13/17, 16/17; reconciled 20 / 20 / 13.
+   The default stays Flash-Lite: the laptop demo has no OCR engine, the
+   call takes about 2.6 s, and it is ahead on poor images and on finding
+   wrongful deductions on scans.
+3. **The image leaves the machine** (OpenRouter, then Google). All bills
+   here are synthetic. A real user's bill needs their consent and the
+   provider's data terms; the screen says so and offers the local reader.
+4. On B7's own 600 images (stored readings re-scored with today's code,
+   `results/b7_rescore_after_wordjoin_all.json`), Flash-Lite is unchanged at
+   163 / 162 / 146 of 200, and OCR + rules rises from 71 / 52 / 81 to
+   157 / 157 / 130. That re-score is post hoc: the fixes were written from
+   those failures. On it, the OCR-then-LLM arms (476 and 472 of 600) now tie
+   with Flash-Lite on the image (471); the image reader stays the default
+   because it needs no OCR engine (the laptop demo has none), is faster, and
+   has the best wrongful-deduction precision (0.86 against 0.81–0.82).
+
 ## 6. Not done
 
 | | |
 |---|---|
 | All 200 cases as images | 60 images only: OCR took about 37 s an image here |
-| Track B's B7 reader benchmark | Not ready. RapidOCR (R7's engine) is used meanwhile; `NEEDS-B` |
+| Track B's B7 reader benchmark | Done (16 Nov); its recommended reader is the default since 27 Nov (5.5) |
 | Settlement letters as images | Letters were evaluated as text only |
 | Real bills and real letters | None exist in the project |
 | The appeal writer taking the disputed items (plan step 6, last sentence) | A4 produces `disputed_items` and `offer_appeal`. Wiring them into the fact sheet is in A5, which a second Track A session is doing |
