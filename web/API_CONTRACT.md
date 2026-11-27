@@ -326,6 +326,26 @@ V1. `summary` is computed on the 110 standalone hospitalisation products (`popul
 
 ---
 
+## `POST /api/portfolio/check`
+
+A6 My policies. The household and its policies as the user confirmed them: `{today?, household: {members[] (age, name?, sex?, relation?, annual_income?, dependant?), price_level?, room_rate?, plans_child?, life_multiple?}, health[] ({id?, policy: {doc_id} | {spec} | {typed: {sum_insured, ...}}, schedule_text?, personal?, covers[], floater?, kind?, premium?, premium_frequency?}), life[] ({id?, schedule_text?, life_assured?, sum_assured?, premium?, premium_frequency?, start?, end?, next_due?, plan_type?, ...})}`. What the user typed wins over the schedule.
+
+Returns `policies[]` (in the order added; never ranked), `renewals[]` (by date, with `days_left`, `within_window` (30 days, a display choice), `grace_days` and the grace-period rule quoted), `premiums` (as stated, `per_year_known` only where the frequency is known), `overlaps[]` (two indemnity policies on one member, with the para 18(a) rule quoted), `gaps[]` (`no_health_cover`, `claim_not_paid`, `waiting_period`, `no_life_cover`, `dependants_without_life_cover`), `underinsurance` (`claims[]` per member and basket claim: `bill`, each policy's `pays` alone with its engine `steps` and `grounds`, and `pays_low`/`pays_high`, `you_pay_low`/`you_pay_high`, equal when one policy covers; `members[]` with the NSS-weighted expected shortfall a year; `floaters[]` drawn down in one year; `waiting_periods[]` and `waiting_claims[]` still running; `totals`), `sensitivity[]` (at 1x, 2x, 3x when no price level is given), `life_cover` (sum assured in years of income; `target` and `shortfall` only against the user's own `life_multiple`, with `multiple_note`), `assumptions[]`, `method`, `synthetic_note` and `notice` (the not-a-licensed-adviser notice: keep it on screen). Money is numeric.
+
+---
+
+## `POST /api/portfolio/example`
+
+A6. The synthetic demo household: `request` (ready for `/api/portfolio/check`), `documents` (the two synthetic schedules as text) and `synthetic_note`. Invented people and schedules.
+
+---
+
+## `POST /api/portfolio/read`
+
+A6 My policies. Read one uploaded document in memory (the replacement for an account-aggregator or ABHA pull; nothing is fetched from any account and nothing is stored): `{text}` or `{pdf_base64}`, `kind` `health`, `life` or `auto` (default; `400` when it cannot tell). Returns `fields[]` (`field`, `value`, `page`, `quote`, `conflict`), `conflicts{}` (a field read with two values is not used until the user picks), `notes[]`, `stored: false`, `privacy`. Health adds `library_matches[]` (parsed policies whose UIN is on the page); life adds `plan_type` (`value`, `from`: the UIN letter or the plan name, `listed`: IRDAI's list).
+
+---
+
 ## `POST /api/porting`
 
 ---
