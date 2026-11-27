@@ -45,7 +45,35 @@ TWO_DP = Decimal("0.01")
 
 #: Non-payable items are disallowed on the regulator's authority rather than
 #: on any clause of the policy, so the audit trail cites the circular.
-NON_PAYABLE_AUTHORITY = "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I"
+#:
+#: Which circular (owner decision L8(d), checked 27 Nov 2026 against the
+#: owner's downloads of 15 Nov 2026, ``data/manual/irdai/regulations/``):
+#: the list is Annexure I (Lists I to IV, pp. 26-30 of 155) of Section 1 of
+#: the Master Circular on Standardization of Health Insurance Products,
+#: IRDAI/HLT/REG/CIR/193/07/2020 (22 July 2020). The 2024 Master Circular on
+#: Health Insurance Business, IRDAI/HLT/CIR/PRO/84/5/2024 (29 May 2024), lists
+#: that circular as superseded (Annexure-6, item 1, p. 43 of the annexure
+#: volume) and carries no list of its own: its six annexures are the CIS
+#: format, the product-filing forms, the withdrawal form and the list of
+#: superseded circulars. No later document on disk carries the list, so the
+#: 2020 citation stays, marked as such. Details: ``NON_PAYABLE_SOURCE`` and
+#: ``docs/REGULATORY_FINDINGS.md``.
+NON_PAYABLE_AUTHORITY = ("IRDAI/HLT/REG/CIR/193/07/2020 Annexure I "
+                         "(2020; superseded 2024, no list in the 2024 circular)")
+
+NON_PAYABLE_SOURCE = {
+    "document": "Master Circular on Standardization of Health Insurance Products",
+    "reference": "IRDAI/HLT/REG/CIR/193/07/2020",
+    "dated": "2020-07-22",
+    "where": "Section 1, Annexure I, Lists I-IV, pages 26-30 of 155",
+    "status": ("Listed as superseded in Annexure-6 (item 1) of the Master Circular "
+               "on Health Insurance Business, IRDAI/HLT/CIR/PRO/84/5/2024 "
+               "(29 May 2024), which carries no list of non-payable items"),
+    "retrieved": "2026-11-15",
+    "url": ("https://irdai.gov.in/documents/37343/366029/Master+Circular+on+"
+            "Standardization+of+Health+Insurance+Products.pdf/"
+            "40548736-71a8-1b76-e28d-0df899407e1e"),
+}
 
 
 def r2(value: Decimal) -> Decimal:

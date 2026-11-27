@@ -47,7 +47,8 @@ from ..schemas.policy_spec import LimitBasis, PolicySpec
 TWO_DP = Decimal("0.01")
 
 #: The list item, cited where the policy states no ambulance benefit.
-LIST_I_ITEM = "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I List I item 67"
+LIST_I_ITEM = ("IRDAI/HLT/REG/CIR/193/07/2020 Annexure I List I item 67 "
+               "(2020; superseded 2024, no list in the 2024 circular)")
 
 
 def _r2(x: Decimal) -> Decimal:
