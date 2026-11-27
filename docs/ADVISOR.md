@@ -108,3 +108,59 @@ insurers' own pages."
 under each criterion is computed by an independent script that reimplements
 sections 1-4 from this document, using the engine but none of the advisor's
 code. Report exact match on the ordered list. Every mismatch is explained.
+
+## 7. Clarifications (27 Nov 2026, before any fit report was computed)
+
+Questions sections 1-6 leave open, settled here so that the step-5
+independent script and the advisor read the same rules. Each says why.
+
+1. **Which CGHS list.** `cghs__New_CGHS_rate_list_2020.csv` is the CGHS 2020
+   list for **Delhi/NCR** (every page header says so). The NABH rate is the
+   larger figure printed on the row: the parsed CSV puts the non-NABH figure
+   of a few rows into the procedure name (serial 156, phaco: "... IOL 10781",
+   rate 12398), so "the higher of CGHS's two columns" is read as the larger of
+   all figures on the row. **No city-tier adjustment**: no file on disk states
+   a CGHS city-tier rule, and V0's tier multipliers are labelled an unsourced
+   assumption. The user's price level replaces it. PM-JAY rates are on disk
+   but not used (section 2 chose CGHS).
+2. **Price level skipped.** The report is computed at 1×, 2× and 3×; the
+   order shown first, and every rupee in it, is at **1×** (the schedule as
+   printed, the least assumed). The other two are shown as orders, with the
+   positions that change.
+3. **Sum insured** is the user's. There is no default; without it no report
+   is computed and the user is asked for it.
+4. **Age at a claim** is the member's age today plus the whole years from the
+   policy start to the claim date (it decides age-based co-pays). Who gets
+   which claim (section 2's table) uses the age today.
+5. **Each basket claim is adjudicated on its own**, with the whole sum insured
+   available, no bonus accrued and no other claim that year.
+6. **The fifth year** is the policy start plus 48 months. The start is the
+   date the profile gives, or the day the report is computed.
+7. **A planned delivery.** With a planned date, both delivery claims are
+   priced at that date (so a maternity waiting period can bite); without one,
+   in the fifth year. The expected cost a year counts **one** delivery: the
+   mean of the normal and the caesarean claim's out-of-pocket.
+8. **Expected cost a year:** for each member, NSS A10 admissions a year (sex
+   "all" when not given; urban unless the user says rural) × the mean
+   out-of-pocket over that member's non-maternity claims; summed over
+   members, plus the one delivery.
+9. **Eligibility has three states per condition: met, not met, not stated.**
+   "Not stated" means the parsed policy does not state the fact either way;
+   it never counts as met or as not met. Entry age and the sum-insured
+   options are checked where the parsed policy states them (they are being
+   added to the parse; until they are, they read "not stated"). Policies with
+   no "not met" condition are listed and ordered. A policy is labelled
+   **eligible** only when every condition asked about is met; otherwise it is
+   **listed, unconfirmed**, with each "not stated" condition beside it
+   ("not stated in the policy as we parsed it: confirm on the insurer's
+   page"). OPD cover and network hospitals are never checked and say so.
+   Policies with a "not met" condition are listed apart, with the reason.
+10. **Premiums on disk (27 Nov).** `data/premiums` holds 208 printed tables for
+    11 HDFC ERGO products; none of them is among the 110 candidates (UINs
+    compared, version digits ignored). So a premium is "not available" unless
+    the user types their own quote.
+11. **Terms to watch:** the three A3 market flags with the highest
+    `worse_than_pct`; ties by term name.
+12. **The trade-off** is against the next policy in the order: the difference
+    in basket out-of-pocket, in premium (when both are known), and the basket
+    claim with the largest absolute difference (ties: basket order).
