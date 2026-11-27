@@ -27,9 +27,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from bima.models.term_prelabel import FLAGS  # noqa: E402
+from bima.parsing.clauses import doc_sources, source_of  # noqa: E402
 
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
 TEXTS = DATA / "data" / "processed" / "clauses" / "distinct_texts.jsonl"
+CLAUSES = DATA / "data" / "processed" / "clauses" / "health_clauses.jsonl"
 RUNS = ROOT / "runs" / "b6" / "full"
 OUT = ROOT / "tools" / "term_review"
 SEED, PER_STRATUM = 20261115, 100
@@ -41,6 +43,7 @@ def load(path: Path) -> dict[str, dict]:
 
 def main() -> None:
     texts = load(TEXTS)
+    sources = doc_sources(map(json.loads, CLAUSES.open(encoding="utf-8")))
     c, g = load(RUNS / "claude.jsonl"), load(RUNS / "gemini.jsonl")
     strata: dict[str, list] = defaultdict(list)
     for tid, t in texts.items():
@@ -58,6 +61,8 @@ def main() -> None:
         pool = sorted(strata[key], key=lambda t: t["text_id"])
         by_ins: dict[str, list] = defaultdict(list)
         for t in pool:
+            # The stratum key is the alphabetically first insurer printing the text: frozen,
+            # because the committed sample was drawn with it. It is not the clause's insurer.
             by_ins[t["insurers"][0]].append(t)
         quota = {i: round(PER_STRATUM * len(v) / len(pool)) for i, v in by_ins.items()}
         while sum(quota.values()) != PER_STRATUM:          # fix rounding
@@ -68,21 +73,22 @@ def main() -> None:
             picked += rng.sample(by_ins[i], min(quota[i], len(by_ins[i])))
         rng.shuffle(picked)
         for n, t in enumerate(picked):
+            src = source_of(t, sources)    # insurer and doc type of clause_ids[0]'s own document
             sample.append({"text_id": t["text_id"], "stratum": key,
                            "split": "dev" if n % 3 == 0 else "test",
-                           "insurer": t["insurers"][0], "doc_type": t["doc_types"][0],
-                           "clause_id": t["clause_ids"][0], "text": t["text"]})
+                           "insurer": src["insurer"], "doc_type": src["doc_type"],
+                           "clause_id": src["clause_id"], "text": t["text"]})
     rng.shuffle(sample)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "gold_sample.json").write_text(json.dumps(
+    (OUT / "gold_sample.json").write_bytes(json.dumps(
         {"seed": SEED, "strata": {k: len(v) for k, v in strata.items()},
          "items": [{k: v for k, v in s.items() if k != "text"} for s in sample]},
-        indent=1), encoding="utf-8")
+        indent=1).encode("utf-8"))
     items = [{"id": s["text_id"], "src": f"{s['insurer']} · {s['doc_type']} · {s['clause_id']}",
               "text": s["text"]} for s in sample]
     page = PAGE.replace("__ITEMS__", json.dumps(items, ensure_ascii=False)) \
                .replace("__FLAGS__", json.dumps(FLAGS))
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    (OUT / "index.html").write_bytes(page.encode("utf-8"))
     print(f"{len(sample)} clauses; pools: { {k: len(v) for k, v in strata.items()} }")
 
 
