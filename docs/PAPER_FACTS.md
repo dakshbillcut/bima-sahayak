@@ -13,7 +13,8 @@ November facts are in sections 20 to 22 (Track B and the lead's streams) and
 replaced are marked superseded in place, with the reason. The numbers
 themselves live in `reports/HEADLINE_NUMBERS.md` (row ids cited). Voice adaptation
 was merged on 28 Nov (HEADLINE N-V-1 to N-V-6, `reports/A1_voice_adapt.md`); the A1
-step-5 evaluations are not merged and stay a placeholder `[PENDING lead/a1-evals]`.
+step-5 evaluations were merged on 28 Nov (HEADLINE N-A1-1 to N-A1-15, `reports/A1_advisor.md`
+§3).
 
 Three findings from this compilation change what the paper can claim. They
 are listed first, with full detail in the items below.
@@ -437,9 +438,9 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
 - **14 Oct GPU, research:** R3 on Qwen2.5-3B about 0.65 h (13:28–14:07 IST;
   a first run of 0.7 h was killed at 01:43 and discarded); R2's 24 runs are
   added when they finish. R7 used the CPU only (476 s).
-- *Superseded for the total by section 20 "Spend, reconciled" (HEADLINE S4):
-  **$298.39** all time at the 27 Nov 18:30 UTC snapshot, which includes this
-  $18.00; the ledger grows while runs continue.* **API spend: $18.00** recorded through 25 September (the last OpenRouter
+- *Superseded for the total by section 20 "Spend, reconciled" (HEADLINE S5):
+  **$315.27** all time after the last paid runs (ledger's last event 27 Nov
+  20:28 UTC; $298.39 at the 18:30 UTC snapshot, S4), which includes this $18.00.* **API spend: $18.00** recorded through 25 September (the last OpenRouter
   ledger reading, $17.79, plus $0.21 for the one run after it). Of this,
   $7.34 is attributable to result files and $13.32 including the A1 console
   log and B4's draft cost; ~$4.68 is smoke tests, discarded runs and probe
@@ -618,7 +619,7 @@ claims).
 | A3 health ContractNLI (November) | "helps", +0.059 on the Phase 2 clean set | −0.011 [−0.029, +0.007], p_BH 0.24 on v3 (N-A3-3) | v3 split |
 | Metamorphic relations | "nine relations", then "thirteen, each kills a planted mutant" | 13 relations, 10 with a mutant test (G6b) | A0 added four; corrected `0972a97` |
 | B6 classifier quality | macro-F1 0.821 on silver-dev (N-B6-4) | owner macro 0.359, micro 0.292 on two people's labels (N-B6-8) | silver-dev is two models' agreement |
-| A1 voice | Sarvam 24/30 clips right (N-A1V-1) | 28/30 after the number-word fix (N-A1V-2) | explainer normalises number words |
+| A1 voice | Sarvam 24/30 clips right (N-A1V-1) | 28/30 after the number-word fix (N-A1-15, official re-score; N-A1V-2 the scratch measurement) | explainer normalises number words |
 
 ### 17. Built features
 
@@ -770,7 +771,8 @@ FP 0, FN 6.
 | Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
 | Premium tables | none in 3,392 held PDFs (before the crawls; see 20b for the tables read from crawled prospectuses) | — | `scripts/survey_premium_tables.py` |
 | Spend | **Superseded 28 Nov by the next row** (it was the ledger at 22:46 UTC on 15 Nov and left out the $18.00 spent before the ledger). all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |
-| Spend, reconciled (28 Nov; ledger snapshot 27 Nov 18:30 UTC) | **all spend recorded, all time: $298.39** = $18.00 before the shared ledger (OpenRouter, to 25 Sep) + $250.39 billed calls in the shared ledger + $30.00 estimated for Track A's 22 Oct ladder, which ran outside it (from tokens, not billed); open reservations $0.00. The earlier totals are the same ledger at two moments on 15 Nov: $226.66 at 21:26 UTC (when the $30 estimate was recorded), $243.92 at 22:46 UTC (+$15.18 A5 letters on `A4A5_claims`, which the 16 Nov table showed as $0.00 because it predates them, +$1.28 B3, +$0.80 B8). Since then +$36.48 (B2 frontier arms $27.27, voice-adaptation TTS $4.77, B7 $2.92, A4A5 $0.98, A1 $0.26, B6 $0.26). By provider: Anthropic direct $227.80, OpenRouter $17.80 (+ $18.00 before the ledger), Sarvam $4.79. Caps $389.81 (lead prompt added $60 on 27 Nov). The A1 voice spend ($0.0197, 25 Nov) kept in the main clone's own ledger is now in the shared ledger (moved by lead/product), counted once. One provider-side figure: OpenRouter's counter $30.06 on 14 Oct against $30.15 recorded; no Anthropic console reading | ledger events | `reports/SPEND_RECONCILIATION.md`; `docs/paper/figures_data/spend_by_task.csv`; `python scripts/spend_reconciliation.py` |
+| Spend, reconciled, final (28 Nov; HEADLINE S5) | **all spend recorded, all time: $315.27** after the A1 step-5 runs (ledger's last event 27 Nov 20:28 UTC): $18.00 + $267.27 billed + $30.00 estimate; `A1_advisor` +$16.87 since the snapshot below; Anthropic direct $244.67. *Superseded snapshot (S4):* | — | `reports/SPEND_RECONCILIATION.md` |
+| Spend, reconciled (28 Nov; ledger snapshot 27 Nov 18:30 UTC; superseded by the row above) | **all spend recorded, all time: $298.39** = $18.00 before the shared ledger (OpenRouter, to 25 Sep) + $250.39 billed calls in the shared ledger + $30.00 estimated for Track A's 22 Oct ladder, which ran outside it (from tokens, not billed); open reservations $0.00. The earlier totals are the same ledger at two moments on 15 Nov: $226.66 at 21:26 UTC (when the $30 estimate was recorded), $243.92 at 22:46 UTC (+$15.18 A5 letters on `A4A5_claims`, which the 16 Nov table showed as $0.00 because it predates them, +$1.28 B3, +$0.80 B8). Since then +$36.48 (B2 frontier arms $27.27, voice-adaptation TTS $4.77, B7 $2.92, A4A5 $0.98, A1 $0.26, B6 $0.26). By provider: Anthropic direct $227.80, OpenRouter $17.80 (+ $18.00 before the ledger), Sarvam $4.79. Caps $389.81 (lead prompt added $60 on 27 Nov). The A1 voice spend ($0.0197, 25 Nov) kept in the main clone's own ledger is now in the shared ledger (moved by lead/product), counted once. One provider-side figure: OpenRouter's counter $30.06 on 14 Oct against $30.15 recorded; no Anthropic console reading | ledger events | `reports/SPEND_RECONCILIATION.md`; `docs/paper/figures_data/spend_by_task.csv`; `python scripts/spend_reconciliation.py` |
 
 ### 20b. Added on 27 November 2026 (lead stream B4/L7/B5)
 
@@ -798,8 +800,8 @@ section "Track A product evaluations, November" (and A6's own section).
 | A2 My policy | 30 / 30 synthetic users exact, 157 / 157 schedule fields, 30 / 30 estimates reconciled (second calculator); hand check C2 30 / 30 within Rs 1; re-run after Excl02 unchanged (repudiated rooms 6 → 15) | 30 users | N-A2-1, N-C2-1, E6 |
 | A4 My claim | first untuned run pays exact 26 / 140; after dev-set fixes and the Excl02 re-run 140 / 140, wrongful found 116 / 117, F1 0.996 [0.986, 1.000]; image path: OCR + rules 5 / 3 / 4 of 20 (11 Nov), Flash-Lite on the image 16 / 16 / 14 (default since 27 Nov) | 140; 20 per quality | N-A4-0, E5, E5-F1, N-A4-OCR, N-A4-IMG |
 | A5 Appeal | 450 model letters: 0 / 450 delivered with a violation, 12,163 / 12,163 figures traced; first-draft real errors Haiku 1 / 150, Sonnet 0, Opus 0 (owner's reading); C7 read 16 / 30 fine, 8 wrong argument, 6 wrong fact, both recurring faults fixed (0 in 27 regenerated letters, deterministic check); live model Haiku 5.5 at $0.0016 a letter; fact-lock F1 0.997; claim number F1 1.000 (synthetic) | 450; 30; 46 | N-A5-1, N-C7-1..4, N-A5L-1, N-A5-FL, N-A5-CN |
-| A1 voice | 30 real clips (15 en, 15 hi): Sarvam 24 / 30 → **28 / 30** [0.79, 0.98] after the number-word fix; Whisper large-v3 20 → 24 / 30; voice adaptation (whisper-medium + LoRA on synthetic speech of common questions): script WER 0.191 → 0.058 (−0.133 [−0.207, −0.067]), 24 → 27 / 30, gain all on Hindi; still behind Sarvam + normaliser (28 / 30, WER 0.029), which stays the product path | 30 clips | N-A1V-1, N-A1V-2, N-V-1..N-V-6 |
-| A1 advisor | eligibility on the merged facts: 94 / 100 synthetic profiles have one policy meeting every condition; premiums for 0 of 110 candidates; pilot 18 / 18 replies passed the lock; step-5 evaluations `[PENDING lead/a1-evals]` | 100 profiles; 18 replies | N-A1-P1, N-A1-P2, N-A1-S5 |
+| A1 voice | 30 real clips (15 en, 15 hi): Sarvam 24 / 30 → **28 / 30** [0.79, 0.98] after the number-word fix; Whisper large-v3 20 → 24 / 30; voice adaptation (whisper-medium + LoRA on synthetic speech of common questions): script WER 0.191 → 0.058 (−0.133 [−0.207, −0.067]), 24 → 27 / 30, gain all on Hindi; still behind Sarvam + normaliser (28 / 30, WER 0.029), which stays the product path | 30 clips | N-A1V-1, N-A1-15, N-V-1..N-V-6 |
+| A1 advisor | eligibility on the merged facts: 94 / 100 synthetic profiles have one policy meeting every condition; premiums for 0 of 110 candidates; pilot 18 / 18 replies passed the lock. **Step 5 (synthetic, pre-registered):** neither orchestrator (Haiku 5.5, Sonnet 5.5) passes P1-P10, so the template stays the default; shortlist out-of-pocket 100 / 100 v. an independent script; "not eligible" F1 0.975; slot accuracy template 0.659, Haiku 0.970, Sonnet 0.964; explainer accuracy 0.740 / 0.975 / 0.979; violation rate before the lock 4.4% / 3.6%; the lock on natural first attempts F1 0.280 (332 false alarms on quoted clause figures), on planted faults 960 / 960; $16.87 | 100 profiles; 50 dialogues; 350 × 3 questions | N-A1-P1, N-A1-P2, N-A1-1..N-A1-14 |
 | A3 Terms to watch | market flags on 18 of 123 in-patient policies (27 flags; population not restated on the 110); dicey-wording flags: 0 shown as flags, every kind "possible" and provisional (no human-CV threshold supported) | 123 | N-A3T-1, N-A3T-2, N-B6-12 |
 | A6 My policies | 100 / 100 synthetic households and 411 / 411 basket claims exact against an independent calculator; upload reader F1 1.00 on its own layouts, 0.36 (health) and 0.46 (life) on wordings it was not written for | 100 | N-A6-1, N-A6-2 |
 | A7 ULIP true cost | IRR v. Excel 14 / 14 within 1e-7; parser round trip 126 / 126 synthetic illustrations; no real benefit illustration obtained | 14; 126 | N-A7-1..3; `reports/A7_ulip.md` |

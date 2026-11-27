@@ -1,17 +1,17 @@
 # Spend reconciliation
 
-Built by `python scripts/spend_reconciliation.py --extra-ledger C:/Users/dc163/Desktop/bima-sahayak/results/spend.jsonl` from `spend.jsonl` (24,915 settled calls or batches; last event 2026-11-27T18:30:41Z). Dates are UTC, as both consoles show them. Re-run it for current figures: runs in progress add to the ledger.
+Built by `python scripts/spend_reconciliation.py --extra-ledger C:/Users/dc163/Desktop/bima-sahayak/results/spend.jsonl` from `spend.jsonl` (29,964 settled calls or batches; last event 2026-11-27T20:28:07Z). Dates are UTC, as both consoles show them. Re-run it for current figures: runs in progress add to the ledger.
 
 ## One total
 
 | Part | Amount | Where it is recorded |
 |---|---|---|
 | Before the shared ledger (to 25 Sep, OpenRouter) | $18.00 | old OpenRouter ledger reading $17.79 + $0.21; `docs/PAPER_FACTS.md` §9 |
-| Shared ledger, settled, billed calls | $250.39 | `spend.jsonl` |
+| Shared ledger, settled, billed calls | $267.27 | `spend.jsonl` |
 | Shared ledger, settled, estimate for spend outside it (Track A's 22 Oct model ladder) | $30.00 | one settle event marked `estimated_outside_ledger`; computed from tokens, not billed |
 | Shared ledger, open reservations at the snapshot | $0.00 | calls in flight |
 | Kept in another ledger, `C:/Users/dc163/Desktop/bima-sahayak/results/spend.jsonl` (A1_advisor; bulbul:v4-flash, saaras:v4; 2026-11-25): $0.02 (0.0197), **already moved** into the shared ledger | $0.00 here | all 36 settles found in the shared ledger by id; counted once, in the rows above |
-| **All spend recorded, all time** | **$298.39** | |
+| **All spend recorded, all time** | **$315.27** | |
 
 Not in any run's counter: the Claude judge's 100 calls on Google's drafts in B4 scaled (September; `docs/PAPER_FACTS.md` §7); whether the September ledger reading includes them is not recorded. The ledger records each response's usage at the ledger's price records, so a console can differ by rounding and batch discounts. **Only one provider-side figure has been read** (OpenRouter, 14 Oct, below); none from the Anthropic console (`docs/LIMITATIONS.md` item 20).
 
@@ -32,16 +32,16 @@ Each earlier total is the running ledger total at the moment it was written. Loc
 | `B3_ladder` | $1.28 (1.2808) | 1 |
 | `B8_counterfactual` | $0.80 (0.8030) | 359 |
 
-**$243.92 to the ledger now** ($280.39 settled): +$36.48 after 2026-11-15T22:46:48, by task:
+**$243.92 to the ledger now** ($297.27 settled): +$53.35 after 2026-11-15T22:46:48, by task:
 
 | Task | Spend | Calls |
 |---|---|---|
 | `B2_frontier_arms` | $27.27 (27.2738) | 4 |
+| `A1_advisor` | $17.13 (17.1343) | 5137 |
 | `A1_voice_adapt` | $4.77 (4.7745) | 33 |
 | `B7_readers` | $2.92 (2.9178) | 1290 |
 | `A4A5_claims` | $0.98 (0.9835) | 73 |
 | `B6_termrisk` | $0.26 (0.2639) | 1 |
-| `A1_advisor` | $0.26 (0.2634) | 88 |
 | `B8_counterfactual` | $0.00 (0.0026) | 35 |
 
 ## The one provider-side reading
@@ -78,7 +78,7 @@ Sum of caps $389.81 (`TOTAL_CAP`, enforced on its own): October tasks closed at 
 | `B8_counterfactual` | $4.00 | November plan, 11 Nov ($200) | $0.81 | 394 | $3.19 |
 | `B4B5_docs` | $10.00 | November plan, 11 Nov ($200) | $0.00 | 0 | $10.00 |
 | `B5_r6_annotator` | $5.00 | November plan, 11 Nov ($200) | $0.38 | 25 | $4.62 |
-| `A1_advisor` | $40.00 | November plan, 11 Nov ($200) | $0.26 | 88 | $39.74 |
+| `A1_advisor` | $40.00 | November plan, 11 Nov ($200) | $17.13 | 5,137 | $22.87 |
 | `A4A5_claims` | $25.00 | November plan, 11 Nov ($200) | $16.16 | 547 | $8.84 |
 | `demo_nov` | $5.00 | November plan, 11 Nov ($200) | $0.00 | 0 | $5.00 |
 | `reserve_nov` | $30.00 | November plan, 11 Nov ($200) | $26.99 | 2 | $3.01 |
@@ -93,7 +93,7 @@ Sum of caps $389.81 (`TOTAL_CAP`, enforced on its own): October tasks closed at 
 | Anthropic (direct) | 2026-11-11 | $100.81 |
 | Anthropic (direct) | 2026-11-15 | $17.58 |
 | Anthropic (direct) | 2026-11-16 | $2.14 |
-| Anthropic (direct) | 2026-11-27 | $28.76 |
+| Anthropic (direct) | 2026-11-27 | $45.64 |
 | Anthropic (estimated, outside ledger) | 2026-10-22 | $30.00 |
 | OpenRouter | 2026-10-13 | $8.24 |
 | OpenRouter | 2026-10-14 | $6.57 |
@@ -105,13 +105,13 @@ Sum of caps $389.81 (`TOTAL_CAP`, enforced on its own): October tasks closed at 
 | Sarvam (direct) | 2026-11-25 | $0.02 |
 | Sarvam (direct) | 2026-11-27 | $4.77 |
 
-**Totals by provider:** Anthropic (direct) $227.80; Anthropic (estimated, outside ledger) $30.00; OpenRouter $17.80; Sarvam (direct) $4.79.
+**Totals by provider:** Anthropic (direct) $244.67; Anthropic (estimated, outside ledger) $30.00; OpenRouter $17.80; Sarvam (direct) $4.79.
 
 ## By ledger task and provider
 
 | Task | Provider | Spend | Cap | Left | Status |
 |---|---|---|---|---|---|
-| `A1_advisor` | Anthropic (direct) | $0.24 | $40.00 | $39.74 | open |
+| `A1_advisor` | Anthropic (direct) | $17.11 | $40.00 | $22.87 | open |
 | `A4A5_claims` | Anthropic (direct) | $16.16 | $25.00 | $8.84 | open |
 | `B2_frontier_arms` | Anthropic (direct) | $27.27 | $40.00 | $12.73 | open |
 | `B3_ladder` | Anthropic (direct) | $67.32 | $70.60 | $2.78 | open |
@@ -128,7 +128,7 @@ Sum of caps $389.81 (`TOTAL_CAP`, enforced on its own): October tasks closed at 
 | `B8_counterfactual` | OpenRouter | $0.03 | $4.00 | $3.19 | open |
 | `R5` | OpenRouter | $13.95 | $13.95 | $0.00 | closed |
 | `reserve` | OpenRouter | $1.53 | $1.53 | $0.00 | closed |
-| `A1_advisor` | Sarvam (direct) | $0.02 | $40.00 | $39.74 | open |
+| `A1_advisor` | Sarvam (direct) | $0.02 | $40.00 | $22.87 | open |
 | `A1_voice_adapt` | Sarvam (direct) | $4.77 | $20.00 | $15.23 | open |
 | `V2V3` | — | $0.00 | $0.00 | $0.00 | closed |
 | `demo` | — | $0.00 | $0.00 | $0.00 | closed |
@@ -143,10 +143,10 @@ Sum of caps $389.81 (`TOTAL_CAP`, enforced on its own): October tasks closed at 
 | Anthropic (direct) | `claude-fable-5-1` | 16 | $43.72 |
 | Anthropic (direct) | `claude-fable-5-2` | 1 | $15.93 |
 | Anthropic (direct) | `claude-haiku-4-5` | 22 | $11.13 |
-| Anthropic (direct) | `claude-haiku-5-5` | 288 | $5.56 |
+| Anthropic (direct) | `claude-haiku-5-5` | 2,851 | $6.47 |
 | Anthropic (direct) | `claude-opus-5-5` | 193 | $91.40 |
 | Anthropic (direct) | `claude-sonnet-4-6` | 1 | $11.07 |
-| Anthropic (direct) | `claude-sonnet-5-5` | 222 | $49.00 |
+| Anthropic (direct) | `claude-sonnet-5-5` | 2,708 | $64.97 |
 | Anthropic (estimated, outside ledger) | `claude ladder (8 models)` | 1 | $30.00 |
 | OpenRouter | `anthropic/claude-haiku-4.5` | 3,972 | $14.76 |
 | OpenRouter | `google/gemini-2.5-flash` | 25 | $0.38 |
@@ -161,4 +161,4 @@ Sum of caps $389.81 (`TOTAL_CAP`, enforced on its own): October tasks closed at 
 * `claude_direct` spent $5.84 on 11 Nov: the A3 v2 prompted batches submitted on 22 Oct and collected then; it is an October task.
 * `docs/PAPER_FACTS.md` §20's "November $98.13" is B3_ladder + B5_r6_annotator + B6_termrisk + reserve_nov at that moment, each rounded first (67.82 + 0.38 + 2.94 + 26.99); unrounded it is $98.12.
 * Sarvam charges are in rupees; the ledger converts at the rate in each settle note.
-* Shared ledger committed now (settled + open): $280.39.
+* Shared ledger committed now (settled + open): $297.27.
