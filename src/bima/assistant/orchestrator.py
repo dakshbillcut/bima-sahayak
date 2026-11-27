@@ -1,0 +1,280 @@
+"""The model path of a turn: a tool loop, the fact lock, one regeneration, the template.
+
+The model sees the user's message, the profile as it stands and the tools
+below. It may correct the profile (``update_profile``) and call the advisor
+and explainer tools; their results are the only figures its reply may state.
+The reply is checked by ``conversation.lock``; a failure is sent back once
+with the violations listed, and a second failure returns the template reply
+(``fell_back``). With no model reachable and the request not cached, the
+template reply is returned with the reason (``fallback_reason``).
+"""
+from __future__ import annotations
+
+import json
+from datetime import date
+
+from ..advisor import report as rp
+from ..household.profile import CRITERIA, NeedsProfile, ProfileError
+from . import conversation as conv
+from . import explain, slots, tools
+from .lock import Facts
+from .model import ModelClient, ModelUnavailable, text_of, tool_uses
+
+MAX_ROUNDS = 5
+HISTORY_TURNS = 6
+
+SYSTEM = """You are the assistant in Bima Sahayak, a tool that helps people in India \
+understand and compare health insurance policies. You help in two ways: you build the \
+household's needs profile and explain the fit report of policies, and you answer \
+questions about one policy's wording.
+
+Rules you must follow in every reply:
+1. Every rupee amount, date, waiting period, percentage, clause or section number and \
+UIN you write must appear in a tool result from this turn, or in the user's own words. \
+Never compute, estimate, round differently or invent a figure. A fact checker rejects \
+any reply that breaks this rule.
+2. You do not recommend. Never call a policy best, ideal or right for the user, and \
+never tell them to buy one. Policies are listed in the order of the criterion the user \
+picked; say "first in your chosen order", not "best".
+3. When you describe the fit report, end with this notice (in the reply's language): \
+"This compares policies on your answers. It is not a recommendation by a licensed \
+adviser. We take no commission and link only to insurers' own pages."
+4. If something needed is missing from the profile, ask for one thing at a time. \
+Record what the user tells you with update_profile (members as the full list).
+5. Facts the policy does not state are "not stated: confirm on the insurer's page". \
+Never say a policy is eligible unless the tool says "eligible".
+6. Reply in the language given (en: English, hi: Hindi in Devanagari), plainly, in at \
+most 120 words."""
+
+_MEMBER = {"type": "object", "properties": {
+    "age": {"type": "integer", "minimum": 0, "maximum": 120},
+    "sex": {"type": "string", "enum": ["male", "female"]},
+    "relation": {"type": "string"}}, "required": ["age"]}
+
+TOOLS: list[dict] = [
+    {"name": "update_profile",
+     "description": "Record what the user said about the household. Send only the slots "
+                    "the user stated or corrected; members is always the full list.",
+     "input_schema": {"type": "object", "properties": {
+         "members": {"type": "array", "items": _MEMBER},
+         "sum_insured": {"type": "number", "description": "rupees"},
+         "room_rate": {"type": "number", "description": "rupees per day"},
+         "price_level": {"type": "number",
+                         "description": "multiple of the CGHS government rate, 0.5 to 10"},
+         "plans_child": {"type": "boolean"},
+         "planned_delivery": {"type": "string", "description": "YYYY-MM-DD"},
+         "requires_restoration": {"type": "boolean"},
+         "criterion": {"type": "string", "enum": list(CRITERIA)},
+         "sector": {"type": "string", "enum": ["urban", "rural"]}}}},
+    {"name": "get_fit_report",
+     "description": "The policies that fit the profile, in the order of the user's "
+                    "criterion: the first five, with out-of-pocket on the household's "
+                    "basket of likely claims, counts and assumptions. Needs members and "
+                    "sum_insured.", "input_schema": {"type": "object", "properties": {}}},
+    {"name": "get_policy_details",
+     "description": "One policy from the fit report: each basket claim's bill and "
+                    "out-of-pocket with the clause behind every deduction, its eligibility "
+                    "conditions, terms to watch, PED waiting period, premium and porting.",
+     "input_schema": {"type": "object", "properties": {"doc_id": {"type": "string"}},
+                      "required": ["doc_id"]}},
+    {"name": "ask_policy",
+     "description": "Answer a question about one policy's wording, with the clause. Uses "
+                    "the selected policy when doc_id is omitted.",
+     "input_schema": {"type": "object", "properties": {
+         "question": {"type": "string"}, "doc_id": {"type": "string"}},
+         "required": ["question"]}},
+    {"name": "define_term",
+     "description": "IRDAI's standard definition of an insurance term.",
+     "input_schema": {"type": "object", "properties": {"term": {"type": "string"}},
+                      "required": ["term"]}},
+]
+
+
+class _Turn:
+    """The tools' state within one turn."""
+
+    def __init__(self, profile: NeedsProfile, spec, today: date):
+        self.profile, self.spec, self.today = profile, spec, today
+        self.facts = Facts()
+        self.calls: list[dict] = []
+        self.summary_used = False
+        self._reports: dict[str, dict] = {}
+
+    def report(self) -> dict:
+        key = json.dumps(self.profile.as_dict(), sort_keys=True, default=str)
+        if key not in self._reports:
+            self._reports[key] = rp.fit_report(self.profile, today=self.today)
+        return self._reports[key]
+
+    def run(self, name: str, args: dict) -> dict:
+        if name == "update_profile":
+            p = self.profile
+            for slot, value in args.items():
+                if slot not in NeedsProfile.model_fields:
+                    raise ProfileError(f"{slot}: not a profile slot")
+                p = conv._set(p, slot, value, "chat")
+            self.profile = p
+            self.facts = self.facts | conv.profile_facts(p)
+            return {"profile": p.as_dict(), "missing": p.missing(),
+                    "next_question": p.next_question()}
+        if name == "get_fit_report":
+            s = conv.fit_summary(self.report())
+            self.summary_used = True
+            self.facts = self.facts | conv.result_facts(s)
+            return s
+        if name == "get_policy_details":
+            r = self.report()
+            if not r.get("ready"):
+                return {"error": "the profile is missing " + ", ".join(r["missing"])}
+            entry = next((e for e in r["policies"] + r["not_eligible"]
+                          if e["doc_id"] == args.get("doc_id")), None)
+            if entry is None:
+                return {"error": "no policy with that doc_id in the fit report"}
+            out = _details(entry)
+            self.facts = self.facts | conv.result_facts(out)
+            return out
+        if name == "ask_policy":
+            spec = self.spec
+            if args.get("doc_id"):
+                from ..personal.policy import load_spec
+                spec = load_spec(str(args["doc_id"]))
+            if spec is None:
+                return {"error": "no policy selected; ask the user which policy"}
+            a = explain.answer(spec, str(args.get("question") or ""))
+            self.facts = self.facts | a.facts
+            return {"text": a.text, "abstained": a.abstained,
+                    "citations": [{"section": c.get("section"), "page": c.get("page"),
+                                   "quote": (c.get("quote") or "")[:400]}
+                                  for c in a.citations[:3]]}
+        if name == "define_term":
+            r = tools.define(str(args.get("term") or ""))
+            self.facts = self.facts | r.facts
+            return r.data
+        return {"error": f"unknown tool {name}"}
+
+
+def _details(e: dict) -> dict:
+    return {"doc_id": e["doc_id"], "product": e["product"], "insurer": e["insurer"],
+            "position": e.get("position"), "eligibility": e["eligibility"],
+            "claims": [{"name": c["name"], "member_index": c["member_index"],
+                        "bill": c["bill"], "you_pay": c["you_pay"],
+                        "grounds": c["grounds"],
+                        "deductions": [{"label": s["label"], "amount": s["amount"],
+                                        "clause_id": s["clause_id"], "page": s["page"]}
+                                       for s in c["steps"]]} for c in e["claims"]],
+            "total_you_pay": e["total_you_pay"],
+            "expected_you_pay_per_year": e["expected_you_pay_per_year"],
+            "premium": e["premium"],
+            "terms_to_watch": [{k: t[k] for k in ("label", "display", "reason", "page")}
+                               for t in e["terms_to_watch"]],
+            "ped_waiting_period": e["ped_waiting_period"], "porting": e["porting"],
+            "tradeoff": e.get("tradeoff")}
+
+
+def _user_content(message: str, lang: str, profile: NeedsProfile, spec) -> str:
+    pol = (f"{spec.doc_id} ({spec.product_name})" if spec is not None else "none")
+    return (f"{message}\n\n[Profile as shown to the user: "
+            f"{json.dumps(profile.as_dict(), ensure_ascii=False, sort_keys=True, default=str)}]"
+            f"\n[Reply language: {lang}] [Selected policy: {pol}]")
+
+
+def _history(history: list[dict]) -> list[dict]:
+    """Earlier turns as plain text, user first, alternating."""
+    out: list[dict] = []
+    for h in history[-HISTORY_TURNS:]:
+        role = h.get("role")
+        text = str(h.get("text") or "").strip()
+        if role not in ("user", "assistant") or not text:
+            continue
+        if not out and role != "user":
+            continue
+        if out and out[-1]["role"] == role:
+            out[-1]["content"] += "\n" + text
+        else:
+            out.append({"role": role, "content": text})
+    if out and out[-1]["role"] == "user":
+        out.pop()
+    return out
+
+
+def run(*, message: str, lang: str, profile: NeedsProfile, ex: slots.Extracted, intent: str,
+        template: str, base_facts: Facts, spec, today: date, client=None,
+        history: list[dict] | None = None) -> dict:
+    client = client or ModelClient()
+    state = _Turn(profile, spec, today)
+    state.facts = base_facts
+    messages = [*_history(history or []),
+                {"role": "user", "content": _user_content(message, lang, profile, spec)}]
+    attempts = 0
+    try:
+        text, msg = _loop(client, messages, state)
+        attempts = 1
+        check = conv.lock(text, state.facts)
+        if not check["passed"]:
+            messages.append({"role": "assistant", "content": msg["content"]})
+            messages.append({"role": "user", "content": (
+                "The fact checker rejected that reply: "
+                + "; ".join(f"{v['raw']} ({v['reason']})" for v in check["violations"])
+                + ". Rewrite it using only figures that appear in this turn's tool results "
+                  "or the user's words, without recommending or judging a policy. Reply "
+                  "with the rewritten text only.")})
+            msg = client.send(SYSTEM, TOOLS, messages)
+            attempts = 2
+            text = text_of(msg) if msg.get("stop_reason") != "tool_use" else ""
+            check = conv.lock(text, state.facts) if text else {
+                "passed": False, "violations": [{"kind": "format", "raw": "",
+                                                 "reason": "no text on regeneration"}]}
+            if not check["passed"]:
+                return _fallback(template, lang, base_facts, profile, client, attempts,
+                                 "the model's reply failed the fact check twice", state,
+                                 first_violations=check["violations"])
+        return {"text": text, "lang": lang, "source": "model", "model": client.model,
+                "cached": all(c.cached for c in client.calls), "attempts": attempts,
+                "fell_back": False, "fallback_reason": None, "model_violations": [],
+                "lock": check,
+                "cost_usd": round(client.spent_usd, 6), "profile": state.profile,
+                "tool_calls": state.calls, "summary": True if state.summary_used else None}
+    except (ModelUnavailable, ProfileError) as why:
+        return _fallback(template, lang, base_facts, profile, client, attempts, str(why),
+                         state)
+
+
+def _loop(client: ModelClient, messages: list[dict], state: _Turn) -> tuple[str, dict]:
+    for _ in range(MAX_ROUNDS):
+        msg = client.send(SYSTEM, TOOLS, messages)
+        stop = msg.get("stop_reason")
+        if stop == "tool_use":
+            messages.append({"role": "assistant", "content": msg["content"]})
+            results = []
+            for tu in tool_uses(msg):
+                try:
+                    out = state.run(tu["name"], tu.get("input") or {})
+                    err = "error" in out
+                except (ProfileError, ValueError) as exc:
+                    out, err = {"error": str(exc)}, True
+                state.calls.append({"tool": tu["name"], "args": tu.get("input") or {},
+                                    "ok": not err, "by": "model"})
+                results.append({"type": "tool_result", "tool_use_id": tu["id"],
+                                "content": json.dumps(out, ensure_ascii=False, default=str),
+                                **({"is_error": True} if err else {})})
+            messages.append({"role": "user", "content": results})
+            continue
+        if stop == "refusal":
+            raise ModelUnavailable("the model declined to answer")
+        if stop == "max_tokens":
+            raise ModelUnavailable("the model's reply was cut off")
+        text = text_of(msg)
+        if not text:
+            raise ModelUnavailable("the model returned no text")
+        return text, msg
+    raise ModelUnavailable(f"no final reply after {MAX_ROUNDS} tool rounds")
+
+
+def _fallback(template, lang, facts, profile, client, attempts, reason, state,
+              first_violations=None) -> dict:
+    return {"text": template, "lang": lang, "source": "template",
+            "model": client.model, "cached": None, "attempts": attempts,
+            "fell_back": True, "fallback_reason": reason,
+            "model_violations": first_violations or [],
+            "lock": conv.lock(template, facts), "cost_usd": round(client.spent_usd, 6),
+            "profile": profile, "tool_calls": state.calls, "summary": None}

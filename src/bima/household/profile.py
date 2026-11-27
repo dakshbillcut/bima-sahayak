@@ -109,8 +109,12 @@ class NeedsProfile(BaseModel):
 
     def _has(self, name: str) -> bool:
         s: Slot = getattr(self, name)
-        if s.value is None or s.source == "not_provided":
+        if s.source == "not_provided":
             return False
+        if s.value is None:
+            # Skipped by the user: the stated default is used. Never for a
+            # required slot.
+            return s.source == "assumed" and name not in self.REQUIRED
         return not (name == "members" and not s.value)
 
     def next_question(self) -> str | None:
@@ -176,8 +180,8 @@ def from_payload(payload: dict | None) -> NeedsProfile:
         if isinstance(raw, dict) and "value" in raw and set(raw) <= {"value", "source", "note"}:
             slot = dict(raw)
             slot.setdefault("source", "user")
-            if slot["value"] is None:
-                slot["source"] = "not_provided"
+            if slot["value"] is None and slot["source"] != "assumed":
+                slot["source"] = "not_provided"      # "assumed" + None: skipped
         else:
             slot = {"value": raw, "source": "user"}
         data[name] = slot

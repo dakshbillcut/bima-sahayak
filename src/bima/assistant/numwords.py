@@ -89,7 +89,7 @@ UNITS = frozenset({
     "mahine", "mahina", "din", "ghante", "rupaye"})
 
 _TOKEN = re.compile(r"\S+")
-_PUNCT = "\"'“”‘’()[]{}.,;:!?।…"
+_PUNCT = "\"'“”‘’()[]{}.,;:!?।…₹"
 _DIGITS = re.compile(r"^\d+(?:\.\d+)?$")
 _GROUPED = re.compile(r"(?<![\d.])\d{1,3}(?:,\d{2,3})+(?!\d)")
 _HYPHEN = re.compile(r"\b(twenty|thirty|forty|fourty|fifty|sixty|seventy|eighty|ninety)-"
