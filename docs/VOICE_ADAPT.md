@@ -251,3 +251,16 @@ broken, 49.9 s and 59.3 s long for 41 and 67 characters (every other clip is
 1.0–9.7 s); clips longer than 30 s (Whisper's input window) are dropped, which
 removes exactly these two (both train). Training uses 2,867 train clips and
 210 dev clips. No test clip was used for this rule.
+
+**A3, 28 Nov 2026, before any training or test decoding: which normaliser.**
+At the lead's request, the primary "with number-word normalisation" scores use
+the **product's** normaliser, `bima.assistant.numwords.normalise` from the A1
+advisor work (commit `f1781ae`, read from `lead/a1-advisor`, git blob
+`e20d8cf…bbad12`, unchanged, until that branch is merged), not this study's
+`bima.speech.numwords.normalise_numbers`. The study's normaliser is still
+reported, as a sensitivity row. The decision rule in §9 is applied with the
+product's normaliser. Script WER is computed as before (case, punctuation,
+nukta, whitespace) after the mode's normaliser; "raw" applies none. The
+explainer used for M1 is this branch's, which does not normalise internally;
+after the A1 merge the product explainer normalises itself, so the product's
+"raw" path no longer exists there.

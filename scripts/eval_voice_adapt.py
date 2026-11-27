@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from bima.eval.stats import mcnemar_correctness, mde_mcnemar, wilson  # noqa: E402
 from bima.speech.numwords import normalise_numbers  # noqa: E402
-from bima.speech.textnorm import char_errors, wer_text, word_errors  # noqa: E402
+from bima.speech.textnorm import char_errors, word_errors  # noqa: E402
 from eval_a1_voice import OUT_OF_EXPLAINER_SCOPE, signature  # noqa: E402
 
 VOICE = ROOT / "data" / "voice"
@@ -52,6 +52,40 @@ ARMS = {"whisper-medium + LoRA enc+dec (primary)": "encdec",
 BASE = "whisper-medium (base)"
 SARVAM = "Sarvam saaras:v4"
 LARGE = "Whisper large-v3 (reference)"
+
+
+#: The product's number-word normaliser (A1 advisor, `bima.assistant.numwords.normalise`),
+#: used for the primary "with normalisation" scores at the lead's request
+#: (docs/VOICE_ADAPT.md addendum A3). Until lead/a1-advisor is merged it is
+#: read from that branch's blob, unchanged.
+PRODUCT_NORMALISER_REF = "lead/a1-advisor:src/bima/assistant/numwords.py"
+
+
+def product_normaliser():
+    """(normalise function, where it came from)."""
+    try:
+        from bima.assistant.numwords import normalise
+        return normalise, "bima.assistant.numwords (this checkout)"
+    except ImportError:
+        pass
+    import importlib.util
+    import tempfile
+
+    blob = subprocess.run(["git", "rev-parse", PRODUCT_NORMALISER_REF], cwd=ROOT,
+                          capture_output=True, text=True, check=True).stdout.strip()
+    src = subprocess.run(["git", "show", PRODUCT_NORMALISER_REF], cwd=ROOT,
+                         capture_output=True, check=True).stdout
+    tmp = Path(tempfile.mkdtemp()) / "product_numwords.py"
+    tmp.write_bytes(src)
+    spec = importlib.util.spec_from_file_location("product_numwords", tmp)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.normalise, f"{PRODUCT_NORMALISER_REF} (git blob {blob})"
+
+
+#: Scoring modes: no normalisation; the product's normaliser (primary); the
+#: study's own (bima.speech.numwords, pre-registered; sensitivity).
+MODES = ("raw", "product", "study")
 
 
 def decoded_path(tag: str) -> Path:
@@ -156,6 +190,8 @@ def score() -> None:
     systems[LARGE] = read(VOICE / "daksh_draft_transcripts.csv", "draft_text")
     clips = sorted(refs)
 
+    product_norm, product_src = product_normaliser()
+    norm_fn = {"raw": lambda t: t, "product": product_norm, "study": normalise_numbers}
     cache: dict[str, list[str]] = {}
 
     def sigs(text: str) -> list[str]:
@@ -165,9 +201,12 @@ def score() -> None:
 
     rows = []
     for name, hyps in systems.items():
-        for norm in (False, True):
-            f = normalise_numbers if norm else (lambda t: t)
-            wt = wer_text if norm else wer_text_no_numbers
+        for norm in MODES:
+            f = norm_fn[norm]
+
+            def wt(t, f=f):
+                return wer_text_no_numbers(f(t))
+
             for clip in clips:
                 ref, hyp = f(refs[clip]), f(hyps[clip])
                 rs, hs = sigs(ref), sigs(hyp)
@@ -203,7 +242,7 @@ def score() -> None:
 
     summary = {}
     for name in systems:
-        for norm in (False, True):
+        for norm in MODES:
             rs = sel(name, norm)
             k, n, lo, hi = m1(rs)
             w, wlo, whi = m3(rs)
@@ -214,12 +253,13 @@ def score() -> None:
                             ("quiet", {"condition": "quiet"}), ("noisy", {"condition": "noisy"})):
                 sub = sel(name, norm, **kw)
                 entry[key] = {"m1": list(m1(sub)), "wer": list(m3(sub)), "cer": m4(sub)}
-            summary[f"{name} | {'norm' if norm else 'raw'}"] = entry
+            summary[f"{name} | {norm}"] = entry
 
-    # Pre-registered comparison: primary arm against base, both normalised.
+    # Pre-registered comparison: primary arm against base, both normalised
+    # (product normaliser, addendum A3).
     comparisons = {}
     for name in [n for n in ARMS if n in systems] + [SARVAM, LARGE]:
-        a, b = sel(name, True), sel(BASE, True)
+        a, b = sel(name, "product"), sel(BASE, "product")
         mc = mcnemar_correctness([r["right_on_all"] for r in a], [r["right_on_all"] for r in b])
         refs_w = np.array([r["ref_words"] for r in b], float)
         d, dlo, dhi = boot_wer_diff(np.array([r["word_errors"] for r in a], float),
@@ -229,16 +269,19 @@ def score() -> None:
                              "p": mc.p_value, "wer_diff": [d, dlo, dhi],
                              "mde_mcnemar": mde_mcnemar(psi, len(a)) if psi else None}
     # Sarvam with against without normalisation (M1), paired.
-    s_n, s_r = sel(SARVAM, True), sel(SARVAM, False)
-    mc = mcnemar_correctness([r["right_on_all"] for r in s_n], [r["right_on_all"] for r in s_r])
-    comparisons["Sarvam norm vs raw"] = {"b": mc.b, "c": mc.c, "p": mc.p_value}
+    for name in systems:
+        s_n, s_r = sel(name, "product"), sel(name, "raw")
+        mc = mcnemar_correctness([r["right_on_all"] for r in s_n],
+                                 [r["right_on_all"] for r in s_r])
+        comparisons[f"{name}: product normaliser vs raw"] = {"b": mc.b, "c": mc.c,
+                                                             "p": mc.p_value}
 
     prim = next((n for n in ARMS if n in systems), None)
     verdict = "no adapted model was decoded"
     if prim:
         c = comparisons[prim]
-        a_k = summary[f"{prim} | norm"]["m1"][0]
-        b_k = summary[f"{BASE} | norm"]["m1"][0]
+        a_k = summary[f"{prim} | product"]["m1"][0]
+        b_k = summary[f"{BASE} | product"]["m1"][0]
         if c["wer_diff"][2] < 0 and a_k >= b_k:
             verdict = "adaptation helps"
         elif c["wer_diff"][1] > 0 or (a_k < b_k and c["p"] < 0.05):
@@ -250,6 +293,8 @@ def score() -> None:
                             capture_output=True, text=True).stdout.strip()
     prov = {"command": "python scripts/eval_voice_adapt.py", "commit": commit,
             "date": f"{datetime.now(UTC):%Y-%m-%d}", "policies": len(specs),
+            "product_normaliser": product_src,
+            "study_normaliser": "bima.speech.numwords.normalise_numbers",
             "clips_manifest": "data/manifests/voice_clips_daksh.csv (sha256 checked)",
             "training_text": "data/manifests/voice_adapt_sentences.sha256"}
     OUT_JSON.write_bytes((json.dumps({"provenance": prov, "verdict": verdict,
