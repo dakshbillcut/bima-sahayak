@@ -395,6 +395,53 @@ def test_the_my_policies_screen_renders_from_its_deep_link(server, tmp_path):
     assert "Load the synthetic example household" in dom
 
 
+#: A8: every screen in web/src/App.tsx's SCREENS has a deep-link render check.
+#: The ones above (claim at the root, ulip, preauth, mypolicy, myclaim,
+#: portfolio) have their own; these are the rest. The texts render before any
+#: click (a fresh page, offline); the figures behind clicks are pinned at the
+#: API by the test named in DEMO_SCRIPT.md for each step.
+OTHER_SCREENS = {
+    "claim": ("The room upgrade", "2,61,000"),
+    "appeal": ("Appeal a claim decision", "Write the appeal letter"),
+    # V0's default case renders its headline figure without a click
+    # (reports/V0_pre_admission_estimate.md).
+    "estimate": ("Every room choice, priced", "61,175"),
+    "terms": ("Terms to watch", "which clauses can be read against you"),
+    "advisor": ("Your profile", "It is not a recommendation by a licensed adviser"),
+    "ask": ("Ask about a policy", "Every answer shows the clause it comes from"),
+    # L6: the summary is on the 110 standalone hospitalisation products.
+    "policies": ("They are not a recommendation",
+                 "78 of 110 wordings never state the room-rent entitlement"),
+    "scorecard": ("this is not a ranking", "Only disputed claims reach the Ombudsman"),
+    "porting": ("Policy you hold", "It does not recommend a policy to buy"),
+}
+
+
+@pytest.mark.parametrize("anchor,texts", OTHER_SCREENS.items(), ids=list(OTHER_SCREENS))
+def test_every_other_screen_renders_from_its_deep_link(server, tmp_path, anchor, texts):
+    if not (ROOT / "web" / "dist" / "index.html").exists():
+        pytest.skip("web/dist is not built: run `cd web && npm run build`.")
+    chrome = _chrome()
+    if not chrome:
+        pytest.skip("no Chrome available to render the page")
+    dom = _dump_dom(chrome, f"{server}/#{anchor}", tmp_path)
+    if dom is None:
+        pytest.skip("headless Chrome did not finish within 120 s")
+    if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
+        pytest.skip("page did not hydrate in headless Chrome")
+    for text in texts:
+        assert text in dom, f"{text!r} not on #{anchor}"
+
+
+def test_every_nav_screen_has_a_deep_link_render_check():
+    """A new screen in App.tsx must get a render check here too."""
+    app = (ROOT / "web" / "src" / "App.tsx").read_text(encoding="utf-8")
+    nav = set(re.findall(r'\{ id: "([a-z]+)", label:', app))
+    covered = set(OTHER_SCREENS) | {"ulip", "portfolio", "preauth", "mypolicy", "myclaim"}
+    assert nav, "could not read SCREENS from App.tsx"
+    assert nav <= covered, f"screens with no render check: {sorted(nav - covered)}"
+
+
 def test_step_a6_my_policies_figures_through_the_server(server):
     """A6 (DEMO_SCRIPT.md): the demo household's figures from the running server."""
     ex = _post(f"{server}/api/portfolio/example", {})
