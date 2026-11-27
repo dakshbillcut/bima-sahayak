@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 
 from . import finance
 from .illustration import Illustration, Row, Scenario, Source
+from .illustration import inr as _n
 
 
 @dataclass
@@ -121,22 +122,6 @@ def endowment(*, premium: float, premium_term: int, policy_term: int, age: int,
                         scenarios=[Scenario(label="guaranteed", gross_pct=None, rows=rows)],
                         source=Source(kind="synthetic",
                                       note="built by bima.ulip.synthetic; not a real policy"))
-
-
-def _n(v: float | None) -> str:
-    """Indian digit grouping, as illustrations print: 12,34,567."""
-    if v is None:
-        return "-"
-    digits = str(abs(round(v)))
-    if len(digits) > 3:
-        head, parts = digits[:-3], [digits[-3:]]
-        while len(head) > 2:
-            parts.insert(0, head[-2:])
-            head = head[:-2]
-        if head:
-            parts.insert(0, head)
-        digits = ",".join(parts)
-    return ("-" if v < 0 else "") + digits
 
 
 def render_annexure_1(ill: Illustration) -> str:

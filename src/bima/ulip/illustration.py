@@ -143,6 +143,22 @@ def problems(ill: Illustration) -> list[str]:
             r8 = eight.row(r4.year)
             if r8 and r4.fund_end is not None and r8.fund_end is not None \
                     and r4.fund_end > r8.fund_end + 1:
-                out.append(f"year {r4.year}: the fund at 4% ({r4.fund_end:,.0f}) is above the "
-                           f"fund at 8% ({r8.fund_end:,.0f}); check the columns")
+                out.append(f"year {r4.year}: the fund at 4% ({inr(r4.fund_end)}) is above the "
+                           f"fund at 8% ({inr(r8.fund_end)}); check the columns")
     return out
+
+
+def inr(v: float | None) -> str:
+    """Indian digit grouping, as illustrations print: 12,34,567."""
+    if v is None:
+        return "-"
+    digits = str(abs(round(v)))
+    if len(digits) > 3:
+        head, parts = digits[:-3], [digits[-3:]]
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        digits = ",".join(parts)
+    return ("-" if v < 0 else "") + digits
