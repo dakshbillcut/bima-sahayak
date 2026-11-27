@@ -269,6 +269,7 @@ def test_the_figures_reach_the_rendered_page(server, tmp_path):
     out = tmp_path / "dom.html"
     proc = subprocess.run(
         [chrome, "--headless=new", "--disable-gpu", "--dump-dom",
+         f"--user-data-dir={tmp_path / 'chrome-profile'}",
          "--virtual-time-budget=8000", server],
         capture_output=True, timeout=120)
     out.write_bytes(proc.stdout)
