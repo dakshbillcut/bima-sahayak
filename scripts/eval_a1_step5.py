@@ -238,12 +238,62 @@ def run_explainer(arm: str, samples: list[int], subset: str | None) -> None:
 
 # --------------------------------------------------------------- profiles
 
+MISMATCH_CLASSES = {
+    "A": "entry age: product 'not stated', independent 'not met': a child member, a policy "
+         "that states adult entry ages only; the independent script applied the adult "
+         "bounds to children (independent wrong; product right)",
+    "B": "entry age: product 'not met', independent 'met' or 'not stated': a child aged 0 "
+         "against a minimum in days (e.g. 91 days); a child of 0 whole years may be 0 to "
+         "364 days old, so it cannot be decided (product wrong to exclude; adjudicated "
+         "'unconfirmed')",
+    "D": "maternity: product 'met' (cover stated, no planned date, so no waiting check), "
+         "independent 'not stated' (it also requires a stated maternity waiting period); "
+         "ADVISOR.md section 3 checks the waiting period against a planned date only "
+         "(spec ambiguity; independent kept as truth)",
+    "other": "not one of the above",
+}
+
+
+def _cat(name: str) -> str:
+    n = name.lower()
+    for word, cat in (("restor", "restoration"), ("entry", "entry_age"),
+                      ("matern", "maternity"), ("deliver", "maternity"),
+                      ("sum insured", "sum_insured"), ("sum_insured", "sum_insured")):
+        if word in n:
+            return cat
+    return n
+
+
+def _agg(conds: dict) -> dict:
+    rank = {"met": 0, "not_stated": 1, "not_met": 2}
+    out: dict = {}
+    for name, st in conds.items():
+        c = _cat(name)
+        out[c] = st if c not in out or rank[st] > rank[out[c]] else out[c]
+    return out
+
+
+def _mismatch_class(prod: dict, ref: dict, profile: dict) -> str:
+    diff = {c for c in set(prod) | set(ref) if prod.get(c) != ref.get(c)}
+    if diff == {"entry_age"} and prod["entry_age"] == "not_stated"             and ref.get("entry_age") == "not_met":
+        return "A"
+    if "entry_age" in diff and prod.get("entry_age") == "not_met"             and any(m["age"] == 0 for m in profile["members"]):
+        return "B"
+    if diff == {"maternity"} and prod.get("maternity") == "met"             and not profile.get("planned_delivery"):
+        return "D"
+    return "other"
+
+
 def run_profiles() -> dict:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "a1_independent_shortlist.py")],
                    check=True, cwd=ROOT, capture_output=True)
     indep = json.loads(INDEP.read_text(encoding="utf-8"))
     profiles = json.loads((BENCH / "a1_profiles.json").read_text(encoding="utf-8"))["profiles"]
-    rows, pairs = [], []
+    rows, pairs, adjudicated = [], [], []
+    mismatch_classes: Counter = Counter()
+    mismatch_examples: dict[str, dict] = {}
+    names = {e["doc_id"]: e["product"] for e in json.loads(
+        (ROOT / "results" / "spec_product_lines.json").read_text(encoding="utf-8"))["rows"]}
     status_agree, status_n = Counter(), 0
     cond_tab: dict[str, Counter] = defaultdict(Counter)
     for p in profiles:
@@ -265,14 +315,33 @@ def run_profiles() -> dict:
                  for e in rep["policies"] + rep["not_eligible"]}
         for d, st in status.items():
             truth = ref["status"].get(d)
+            cls = None
+            if st != truth:
+                cls = _mismatch_class(_agg(conds[d]), _agg(ref["conditions"].get(d, {})),
+                                      p)
+                mismatch_classes[cls] += 1
+                mismatch_examples.setdefault(cls, {"profile": pid, "doc_id": d,
+                                                   "product": st, "independent": truth})
             pairs.append({"profile": pid, "predicted": st, "truth": truth})
+            adjudicated.append({"profile": pid, "predicted": st,
+                                "truth": {"A": st, "B": "unconfirmed"}.get(cls, truth)})
             status_n += 1
             status_agree[(st, truth)] += 1
             for c, v in conds[d].items():
                 cond_tab[c][(v, ref["conditions"].get(d, {}).get(c, "absent"))] += 1
+        # The order once the two known differences are set aside: the same
+        # tie-break (product name, case-folded, then doc_id) on the
+        # independent script's own figures, over the policies both list.
+        common = set(mine["order"]) & set(ref["order"])
+        key = {"lowest_out_of_pocket": ref["total_you_pay"],
+               "lowest_expected_out_of_pocket": ref.get("expected_you_pay_per_year", {})
+               }.get(mine["criterion"])
+        ref_cf = sorted(common, key=lambda d: ((key or {}).get(d, 0), names[d].lower(), d))
+        order_explained = [d for d in mine["order"] if d in common] == ref_cf
         rows.append({"profile": pid, "criterion": mine["criterion"], "order_match": order_ok,
                      "not_eligible_match": excl_ok, "you_pay_match": not diffs,
                      "all_match": order_ok and excl_ok and not diffs,
+                     "order_match_on_common_casefold": order_explained,
                      "listed": len(mine["order"]), "listed_ref": len(ref["order"]),
                      "first_order_difference": next(
                          (i for i, (a, b) in enumerate(zip(mine["order"], ref["order"],
@@ -294,8 +363,13 @@ def run_profiles() -> dict:
 
     body = {"synthetic": True, "n_profiles": n,
             "exact": {k: rate(k) for k in ("order_match", "not_eligible_match",
-                                           "you_pay_match", "all_match")},
+                                           "you_pay_match", "all_match",
+                                           "order_match_on_common_casefold")},
             "eligibility_detection": evalkit.eligibility_detection(pairs),
+            "eligibility_detection_adjudicated": evalkit.eligibility_detection(adjudicated),
+            "status_mismatch_classes": dict(mismatch_classes),
+            "status_mismatch_class_meaning": MISMATCH_CLASSES,
+            "status_mismatch_examples": mismatch_examples,
             "status_agreement": {"agree": sum(v for (a, b), v in status_agree.items() if a == b),
                                  "pairs": status_n,
                                  "table": {f"{a}|{b}": v for (a, b), v in
@@ -631,7 +705,7 @@ def main() -> None:
     a = ap.parse_args()
     if a.what == "profiles":
         body = run_profiles()
-        print(json.dumps({k: body[k] for k in ("exact", "status_agreement")}, indent=1))
+        print(json.dumps({k: v for k, v in body.items() if k not in ("rows", "per_condition")}, indent=1, default=str))
     elif a.what == "dialogues":
         run_dialogues(a.arm)
     elif a.what == "explainer":
