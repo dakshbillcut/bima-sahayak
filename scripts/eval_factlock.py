@@ -99,7 +99,7 @@ def _trace(spec, claim) -> dict:
 
 def build_letters(n: int) -> list[tuple]:
     """n (sheet, eligibility, grievance_text, ombudsman_text) tuples."""
-    bills = generate_corpus(n, seed=SEED)
+    bills = generate_corpus(n, seed=SEED, version=1)
     rng = random.Random(SEED)
     out = []
     for i, bill in enumerate(bills):

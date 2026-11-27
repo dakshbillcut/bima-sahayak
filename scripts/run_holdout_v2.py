@@ -62,7 +62,7 @@ RESULT = ROOT / "results" / "holdout_v2.json"
 
 def cases():
     out = []
-    for bill in generate_corpus(N, seed=SEED):
+    for bill in generate_corpus(N, seed=SEED, version=1):
         spec = spec_for(bill.sum_insured, exempt=["pharmacy", "consumables", "implant"])
         out.append((spec, bill.claim, ground_truth(spec, bill.claim)))
     return out

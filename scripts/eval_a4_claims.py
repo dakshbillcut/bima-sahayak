@@ -411,7 +411,7 @@ def make_cases(rng: random.Random) -> list[dict]:
     proportionate = [s for s in with_room
                      if s["room_rent"]["proportionate_deduction_applies"]["value"]]
     cases = []
-    for i, bill in enumerate(generate_corpus(N_CASES, seed=SEED)):
+    for i, bill in enumerate(generate_corpus(N_CASES, seed=SEED, version=1)):
         sj = rng.choice((without, with_room, proportionate)[i % 3])
         c = bill.claim
         lines = [(ln.description, ln.head.value, ln.amount,

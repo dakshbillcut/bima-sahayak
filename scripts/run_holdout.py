@@ -88,7 +88,7 @@ def frozen_hash() -> str:
 
 
 def cases():
-    bills = generate_corpus(FROZEN["n_claims"], seed=FROZEN["seed"])
+    bills = generate_corpus(FROZEN["n_claims"], seed=FROZEN["seed"], version=1)
     out = []
     for bill in bills:
         spec = spec_for(bill.sum_insured, exempt=FROZEN["exempt_heads"])

@@ -46,7 +46,7 @@ def main() -> None:
         uncertain = [r for r in csv.DictReader(fh) if r["verdict"] == "uncertain"]
 
     OUT_SPECS.mkdir(parents=True, exist_ok=True)
-    basket = [b.claim for b in generate_corpus(20, seed=11)]
+    basket = [b.claim for b in generate_corpus(20, seed=11, version=1)]
     ledger, seen = [], {}
     for row in uncertain:
         name = by_url.get(row["url"])

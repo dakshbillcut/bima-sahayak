@@ -54,7 +54,7 @@ def sweep(seeds: list[int], n: int) -> dict:
     per_seed, examples = {}, []
     for seed in seeds:
         flagged = payable = repudiated = 0
-        for bill in generate_corpus(n, seed=seed):
+        for bill in generate_corpus(n, seed=seed, version=1):
             spec = _demo.spec_for(bill.sum_insured, exempt=EXEMPT)
             truth = adjudicate(spec, bill.claim).payable_amount
             result = gate(spec, bill.claim, truth)

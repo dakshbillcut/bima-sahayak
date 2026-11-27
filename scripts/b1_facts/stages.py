@@ -15,7 +15,7 @@ from bima.synth.bills import generate_corpus
 from bima.schemas.claim import ChargeHead
 EX=["pharmacy","consumables","implant"]
 def run(seed,n,label):
-    bills=generate_corpus(n,seed=seed)
+    bills=generate_corpus(n,seed=seed, version=1)
     stage=Counter(); nst=Counter(); outc=Counter(); heads=Counter(); icu=0; rep=Counter()
     for b in bills:
         r=adjudicate(spec_for(b.sum_insured,exempt=EX),b.claim)

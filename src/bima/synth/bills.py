@@ -40,7 +40,21 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from ..reference.non_payable import NON_PAYABLE_ITEMS
+from ..reference.non_payable import match as match_non_payable
 from ..schemas.claim import ChargeHead, ClaimInput, ClaimLine
+
+#: Which generator a caller gets by default.
+#:
+#: * **1** (October): "Oxygen mask adult" is drawn from ``CONSUMABLE_ITEMS``
+#:   and billed as a payable consumable, though "Oxygen mask" is item 62 of
+#:   List I (not payable) in Annexure I of IRDAI's Master Circular on
+#:   Standardization of Health Insurance Products (2024; page 137 of the PDF
+#:   in ``data/manual/irdai/regulations/``). Every experiment run before
+#:   27 Nov 2026 used it, and every script that reproduces one pins it.
+#: * **2**: any generated line the IRDAI matcher finds is flagged
+#:   non-payable with the list's reason. The random stream is the same, so a
+#:   v2 bill is the v1 bill with corrected flags (and ``non_payable_total``).
+GENERATOR_VERSION = 2
 
 #: Procedures with a plausible cost band, drawn from the kinds of admission
 #: that dominate Indian health claims.
@@ -154,13 +168,18 @@ def generate_bill(
     breach_room_cap: bool | None = None,
     include_non_payable: bool = True,
     claim_id: str | None = None,
+    version: int = GENERATOR_VERSION,
 ) -> SyntheticBill:
     """Generate one bill.
 
     ``breach_room_cap`` forces the room category above or below a 1%-of-SI
     entitlement. Left as None it is chosen at random, which is how the
     population is made rather than the individual case.
+
+    ``version`` is described at ``GENERATOR_VERSION``.
     """
+    if version not in (1, 2):
+        raise ValueError(f"version must be 1 or 2, got {version!r}")
     hospital, code = rng.choice(HOSPITALS)
     procedure, lo, hi, diagnosis = rng.choice(PROCEDURES)
     days = rng.choice([1, 2, 3, 3, 4, 4, 5, 5, 6, 7, 9, 12])
@@ -230,6 +249,17 @@ def generate_bill(
                 is_non_payable=True, non_payable_reason=item.reason))
         notes.append(f"{len(lines)} lines, non-payable total {non_payable_total}")
 
+    if version >= 2:
+        # No line on IRDAI's list is billed as payable. Only "Oxygen mask
+        # adult" (a consumable) is caught today; the rule is general so a
+        # new item name cannot reintroduce the fault. No random draw here.
+        for line in lines:
+            hit = None if line.is_non_payable else match_non_payable(line.description)
+            if hit:
+                line.is_non_payable = True
+                line.non_payable_reason = hit.reason
+                non_payable_total += line.amount
+
     for i, line in enumerate(lines):
         line.source_line_item_id = i
 
@@ -258,13 +288,14 @@ def generate_bill(
 
 
 def generate_corpus(
-    n: int, *, seed: int = 0, sum_insured_choices: list[int] | None = None
+    n: int, *, seed: int = 0, sum_insured_choices: list[int] | None = None,
+    version: int = GENERATOR_VERSION,
 ) -> list[SyntheticBill]:
-    """A population of bills, deterministic for a given seed."""
+    """A population of bills, deterministic for a given seed and version."""
     rng = random.Random(seed)
     choices = sum_insured_choices or [300_000, 500_000, 500_000, 750_000,
                                       1_000_000, 1_000_000, 1_500_000]
     return [
-        generate_bill(rng, sum_insured=Decimal(rng.choice(choices)))
+        generate_bill(rng, sum_insured=Decimal(rng.choice(choices)), version=version)
         for _ in range(n)
     ]

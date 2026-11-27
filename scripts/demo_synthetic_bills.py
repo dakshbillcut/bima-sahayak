@@ -75,7 +75,7 @@ def spec_for(sum_insured: Decimal, *, exempt: list[str] | None = None) -> Policy
 
 
 def main() -> None:
-    bills = generate_corpus(300, seed=7)
+    bills = generate_corpus(300, seed=7, version=1)
     print(f"{len(bills)} synthetic bills generated\n")
 
     outcomes = Counter()

@@ -40,7 +40,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--out", default=str(ROOT / "results" / "spec_change_16nov.json"))
     args = ap.parse_args()
-    basket = [b.claim for b in generate_corpus(args.claims, seed=args.seed)]
+    basket = [b.claim for b in generate_corpus(args.claims, seed=args.seed, version=1)]
     old_dir, new_dir = Path(args.old), Path(args.new)
     counts = Counter()
     per_spec = {}

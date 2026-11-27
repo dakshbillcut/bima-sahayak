@@ -233,7 +233,7 @@ def main() -> None:
     from rapidocr_onnxruntime import RapidOCR
 
     engine = RapidOCR()
-    bills = generate_corpus(N_BILLS, seed=SEED)
+    bills = generate_corpus(N_BILLS, seed=SEED, version=1)
     rng = random.Random(SEED)
     OUT_IMAGES.mkdir(parents=True, exist_ok=True)
     readers = ("preregistered", "deskew_posthoc")

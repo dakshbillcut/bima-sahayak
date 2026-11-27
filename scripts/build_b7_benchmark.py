@@ -55,7 +55,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     cases, i = [], 0
     while len(cases) < N:
-        case = make_case(rng, f"B7-{SEED}-{i:05d}")
+        case = make_case(rng, f"B7-{SEED}-{i:05d}", bill_version=1)
         i += 1
         if "repudiated" in case.stages:
             continue

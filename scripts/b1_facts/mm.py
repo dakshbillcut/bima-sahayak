@@ -12,6 +12,6 @@ from demo_synthetic_bills import spec_for
 from bima.synth.bills import generate_corpus
 from bima.eval.metamorphic import run_suite
 for n,cs,rs in [(200,11,int(sys.argv[1])),(40,11,3)]:
-    cases=[(spec_for(b.sum_insured,exempt=["pharmacy","consumables","implant"]),b.claim) for b in generate_corpus(n,seed=cs)]
+    cases=[(spec_for(b.sum_insured,exempt=["pharmacy","consumables","implant"]),b.claim) for b in generate_corpus(n,seed=cs, version=1)]
     print(f"n={n} corpus seed={cs} rng seed={rs}")
     for r in run_suite(cases,seed=rs): print(f"  {r.relation:5} checked {r.checked:3} passed {r.passed:3} skipped {r.skipped:3}")

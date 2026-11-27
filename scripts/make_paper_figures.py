@@ -107,7 +107,7 @@ def rs(x) -> str:
 def corpus(n: int):
     """(bill, spec, adjudication) for the synthetic corpus every run used."""
     out = []
-    for bill in generate_corpus(n, seed=SEED):
+    for bill in generate_corpus(n, seed=SEED, version=1):
         spec = spec_for(bill.sum_insured, exempt=EXEMPT)
         out.append((bill, spec, adjudicate(spec, bill.claim)))
     return out
