@@ -309,6 +309,20 @@ only when a test shows it is gone.
    Haiku 5.5 as orchestrator 0.91-0.97, but a model does not record a
    member's sex from a relation word ("grandmother", "भाई", "चाचा", "28 साल की
    हूँ") reliably (every v2 miss), and the model is off by default (item 10).
+   *Since 28 Nov a deterministic fill* (`slots.fill_sex`, in the slot parser
+   and in the model's `update_profile`) sets a missing sex from the user's own
+   words, and the members note names the words used. It reads **only the
+   listed relation words** (English, Hindi, Hinglish: wife, दादी, chacha, सास
+   ...), the user's word for a spouse, an explicit "I am a woman", and the
+   **listed first-person verb and adjective forms** before हूँ / hoon ("की हूँ",
+   "रहता हूँ", "rehti hoon"). Anything else (a name, a relation word not in
+   the table, a verb form not listed, words that disagree) leaves the sex
+   unset, and words with no sex (partner, parent, child, cousin, बच्चा) fill
+   nothing; it never overrides a sex already given. An unset sex means no
+   delivery claim for that member in the basket and the NSS **all-persons**
+   admission rate in the expected cost a year. It was designed on the v2
+   failures (v2 is now a development set); its effect on the orchestrator is
+   measured only on the v3 test (`reports/A1_advisor.md` 6.6-6.7).
    The profile is always shown and editable.
 8. **The fact lock checks figures, not meaning.** It refuses amounts, dates,
    periods, percentages, clauses and UINs no tool produced, and a short list of
@@ -345,7 +359,9 @@ only when a test shows it is gone.
    instead of naming the scenario's inputs). The demo runs the template path;
    a model is an opt-in. The two obvious next fixes (sex from the relation
    word; a scenario rule in the prompt) were found on the v2 set and need a
-   fresh test.
+   fresh test. *Both made 28 Nov* (items 7 and 11; orchestrator rule 8); the
+   fresh pre-registered v3 test (`reports/A1_v3_prereg.md`, with amendment A)
+   is their only measurement; result in `reports/A1_advisor.md` 6.7.
 11. **The explainer's typed path is keyword routing.** Field questions without
    the field's word fail on the template (PED waiting period 9 of 27,
    specified-disease 12 of 27 in step 5). In step 5 "buy" or "pregnancy" in an
@@ -354,8 +370,13 @@ only when a test shows it is gone.
    selected, a field or scenario question goes to the explainer; "रूम" is a
    room-rent word): post hoc on the same questions 337 of 350 reach the
    explainer. Still routed to the advisor: a question that states a condition
-   ("I already have diabetes ...", 10) or names a city (3). A typed "how much
-   will I pay" question with figures is not computed (the scenario form is).
+   ("I already have diabetes ...", 10) or names a city (3). *Since 28 Nov* a
+   typed "how much will I pay" question about the selected policy that states
+   the bill, the days and the sum insured runs the engine (as the "What would
+   I pay?" form does); otherwise the reply names all four inputs and points to
+   the form. The inputs are read by patterns: an amount without a label they
+   know, or two amounts for one input, is read as missing, and the reply asks
+   for it rather than guessing. Item 14 says what a typed "bill" means.
    Explainer gold is the parse, so a wrong parse answered faithfully counts as
    right; the template's citation lands on one of the field's evidence pages
    for 28% of answers.
@@ -363,7 +384,11 @@ only when a test shows it is gone.
    them** (one writer's phrasing, no users), and the profiles are the
    advisor's own generator. The v2 questions reuse step 5's structure and 76
    of its (policy, field) pairs, with new wordings; the v2 dialogue set had
-   one gold error (v2en05), reported beside the pre-registered numbers.
+   one gold error (v2en05), reported beside the pre-registered numbers. The
+   v3 dialogues (28 Nov) are drawn by a seeded generator from one author's
+   phrase tables, so their truth is structural but they are more regular than
+   real speech; 190 of the 250 v3 field/Hindi questions reuse a (policy,
+   field) pair from step 5 or v2 with a new wording.
 13. **Voice is tested on 30 real clips only** (15 English, 15 Hindi, read from a
    script by several speakers, not the owner; about 2 minutes of audio).
    Sarvam `saaras:v4` leads to the script's answer on 28 of 30 [0.79, 0.98]
@@ -377,6 +402,15 @@ only when a test shows it is gone.
    (Sarvam `bulbul`) from template questions; the test is the same 30 clips,
    so one or two clips move any rate (24 → 27 is McNemar p = 0.25, not
    significant).
+14. **A typed "bill" is read as the treatment cost, and the room is added on
+   top** (28 Nov, the scenario route in item 11). The engine adds days × room
+   rent to the amount the user calls the bill, as the "What would I pay?" form
+   does: "my bill is ₹2,00,000 for 4 days in a ₹8,000 a day room" is computed
+   on a bill of ₹2,32,000 (fixture `assistant_ask_scenario.json`). The reply
+   says so ("₹2,00,000 as the treatment cost, with the room ... added"), but a
+   user who meant the total, room included, gets a payout on a larger bill
+   than theirs. **Owner decision pending:** should a typed "bill" mean the
+   total? The v3 test's engine figures were computed the same way.
 
 ---
 
