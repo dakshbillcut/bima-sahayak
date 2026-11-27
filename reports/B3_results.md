@@ -114,6 +114,102 @@ McNemar (test, run 0, per method, every model pair): 50 comparisons, 43 signific
 | pal | opus-5-5 | sonnet-4-6 | +0.253 | 0 |
 | pal | opus-5-5 | sonnet-5-5 | +0.060 | 0.000365 |
 
+## With and without the ambulance-rule-ambiguous cases (owner decision, 27 Nov 2026)
+
+The engine now applies IRDAI List I item 67 (road ambulance is payable only as the policy's own
+capped benefit; lead prompt L8(b), `reports/A0b_engine_rules.md`). The B3 generator adds an
+"Ambulance charges" line to about a fifth of bills under a policy that states no ambulance benefit,
+so today's engine would pay **36 of the 300 test claims and 12 of the 100 stress claims** differently
+from their frozen keys. The keys stay frozen; those 48 claims are flagged as an "ambulance-rule
+ambiguity" (`results/engine_rule_impact.json`, `ambulance_rule_ambiguous`) and every score is given
+with and without them, and without them together with the 11 + 4 answer-key-audit flags (57 claims;
+6 are in both lists). Offline re-scoring of the stored outputs; no call was made. No model's wrong
+answer on the 36 test claims equals today's engine answer (models are told which lines are
+non-payable), so the higher scores without them mean those claims were harder, not that a model
+applied item 67. `python scripts/analyse_b3.py`.
+
+**Test set, all strata (run 0, default effort).**
+
+| Model | Method | All 300 [95% CI] | Excl. audit flags | Excl. ambulance (n 264) [95% CI] | Excl. both (n 259) |
+|---|---|---|---|---|---|
+| fable-5-2 | pal | 0.990 [0.971, 0.997] | 1.000 | 0.996 [0.979, 0.999] | 1.000 |
+| fable-5-2 | llm_direct | 0.987 [0.966, 0.995] | 1.000 | 0.996 [0.979, 0.999] | 1.000 |
+| opus-5-5 | pal | 0.983 [0.962, 0.993] | 0.990 | 0.996 [0.979, 0.999] | 1.000 |
+| sonnet-5-5 | llm_structured | 0.980 [0.957, 0.991] | 0.990 | 0.981 [0.956, 0.992] | 0.988 |
+| sonnet-5-5 | llm_direct | 0.973 [0.948, 0.986] | 0.986 | 0.977 [0.951, 0.990] | 0.985 |
+| opus-5-5 | llm_cot | 0.970 [0.944, 0.984] | 0.983 | 0.992 [0.973, 0.998] | 1.000 |
+| sonnet-5-5 | llm_cot | 0.967 [0.940, 0.982] | 0.986 | 0.977 [0.951, 0.990] | 0.985 |
+| opus-5-5 | llm_structured | 0.963 [0.935, 0.979] | 0.976 | 0.992 [0.973, 0.998] | 0.996 |
+| opus-5-5 | llm_direct | 0.953 [0.923, 0.972] | 0.965 | 0.974 [0.946, 0.987] | 0.981 |
+| sonnet-5-5 | pal | 0.923 [0.888, 0.948] | 0.941 | 0.928 [0.890, 0.953] | 0.938 |
+| sonnet-4-6 | llm_structured | 0.847 [0.801, 0.883] | 0.862 | 0.867 [0.821, 0.903] | 0.873 |
+| sonnet-4-6 | llm_direct | 0.787 [0.737, 0.829] | 0.806 | 0.818 [0.767, 0.860] | 0.830 |
+| haiku-5-5 | llm_structured | 0.767 [0.716, 0.811] | 0.765 | 0.773 [0.719, 0.819] | 0.772 |
+| sonnet-4-6 | llm_cot | 0.763 [0.712, 0.808] | 0.775 | 0.780 [0.727, 0.826] | 0.788 |
+| sonnet-4-6 | pal | 0.730 [0.677, 0.777] | 0.747 | 0.765 [0.710, 0.812] | 0.776 |
+| haiku-4-5 | pal | 0.717 [0.663, 0.765] | 0.723 | 0.731 [0.674, 0.781] | 0.738 |
+| haiku-4-5 | llm_cot | 0.700 [0.646, 0.749] | 0.702 | 0.705 [0.647, 0.756] | 0.710 |
+| haiku-5-5 | llm_direct | 0.653 [0.598, 0.705] | 0.661 | 0.663 [0.604, 0.717] | 0.672 |
+| haiku-5-5 | pal | 0.613 [0.557, 0.667] | 0.626 | 0.629 [0.569, 0.685] | 0.637 |
+| haiku-5-5 | llm_cot | 0.577 [0.520, 0.631] | 0.592 | 0.606 [0.546, 0.663] | 0.614 |
+| haiku-4-5 | llm_structured | 0.170 [0.132, 0.217] | 0.163 | 0.151 [0.113, 0.200] | 0.143 |
+| haiku-4-5 | llm_direct | 0.080 [0.054, 0.116] | 0.083 | 0.091 [0.062, 0.132] | 0.093 |
+
+**pass^3 on the hard stratum (runs 0-2).**
+
+| Model | Method | All (n 100) | Excl. audit flags | Excl. ambulance | Excl. both |
+|---|---|---|---|---|---|
+| opus-5-5 | pal | 0.99 | 1.000 | 0.989 (n 91) | 1.000 (n 90) |
+| opus-5-5 | llm_cot | 0.98 | 0.990 | 0.989 (n 91) | 1.000 (n 90) |
+| opus-5-5 | llm_structured | 0.97 | 0.980 | 0.989 (n 91) | 1.000 (n 90) |
+| sonnet-5-5 | llm_cot | 0.97 | 0.990 | 0.978 (n 91) | 0.989 (n 90) |
+| sonnet-5-5 | llm_structured | 0.97 | 0.980 | 0.967 (n 91) | 0.978 (n 90) |
+| opus-5-5 | llm_direct | 0.95 | 0.959 | 0.967 (n 91) | 0.978 (n 90) |
+| sonnet-5-5 | llm_direct | 0.92 | 0.939 | 0.934 (n 91) | 0.944 (n 90) |
+| sonnet-5-5 | pal | 0.91 | 0.929 | 0.934 (n 91) | 0.944 (n 90) |
+| haiku-4-5 | pal | 0.65 | 0.653 | 0.670 (n 91) | 0.667 (n 90) |
+| haiku-4-5 | llm_cot | 0.64 | 0.653 | 0.670 (n 91) | 0.678 (n 90) |
+| haiku-4-5 | llm_structured | 0.06 | 0.061 | 0.066 (n 91) | 0.067 (n 90) |
+| haiku-4-5 | llm_direct | 0.05 | 0.051 | 0.055 (n 91) | 0.056 (n 90) |
+
+**Stress set (100 claims).**
+
+| Model | Method | All (n 100) | Excl. audit flags | Excl. ambulance (n 88) | Excl. both (n 84) |
+|---|---|---|---|---|---|
+| sonnet-5-5 | llm_cot | 0.99 | 1.000 | 0.989 | 1.000 |
+| sonnet-5-5 | llm_structured | 0.99 | 0.990 | 0.989 | 0.988 |
+| sonnet-5-5 | pal | 0.98 | 0.990 | 0.977 | 0.988 |
+| sonnet-5-5 | llm_direct | 0.96 | 0.979 | 0.955 | 0.976 |
+| opus-5-5 | llm_direct | 0.94 | 0.948 | 0.977 | 0.988 |
+| opus-5-5 | llm_structured | 0.94 | 0.948 | 0.989 | 1.000 |
+| opus-5-5 | llm_cot | 0.93 | 0.948 | 0.977 | 1.000 |
+| opus-5-5 | pal | 0.93 | 0.948 | 0.977 | 1.000 |
+| haiku-4-5 | llm_cot | 0.72 | 0.729 | 0.739 | 0.750 |
+| haiku-4-5 | pal | 0.72 | 0.729 | 0.727 | 0.738 |
+| haiku-4-5 | llm_structured | 0.05 | 0.052 | 0.057 | 0.059 |
+| haiku-4-5 | llm_direct | 0.03 | 0.031 | 0.034 | 0.036 |
+
+**Direct method by effort (test set).**
+
+| Model | Effort | All 300 | Excl. ambulance (n 264) | Excl. both (n 259) |
+|---|---|---|---|---|
+| fable-5-2 | default | 0.987 | 0.996 | 1.000 |
+| haiku-4-5 | default | 0.080 | 0.091 | 0.093 |
+| haiku-5-5 | default | 0.653 | 0.663 | 0.672 |
+| haiku-5-5 | low | 0.597 | 0.617 | 0.622 |
+| opus-5-5 | default | 0.953 | 0.974 | 0.981 |
+| opus-5-5 | high | 0.967 | 0.985 | 0.988 |
+| opus-5-5 | low | 0.970 | 0.989 | 0.992 |
+| sonnet-4-6 | default | 0.787 | 0.818 | 0.830 |
+| sonnet-5-5 | default | 0.973 | 0.977 | 0.985 |
+| sonnet-5-5 | low | 0.783 | 0.818 | 0.819 |
+| sonnet-5-5 | medium | 0.733 | 0.761 | 0.764 |
+
+What changes in the plain answers: Opus 5.5 gains most (structured 0.963 → 0.992, direct
+0.953 → 0.974, PAL 0.983 → 0.996 on test; 0.93-0.94 → 0.977-0.989 on stress), so part of its
+gap to Fable 5.2 sits on these claims; Sonnet 5.5 barely moves. No ranking of models changes
+enough to alter answers 1 to 5, and the McNemar tests above are on all 300 claims.
+
 ## What was run, and what was not (owner's option 2, ~$99)
 
 | Run | Status | Ledger |
