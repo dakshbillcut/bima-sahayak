@@ -18,6 +18,7 @@ Used by A2 for the hospital's written estimate, and by A4 for the final bill.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 
@@ -76,12 +77,61 @@ HEAD_RULES: tuple[tuple[str, str], ...] = (
 )
 _HEAD_RX = tuple((h, re.compile(p, re.IGNORECASE)) for h, p in HEAD_RULES)
 
+#: The same heads, matched against the line with every space and mark taken
+#: out ("CBCwithESR" -> "cbcwithesr"). On scans the OCR drops spaces and glues
+#: the serial number to the first word, so the word boundaries the table
+#: above relies on are gone (B7: 260 investigation, 99 consumables and 95 room
+#: lines filed as "other" on 200 scanned bills). With no boundaries left,
+#: only keywords long enough not to turn up inside other words are matched
+#: anywhere; short ones (ICU, CBC, MRI, ECG...) only at the start of the line,
+#: after any serial number. "plate", "screw", "lens" and "lab" are left out:
+#: "Platelet count" and "Labour room" contain them.
+JOINED_RULES: tuple[tuple[str, str], ...] = (
+    ("ambulance", r"ambulance"),
+    ("icu", r"^\d*(?:icu|iccu|hdu|nicu)|intensivecare"),
+    ("doctor", r"surgeon|anaesthetist|anesthetist|professionalfee|consultation"),
+    ("implant", r"implant|stent|prosthe|pacemaker"),
+    ("pharmacy", r"pharmac|medicine|injection|tablet|ivfluid|^\d*inj"),
+    ("consumables", r"consumable|disposable|glove|syringe|gauze|cotton|mask|sundr|dressing|"
+                    r"cannula|catheter|collectionbag|urinebag|suture|bandage"),
+    ("investigation", r"patholog|radiolog|xray|investigation|echo|ultrasound|diagnos|biops|"
+                      r"culture|hba1c|profile|functiontest|tests?$|scan|"
+                      r"^\d*(?:ct|mri|usg|ecg|cbc|esr|lft|kft|rft)"),
+    ("ot", r"operationtheat|theatre|^\d*otcharge"),
+    ("doctor", r"consult|doctor|physician|visit|assistantfee|anaesthe|anesthe"),
+    ("nursing", r"nursing|nurse"),
+    ("room", r"room|accommodation|suite|^\d*ward|generalward"),
+    ("procedure", r"package|procedure|surgery|operation"),
+)
+_JOINED_RX = tuple((h, re.compile(p)) for h, p in JOINED_RULES)
+
+
+def _first_head(text: str, rules) -> str | None:
+    for head, rx in rules:
+        if rx.search(text):
+            return head
+    return None
+
 
 def classify_head(description: str) -> str:
-    for head, rx in _HEAD_RX:
-        if rx.search(description):
-            return head
-    return "other"
+    """The billing head, by keyword; "other" when no keyword is found.
+
+    The ordinary table decides every line it can. Only a line it calls
+    "other" is looked at again: first with full-width characters folded and a
+    glued serial number split off ("1Room charges" -> "1 Room charges"), then
+    with every space removed against ``JOINED_RULES``. So no line that had a
+    head before this fallback existed has a different one now.
+    """
+    head = _first_head(description, _HEAD_RX)
+    if head:
+        return head
+    folded = unicodedata.normalize("NFKC", description).strip()
+    folded = re.sub(r"^(\d{1,3})(?=[A-Za-z]{2})", r"\1 ", folded)
+    head = _first_head(folded, _HEAD_RX)
+    if head:
+        return head
+    joined = re.sub(r"[^a-z0-9]", "", folded.lower())
+    return _first_head(joined, _JOINED_RX) or "other"
 
 
 def _num(raw: str) -> Decimal | None:
