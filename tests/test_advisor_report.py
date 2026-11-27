@@ -144,6 +144,16 @@ def test_order_follows_the_criterion_with_ties_by_name():
         assert [e["position"] for e in rows] == list(range(1, len(rows) + 1))
 
 
+def test_ties_are_broken_by_product_name_case_insensitive():
+    # ADVISOR.md section 4 (28 Nov): a lower-case name sorts among the others.
+    rows = [{"doc_id": d, "product": n, "total_you_pay": 0,
+             "expected_you_pay_per_year": 0, "premium": {"known": False}}
+            for d, n in (("d1", "Zeta Care"), ("d2", "content__dam__x"), ("d3", "Alpha"),
+                         ("d4", "beta"))]
+    assert [e["product"] for e in rp.order(rows, "lowest_out_of_pocket")] == [
+        "Alpha", "beta", "content__dam__x", "Zeta Care"]
+
+
 def test_metamorphic_a_policys_numbers_do_not_depend_on_the_others():
     full = {e["doc_id"]: e for e in _report()["policies"]}
     some = list(full)[::7]

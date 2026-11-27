@@ -4,8 +4,8 @@ Decision support, not advice (plan Part 1 rule 3; owner decision L13). The
 report filters by what can be checked (``eligibility``), runs the engine on
 the household's basket (``simulate``), and orders by the criterion the user
 picks. It never ranks by judgement: every position follows from one number
-the user chose to sort by, ties broken by product name, and the criterion
-only reorders the listed set (ADVISOR.md section 4).
+the user chose to sort by, ties broken by product name (case-insensitive),
+and the criterion only reorders the listed set (ADVISOR.md section 4).
 
 Each listed policy carries: out-of-pocket per basket claim and in total (with
 each deduction's clause), the expected cost a year (NSS-weighted), the premium
@@ -182,7 +182,8 @@ def _sort_key(criterion: str, entry: dict) -> tuple:
 
 
 def order(entries: list[dict], criterion: str) -> list[dict]:
-    """Sort by the user's criterion; ties by product name, then document id."""
+    """Sort by the user's criterion; ties by product name (case-insensitive), then
+    document id (ADVISOR.md section 4)."""
     return sorted(entries, key=lambda e: _sort_key(criterion, e))
 
 
