@@ -8,11 +8,10 @@ Each track writes only under its own heading; from 27 Nov the lead writes under 
 
 ### Report L1: 28 November 2026 (A5, A3 and A1 entries, and the combined report)
 
-Written on `lead/records`, rebased on `lead/integ` at `42643c8`: every stream is merged except `lead/a1-evals`
-(A1 step 5) and `lead/a8` (FEATURES, DEMO_SCRIPT, LAPTOP_SETUP, API contract generator). Every number is a row of
-`reports/HEADLINE_NUMBERS.md` (cited by id) or names its result file. Bills, letters, users, households and
-illustrations are synthetic unless a row says otherwise. Placeholders the lead fills after the merge:
-`[PENDING lead/a1-evals]`.
+Written on `lead/records`, rebased on `lead/integ` at `04d2905`. Every stream is merged, including `lead/a1-evals`
+(A1 step 5) and `lead/a8` (part 1). Every number is a row of `reports/HEADLINE_NUMBERS.md` (cited by id) or names
+its result file. Bills, letters, users, households and illustrations are synthetic unless a row says otherwise. The
+one remaining placeholder is `[PENDING C3/C4 adjudication]` (the adjudicated C4 gold).
 
 #### A5: the appeal writer (Track A, tag `v0.6-appeal`; then lead/handchecks and lead/appeal-ui)
 
@@ -50,7 +49,7 @@ illustrations are synthetic unless a row says otherwise. Placeholders the lead f
 * **Dispute evidence:** per ground, from the Ombudsman awards, with redacted excerpts (N-B6-3; caveats on screen).
 * **Owner's question:** none. The display rule follows the evidence.
 
-#### A1: advisor, explainer and voice (Track A step 1; lead/a1-advisor steps 2–3; lead/voice; step 5 running)
+#### A1: advisor, explainer and voice (Track A step 1; lead/a1-advisor steps 2–3; lead/voice; lead/a1-evals step 5)
 
 * **Built.**
   * The explainer (step 1, `e3ce3a8`): the IRDAI standard definitions, a clause store and BM25 per policy, and the fact
@@ -72,9 +71,23 @@ illustrations are synthetic unless a row says otherwise. Placeholders the lead f
     Domain adaptation on synthetic speech of common insurance questions helps whisper-medium (WER 0.191 → 0.058,
     24 → 27 / 30, the gain all on Hindi; N-V-2, N-V-3) but does not beat Sarvam, which stays the product path (N-V-4).
     $4.77 of $20.
-* **Step 5 evaluations:** `[PENDING lead/a1-evals]` (HEADLINE N-A1-S5). These are the 100 profiles against an
-  independent script, 50 dialogues (slot accuracy, intent-routing P/R/F1), 350 explainer questions × 3, the lock's
-  violation rate before the lock per fault type (P/R/F1), and two orchestrators (cheapest that passes).
+* **Step 5 evaluations** (synthetic; pre-registered in `reports/A1_eval_prereg.md`; `results/a1_eval.json`;
+  `reports/A1_advisor.md` §3):
+  * **Decision: neither Haiku 5.5 nor Sonnet 5.5 passes P1–P10, so the template path stays the default** (N-A1-1).
+    The real failure is P5: when the profile becomes complete, the reply describes the fit report on 7 of 50 final
+    turns (Haiku) and 27 of 50 (Sonnet). P7 and P8 fail mostly on declines that quote a policy figure.
+  * Shortlist against an independent script, 100 profiles: basket out-of-pocket within ₹1 on 100 / 100 (N-A1-2).
+    The eligibility filter as a "not eligible" detector has F1 0.975 (N-A1-3).
+  * Dialogue slot accuracy: template 0.659, Haiku 0.970, Sonnet 0.964 (N-A1-4). Intent routing has F1 1.0, but 44 of
+    350 explainer questions are routed to the advisor (N-A1-5).
+  * Explainer answers (field and Hindi): 0.740 / 0.975 / 0.979 (N-A1-6). Abstention F1 is 0.703–0.739 as
+    pre-registered, 0.917–0.925 post hoc (N-A1-7). Citation accuracy 0.281 (N-A1-10).
+  * Violation rate before the lock: 4.4% (Haiku), 3.6% (Sonnet) (N-A1-11). The lock on natural first attempts: P 0.174,
+    R 0.714, **F1 0.280** (332 false alarms on figures in quoted clauses; it does not read Hindi section words;
+    N-A1-12). On planted faults it catches 960 / 960 (N-A1-13).
+  * $16.87 over 5,049 calls (N-A1-14). The voice official re-score is 28 / 30 (N-A1-15).
+* **Owner's question:** none. The decision rule was pre-registered. The P5 prompt fix needs fresh dialogues, because
+  the step-5 set has been used.
 * **Limits:** `docs/LIMITATIONS.md`, "The advisor" (eligibility mostly not stated, premiums missing, ties at CGHS
   prices, a stated basket model, candidates are documents).
 
@@ -86,11 +99,14 @@ illustrations are synthetic unless a row says otherwise. Placeholders the lead f
 
 * **Merged to the integration branch since 27 Nov:** `d42b0ce`, `9575ea6`, `f8eb195`, `5b7252b`, `b4dfee0`,
   `cc664ff`, `a9b0649`, `331960f`, `d169e41`, `0878ce6`, `ab016a4`, `52a362b`, `eb2d9a2`, `e1c10da`, `5f1a0f6`,
-  `c1ae786`, `b708d0e`. `PROGRESS.md` (Lead, 28 Nov) lists what each brought.
-* **Worktrees still open:** `bima-lead-a1-evals`, `bima-lead-a8`, `bima-lead-b6` (merged), `bima-lead-voice`
-  (merged), `bima-lead-integ`, `bima-lead-records` (this one). So `git worktree list` does **not** yet show only
-  the lead's checkout. Copy `bima-lead-b6/runs/b6_model_v2/` and `bima-lead-voice/models/voice_adapt/` before
-  removing them.
+  `c1ae786`, `b708d0e`, `11518e6` (lead/a1-evals), `d1793cf` (lead/a8 part 1). `PROGRESS.md` (Lead, 28 Nov) lists
+  what each brought.
+* **Worktrees:** at the time of writing, `git worktree list` showed the lead's checkout plus `bima-lead-*`
+  worktrees, the integration one and this one among them. The lead removes them after this merge, so it does **not**
+  yet show only the lead's checkout.
+* **Copied out of the worktrees:** the B6 retrain records (`bima-sahayak/runs/b6_b6_model_v2/`), the voice adapters
+  (`bima-sahayak/models/voice_adapt/`) and `bima-trackB`'s weights and runs (`models/a3_v3`, `models/b6`,
+  `runs/trackB_*`).
 * **`main`** is at `2869933`. Pushing is the lead's job after the merge.
 * **This branch:** {{GREEN}}.
 
@@ -134,8 +150,9 @@ scored on the human test set: 183 clauses, interim gold (`results/b6_gold_scores
 
 #### 4. A1 status (report-back 4)
 
-Steps 1–3 are merged and the voice adaptation is merged (above). The step-5 evaluations are running in
-`lead/a1-evals`: `[PENDING lead/a1-evals]`. Spend on `A1_advisor` so far is in item 7.
+Done. Steps 1–3, the voice adaptation and step 5 are all merged. **No orchestrator passed, so the template path
+ships** (N-A1-1). The evaluation numbers are in the A1 entry above (N-A1-1 to N-A1-15) and in the F1 table (row 8).
+`A1_advisor` spent $17.13 of $40 in all (item 7).
 
 #### 5. Voice adaptation (report-back 5)
 
@@ -153,7 +170,8 @@ PAN-shaped strings (8) (N-B9-2).
 #### 7. Spend against every cap (report-back 7)
 
 The figures come from `PYTHONPATH=src python -m bima.llm.budget`, read 27 Nov 21:34 UTC (28 Nov 03:04 IST), with
-no reservation open. **No cap is exceeded.** The A1 step-5 runs are still spending on `A1_advisor`.
+no reservation open. The ledger's last event was 27 Nov 20:28 UTC, after every stream's paid runs. **No cap is
+exceeded.**
 
 | Cap | Cap $ | Spent $ | Left $ | Calls |
 |---|---:|---:|---:|---:|
@@ -179,9 +197,11 @@ no reservation open. **No cap is exceeded.** The A1 step-5 runs are still spendi
 **All-time spend.**
 * The reconciled figure is **$298.39**, at 27 Nov 18:30 UTC (S4). It is $18.00 before the ledger (S1), plus $250.39
   billed in the ledger, plus the $30.00 estimate.
-* Since then the ledger has grown by $16.88, almost all of it `A1_advisor` (the step-5 evaluations).
-* On this reading the all-time total is $18.00 + $297.27 = **$315.27**. That is the ledger reading, not yet
-  reconciled: re-run `python scripts/spend_reconciliation.py` after the `lead/a1-evals` merge `[PENDING lead/a1-evals]`.
+* Since then the ledger has grown by $16.88, almost all of it `A1_advisor` (the step-5 evaluations, $16.87).
+* **Final, reconciled: $315.27** = $18.00 + $267.27 billed + $30.00 estimate (HEADLINE S5). This is from
+  `scripts/spend_reconciliation.py`, re-run 28 Nov; `reports/SPEND_RECONCILIATION.md` and
+  `docs/paper/figures_data/spend_by_task.csv` were regenerated.
+* By provider: Anthropic direct $244.67, OpenRouter $17.80 + $18.00, Sarvam $4.79.
 * There is no Anthropic console figure to check it against (owner item 6).
 
 #### 8. What needs the owner, with the time each takes (report-back 8)
@@ -251,7 +271,11 @@ Method, from `reports/F1_TABLE.md`:
 | 8 | A5 claim number from the settlement letter | reader | micro, one class | 174 / 0 / 0 | 1.000 | 1.000 | **1.000** [1.000, 1.000] | letter (347) | generator + 3 hand-written, synthetic | N-A5-CN |
 | 8 | A6 upload reader, own layouts | health / life | micro | 116 / 0 / 0; 231 / 0 / 0 | 1.00 | 1.00 | **1.00**; **1.00** | schedule (30; 30) | synthetic | N-A6-2 |
 | 8 | A6 upload reader, unseen wording | health / life | micro | 8 / 0 / 29; 22 / 0 / 52 | 1.00 | 0.22; 0.30 | **0.36** [0.26, 0.43]; **0.46** [0.40, 0.50] | schedule (10; 10) | synthetic | N-A6-2 |
-| 8 | A1 lock violations caught (per fault type), eligibility filter, intent routing | advisor | micro / macro | | | | `[PENDING lead/a1-evals]` | profile / dialogue | | N-A1-S5 |
+| 8 | A1 eligibility filter, "not eligible" as the positive | filter v. independent script; v. adjudicated truth | micro | 1,273 / 22 / 44 | 0.983 | 0.967 | **0.975** [0.952, 0.987]; **0.991** [0.975, 1.0] (FN 0) | profile-policy pair (11,000; bootstrap over 100 profiles) | independent script / adjudicated | N-A1-3 |
+| 8 | A1 intent routing in dialogues | router (same on every arm) | micro | explain 11/11, profile 151/151 | 1.0 | 1.0 | **1.0** | turn (162) | scripted dialogues, synthetic | N-A1-5 |
+| 8 | A1 abstention (positive = abstain) | template / Haiku 5.5 / Sonnet 5.5 | micro | Haiku 136 / 101 / 14; Sonnet 133 / 77 / 17 | | | 0.712 / **0.703** / **0.739**; post hoc (scenario questions out of the negatives) Haiku 0.925 [0.869, 0.967], Sonnet 0.917 [0.863, 0.960] | question (350 × samples) | written questions, synthetic | N-A1-7 |
+| 8 | A1 fact lock on natural first attempts | lock v. an independent checker | micro; macro (amount, clause, language, period) | 70 / 332 / 28 | 0.174 | 0.714 | **0.280** [0.227, 0.328]; macro 0.373 | reply (2,410) | independent checker (no LLM) | N-A1-12 |
+| 8 | A1 fact lock on planted faults | lock | per type (8) | 960 / 0 / 0 | 1.0 | 1.0 | **1.0** each (an upper bound on recall: clear faults only) | reply (120 × 8) | planted | N-A1-13 |
 
 **Not averaged** (fewer than 5 positives): A4 kind `W_prop_exempt_heads` (2 positives, both found); B7 head
 `procedure` (no true line); B6 `hidden_limitation` (3 test positives) and `conflicting` (0).
