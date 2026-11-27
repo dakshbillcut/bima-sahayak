@@ -107,8 +107,8 @@ def main() -> None:
     for name, texts in hyps.items():
         for clip, q in refs.items():
             hyp = [signature(explain.answer(s, texts[clip])) for s in specs]
-            same = sum(h == r for h, r in zip(hyp, ref_sig[clip]))
-            same_d = sum(h == r for h, r in zip(hyp, digit_sig[clip]))
+            same = sum(h == r for h, r in zip(hyp, ref_sig[clip], strict=True))
+            same_d = sum(h == r for h, r in zip(hyp, digit_sig[clip], strict=True))
             rows.append({"system": name, "clip": clip, "language": clip.split("_")[1],
                          "in_explainer_scope": clip not in OUT_OF_EXPLAINER_SCOPE,
                          "script_route": ref_route[clip],
