@@ -1,20 +1,48 @@
-# Demo script — 8 minutes
+# Demo script
 
 **Before you start:** set `BIMA_MODE=offline` in `.env` (or have no `.env` at
 all). Run the demo offline even if the wifi works. Nothing on this script needs
-the internet, and a dropped connection mid-sentence is the only thing that can
-go wrong.
+the internet except the optional voice beat, and a dropped connection
+mid-sentence is the only thing that can go wrong.
 
 ```
 python scripts/doctor.py        # should end "The demo will run."
 python prototype/app.py         # opens http://127.0.0.1:8000
 ```
 
-The figures below are what should appear on screen. They are asserted by
-`tests/test_demo_smoke.py`, so if one differs, the test is failing too and the
-engine changed.
+Every figure below is what should appear on screen, and every step names the
+test that pins it. If a figure differs, that test is failing too and the
+engine (or the data) changed. Every bill, schedule, letter, household and
+illustration in this script is **synthetic or invented**; the policies are real
+parsed wordings.
+
+## Running order
+
+| Part | Steps | Time |
+|---|---|---|
+| The engine everything rests on | 0 to 5 ("After the bill") | 7 min |
+| **The five capabilities, end to end** | | |
+| 1. The advisor chatbot, with voice | A1 · Find a policy, A1 · Ask about a policy | 3 min |
+| 2. The dicey-terms model | A3 · Terms to watch | 1 min |
+| 3. The personal pre-hospital estimate | A2 · My policy, W2 · pre-authorisation, A2b · procedure picker | 3½ min |
+| 4. The claim understander | A4 · My claim, A4b · ICU bill | 3½ min |
+| 5. The appeal writer | A5 · Appeal | 2 min |
+| The other screens | A6 · My policies, A7 · ULIP, V1 · Policy scores, W1 · Insurer scorecard, W4 · Porting, V0 · Before admission | 8 min |
+| The prepared question | 6 | ½ min |
+
+About 30 minutes in full. For an 8-minute slot do 0, 1, 4, A4 (to the four
+figures) and 6.
+
+Run the whole check before a demo (about a minute; the render checks need
+`cd web && npm run build` first and Chrome):
+
+```
+python -m pytest tests/test_demo_smoke.py tests/test_demo_screens.py tests/test_demo_mypolicy.py tests/test_demo_product.py tests/test_demo_claim.py tests/test_demo_appeal.py tests/test_demo_portfolio.py tests/test_demo_ulip.py -q
+```
 
 ---
+
+# The engine everything rests on
 
 ## 0 · The opening line (30 seconds)
 
@@ -27,11 +55,15 @@ Point at the banner: **Offline mode**. Say it plainly:
 > Nothing here is calling a language model. Every rupee comes from deterministic
 > code with the clause that authorised it.
 
+**Pinned by** `tests/test_demo_smoke.py::test_server_starts_offline_with_no_keys`,
+`::test_demo_script_figures_are_what_the_demo_returns` (HEADLINE E2).
+
 ---
 
 ## 1 · The room upgrade (2 minutes) — the heart of the demo
 
-Already selected on load. Point at the four figures across the top:
+Already selected on load (**After the bill**, the default screen, or `#claim`).
+Point at the four figures across the top:
 
 | | |
 |---|---|
@@ -64,6 +96,10 @@ Point at the clause chip `4.3` beside it:
 > And it says which clause did it. That is the difference between an accusation
 > and an explanation.
 
+**Pinned by** `tests/test_demo_smoke.py::test_demo_script_figures_are_what_the_demo_returns` (the `room_upgrade` case),
+`::test_step_1_the_proportionate_deduction_is_the_largest_and_dwarfs_the_room`,
+and on the rendered page `::test_the_figures_reach_the_rendered_page`.
+
 ---
 
 ## 2 · The counterfactual (1 minute)
@@ -84,6 +120,9 @@ Optionally go back to scenario 1 and set **Room cap** to `0.5`:
 > Halve the entitlement and the proportionate deduction grows. You can see the
 > clause working.
 
+**Pinned by** `tests/test_demo_smoke.py::test_demo_script_figures_are_what_the_demo_returns` (the `within_entitlement` case).
+The room-cap change is qualitative (no figure is read aloud).
+
 ---
 
 ## 3 · Repudiation (45 seconds)
@@ -94,6 +133,8 @@ Click **Pre-existing, inside the waiting period**.
 > pre-existing conditions. The screen does not just say "rejected" — it names
 > the ground and the clause, which is what a complaint to the ombudsman has to
 > contain.
+
+**Pinned by** `tests/test_demo_smoke.py::test_step_3_repudiation_names_its_ground`.
 
 ---
 
@@ -127,6 +168,12 @@ Back to **The room upgrade**. Scroll to the gate.
 
 Return the slider to 100%.
 
+**Pinned by** `tests/test_demo_smoke.py::test_step_4_the_gate_passes_the_engines_own_answer`,
+`::test_step_4_dragging_the_slider_down_is_caught`,
+`::test_step_4_plus_ten_percent_is_not_caught_and_the_width_explains_why`
+(HEADLINE E3); 0 / 704 → 704 / 704 is HEADLINE G1 (`reports/03_verification.md`,
+`tests/test_api_adjudicate.py`).
+
 ---
 
 ## 5 · The audit trail and the bill (1 minute)
@@ -144,38 +191,133 @@ Scroll to **The bill**. Point at the IRDAI status column:
 
 Edit a line amount and watch everything recompute.
 
----
-
-## 6 · The prepared question (30 seconds)
-
-**"What if the language model gets it wrong?"**
-
-> It cannot, on anything that matters, because no language model produces any
-> number you have seen. The settlement, the deductions, the eligibility and the
-> interval are deterministic code. A model's only job here is to phrase an
-> explanation, and the demo is running with that switched off entirely.
->
-> And when a model *does* propose a settlement — which is the experiment behind
-> this — the gate checks it. That is where 0 of 704 became 704 of 704.
+**Pinned by** `tests/test_demo_smoke.py::test_step_5_audit_trail_is_present_and_reconciles`,
+`::test_step_5_the_non_payable_items_the_script_names_are_marked`.
 
 ---
 
-## V1 · Policy scores (1 minute)
+# The five capabilities, end to end
 
-Open **Policy scores** and sort by **coverage**. Say:
+## A1 · Find a policy: the advisor (2 minutes)
 
-> Two scores, never merged: how clearly the wording is written, and how much
-> it pays on the same standard set of claims. 98 of 133 wordings state no
-> room-rent rule, so they get no coverage score, not a zero.
+*Capability 1: the advisor chatbot, with voice.*
 
-Find **Care Plus** (Care Health, `CHIHLIP22047V012122`): coverage **71.6**.
+Open **Find a policy**. The notice at the top stays on screen: this compares
+policies on your answers; it is not a recommendation by a licensed adviser,
+and there is no commission. Type (or, with voice on, **Speak**):
 
-> Until 16 November this read 80.0. The policy excludes maternity (IRDAI
-> code Excl18), and the score now applies each policy's own exclusions, so
-> the standard maternity claim pays nothing here. 24 of the 35 scored
-> policies moved this way.
+`I am 38, my wife is 36 and we plan a baby. 5 lakh cover, hospital prices about 2x, room 6000 a day`
+
+> The profile fills in under the chat: two members, ₹5,00,000, a room at
+> ₹6,000 a day, twice the CGHS rate, a planned child. Each value says "from
+> what you said: check it", and every one can be edited. The reply: 45 of the
+> 110 standalone hospitalisation policies are listed and 65 are left out (64
+> exclude maternity or make its waiting period too long; 1 does not offer a
+> ₹5 lakh sum insured), and the household's basket of 4 likely claims (two
+> hernia repairs, a normal and a caesarean delivery, priced from the CGHS 2020
+> list) comes to bills of ₹2,04,614. The first policies tie at ₹0 out of
+> pocket and are in name order, which the reply says.
+
+Point at **1 of them meets every condition**: for the other 44, entry ages or
+sum-insured options are not stated in the policies as we parsed them, so they
+say "confirm on the insurer's page". Nothing unchecked is called eligible.
+
+Change **Order by** to *Lowest premium* and click **Update the report**: the
+same 45 policies, and every premium reads "not available", because no
+insurer's printed premium table for these products is on file and the advisor
+never invents one. Open a policy's details: each claim's deductions with their
+clauses, the terms to watch, the porting dates from the current policy and
+the insurer's scorecard, not ranked.
+
+Offline, every reply is a template from the tools; with a model switched on,
+the model only phrases the tools' results and the same check refuses any
+figure they did not produce.
+
+**Pinned by** `tests/test_demo_smoke.py::test_step_a1_advisor_reply_is_what_the_script_reads`
+(the reply's figures, offline, `today` 2026-11-27) and the `advisor_fit` /
+`assistant_turn*` contract tests; render check `::test_every_other_screen_renders_from_its_deep_link[advisor]`.
+Evidence: `reports/A1_advisor.md` §2.
+
+---
+
+## A1 · Ask about a policy (1 minute)
+
+Open **Ask about a policy** and click **Use the worked example** (Care Heart).
+Click **What is the room rent limit?**
+
+> "Room rent is covered up to 1% of the sum insured per day. Room category:
+> Single Private Room." Under it is the clause: page 10 of the wording, in the
+> policy's own words. Every figure in the answer came from the policy's parsed
+> fields, and a check refuses any figure that did not.
+
+Click **प्रतीक्षा अवधि कितनी है?**
+
+> The same tools, answered in Hindi: 30 days initial and 24 months for
+> pre-existing diseases. The two waiting periods we could not read are said to be
+> unread, not absent, and the clauses that mention them are shown.
+
+Click **Does it cover space travel?**
+
+> When nothing in the policy matches, it says the policy does not say. It
+> does not guess.
+
+Under **What would I pay?**, leave ₹2,00,000, ₹5,00,000, 4 days, ₹8,000 a day,
+and click **Work it out**:
+
+> On a bill of ₹2,32,000, the policy would pay ₹2,20,000 and you would pay
+> ₹12,000: the engine's figure, with every deduction and its clause. The sum
+> insured is asked for, because a wording never states yours.
+
+**Voice (only with `BIMA_MODE=online`, `SARVAM_API_KEY` and `BIMA_SPEND_LEDGER`
+set; otherwise skip it).** Click **Speak**, say "मेरी पॉलिसी में रूम रेंट की
+लिमिट कितनी है?", then click **Stop**.
+
+> The words heard appear in the box, so you can see what the system understood,
+> and they are answered like typed text. Speech goes to Sarvam through our
+> server, and the key never reaches the browser. On 30 recorded questions from
+> several speakers, the transcript led to the same answer as the typed question
+> on **[voice figure: to be updated by the lead when lead/voice and the A1
+> step-5 evaluations merge; 28/30 after the number-word fix, `reports/A1_advisor.md`
+> §2, while `reports/A1_voice.md` still prints the earlier 24/30]**.
+
+Click **Listen** under the answer: it is read aloud in the answer's language.
+With voice off, both buttons explain why and the text box works as before.
+
+**Pinned by** `tests/test_demo_screens.py::test_a1_ask_the_three_questions`,
+`::test_a1_ask_what_would_i_pay`; voice: `tests/test_api_voice.py` (fake Sarvam),
+`tests/test_voice_ledger.py` (every call charged to the ledger first). The voice
+figure is a measurement, not a test (`scripts/eval_a1_voice.py`).
+
+---
+
+## A3 · Terms to watch (1 minute)
+
+*Capability 2: the dicey-terms model.*
+
+Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
+
+> Three things. First, terms worse than most of the 123 in-patient policies we
+> have that state the same term: for this policy, none is in the worst
+> quarter, and it says so rather than inventing a warning. Second, clauses a
+> trained model thinks can be read against you, which we mark provisional,
+> because people have not yet checked its labels. Third, what happens when
+> such terms reach the Ombudsman: how often the policyholder won (on policy
+> exclusions, 305 of 629 decided complaints), with an award excerpt that has
+> the names removed.
+
+The second part (the model's clause flags, their counts and thresholds) is
+**pending lead/b6**: the B6/C4 stream replaces the silver-label model and its
+thresholds. Read no count from that panel until it merges.
+
+**Pinned by** `tests/test_demo_screens.py::test_a3_star_net_plus_market_and_evidence`
+(market comparison, evidence, every model flag provisional); `tests/test_api_terms.py`,
+`tests/test_terms_market.py`. Evidence: `docs/TERM_FLAGS.md`, HEADLINE N-B6-3.
+
+---
 
 ## A2 · My policy: the estimate on your own policy (2 minutes)
+
+*Capability 3: the personal pre-hospital estimate.*
 
 Open **My policy** and click **Load the worked example**. Say what it is:
 
@@ -221,6 +363,11 @@ estimate again:
 
 Cover left this year: ₹8,25,000 before, ₹6,88,470 after.
 
+**Pinned by** `tests/test_demo_mypolicy.py` (every figure in this section;
+`::test_every_figure_in_the_demo_script_section_is_one_of_these`), render check
+`tests/test_demo_smoke.py::test_the_lead_product_screens_render_from_their_deep_links` (`mypolicy`).
+Evidence: `reports/A2_personal_estimate.md` (30 / 30 synthetic users exact; HEADLINE E6).
+
 ## W2 · The pre-authorisation pack, on your policy (1 minute)
 
 Straight after the A2 estimate above (hospital estimate confirmed), open
@@ -236,6 +383,10 @@ click **Build the pack on my policy**:
 > else is left blank for the hospital. **Type the policy's terms** is still
 > there for a policy that is not in the library.
 
+**Pinned by** `tests/test_demo_product.py::test_the_pack_on_my_policy_figures`,
+render check `tests/test_demo_smoke.py::test_the_lead_product_screens_render_from_their_deep_links` (`preauth`).
+Evidence: `reports/LEAD_product.md` §1.
+
 ## A2b · No hospital estimate yet: pick the procedure (30 seconds)
 
 Back on **My policy**, click **Load the worked example** again and do not
@@ -249,9 +400,14 @@ and **Search**; pick **Femoral Hernia Repair**, ₹18,285, CGHS rate list (NABH)
 > city multiplier is our assumption and the screen says so; hospitals are not
 > bound by these rates, so change the cost if yours quoted more.
 
+**Pinned by** `tests/test_demo_product.py::test_the_picked_procedure_figures`.
+Evidence: `reports/LEAD_product.md` §2.
+
 ---
 
 ## A4 · My claim: from the bill to what you may be owed (3 minutes)
+
+*Capability 4: the claim understander.*
 
 Open **My claim** and click **Load the worked example**. Say what it is:
 
@@ -300,6 +456,11 @@ Click **Prepare my claim pack**:
 > for bank details. A checklist, and a cover letter. No language model wrote
 > any of it.
 
+**Pinned by** `tests/test_demo_claim.py` (every figure in this section;
+`::test_every_figure_in_the_demo_script_section_is_one_of_these`), render check
+`tests/test_demo_smoke.py::test_the_lead_product_screens_render_from_their_deep_links` (`myclaim`).
+Evidence: `reports/A4_claim_understander.md` (HEADLINE E5, E5-F1, N-A4-IMG).
+
 ## A4b · An ICU-only bill (30 seconds)
 
 Click **Load the ICU example**, then **Read the bill**, **I have checked these
@@ -311,7 +472,11 @@ lines against the bill** and **Check my claim** (no insurer letter):
 > ₹79,300. A stay with both ward and ICU days is still checked on the ward days
 > only, and the screen says why: no regulation we hold says how the two combine.
 
+**Pinned by** `tests/test_demo_product.py::test_the_icu_bill_figures`.
+
 ## A5 · Appeal: from the claim to the Ombudsman (2 minutes)
+
+*Capability 5: the appeal writer.*
 
 Stay on **My claim** after **Check my claim**. In the red note ("2 deduction(s)
 are not supported"), click **Write the appeal letter**.
@@ -365,92 +530,71 @@ Scroll down to **Model estimates: not a decision**:
 > about proportionate deduction, so they are not comparable, and it marks
 > that it was trained on them.
 
-## A3 · Terms to watch (1 minute)
-
-Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
-
-> Three things. First, terms worse than most of the 123 policies we have that
-> state the same term: for this policy, none is in the worst quarter, and it
-> says so rather than inventing a warning. Second, clauses a trained model
-> thinks can be read against you, which
-> we mark provisional, because people have not yet checked its labels. Third,
-> what happens when such terms reach the Ombudsman: how often the policyholder
-> won, with an award excerpt that has the names removed.
+**Pinned by** `tests/test_demo_appeal.py` (the three figures, the claim number,
+the Hindi line in the PDF, the model estimates, the entailment readings);
+`tests/test_demo_screens.py::test_a5_ombudsman_step_eligible_and_its_last_day`
+(eligible, last day 25 September 2027); render check
+`tests/test_demo_smoke.py::test_every_other_screen_renders_from_its_deep_link[appeal]`.
+Evidence: `reports/A5_appeal.md` (HEADLINE N-A5-FL, N-A5-CN, N-A5-WIN, N-A5-ENT,
+N-A5L-1, N-C7-3).
 
 ---
 
-## A1 · Find a policy: the advisor (2 minutes)
+# The other screens
 
-Open **Find a policy**. The notice at the top stays on screen: this compares
-policies on your answers; it is not a recommendation by a licensed adviser,
-and there is no commission. Type (or, with voice on, **Speak**):
+## A6 · My policies: the family's cover on one page (2 minutes)
 
-`I am 38, my wife is 36 and we plan a baby. 5 lakh cover, hospital prices about 2x, room 6000 a day`
+Open **My policies**. Click **Load the synthetic example household**, then
+**Check my policies**. Say first:
 
-> The profile fills in under the chat: two members, ₹5,00,000, a room at
-> ₹6,000 a day, twice the CGHS rate, a planned child. Each value says "from
-> what you said: check it", and every one can be edited. The reply: 45 of the
-> 110 standalone hospitalisation policies are listed and 65 are left out (64
-> exclude maternity or make its waiting period too long; 1 does not offer a
-> ₹5 lakh sum insured), and the household's basket of 4 likely claims (two
-> hernia repairs, a normal and a caesarean delivery, priced from the CGHS 2020
-> list) comes to bills of ₹2,04,614. The first policies tie at ₹0 out of
-> pocket and are in name order, which the reply says.
+> The family, both schedules, the employer cover and the endowment are
+> invented. The health policy's rules are a real wording from the library:
+> Star Health Assure. Nothing is fetched from any account aggregator or ABHA:
+> the user uploads or pastes their own schedules, and nothing is stored.
 
-Point at **1 of them meets every condition**: for the other 44, entry ages or
-sum-insured options are not stated in the policies as we parsed them, so they
-say "confirm on the insurer's page". Nothing unchecked is called eligible.
+Point at **Gaps**:
 
-Change **Order by** to *Lowest premium* and click **Update the report**: the
-same 45 policies, and every premium reads "not available", because no
-insurer's printed premium table for these products is on file and the advisor
-never invents one. Open a policy's details: each claim's deductions with their
-clauses, the terms to watch, the porting dates from the current policy and
-the insurer's scorecard, not ranked.
+> Suresh, 68, is on no policy. And the hernia cover for Rohan and Anita is
+> still in its 24-month waiting period under the Star policy, until
+> 15 March 2027 (clause Excl02).
 
-Offline, every reply is a template from the tools; with a model switched on,
-the model only phrases the tools' results and the same check refuses any
-figure they did not produce.
+Point at **Health: what you would pay**, at 1× the CGHS rate with an
+₹8,000 room:
 
----
+| | |
+|---|---|
+| Basket of likely claims, each once | **₹4,30,645** |
+| You would pay | **₹1,87,373 to ₹2,26,373** |
+| Of which Suresh, with no cover | ₹1,87,373 |
+| Rohan | ₹0 to ₹21,000 |
 
-## A1 · Ask about a policy (1 minute)
+> Why a range? Rohan has two policies. The IRDAI circular says you claim
+> under one and that insurer settles the balance with the other "as per the
+> policy conditions". It does not say how, so we show the least and the most
+> you would get back. His hernia: a ₹42,974 bill; the Star policy alone
+> leaves the ₹9,000 room excess (₹8,000 against its ₹5,000 limit, 3 days),
+> and the employer cover could pay that balance.
 
-Open **Ask about a policy** and click **Use the worked example** (Care Heart).
-Click **What is the room rent limit?**
+Scroll to the table under it: at 2× and 3× the CGHS rate the household would
+pay up to ₹3,49,745 and ₹4,73,120.
 
-> "Room rent is covered up to 1% of the sum insured per day. Room category:
-> Single Private Room." Under it is the clause: page 10 of the wording, in the
-> policy's own words. Every figure in the answer came from the policy's parsed
-> fields, and a check refuses any figure that did not.
+Point at **Life cover**. Say:
 
-Click **प्रतीक्षा अवधि कितनी है?**
+> The 8 is what this family typed: how many years of income they want
+> covered. We set no default and cite no rule, because none is on file.
+> Rohan's ₹1 crore term plan is 5.56 years of his income, ₹44,00,000 short of
+> 8; Anita's endowment is 0.56 years.
 
-> The same tools, answered in Hindi: 30 days initial and 24 months for
-> pre-existing diseases. The two waiting periods we could not read are said to be
-> unread, not absent, and the clauses that mention them are shown.
+Then **Renewals**: the term premium is due in **17 days** and the employer
+cover ends in **22** (counted from the example's own date, 28 November 2026).
+**Premiums**: ₹82,310 a year where known; the employer cover's premium is "not
+stated", not guessed. End on the notice at the bottom: it is not a
+recommendation by a licensed adviser and ranks nothing.
 
-Click **Does it cover space travel?**
-
-> When nothing in the policy matches, it says the policy does not say. It
-> does not guess.
-
-Under **What would I pay?**, leave ₹2,00,000, ₹5,00,000, 4 days, ₹8,000 a day,
-and click **Work it out**: the engine's figure with every deduction and its
-clause. The sum insured is asked for, because a wording never states yours.
-
-**Voice (only with `BIMA_MODE=online` and `SARVAM_API_KEY`; otherwise skip
-it).** Click **Speak**, say "मेरी पॉलिसी में रूम रेंट की लिमिट कितनी है?",
-then click **Stop**.
-
-> The words heard appear in the box, so you can see what the system understood,
-> and they are answered like typed text. Speech goes to Sarvam through our
-> server, and the key never reaches the browser. On 30 recorded questions from
-> several speakers, 24 got the same answer as the typed question, and 28 when
-> the script's spelled-out numbers count as digits (`reports/A1_voice.md`).
-
-Click **Listen** under the answer: it is read aloud in the answer's language.
-With voice off, both buttons explain why and the text box works as before.
+**Pinned by** `tests/test_demo_portfolio.py` (every figure),
+`tests/test_demo_smoke.py::test_step_a6_my_policies_figures_through_the_server`,
+`::test_the_my_policies_screen_renders_from_its_deep_link`. Evidence:
+`reports/A6_my_policies.md` (HEADLINE N-A6-1, N-A6-2).
 
 ---
 
@@ -498,55 +642,122 @@ Optional: type **10000** as the term premium and click again. The alternative
 ends at **₹18,04,596**, ₹7,279 short of the policy (a typed example, not a
 quote).
 
+**Pinned by** `tests/test_demo_ulip.py` (every figure, IRRs checked against
+Excel), render check `tests/test_demo_smoke.py::test_the_ulip_screen_renders_from_its_deep_link`.
+Evidence: `reports/A7_ulip.md` (Evaluation table).
+
 ---
 
-## A6 · My policies: the family's cover on one page (2 minutes)
+## V1 · Policy scores (1 minute)
 
-Open **My policies**. Click **Load the synthetic example household**, then
-**Check my policies**. Say first:
+Open **Policy scores**. Read the figures across the top, then sort by
+**coverage**:
 
-> The family, both schedules, the employer cover and the endowment are
-> invented. The health policy's rules are a real wording from the library:
-> Star Health Assure. Nothing is fetched from any account aggregator or ABHA:
-> the user uploads or pastes their own schedules, and nothing is stored.
+> Two scores, never merged: how clearly the wording is written, and how much
+> it pays on the same standard set of claims. Of the 110 standalone
+> hospitalisation policies, 78 never state the room-rent rule, so 32 get a
+> coverage score and the other 78 get none, not a zero. And read the score
+> cautiously: 32 policies share only 11 distinct scores.
 
-Point at **Gaps**:
+Find **Care Plus** (Care Health, `CHIHLIP22047V012122`): coverage **71.6**.
 
-> Suresh, 68, is on no policy. And the hernia cover for Rohan and Anita is
-> still in its 24-month waiting period under the Star policy, until
-> 15 March 2027 (clause Excl02).
+> Until 16 November this read 80.0. The policy excludes maternity (IRDAI code
+> Excl18), and the score now applies each policy's own exclusions, so the
+> standard maternity claim pays nothing here.
 
-Point at **Health: what you would pay**, at 1× the CGHS rate with an
-₹8,000 room:
+The list shows 122 rows: the 110, plus add-ons labelled **rider** and three
+narrow in-patient products and one package (owner decision L6); the eight
+non-hospitalisation specs are not shown.
 
-| | |
-|---|---|
-| Basket of likely claims, each once | **₹4,30,645** |
-| You would pay | **₹1,87,373 to ₹2,26,373** |
-| Of which Suresh, with no cover | ₹1,87,373 |
-| Rohan | ₹0 to ₹21,000 |
+**Pinned by** `tests/test_demo_screens.py::test_v1_policy_scores_on_the_110`
+(HEADLINE V1-7c); render check `tests/test_demo_smoke.py::test_every_other_screen_renders_from_its_deep_link[policies]`.
+Evidence: `reports/L6_library_restated.md` §2, `reports/V1_exclusions_amendment.md`.
 
-> Why a range? Rohan has two policies. The IRDAI circular says you claim
-> under one and that insurer settles the balance with the other "as per the
-> policy conditions". It does not say how, so we show the least and the most
-> you would get back. His hernia: a ₹42,974 bill; the Star policy alone
-> leaves the ₹9,000 room excess (₹8,000 against its ₹5,000 limit, 3 days),
-> and the employer cover could pay that balance.
+---
 
-Scroll to the table under it: at 2× and 3× the CGHS rate the household would
-pay up to ₹3,49,745 and ₹4,73,120.
+## W1 · Insurer scorecard (1 minute)
 
-Point at **Life cover**. Say:
+Open **Insurer scorecard**. It opens on the seven standalone health insurers,
+alphabetical. Point at the band: only disputed claims reach the Ombudsman, so
+this shows how disputes end, not how often claims are denied.
 
-> The 8 is what this family typed: how many years of income they want
-> covered. We set no default and cite no rule, because none is on file.
-> Rohan's ₹1 crore term plan is 5.56 years of his income, ₹44,00,000 short of
-> 8; Anita's endowment is 0.56 years.
+Point at **Aditya Birla Health**:
 
-Then **Renewals**: the term premium is due in **17 days** and the employer
-cover ends in **22**. **Premiums**: ₹82,310 a year where known; the employer
-cover's premium is "not stated", not guessed. End on the notice at the
-bottom: it is not a recommendation by a licensed adviser and ranks nothing.
+> From the insurer's own published return (NL-37, FY2024-25 year to date):
+> 4.1% of health claims repudiated, 96,675 of 23,80,796, with the page and the
+> link. Ombudsman awards for the complainant: 63.1%, 239 of 379.
+
+Scroll to **Star Health**:
+
+> 63.5% of its Ombudsman health awards went to the complainant, 2,029 of
+> 3,195 (CIO annual report, page 57). In our own award corpus, 41 of 52
+> decided health awards went to the policyholder. There is no repudiation
+> figure: Star's site refused our crawler (robots.txt answered HTTP 403 on
+> 27 November) and the October figures are held back for the owner to
+> download by hand, so we show nothing rather than a number from elsewhere.
+
+Point at **Not available**: claim rejection reasons are not collected
+insurer-wise by IRDAI (Lok Sabha unstarred question 1146, 24 July 2026), and
+the screen cites the answer.
+
+**Pinned by** `tests/test_demo_screens.py::test_w1_the_screen_opens_on_seven_standalone_health_insurers`,
+`::test_w1_star_health_figures`, `::test_w1_aditya_birla_health_repudiation`;
+`tests/test_api_scorecard.py`. Evidence: `reports/W1_scorecard.md` (HEADLINE
+W1-1b, W1-2b, W1-3).
+
+---
+
+## W4 · Switching and porting (1 minute)
+
+Open **Switching and porting**. It opens on **Care Heart** (the policy you
+hold) and **Care Plus** (the one you are considering), 30 months of cover,
+₹5,00,000 on both, renewal 31 December 2026.
+
+> When to apply: the policy's own clause, page 25, says at least 30 and not
+> more than 60 days before renewal, so the window is 1 November to 1 December
+> 2026. On the new policy the 36-month pre-existing-disease wait (Excl01,
+> page 17) has 30 months served and 6 left. The 24-month list and the 30-day
+> wait are served. Raise the sum insured and the wait starts again on the
+> increase: the clause on page 17 says so.
+
+Point at the disclaimer: this compares wording and coverage; it does not
+recommend a policy, rank, or show prices.
+
+**Pinned by** `tests/test_demo_screens.py::test_w4_porting_care_heart_to_care_plus`
+(with `today` pinned; the screen's "days until it closes" moves with the
+date, so it is not read aloud); `tests/test_api_porting.py`. Evidence:
+`reports/W4_porting.md` (HEADLINE W4-1b, W4-2).
+
+---
+
+## V0 · Before admission: a typed-in policy (1 minute)
+
+Open **Before admission**. It opens on a ₹1,50,000 procedure, 4 nights, a
+₹5,00,000 policy with a 1% room cap (₹5,000 a day) and a 10% co-pay:
+
+> At your entitlement the bill is ₹1,70,000 and you pay ₹17,000, the co-pay.
+> One category up, a ₹10,000 room: the bill is ₹1,90,000 and you pay
+> ₹78,175. Taking that room costs you ₹61,175 extra, not ₹20,000 of extra room
+> rent, because the proportionate deduction under clause 4.3 takes ₹45,750
+> from the rest of the bill. The same clause as step 1, before admission.
+
+**Pinned by** `tests/test_demo_screens.py::test_v0_before_admission_figures`,
+render check `tests/test_demo_smoke.py::test_every_other_screen_renders_from_its_deep_link[estimate]`.
+Evidence: `reports/V0_pre_admission_estimate.md`.
+
+---
+
+## 6 · The prepared question (30 seconds)
+
+**"What if the language model gets it wrong?"**
+
+> It cannot, on anything that matters, because no language model produces any
+> number you have seen. The settlement, the deductions, the eligibility and the
+> interval are deterministic code. A model's only job here is to phrase an
+> explanation, and the demo is running with that switched off entirely.
+>
+> And when a model *does* propose a settlement — which is the experiment behind
+> this — the gate checks it. That is where 0 of 704 became 704 of 704.
 
 ---
 
@@ -558,6 +769,7 @@ bottom: it is not a recommendation by a licensed adviser and ranks nothing.
 | Port busy | `python prototype/app.py 8080`, then open `127.0.0.1:8080` |
 | Figures look wrong | `python scripts/doctor.py` — it checks the demo claim end to end |
 | Browser shows a stale page | Ctrl+Shift+R |
+| Voice buttons say voice is off | Expected offline. Online it needs `SARVAM_API_KEY` and `BIMA_SPEND_LEDGER` in `.env` |
 
 **Fallback:** if the server will not start at all, `web/fixtures/` holds the
 recorded responses and `prototype/index.html` opens as a single file. You lose
