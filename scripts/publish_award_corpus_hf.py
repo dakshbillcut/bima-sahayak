@@ -17,6 +17,7 @@ it on the website before anyone else can.
 
     python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name>          # dry run
     python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --publish
+    python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --record   # read back, write results/b9_upload.json
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ RECORD = ROOT / "results" / "b9_package.json"
 PERMISSIONS = ROOT / "docs" / "PERMISSIONS.md"
 DATASHEET = ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md"
 PERMISSION_LINE = "PROFESSOR PERMISSION: RECORDED"
+UPLOAD_RECORD = ROOT / "results" / "b9_upload.json"
 
 
 def token() -> str | None:
@@ -73,12 +75,38 @@ def checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def record(repo: str) -> int:
+    """Read the dataset back from the Hub and write what is there (no token in the file)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from huggingface_hub import HfApi
+
+    from bima.runprov import write_json
+    info = HfApi(token=token()).dataset_info(repo, files_metadata=True)
+    local = json.loads(RECORD.read_text(encoding="utf-8")).get("files", {})
+    files = {}
+    for s in info.siblings:
+        sha = s.lfs.sha256 if s.lfs else None
+        if sha is None and (PACKAGE / s.rfilename).exists():
+            sha = hashlib.sha256((PACKAGE / s.rfilename).read_bytes()).hexdigest()
+        files[s.rfilename] = {"bytes": s.size, "sha256": sha,
+                              "matches_b9_package": (local.get(s.rfilename, {}).get("sha256") == sha
+                                                     if s.rfilename in local else None)}
+    out = {"repo": repo, "url": f"https://huggingface.co/datasets/{repo}", "private": info.private,
+           "revision": info.sha, "files": files}
+    write_json(UPLOAD_RECORD, out, script=__file__)
+    print(json.dumps({k: v for k, v in out.items() if k != "files"}))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True, help="<hf-user>/<dataset-name>")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--public", action="store_true", help="make the dataset public (default private)")
+    ap.add_argument("--record", action="store_true", help="read the uploaded dataset back into results/")
     args = ap.parse_args()
+    if args.record:
+        return record(args.repo)
     results = checks()
     for name, ok, why in results:
         print(f"  [{'ok' if ok else '  '}] {name}" + ("" if ok else f"  ({why})"))
