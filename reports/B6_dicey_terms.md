@@ -64,6 +64,123 @@ under "Amendments" at the end, dated, with the reason, before the affected numbe
    labels (a cell left blank stays excluded). Everything re-runs with one command:
    `python scripts/run_b6_human_eval.py`.
 
+## 2. Section 2.4 methods (fixed before computing; lead prompt 2.4 items 1 to 5)
+
+Common to every item: the gold labels are the interim primary gold of §1.1 (or the adjudicated labels
+once they exist); "the test set" is the 198 test clauses; intervals are 95%. **Document-cluster
+bootstrap** below means `bima.eval.stats`-style percentile bootstrap resampling source documents, 10,000
+resamples, seed 20261127. F1 = 2TP / (2TP + FP + FN); it is 0 when TP = 0 and FP + FN > 0, and
+undefined when TP + FP + FN = 0 (such a flag is dropped from that bootstrap replicate's macro).
+
+**A caveat that applies to every number on the 300.** The sample is stratified: both-flagged and
+both-clear clauses make up a third each, against 14% and 10% of the 9,250 eligible texts; clauses
+the two families disagree on make up a third, against 76%. Precision and recall on the sample are
+therefore not library-wide figures. Where a number is used as a promise to users (the 0.80 precision
+of item 2), a stratum-weighted estimate is required as well (weights N_stratum / 100: disagree
+70.46, both-flagged 12.86, both-clear 9.18; `gold_sample.json` → `strata`).
+
+### 2.1 Item 1: per-flag results with counts
+
+* **Model and cut.** The classifier (mean of five seeds) at probability 0.50.
+* **Primary set.** The test set. For each flag: positives, predicted positives, TP, precision
+  (Wilson interval), recall (Wilson interval), F1 (document-cluster bootstrap interval).
+* **Macro-F1.** The mean of per-flag F1 over the flags with at least one positive in the scored set;
+  `conflicting` is left out if it has fewer than 5 positives. The same flag set is used for every arm
+  compared (classifier, both pre-label families, the LLM zero-shot of item 4), so the macros are
+  comparable. **Micro-F1:** TP, FP and FN pooled over the same flags. Both with document-cluster
+  bootstrap intervals (the flag set is fixed from the full set, not re-chosen per replicate).
+* **Beside them: the old macro, 0.368** (`387f786`: hub set, one reader, test set, not-a-clause clauses
+  included, flags with at least one test positive). It is shown for reference only; the label sets
+  differ, so the difference is not a measured change of the model.
+* **Secondary.** (a) All 300 clauses at 0.50: nothing was fitted on the 300 at 0.50, so they are a
+  held-out set too. (b) Against each annotator alone (§1.1, item 3), on the test set.
+
+### 2.2 Item 2: thresholds from all the labelled data
+
+* **Flags.** The four A3 shows: `ambiguous`, `discretionary`, `undefined_term`, `hidden_limitation`
+  (`conflicting` has no silver positives and is not shown, docs/TERM_FLAGS.md §2).
+* **Rule (docs/TERM_FLAGS.md §2, unchanged).** The lowest t in 0.50, 0.51, ..., 0.99 at which precision
+  is at least 0.80 with at least 10 clauses at or above t. No such t: no threshold.
+* **Cross-validation over all 300** (clauses with a gold label for the flag). Five folds **grouped by
+  document** (a document's clauses stay in one fold): document ids sorted, shuffled with seed 20261127,
+  dealt round-robin. For each fold the rule is applied to the other four folds, and the chosen
+  threshold (or none: nothing shown) is applied to the held-out fold. The out-of-fold (OOF) predictions
+  are pooled over the 300: OOF predicted count, OOF precision, OOF recall.
+* **Bootstrap interval for precision.** Document-cluster bootstrap of the OOF precision, computed two
+  ways: on the sample (unweighted) and stratum-weighted (above). The interval covers sampling of
+  clauses and documents, not the variation from re-choosing thresholds; that is shown separately
+  (robustness: OOF precision over 20 other fold seeds, min and max; not used for the decision).
+* **Threshold handed to the product.** The rule applied to all 300.
+* **Supported (0.80 precision promised) only if all hold:** (a) the rule on all 300 gives a threshold;
+  (b) at least 10 OOF predictions; (c) the lower end of the 95% interval of OOF precision is at least
+  0.80, **both** unweighted **and** stratum-weighted. Every other flag stays "possible": no threshold,
+  every clause from 0.50 up is shown as "possible", and the flag keeps the "provisional" label.
+
+### 2.3 Item 3: the "directly or indirectly" guideline check
+
+* **Why.** `docs/TERM_LABELS.md` puts the Care Health exclusion preamble ("directly or indirectly due
+  to") under `ambiguous` in the worked examples, while rule 3 says an open term such as "directly or
+  indirectly" in standard IRDAI wording is flagged, which with rule 5 points to `undefined_term`.
+* **Clauses.** Of the 300, those whose text matches `directly\s+or\s+indirectly` (case-insensitive).
+  Counted from the texts alone, before any label was looked at: **11** (8 dev, 3 test). Each scored on
+  the clauses with a primary gold label for the flag.
+* **Comparison.** For `ambiguous` and `undefined_term`: each pre-label family's label against the gold,
+  discordant clauses counted by direction (over: pre-label 1, human 0; under: pre-label 0, human 1).
+  Also reported, descriptive only: the same against each annotator alone, and the silver labels' rates
+  of both flags on the silver train and dev clauses with the phrase (170 + 38).
+* **"Systematically differ"** (descriptive rule; with 11 clauses no test has power): for a flag, **both**
+  families each have at least 3 discordant clauses against the gold, and at least 80% of each family's
+  discordant clauses go the same direction, the same direction for both families.
+* **If they do:** (i) a dated entry in the guideline's Changes section stating how the phrase is
+  labelled, in the direction of the human labels, reconciling the worked example with rule 3;
+  (ii) relabel the pre-labels deterministically: in `silver_train.json` and `silver_dev.json`, every
+  clause with the phrase gets that flag set to 1 (pre-labels under-mark) or masked to -1, no loss
+  (pre-labels over-mark: the phrase alone no longer earns the flag, other words might), written as
+  `silver_train_v2.json` / `silver_dev_v2.json` beside the originals; (iii) retrain **once**:
+  ModernBERT-large, seeds 0 to 4, the first training's hyperparameters and epoch selection, under the
+  GPU lock; (iv) predict the 300 and every distinct clause text; (v) report items 1 and 2 before and
+  after. The retrained model replaces the first in A3 **whatever its score**, because the corrected
+  guideline defines the target; choosing by the human-set score would tune on it.
+* **If they do not:** no guideline change and no retraining; the comparison is reported.
+
+### 2.4 Item 4: baselines on the human test set
+
+* **The four rule detectors**, the document-level detectors of `bima.parsing.dispute_signals`
+  (`reports/06_disputeproneness.md`) adapted to one clause, each mapped to one flag (fixed here):
+  * **D1 → `undefined_term`:** the clause contains a Title-Case term (D1's pattern and stop list,
+    at least 8 characters) that occurs at least twice in the clause's document and is not defined
+    there (D1's matching rule against terms introduced by "means", "shall mean", "refers to" or "is
+    defined as"). Deviation from D1: definitions are collected from every clause of the document,
+    since clause segmentation does not keep the Definitions section's bounds.
+  * **D2 → `discretionary`:** any of D2's six discretionary formulations matches the clause.
+  * **D3 → `conflicting`:** the clause cross-references another numbered clause (D3's reference
+    pattern). One clause cannot carry D3's chain depth; a cross-reference is where a conflict between
+    two clauses can arise.
+  * **D4 → `hidden_limitation`:** the clause restates a standard IRDAI exclusion's subject (D4's title
+    key, `data/reference/irdai_standard_exclusions.csv`) without citing its Excl code.
+
+  Scored on the test set with item 1's per-flag metrics, each detector on its own flag. A flag with no
+  positives gets only its predicted count. No macro (each detector covers one flag).
+* **LLM zero-shot:** Claude **Sonnet 5.5** (larger than the pre-labels' Haiku 5.5), the pre-label system
+  prompt and prompt unchanged (zero-shot, no examples; `bima.models.term_prelabel`), effort low,
+  Message Batches API, max_tokens 1,200, one request per test clause (198), one run, no retries; a failed
+  or unparseable response counts as "no flags" and is counted. Charged to `B6_termrisk`. Conservative
+  estimate before submitting: prompt characters / 4 at $1/M input plus 198 x 1,200 output tokens at
+  $5/M (batch prices from the ledger). **If the estimate exceeds what is left on the cap, stop** and
+  report it as an owner item; no money is moved between caps. Scored like the classifier (per flag,
+  the macro on item 1's flag set, micro).
+* **Pre-labels** (Haiku 5.5, Flash-Lite): scored the same way, as before.
+
+### 2.5 Item 5: hand-off to A3
+
+* `configs/term_flags.json`: `threshold_set` becomes `human_cv`; per flag, the threshold from §2.2 (or
+  null), whether it is supported, the OOF precision and both intervals. `precision_target` stays 0.80.
+* `scripts/build_term_flags.py` takes the per-flag thresholds from the config. A supported flag: at or
+  above its threshold "flag", 0.50 up to it "possible". An unsupported flag: no threshold, everything
+  from 0.50 up "possible".
+* `/api/terms` and the Terms screen: "provisional" is dropped **only** for supported flags and kept on
+  the others; the banner no longer says the threshold was set on model labels.
+
 ## Results
 
 (added after each method's commit)
