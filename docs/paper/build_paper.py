@@ -2,6 +2,9 @@
 
     python docs/paper/build_paper.py   ->  docs/paper/track_b_paper.html
 
+The output keeps its old file name (other documents link to it); since 28 Nov 2026 it is the
+whole project's working paper, product and research, not Track B's only.
+
 Values are copied from the result files named beside each list; the template
 is docs/paper/paper_template.html.
 """
@@ -67,7 +70,7 @@ A3 = [
     ("Phase 2\n(leaky, 353)", .839, .683),
     ("Phase 2 clean\nsubset (141)", .755, .705),
     ("v2 by book\n(351, 2 books)", .837, .828),
-    ("v3 by book\n(794, 5 books)", .727, .745),
+    ("v3 by book\n(794, 5 books)", .727, .793),  # best prompted: 3-shot Opus 5.5 (N-A3-8)
 ]
 
 
@@ -103,10 +106,13 @@ def fig_a3() -> str:
             f'class="chart">{"".join(parts)}</svg>')
 
 
-# Filled by hand from results/exchangeability__HuggingFaceTB-SmolLM3-3B-Base.json
-# and results/b8_replication_secondary.json once the run finishes.
-REPLICATION = "Running at the time of writing; see reports/B8_exchangeability_replication_design.md."
-GPU_HOURS = "≈ 19.1 h"
+# From results/exchangeability__HuggingFaceTB-SmolLM3-3B-Base.json and
+# results/b8_replication_secondary.json (HEADLINE N-B8-5); GPU hours from N-GPU and N-B6-14.
+REPLICATION = ("<b>Replication on a second family (pre-registered 13 November)</b>: on SmolLM3-3B-Base the "
+               "canonical-order excess is +0.303, t = +1.66, <b>p = 0.102</b> (n = 56; the pre-registered secondary "
+               "without duplicated awards p = 0.103, n = 51). The replication is null, so the Qwen2.5-3B result is "
+               "reported as one family's (N-B8-5).")
+GPU_HOURS = "≈ 19.1 h + 151 min (B6 retrain)"
 
 
 def main() -> None:
@@ -114,7 +120,7 @@ def main() -> None:
     html = html.replace("{{FIG_B3}}", fig_b3()).replace("{{FIG_A3}}", fig_a3())
     html = html.replace("{{REPLICATION}}", REPLICATION).replace("{{GPU_HOURS}}", GPU_HOURS)
     assert "{{" not in html, "unfilled placeholder"
-    (HERE / "track_b_paper.html").write_text(html, "utf-8")
+    (HERE / "track_b_paper.html").write_bytes(html.encode("utf-8"))  # LF, as the repository stores it
     print("wrote", HERE / "track_b_paper.html", len(html), "bytes")
 
 
