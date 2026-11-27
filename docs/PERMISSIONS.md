@@ -2,8 +2,10 @@
 
 **Status (28 Nov 2026): the professor's permission is recorded (§1, owner's
 confirmation of 26 Nov 2026, decision L4), the award corpus is published (decision
-L5), and its licence statement is "No licence granted; research use only" (§0,
-item 4, owner, 28 Nov 2026).
+L5): public on Hugging Face since 28 Nov 2026 at
+<https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards> (revision
+`8f55e58`, 15,305 rows, Aadhaar- and PAN-shaped strings masked; HEADLINE N-B9-2), and its
+licence statement is "No licence granted; research use only" (§0, item 4, owner, 28 Nov 2026).
 Everything else in this file that says "not cleared" still applies to every
 other source.**
 
@@ -14,7 +16,9 @@ A document being reachable without a login is not a licence.
 
 Maintained under task T0 (Track A). Last updated 13 October 2026; §0 added by
 Track B on 11 November 2026; §1 confirmation and §0 status updated on 27 November
-2026 (lead prompt L4, L5).
+2026 (lead prompt L4, L5); §0 publication, §2 holdings, §4, §5 and §6 status refreshed
+on 28 November 2026 (lead, B10 records refresh; the October text is kept where it is
+superseded).
 
 ---
 
@@ -28,7 +32,7 @@ Track B on 11 November 2026; §1 confirmation and §0 status updated on 27 Novem
 * **Basis stated:** the owner's decision and the professor's permission.
 * **Redaction:** none is to be added unless the owner asks (N3). This supersedes the "redaction required before release" line in §1 and §6 for this corpus.
 
-**Still needed before anything is published** (Track B has prepared the package, `scripts/package_award_corpus.py`, and published nothing). Status on 27 Nov 2026:
+**Still needed before anything is published** (Track B prepared the package, `scripts/package_award_corpus.py`). Status on 27–28 Nov 2026: all five done, and the corpus was **published on 28 Nov 2026**: uploaded private on 27 Nov (revision `a30e564`, HEADLINE N-B9-1, superseded), then made public with the ID masking and the licence statement, history squashed to one commit so the unmasked private revisions cannot be fetched (revision `8f55e58`, N-B9-2; `results/b9_upload.json`). A logged-out request got 200 for the page, the API and all 9 files.
 
 1. **The professor's permission in writing.** **Done:** recorded in §1 as the owner's confirmation of 26 Nov 2026 (L4); the written proof is attached to the final report.
 2. **The destination:** **done:** a Hugging Face dataset under the owner's account, `dakshchpra12/bima-sahayak-ombudsman-awards` (L5; account name read from the token with `whoami`).
@@ -88,9 +92,9 @@ university does not override them:
 
 | # | Source | What we hold | Licence as published | Our position |
 |---|---|---|---|---|
-| 1 | **Council for Insurance Ombudsmen** — award books and month-wise award PDFs (cio.org.in) | 18,444 award rows, 15,814 distinct | **Not stated.** No licence or terms-of-use page found asserting reuse rights | Quasi-public adjudications. Used for research. **Not cleared for redistribution.** Redaction required (§6) |
+| 1 | **Council for Insurance Ombudsmen** — award books and month-wise award PDFs (cio.org.in) | 15,305 distinct awards after the 14 Oct deduplication (HEADLINE K0; the 13 Oct count was 18,444 rows, 15,814 distinct, superseded) | **Not stated.** No licence or terms-of-use page found asserting reuse rights | Quasi-public adjudications. Used for research. *13 Oct: "Not cleared for redistribution. Redaction required (§6)"* — **superseded 28 Nov 2026:** published under the owner's decisions N3, L4 and L5 (§0, §1) with names kept and ID-shaped numbers masked, "No licence granted; research use only". Award text shown in the app stays redacted (§6) |
 | 2 | **IRDAI** — circulars, the Annexure I non-payable list, the 18 standard exclusions, master circulars | `data/reference/irdai_*.csv`, quoted clause text | Government of India material; GoI sites commonly carry a reuse notice but **this was not captured per document** | Cite with URL and retrieval date. Re-verify each against the primary source before the paper quotes it (rule 6) |
-| 3 | **Insurer websites** — policy wordings, Customer Information Sheets, benefit illustrations | 211 health wordings, 93 analysed, 76 executable specs | **Not stated.** Standard insurer sites, no reuse licence | Used for research. **Not cleared for redistribution.** Derived structured specs are our own work; the source PDFs are not |
+| 3 | **Insurer websites** — policy wordings, Customer Information Sheets, benefit illustrations | Health wordings: 214 PDFs, 205 distinct, **130 parsed, 110 standalone hospitalisation** (HEADLINE V1-1c; the 13 Oct "211 wordings, 93 analysed, 76 executable specs" is superseded); the 27 Nov crawl of 22 insurers' own sites added 1,408 files and 342 more specs, kept apart (N-B4-S); 77 CIS; premium prospectuses (20 products, N-B5-2); NL public-disclosure forms of 18 insurers (W1-1b, decision L7); three insurers' claim forms (`data/manifests/claim_forms_log.csv`, L8(c)); life product documents for LifeSpec and A7 | **Not stated.** Standard insurer sites, no reuse licence | Used for research. **Not cleared for redistribution.** Derived structured specs are our own work; the source PDFs are not. Collected with robots.txt respected, a 2-second gap per host and every URL logged; no aggregator |
 | 4 | **Internet Archive Wayback Machine** — historical copies of insurer documents | `data/manifests/insurer_docs_wayback.csv` | Archive copies; the underlying copyright is unchanged | Same as #3. The Archive's availability does not grant redistribution rights |
 | 5 | **e-Jagriti** — consumer commission case metadata | `data/manifests/ejagriti_*.json` | **Not stated** | Probe/metadata only. Check robots and terms before any bulk collection |
 | 6 | **CGHS** rate lists | 4 CSVs in `data/reference/` | Government of India published rate schedules | Used as a cost reference for synthetic bills. Cite with year |
@@ -119,22 +123,37 @@ Recorded because it constrains what the paper may claim about coverage:
 Two artefacts were published to claude.ai during earlier phases as private
 links: the status report and the data register. Both describe the corpus
 (counts, sources, findings) but **neither contains award text or personal
-data**. They are private to the owner's account. Nothing else has left the
-machine.
+data**. They are private to the owner's account. *13 Oct: "Nothing else has left the
+machine."* — **superseded:** since then (a) the hand-check record page "Bima Sahayak
+Hand Checks" (artifact `4pT9833wD9sJ1ZycruZdGJ`, in the owner's claude.ai account; lead prompt
+L3) holds the two authors' hand-check answers; (b) the award corpus is public on Hugging
+Face (§0, 28 Nov 2026); (c) model calls sent synthetic bills, letters, prompts and award
+text to the providers named in `reports/SPEND_RECONCILIATION.md` (Anthropic, OpenRouter,
+Sarvam), and the A4 default bill reader sends the bill image to Gemini unless the user
+picks "keep on this computer" (`local_only`).
 
 ---
 
 ## 5. Before any public release — checklist
 
-Nothing here is satisfied yet. Every box must be ticked, in this order:
+*13 Oct: "Nothing here is satisfied yet."* Status on 28 Nov 2026, for the one release made
+(the award corpus, source #1; the owner's decisions N3, L4, L5 settled it, and nothing else
+has been released):
 
-- [ ] §1 confirmation line filled in, with the written evidence stored
-- [ ] Per-source licence strings recorded in `docs/INVENTORY.md` (not "not stated")
-- [ ] Redaction run and audited (§6)
-- [ ] A rights-holder's position obtained for #1 and #3, or release limited to
-      *derived* artefacts (counts, specs, model weights) with no source text
-- [ ] Base-model licences checked for every released checkpoint
-- [ ] The owner and the professor both sign off in writing
+- [x] §1 confirmation line filled in: the owner's confirmation of 26 Nov 2026 (L4); the
+      written evidence is held by the owner and attached to the final report
+- [ ] Per-source licence strings recorded in `docs/INVENTORY.md` (not "not stated"): **not
+      done**; the award release states "No licence granted; research use only" instead
+- [~] Redaction run and audited (§6): the redactor exists and is audited (recall 0.835,
+      HEADLINE P-1) and is used for award text **shown in the app**; the published corpus
+      keeps names by the owner's decision N3 and masks only Aadhaar- and PAN-shaped strings
+- [ ] A rights-holder's position obtained for #1 and #3: **not obtained**; the corpus was
+      released on the owner's decision with the publishers' copyright caveat (§1) recorded
+      and a takedown route (`dc163@snu.edu.in`) in the datasheet
+- [ ] Base-model licences checked for every released checkpoint: **no checkpoint has been
+      released**; still required before any is
+- [x] The owner signs off (decisions N3, L4, L5); the professor's sign-off is the written
+      proof the owner holds (L4)
 
 ---
 
@@ -145,7 +164,13 @@ full name, often their address or city, the policy number, the hospital, the
 treating condition, and the amounts. That is personal data, and the health
 condition makes it sensitive personal data under the DPDP Act, 2023.
 
-Current state: **the corpus is unredacted.** Redaction is not yet written.
+*13 Oct: "the corpus is unredacted. Redaction is not yet written."* — **superseded.**
+Current state (28 Nov 2026): a redactor exists (`bima.privacy.redact`), audited on 50
+held-out awards: span recall **0.835** [0.798, 0.866], character precision 0.790, labels by
+five blind Claude agents, not a person (HEADLINE P-1). It is applied to every award excerpt
+the app shows (owner's decision, 16 Nov 2026). The **published** corpus is not redacted for
+names, by the owner's decision N3; it masks Aadhaar-shaped groups (37) and PAN-shaped
+strings (8) only (§0 item 5, N-B9-2). The checklist below is the original design, kept.
 
 What a redaction pass must do, when it is built:
 
@@ -166,6 +191,10 @@ Until that exists, award text stays on this machine and in the private repositor
 ---
 
 ## 7. Open questions for the owner
+
+*Answered (26–28 Nov 2026):* 1 and 2 by decision L4 (permission given, covers release; the
+owner holds the written proof); 3 by decision L5 (the corpus itself is released). Kept for
+the record:
 
 1. Can the professor supply the permission **in writing**, with scope and date?
    A forwarded email is enough.
