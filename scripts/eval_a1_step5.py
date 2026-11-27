@@ -592,6 +592,7 @@ def lock_eval(arm: str) -> dict | None:
             if (k in t) != (k in p):
                 disagreements.append({
                     "unit": f["unit"], "kind": k,
+                    "why": _why(f, k, k in t),
                     "lock": [v.get("raw") for v in f["lock"] if v["kind"] == k],
                     "checker": [v["raw"] for v in f["truth"] if v["kind"] == k],
                     "text": f["text"][:600]})
@@ -599,12 +600,42 @@ def lock_eval(arm: str) -> dict | None:
             rate[k] += 1
         per_unit.append(u)
     out = {"first_attempts": len(fas),
+           "disagreement_reasons": dict(Counter(d["why"] for d in disagreements)),
            "violation_rate_before_lock": {k: _w(v, len(fas)) for k, v in rate.items()},
            "any_violation_before_lock": _w(sum(bool(f["truth"]) for f in fas), len(fas)),
            "lock_as_detector_natural": evalkit.by_class(per_unit),
            "disagreements": disagreements}
     out["planted"] = planted(fas)
     return out
+
+
+def _why(f: dict, kind: str, checker_says: bool) -> str:
+    """Which rule decided a disagreement between the lock and the checker
+    (stated in the result file, one by one)."""
+    if not checker_says:
+        return ("lock false alarm: the figure is in a tool result the model was shown "
+                "(e.g. a clause quote), but not in the lock's allow-list")
+    facts = (f.get("first_lock") or {}).get("facts") or {}
+    vals = [v["value"] for v in f["truth"] if v["kind"] == kind]
+    if kind == "amount" and all(any(abs(Decimal(v) - Decimal(a)) < 1 for a in facts.get(
+            "amounts", [])) for v in vals):
+        return ("lock allowed it: the figure is in this turn's allow-list (a tool or the "
+                "template computed it, or a template question's example), but the model "
+                "was not shown it in this turn")
+    if kind == "period" and all(v in {_norm_period(x) for x in facts.get("periods", [])}
+                                for v in vals):
+        return "lock allowed it: in this turn's allow-list, not shown to the model"
+    return "lock missed it: the figure is in neither the allow-list nor what was shown"
+
+
+def _norm_period(p: str) -> str:
+    n, unit = p.split()
+    n = Decimal(n)
+    if unit == "year":
+        n, unit = n * 12, "month"
+    elif unit == "week":
+        n, unit = n * 7, "day"
+    return f"{format(n.normalize(), 'f')} {unit}"
 
 
 _PLANT = {
