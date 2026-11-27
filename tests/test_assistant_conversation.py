@@ -350,3 +350,12 @@ def test_advisor_messages_still_go_to_the_advisor_with_a_policy_selected(message
 def test_without_a_policy_buy_still_goes_to_the_advisor():
     r = conv.turn({"message": "When does cover begin after I buy?"}, today=TODAY)
     assert r["intent"] == "profile"
+
+
+@pytest.mark.parametrize("message", [
+    "How long after I buy can I make my first claim?",
+    "Can I use this policy to buy a car?",
+])
+def test_buy_in_a_question_about_the_selected_policy_is_not_an_advisor_request(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain"
