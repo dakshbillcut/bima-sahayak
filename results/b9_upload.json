@@ -1,8 +1,8 @@
 {
   "repo": "dakshchpra12/bima-sahayak-ombudsman-awards",
   "url": "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards",
-  "private": true,
-  "revision": "a30e564e950e18d99bff7013663911f12c9c6a35",
+  "private": false,
+  "revision": "8f55e58cd373c7ae9292d37c6fe043fc0dcb7509",
   "files": {
     ".gitattributes": {
       "bytes": 2603,
@@ -10,18 +10,18 @@
       "matches_b9_package": null
     },
     "DATASHEET.md": {
-      "bytes": 9038,
-      "sha256": "646a6d05dc14c26cf4794148aa2b420fabe4f1eee47e2fde1510cff166a56a71",
+      "bytes": 10138,
+      "sha256": "ccb12406c94426b1aadcfae029c0cf8d4799ebb0d7867b152f326fb67e259a82",
       "matches_b9_package": true
     },
     "MANIFEST.json": {
-      "bytes": 2210,
-      "sha256": "b361bc5054dfb6e7eeaaf42fba81d0a71217a24d60d40f068b85775f869e83f7",
+      "bytes": 2300,
+      "sha256": "1021b15cb12e39c7f33e8098ade49eb7b77fbf1602ba4985bedc937fb3dd2aeb",
       "matches_b9_package": null
     },
     "README.md": {
-      "bytes": 9188,
-      "sha256": "bd946c5d7916babbc038b9816e9c0bfbc0c063351e55b5c275a37563cdad2d8c",
+      "bytes": 10354,
+      "sha256": "392c0f47fb5c3f02eda053f21f0a53c284f741ca1bfaa1aeaf77bfcee31a0093",
       "matches_b9_package": true
     },
     "award_duplicates.jsonl": {
@@ -35,13 +35,13 @@
       "matches_b9_package": true
     },
     "awards.duckdb": {
-      "bytes": 117977088,
-      "sha256": "2e36a3ee53b83a58c6a923674f64e485e2a791b3a6903f9793815f4a44f5be11",
+      "bytes": 118239232,
+      "sha256": "5b85e6bced2bb1af65c6a4d8e8a2a01fc66398cbbb8e1cd7d1c0f5c089a0133e",
       "matches_b9_package": true
     },
     "awards.jsonl": {
-      "bytes": 124239505,
-      "sha256": "9021239b6915bf6cdfdf339a201f5d61120da2a785c0230c0a8ab3c6fa75dabf",
+      "bytes": 124224965,
+      "sha256": "37cae7af5fccbff9f8a23734d2097b502f23b3509c59f8217d695c07e98df1e1",
       "matches_b9_package": true
     },
     "rebuild_award_corpus.py": {
@@ -49,6 +49,19 @@
       "sha256": "a065b2eaca2d196fd4aeee332bddd70c4509b3ea22325a88491625b672f4538e",
       "matches_b9_package": true
     }
+  },
+  "logged_out_check": {
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards": 200,
+    "https://huggingface.co/api/datasets/dakshchpra12/bima-sahayak-ombudsman-awards": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/.gitattributes": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/DATASHEET.md": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/MANIFEST.json": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/README.md": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/award_duplicates.jsonl": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/award_sources.csv": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/awards.duckdb": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/awards.jsonl": 200,
+    "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards/resolve/main/rebuild_award_corpus.py": 200
   },
   "_provenance": {
     "script": "scripts\\publish_award_corpus_hf.py",
@@ -58,12 +71,12 @@
       "--record"
     ],
     "git": {
-      "commit": "4798c2474f3a",
-      "dirty": false,
+      "commit": "fc2f32fb4277",
+      "dirty": true,
       "branch": "lead/research"
     },
     "seed": null,
-    "utc": "2026-11-27T06:28:11+00:00",
+    "utc": "2026-11-27T17:56:49+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
