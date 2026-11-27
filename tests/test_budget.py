@@ -10,6 +10,7 @@ import pytest
 
 from bima.llm.budget import (
     CAPS,
+    LEAD_CAPS,
     LEGACY_CAPS,
     NEEDS_APPROVAL,
     TOTAL_CAP,
@@ -37,7 +38,7 @@ TEST_TOTAL = Decimal("25")
 
 def test_caps_match_the_november_plan():
     """Part 1, section 1.4 of the November plan: $200 of new Anthropic budget."""
-    new = {k: v for k, v in CAPS.items() if k not in LEGACY_CAPS}
+    new = {k: v for k, v in CAPS.items() if k not in LEGACY_CAPS and k not in LEAD_CAPS}
     # 16 Nov moves out of B6_termrisk: 0.60 to B3_ladder, B7_readers 6, B8_counterfactual 4.
     assert new == {"B3_ladder": Decimal("70.60"), "B6_termrisk": Decimal("4.40"),
                    "B7_readers": Decimal("6"), "B8_counterfactual": Decimal("4"),
@@ -45,7 +46,9 @@ def test_caps_match_the_november_plan():
                    "A1_advisor": Decimal("40"), "A4A5_claims": Decimal("25"),
                    "demo_nov": Decimal("5"), "reserve_nov": Decimal("30")}
     assert sum(new.values()) == Decimal("200")
-    assert TOTAL_CAP == sum(CAPS.values()) == sum(LEGACY_CAPS.values()) + Decimal("200")
+    # The owner's lead prompt (L10, L11) added $60 on top of the $200.
+    assert {"B2_frontier_arms": Decimal("40"), "A1_voice_adapt": Decimal("20")} == LEAD_CAPS
+    assert TOTAL_CAP == sum(CAPS.values()) == sum(LEGACY_CAPS.values()) + Decimal("260")
     assert {"reserve", "reserve_nov"} <= NEEDS_APPROVAL
 
 
