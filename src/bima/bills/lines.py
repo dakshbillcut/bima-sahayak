@@ -42,6 +42,22 @@ NOT_A_CHARGE = re.compile(
     r"^\s*(?:advance|deposit|discount|less\b|balance|amount\s+(?:paid|payable|due)|"
     r"net\s+payable|paid\s+by|refund|round(?:ing)?\s+off|tds\b|page\s+\d)", re.IGNORECASE)
 
+#: The same labels with their spaces lost, as OCR prints them on scans:
+#: "GROSSTOTAL" was the total in 544 of B7's 600 OCR readings, and without
+#: these it was read as one more charge, doubling the bill. Matched against
+#: the label lowercased with everything but letters and digits removed.
+#: "Totalkneereplacement..." is still a charge: a bare "total" must be the
+#: whole label.
+JOINED_TOTAL = re.compile(r"^(?:grandtotal|grosstotal|nettotal|total(?:bill)?amount|"
+                          r"totalestimated?(?:cost)?|estimatedtotal|net(?:bill)?amount|"
+                          r"grossamount|billamount)|^total(?:rs|inr|payable|due|charges|bill)?$")
+JOINED_NOT_A_CHARGE = re.compile(r"^(?:amount(?:paid|payable|due)|netpayable|paidby|"
+                                 r"round(?:ing)?off|less(?:discount|advance|deposit))")
+
+
+def _squeeze(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
 #: Labels whose number is an identifier, an age or a date, not money.
 IDENTIFIER = re.compile(
     # Words that are also ordinary items stay out of the first group: "Bed
@@ -228,13 +244,16 @@ def parse_bill_text(text: str) -> BillParse:
             continue
         if IDENTIFIER.search(desc):
             continue
-        if NOT_A_CHARGE.match(desc):
+        squeezed = _squeeze(desc)
+        if NOT_A_CHARGE.match(desc) or JOINED_NOT_A_CHARGE.match(squeezed):
             out.skipped.append(line)
             continue
         if SUBTOTAL.match(desc):
             out.subtotals.append((desc, amount))
             continue
-        if TOTAL.match(desc):
+        # The squeezed form only for a label with no space left in it: one
+        # that has its spaces and still is not a total is not an OCR fault.
+        if TOTAL.match(desc) or (" " not in desc and JOINED_TOTAL.match(squeezed)):
             # The last total on the document is the bill's total.
             out.printed_total = amount
             continue
