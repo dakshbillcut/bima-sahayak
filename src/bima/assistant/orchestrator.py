@@ -17,7 +17,7 @@ from ..advisor import report as rp
 from ..household.profile import CRITERIA, NeedsProfile, ProfileError
 from . import conversation as conv
 from . import explain, slots, tools
-from .lock import Facts
+from .lock import Facts, _section
 from .model import ModelClient, ModelUnavailable, text_of, tool_uses
 
 MAX_ROUNDS = 5
@@ -141,11 +141,19 @@ class _Turn:
             if spec is None:
                 return {"error": "no policy selected; ask the user which policy"}
             a = explain.answer(spec, str(args.get("question") or ""))
+            out = {"text": a.text, "abstained": a.abstained,
+                   "citations": [{"section": c.get("section"), "page": c.get("page"),
+                                  "quote": (c.get("quote") or "")[:400]}
+                                 for c in a.citations[:3]]}
+            # The reply may restate what a quoted clause says: every figure in
+            # the quotes passed to the model (as passed, truncated) is allowed,
+            # and each quote's section number (28 Nov, after A1 step 5).
             self.facts = self.facts | a.facts
-            return {"text": a.text, "abstained": a.abstained,
-                    "citations": [{"section": c.get("section"), "page": c.get("page"),
-                                   "quote": (c.get("quote") or "")[:400]}
-                                  for c in a.citations[:3]]}
+            for c in out["citations"]:
+                self.facts = self.facts | conv.text_facts(c["quote"])
+                if c["section"]:
+                    self.facts.sections.add(_section(str(c["section"])))
+            return out
         if name == "define_term":
             r = tools.define(str(args.get("term") or ""))
             self.facts = self.facts | r.facts

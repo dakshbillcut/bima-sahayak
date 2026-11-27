@@ -23,7 +23,7 @@ from decimal import Decimal
 from ..appeal.factlock import extract
 from ..schemas.policy_spec import PolicySpec
 from . import definitions, fields, library
-from .lock import PERCENT, PERIOD, SECTION, UIN, Facts, _num, _section
+from .lock import PERCENT, PERIOD, SECTION, UIN, Facts, _num, _section, section_ref
 
 
 @dataclass
@@ -50,7 +50,7 @@ def facts_in(text: str) -> Facts:
     for m in PERCENT.finditer(text):
         f.percents.add(Decimal(m["n"]))
     for m in SECTION.finditer(text):
-        f.sections.add(_section(m["id"] or m["excl"]))
+        f.sections.add(section_ref(m))
     for m in UIN.finditer(text):
         f.uins.add(m.group(0))
     for mention in extract(text):
