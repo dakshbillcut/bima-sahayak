@@ -18,18 +18,25 @@ Routing, in order:
 3. **Clause search** on the question's own words. When nothing passes the
    abstention rule, the answer is "the policy does not say".
 
-Scenario questions ("how much will I pay for ...") need a bill, days and a
-sum insured. The screen collects them in a form and calls ``run_scenario``
-directly; a typed question that looks like one is answered with what is needed.
+Scenario questions ("how much will I pay for ...", ``scenario.is_scenario``)
+come before the fields (28 Nov, after the A1 v2 test's P7): when the question
+gives the bill, the days and the sum insured (``scenario.read_inputs``), the
+engine runs (``tools.run_scenario``, as ``/api/assistant/scenario`` does) and
+the reply states its figures; otherwise the reply names all four inputs (bill,
+days, room rent, sum insured) and points to the "What would I pay?" form. A
+question with field keywords and no scenario figure ("how much will I pay for
+the room?") still goes to the fields.
 """
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 
 from ..schemas.policy_spec import PolicySpec
 from . import fields, tools
+from . import scenario as scn
 from .lock import Facts, verify
 from .numwords import normalise
 
@@ -80,9 +87,8 @@ _DEFINE = re.compile(
     r"(?P<e>.+?)\s+(?:का|की)\s+(?:मतलब|अर्थ)(?:\s+क्या)?(?:\s+है)?|"
     r"(?P<f>.+?)\s+(?:ka|ki)\s+(?:matlab|arth)(?:\s+kya)?(?:\s+hai)?)\s*[?।]?\s*$",
     re.IGNORECASE)
-_SCENARIO = re.compile(
-    r"(how much (?:will|would|do|does) (?:i|we|the policy|it) pay|"
-    r"कितना (?:देना|भुगतान)|kitna (?:dena|bharna))", re.IGNORECASE)
+#: Kept for callers that search with it; ``scenario.SCENARIO`` is the pattern.
+_SCENARIO = scn.SCENARIO
 _HINGLISH = re.compile(r"\b(kya|hai|kitna|kitni|milega|mein|ka|ki|ke|kaise|nahi)\b", re.I)
 
 
@@ -110,6 +116,10 @@ class Answer:
     needs: list[str] = field(default_factory=list)
     source: str = "template"
     lock: dict = field(default_factory=dict)
+    #: The engine's result on the ``scenario`` route (``/api/assistant/scenario``'s
+    #: ``result``), else None. Not part of ``as_dict``: the API returns it beside
+    #: the answer.
+    result: dict | None = None
 
     def as_dict(self) -> dict:
         return {"question": self.question, "lang": self.lang, "route": self.route,
@@ -149,20 +159,33 @@ _CLAUSES_INTRO = {
     "hi": "इस बारे में पॉलिसी यह कहती है:",
 }
 _SCENARIO_NEEDS = {
-    "en": ("To work out what you would pay, we need the expected bill, the number of days, "
-           "the room rent per day and your sum insured (from your policy schedule)."),
-    "hi": ("आपको कितना देना होगा, यह निकालने के लिए हमें अनुमानित बिल, दिनों की संख्या, "
-           "प्रति दिन कमरे का किराया और आपकी बीमा राशि (पॉलिसी शेड्यूल से) चाहिए।"),
+    "en": ("To work out what you would pay, the engine needs four things: the expected bill, "
+           "the number of days in hospital, the room rent per day and your sum insured (from "
+           "your policy schedule; the wording does not state it)."),
+    "hi": ("आपको कितना देना होगा, यह निकालने के लिए चार बातें चाहिए: अनुमानित बिल, अस्पताल में "
+           "दिनों की संख्या, प्रति दिन कमरे का किराया और आपकी बीमा राशि (पॉलिसी शेड्यूल से; "
+           "पॉलिसी के शब्दों में यह नहीं होती)।"),
+}
+_SCENARIO_MISSING = {
+    "en": "Your question does not give {missing}, so we cannot work it out here.",
+    "hi": "आपके सवाल में {missing} नहीं है, इसलिए यहाँ हिसाब नहीं हो सकता।",
+}
+_SCENARIO_FORM = {
+    "en": ('Enter them in the "What would I pay?" form, and the engine shows what the policy '
+           "pays and what you pay, step by step, with the clauses."),
+    "hi": ('इन्हें "What would I pay?" फ़ॉर्म में भरिए; इंजन हर कदम और क्लॉज़ के साथ दिखाएगा कि '
+           "पॉलिसी कितना देगी और आपको कितना देना होगा।"),
 }
 
 
-def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
+def answer(spec: PolicySpec, question: str, lang: str | None = None, *,
+           today: date | None = None) -> Answer:
     """The template answer. Every figure in ``text`` is in ``facts``.
 
     Number words are written as digits first (``numwords.normalise``), so
     "sixty four" and "64" route, search and lock the same way. ``question``
     in the answer stays as the user wrote it; the tools see the normalised
-    text."""
+    text. ``today`` dates a scenario's admission (default: the clock)."""
     asked_as = question
     question = normalise(question)
     lang = lang or language(asked_as)
@@ -187,11 +210,10 @@ def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
                 sentences.append(f"IRDAI's standard definition of {d['term']}: {d['text']}")
 
     keys = route_fields(question) if route == "search" else []
-    if route == "search" and not keys and _SCENARIO.search(question):
-        route = "scenario_needs"
-        sentences.append(_SCENARIO_NEEDS[lang])
-        return _finish(spec, asked_as, lang, route, sentences, calls, clauses, facts,
-                       needs=["procedure_cost", "days", "room_rate", "sum_insured"])
+    if route == "search" and scn.is_scenario(question):
+        inputs = scn.read_inputs(asked_as)
+        if not keys or inputs.any():
+            return _scenario(spec, asked_as, lang, inputs, calls, facts, today)
 
     if route == "search":
         if keys:
@@ -229,8 +251,58 @@ def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
                    abstained=abstained)
 
 
+def _scenario(spec, question, lang, inputs: scn.Inputs, calls, facts, today) -> Answer:
+    """A typed scenario question: the engine when its inputs are all given,
+    otherwise every input named and the form pointed to. Tools decide: the
+    figures are the engine's, the inputs the user's."""
+    # The args are what was read, not the wording: "नब्बे हज़ार" and "90,000"
+    # make the same call.
+    calls.append(tools.ToolResult("read_scenario_inputs", inputs.as_dict(), True,
+                                  {"missing": inputs.missing(), "ready": inputs.ready()}))
+    if inputs.ready():
+        result = tools.run_scenario(
+            spec, procedure_cost=inputs.procedure_cost, sum_insured=inputs.sum_insured,
+            days=inputs.days, room_rate=inputs.room_rate, admission_date=today)
+        calls.append(result)
+        if result.ok:
+            sentences = [_scenario_text(result, lang), _scenario_used(inputs, lang)]
+            return _finish(spec, question, lang, "scenario", sentences, calls, [], facts,
+                           result=result.data)
+        sentences = [result.data["need"]]
+        return _finish(spec, question, lang, "scenario_needs", sentences, calls, [], facts,
+                       needs=[result.data["need"].split(":")[0]])
+    missing = inputs.missing()
+    sentences = [_SCENARIO_NEEDS[lang]]
+    if inputs.any():
+        sentences.append(_SCENARIO_MISSING[lang].format(
+            missing=scn.join(scn.names(missing, lang), lang)))
+    sentences.append(_SCENARIO_FORM[lang])
+    return _finish(spec, question, lang, "scenario_needs", sentences, calls, [], facts,
+                   needs=missing)
+
+
+def _scenario_used(inputs: scn.Inputs, lang: str) -> str:
+    """What the engine was given, so the user can check we read the question
+    right. Every figure here is the user's. The engine adds the room for the
+    days to the cost given (as the form does), so the bill above can be larger."""
+    from ..personal.estimate import inr
+    cost, si, days = inr(inputs.procedure_cost), inr(inputs.sum_insured), inputs.days
+    if lang == "hi":
+        room = (f"₹{inr(inputs.room_rate)} प्रति दिन" if inputs.room_rate is not None
+                else "एक मानी हुई दर पर (कमरे का किराया सवाल में नहीं था)")
+        return (f"आपके सवाल से: इलाज का खर्च ₹{cost}, उसमें {days} दिन का कमरा {room} जोड़ा "
+                f"गया, बीमा राशि ₹{si}। \"What would I pay?\" फ़ॉर्म में इन्हें बदलकर हर कदम "
+                "देख सकते हैं।")
+    room = (f"₹{inr(inputs.room_rate)} a day" if inputs.room_rate is not None
+            else "an assumed rate (the room rent was not in your question)")
+    return (f"From your question: ₹{cost} as the treatment cost, with the room for {days} "
+            f"days at {room} added, and a sum insured of ₹{si}. The \"What would I pay?\" "
+            "form shows each step and lets you change them.")
+
+
 def _finish(spec, question, lang, route, sentences, calls, clauses, facts, *,
-            abstained: bool = False, needs: list[str] | None = None) -> Answer:
+            abstained: bool = False, needs: list[str] | None = None,
+            result: dict | None = None) -> Answer:
     citations: list[dict] = []
     for c in calls:
         facts = facts | c.facts
@@ -244,7 +316,8 @@ def _finish(spec, question, lang, route, sentences, calls, clauses, facts, *,
                   tool_calls=[c.as_dict() for c in calls], abstained=abstained,
                   needs=needs or [], source="template",
                   lock={"passed": not violations,
-                        "violations": [v.as_dict() for v in violations]})
+                        "violations": [v.as_dict() for v in violations]},
+                  result=result)
 
 
 def _dedupe(clauses: list[dict]) -> list[dict]:
@@ -261,11 +334,17 @@ __all__ = ["Answer", "answer", "language", "route_fields", "fields"]
 
 def scenario_answer(spec: PolicySpec, result: tools.ToolResult, lang: str = "en") -> Answer:
     """The template sentence for a ``run_scenario`` result."""
-    from ..personal.estimate import inr
     question = "scenario"
     if not result.ok:
         return _finish(spec, question, lang, "scenario_needs", [result.data["need"]],
                        [result], [], Facts(), needs=[result.data["need"].split(":")[0]])
+    return _finish(spec, question, lang, "scenario", [_scenario_text(result, lang)],
+                   [result], [], Facts(), result=result.data)
+
+
+def _scenario_text(result: tools.ToolResult, lang: str) -> str:
+    """The engine's figures in one sentence (the scenario form's answer)."""
+    from ..personal.estimate import inr
     opt = result.data["options"][0]
     bill, pays, you = (_rupees(opt[k]) for k in ("bill", "policy_pays", "you_pay"))
     if lang == "hi":
@@ -277,7 +356,7 @@ def scenario_answer(spec: PolicySpec, result: tools.ToolResult, lang: str = "en"
     if opt.get("repudiated"):
         text += (" इस दावे को अस्वीकार किया जा सकता है; कारण नीचे हैं।" if lang == "hi"
                  else " The claim could be rejected; the reasons are below.")
-    return _finish(spec, question, lang, "scenario", [text], [result], [], Facts())
+    return text
 
 
 def _rupees(x) -> Decimal:

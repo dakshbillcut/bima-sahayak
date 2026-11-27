@@ -306,7 +306,7 @@ def policy_question(message: str, policy_spec) -> bool:
     if policy_spec is None or CHOOSE_WORDS.search(message) or not QUESTION.search(message):
         return False
     q = normalise(message)
-    return bool(explain.route_fields(q) or explain._SCENARIO.search(q))
+    return bool(explain.route_fields(q) or explain.scn.is_scenario(q))
 
 
 def _intent(message: str, ex: slots.Extracted, policy_spec) -> str:
@@ -350,7 +350,7 @@ def turn(payload: dict, *, today: date | None = None, client=None) -> dict:
     answer = summary = None
 
     if intent == "explain":
-        a = explain.answer(spec, message, lang)
+        a = explain.answer(spec, message, lang, today=today)
         answer = a.as_dict()
         facts = facts | a.facts
         calls.extend(a.tool_calls)

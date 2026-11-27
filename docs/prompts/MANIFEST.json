@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/extract_prompts.py",
-  "head": "cd25b1101042",
+  "head": "e2af0317e25c",
   "entries": [
     {
       "id": "a1_settlement_methods",
@@ -27,12 +27,12 @@
         "B4 generator drafts"
       ],
       "run_checks": [
-        "results/b3_main.json: run at 3c730646c9a7 (commit found in Minor Project_DakshAmey): identical",
+        "results/b3_main.json: run at 3c730646c9a7 (commit found in bima-trackB): identical",
         "results/b3_m2_low.json: run at eb81d3dee338 (dirty tree): identical",
         "results/b3_m3_medium.json: run at 84f55fef61c8 (dirty tree): identical",
         "results/b3_m3_high.json: run at 7f86eaab00c7 (dirty tree): identical",
-        "results/b3_hard_repeats.json: run at f5f01a4bbe39 (dirty tree) (commit found in Minor Project_DakshAmey): identical",
-        "results/b3_stress.json: run at a9f34a9ab98d (dirty tree) (commit found in Minor Project_DakshAmey): identical",
+        "results/b3_hard_repeats.json: run at f5f01a4bbe39 (dirty tree) (commit found in bima-trackB): identical",
+        "results/b3_stress.json: run at a9f34a9ab98d (dirty tree) (commit found in bima-trackB): identical",
         "results/b3_others.json: run at 275a11019416: identical",
         "results/b3_others_sonnet46.json: run at 84f55fef61c8 (dirty tree): identical",
         "results/b3_reserve_fable52.json: run at 3b15a9f46b53 (dirty tree): identical",
@@ -205,8 +205,8 @@
         "B6 full pre-labels (silver training data)"
       ],
       "run_checks": [
-        "results/b6_prelabels_pilot.json: run at cd9b299fdfae (dirty tree) (commit found in Minor Project_DakshAmey): identical",
-        "results/b6_prelabels_full.json: run at a9f34a9ab98d (dirty tree) (commit found in Minor Project_DakshAmey): identical"
+        "results/b6_prelabels_pilot.json: run at cd9b299fdfae (dirty tree) (commit found in bima-trackB): identical",
+        "results/b6_prelabels_full.json: run at a9f34a9ab98d (dirty tree) (commit found in bima-trackB): identical"
       ]
     },
     {
@@ -306,7 +306,7 @@
         "every direct Anthropic run: B3, holdout v2, A3 v2/v3 Claude arms, B6, B7, B8, A5"
       ],
       "run_checks": [
-        "results/b3_main.json: run at 3c730646c9a7 (commit found in Minor Project_DakshAmey): identical",
+        "results/b3_main.json: run at 3c730646c9a7 (commit found in bima-trackB): identical",
         "results/a3_v3.json: run at e416966f0a28 (dirty tree): identical"
       ]
     },
@@ -315,19 +315,19 @@
       "title": "A1 advisor and explainer: the model's system prompt and tools",
       "file": "a1_advisor_orchestrator.prompt.txt",
       "source": "src/bima/assistant/orchestrator.py",
-      "source_last_commit": "8f10649 2026-11-28",
+      "source_last_commit": "e2af031 2026-11-28",
       "symbols": {
-        "SYSTEM": "L26-54"
+        "SYSTEM": "L27-64"
       },
-      "body_sha256": "c2cc8643ef687b72898318acf00366d39b376114416131d40d042d467622889e",
+      "body_sha256": "ce704cd50a127a28758179ab6072ec44a89d24f1489b73ce14aff7a9f32506bf",
       "runs": [
         "A1 advisor pilot runs 1 and 2 (A1_advisor, 52 calls)",
         "A1 step 5 (A1_advisor, 5,049 calls; rules 1-6, before rule 7)",
-        "A1 v2 pilot and test (A1_advisor, 2,482 calls; with rule 7)"
+        "A1 v2 pilot and test (A1_advisor, 2,482 calls; with rule 7, before rule 8)"
       ],
       "run_checks": [
         "results/a1_eval.json: run at 8322059be70d (dirty tree): changed since: SYSTEM",
-        "results/a1_v2_eval.json: run at d072a9a1e378 (dirty tree): identical"
+        "results/a1_v2_eval.json: run at d072a9a1e378 (dirty tree): changed since: SYSTEM"
       ]
     }
   ],

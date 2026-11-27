@@ -185,7 +185,7 @@ REGISTRY: list[dict] = [
         "symbols": ["SYSTEM"],
         "runs": ["A1 advisor pilot runs 1 and 2 (A1_advisor, 52 calls)",
                  "A1 step 5 (A1_advisor, 5,049 calls; rules 1-6, before rule 7)",
-                 "A1 v2 pilot and test (A1_advisor, 2,482 calls; with rule 7)"],
+                 "A1 v2 pilot and test (A1_advisor, 2,482 calls; with rule 7, before rule 8)"],
         "results": ["results/a1_eval.json", "results/a1_v2_eval.json"],
         "pending": "lead/a1-advisor (not merged into this branch when the script was written)",
     },

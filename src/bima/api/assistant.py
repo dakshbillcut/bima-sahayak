@@ -1,11 +1,16 @@
 """A1 — the policy explainer: POST /api/assistant/ask and /api/assistant/scenario.
 
-``ask``: ``{"policy": {"doc_id" | "uin" | "spec"}, "question": str, "lang"?: "en"|"hi"}``.
-The reply is ``{"policy", "answer", "disclaimer"}``. ``answer.text`` is the
+``ask``: ``{"policy": {"doc_id" | "uin" | "spec"}, "question": str, "lang"?: "en"|"hi",
+"today"?: YYYY-MM-DD}``. The reply is ``{"policy", "answer", "result", "disclaimer"}``. ``answer.text`` is the
 reply. Every figure in it is in ``answer.facts`` and came from a tool in this
 turn. ``answer.citations`` are clauses whose quoted words the document
 contains, and ``answer.clauses`` are search results shown beneath. When
-``answer.abstained`` is true, the policy says nothing we could find.
+``answer.abstained`` is true, the policy says nothing we could find. A typed
+scenario question that gives the bill, the days and the sum insured runs the
+engine as ``scenario`` does (``answer.route`` "scenario", ``result`` the
+engine's); one that does not is answered with every input named and the
+"What would I pay?" form pointed to (``scenario_needs``). ``result`` is null
+on every other route.
 
 ``scenario``: the same policy plus ``procedure_cost``, ``sum_insured``,
 ``days`` and an optional ``room_rate``, ``city_tier`` and ``today`` (the
@@ -51,8 +56,10 @@ def ask(payload: dict) -> dict:
     if not payload.get("policy"):
         raise BadRequest("policy: send doc_id or uin of a policy in the library")
     spec = _spec(payload["policy"])
-    a = explain.answer(spec, question, _lang(payload))
-    return {"policy": _policy_info(spec), "answer": a.as_dict(), "disclaimer": DISCLAIMER}
+    today = _date(payload["today"], "today") if payload.get("today") else None
+    a = explain.answer(spec, question, _lang(payload), today=today)
+    return {"policy": _policy_info(spec), "answer": a.as_dict(), "result": a.result,
+            "disclaimer": DISCLAIMER}
 
 
 def scenario(payload: dict) -> dict:
@@ -80,5 +87,5 @@ def scenario(payload: dict) -> dict:
         room_rate=None if room in (None, "") else _dec(room, "room_rate"),
         city_tier=str(payload.get("city_tier") or "tier1"), admission_date=today)
     a = explain.scenario_answer(spec, result, _lang(payload) or "en")
-    return {"policy": _policy_info(spec), "answer": a.as_dict(),
-            "result": result.data if result.ok else None, "disclaimer": DISCLAIMER}
+    return {"policy": _policy_info(spec), "answer": a.as_dict(), "result": a.result,
+            "disclaimer": DISCLAIMER}

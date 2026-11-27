@@ -17,6 +17,7 @@ from ..advisor import report as rp
 from ..household.profile import CRITERIA, NeedsProfile, ProfileError
 from . import conversation as conv
 from . import explain, slots, tools
+from . import scenario as scn
 from .lock import Facts, _section
 from .model import ModelClient, ModelUnavailable, text_of, tool_uses
 
@@ -40,7 +41,8 @@ picked; say "first in your chosen order", not "best".
 "This compares policies on your answers. It is not a recommendation by a licensed \
 adviser. We take no commission and link only to insurers' own pages."
 4. If something needed is missing from the profile, ask for one thing at a time. \
-Record what the user tells you with update_profile (members as the full list).
+Record what the user tells you with update_profile (members as the full list). This \
+is for the profile only, not for a question about what a bill would cost (rule 8).
 5. Facts the policy does not state are "not stated: confirm on the insurer's page". \
 Never say a policy is eligible unless the tool says "eligible".
 6. Reply in the language given (en: English, hi: Hindi in Devanagari), plainly, in at \
@@ -51,7 +53,15 @@ message says "Missing from the profile: nothing", or update_profile returns an e
 are listed, the first ones in the user's chosen order with what the household would \
 pay, and what is not stated. Only after that summary may you ask one optional \
 question (such as the room rate or the price level). Do not reply to a complete \
-profile without calling get_fit_report."""
+profile without calling get_fit_report.
+8. A question about what the user or the policy would pay on a bill (a scenario: \
+"what would I pay for a 4-day stay?") about the selected policy: call ask_policy with \
+the user's question as asked. When the question gives the bill, the days and the sum \
+insured, ask_policy runs the engine; state its figures only. When ask_policy returns \
+"needs", do not ask for the inputs one at a time: say it cannot be worked out here, \
+name all four inputs (the expected bill, the number of days, the room rent per day and \
+the sum insured from the policy schedule) and point to the "What would I pay?" form. \
+Never work out a payout, a share or a total yourself."""
 
 _MEMBER = {"type": "object", "properties": {
     "age": {"type": "integer", "minimum": 0, "maximum": 120},
@@ -149,11 +159,17 @@ class _Turn:
                 spec = load_spec(str(args["doc_id"]))
             if spec is None:
                 return {"error": "no policy selected; ask the user which policy"}
-            a = explain.answer(spec, str(args.get("question") or ""))
-            out = {"text": a.text, "abstained": a.abstained,
+            a = explain.answer(spec, str(args.get("question") or ""), today=self.today)
+            out = {"text": a.text, "abstained": a.abstained, "route": a.route,
                    "citations": [{"section": c.get("section"), "page": c.get("page"),
                                   "quote": (c.get("quote") or "")[:400]}
                                  for c in a.citations[:3]]}
+            if a.route == "scenario_needs":
+                # Rule 8: every input named, the form pointed to (28 Nov).
+                lang = a.lang if a.lang in scn.NAMES else "en"
+                out["needs"] = scn.names(a.needs, lang) or scn.names(list(scn.INPUTS), lang)
+                out["all_inputs"] = scn.names(list(scn.INPUTS), lang)
+                out["form"] = scn.FORM
             # The reply may restate what a quoted clause says: every figure in
             # the quotes passed to the model (as passed, truncated) is allowed,
             # and each quote's section number (28 Nov, after A1 step 5).
@@ -195,13 +211,30 @@ def _user_content(message: str, lang: str, profile: NeedsProfile, spec,
     (28 Nov, after A1 step 5 P5); an explainer turn is about the policy only."""
     pol = (f"{spec.doc_id} ({spec.product_name})" if spec is not None else "none")
     missing = profile.missing()
-    state = ("" if intent == "explain" else
+    state = (_scenario_note(message) if intent == "explain" else
              f"\n[Missing from the profile: {', '.join(missing)}]" if missing else
              "\n[Missing from the profile: nothing; the profile is complete, so call "
              "get_fit_report and summarise it]")
     return (f"{message}\n\n[Profile as shown to the user: "
             f"{json.dumps(profile.as_dict(), ensure_ascii=False, sort_keys=True, default=str)}]"
             f"{state}\n[Reply language: {lang}] [Selected policy: {pol}]")
+
+
+def _scenario_note(message: str) -> str:
+    """Rule 8's reminder on an explainer turn that asks what a bill would cost
+    (28 Nov, after the A1 v2 test's P7: the model asked for one input at a
+    time). Which inputs the question gives is read by code, not the model."""
+    if not scn.is_scenario(message):
+        return ""
+    got = scn.read_inputs(message)
+    if got.ready():
+        return ("\n[Scenario question: the bill, the days and the sum insured are in it; "
+                "call ask_policy with it, which runs the engine, and state only its figures]")
+    return ("\n[Scenario question: the engine still needs "
+            + scn.join(scn.names(got.missing(), "en"), "en")
+            + "; call ask_policy with it, then name all four inputs (the expected bill, the "
+              'number of days, the room rent per day, your sum insured) and point to the '
+              '"What would I pay?" form; do not ask for them one at a time]')
 
 
 def _history(history: list[dict]) -> list[dict]:

@@ -56,6 +56,12 @@ def assistant_requests() -> dict[str, tuple[str, dict]]:
                                        "question": "What does co-payment mean?"}),
         "assistant_ask_abstain": (ask, {"policy": ASSISTANT_POLICY,
                                         "question": "Does it cover space travel?"}),
+        # A typed scenario question with the bill, days and sum insured runs
+        # the engine (28 Nov, after the A1 v2 test's P7); dated like the form.
+        "assistant_ask_scenario": (ask, {
+            "policy": ASSISTANT_POLICY, "today": ADVISOR_TODAY,
+            "question": "My bill is ₹2,00,000 for 4 days in a ₹8,000 a day room and my sum "
+                        "insured is ₹5,00,000. How much will I pay?"}),
         "assistant_scenario": ("/api/assistant/scenario", {
             "policy": ASSISTANT_POLICY, "procedure_cost": 200000, "sum_insured": 500000,
             # Dated, or each run rewrites the fixture with the clock's date.
