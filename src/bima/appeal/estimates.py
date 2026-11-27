@@ -62,7 +62,8 @@ OUTCOME_CAVEATS = [
     "It reads only the grounds found in the words of your disputed deductions, "
     "the insurer (if it is one of the 16 it knows), and the length of the "
     "description. It does not read your policy, your bill or the insurer's "
-    "letter, and it moves with things that have nothing to do with the merits.",
+    "letter, and it moves with things that have nothing to do with the merits: "
+    "'sensitivity' shows the same model's answer with one such input changed.",
     "Before calibration its confident predictions were badly overconfident: in "
     "the 0.8-0.9 band it was right half the time (HEADLINE B2-7).",
     "Outcomes in the training data were read from award text by rules, with no "
@@ -94,10 +95,13 @@ LABEL_WORDS = {
 
 
 def facts_of(sheet) -> str:
-    """The description of the dispute the models read: the disputed
-    deductions' labels and reasons, as the fact sheet holds them."""
-    parts = [f"The insurer deducted: {d.label}. {d.because}".strip()
-             for d in sheet.deductions_disputed]
+    """The description of the dispute the models read: what the insurer
+    deducted, in the labels of the disputed deductions.
+
+    Only the labels: the sheet's ``because`` is this product's own
+    explanation ("exempt: ambulance, consumables ..."), and the ground rules
+    would read grounds into its words that the dispute is not about."""
+    parts = [f"The insurer deducted: {d.label}." for d in sheet.deductions_disputed]
     if not parts:
         parts = ["The insurer paid less than the policy provides "
                  "(short settlement of a health claim)."]
@@ -165,8 +169,24 @@ def win_chance(provider, sheet, facts: str) -> dict:
     if not pred.available:
         out["reason"] = pred.reason
         return out
+    # The same model, asked again with one input changed: how much the
+    # estimate moves with things that are not the merits of the dispute.
+    base = {"facts": facts, "insurer": insurer, "centre": None, "year": None,
+            "sum_insured": float(sheet.sum_insured)}
+    changes = [("the year given as the filing year, 2026 (outside its 2004-2014 awards)",
+                {"year": 2026}),
+               ("the sum insured not given", {"sum_insured": None}),
+               ("the same description written out eight times (only longer)",
+                {"facts": " ".join([facts] * 8)})]
+    sensitivity = []
+    for what, change in changes:
+        alt = provider.outcome({**base, **change})
+        if alt.available:
+            sensitivity.append({"change": what,
+                                "p_allowed": round(float(alt.confidence), 3)})
     out.update({
         "p_allowed": round(float(pred.confidence), 3),
+        "sensitivity": sensitivity,
         "inputs": {"grounds_read": pred.extra.get("grounds", []) if pred.extra else [],
                    "insurer": insurer or "not one of the insurers the model knows",
                    "year": "unknown (the model learnt from 2004-2014 awards)",

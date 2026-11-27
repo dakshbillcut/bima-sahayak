@@ -82,10 +82,27 @@ def test_the_model_reads_the_disputed_deductions_and_the_insurer_in_its_spelling
     est = body["model_estimates"]
     assert "Proportionate deduction" in est["facts_used"]
     assert est["grounds_read"] == ["room_rent_proportionate"]
-    (sent,) = fake.seen
+    sent = fake.seen[0]                          # the estimate shown
     assert sent["insurer"] == "Star Health"
     assert sent["year"] is None                  # outside 2004-2014: unknown
     assert sent["sum_insured"] == body["fact_sheet"]["sum_insured"]
+    # Then the same model with one input changed, shown as sensitivity.
+    assert [s.get("year") for s in fake.seen[1:]] == [2026, None, None]
+    assert len(est["win_chance"]["sensitivity"]) == 3
+
+
+def test_the_facts_are_the_disputed_labels_only():
+    """The sheet's own explanations are this product's words, not the
+    dispute; the ground rules must not read grounds into them."""
+    class Sheet:
+        class D:
+            def __init__(self, label):
+                self.label, self.because = label, "exempt: consumables, pharmacy"
+        deductions_disputed = (D("Proportionate deduction"), D("Co-payment 10%"))
+    facts = estimates.facts_of(Sheet)
+    assert facts == ("The insurer deducted: Proportionate deduction. "
+                     "The insurer deducted: Co-payment 10%.")
+    assert "consumables" not in facts
 
 
 @pytest.mark.parametrize("name,known", [

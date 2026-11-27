@@ -46,6 +46,43 @@ export type Suggestion = {
   source_doc: string | null; source_page_start: number | null; award_id: string;
 };
 
+/** Past awards on the same ground: observed shares, not a model. */
+export type PastAwards = {
+  available: boolean; reason?: string; what?: string; source?: string;
+  caveats?: string[];
+  by_ground?: { ground: string; decided: number; for_policyholder: number;
+                share_for_policyholder: number; ci95: [number, number];
+                small_sample: boolean }[];
+  all_health?: { decided: number; share_for_policyholder: number };
+};
+
+export type WinChance = {
+  available: boolean; reason?: string; what: string; model: string;
+  measured: string[]; caveats: string[]; p_allowed?: number;
+  sensitivity?: { change: string; p_allowed: number }[];
+  inputs?: { grounds_read: string[]; insurer: string; year: string; centre: string;
+             sum_insured: number; description_characters: number };
+};
+
+export type Reading = {
+  ground: string; label: "ENTAILED" | "CONTRADICTED" | "NOT_MENTIONED";
+  meaning: string; confidence: number; probabilities: Record<string, number>;
+};
+
+export type PrecedentReadings = {
+  available: boolean; reason?: string; what: string; model: string;
+  measured: string[]; caveats: string[]; grounds?: string[];
+  by_award?: Record<string, { available: boolean; reason?: string; readings?: Reading[];
+                              in_training_data?: boolean; a3_split?: string | null }>;
+};
+
+/** Shown beside the letter, never used by it (A5). */
+export type ModelEstimates = {
+  kind: string; notice: string; facts_used: string; grounds_read: string[];
+  past_awards: PastAwards; win_chance: WinChance;
+  precedent_readings?: PrecedentReadings;
+};
+
 export type AppealResponse = {
   kind: "grievance" | "ombudsman"; eligibility: Eligibility; fact_sheet: FactSheet;
   letter: Letter; source_of_rules: { instrument: string; version: string;
@@ -53,12 +90,14 @@ export type AppealResponse = {
   offline: boolean;
   precedent_suggestions?: { available: boolean; awards: Suggestion[]; method?: string;
                             caution?: string; reason?: string };
+  model_estimates?: ModelEstimates;
 };
 
 export type Exported = {
   filename: string; mime: string; content_base64: string; bytes: number;
   kind: string; letter_source: string; violations: Violation[];
   unsupported_characters: string[]; note: string; disclaimer: string;
+  pdf_font?: { embedded: boolean; font: string; reason: string } | null;
 };
 
 async function fixture<T>(name: string): Promise<T> {
