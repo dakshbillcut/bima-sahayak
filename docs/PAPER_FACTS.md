@@ -144,6 +144,7 @@ deduplicated corpus; earlier results keep their old n and say so.
 | B4 | synthetic claim | none; n = 26, then 100 | — | as A1 |
 | Gate study | synthetic claim | 200 (176 payable) | — | the exempt-head change to D_hi and the rewritten MR2/MR8 were developed on these same 200 claims (`reports/03` §2.1, §4.1) |
 | Contamination | award | guided completion 120 → 115/82, then 200; recency 80/side then 160/side | random, seed 20260924 | — |
+| A1 voice adaptation | clip | train 2,867 synthetic clips (1,899 sentences, 34 voices) / dev 210 synthetic clips (210 held-out sentences, 8 held-out voices) / **test: the 30 real clips** | sentences 10% per group, seed 0; voices by name; 49 sentences too close to a test script excluded before synthesis (hash `data/manifests/voice_adapt_sentences.sha256`) | no: checkpoint chosen on synthetic dev; test decoded once. Training text written knowing the test topics (`docs/VOICE_ADAPT.md` §2) |
 
 **The A3 health leak, measured** (`scripts/audit_a3_leakage.py`,
 `results/a3_leakage_audit.json`; every arm re-scored from its stored
@@ -364,6 +365,8 @@ leaves; TF-IDF 40k features, 1–2 grams, min_df 3, sublinear, → SVD 200).
 Features: one-hot regex grounds, insurer, centre; year (2010 if missing);
 number of grounds; log premise length; has / log sum insured. Isotonic
 calibration on the first ¼ of the training fold's documents. No tuning.
+
+**A1 voice adaptation** (`scripts/voice_adapt_train.py`, `docs/MODEL_CARD_voice_adapt.md`): base `openai/whisper-medium` (782,732,288 parameters with LoRA); LoRA r 32, alpha 64, dropout 0.05 on q/k/v/out of every encoder and decoder attention block (enc+dec, 18,874,368 trainable) or the decoder only (dec). AdamW lr 5e-4, 50 warm-up steps, linear decay, effective batch 16 (8 x 2), 3 epochs (537 optimiser steps), bf16, gradient checkpointing, seed 0. Data: synthetic speech only (Sarvam `bulbul:v4-flash`, 3,079 clips, 3.53 h, $4.77 on `A1_voice_adapt`), on-the-fly noise, reverb, gain and AAC augmentation. **Model selection:** best synthetic-dev WER of steps 150/300/450 (450 in both arms; dev WER 0.273 base, 0.018 enc+dec, 0.023 dec); no hyperparameter search. GPU: RTX A4000, 41 + 20 min. Weights: `models/voice_adapt/{encdec,dec}/` in the lead/voice worktree, not committed. Test (30 real clips, once): `reports/A1_voice_adapt.md`.
 
 **B1** (`src/bima/models/retrieval.py`, no training): BM25Okapi with library
 defaults, lowercase whitespace tokens, query = first 600 characters; BGE-M3
