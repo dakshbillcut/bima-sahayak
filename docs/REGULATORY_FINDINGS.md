@@ -130,7 +130,15 @@ differ.
   is IRDA/HLT/REG/CIR/150/07/2016 of 29 July 2016 (cover page and p. 2), not
   IRDAI/HLT/REG/CIR/194/07/2020 of 22 July 2020. It does not mention proportionate deduction; its
   only uses of "Room / ICU" and "ICU charges" are a CIS line about cost-sharing beyond room/ICU
-  sub-limits (p. 35) and definition headings (pp. 97-98). Owner item: supply the 2020 document.
+  sub-limits (p. 35) and definition headings (pp. 97-98).
+* **The 2020 guideline itself, now supplied (27 Nov 2026), does not settle it either.**
+  `Consolidated_Guidelines_Product_Filing_Health_2020_IRDAI-HLT-REG-CIR-194-07-2020.pdf` (123 pp.,
+  SHA-256 `0f6d30de...cb0ee20`, SOURCES.txt; the owner's `PFG_2020_NOTE.md` beside it). A full-text
+  search by the lead on 28 Nov (PyMuPDF, every page) finds no "proportionate" anywhere; "room rent"
+  occurs only as definition no. 39 in the standard-definitions checklist (p. 107), and there is no
+  list of heads spared from a proportionate deduction. A second search of the Health MC 2024
+  (29 May 2024 text, 30 pp.) for "differential billing", "room category", "proportionate" and
+  "associated medical expenses" finds only "refund proportionate premium" (p. 21).
 * **Even the 2020 guideline is superseded.** Health MC 2024, Annexure-6, item 2 (PDF p. 43) lists
   IRDAI/HLT/REG/CIR/194/07/2020 of 22.7.2020, the consolidated product-filing guidelines; item 19
   (p. 44) lists IRDAI/HLT/REG/CIR/151/06/2020 of 11.06.2020, the modified product-filing guidelines

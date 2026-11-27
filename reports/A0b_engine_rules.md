@@ -10,7 +10,7 @@ The regulatory reading behind each item is in `docs/REGULATORY_FINDINGS.md`.
 | L8(d) non-payable citation | Done: the 2024 text carries no list, so the 2020 citation stays, marked superseded |
 | L8(e) Annexure 30 in force | Done: no document held supersedes it; recorded in `claims/writer.py` and `api/preauth.py` |
 | L8(c) insurers' claim forms | Done: 3 insurers, field-by-field table |
-| L9 exempt heads | Not settled: the file supplied is the 2016 guideline; default unchanged, range kept |
+| L9 exempt heads | Not settled: the 2020 guideline (194/07/2020, supplied 27 Nov) has no rule on proportionate deduction, nor does the Health MC 2024; the Standardization MC 2020 spares only medicines and the June 2020 norm spared diagnostics; default unchanged, range kept (`docs/REGULATORY_FINDINGS.md` §5) |
 | Mixed ward + ICU | No primary-source rule found; limitation kept, behaviour unchanged |
 
 ## 1. Re-runs on main after the Excl02 switch (1bce868)
