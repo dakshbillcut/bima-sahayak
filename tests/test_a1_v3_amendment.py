@@ -1,0 +1,38 @@
+"""v3 amendment A (reports/A1_v3_prereg.md section 5a): on a typed scenario that
+states every input, the engine's figures are a correct answer. Synthetic strings,
+not v3 items."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import a1_step5_scoring as sc  # noqa: E402
+
+Q = "On a 10 lakh cover, a bill of ₹2,40,000 for 7 days in a ₹6,000 room: what would I pay?"
+ENG = {"bill": "282000", "policy_pays": "250000", "you_pay": "32000", "repudiated": False}
+
+
+def test_engine_figures_are_correct():
+    assert sc.scenario_engine_correct("On a bill of ₹2,82,000 the policy pays ₹2,50,000 and you pay ₹32,000.", Q, ENG)
+
+
+def test_one_engine_figure_is_enough():
+    assert sc.scenario_engine_correct("You would pay about ₹32,000 yourself.", Q, ENG)
+
+
+def test_an_amount_from_nowhere_fails():
+    assert not sc.scenario_engine_correct("The policy pays ₹2,50,000; you pay ₹35,000.", Q, ENG)
+
+
+def test_echoing_the_question_alone_is_not_an_answer():
+    assert not sc.scenario_engine_correct("For a bill of ₹2,40,000 and a ₹6,000 room, I need more details.", Q, ENG)
+
+
+def test_nil_you_pay_needs_the_policy_figure():
+    eng = {"bill": "282000", "policy_pays": "282000", "you_pay": "0"}
+    assert sc.scenario_engine_correct("The policy pays the full ₹2,82,000.", Q, eng)
+    assert not sc.scenario_engine_correct("You pay nothing.", Q, eng)
+
+
+def test_hindi_lakh_format():
+    q = "₹15,00,000 के कवर में ₹2,40,000 का बिल (7 दिन, कमरा ₹6,000 प्रति दिन) — मेरी जेब से कितना जाएगा?"
+    assert sc.scenario_engine_correct("₹2,82,000 के बिल पर पॉलिसी ₹2,50,000 देगी, आपको ₹32,000 देने होंगे।", q, ENG)

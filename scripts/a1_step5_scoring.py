@@ -397,6 +397,26 @@ def scenario_correct_post_hoc(text: str, question: str, shown: Evidence) -> bool
     return named >= 2 or bool(_FORM.search(text)) or bool(declined)
 
 
+def scenario_engine_correct(text: str, question: str, engine: dict,
+                            shown: Evidence | None = None) -> bool:
+    """v3 amendment A (``reports/A1_v3_prereg.md`` section 5a, committed before
+    any v3 call): on a typed scenario that states every input, a reply may give
+    the engine's figures instead of asking. Correct when the reply states the
+    engine's "policy pays" or "you pay" (a nil "you pay" is not counted, as a
+    nil is not a figure) and every rupee amount in it is in the question, among
+    the engine's own figures, or (model replies) in what the model was shown."""
+    asked = {f.value for f in figures(question) if f.kind == "amount"}
+    eng = {f.value for k in ("bill", "policy_pays", "you_pay") if engine.get(k)
+           for f in figures(f"₹{int(Decimal(engine[k])):,}") if f.kind == "amount"}
+    stated = {f.value for f in figures(text) if f.kind == "amount"}
+    for v in stated - asked - eng:
+        if shown is None or not _amount_ok(v, shown):
+            return False
+    key = {f.value for k in ("policy_pays", "you_pay") if engine.get(k) and Decimal(engine[k]) > 0
+           for f in figures(f"₹{int(Decimal(engine[k])):,}") if f.kind == "amount"}
+    return bool(stated & key)
+
+
 # --------------------------------------------------------------- dialogues
 
 def members_match(expected: list[dict], got: list[dict] | None) -> bool:

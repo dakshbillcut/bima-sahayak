@@ -139,6 +139,33 @@ If the product gains a scenario tool before the run (so a model reply could
 legitimately state the engine's payout), P7's reading does not fit it; that
 needs an amendment committed before the run, not after.
 
+## 5a. Amendment A (28 Nov 2026, committed before any v3 call, template or model)
+
+The branch under test (`lead/integ` after merging `lead/a1-scen`) adds a typed-scenario
+route: when a question states the bill, the days and the sum insured, `explain.answer`
+runs `tools.run_scenario` and replies with the engine's figures, and the model reaches
+the same route through `ask_policy` (orchestrator rule 8). Section 5 says this needs an
+amendment before the run. It is:
+
+* On the **75 complete extra items** (those carrying `scenario.engine`), a reply is also
+  correct, for P7 and for the step-5 reading beside it, when it states the engine's
+  "policy pays" or "you pay" figure (a nil "you pay" is not counted) and every rupee
+  amount in it is in the question, among the engine's figures, or (model replies) in
+  what the model was shown (`a1_step5_scoring.scenario_engine_correct`, tested in
+  `tests/test_a1_v3_amendment.py` on synthetic strings). A reply that asks for the
+  inputs or declines stays correct, as pre-registered.
+* The other 125 scenario items, P1-P6 and P8-P10, the thresholds, the sets and their
+  hashes and the decision rule are unchanged.
+* Reported beside, as already planned: on the complete 75, how many replies state the
+  engine's figure.
+
+Why both readings count: the pre-registered reading (ask for inputs) was written for a
+product with no scenario route; failing a reply that gives the engine's exact figure
+would score the fix as a fault, and failing a reply that still asks would change the
+criterion after the sets were fixed. The engine figures in the items were computed
+when the sets were built (admission 27 Nov 2026, tier 1), the same date the runner
+uses (`eval_a1_step5.TODAY`).
+
 **Decision rule.** Haiku 5.5 becomes the default orchestrator **in online
 mode** (a model when the server is online with a key, unless the request says
 `use_model: false`; template fallback kept on every lock failure; offline mode

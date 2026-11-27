@@ -517,6 +517,14 @@ def score_explainer(arm: str) -> dict | None:
                 shown = sc.evidence([fa["user_content"]], fa["tool_results"]) if fa else None
                 post = (correct if template or shown is None else
                         sc.scenario_correct_post_hoc(text, x["question"], shown))
+                # v3 amendment A: a complete typed scenario may be answered with
+                # the engine's figures (only v3 items carry scenario.engine).
+                eng = (x.get("scenario") or {}).get("engine") if x.get("complete") else None
+                if eng:
+                    by_engine = sc.scenario_engine_correct(
+                        text, x["question"], eng, None if template else shown)
+                    correct = correct or by_engine
+                    post = post or by_engine
             else:
                 abst = r["answer"]["abstained"] if template and r["answer"] else \
                     sc.abstains(text)
