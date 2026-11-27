@@ -46,7 +46,7 @@
       ]
     },
     "users_with_a_spurious_schedule_field": 0,
-    "repudiated_rooms": 6,
+    "repudiated_rooms": 15,
     "by_layout": {
       "A": {
         "k": 12,
@@ -82,9 +82,9 @@
     {
       "id": "U01",
       "layout": "A",
-      "doc_id": "a86704a75bcddc54",
+      "doc_id": "60e1958726019987",
       "insurer": "niva_bupa",
-      "uin": "MAXHLIP21575V012021",
+      "uin": "NBHPAIP22153V012122",
       "procedure": "Treatment of dengue fever",
       "status": 200,
       "error": null,
@@ -397,9 +397,9 @@
     {
       "id": "U04",
       "layout": "B",
-      "doc_id": "38bd2217455cd9c3",
-      "insurer": "care_health",
-      "uin": "CHIHLIP25036V012425",
+      "doc_id": "f4723651c24dbe7f",
+      "insurer": "manipal_cigna",
+      "uin": null,
       "procedure": "Total knee replacement",
       "status": 200,
       "error": null,
@@ -494,7 +494,7 @@
         }
       ],
       "exact": true,
-      "schedule_text": "Care Health - Certificate of Insurance\nPolicy No. P/648179/2026/5112\nPolicy Period: 6 October 2026 to 5 October 2027\nInsured since: 6-Oct-2023\nTotal Sum Insured  Rs 3,00,000/-\nNo Claim Bonus accrued  Rs 0\nAggregate Deductible  Rs 10,000\nTotal Premium  Rs 27,447\nInsured members\nSuresh Iyer  Self  57 years\nLakshmi Iyer  Spouse  36 years\n",
+      "schedule_text": "Manipal Cigna - Certificate of Insurance\nPolicy No. P/648179/2026/5112\nPolicy Period: 6 October 2026 to 5 October 2027\nInsured since: 6-Oct-2023\nTotal Sum Insured  Rs 3,00,000/-\nNo Claim Bonus accrued  Rs 0\nAggregate Deductible  Rs 10,000\nTotal Premium  Rs 27,447\nInsured members\nSuresh Iyer  Self  57 years\nLakshmi Iyer  Spouse  36 years\n",
       "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Total knee replacement\n\n1. Room rent   3 days   2,500        7,500\n2. Laboratory and imaging                    20,000\n3. Implant                    19,500\n4. Surgeon fees                    37,200\n5. Nursing charges                    11,200\n6. Operation theatre charges                    26,000\n7. Surgical gloves                    400\n\nEstimated total            1,21,800\nAdvance payable            20,000\n"
     },
     {
@@ -706,9 +706,9 @@
     {
       "id": "U07",
       "layout": "C",
-      "doc_id": "f7dd3b37a0f9b6d8",
+      "doc_id": "38bd2217455cd9c3",
       "insurer": "care_health",
-      "uin": "CHITIOP24111V012324",
+      "uin": "CHIHLIP25036V012425",
       "procedure": "Laparoscopic cholecystectomy",
       "status": 200,
       "error": null,
@@ -941,9 +941,9 @@
     {
       "id": "U10",
       "layout": "A",
-      "doc_id": "333b858df7034b3d",
+      "doc_id": "ff43c1c097270876",
       "insurer": "star_health",
-      "uin": "SHAHLIP22031V022122",
+      "uin": "SHAHLIP22032V052122",
       "procedure": "Hysterectomy",
       "status": 200,
       "error": null,
@@ -1009,44 +1009,38 @@
       "rooms": [
         {
           "rate": 1250.0,
-          "expected": 123750.0,
-          "got": 123750.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 148,750.00 (room 1,250 x 1)",
-            "deductible -25,000.00",
-            "policy pays 123,750.00"
+            "pre-existing, 26 of 36 months served"
           ],
           "engine_steps": [
-            "Deductible -25,000.00"
+            "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
           ]
         },
         {
           "rate": 2500.0,
-          "expected": 125000.0,
-          "got": 125000.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 150,000.00 (room 2,500 x 1)",
-            "deductible -25,000.00",
-            "policy pays 125,000.00"
+            "pre-existing, 26 of 36 months served"
           ],
           "engine_steps": [
-            "Deductible -25,000.00"
+            "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
           ]
         },
         {
           "rate": 5000.0,
-          "expected": 127500.0,
-          "got": 127500.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 152,500.00 (room 5,000 x 1)",
-            "deductible -25,000.00",
-            "policy pays 127,500.00"
+            "pre-existing, 26 of 36 months served"
           ],
           "engine_steps": [
-            "Deductible -25,000.00"
+            "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
           ]
         }
       ],
@@ -1117,44 +1111,38 @@
       "rooms": [
         {
           "rate": 7000.0,
-          "expected": 274400.0,
-          "got": 274400.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 284,400.00 (room 7,000 x 7)",
-            "deductible -10,000.00",
-            "policy pays 274,400.00"
+            "specified disease, 16 of 24 months served"
           ],
           "engine_steps": [
-            "Deductible -10,000.00"
+            "Excl02: 'Cataract surgery' is within the 24-month specified-disease waiting period"
           ]
         },
         {
           "rate": 14000.0,
-          "expected": 323400.0,
-          "got": 323400.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 333,400.00 (room 14,000 x 7)",
-            "deductible -10,000.00",
-            "policy pays 323,400.00"
+            "specified disease, 16 of 24 months served"
           ],
           "engine_steps": [
-            "Deductible -10,000.00"
+            "Excl02: 'Cataract surgery' is within the 24-month specified-disease waiting period"
           ]
         },
         {
           "rate": 28000.0,
-          "expected": 421400.0,
-          "got": 421400.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 431,400.00 (room 28,000 x 7)",
-            "deductible -10,000.00",
-            "policy pays 421,400.00"
+            "specified disease, 16 of 24 months served"
           ],
           "engine_steps": [
-            "Deductible -10,000.00"
+            "Excl02: 'Cataract surgery' is within the 24-month specified-disease waiting period"
           ]
         }
       ],
@@ -1794,9 +1782,10 @@
           "got": 0.0,
           "ok": true,
           "working": [
-            "inside the 1-month initial waiting period (0 served)"
+            "specified disease, 0 of 24 months served"
           ],
           "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period",
             "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
           ]
         },
@@ -1806,9 +1795,10 @@
           "got": 0.0,
           "ok": true,
           "working": [
-            "inside the 1-month initial waiting period (0 served)"
+            "specified disease, 0 of 24 months served"
           ],
           "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period",
             "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
           ]
         },
@@ -1818,9 +1808,10 @@
           "got": 0.0,
           "ok": true,
           "working": [
-            "inside the 1-month initial waiting period (0 served)"
+            "specified disease, 0 of 24 months served"
           ],
           "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period",
             "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
           ]
         }
@@ -1892,44 +1883,38 @@
       "rooms": [
         {
           "rate": 2000.0,
-          "expected": 126900.0,
-          "got": 126900.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 127,300.00 (room 2,000 x 6)",
-            "non-payable items -400.00",
-            "policy pays 126,900.00"
+            "specified disease, 6 of 24 months served"
           ],
           "engine_steps": [
-            "Non-payable items -400.00"
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period"
           ]
         },
         {
           "rate": 4000.0,
-          "expected": 138900.0,
-          "got": 138900.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 139,300.00 (room 4,000 x 6)",
-            "non-payable items -400.00",
-            "policy pays 138,900.00"
+            "specified disease, 6 of 24 months served"
           ],
           "engine_steps": [
-            "Non-payable items -400.00"
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period"
           ]
         },
         {
           "rate": 8000.0,
-          "expected": 162900.0,
-          "got": 162900.0,
+          "expected": 0.0,
+          "got": 0.0,
           "ok": true,
           "working": [
-            "bill 163,300.00 (room 8,000 x 6)",
-            "non-payable items -400.00",
-            "policy pays 162,900.00"
+            "specified disease, 6 of 24 months served"
           ],
           "engine_steps": [
-            "Non-payable items -400.00"
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period"
           ]
         }
       ],
@@ -2159,9 +2144,9 @@
     {
       "id": "U22",
       "layout": "B",
-      "doc_id": "523487e8e30f3a52",
+      "doc_id": "e23b442094d63eb5",
       "insurer": "star_health",
-      "uin": "SHAHLGP21290V022021",
+      "uin": "SHAHLGP24144V012324",
       "procedure": "Appendicectomy",
       "status": 200,
       "error": null,
@@ -2217,10 +2202,9 @@
           "got": 0.0,
           "ok": true,
           "working": [
-            "pre-existing, 0 of 36 months served"
+            "inside the 1-month initial waiting period (0 served)"
           ],
           "engine_steps": [
-            "Excl01: pre-existing condition, 0 of 36 months of the PED waiting period elapsed",
             "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
           ]
         },
@@ -2230,10 +2214,9 @@
           "got": 0.0,
           "ok": true,
           "working": [
-            "pre-existing, 0 of 36 months served"
+            "inside the 1-month initial waiting period (0 served)"
           ],
           "engine_steps": [
-            "Excl01: pre-existing condition, 0 of 36 months of the PED waiting period elapsed",
             "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
           ]
         },
@@ -2243,10 +2226,9 @@
           "got": 0.0,
           "ok": true,
           "working": [
-            "pre-existing, 0 of 36 months served"
+            "inside the 1-month initial waiting period (0 served)"
           ],
           "engine_steps": [
-            "Excl01: pre-existing condition, 0 of 36 months of the PED waiting period elapsed",
             "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
           ]
         }
@@ -2459,9 +2441,9 @@
     {
       "id": "U25",
       "layout": "C",
-      "doc_id": "f7dd3b37a0f9b6d8",
+      "doc_id": "38bd2217455cd9c3",
       "insurer": "care_health",
-      "uin": "CHITIOP24111V012324",
+      "uin": "CHIHLIP25036V012425",
       "procedure": "Coronary angioplasty",
       "status": 200,
       "error": null,
@@ -3048,12 +3030,12 @@
     "script": "scripts\\eval_a2_personal.py",
     "argv": [],
     "git": {
-      "commit": "a976da2c6ba7",
-      "dirty": true,
-      "branch": "main"
+      "commit": "b828a20bbab9",
+      "dirty": false,
+      "branch": "lead/engine"
     },
     "seed": 20261111,
-    "utc": "2026-11-15T21:55:06+00:00",
+    "utc": "2026-11-27T17:24:49+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -3069,9 +3051,9 @@
     "inputs": {
       "data\\policy_specs\\wordings": {
         "exists": true,
-        "files": 133,
-        "bytes": 1910129,
-        "listing_digest": "20c6773e2b9af950"
+        "files": 130,
+        "bytes": 1953700,
+        "listing_digest": "22df622540897bfd"
       }
     }
   }
