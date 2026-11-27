@@ -662,6 +662,14 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | Premium tables | none in 3,392 held PDFs | — | `scripts/survey_premium_tables.py` |
 | Spend | all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |
 
+### 20b. Added on 27 November 2026 (lead stream B4/L7/B5)
+
+| Item | What | n / interval | File |
+|---|---|---|---|
+| L7 disclosures | NL forms fetched politely from 10 more insurers' own sites (robots.txt first, 2 s gap, every request logged; 6 sites answered robots.txt with HTTP 403 and were not touched); NL figures on 13 of 61 census cards (was 7 shown + 2 held back); 4,846 values, 1,277 printed-total checks (988 pass, 83 fail, 200 not checkable); every new raw string found on its page (1,171/1,171) | 18 insurers | `reports/W1_scorecard.md` § L7; `data/census/crawl_log_l7.csv` |
+| W1 repudiated share | FY2024-25 YTD, 10 insurers: 1.6% (New India) to 16.4% (Cholamandalam MS); supersedes "1.6% to 7.4% across 6" (Niva Bupa is 7.45%, displayed 7.5%) | per-insurer Wilson | `results/w1_scorecard.json` |
+| CGHS city tiers | not fetched: cghs.mohfw.gov.in (robots.txt 404, no rules) links no rate files from its home page; the 2025 X/Y/Z lists sit behind its rate-list portal's login page. The basket keeps CGHS 2020 NABH × the user's price level | — | `results/b5_cghs_fetch.json`; `data/census/crawl_log_cghs.csv` |
+
 ### 21. Added on 18 November 2026 (Track B): R6 silver PolicySpecs and the spec product-line check
 
 **R6 design** (`docs/BUILD_PLAN.md` R6; `scripts/build_r6_kit.py`): 25 policy
