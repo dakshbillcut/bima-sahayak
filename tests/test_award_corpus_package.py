@@ -20,9 +20,12 @@ def test_card_is_yaml_header_then_the_datasheet_unchanged():
     assert "pretty_name:" in header
 
 
-def test_card_claims_no_licence_the_owner_has_not_chosen():
+def test_card_states_the_owners_licence_and_grants_nothing_more():
     header = pkg.CARD_HEADER.lower()
-    assert "license" not in header and "licence" not in header
+    assert "license: other" in header
+    assert "no licence granted; research use only" in header
+    for open_licence in ("cc-by", "cc0", "mit", "apache", "odc", "pddl"):
+        assert open_licence not in header
 
 
 def test_datasheet_has_a_takedown_contact():

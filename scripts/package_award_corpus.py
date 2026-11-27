@@ -12,7 +12,7 @@ Writes ``dist/award_corpus/`` (gitignored):
 * ``award_sources.csv``: every source PDF with URL, archive URL and sha256;
 * ``DATASHEET.md``, ``rebuild_award_corpus.py``;
 * ``README.md``: the Hugging Face dataset card, the datasheet under a short
-  YAML header (no licence field: the licence is still the owner's to decide);
+  YAML header (licence "other": no licence granted, research use only);
 * ``MANIFEST.json``: sha256 and size of every file, row counts, git commit.
 
 Publishing is the owner's decision (destination, licence, takedown contact);
@@ -39,6 +39,8 @@ DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed"
 OUT = ROOT / "dist" / "award_corpus"
 CARD_HEADER = """---
 pretty_name: Indian Insurance Ombudsman awards (Bima Sahayak)
+license: other
+license_name: "No licence granted; research use only"
 language:
 - en
 size_categories:
