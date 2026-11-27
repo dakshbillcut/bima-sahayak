@@ -157,7 +157,15 @@ def thresholds_cv(probs: dict[str, list[float]], flags: list[str], rows: list[di
         if full is not None:
             above = [b for a, b in zip(p, y, strict=True) if a >= full]
             in_sample = {"predicted": len(above), "precision": round(sum(above) / len(above), 4)}
+        best = None                     # descriptive: the best precision any t reaches with >= 10 above it
+        for step in range(50, 100):
+            above = [b for a, b in zip(p, y, strict=True) if a >= step / 100]
+            if len(above) < MIN_PRED:
+                break
+            if best is None or sum(above) / len(above) > best["precision"]:
+                best = {"t": step / 100, "predicted": len(above), "precision": round(sum(above) / len(above), 4)}
         out[f] = {"labelled": len(sub), "positives": int(sum(y)), "fold_thresholds": chosen,
+                  "best_precision_with_10_predictions_all_300": best,
                   "oof_predicted": n_pred, "oof_tp": n_tp,
                   "oof_precision": None if prec_u is None else round(prec_u, 4), "oof_precision_ci": ci_u,
                   "oof_precision_weighted": None if prec_w is None else round(prec_w, 4),
