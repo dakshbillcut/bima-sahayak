@@ -41,6 +41,14 @@ import {
 const HEADS = ["room", "icu", "doctor", "ot", "investigation", "nursing",
   "pharmacy", "consumables", "implant", "procedure", "ambulance", "other"];
 
+/** Which reader turned the bill into lines (``reading.reader``). */
+const READERS: Record<string, string> = {
+  text_rules: "the typed text, by rules",
+  pdf_text_rules: "the PDF's text layer, by rules",
+  vision_flashlite: "Gemini 2.5 Flash-Lite on the image (the default for photos and scans)",
+  ocr_rules: "OCR on this computer, then rules (the offline fallback)",
+};
+
 const VERDICT: Record<string, { label: string; chip: string }> = {
   consistent: { label: "consistent with the policy", chip: "ok" },
   not_supported: { label: "not supported by the policy", chip: "stop" },
@@ -65,6 +73,7 @@ export function ClaimScreen() {
 
   const [billText, setBillText] = useState("");
   const [billFile, setBillFile] = useState<File | null>(null);
+  const [localOnly, setLocalOnly] = useState(false);
   const [draft, setDraft] = useState<BillDraft | null>(null);
   const [lines, setLines] = useState<BillLine[]>([]);
   const [billOk, setBillOk] = useState(false);
@@ -115,7 +124,7 @@ export function ClaimScreen() {
 
   async function doReadBill() {
     try {
-      const d = await readBill(await upload(billText, billFile));
+      const d = await readBill({ ...(await upload(billText, billFile)), local_only: localOnly });
       setDraft(d); setLines(d.lines); setBillOk(false); setAudit(null); setPack(null);
       if (d.room) { setRoomRate(d.room.rate_per_day); setRoomDays(d.room.days); }
       setError(null);
@@ -243,6 +252,12 @@ export function ClaimScreen() {
                       onChange={(e) => { setBillText(e.target.value); setBillFile(null); setDraft(null); }} />
             <input type="file" accept=".pdf,image/*"
                    onChange={(e) => { setBillFile(e.target.files?.[0] ?? null); setDraft(null); }} />
+            <label className="sub" style={{ display: "block" }}>
+              <input type="checkbox" checked={localOnly}
+                     onChange={(e) => { setLocalOnly(e.target.checked); setDraft(null); }} />
+              {" "}Keep a photo or scan on this computer (slower and less accurate: it is then read
+              by OCR here instead of being sent to Google's Gemini 2.5 Flash-Lite through OpenRouter)
+            </label>
             <button className="add" onClick={doReadBill} disabled={!billText.trim() && !billFile}>
               Read the bill
             </button>
@@ -251,7 +266,14 @@ export function ClaimScreen() {
                 <div className={`note ${draft.reconciliation.status === "ok" ? "ok" : "stop"}`}>
                   {draft.reconciliation.message}
                 </div>
-                <p className="sub">{draft.check} Read as: {draft.reading.method}.</p>
+                <p className="sub">
+                  {draft.check} Read by: {READERS[draft.reading.reader] ?? draft.reading.method}.
+                  {draft.reading.sent_outside &&
+                    ` The image was sent to ${draft.reading.model} through OpenRouter to be read` +
+                    ` (cost about US$${draft.reading.cost_usd.toFixed(5)}); nothing was saved.`}
+                  {draft.reading.fallback_reason &&
+                    ` The image model was not used: ${draft.reading.fallback_reason}.`}
+                </p>
                 <div className="scroll">
                   <table className="bill">
                     <thead><tr><th>Line</th><th>Head</th><th className="r">Amount ₹</th></tr></thead>

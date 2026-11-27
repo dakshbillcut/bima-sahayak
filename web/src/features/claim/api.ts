@@ -19,7 +19,15 @@ export type Reconciliation = {
 export type BillDraft = {
   lines: BillLine[]; reconciliation: Reconciliation;
   room: { rate_per_day: number; days: number } | null;
-  reading: { method: string; pages: number; skew_degrees: number[]; reason: string };
+  reading: {
+    method: string; pages: number; skew_degrees: number[]; reason: string;
+    /** text_rules | pdf_text_rules | vision_flashlite | ocr_rules */
+    reader: string; model: string | null;
+    /** Why the default image reader was not used, when it was not. */
+    fallback_reason: string | null;
+    cost_usd: number; sent_outside: boolean;
+    measured: { cost_usd_per_bill: number; seconds_median: number; seconds_p95: number; source: string } | null;
+  };
   confirmed: boolean; needs_confirmation: boolean; stored: boolean; check: string;
 };
 
@@ -132,7 +140,7 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 /** Text, or a file read in the browser and sent as base64. */
-export type Upload = { text?: string; file_base64?: string };
+export type Upload = { text?: string; file_base64?: string; local_only?: boolean };
 
 export function readBill(u: Upload): Promise<BillDraft> {
   return __USE_FIXTURES__ ? fixture<BillDraft>("claim_bill")
