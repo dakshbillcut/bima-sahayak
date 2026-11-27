@@ -134,7 +134,7 @@ Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF uses a built-in f
 
 V2/A5. The fact sheet, the eligibility result and one drafted letter (`kind`: `grievance` to the insurer, or `ombudsman`). Either the V2 request (`policy`, `claim`, `insurer_paid`, dates) or the A4 claim request (see `/api/claim/appeal`). The engine computes the payable; a caller cannot post one.
 
-`fact_sheet.deductions_supported[]` are the engine's own deductions, which the letter concedes; `deductions_disputed[]` are the insurer's deductions the policy does not support. `letter.source` is `template` unless `use_model: true` and a model is reachable; `violations_before` / `violations_after` are the fact lock's findings on the model draft and on the letter returned (`violations_after` is always empty).
+`fact_sheet.deductions_supported[]` are the engine's own deductions, which the letter concedes; `deductions_disputed[]` are the insurer's deductions the policy does not support. `letter.source` is `template` unless `use_model: true`, the server runs with `BIMA_MODE=online` and an Anthropic key is set: then the live letter client (`bima.appeal.live`, the pre-registered cheapest passing model, ledgered under `A4A5_claims`) drafts it, and any failure falls back to the template (`template_after_failure`); `letter.model` names the model. `violations_before` / `violations_after` are the fact lock's and the argument check's findings (kinds include `copay_unexplained`, `engine_as_insurer`, `engine_named`) on the model's first draft and on the letter returned (`violations_after` is always empty).
 
 ---
 
