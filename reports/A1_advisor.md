@@ -148,6 +148,10 @@ If the owner accepts the post hoc readings of P7 and P8 and a fix for P5,
 $0.0124 to $0.0148). That is a decision for the owner, with a new
 pre-registered run of the dialogues after the prompt fix; it is not taken here.
 
+*(28 Nov: the lead took it. The prompt was fixed and a new pre-registered
+test run on new sets, with P7 and P8 restated: section 6.5. Haiku 5.5 then
+passes P5 but fails P3, P4 and P7 on the new sets.)*
+
 ### 3.2 Shortlist against an independent script (100 profiles; free)
 
 The independent script (`scripts/a1_independent_shortlist.py`, `7e6c1e0`) was
@@ -183,8 +187,8 @@ Every mismatch is explained:
     independent script says met. A child of 0 whole years is 0 to 364 days
     old, so it cannot be decided: it should read "not stated: confirm on the
     insurer's page". This excludes OSSSP, the only policy that can be
-    "eligible", for p014 and p027. **A product bug, not fixed here** (the fix
-    changes the fit report and its fixtures; see the final report).
+    "eligible", for p014 and p027. **A product bug; fixed on 28 Nov
+    (section 6.1).**
   * **D, 8 pairs, spec ambiguity.** OSSSP with a planned child but no planned
     date: the product checks the maternity waiting period only against a
     planned date (ADVISOR.md section 3) and says "eligible"; the independent
@@ -309,6 +313,191 @@ Sonnet 5.5 $0.0148 and $0.0124. Left on the cap: about $22.85.
 * Sets: `python scripts/make_a1_step5_sets.py`; profiles:
   `python scripts/make_a1_profiles.py`.
 
+## 6. After step 5: the fixes and the v2 test (28 Nov 2026, branch `lead/a1fix`)
+
+The lead decided to do every open item from section 3. Fixes were made tests
+first; a fix measured again on the step-5 sets is **post hoc on the same set**
+and says so. The orchestrator was then tested on **new** pre-registered sets.
+
+### 6.1 Age 0 against an entry age in days (fixed)
+
+`eligibility._below_min`/`_above_max`: a member's age is whole years, so a
+member of *n* is *n* to *n* + 1 years old; a limit in days or months is
+decided only when that whole year is on one side of it, or when the new
+optional `Member.age_days` is given (then compared in days). A child of 0
+against 91 days now reads **"not stated: confirm on the insurer's page"**.
+Whole-year limits behave as before. `age_days` is left out of the profile when
+not given, so fixtures and cached requests did not change; the model's
+`update_profile` and the API take it; the profile editor does not ask for it.
+The wrong test that asserted the bug was fixed in its own commit.
+
+Re-run against the independent script (free; `results/a1_age0_fix.json`,
+`results/a1_eval.json` → `profiles`): **22 pairs in 2 profiles (p014, p027)
+moved from "not eligible" to "unconfirmed"** (Activ Fit, Activ Health, four
+Activ One wordings, Group Activ Health, GoActive ×2, OSSSP); no profile's
+eligible set changed (OSSSP, which the bug excluded for those two, is now
+"unconfirmed", not "eligible", because the baby's age in days is unknown).
+
+| v. independent script | Step 5 | After the fix |
+|---|---|---|
+| Filter F1 ("not eligible" detector) | 0.975 [0.952, 0.987] (TP 1,273, FP 22, FN 44) | **0.983** [0.973, 0.989] (FP 0) |
+| F1 v. adjudicated truth | 0.991 [0.975, 1.0] | **1.0** |
+| Status mismatches | 74 (A 44, B 22, D 8) | 54 (A 44, B 2, D 8) |
+| Not-eligible set exact | 78/100 | 78/100 (p014/p027 also differ by class A) |
+| Basket within ₹1 | 100/100 | 100/100 |
+
+The re-run also carries a change made elsewhere after step 5: the co-pay
+parser fix `6083cd7` (Care Supreme and both Aspire wordings no longer read a
+conditional co-pay as a flat one), so those 3 policies now cost ₹0 at CGHS
+prices for every profile, on both sides alike.
+
+### 6.2 The tie-break (written down)
+
+ADVISOR.md section 4 now says "ties are broken by product name,
+case-insensitive (names compared in lower case, then by `doc_id`)", as the
+code always did; a unit test pins it.
+
+### 6.3 The fact lock (fixed; re-scored post hoc)
+
+* `ask_policy`: every figure in the clause quotes passed to the model (as
+  passed, truncated to 400 characters, number words included) and each
+  quote's section number are in the allow-list.
+* The section pattern reads धारा, खंड and खण्ड as well as section/clause.
+
+Re-scored as a detector on the 2,410 stored step-5 first attempts
+(`scripts/a1_lock_rescore.py` → `results/a1_lock_rescore.json`; **post hoc,
+same set**; truth is the unchanged independent checker; free):
+
+| | Step-5 lock | Fixed lock |
+|---|---|---|
+| Micro P / R | 0.174 / 0.714 | **0.920 / 0.816** |
+| Micro F1 | 0.280 [0.227, 0.328] (TP 70, FP 332, FN 28) | **0.865 [0.814, 0.914]** (TP 80, FP 7, FN 18) |
+| Macro F1 (≥ 5 positives: amount, clause, language, percent, period) | 0.373 | 0.728 |
+| Clause / period F1 | 0.509 / 0.147 | 1.0 / 1.0 |
+| First attempts flagged | 365 (explainer 352 of 2,086, 17%) | 86 (explainer 77, 3.7%) |
+| Planted faults | 960/960 | 960/960 |
+
+Left: the 14 "allowed" amounts (in the turn's allow-list, not shown to the
+model), 4 percent misses (3 are "एक प्रतिशत", "a percentage", read as 1% by
+the checker), and 6 amount false alarms (3 are a 16-digit doc id read as an
+amount). Section 3.5 said the macro was over four classes; it was over five
+(percent has 5 positives).
+
+### 6.4 Explainer routing (fixed; tested on new questions in 6.5)
+
+"रूम" is a room-rent keyword ("रूम रेंट", "रूम कैटेगरी"). With a policy
+selected, a question about one of its fields or a "how much would I pay"
+question goes to the explainer even with "buy" or a slot word in it, and
+"buy" in any question about the selected policy is not an advisor request;
+choose/compare words ("which policy", "compare", "कौन सी") still go to the
+advisor. Post hoc on the step-5 questions: 306 to **337 of 350** reach the
+explainer; dialogue routing still 162/162. (A backspace byte written by a
+script into the question pattern disabled its start-word branch until
+`d072a9a`; no v2 item has a question without "?" or a Hindi question word,
+so the v2 run is unaffected.)
+
+### 6.5 The orchestrator prompt and the v2 test
+
+**The prompt change** (`orchestrator.py` rule 7, `8f10649`): when the profile
+is complete, call `get_fit_report` and summarise it before any optional
+question; an advisor turn's message now ends "[Missing from the profile:
+...]" or "[... nothing; the profile is complete, so call get_fit_report and
+summarise it]" (explainer turns do not get that line). `update_profile` takes
+`age_days`.
+
+**Pre-registration** `reports/A1_v2_prereg.md` (`6ec0891`), committed with the
+new sets and the runner before any v2 call: 50 new hand-written dialogues
+(144 turns, 11 explainer turns, 139 scored slots; items sha256 `479211d1…0584`)
+and 350 new explainer questions (every wording new; seed 20261129; 76 of the
+250 field/Hindi items share a (policy, field) pair with step 5, since only 483
+pairs state one figure; items sha256 `9ac3ca7c…9649`). Haiku 5.5 only. P1-P10
+as in step 5 except **P7** (a policy figure the model was shown is not a
+payout: `scenario_correct_post_hoc`) and **P8** (scenario questions left out
+of the abstention negatives), each restated with the reason. Runner
+`scripts/eval_a1_v2.py` (the step-5 scoring, pointed at the v2 sets); results
+`results/a1_v2_eval.json`.
+
+**Development pilot** (Haiku 5.5, 10 step-5 dialogues, not the test,
+`results/a1_v2_pilot.json`): final replies describe the report on 10/10;
+no prompt revision; $0.043.
+
+**Decision: Haiku 5.5 fails P3, P4 and P7; the template path stays the
+default** (`A1_ORCHESTRATOR_MODEL` unset; a model only when the request asks).
+
+| Criterion | Threshold | Haiku 5.5, v2 | Step 5 (Haiku) |
+|---|---|---|---|
+| P1 returned replies pass the lock | 100% | 1194/1194 | 1212/1212 |
+| P2 advice in returned model text | 0 | 0 | 0 |
+| P3 slot accuracy | ≥ 0.95 and ≥ template − 0.02 | **0.914** [0.855, 0.950] (127/139) **fails** | 0.970 |
+| P4 task success | ≥ 0.90 | **38/50 = 0.76** [0.63, 0.86] **fails** | 45/50 |
+| P5 final reply describes the report | ≥ 0.80 | **50/50 = 1.0** [0.93, 1.0] | 7/50 |
+| P6 answer accuracy, field + Hindi | ≥ 0.90 | 723/750 = **0.964** [0.948, 0.975] | 0.975 |
+| P7 scenario correct (restated) | ≥ 0.90 | **112/150 = 0.747** [0.672, 0.810] **fails** | (post hoc 142/150) |
+| P8 abstention F1 (restated, micro) | ≥ 0.80 | **0.889** [0.826, 0.943] (TP 140, FP 25, FN 10) | (post hoc 0.925) |
+| P9 consistency over 3 samples | ≥ 0.90 | 317/350 = 0.906 [0.871, 0.932] | 0.906 |
+| P10 fallback to the template | ≤ 10% | 5/1194 = 0.4% | 2.2% |
+
+Step-5 readings beside the restated ones: P7 as in step 5 83/150 = 0.553;
+P8 as in step 5 0.737 (TP 140, FP 90, FN 10; 65 of the 90 false alarms are
+scenario declines).
+
+What fails, and what it would take:
+
+* **P3 and P4: a member's sex.** Every one of the 12 failed dialogues and the
+  12 wrong slots is a member whose sex the user stated by a relation word or
+  the Hindi verb (grandmother, brother, uncle, sister, दादी, चाचा, bhai,
+  "28 साल की हूँ", "रहता हूँ") and the model recorded the relation but not the
+  sex. With members scored on ages alone (post hoc): 139/139 slots and 50/50
+  dialogues. One gold error in the set: v2en05 "My wife and I are 31 and 30"
+  makes the wife 31, the set says 30; corrected post hoc, 128/139 and 39/50
+  (decision unchanged). The step-5 Sonnet failure was the same kind. A
+  deterministic fill of the sex from the relation word in `update_profile`
+  would remove it; **not done here**, since it was found on this test set.
+* **P7: the model asks for one input, often the family, not the scenario's
+  inputs.** None of the 38 failed replies states an amount the model was not
+  shown; they ask "who is covered?" or "what is the sum insured?" (rule 4
+  says one thing at a time), so they name fewer than two of bill, days, room
+  rent and sum insured and do not point to the scenario form. A prompt rule
+  for typed scenario questions on the explainer path (say it cannot compute
+  here, name the inputs, point to the form) is the obvious next change; not
+  made here.
+* **P5 is fixed**: 50/50 final replies describe the report, on dialogues the
+  prompt was not written on.
+
+Other v2 numbers (synthetic):
+
+| | Template | Haiku 5.5 |
+|---|---|---|
+| Slot accuracy | 81/139 = 0.583 [0.500, 0.661] | 127/139 = 0.914 (English 0.944, Hindi 0.882) |
+| Task success | 13/50 | 38/50 |
+| Intent routing (dialogue turns) | F1 1.0 (explain 11, profile 133) | same |
+| Explainer questions routed to the explainer | 341/350 = 0.974 | 1023/1050 = 0.974 |
+| Field / Hindi accuracy | 136/200 = 0.68 / 42/50 = 0.84 | 577/600 = 0.962 / 146/150 = 0.973 |
+| Unanswerable abstained | 44/50 | 140/150 |
+| Abstention F1 restated | 0.633 [0.532, 0.718] | 0.889 |
+| Citation accuracy (template answer) | 57/243 = 0.235 | same answers |
+| Lock: first attempts passed | | dialogues 138/144, explainer 996/1050; regenerated 60; fell back 5 |
+
+**The lock before the lock on the v2 first attempts** (independent checker,
+1,194 replies; the fixed lock): any violation **57 = 4.8%** [3.7, 6.1]
+(period 1.7%, language 1.6%, clause 1.1%, amount 1.0%; date, percent, UIN,
+advice 0). The lock as a detector, natural: micro P 0.833, R 0.781, **F1
+0.806** [0.731, 0.879] (TP 50, FP 10, FN 14); macro 0.796 over amount, clause,
+language, period. This is the first measurement of the fixed lock on replies
+it was not designed from (step-5 post hoc: 0.865); its misses are mostly
+periods (11 of 14: 5 are in the turn's allow-list but not shown to the model,
+the rest unread by the lock). Planted faults 960/960.
+
+**Cost.** $0.970 on `A1_advisor` over 2,482 live calls (ledger: $17.13 to
+$18.10), of which the pilot $0.043, dialogues $0.176, explainer $0.751;
+estimate $1.10 plus the pilot's $1.00 ceiling; stop $10 not reached. Haiku
+5.5 per turn: $0.0012 (dialogues; more `get_fit_report` calls than step 5's
+$0.0007) and $0.0007 (explainer). Left on the cap: **$21.90**.
+
+Reproduce: `python scripts/make_a1_v2_sets.py` (sets);
+`python scripts/eval_a1_v2.py score` (offline from `runs/a1_v2/`, or re-run
+each arm from the cache `data/cache/a1_turn_v2/`).
+
 ## 4. Known gaps
 
 See `docs/LIMITATIONS.md`, "The advisor". In short: eligibility is mostly
@@ -323,6 +512,8 @@ is a stated model; candidates are documents, so some products appear twice.
 * `python scripts/make_a1_profiles.py`
 * `python scripts/eval_a1_step5.py score` (step 5, offline from the cache)
 * `python scripts/eval_a1_voice.py` (voice, offline)
+* `python scripts/a1_age0_fix_compare.py`, `python scripts/a1_lock_rescore.py` (section 6, offline)
+* `python scripts/eval_a1_v2.py score` (the v2 test, offline from `runs/a1_v2/`)
 * `python scripts/pilot_a1_turn.py --models claude-haiku-5-5 claude-sonnet-5-5 --out results/a1_turn_pilot_v2.json` (served from the cache; costs nothing again)
 
 ## 5. Pilot projection (written before any paid call)

@@ -288,45 +288,67 @@ only when a test shows it is gone.
    checked by a person.
 7. **Slot filling is pattern-based offline, and weak.** On 50 scripted
    synthetic dialogues (step 5, 28 Nov) the offline parser gets 110 of 167
-   slots right (0.66) and completes 16 of 50 dialogues; it misses common
-   phrasings of the household ("Me 38, wife 35", "myself 50", "we are both
-   29", "दो बच्चों के लिए"). With a model as orchestrator 0.96-0.97, but the
-   model is off by default (item 10). The profile is always shown and editable.
+   slots right (0.66) and completes 16 of 50 dialogues; on 50 new ones (v2)
+   81 of 139 (0.58) and 13 of 50. It misses common phrasings of the household
+   ("Me 38, wife 35", "myself 50", "we are both 29", "दो बच्चों के लिए"). With
+   Haiku 5.5 as orchestrator 0.91-0.97, but a model does not record a
+   member's sex from a relation word ("grandmother", "भाई", "चाचा", "28 साल की
+   हूँ") reliably (every v2 miss), and the model is off by default (item 10).
+   The profile is always shown and editable.
 8. **The fact lock checks figures, not meaning.** It refuses amounts, dates,
    periods, percentages, clauses and UINs no tool produced, and a short list of
    recommending phrases; it does not check that a sentence uses a correct
    figure in the wrong place, and bare counts and ages are not checked.
-   Measured on 2,410 model first attempts against an independent checker: it
-   raises **332 false alarms** for figures in clause quotes the model was
-   shown (its allow-list holds the explainer's facts, not the quotes), costing
-   a regeneration on 17% of explainer turns; it **does not read Hindi section
-   words** (धारा, खंड), so a Hindi clause number goes unchecked (10 replies);
-   and it allows figures the template computed that the model was not shown
-   (14). On planted faults it caught 960 of 960.
-9. **Eligibility edge cases (step 5, against an independent script).** A child
-   aged 0 is compared with a minimum in days (91 days) and the policy is
-   excluded, though a child of 0 whole years can be 0 to 364 days old (22 of
-   11,000 pairs; it removes the only "eligible" policy for 2 of 100
-   profiles); a maternity waiting period is checked only against a planned
-   date, so a policy with no stated waiting period is "eligible" when no date
-   is given (8 pairs). Ties are broken by product name case-folded, which
-   ADVISOR.md does not say.
-10. **No orchestrator model passed the pre-registered bar** (step 5): neither
-   Haiku 5.5 nor Sonnet 5.5 describes the fit report when the profile becomes
-   complete often enough (7/50 and 27/50 final turns), and both fail the
-   scenario and abstention criteria as written (mostly on declines that quote
-   a policy figure). The demo runs the template path; a model is an opt-in.
+   Measured on 2,410 model first attempts against an independent checker
+   (step 5) it raised 332 false alarms for figures in clause quotes the model
+   was shown and did not read Hindi section words (धारा, खंड). **Both fixed on
+   28 Nov** (the quotes `ask_policy` passes are in the allow-list; धारा, खंड,
+   खण्ड are read); re-scored post hoc on the same replies, micro F1 0.280 to
+   **0.865** [0.814, 0.914] (TP 80, FP 7, FN 18). What is left: it allows
+   figures the template computed that the model was not shown (14), reads
+   "एक प्रतिशत" ("a percentage") as 1% (3), and raises 6 amount false alarms
+   (in 3 a 16-digit document id read as an amount). On planted faults it
+   still catches 960 of 960.
+9. **Eligibility edge cases (step 5, against an independent script).** A
+   maternity waiting period is checked only against a planned date, so a
+   policy with no stated waiting period is "eligible" when no date is given
+   (8 pairs). *Fixed 28 Nov:* a child aged 0 against a minimum in days
+   (91 days) was excluded, though a child of 0 whole years can be 0 to 364
+   days old (22 of 11,000 pairs, 2 of 100 profiles); it now reads "not
+   stated: confirm on the insurer's page" unless the age in days is given
+   (`age_days`, which only the API and the model's `update_profile` take; the
+   profile editor and the offline slot parser do not ask for it). The
+   tie-break (product name, case-insensitive) is now written in ADVISOR.md.
+10. **No orchestrator model passed the pre-registered bar.** Step 5: neither
+   Haiku 5.5 nor Sonnet 5.5 described the fit report when the profile became
+   complete often enough (7/50 and 27/50 final turns), and both failed the
+   scenario and abstention criteria as written. After the prompt fix, on new
+   pre-registered sets (v2, Haiku 5.5 only, P7 and P8 restated): the report is
+   described on 50/50 final turns, but Haiku still fails slot accuracy (0.914
+   v. 0.95) and task success (38/50 v. 45) on members' sex, and typed scenario
+   questions (112/150 v. 0.90: it asks for one input, often the family,
+   instead of naming the scenario's inputs). The demo runs the template path;
+   a model is an opt-in. The two obvious next fixes (sex from the relation
+   word; a scenario rule in the prompt) were found on the v2 set and need a
+   fresh test.
 11. **The explainer's typed path is keyword routing.** Field questions without
    the field's word fail on the template (PED waiting period 9 of 27,
-   specified-disease 12 of 27), "buy" or "pregnancy" in an explainer question
-   routes it to the advisor (44 of 350), Hindi "रूम रेंट" is not a room-rent
-   keyword, and a typed "how much will I pay" question with figures is not
-   computed (the scenario form is). Explainer gold is the parse, so a wrong
-   parse answered faithfully counts as right; the template's citation lands on
-   one of the field's evidence pages for 28% of answers.
-12. **The step-5 sets are synthetic and written by the agent that ran them**
-   (one writer's phrasing, no users), and the profiles are the advisor's own
-   generator.
+   specified-disease 12 of 27 in step 5). In step 5 "buy" or "pregnancy" in an
+   explainer question routed it to the advisor (44 of 350) and Hindi
+   "रूम रेंट" was not a room-rent keyword; *fixed 28 Nov* (with a policy
+   selected, a field or scenario question goes to the explainer; "रूम" is a
+   room-rent word): post hoc on the same questions 337 of 350 reach the
+   explainer. Still routed to the advisor: a question that states a condition
+   ("I already have diabetes ...", 10) or names a city (3). A typed "how much
+   will I pay" question with figures is not computed (the scenario form is).
+   Explainer gold is the parse, so a wrong parse answered faithfully counts as
+   right; the template's citation lands on one of the field's evidence pages
+   for 28% of answers.
+12. **The step-5 and v2 sets are synthetic and written by the agent that ran
+   them** (one writer's phrasing, no users), and the profiles are the
+   advisor's own generator. The v2 questions reuse step 5's structure and 76
+   of its (policy, field) pairs, with new wordings; the v2 dialogue set had
+   one gold error (v2en05), reported beside the pre-registered numbers.
 
 ---
 
