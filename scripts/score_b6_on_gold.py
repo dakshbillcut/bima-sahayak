@@ -213,8 +213,9 @@ def main() -> None:
         rows = load_jsonl(ZEROSHOT)
         arms["zeroshot_sonnet55"] = ({t: {f: int(f in r["flags"]) for f in FLAGS} for t, r in rows.items()},
                                      FLAGS)
-        zs_meta = {"rows": len(rows), "unparsed": sum(not r["ok"] for r in rows),
-                   "cost_usd": round(sum(r.get("cost", 0) for r in rows), 4)}
+        zs_meta = {"rows": len(rows), "unparsed": sum(not r["ok"] for r in rows.values()),
+                   "cost_usd": round(sum(r.get("cost", 0) for r in rows.values()), 4),
+                   "covers": "test split only"}
     rule_meta = None
     if RULES.exists():
         rb = json.loads(RULES.read_text(encoding="utf-8"))
@@ -234,6 +235,8 @@ def main() -> None:
             boot = Boot([r["doc"] for r in rows]) if variant == "primary" else None
             block = {"clauses": len(rows), "positives": positives, "macro_flags": mflags, "arms": {}}
             for arm, (pred, fl) in arms.items():
+                if any(r["text_id"] not in pred for r in rows):
+                    continue                      # an arm is scored only where it covers every clause
                 block["arms"][arm] = score_arm(pred, rows, golds[variant], fl, mflags, boot)
             res["item1"][f"{variant}/{split}"] = block
 
