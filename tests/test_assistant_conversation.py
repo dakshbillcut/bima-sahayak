@@ -307,3 +307,46 @@ def test_a_figure_in_no_quote_is_still_caught_after_ask_policy(tmp_path):
                   today=TODAY, client=_client(tmp_path, script))
     assert r["reply"]["fell_back"]
     assert {v["kind"] for v in r["reply"]["model_violations"]} == {"period"}
+
+
+# Routing with a policy selected (28 Nov, after A1 step 5: "buy" in "how many
+# days after buying ..." and a slot word in a field question sent explainer
+# questions to the advisor).
+
+@pytest.mark.parametrize("message", [
+    "How soon after I buy this policy is maternity covered?",
+    "If I buy it today, when does the pre-existing disease waiting period end?",
+    "Is the room rent capped if I buy the 5 lakh option?",
+    "After how many months is a pregnancy covered?",
+    "रूम रेंट की लिमिट कितनी है?",
+    "Purchase ke baad PED ka waiting period kitna hai?",
+])
+def test_a_field_question_with_a_policy_selected_goes_to_the_explainer(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain", r["understood"]
+    assert r["answer"]["route"] == "fields"
+
+
+@pytest.mark.parametrize("message", [
+    "How much would I pay on a bill of ₹2,00,000 with a 5 lakh sum insured?",
+    "₹80,000 के बिल पर मुझे अपनी जेब से कितना देना होगा?",
+])
+def test_a_scenario_question_with_a_policy_selected_goes_to_the_explainer(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain"
+
+
+@pytest.mark.parametrize("message", [
+    "Which policy should I buy for my family?",
+    "Compare policies for me and my wife",
+    "I want to buy a policy for my parents",
+    "मेरे पापा की उम्र 64 साल है",
+])
+def test_advisor_messages_still_go_to_the_advisor_with_a_policy_selected(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "profile"
+
+
+def test_without_a_policy_buy_still_goes_to_the_advisor():
+    r = conv.turn({"message": "When does cover begin after I buy?"}, today=TODAY)
+    assert r["intent"] == "profile"
