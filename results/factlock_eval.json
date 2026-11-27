@@ -1,6 +1,137 @@
 {
   "seed": 11061982,
   "letters": 107,
+  "f1": {
+    "per_type": {
+      "amount_transposed": {
+        "tp": 104,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9719626168224299,
+        "f1": 0.985781990521327,
+        "f1_ci95": [
+          0.9712,
+          1.0
+        ]
+      },
+      "amount_digit_changed": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "amount_scaled_by_ten": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "amount_rounded": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "date_shifted": {
+        "tp": 104,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9719626168224299,
+        "f1": 0.985781990521327,
+        "f1_ci95": [
+          0.9662,
+          1.0
+        ]
+      },
+      "rule_nonexistent": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "clause_not_applied": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "case_no_invented": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "amount_invented_in_new_prose": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "micro": {
+      "tp": 895,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.9933407325194229,
+      "f1": 0.9966592427616926,
+      "f1_ci95": [
+        0.9939,
+        0.9989
+      ]
+    },
+    "macro_f1": 0.9968404423380726,
+    "macro_f1_ci95": [
+      0.9941,
+      0.999
+    ],
+    "method": "letters; FP = clean template letters with any violation (shared by every type); 95% percentile bootstrap, 1,000 resamples, seed 20261127; macro over types with >= 5 positives",
+    "excluded_from_macro": []
+  },
   "false_positives": {
     "letters_with_any": 0,
     "letters_checked": 214,
@@ -135,12 +266,12 @@
       "120"
     ],
     "git": {
-      "commit": "6f9324169c97",
+      "commit": "a4df25b0b0ea",
       "dirty": true,
-      "branch": "main"
+      "branch": "lead/appeal-ui"
     },
     "seed": 11061982,
-    "utc": "2026-11-15T22:42:34+00:00",
+    "utc": "2026-11-27T18:46:21+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
