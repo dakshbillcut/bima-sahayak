@@ -84,28 +84,50 @@ LAPTOP_README = """Bima Sahayak - run it on your laptop
 
 No internet is needed after step 3. No API key is needed at all. No GPU.
 
+Optional, once, with internet: the trained models (442 MB) for the appeal
+screen's estimates and precedents. They need a GitHub token with read access
+to the private repository (GITHUB_TOKEN, or "gh auth login" once):
+       python scripts/fetch_models.py
+Everything else, and every rupee figure, works without them.
+
 docs/LAPTOP_SETUP.md  the long version, with troubleshooting
-DEMO_SCRIPT.md        an 8-minute script, with the figures that should appear
+DEMO_SCRIPT.md        the demo, step by step, with the figures that should appear
 web/UI_BRIEF.md       for whoever redesigns the interface
 """
+
+
+#: Trees the laptop zip carries. Besides the code and the built frontend,
+#: every committed file a screen reads at run time (``scripts/doctor.py``
+#: ``RUNTIME_DATA``; ``tests/test_doctor.py`` checks this list covers it):
+#: parsed policy wordings, rate lists, scores, the scorecard, the A3 award
+#: evidence (labels and counts, no award text), the A5 precedent readings,
+#: the ULIP product list. About 40 MB before compression.
+LAPTOP_TREES = [
+    "src", "prototype", "configs",
+    "web/dist",                      # the BUILT frontend
+    "web/fixtures",
+    "data/policy_specs/wordings", "data/reference", "data/premiums",
+    "data/assistant", "data/term_flags", "data/precedents", "data/ulip",
+    "data/census",
+]
+LAPTOP_FILES = [
+    "web/UI_BRIEF.md", "web/API_CONTRACT.md", "docs/LAPTOP_SETUP.md",
+    "scripts/doctor.py", "scripts/make_fixtures.py",
+    # The model download: the script and the committed manifest it verifies
+    # against (the models themselves are a separate 442 MB download).
+    "scripts/fetch_models.py", "data/manifests/models_manifest.json",
+    "data/policy_specs/portability_terms.json", "data/manual/irdai/SOURCES.txt",
+    "results/v1_scores.json", "results/v1_step1_parse.json",
+    "results/spec_product_lines.json", "results/w1_scorecard.json",
+    "results/w5_misselling_flags.json", "results/v1_detector_precision.json",
+]
 
 
 def build_laptop() -> Path:
     path = OUT / "bima-laptop.zip"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        n = add_tree(zf, "src")
-        n += add_tree(zf, "prototype")
-        n += add_tree(zf, "web/dist")          # the BUILT frontend
-        n += add_tree(zf, "web/fixtures")
-        # Committed data the screens read at run time (A5 model estimates
-        # and the A3 award evidence): no award text, labels and counts only.
-        n += add_tree(zf, "data/precedents")
-        n += add_tree(zf, "data/term_flags")
-        n += add_files(zf, ["web/UI_BRIEF.md", "web/API_CONTRACT.md",
-                            "docs/LAPTOP_SETUP.md"])
-        for s in ("doctor.py", "make_fixtures.py"):
-            zf.write(ROOT / "scripts" / s, f"scripts/{s}")
-            n += 1
+        n = sum(add_tree(zf, tree) for tree in LAPTOP_TREES)
+        n += add_files(zf, LAPTOP_FILES)
         n += add_files(zf, LOOSE)
         zf.writestr("START-HERE.txt", LAPTOP_README)
     return path
