@@ -179,6 +179,41 @@ only when a test shows it is gone.
 9. **The synthetic demo's charge levels are invented** and its yearly fund
    model is not IRDAI's monthly Annexure 9 calculation.
 
+### My policies (A6)
+
+1. **No real schedule has been read.** The upload reader is A2's schedule
+   reader plus patterns for premium, frequency, floater, UIN and the life
+   fields. On its own three synthetic layouts it reads every field; on a
+   wording its patterns were not written for it reads 22% (health) and 30%
+   (life) of the fields, none wrongly (`results/a6_reader_eval.json`). What is
+   not read, the user types.
+2. **Several policies on one member give a range, not a figure.** The health
+   master circular (para 18(a)) says the insurers settle the balance "as per
+   the policy conditions" without saying how; A6 shows at least the most one
+   policy pays alone and at most the bill or the sum of what each pays alone.
+3. **The basket is the advisor's**: six claim types priced at CGHS 2020
+   Delhi/NCR package rates × a price level, split by an assumed bill shape;
+   no ICU, no OPD, no pre- and post-hospitalisation. Synthetic bills, not
+   forecasts. The headline assumes every waiting period served (48 months);
+   waiting periods still running are listed separately.
+4. **A typed-in policy applies only what was typed.** Its waiting periods,
+   exclusions and sub-limits are unknown, so it may pay less than shown.
+   Benefit (fixed-sum) policies are listed but not added to the rupees.
+5. **A floater's one-year drawdown is one stated scenario** (each member's
+   largest non-maternity basket claim, in member order), not a forecast of
+   claims.
+6. **Life cover has no rule behind it.** No regulation on disk sets an income
+   multiple; the cover is shown in years of income, and a shortfall only
+   against the user's own multiple. Sums assured on one life are added.
+7. **The 30-day renewal window is a display choice.** The grace period quoted
+   is the health circular's; for a health policy the renewal premium is taken
+   to fall due on the end date. No grace period is shown for life policies.
+8. **e-Insurance Account statements are not read** (none on disk to write
+   against).
+9. **The evaluation is checked by code, not by hand**: 100 households match an
+   independent calculator written by the same agent from the same documents;
+   the hand-checked figures are the known-answer tests.
+
 ### The advisor ("Find a policy", A1)
 
 1. **Decision support, not advice.** The advisor filters, runs the engine on a

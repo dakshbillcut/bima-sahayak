@@ -1,0 +1,102 @@
+{
+  "request": {
+    "today": "2026-11-28",
+    "household": {
+      "members": [
+        {
+          "name": "Rohan",
+          "age": 47,
+          "sex": "male",
+          "relation": "self",
+          "annual_income": 1800000
+        },
+        {
+          "name": "Anita",
+          "age": 40,
+          "sex": "female",
+          "relation": "spouse",
+          "annual_income": 900000
+        },
+        {
+          "name": "Kabir",
+          "age": 11,
+          "sex": "male",
+          "relation": "son"
+        },
+        {
+          "name": "Suresh",
+          "age": 68,
+          "sex": "male",
+          "relation": "father",
+          "dependant": true
+        }
+      ],
+      "plans_child": false,
+      "life_multiple": 8,
+      "room_rate": 8000
+    },
+    "health": [
+      {
+        "id": "H1",
+        "policy": {
+          "doc_id": "9b577e1226bbfde5"
+        },
+        "schedule_text": "POLICY SCHEDULE (synthetic example, invented for the demo)\n\nProduct: Star Health Assure Insurance    UIN: SHAHLIP26048V032526\nPolicy Number: P/141100/01/2026/007733\nPeriod of Insurance: From 15/03/2026 to 14/03/2027\nDate of First Inception: 15/03/2025\nPolicy Type: Family Floater\n\nSum Insured (Rs.): 5,00,000\nCumulative Bonus: Nil\nDeductible: Nil\nCo-payment: Nil\n\nNet Premium (Rs.): 20,602\nGST on premium (Rs.): 3,708\nTotal Premium (Rs.): 24,310\nPremium Payment Mode: Annual\n\fDETAILS OF INSURED PERSONS\nSr  Name               Relationship   Date of Birth\n1   Rohan Mehta        Self           02/08/1979\n2   Anita Mehta        Spouse         19/11/1986\n3   Kabir Mehta        Son            05/01/2015\n\nPre-existing Diseases declared: None\n",
+        "covers": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "H2",
+        "label": "Employer group cover (typed in)",
+        "policy": {
+          "typed": {
+            "insurer": "Employer group policy",
+            "product_name": "Group health cover",
+            "sum_insured": 300000,
+            "room_cap_pct": 1,
+            "co_pay_pct": 0,
+            "proportionate": true
+          }
+        },
+        "personal": {
+          "policy_end": "2026-12-20"
+        },
+        "covers": [
+          0,
+          1,
+          2
+        ],
+        "floater": true
+      }
+    ],
+    "life": [
+      {
+        "id": "L1",
+        "schedule_text": "POLICY SCHEDULE (synthetic example, invented for the demo)\n\nName of the Life Assured: Rohan Mehta     Age at Entry: 45\nPlan Name: Example Term Protect     UIN: 999N999V01\nPolicy Number: 50990011\nDate of Commencement of Risk: 15/12/2024\nMaturity Date: 14/12/2054\nPolicy Term: 30 years     Premium Paying Term: 30 years\nSum Assured: Rs. 1,00,00,000\nMode of Payment: Yearly\nNet Premium: Rs. 15,254\nGST on premium: Rs. 2,746\nTotal Premium: Rs. 18,000\nNext Premium Due Date: 15/12/2026\n",
+        "life_assured": 0
+      },
+      {
+        "id": "L2",
+        "label": "Endowment (typed in)",
+        "life_assured": 1,
+        "insurer": "Example Life",
+        "product_name": "Example Endowment",
+        "plan_type": "endowment",
+        "sum_assured": 500000,
+        "premium": 40000,
+        "premium_frequency": "annual",
+        "start": "2020-06-01",
+        "end": "2040-06-01",
+        "next_due": "2027-06-01"
+      }
+    ]
+  },
+  "documents": {
+    "health_schedule": "POLICY SCHEDULE (synthetic example, invented for the demo)\n\nProduct: Star Health Assure Insurance    UIN: SHAHLIP26048V032526\nPolicy Number: P/141100/01/2026/007733\nPeriod of Insurance: From 15/03/2026 to 14/03/2027\nDate of First Inception: 15/03/2025\nPolicy Type: Family Floater\n\nSum Insured (Rs.): 5,00,000\nCumulative Bonus: Nil\nDeductible: Nil\nCo-payment: Nil\n\nNet Premium (Rs.): 20,602\nGST on premium (Rs.): 3,708\nTotal Premium (Rs.): 24,310\nPremium Payment Mode: Annual\n\fDETAILS OF INSURED PERSONS\nSr  Name               Relationship   Date of Birth\n1   Rohan Mehta        Self           02/08/1979\n2   Anita Mehta        Spouse         19/11/1986\n3   Kabir Mehta        Son            05/01/2015\n\nPre-existing Diseases declared: None\n",
+    "life_schedule": "POLICY SCHEDULE (synthetic example, invented for the demo)\n\nName of the Life Assured: Rohan Mehta     Age at Entry: 45\nPlan Name: Example Term Protect     UIN: 999N999V01\nPolicy Number: 50990011\nDate of Commencement of Risk: 15/12/2024\nMaturity Date: 14/12/2054\nPolicy Term: 30 years     Premium Paying Term: 30 years\nSum Assured: Rs. 1,00,00,000\nMode of Payment: Yearly\nNet Premium: Rs. 15,254\nGST on premium: Rs. 2,746\nTotal Premium: Rs. 18,000\nNext Premium Due Date: 15/12/2026\n"
+  },
+  "synthetic_note": "Synthetic demo household for A6 My policies (DEMO_SCRIPT.md). The people, both schedules, the employer cover and the endowment are invented. The health policy's rules are a real parsed wording from the library (Star Health Assure Insurance); the life UIN 999N999V01 is invented and is in no IRDAI list. The basket's bills are synthetic."
+}

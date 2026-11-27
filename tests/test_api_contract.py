@@ -216,6 +216,16 @@ def test_advisor_matches_its_fixture(name):
     compare(live, load(name), f"{path} [{name}]")
 
 
+@pytest.mark.parametrize("name", ["portfolio_example", "portfolio_read",
+                                  "portfolio_read_life", "portfolio_check"])
+def test_portfolio_matches_its_fixture(name):
+    """A6. The requests are the ones the fixtures were recorded from."""
+    path, request = _fixture_module().portfolio_requests()[name]
+    status, live = dispatch("POST", path, request)
+    assert status == 200, live
+    compare(live, load(name), f"{path} [{name}]")
+
+
 def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     """A new endpoint with no fixture is a screen the owner cannot redesign."""
     recorded = {p.stem for p in FIXTURES.glob("*.json")} if FIXTURES.exists() else set()
@@ -233,7 +243,8 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
                  "ulip_example", "ulip_parse", "ulip_analyse", "ulip_analyse_term",
                  "ulip_analyse_endowment", "ulip_products",
                  "advisor_fit", "assistant_turn", "assistant_turn_fit", "assistant_turn_hi",
-                 "assistant_turn_explain"}
+                 "assistant_turn_explain", "portfolio_example", "portfolio_read",
+                 "portfolio_read_life", "portfolio_check"}
                 | {f"adjudicate_{s['id']}" for s in SCENARIOS})
     known_routes = {p for _, p in ROUTES}
     # Endpoints whose response depends on a trained model are deliberately
@@ -249,8 +260,8 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     # 13 until November; A2 added five /api/mypolicy routes, A4 four
     # /api/claim routes; A5 /api/appeal/export and /api/claim/appeal; A3 /api/terms;
     # A1 /api/assistant/ask and /api/assistant/scenario; A7 four /api/ulip routes;
-    # A1 /api/assistant/turn and /api/advisor/fit.
-    assert len(fixtured_routes) == 33, (
+    # A1 /api/assistant/turn and /api/advisor/fit; A6 three /api/portfolio routes.
+    assert len(fixtured_routes) == 36, (
         f"fixtured routes changed to {sorted(fixtured_routes)}; add fixtures "
         f"in scripts/make_fixtures.py and update this count")
     assert expected <= recorded, f"missing fixtures: {sorted(expected - recorded)}"

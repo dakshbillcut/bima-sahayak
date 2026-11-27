@@ -373,3 +373,35 @@ def test_the_lead_product_screens_render_from_their_deep_links(server, tmp_path,
         pytest.skip("page did not hydrate in headless Chrome")
     for text in texts:
         assert text.replace("'", "&#x27;") in dom or text in dom, f"{text!r} not on #{anchor}"
+
+
+def test_the_my_policies_screen_renders_from_its_deep_link(server, tmp_path):
+    """A6: the screen is registered and renders its notice and its upload
+    promise. Its figures need clicks; tests/test_demo_portfolio.py pins them at
+    the API, through the same server-less router."""
+    if not (ROOT / "web" / "dist" / "index.html").exists():
+        pytest.skip("web/dist is not built: run `cd web && npm run build`.")
+    chrome = _chrome()
+    if not chrome:
+        pytest.skip("no Chrome available to render the page")
+    dom = _dump_dom(chrome, f"{server}/#portfolio", tmp_path)
+    if dom is None:
+        pytest.skip("headless Chrome did not finish within 120 s")
+    if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
+        pytest.skip("page did not hydrate in headless Chrome")
+    assert "My policies" in dom
+    assert "not a recommendation by a" in dom
+    assert "nothing is fetched from any" in dom
+    assert "Load the synthetic example household" in dom
+
+
+def test_step_a6_my_policies_figures_through_the_server(server):
+    """A6 (DEMO_SCRIPT.md): the demo household's figures from the running server."""
+    ex = _post(f"{server}/api/portfolio/example", {})
+    body = _post(f"{server}/api/portfolio/check", ex["request"], timeout=60)
+    t = body["underinsurance"]["totals"]
+    assert (t["basket_bill"], t["basket_you_pay_low"], t["basket_you_pay_high"]) == (
+        430645, 187373, 226373)
+    assert [g["kind"] for g in body["gaps"]] == ["no_health_cover", "waiting_period",
+                                                  "waiting_period"]
+    assert body["stored"] is False

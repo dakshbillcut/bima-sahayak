@@ -15,6 +15,17 @@ A2's single entry point for personal values). Rules (ADVISOR.md 2 and 7):
 
 A policy's numbers depend on that policy and the basket only, never on the
 other policies in the list (a metamorphic test checks it).
+
+A6 ("My policies") runs the same basket on policies a household already holds
+and needs four keyword options, each defaulting to the advisor's behaviour
+above (``tests/test_advisor_simulate_options.py``):
+
+* ``admit_on``: admit every claim on this date instead of the fifth year (a
+  planned delivery with a date keeps its date);
+* ``ages_at``: the date the members' ages are given at (default ``start``);
+  the age at a claim is that age plus the whole years from it to admission;
+* ``sum_insured_already_used`` and ``exclusion_exceptions``: passed to the
+  engine's ``ClaimInput`` unchanged.
 """
 from __future__ import annotations
 
@@ -76,9 +87,12 @@ def _years(start: date, on: date) -> int:
     return max(y, 0)
 
 
-def admission_for(claim: BasketClaim, start: date, planned: date | None) -> date:
+def admission_for(claim: BasketClaim, start: date, planned: date | None,
+                  admit_on: date | None = None) -> date:
     if claim.rule.is_maternity and planned is not None:
         return planned
+    if admit_on is not None:
+        return admit_on
     return add_months(start, FIFTH_YEAR_MONTHS)
 
 
@@ -87,12 +101,15 @@ def engine_spec(spec: PolicySpec, sum_insured: Decimal) -> PolicySpec:
 
 
 def simulate(spec: PolicySpec, basket: Basket, *, sum_insured: Decimal, start: date,
-             planned_delivery: date | None = None) -> PolicyRun:
+             planned_delivery: date | None = None, admit_on: date | None = None,
+             ages_at: date | None = None,
+             sum_insured_already_used: Decimal = Decimal(0),
+             exclusion_exceptions: tuple[str, ...] = ()) -> PolicyRun:
     eff = engine_spec(spec, sum_insured)
     run = PolicyRun(spec.doc_id)
     for i, c in enumerate(basket.claims):
-        admission = admission_for(c, start, planned_delivery)
-        age = c.member.age + _years(start, admission)
+        admission = admission_for(c, start, planned_delivery, admit_on)
+        age = c.member.age + _years(ages_at or start, admission)
         lines = [ClaimLine(line_id=f"L{j:03d}", description=label, head=ChargeHead(head),
                            amount=amount) for j, (head, label, amount) in enumerate(c.lines)]
         claim = ClaimInput(
@@ -102,7 +119,9 @@ def simulate(spec: PolicySpec, basket: Basket, *, sum_insured: Decimal, start: d
             lines=lines, room_rate_charged=c.room_rate,
             room_category_occupied="Room at the hospital you would use",
             insured_age=min(age, 120), diagnosis=c.rule.diagnosis,
-            is_pre_existing=False, is_accident=False)
+            is_pre_existing=False, is_accident=False,
+            sum_insured_already_used=sum_insured_already_used,
+            exclusion_exceptions=list(exclusion_exceptions))
         adj = adjudicate(eff, claim)
         bill, pays = adj.gross_amount, adj.payable_amount
         run.claims.append(ClaimRun(

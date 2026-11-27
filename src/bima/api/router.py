@@ -20,6 +20,7 @@ from . import advisor as advisor_api
 from . import assistant as assistant_api
 from . import claim as claim_api
 from . import mypolicy
+from . import portfolio as portfolio_api
 from .adjudication import BadRequest
 from .adjudication import run as run_adjudication
 from .appeal import eligibility as appeal_eligibility
@@ -223,6 +224,21 @@ def advisor_fit(payload: dict) -> tuple[int, dict]:
     return 200, advisor_api.fit(payload)
 
 
+def portfolio_read(payload: dict) -> tuple[int, dict]:
+    """A6: read an uploaded health or life schedule. Nothing is stored."""
+    return 200, portfolio_api.read(payload)
+
+
+def portfolio_check(payload: dict) -> tuple[int, dict]:
+    """A6: the household's policies: renewals, premiums, overlaps, gaps, underinsurance."""
+    return 200, portfolio_api.check(payload)
+
+
+def portfolio_example(payload: dict) -> tuple[int, dict]:
+    """A6: the synthetic demo household."""
+    return 200, portfolio_api.example(payload)
+
+
 def terms_route(payload: dict) -> tuple[int, dict]:
     """A3: terms to watch: market comparison, dicey wording, dispute evidence."""
     return 200, terms_of(payload)
@@ -307,6 +323,9 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/ulip/example"): ulip_example,
     ("POST", "/api/assistant/turn"): assistant_turn,
     ("POST", "/api/advisor/fit"): advisor_fit,
+    ("POST", "/api/portfolio/read"): portfolio_read,
+    ("POST", "/api/portfolio/check"): portfolio_check,
+    ("POST", "/api/portfolio/example"): portfolio_example,
     # Track B's screens (W1, W4). Registered here because the router is
     # Track A-owned; the handlers are entirely Track B's.
     ("POST", "/api/scorecard"): scorecard,

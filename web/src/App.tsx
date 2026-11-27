@@ -12,6 +12,7 @@ import { TermsScreen } from "./features/terms/TermsScreen";
 import { AskScreen } from "./features/assistant/AskScreen";
 import { UlipScreen } from "./features/ulip/UlipScreen";
 import { AdvisorScreen } from "./features/advisor/AdvisorScreen";
+import { PortfolioScreen } from "./features/portfolio/PortfolioScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
@@ -22,6 +23,7 @@ import { getHealth, type Health } from "./lib/api";
  */
 const SCREENS = [
   { id: "mypolicy", label: "My policy", render: () => <MyPolicyScreen /> },
+  { id: "portfolio", label: "My policies", render: () => <PortfolioScreen /> },
   { id: "myclaim", label: "My claim", render: () => <ClaimScreen /> },
   { id: "appeal", label: "Appeal", render: () => <AppealScreen /> },
   { id: "estimate", label: "Before admission", render: () => <EstimateScreen /> },
