@@ -131,10 +131,10 @@ def test_whole_year_bounds_are_unchanged_by_the_age_zero_rule():
     assert c.status == el.NOT_MET                   # 0 whole years < 1 year, surely
     assert el.filter_eligible(s, _profile(members=[{"age": 1}]),
                               START).conditions[0].status == el.MET
-    s5 = _spec(child_entry_age_min=_age(5), child_entry_age_max=_age(25))
+    s5 = _spec(child_entry_age_min=_age(5), child_entry_age_max=_age(15))
     assert el.filter_eligible(s5, _profile(members=[{"age": 4}]),
                               START).conditions[0].status == el.NOT_MET
-    assert el.filter_eligible(s5, _profile(members=[{"age": 26}]),
+    assert el.filter_eligible(s5, _profile(members=[{"age": 16}]),
                               START).conditions[0].status == el.NOT_MET
 
 
