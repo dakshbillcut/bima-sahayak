@@ -103,3 +103,117 @@ def slot_accuracy(expected: dict, got: dict) -> dict[str, bool]:
         else:
             out[slot] = have == want
     return out
+
+
+# --------------------------------------------- detections: P / R / F1 (owner, 27 Nov)
+#
+# Lead prompt section 5: every detection result is reported as precision,
+# recall and F1 computed from counts (TP, FP, FN; never from rounded P and R),
+# with a 95% percentile bootstrap interval over 1,000 resamples of the unit
+# (a reply, a profile, a dialogue turn), micro (pooled counts) and macro
+# (mean over classes with at least 5 positives; the others listed apart).
+
+N_BOOT = 1000
+MIN_POSITIVES_FOR_MACRO = 5
+
+
+def prf(tp: int, fp: int, fn: int) -> dict:
+    """Precision, recall and F1 from counts; None where undefined (0/0)."""
+    p = tp / (tp + fp) if tp + fp else None
+    r = tp / (tp + fn) if tp + fn else None
+    f1 = 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else None
+    return {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r, "f1": f1}
+
+
+def prf_bootstrap(units: list[tuple[int, int, int]], *, n_boot: int = N_BOOT,
+                  seed: int = 0, alpha: float = 0.05) -> dict:
+    """Pooled P/R/F1 over ``units`` (one (tp, fp, fn) per unit) with a
+    percentile bootstrap interval that resamples units."""
+    tot = [sum(u[i] for u in units) for i in range(3)]
+    out = prf(*tot)
+    rnd = random.Random(seed)
+    draws: dict[str, list[float]] = {"precision": [], "recall": [], "f1": []}
+    n = len(units)
+    for _ in range(n_boot if n else 0):
+        s = [units[rnd.randrange(n)] for _ in range(n)]
+        m = prf(*(sum(u[i] for u in s) for i in range(3)))
+        for k in draws:
+            if m[k] is not None:
+                draws[k].append(m[k])
+    for k, xs in draws.items():
+        xs.sort()
+        out[f"{k}_ci95"] = ([xs[int(alpha / 2 * (len(xs) - 1))],
+                             xs[int((1 - alpha / 2) * (len(xs) - 1))]] if xs else None)
+    out.update(units=n, n_boot=n_boot if n else 0, seed=seed,
+               method="percentile bootstrap over units; F1 from pooled counts")
+    return out
+
+
+def by_class(per_unit: list[dict[str, tuple[int, int, int]]], *, n_boot: int = N_BOOT,
+             seed: int = 0) -> dict:
+    """Per-class, micro and macro P/R/F1. ``per_unit`` holds, for each unit,
+    {class: (tp, fp, fn)}."""
+    classes = sorted({c for u in per_unit for c in u})
+    per = {c: prf_bootstrap([u.get(c, (0, 0, 0)) for u in per_unit], n_boot=n_boot,
+                            seed=seed) for c in classes}
+    micro = prf_bootstrap([tuple(sum(v[i] for v in u.values()) for i in range(3))
+                           for u in per_unit], n_boot=n_boot, seed=seed)
+    kept = [c for c in classes if per[c]["tp"] + per[c]["fn"] >= MIN_POSITIVES_FOR_MACRO]
+    f1s = [per[c]["f1"] for c in kept if per[c]["f1"] is not None]
+    return {"per_class": per, "micro": micro,
+            "macro_f1": sum(f1s) / len(f1s) if f1s else None,
+            "macro_over": kept,
+            "left_out_of_macro": [c for c in classes if c not in kept]}
+
+
+def set_counts(predicted: set, truth: set) -> tuple[int, int, int]:
+    return len(predicted & truth), len(predicted - truth), len(truth - predicted)
+
+
+def lock_detection(replies: list[dict]) -> dict:
+    """The fact lock as a detector, per fault type. Each reply:
+    {"planted": [(kind, normalised)], "caught": [(kind, normalised)]}; a caught
+    violation that was not planted is a false alarm (FP)."""
+    per_unit = []
+    for r in replies:
+        planted, caught = set(map(tuple, r["planted"])), set(map(tuple, r["caught"]))
+        kinds = {k for k, _ in planted | caught}
+        per_unit.append({k: set_counts({x for x in caught if x[0] == k},
+                                       {x for x in planted if x[0] == k}) for k in kinds})
+    return by_class(per_unit)
+
+
+def eligibility_detection(pairs: list[dict]) -> dict:
+    """``filter_eligible`` as a detector of "not eligible", one unit per
+    profile. Each pair: {"profile": id, "predicted": status, "truth": status}
+    with statuses eligible | unconfirmed | not_eligible. "unconfirmed" is not a
+    positive prediction; how often it occurs is reported beside P/R/F1."""
+    units: dict[str, list[int]] = {}
+    unconfirmed = 0
+    for p in pairs:
+        pred, true = p["predicted"] == "not_eligible", p["truth"] == "not_eligible"
+        u = units.setdefault(p["profile"], [0, 0, 0])
+        u[0] += pred and true
+        u[1] += pred and not true
+        u[2] += true and not pred
+        unconfirmed += p["predicted"] == "unconfirmed"
+    out = prf_bootstrap([tuple(u) for u in units.values()])
+    out["unconfirmed"] = unconfirmed
+    out["pairs"] = len(pairs)
+    return out
+
+
+def routing_detection(turns: list[dict]) -> dict:
+    """Intent routing per class, one unit per dialogue. Each turn:
+    {"dialogue": id, "predicted": intent, "truth": intent}."""
+    per_dialogue: dict[str, dict[str, list[int]]] = {}
+    for t in turns:
+        d = per_dialogue.setdefault(t["dialogue"], {})
+        for c in {t["predicted"], t["truth"]}:
+            d.setdefault(c, [0, 0, 0])
+        if t["predicted"] == t["truth"]:
+            d[t["truth"]][0] += 1
+        else:
+            d[t["predicted"]][1] += 1
+            d[t["truth"]][2] += 1
+    return by_class([{c: tuple(v) for c, v in d.items()} for d in per_dialogue.values()])
