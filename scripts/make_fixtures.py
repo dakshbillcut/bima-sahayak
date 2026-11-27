@@ -131,6 +131,22 @@ def trim_advisor(body: dict) -> dict:
     return body
 
 
+PORTFOLIO_DEMO = ROOT / "prototype" / "portfolio_demo.json"
+
+
+def portfolio_requests() -> dict[str, tuple[str, dict]]:
+    """A6 "My policies": the synthetic demo household (DEMO_SCRIPT.md, A6)."""
+    demo = json.loads(PORTFOLIO_DEMO.read_text(encoding="utf-8"))
+    return {
+        "portfolio_example": ("/api/portfolio/example", {}),
+        "portfolio_read": ("/api/portfolio/read",
+                           {"text": demo["documents"]["health_schedule"]}),
+        "portfolio_read_life": ("/api/portfolio/read",
+                                {"text": demo["documents"]["life_schedule"]}),
+        "portfolio_check": ("/api/portfolio/check", demo["request"]),
+    }
+
+
 MYPOLICY_DEMO = ROOT / "prototype" / "mypolicy_demo.json"
 
 
@@ -362,6 +378,12 @@ def main() -> None:
         if "reply" in body:
             assert body["reply"]["lock"]["passed"], body["reply"]["lock"]
         write(name, trim_advisor(body) if name == "advisor_fit" else body)
+
+    # A6: "My policies" on the synthetic demo household.
+    for name, (path, request) in portfolio_requests().items():
+        status, body = dispatch("POST", path, request)
+        assert status == 200, (name, body)
+        write(name, body)
 
     # V1: the policy scores.
     status, psum = dispatch("GET", "/api/policies/summary")
