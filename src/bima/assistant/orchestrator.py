@@ -102,8 +102,12 @@ TOOLS: list[dict] = [
 class _Turn:
     """The tools' state within one turn."""
 
-    def __init__(self, profile: NeedsProfile, spec, today: date):
+    def __init__(self, profile: NeedsProfile, spec, today: date,
+                 user_texts: list[str] | None = None):
         self.profile, self.spec, self.today = profile, spec, today
+        #: The user's own messages (earlier turns and this one): the words a
+        #: member's sex may be read from.
+        self.user_texts = list(user_texts or [])
         self.facts = Facts()
         self.calls: list[dict] = []
         self.summary_used = False
@@ -121,6 +125,16 @@ class _Turn:
             for slot, value in args.items():
                 if slot not in NeedsProfile.model_fields:
                     raise ProfileError(f"{slot}: not a profile slot")
+                if slot == "members" and isinstance(value, list) and all(
+                        isinstance(m, dict) for m in value):
+                    # A sex the model left out but the user's own words give
+                    # (a relation word, Hindi agreement), never over a given
+                    # one (28 Nov, after the A1 v2 test).
+                    old = [m.model_dump() for m in (p.members.value or [])]
+                    value, frags = slots.fill_sex(value, self.user_texts, old)
+                    p = conv._set(p, slot, value, "chat",
+                                  note=slots.sex_note(p.members.note, frags, value))
+                    continue
                 p = conv._set(p, slot, value, "chat")
             self.profile = p
             self.facts = self.facts | conv.profile_facts(p)
@@ -227,7 +241,9 @@ def run(*, message: str, lang: str, profile: NeedsProfile, ex: slots.Extracted, 
         template: str, base_facts: Facts, spec, today: date, client=None,
         history: list[dict] | None = None) -> dict:
     client = client or ModelClient()
-    state = _Turn(profile, spec, today)
+    state = _Turn(profile, spec, today, user_texts=[
+        str(h.get("text") or "") for h in (history or []) if h.get("role") == "user"]
+        + [message])
     state.facts = base_facts
     messages = [*_history(history or []),
                 {"role": "user", "content": _user_content(message, lang, profile, spec,

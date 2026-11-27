@@ -104,7 +104,20 @@ def apply(profile: NeedsProfile, ex: slots.Extracted, asking: str | None) -> Nee
         if name == "members":
             old = [m.model_dump() for m in (data.members.value or [])]
             value = slots.merge_members(old, value)
+            data = _set(data, name, value, "chat",
+                        note=slots.sex_note(data.members.note, ex.sex_from, value))
+            continue
         data = _set(data, name, value, "chat")
+    if ex.self_sex and data.members.value:
+        # "गाँव में रहता हूँ" after the age was given: the speaker's sex, only
+        # where none is recorded (28 Nov, after the A1 v2 test).
+        sex, words = ex.self_sex
+        members = [m.model_dump() for m in data.members.value]
+        me = next((m for m in members if m.get("relation") == "self"), None)
+        if me is not None and me.get("sex") is None:
+            me["sex"] = sex
+            data = _set(data, "members", members, "chat", note=slots.sex_note(
+                data.members.note, [slots.sex_fragment("self", words, sex)], members))
     if ex.skipped and asking and asking not in NeedsProfile.REQUIRED:
         data = _set(data, asking, None, "assumed", note="skipped: the stated default is used")
     return data

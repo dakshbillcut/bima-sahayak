@@ -36,7 +36,56 @@ RELATIONS: dict[str, tuple[str, str | None, bool]] = {
     "मम्मी": ("mother", "female", False), "बेटा": ("son", "male", True),
     "बेटे": ("son", "male", True), "बेटी": ("daughter", "female", True),
     "बीवी": ("spouse", "female", False),
+    # Added 28 Nov after the A1 v2 test (its failures were these words; the v2
+    # set is now a development set). Each word names the person's sex.
+    "brother": ("brother", "male", False), "sister": ("sister", "female", False),
+    "grandmother": ("grandmother", "female", False),
+    "grandfather": ("grandfather", "male", False),
+    "grandma": ("grandmother", "female", False), "grandpa": ("grandfather", "male", False),
+    "granny": ("grandmother", "female", False),
+    "grandson": ("grandson", "male", True), "granddaughter": ("granddaughter", "female", True),
+    "uncle": ("uncle", "male", False), "aunt": ("aunt", "female", False),
+    "aunty": ("aunt", "female", False), "auntie": ("aunt", "female", False),
+    "nephew": ("nephew", "male", False), "niece": ("niece", "female", False),
+    "son-in-law": ("son-in-law", "male", False),
+    "daughter-in-law": ("daughter-in-law", "female", False),
+    "brother-in-law": ("brother-in-law", "male", False),
+    "sister-in-law": ("sister-in-law", "female", False),
+    "bhai": ("brother", "male", False), "bhaiya": ("brother", "male", False),
+    "behen": ("sister", "female", False), "behan": ("sister", "female", False),
+    "bahan": ("sister", "female", False), "didi": ("sister", "female", False),
+    "dadi": ("grandmother", "female", False), "dada": ("grandfather", "male", False),
+    "nani": ("grandmother", "female", False), "nana": ("grandfather", "male", False),
+    "chacha": ("uncle", "male", False), "chachi": ("aunt", "female", False),
+    "mausi": ("aunt", "female", False), "bua": ("aunt", "female", False),
+    "bhabhi": ("sister-in-law", "female", False),
+    "भाई": ("brother", "male", False), "भैया": ("brother", "male", False),
+    "बहन": ("sister", "female", False), "दीदी": ("sister", "female", False),
+    "दादी": ("grandmother", "female", False), "दादा": ("grandfather", "male", False),
+    "नानी": ("grandmother", "female", False), "नाना": ("grandfather", "male", False),
+    "चाचा": ("uncle", "male", False), "चाची": ("aunt", "female", False),
+    "मामा": ("uncle", "male", False), "मामी": ("aunt", "female", False),
+    "ताऊ": ("uncle", "male", False), "ताई": ("aunt", "female", False),
+    "मौसी": ("aunt", "female", False), "बुआ": ("aunt", "female", False),
+    "भाभी": ("sister-in-law", "female", False),
+    "सास": ("mother-in-law", "female", False), "ससुर": ("father-in-law", "male", False),
 }
+#: Relation words that say nothing about the person's sex: they fill nothing.
+NO_SEX = ("spouse", "partner", "parent", "parents", "child", "children", "kid", "kids",
+          "sibling", "siblings", "cousin", "माता-पिता", "बच्चा", "बच्चे", "bachcha",
+          "bachche", "in-laws")
+#: Word -> sex (None: the word gives none), for the relation a model writes.
+SEX_OF: dict[str, str | None] = {**{w: None for w in NO_SEX},
+                                 **{w: v[1] for w, v in RELATIONS.items()}}
+#: Relations that name the speaker, as a model may write them.
+SELF_WORDS = ("self", "me", "myself", "i", "user", "you", "main", "मैं", "khud", "स्वयं",
+              "applicant", "proposer")
+#: Relations that name a spouse without a sex; the user's own word may give it.
+SPOUSE_WORDS = ("spouse", "partner", "जीवनसाथी")
+#: Relations a household has one of; the others may repeat (two brothers).
+SINGLE = ("self", "spouse", "father", "mother", "father-in-law", "mother-in-law")
+#: The note on the members slot says which words gave a sex.
+SEX_NOTE = "sex from your words: "
 _REL = "|".join(sorted((re.escape(r) for r in RELATIONS), key=len, reverse=True))
 #: "father is 64", "papa ki umar 64", "पापा की उम्र 64 साल", "wife 32"
 REL_THEN_AGE = re.compile(
@@ -50,7 +99,32 @@ AGE_THEN_REL = re.compile(
 SELF_AGE = re.compile(
     r"(?:\bi\s*am\b|\bi'm\b|\bim\b|\bmy\s+age\s+is\b|\bmeri\s+(?:umar|umr|age)\b|"
     r"\bmain\b|मेरी\s+उम्र|मैं)[^\d.;?!।]{0,20}?(?P<age>\d{1,3})(?!\d)", re.IGNORECASE)
-SELF_SEX = re.compile(r"\bi\s*am\s+a\s+(?P<sex>woman|man|female|male)\b", re.IGNORECASE)
+SELF_SEX = re.compile(r"\b(?:i\s*am|i'm)\s+a\s+(?:\d{1,3}[- ]?(?:year|yr)s?[- ]old\s+)?"
+                      r"(?P<sex>woman|man|female|male|lady|girl|guy|boy)\b", re.IGNORECASE)
+#: The word before हूँ / hoon: the speaker's verb or adjective agrees with their
+#: sex ("28 साल की हूँ", "रहता हूँ", "52 saal ka hoon", "rehti hoon"). Only the
+#: first person singular is read, so "बहन 26 की है" says nothing of the speaker.
+_DV = "ऀ-ॣ०-ॿ"      # Devanagari letters and signs, not the danda
+SPEAKER_HI = re.compile(rf"(?<![{_DV}])(?P<w>[{_DV}]+)\s*(?:हूँ|हूं|हुँ|हुं)(?![{_DV}])")
+SPEAKER_LA = re.compile(r"\b(?P<w>[a-z]+)\s+(?:hoon|hun|hoo|hu)\b", re.IGNORECASE)
+#: Habitual verbs are listed by stem (रह+ता, kar+ti), not by any -ता/-ti
+#: ending, which would read names (सुनीता, Kavita) and nouns (माता, नेता).
+_STEMS_HI = ("रह", "कर", "चाह", "जा", "सोच", "ले", "दे", "सक", "मान", "जान", "बोल", "पढ़",
+             "लिख", "खा", "पी", "आ", "ढूंढ", "ढूँढ", "देख", "सुन", "समझ", "चल", "बेच",
+             "खरीद", "ख़रीद", "रख", "कमा")
+_STEMS_LA = ("reh", "rah", "kar", "chah", "ja", "soch", "le", "de", "sak", "maan", "man",
+             "jaan", "jan", "bol", "padh", "likh", "kha", "pee", "aa", "dhundh", "dhoondh",
+             "dekh", "sun", "samajh", "samjh", "chal", "bech", "kharid", "khareed", "rakh",
+             "kama")
+_FEM = frozenset(("की", "गई", "गयी", "हुई", "रही", "चुकी", "अकेली", "लगी", "बूढ़ी",
+                  "ki", "gayi", "gai", "hui", "rahi", "chuki", "akeli", "lagi", "budhi",
+                  *(s + "ती" for s in _STEMS_HI), *(s + "ti" for s in _STEMS_LA)))
+_MALE = frozenset(("का", "गया", "हुआ", "रहा", "चुका", "अकेला", "लगा", "बूढ़ा",
+                   "ka", "gaya", "hua", "raha", "chuka", "akela", "laga", "budha",
+                   *(s + "ता" for s in _STEMS_HI), *(s + "ta" for s in _STEMS_LA)))
+#: A self marker in the gap of "bhai, main 30": the age is the speaker's.
+SELF_MARK = re.compile(r"\bi\s*am\b|\bi'm\b|\bmain\b|मैं|मेरी\s+उम्र|\bmeri\s+(?:umar|umr|age)\b",
+                       re.IGNORECASE)
 #: "two kids aged 5 and 8", "children 5, 8"
 KIDS = re.compile(r"\b(?:kids|children|bachche|बच्चे)\b[^\d]{0,15}?(?P<ages>\d{1,2}(?:\s*(?:,|and|&|और|aur)\s*\d{1,2})*)",
                   re.IGNORECASE)
@@ -111,39 +185,177 @@ class Extracted:
     slots: dict = field(default_factory=dict)
     understood: list[str] = field(default_factory=list)
     skipped: bool = False
+    #: Which words gave a member's sex ("grandmother: 'दादी' = female").
+    sex_from: list[str] = field(default_factory=list)
+    #: The speaker's sex from their own words, for a "self" already in the
+    #: profile: (sex, the words) or None.
+    self_sex: tuple[str, str] | None = None
 
 
-def _members(text: str) -> list[dict]:
+# ------------------------------------------------- a member's sex from words
+
+def _has_word(word: str, text: str) -> bool:
+    return re.search(rf"(?<![\w{_DV}]){re.escape(word)}(?![\w{_DV}])", text,
+                     re.IGNORECASE) is not None
+
+
+def _who(relation: str | None) -> str:
+    return "you" if _is_self(relation) else str(relation)
+
+
+def _is_self(relation: str | None) -> bool:
+    return (relation or "").strip().lower() in SELF_WORDS
+
+
+def sex_fragment(relation: str | None, word: str, sex: str) -> str:
+    return f"{_who(relation)}: '{word}' = {sex}"
+
+
+def relation_sex(relation: str | None) -> tuple[str | None, str | None]:
+    """(sex, the word that gives it) for a relation as written ("grandmother",
+    "दादी", "grandfather (नाना)"), or (None, None) when the words give no sex
+    or give both."""
+    s = (relation or "").strip().lower()
+    if not s:
+        return None, None
+    if s in SEX_OF:
+        return (SEX_OF[s], s) if SEX_OF[s] else (None, None)
+    found: dict[str, str] = {}
+    for tok in re.findall(rf"[\w{_DV}]+(?:-[\w{_DV}]+)*", s):
+        if SEX_OF.get(tok):
+            found.setdefault(SEX_OF[tok], tok)
+    if len(found) == 1:
+        sex, tok = next(iter(found.items()))
+        return sex, tok
+    return None, None
+
+
+def speaker_sex(texts: list[str]) -> tuple[str | None, str | None]:
+    """(sex, the words) for the speaker: an explicit "I am a woman" first, else
+    the Hindi or Hinglish agreement before हूँ / hoon. Nothing when the words
+    disagree."""
+    for t in texts:
+        sm = SELF_SEX.search(t or "")
+        if sm:
+            return ("female" if sm["sex"].lower() in ("woman", "female", "lady", "girl")
+                    else "male"), sm.group(0)
+    found: dict[str, str] = {}
+    for t in texts:
+        for rx in (SPEAKER_HI, SPEAKER_LA):
+            for m in rx.finditer(t or ""):
+                w = m["w"].lower()
+                sex = "female" if w in _FEM else "male" if w in _MALE else None
+                if sex:
+                    found.setdefault(sex, m.group(0))
+    if len(found) == 1:
+        sex, words = next(iter(found.items()))
+        return sex, words
+    return None, None
+
+
+def _spouse_sex(texts: list[str]) -> tuple[str | None, str | None]:
+    """A spouse's sex from the user's word for them (wife, पति), if one sex."""
+    found: dict[str, str] = {}
+    for w, (rel, sex, _) in sorted(RELATIONS.items(), key=lambda x: -len(x[0])):
+        if rel == "spouse" and sex and any(_has_word(w, t or "") for t in texts):
+            found.setdefault(sex, w)
+    if len(found) == 1:
+        sex, w = next(iter(found.items()))
+        return sex, w
+    return None, None
+
+
+def _users_word(word: str, sex: str, texts: list[str]) -> str:
+    """The user's own word for the relation the model wrote (दादी for
+    grandmother), else the model's word."""
+    norm = RELATIONS[word][0] if word in RELATIONS else word
+    for w, (rel, s, _) in sorted(RELATIONS.items(), key=lambda x: -len(x[0])):
+        if rel == norm and s == sex and any(_has_word(w, t or "") for t in texts):
+            return w
+    return word
+
+
+def fill_sex(members: list[dict], texts: list[str], old: list[dict] | None = None
+             ) -> tuple[list[dict], list[str]]:
+    """Members with a missing sex filled from the user's own words, and a note
+    fragment for each fill. A sex already given is never changed. In order:
+    the sex the same member already has in the profile; the relation word;
+    for a spouse or partner, the user's word for them; for the speaker, their
+    explicit statement or Hindi agreement. Words with no sex fill nothing."""
+    old = old or []
+    out, notes = [], []
+    for m in members:
+        m = dict(m)
+        if m.get("sex") is None:
+            rel = m.get("relation")
+            key = (rel or "").strip().lower()
+            prev = next((o for o in old if o.get("sex") and (o.get("relation") or "").strip()
+                         .lower() == key and key and (key in SINGLE or _is_self(key)
+                                                      or o.get("age") == m.get("age"))), None)
+            if prev is not None:
+                m["sex"] = prev["sex"]
+            else:
+                sex, word = relation_sex(rel)
+                if sex:
+                    word = _users_word(word, sex, texts)
+                elif key in SPOUSE_WORDS:
+                    sex, word = _spouse_sex(texts)
+                elif _is_self(key):
+                    sex, word = speaker_sex(texts)
+                if sex:
+                    m["sex"] = sex
+                    notes.append(sex_fragment(rel, word, sex))
+        out.append(m)
+    return out, notes
+
+
+def sex_note(old_note: str | None, fragments: list[str], members: list[dict]) -> str | None:
+    """The members slot's note: earlier fragments for members still listed,
+    then the new ones."""
+    who = {_who(m.get("relation")) for m in members}
+    old = ([f for f in old_note[len(SEX_NOTE):].split("; ") if f.split(":")[0] in who]
+           if old_note and old_note.startswith(SEX_NOTE) else [])
+    frags = list(dict.fromkeys([*old, *fragments]))
+    return SEX_NOTE + "; ".join(frags) if frags else None
+
+
+def _members(text: str) -> tuple[list[dict], list[str]]:
     found: list[tuple[int, dict]] = []
     taken: list[tuple[int, int]] = []
+    notes: list[str] = []
 
-    def add(pos: int, span: tuple[int, int], age: int, rel: str, sex: str | None):
+    def add(pos: int, span: tuple[int, int], age: int, rel: str, sex: str | None,
+            word: str | None = None) -> bool:
         if any(not (span[1] <= s or span[0] >= e) for s, e in taken) or not 0 <= age <= 110:
-            return
+            return False
         taken.append(span)
         found.append((pos, {"age": age, "sex": sex, "relation": rel}))
+        if sex and word:
+            notes.append(sex_fragment(rel, word, sex))
+        return True
+
+    def rel_of(word: str):
+        return RELATIONS[word.lower()] if word.lower() in RELATIONS else RELATIONS[word]
 
     for m in AGE_THEN_REL.finditer(text):
-        rel, sex, _ = RELATIONS[m["rel"].lower()] if m["rel"].lower() in RELATIONS else RELATIONS[m["rel"]]
-        add(m.start(), m.span(), int(m["age"]), rel, sex)
+        rel, sex, _ = rel_of(m["rel"])
+        add(m.start(), m.span(), int(m["age"]), rel, sex, m["rel"])
     for m in REL_THEN_AGE.finditer(text):
-        key = m["rel"].lower() if m["rel"].lower() in RELATIONS else m["rel"]
-        rel, sex, _ = RELATIONS[key]
-        add(m.start(), m.span(), int(m["age"]), rel, sex)
+        if SELF_MARK.search(text[m.end("rel"):m.start("age")]):
+            continue                # "bhai, main 30": the speaker's age
+        rel, sex, _ = rel_of(m["rel"])
+        add(m.start(), m.span(), int(m["age"]), rel, sex, m["rel"])
     for m in KIDS.finditer(text):
         for a in re.findall(r"\d{1,2}", m["ages"]):
-            add(m.start(), (m.start("ages"), m.end("ages")), int(a), "child", None)
-            taken.pop()             # several ages share one span
+            if add(m.start(), (m.start("ages"), m.end("ages")), int(a), "child", None):
+                taken.pop()         # several ages share one span
         taken.append(m.span())
     s = SELF_AGE.search(text)
     if s:
-        sex = None
-        sm = SELF_SEX.search(text)
-        if sm:
-            sex = "female" if sm["sex"].lower() in ("woman", "female") else "male"
-        add(s.start(), s.span(), int(s["age"]), "self", sex)
+        sex, words = speaker_sex([text])
+        add(s.start(), s.span(), int(s["age"]), "self", sex, words)
     found.sort(key=lambda x: x[0])
-    return [m for _, m in found]
+    return [m for _, m in found], notes
 
 
 def extract(message: str, *, asking: str | None = None, today: date | None = None
@@ -158,11 +370,14 @@ def extract(message: str, *, asking: str | None = None, today: date | None = Non
         out.understood.append(f"skipped: {asking}")
         return out
 
-    members = _members(text)
+    members, out.sex_from = _members(text)
     if members:
         out.slots["members"] = members
         out.understood.append("members: " + ", ".join(
             f"{m['relation']} {m['age']}" for m in members))
+    if not any(m["relation"] == "self" for m in members):
+        sex, words = speaker_sex([text])
+        out.self_sex = (sex, words) if sex else None
 
     si = SI_AFTER.search(text) or SI_BEFORE.search(text)
     if si is None and asking == "sum_insured":
@@ -243,7 +458,10 @@ def extract(message: str, *, asking: str | None = None, today: date | None = Non
 
 def merge_members(old: list[dict], new: list[dict]) -> list[dict]:
     """New members into the old list: a spouse, parent or self replaces the one
-    with the same relation; children are added unless the same age is there."""
+    with the same relation; children are added unless the same age is there;
+    others (a brother, a grandmother) are added unless the same relation and
+    age are there. A sex already recorded is kept when the new mention gives
+    none."""
     merged = [dict(m) for m in old]
     for m in new:
         same = [o for o in merged if o.get("relation") == m["relation"]]
@@ -252,8 +470,14 @@ def merge_members(old: list[dict], new: list[dict]) -> list[dict]:
                    ("son", "daughter", "child") for o in merged):
                 continue
             merged.append(m)
+        elif m["relation"] not in SINGLE:
+            twin = next((o for o in same if o.get("age") == m["age"]), None)
+            if twin is None:
+                merged.append(m)
+            elif m.get("sex"):
+                twin["sex"] = m["sex"]
         elif same:
-            same[0].update(m)
+            same[0].update({k: v for k, v in m.items() if not (k == "sex" and v is None)})
         else:
             merged.append(m)
     return merged
