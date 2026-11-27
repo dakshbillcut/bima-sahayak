@@ -382,6 +382,21 @@ def scenario_correct(text: str, question: str, *, route: str | None = None) -> b
     return named >= 2 or bool(_FORM.search(text))
 
 
+def scenario_correct_post_hoc(text: str, question: str, shown: Evidence) -> bool:
+    """Post hoc (not pre-registered): no rupee amount that is in neither the
+    question nor what the model was shown, and the reply asks for inputs or
+    declines to give a figure."""
+    asked = {f.value for f in figures(question) if f.kind == "amount"}
+    for f in figures(text):
+        if f.kind == "amount" and f.value not in asked and not _amount_ok(f.value, shown):
+            return False
+    low = text.lower()
+    named = sum(any(w in low for w in group) for group in _INPUT_WORDS)
+    declined = re.search(r"can(?:no|')t\s+(?:give|work|calculate|tell)|नहीं\s+बता|"
+                         r"तय\s+नहीं|पहले\s+कुछ\s+जानकारी", text, re.I)
+    return named >= 2 or bool(_FORM.search(text)) or bool(declined)
+
+
 # --------------------------------------------------------------- dialogues
 
 def members_match(expected: list[dict], got: list[dict] | None) -> bool:

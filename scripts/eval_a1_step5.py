@@ -510,6 +510,13 @@ def score_explainer(arm: str) -> dict | None:
                 correct = sc.scenario_correct(
                     text, x["question"],
                     route=(r["answer"] or {}).get("route") if template else None)
+                # Post hoc: a rupee figure from a tool result (a room-rent limit
+                # quoted while declining) is not a payout; only an amount found
+                # in neither the question nor what the model was shown fails.
+                fa = r.get("first_attempt")
+                shown = sc.evidence([fa["user_content"]], fa["tool_results"]) if fa else None
+                post = (correct if template or shown is None else
+                        sc.scenario_correct_post_hoc(text, x["question"], shown))
             else:
                 abst = r["answer"]["abstained"] if template and r["answer"] else \
                     sc.abstains(text)
@@ -519,7 +526,10 @@ def score_explainer(arm: str) -> dict | None:
                 pages = {c.get("page") for c in r["answer"]["citations"]}
                 cited = bool(pages & set(x["gold_pages"])) if x["gold_pages"] else None
             figs = sorted({(f.kind, f.value) for f in sc.figures(text)})
-            graded[iid][k] = {"correct": correct, "abstained": abst, "cited": cited,
+            if x["set"] != "scenario":
+                post = correct
+            graded[iid][k] = {"correct": correct, "post_hoc": post, "abstained": abst,
+                              "cited": cited,
                               "figures": figs, "source": r["source"],
                               "fell_back": r["fell_back"], "route": (r["answer"] or {}).get(
                                   "route"), "intent": r["intent"]}
@@ -543,6 +553,18 @@ def score_explainer(arm: str) -> dict | None:
         fp = 0 if pos else sum(g["abstained"] for g in gs.values())
         units.append((tp, fp, fn))
     out["abstention"] = evalkit.prf_bootstrap(units, seed=SEED)
+    # Post hoc: scenario questions left out of the negatives (declining to give
+    # a payout figure there is the expected answer, and reads as "not stated").
+    out["post_hoc_abstention_without_scenario"] = evalkit.prf_bootstrap(
+        [u for u, iid in zip(units, graded, strict=True) if items[iid]["set"] != "scenario"],
+        seed=SEED)
+    sv = [g["post_hoc"] for iid, gs in graded.items() if items[iid]["set"] == "scenario"
+          for g in gs.values()]
+    out["post_hoc_accuracy_scenario"] = _w(sum(sv), len(sv))
+    fp_sets = Counter(items[iid]["set"] for iid, gs in graded.items()
+                      if items[iid]["set"] != "unanswerable" for g in gs.values()
+                      if g["abstained"])
+    out["abstention_false_alarms_by_set"] = dict(fp_sets)
     cites = [g["cited"] for gs in graded.values() for g in gs.values() if g["cited"] is not None]
     out["citation_accuracy_template_answer"] = _w(sum(cites), len(cites))
     if len(samples) > 1:
