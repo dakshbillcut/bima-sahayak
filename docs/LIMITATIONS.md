@@ -113,6 +113,16 @@ only when a test shows it is gone.
     claimed earlier in that year.
 11. **The non-payable list cited is the 2020 one**, marked as superseded: the
     2024 Master Circular on Health Insurance Business carries no list.
+12. **The settlement-letter reader splits a deduction from its reason at the
+    first " - "** (`bima.claims.settlement._split_reason`), so a bill line whose
+    own name has a dash is cut short and not matched. It cost the one miss on
+    A4's test set (C152). Not fixed; A4's test set is not re-scored after any
+    fix (`PARKING_LOT.md`, Track A, first item 9).
+13. **The A2 and A4 evaluations redraw their cases when the library changes.**
+    Each case's policy is a seeded `random.choice` over the live library, so
+    removing three travel specs redrew 6 of 30 A2 users and 56 of 200 A4 cases;
+    a re-run then mixes data changes with rule changes. The drawn `doc_id`s are
+    not pinned in a case file (`reports/A0b_engine_rules.md` section 1).
 
 ### ULIP and endowment true cost (A7)
 
@@ -324,8 +334,51 @@ names the file where the evidence is.
     November (R2 dataset, W5, V1 precision, model ladder M1), so their exact
     code is not recoverable.
 20. **Spend outside the ledger:** Track A's 22 Oct model ladder (about $30) was
-    computed from tokens, not billed figures. No spend has been reconciled
-    with a provider console.
+    computed from tokens, not billed figures. Only one provider-side figure
+    has been read: OpenRouter's own counter, $30.06 on 14 Oct, against $30.15
+    recorded (28 Nov, `reports/SPEND_RECONCILIATION.md`). No Anthropic console
+    figure has been read, so the $227.80 of direct Anthropic spend and the $30
+    estimate are unchecked against the bill. The $18.00 spent before the
+    shared ledger (to 25 Sep) is a reading of the old ledger, and the B4
+    judge's 100 calls were never in a run's counter.
+
+### Engineering items kept as limitations (from `PARKING_LOT.md`, 28 Nov)
+
+Lettered, not numbered, so other streams' new items above do not collide.
+
+P1. **Three metamorphic relations (MR2, MR8, MR11) have no planted-mutant
+    test.** The other ten each kill one in `tests/test_metamorphic.py`; a
+    relation never shown to fail could be vacuous.
+P2. **The gate's non-zero floor ignores the deductible.** On the frozen
+    benchmark cases it flags the engine's own (correct) payable of 0 in 40 of
+    660 (B3 dev, test, hard and B7), where a deductible larger than the
+    balance takes the payable to 0. G3 (synthetic soundness sweep) is
+    unaffected because the sweep never hits the case.
+P3. **The gate's lower deduction bound leaves out proportionate deduction
+    even when the policy fixes it** (it applies and the exempt heads are
+    stated), so the 72 room-breach claims keep intervals of median width
+    0.15 of the bill and over-payment inside that band is not caught.
+P4. **B4 scaled kept only the first three gate violations per claim**
+    (`scripts/run_b4_scaled.py`), which makes two figures in `reports/05`
+    irreproducible. B4 has not been re-run.
+P5. **The A3-life paired tests pool three seeds** (n = 1,245 in McNemar) and
+    resample examples rather than awards (`scripts/analyse_a3_life.py`), so
+    their p-values are likely too small. The life intervals in HEADLINE `L2`/`L3`
+    are award-clustered; the McNemar p-values are not.
+P6. **"9 of 38 wordings name exempt heads" must not be quoted.**
+    `wording_parser.EXEMPTION_CUE` misses "shall not be applied" (checked 28
+    Nov: still the case); `bima.parsing.wording_spec` uses a corrected cue, but
+    the 9-of-38 figure in `docs/MODELS.md` and
+    `data/reference/proportionate_deduction_exemptions.csv` was not
+    re-measured.
+P7. **Known V1 extractor errors from sample 3 remain.** Re-checked 28 Nov with
+    constructed sentences: "aged 61 years or above" still gives threshold 61
+    (should be 60), and "Upto 4 Lakhs Sum Insured" is still read as a flat
+    sub-limit, not band-dependent. The "additional co-payment" error is fixed
+    (`4623d52`). The fourth (a list of heads proportionate deduction *applies*
+    to, read as exempt heads) did not reproduce with a constructed sentence,
+    but the original sentence is not recorded, so it is not confirmed fixed.
+    See also Track A "My policy" items 2 and 3.
 
 ### Human checks dropped, and R6 (owner's decision, 18 Nov)
 

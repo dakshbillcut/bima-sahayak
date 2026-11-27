@@ -1,0 +1,413 @@
+{
+  "generated_by": "scripts/make_paper_data.py",
+  "command": "python scripts/make_paper_data.py",
+  "generator_commit": "e354440ec360",
+  "generator_tree_dirty": true,
+  "utc": "2026-11-27T18:26:25Z",
+  "tables": {
+    "fig1_b3_ladder.csv": {
+      "description": "Figure 1. B3 exact-rupee match on the 300 synthetic test claims, run 0, default effort; Wilson 95%. `rate_excl_flagged` drops the claims the post-hoc answer-key audit flagged.",
+      "rows": 22,
+      "columns": [
+        "model",
+        "model_id",
+        "method",
+        "n",
+        "exact",
+        "rate",
+        "ci_lo",
+        "ci_hi",
+        "catastrophic",
+        "unparsed",
+        "errors_api",
+        "hard_rate",
+        "n_excl_flagged",
+        "rate_excl_flagged",
+        "ci_excl_lo",
+        "ci_excl_hi",
+        "thinking_tokens",
+        "visible_out_tokens",
+        "cost_usd",
+        "synthetic_bills"
+      ],
+      "sources": [
+        {
+          "file": "results/b3_analysis.json",
+          "sha256": "3eca487d0e3b1bc690d8da14fa589821860556c7350f0344d511f1caffada8bb",
+          "produced_at_commit": "ca87c2d021d6",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\analyse_b3.py",
+          "produced_utc": "2026-11-27T17:59:53+00:00"
+        }
+      ]
+    },
+    "fig2_a3_by_test_set.csv": {
+      "description": "Figure 2. Best fine-tuned encoder against the best prompted arm on each A3 health test set (macro-F1, award-clustered bootstrap 95%; empty interval = not in the source file). The last row is 3-shot Haiku 5.5, the best prompted arm before the L10 Sonnet/Opus arms.",
+      "rows": 5,
+      "columns": [
+        "test_set",
+        "examples",
+        "awards",
+        "best_encoder",
+        "encoder_macro_f1",
+        "encoder_ci_lo",
+        "encoder_ci_hi",
+        "best_prompted",
+        "prompted_macro_f1",
+        "prompted_ci_lo",
+        "prompted_ci_hi",
+        "source"
+      ],
+      "sources": [
+        {
+          "file": "results/a3_leakage_audit.json",
+          "sha256": "b229448d785b904c4d6c817f462dd412f28832a7e53bf63f6433b4b15f739aa1",
+          "produced_at_commit": "4ec49244aec3",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\audit_a3_leakage.py",
+          "produced_utc": "2026-10-13T18:40:29+00:00"
+        },
+        {
+          "file": "results/a3_v2.json",
+          "sha256": "3d5df5073289193c571a832c417ffea21cd6c6f40836c8baca4304404bee1a82",
+          "produced_at_commit": "2c4a387ca156",
+          "produced_from_dirty_tree": false,
+          "produced_by": "scripts\\analyse_a3_v2.py",
+          "produced_utc": "2026-10-14T13:18:01+00:00"
+        },
+        {
+          "file": "results/a3_v3.json",
+          "sha256": "e6f53ecb3fa7e100fb48bfd9f3a7add3daf833ca4063c4759de2d972987fda94",
+          "produced_at_commit": "e416966f0a28",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\analyse_a3_v3.py",
+          "produced_utc": "2026-11-27T17:26:02+00:00"
+        }
+      ]
+    },
+    "tab1_corpus.csv": {
+      "description": "Table 1. Award corpus before and after deduplication (one record per whitespace- and case-normalised full_text; first by (file, source_doc, source_page_start, award_id); originals kept as *.with_duplicates.jsonl). The outcome-known shares in the paper's Table 1 come from `scripts/b1_facts/counts.py`, not from a result file, and are not here.",
+      "rows": 5,
+      "columns": [
+        "file",
+        "label",
+        "stage",
+        "rows",
+        "ids",
+        "distinct_texts",
+        "health",
+        "life",
+        "other"
+      ],
+      "sources": [
+        {
+          "file": "results/award_dedup.json",
+          "sha256": "b4df83f27a1502e53b70263a2d407cf05ebee2c171b05aec93a844167fb9c8be",
+          "produced_at_commit": "259e51ae0f27",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\dedupe_awards.py",
+          "produced_utc": "2026-10-14T09:23:51+00:00"
+        }
+      ]
+    },
+    "tab2_b3_hard_stress.csv": {
+      "description": "Table 2. Hard stratum (100 claims, 3 runs; pass^3 = right on all three, Wilson 95%) and stress set (100).",
+      "rows": 12,
+      "columns": [
+        "model",
+        "method",
+        "test_rate",
+        "test_catastrophic",
+        "hard_claims",
+        "hard_right_all_3",
+        "hard_pass3",
+        "hard_pass3_ci_lo",
+        "hard_pass3_ci_hi",
+        "hard_pass3_excl_flagged",
+        "hard_any_run_right",
+        "run_to_run_disagreements",
+        "stress_n",
+        "stress_exact",
+        "stress_rate",
+        "stress_ci_lo",
+        "stress_ci_hi",
+        "synthetic_bills"
+      ],
+      "sources": [
+        {
+          "file": "results/b3_analysis.json",
+          "sha256": "3eca487d0e3b1bc690d8da14fa589821860556c7350f0344d511f1caffada8bb",
+          "produced_at_commit": "ca87c2d021d6",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\analyse_b3.py",
+          "produced_utc": "2026-11-27T17:59:53+00:00"
+        }
+      ]
+    },
+    "tab3_b3_effort.csv": {
+      "description": "Table 3. Direct method by reasoning effort; `m2` = low vs default, `m3` = medium/high vs default (the stages of reports/B3_design.md); 300 test claims.",
+      "rows": 20,
+      "columns": [
+        "stage",
+        "model",
+        "effort",
+        "n",
+        "rate",
+        "ci_lo",
+        "ci_hi",
+        "hard_rate",
+        "thinking_tokens",
+        "visible_out_tokens",
+        "cost_usd",
+        "synthetic_bills"
+      ],
+      "sources": [
+        {
+          "file": "results/b3_analysis.json",
+          "sha256": "3eca487d0e3b1bc690d8da14fa589821860556c7350f0344d511f1caffada8bb",
+          "produced_at_commit": "ca87c2d021d6",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\analyse_b3.py",
+          "produced_utc": "2026-11-27T17:59:53+00:00"
+        }
+      ]
+    },
+    "tab4_a3_v3_arms.csv": {
+      "description": "Table 4. A3 health v3 test (794 examples, 229 awards, 5 books), every arm; seed-mean macro-F1; award-clustered percentile bootstrap, 10,000 resamples, seed 20261111; seeds averaged within each resample; unparsed answers wrong.",
+      "rows": 15,
+      "columns": [
+        "arm",
+        "kind",
+        "runs",
+        "macro_f1",
+        "ci_lo",
+        "ci_hi",
+        "f1_entailed",
+        "f1_contradicted",
+        "f1_not_mentioned",
+        "run_or_seed_sd",
+        "item_sd",
+        "pass_k",
+        "v2_macro_f1",
+        "book_13",
+        "book_15",
+        "book_5",
+        "book_6",
+        "book_9"
+      ],
+      "sources": [
+        {
+          "file": "results/a3_v3.json",
+          "sha256": "e6f53ecb3fa7e100fb48bfd9f3a7add3daf833ca4063c4759de2d972987fda94",
+          "produced_at_commit": "e416966f0a28",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\analyse_a3_v3.py",
+          "produced_utc": "2026-11-27T17:26:02+00:00"
+        }
+      ]
+    },
+    "tab4b_a3_v3_comparisons.csv": {
+      "description": "A3 v3 paired differences (award-clustered bootstrap, 10,000), Benjamini-Hochberg within each family.",
+      "rows": 16,
+      "columns": [
+        "family",
+        "a",
+        "b",
+        "diff",
+        "ci_lo",
+        "ci_hi",
+        "p_boot",
+        "p_bh",
+        "significant_bh",
+        "family_size"
+      ],
+      "sources": [
+        {
+          "file": "results/a3_v3.json",
+          "sha256": "e6f53ecb3fa7e100fb48bfd9f3a7add3daf833ca4063c4759de2d972987fda94",
+          "produced_at_commit": "e416966f0a28",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\analyse_a3_v3.py",
+          "produced_utc": "2026-11-27T17:26:02+00:00"
+        }
+      ]
+    },
+    "tab5_b6_dispute_grounds.csv": {
+      "description": "Table 5. Health awards by denial ground mentioned (regex mention, not the ground relied on), share decided for the policyholder, Wilson 95%. Caveats: grounds are regex mentions over the whole award, not the ground relied on; outcomes are rule-derived, no human labels; an award can mention several grounds; rows overlap; ground -> term-flag mapping is a proposal, not a measurement.",
+      "rows": 14,
+      "columns": [
+        "ground",
+        "complaints",
+        "decided",
+        "for_policyholder",
+        "share_for_policyholder",
+        "ci_lo",
+        "ci_hi",
+        "settled",
+        "withdrawn",
+        "unknown",
+        "term_flags_proposed"
+      ],
+      "sources": [
+        {
+          "file": "results/b6_dispute_evidence.json",
+          "sha256": "77a5a85bd1785ad0c821914cc965f042338b1709542676ba01c3458d69f7897b",
+          "produced_at_commit": "67a0fc852a67",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\b6_dispute_evidence.py",
+          "produced_utc": "2026-11-11T13:41:32+00:00"
+        }
+      ]
+    },
+    "a3_v2_arms.csv": {
+      "description": "A3 health v2 test (351 examples, 107 awards, books 17 and 3); seed-mean macro-F1; award-clustered percentile bootstrap, 10,000 resamples, seed 20261014; unparsed prompted answers count as wrong. Claude = Haiku 4.5.",
+      "rows": 9,
+      "columns": [
+        "arm",
+        "n_seeds_or_runs",
+        "macro_f1",
+        "ci_lo",
+        "ci_hi",
+        "minus_zero_shot_claude",
+        "minus_ci_lo",
+        "minus_ci_hi",
+        "book_17",
+        "book_3"
+      ],
+      "sources": [
+        {
+          "file": "results/a3_v2.json",
+          "sha256": "3d5df5073289193c571a832c417ffea21cd6c6f40836c8baca4304404bee1a82",
+          "produced_at_commit": "2c4a387ca156",
+          "produced_from_dirty_tree": false,
+          "produced_by": "scripts\\analyse_a3_v2.py",
+          "produced_utc": "2026-10-14T13:18:01+00:00"
+        }
+      ]
+    },
+    "a3_phase2_full_and_clean.csv": {
+      "description": "A3 Phase 2 health test: full (353, of which 212 premises are in train) and the clean 141 (39 awards).",
+      "rows": 9,
+      "columns": [
+        "arm",
+        "full_n",
+        "full_macro_f1",
+        "clean_n",
+        "clean_macro_f1",
+        "clean_ci_lo",
+        "clean_ci_hi",
+        "leaked_macro_f1"
+      ],
+      "sources": [
+        {
+          "file": "results/a3_leakage_audit.json",
+          "sha256": "b229448d785b904c4d6c817f462dd412f28832a7e53bf63f6433b4b15f739aa1",
+          "produced_at_commit": "4ec49244aec3",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\audit_a3_leakage.py",
+          "produced_utc": "2026-10-13T18:40:29+00:00"
+        }
+      ]
+    },
+    "b6_human_test_per_flag.csv": {
+      "description": "B6 on the human test set (198 clauses): classifier (mean of 5 ModernBERT seeds at 0.50) and the two pre-label families; Wilson 95% for precision and recall. Macro-F1 over ambiguous, discretionary, undefined_term, hidden_limitation: classifier 0.3681, Claude 0.3991, Gemini 0.2797. Labels: one labeller (owner) (lead/b6 re-scores this on the two-person C4 labels).",
+      "rows": 15,
+      "columns": [
+        "flag",
+        "arm",
+        "dev_positives",
+        "test_positives",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "precision_ci_lo",
+        "precision_ci_hi",
+        "recall",
+        "recall_ci_lo",
+        "recall_ci_hi",
+        "f1",
+        "labels"
+      ],
+      "sources": [
+        {
+          "file": "results/b6_gold_scores.json",
+          "sha256": "5ab74d530521e09f99c87b5fbbe72f951ecc0a040fb271b78d46b84593cc8ee2",
+          "produced_at_commit": "76df3d6896ce",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\score_b6_on_gold.py",
+          "produced_utc": "2026-11-26T05:41:49+00:00"
+        }
+      ]
+    },
+    "b6_silver_dev.csv": {
+      "description": "B6 classifiers on silver-dev (1,311 texts). Silver-dev = clauses where Claude Haiku 5.5 and Gemini 2.5 Flash-Lite agreed; 'conflicting' has no dev positives and is not scored. Not a human evaluation.",
+      "rows": 2,
+      "columns": [
+        "arm",
+        "seeds",
+        "macro_f1_mean",
+        "macro_f1_seed_sd",
+        "f1_ambiguous",
+        "sd_ambiguous",
+        "f1_discretionary",
+        "sd_discretionary",
+        "f1_undefined_term",
+        "sd_undefined_term",
+        "f1_hidden_limitation",
+        "sd_hidden_limitation",
+        "train_minutes_total"
+      ],
+      "sources": [
+        {
+          "file": "results/b6_models_silver_dev.json",
+          "sha256": "5dd56376ece5d40400877e6dd84e15647531376f717c52bc7f1bf545cad97d9e",
+          "produced_at_commit": "2e44d07aa909",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\summarise_b6_models.py",
+          "produced_utc": "2026-11-12T22:45:26+00:00"
+        }
+      ]
+    },
+    "b7_readers.csv": {
+      "description": "B7 bill readers on 200 synthetic letters x 3 image qualities (letters v2); Wilson 95%. Before the 27 Nov OCR word-join fixes; the re-scores are in results/b7_rescore_after_wordjoin*.json.",
+      "rows": 26,
+      "columns": [
+        "arm",
+        "quality",
+        "readings",
+        "unread",
+        "payable_exact_k",
+        "payable_exact_n",
+        "payable_exact_ci_lo",
+        "payable_exact_ci_hi",
+        "all_lines_found_k",
+        "all_lines_found_n",
+        "all_lines_ci_lo",
+        "all_lines_ci_hi",
+        "line_recall",
+        "wrongful_flagged_true",
+        "wrongful_flagged_false",
+        "wrongful_missed",
+        "wrongful_precision",
+        "wrongful_recall",
+        "cost_usd_per_bill",
+        "synthetic_bills"
+      ],
+      "sources": [
+        {
+          "file": "results/b7_readers_v2.json",
+          "sha256": "0e8b9e562a5db89a34743ad6baf2bbb7be68c5493a3c2ad56355c2ccda28344a",
+          "produced_at_commit": "e7a42ed651ed",
+          "produced_from_dirty_tree": true,
+          "produced_by": "scripts\\run_b7_readers.py",
+          "produced_utc": "2026-11-16T01:45:15+00:00"
+        }
+      ]
+    }
+  },
+  "figure_checks": [
+    "Figure 1 (`B3` in build_paper.py): 22 of 22 points match",
+    "Figure 2 (`A3` in build_paper.py): differs: v3 by book prompted: figure 0.745, CSV 0.7932 (3_shot@claude-opus-5-5)"
+  ]
+}

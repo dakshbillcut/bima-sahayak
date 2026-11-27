@@ -1,0 +1,6 @@
+test_set,examples,awards,best_encoder,encoder_macro_f1,encoder_ci_lo,encoder_ci_hi,best_prompted,prompted_macro_f1,prompted_ci_lo,prompted_ci_hi,source
+Phase 2 (leaky),353,99,ModernBERT-large,0.8392,,,3_shot@anthropic,0.6833,,,a3_leakage_audit.json
+Phase 2 clean subset,141,39,ModernBERT-large,0.755,0.6719,0.824,zero_shot@anthropic,0.7052,0.6013,0.801,a3_leakage_audit.json
+v2 by book,351,107,InLegalBERT +CNLI,0.8372,0.7836,0.8838,3_shot@anthropic,0.828,0.7673,0.8781,a3_v2.json
+v3 by book,794,229,ModernBERT-large,0.7266,0.6901,0.7611,3_shot@claude-opus-5-5,0.7932,0.7539,0.8304,a3_v3.json
+v3 by book (continuity arm),794,229,ModernBERT-large,0.7266,0.6901,0.7611,3_shot@claude-haiku-5-5,0.7447,0.7069,0.7809,a3_v3.json
