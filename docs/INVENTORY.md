@@ -97,9 +97,31 @@ column, not by hand.
 | huggingface-hub | 1.29.0 | **not declared** | fetching transfer corpora | no |
 | duckdb | 1.5.5 | >=1.1 | award database, corpus stats | no |
 | playwright | 1.63.0 | **not declared** | browser crawler for insurer sites | no |
+| uharfbuzz | 0.57.0 | ==0.57.0 | HarfBuzz text shaping for the appeal-letter PDF (₹ and Devanagari, `bima/appeal/pdftext.py`); one wheel, Apache-2.0 (HarfBuzz itself MIT); added 27 Nov (A5) | **yes** |
 | pytest | 9.1.1 | >=8.3 | tests | no (dev) |
 | ruff | 0.16.5 | >=0.7 | lint | no (dev) |
 | pytest-cov | 7.1.0 | >=5.0 | coverage plugin | no (dev) |
+
+### Fonts embedded in the appeal-letter PDF (committed, `src/bima/appeal/fonts/`)
+
+Added 27 Nov 2026 (A5). Both **SIL Open Font License 1.1** (`fonts/OFL.txt`,
+copied unchanged from the Noto repository); the OFL allows embedding and
+redistribution with the licence, and subsetting (a "Modified Version" keeps the
+licence; the Reserved Font Name rule does not apply to "Noto"). Pinned to
+`notofonts/notofonts.github.io` commit `92d2ea74`, unhinted static Regular TTFs,
+subset by `scripts/build_pdf_fonts.py` (fontTools 4.69.1, a build-time tool only,
+installed with `pip install --target`, not in the demo). Hashes and the exact
+subset ranges: `fonts/fonts.json`; the PDF writer refuses a font whose hash differs.
+
+| File | From (sha256) | Size | Covers |
+|---|---|---:|---|
+| `NotoSans-Regular-subset.ttf` | NotoSans-Regular.ttf (`f3961a9c…`, 431,364 B) | 27,808 B | Basic Latin, Latin-1, Latin Ext-A, general punctuation, ₹ |
+| `NotoSansDevanagari-Regular-subset.ttf` | NotoSansDevanagari-Regular.ttf (`9c7d9351…`, 184,228 B) | 160,992 B | Devanagari, Devanagari Ext, Vedic Ext, joiners; every layout feature kept |
+
+Fetched 27 Nov 2026 from `raw.githubusercontent.com` (the release-asset host
+refused the connection), one file at a time with a 2-second gap: the two TTFs
+above and `fonts/LICENSE`. An English letter's PDF embeds only the Latin font
+(about 20 KB a letter); a letter with Hindi embeds both (about 90 KB).
 
 ### Vendored for R7 only (`vendor/r7`, gitignored, not in the conda env)
 
