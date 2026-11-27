@@ -30,7 +30,23 @@ from bima.runprov import write_json  # noqa: E402
 SPECS = ROOT / "data" / "policy_specs" / "wordings"
 LINES = ROOT / "results" / "spec_product_lines.json"
 OUT = ROOT / "results" / "eligibility_facts.json"
-SEED = 20261127
+#: Sample 1 (seed 20261127) was labelled on the parser at 57a94a9; its nine
+#: errors were fixed after (post-hoc, so that sample no longer measures the
+#: parser). Sample 2 (seed 20261128) was drawn and labelled after the fixes and
+#: is the current estimate.
+SEED = 20261128
+SAMPLE_1_AS_MEASURED = {
+    "seed": 20261127, "parser_commit": "57a94a9", "correct": 40, "labelled": 49,
+    "precision": 0.816, "wilson95": [0.686, 0.9],
+    "by_group": {"entry_ages": "12/12", "sum_insured_options": "8/10", "maternity_cover": "12/15",
+                 "maternity_waiting_months": "5/6", "maternity_sub_limit": "3/6"},
+    "errors_fixed_after": [
+        "Activ One sum-insured lists were a feature's applicable sums insured (2)",
+        "maternity read 'base' where it is an optional benefit (Care Classic, Ultimate Care)",
+        "Star Flexi maternity 'base' (an add-on; not fixed in the parser, labelled rider in the library)",
+        "Heartbeat maternity wait 48 was HIV / AIDS's",
+        "maternity limit varying by plan column; % cap with rupee maximum; per policy period read as per event"],
+}
 
 FIELDS = ["entry_age_min", "entry_age_max", "child_entry_age_min", "child_entry_age_max",
           "sum_insured_options", "maternity_cover", "maternity_waiting_months",
@@ -48,7 +64,7 @@ def group_of(field: str) -> str:
 #: the quoted span and its page in the PDF text; for "excluded" maternity, by
 #: searching the whole document for maternity, delivery and pregnancy cover.
 #: Not checked by a person.
-LABELS: dict[str, tuple[bool, str]] = {
+LABELS_SAMPLE_1: dict[str, tuple[bool, str]] = {
     # entry ages (12/12)
     "0d5808eb960a557b:entry_age_max": (True, "benefit table: 'Minimum - 18 years Maximum - No capping'"),
     "c9baf8e38cb5b530:child_entry_age_max": (True, "dependent children 'between the age 3 months to 25 years'"),
@@ -108,6 +124,58 @@ LABELS: dict[str, tuple[bool, str]] = {
 }
 
 
+#: Sample 2 labels (seed 20261128), same method.
+LABELS: dict[str, tuple[bool, str]] = {
+    "83bc85d8b8c0b095:entry_age_max": (True, "'Maximum - No capping' in the entry-age rows"),
+    "233881d6a4361174:entry_age_min": (True, "'Minimum - 18 years'"),
+    "233881d6a4361174:entry_age_max": (True, "'Maximum - No capping'"),
+    "0d5808eb960a557b:child_entry_age_max": (True, "'Dependent Child ... - 91 days to 25 years'"),
+    "d0eeff62adc29d61:entry_age_min": (True, "'Minimum Entry Age Maximum Entry Age 1 day No Limit'"),
+    "73ff738922e11968:entry_age_max": (True, "'Maximum - No capping'"),
+    "73ff738922e11968:child_entry_age_min": (True, "'91 Days to 25 Years'"),
+    "73ff738922e11968:child_entry_age_max": (True, "'91 Days to 25 Years'"),
+    "9dcb37dbebc9e6d6:entry_age_max": (True, "'There is no Minimum or Maximum entry age'"),
+    "0d5808eb960a557b:entry_age_min": (True, "'Minimum - 18 years'"),
+    "536230f4b66c7bbb:child_entry_age_max": (True, "'between the ages of 91days to 18 years'"),
+    "60e1958726019987:child_entry_age_min": (True, "'between the age 3 months to 25 years'"),
+    "0fea69c1f8cb142a:sum_insured_options": (True, "'Sum Insured : 2L/3L/4L/5L/7L/10L'"),
+    "c753cf63930f44a7:sum_insured_options": (True, "'Sum Insured : 1L,...,600L'"),
+    "a284044647d63264:sum_insured_options": (True, "'Sum Insured : 50k to 10L (in multiple of 50k)'"),
+    "3094729709966717:sum_insured_options": (True, "'Sum Insured : 3 Lac / 5 Lac'"),
+    "b54af2ed017bbeda:sum_insured_options": (True, "union of the plans' Base Sum Insured lists"),
+    "10c99ba09f666f6d:sum_insured_options": (True, "union of the plans' Base Sum Insured lists"),
+    "9dcb37dbebc9e6d6:sum_insured_options": (True, "union of the plans' 'Coverage options of' lists, p. 9"),
+    "32629c317b812672:sum_insured_options": (True, "union of the plans' Base Sum Insured lists"),
+    "02d3b6d0f32c5088:sum_insured_options": (True, "'Sum Insured : 2L / 3L/ 4L/ 5L/ 7L/ 10L'"),
+    "65fa88838c14c193:sum_insured_options": (True, "union of the plans' Base Sum Insured lists"),
+    "2c21db03e0bae8e8:maternity_cover": (True, "listed under 'Optional Benefits'"),
+    "4cac748cb130ac53:maternity_cover": (True, "3.10 Maternity Benefit in every plan, with plan-specific limits"),
+    "ea422d346f408aef:maternity_cover": (True, "Excl18; no other maternity cover"),
+    "a273ce33a0dd1cc5:maternity_cover": (True, "3.2.15 under Optional Benefits"),
+    "a52f33cc10034bfe:maternity_cover": (True, "Excl18; other mentions are hospital names and mid-term inclusion on childbirth"),
+    "e15000a42b5605d9:maternity_cover": (True, "Excl18; no other maternity cover"),
+    "74b557a07bafce4b:maternity_cover": (True, "Excl 18; no other maternity or delivery cover in the CIS"),
+    "351b69e0dcafbdce:maternity_cover": (True, "Excl18; other mentions are infertility definitions"),
+    "20177e7a868fca96:maternity_cover": (True, "Excl18; no other maternity cover"),
+    "ee9fb17e9ff7051b:maternity_cover": (True, "Excl 18; no other maternity or delivery cover in the CIS"),
+    "73ff738922e11968:maternity_cover": (True, "Excl18; other mentions are infertility definitions"),
+    "e23b442094d63eb5:maternity_cover": (True, "Excl 18; an out-patient product"),
+    "4bce1a10ebf35729:maternity_cover": (True, "2.7 Maternity Benefit, 'We will indemnify'"),
+    "370410981cd3f512:maternity_cover": (True, "Excl 18; no other maternity cover"),
+    "a86704a75bcddc54:maternity_cover": (True, "Excl18; no other maternity cover"),
+    "203610da16d1069e:maternity_waiting_months": (True, "'Maternity & New Born Cover : 24 months (if Opted)'"),
+    "3094729709966717:maternity_waiting_months": (False, "9 months is Joy Today only; Joy Tomorrow is 2 years (same sentence)"),
+    "2c21db03e0bae8e8:maternity_waiting_months": (True, "'Waiting period : 9 months'"),
+    "39e454dea561b744:maternity_waiting_months": (True, "'after a waiting period of 36 months'"),
+    "c9baf8e38cb5b530:maternity_waiting_months": (True, "'after a waiting period of 48 months'"),
+    "f4723651c24dbe7f:maternity_waiting_months": (True, "plan table: 'after a Waiting Period of 48 months'"),
+    "dee7ad7164961f85:maternity_sub_limit": (True, "'up to Rs.50,000/- per policy period'"),
+    "f61f51ba13fe8a0e:maternity_sub_limit": (True, "'up to Rs.30,000/- per delivery'"),
+    "536230f4b66c7bbb:maternity_sub_limit": (True, "'automatic maternity cover upto 10% of the Sum Insured'"),
+    "9b577e1226bbfde5:maternity_sub_limit": (True, "'up to 10% of the Sum Insured is payable'"),
+}
+
+
 def main() -> None:
     show = "--show" in sys.argv
     lines = {r["doc_id"]: r["category"] for r in json.loads(LINES.read_text(encoding="utf-8"))["rows"]}
@@ -163,6 +231,8 @@ def main() -> None:
             "'excluded', the whole document was searched for maternity, delivery and pregnancy "
             "cover). Not checked by a person."),
             "by_group": by_group, "overall": overall, "items": sample},
+        "sample_1_as_measured": SAMPLE_1_AS_MEASURED,
+        "sample_2_overlap_with_sample_1": sorted(set(LABELS) & set(LABELS_SAMPLE_1)),
     }, script=__file__, seed=SEED, inputs=[LINES])
     print(json.dumps({"fill_110": fill(hosp), "precision": by_group, "overall": overall}, indent=1))
 

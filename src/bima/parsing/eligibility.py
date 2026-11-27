@@ -209,15 +209,17 @@ SI_LABEL = re.compile(
     r"|coverage\s+options?\s+of)\s*")
 _LIST_TAIL = re.compile(
     r"(?i)^((?:(?:rs\.?|inr|₹)?\s*\d[\d,.]*\s*(?:lakhs?|lacs?|lac\b|l\b|crores?|cr\b|k\b)?(?:\s*/-)?"
-    r"\s*(?:/|,|&|\band\b|\bor\b|to|-|–)\s*){1,20}"
+    r"\s*(?:,\s*and\b|/|,|&|\band\b|\bor\b|to|-|–)\s*){1,20}"
     r"(?:rs\.?|inr|₹)?\s*\d[\d,.]*\s*(?:lakhs?|lacs?|lac\b|l\b|crores?|cr\b|k\b)?(?:\s*/-)?)")
 _MULTIPLES = re.compile(
     r"(?i)^\s*\(?\s*in\s+multiples?\s+of\s+(?:rs\.?|inr|₹)?\s*(\d[\d,.]*)\s*"
     r"(lakhs?|lacs?|lac\b|l\b|crores?|cr\b|k\b)?")
 #: The list belongs to a benefit, not to the policy ("Available for Sum Insured -
-#: 2/3/5 L only", "Sum Insured: 5 Lakhs- 10Lakhs" heading a health-check table).
+#: 2/3/5 L only", "Sum Insured: 5 Lakhs- 10Lakhs" heading a health-check table,
+#: Activ One's "10% Discount Applicable Base Sum Insured Options - INR 10 ...").
 SI_NOT_OPTIONS = re.compile(
-    r"(?i)premium|illustration|available\s+for\s*$|for\s+sum\s+insured\s*$|health\s+check")
+    r"(?i)premium|illustration|available\s+for\s*$|for\s+sum\s+insured\s*$|health\s+check"
+    r"|applicable\s*(?:on|for|to)?\s*$|discount")
 
 
 def _rupees(number: str, unit: str | None) -> Decimal | None:
@@ -259,9 +261,14 @@ def sum_insured_options(doc: Document) -> tuple[SumInsuredOptions, list[Hit]] | 
     hits: list[Hit] = []
     is_range = False
     step: Decimal | None = None
+    skipped_until = -1
     for m in SI_LABEL.finditer(full):
         lo, hi = doc.page_span(m.start())
-        if SI_NOT_OPTIONS.search(full[max(lo, m.start() - 60): m.start()]):
+        # A list straight after a skipped one is the next column of the same
+        # table row (Activ One: two "Applicable ... Options" lists side by side).
+        if (SI_NOT_OPTIONS.search(full[max(lo, m.start() - 60): m.start()])
+                or m.start() <= skipped_until):
+            skipped_until = m.end() + 250
             continue
         tail = full[m.end(): min(hi, m.end() + 200)]
         lm = _LIST_TAIL.match(tail)
@@ -337,7 +344,22 @@ MATERNITY_LIMIT = re.compile(
     r"|sub[\s-]*limit\s+of)"
     r"\s*(?:(?:rs\.?|inr|₹|`)\s*(\d[\d,]*)\s*(lakhs?|lacs?|l\b)?|(\d{1,2})\s*%\s*of\s+(?:the\s+)?"
     r"(?:base\s+|basic\s+)?sum\s+insured)")
-_ANOTHER_AMOUNT = re.compile(r"(?i)(?:rs\.?|inr|₹|`)\s*\d[\d,]{3,}|\d{1,2}\s*%\s*of")
+#: A second amount right after the limit: the limit varies by plan or sum insured.
+_ANOTHER_AMOUNT = re.compile(r"(?i)(?:rs\.?|inr|₹|`)\s*\d|\d{1,2}\s*%\s*of")
+#: A percentage cap with a rupee maximum cannot be held in one Limit.
+_RUPEE_MAX_AFTER = re.compile(r"(?i)^[^.]{0,30}?\bmax(?:imum)?\.?\s+(?:of\s+)?(?:rs\.?|inr|₹|`)?\s*\d")
+#: What the limit is per, read right after it.
+_PER = re.compile(r"(?i)^[\s/-]*(?:per|each|in\s+a)\s+(policy\s+(?:period|year)|delivery|event|claim"
+                  r"|pregnancy|hospitali[sz]ation)")
+#: Another benefit's own waiting period inside the window ("HIV / AIDS
+#: (waiting period of 4 years)" in a benefit table).
+_OTHER_BENEFIT = re.compile(
+    r"(?i)\bHIV\b|\bAIDS\b|mental|psychiatric|organ\s+donor|bariatric|cancer|critical\s+illness"
+    r"|cataract|pre[\s-]*existing|\bPED\b|infertility|assisted\s+reproduct")
+#: A section heading for optional covers, and one for the base cover.
+_OPTIONAL_HEADING = re.compile(r"(?i)\boptional\s+(?:benefits?|covers?|extensions?)\b")
+_BASE_HEADING = re.compile(r"(?i)\b(?:base|basic|in[\s-]*built|core)\s+(?:benefits?|covers?)\b"
+                           r"|\bpolicy\s+coverage\b|\bwhat\s+the\s+policy\s+covers\b")
 
 
 def maternity(doc: Document, excl18_coded: bool) -> tuple[dict[str, Hit], str | None]:
@@ -365,6 +387,15 @@ def maternity(doc: Document, excl18_coded: bool) -> tuple[dict[str, Hit], str | 
         lo, hi = doc.page_span(benefit.start())
         near = full[max(lo, benefit.start() - 160): min(hi, benefit.end() + 160)]
         status = "optional" if MATERNITY_OPTIONAL.search(near) else "base"
+        if status == "base":
+            # Listed under an "Optional Benefits" heading that comes after the
+            # last base-cover heading (Care's CIS and wordings number optional
+            # benefits 3.2.x under one heading, pages before the item).
+            back = full[max(0, benefit.start() - 6000): benefit.start()]
+            opt_h = [h.start() for h in _OPTIONAL_HEADING.finditer(back)]
+            base_h = [h.start() for h in _BASE_HEADING.finditer(back)]
+            if opt_h and (not base_h or opt_h[-1] > base_h[-1]):
+                status = "optional"
         out["cover"] = _hit(doc, status, benefit.start(), benefit.end(), pad=60)
     else:
         def page_window(m: re.Match[str]) -> str:
@@ -384,23 +415,30 @@ def maternity(doc: Document, excl18_coded: bool) -> tuple[dict[str, Hit], str | 
                          "cover not determined")
         return out, None
     w = MATERNITY_WAIT.search(full, max(0, benefit.start() - 400))
+    if w and _OTHER_BENEFIT.search(w.group(0)):
+        w = None
     if w:
         number, unit = next((w.group(i), w.group(i + 1)) for i in (1, 3, 5) if w.group(i))
         months = int(number) * (12 if unit.lower().startswith("year") else 1)
         if 9 <= months <= 72:
             out["waiting_months"] = _hit(doc, months, max(w.start(), w.end() - 80), w.end(), pad=20)
     lim = MATERNITY_LIMIT.search(full, max(0, benefit.start() - 40))
-    if lim and not _ANOTHER_AMOUNT.search(full[lim.end(): lim.end() + 80]):
+    after = full[lim.end(): lim.end() + 80] if lim else ""
+    if lim and not _ANOTHER_AMOUNT.search(after) and not _RUPEE_MAX_AFTER.search(after):
+        per_m = _PER.match(after)
+        per = (per_m.group(1).lower() if per_m else "")
+        per = ("policy_year" if per.startswith("policy") else
+               "hospitalisation" if per.startswith("hospital") else "event")
+        limit = None
         if lim.group(1):
             amount = _rupees(lim.group(1), lim.group(2))
             if amount is not None and Decimal(5_000) <= amount <= Decimal(1_000_000):
-                out["sub_limit"] = _hit(doc, Limit(basis=LimitBasis.ABSOLUTE, amount=amount,
-                                                   per="event"),
-                                        max(lim.start(), lim.end() - 220), lim.end(), pad=20)
+                limit = Limit(basis=LimitBasis.ABSOLUTE, amount=amount, per=per)
         else:
             pct = Decimal(lim.group(3))
             if 0 < pct <= 50:
-                out["sub_limit"] = _hit(doc, Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=pct,
-                                                   per="event"),
-                                        max(lim.start(), lim.end() - 220), lim.end(), pad=20)
+                limit = Limit(basis=LimitBasis.PCT_SUM_INSURED, percent=pct, per=per)
+        if limit is not None:
+            end = lim.end() + (per_m.end() if per_m else 0)
+            out["sub_limit"] = _hit(doc, limit, max(lim.start(), lim.end() - 220), end, pad=20)
     return out, None

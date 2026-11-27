@@ -41,15 +41,15 @@
       "co_pay": 0.231,
       "restoration": 0.131,
       "icu": 0.131,
-      "sum_insured_options": 0.115,
+      "sum_insured_options": 0.092,
       "entry_age_max": 0.092,
       "child_entry_age_max": 0.092,
       "child_entry_age_min": 0.092,
       "proportionate_deduction": 0.085,
       "entry_age_min": 0.085,
-      "maternity_waiting_months": 0.077,
-      "maternity_sub_limit": 0.062,
+      "maternity_waiting_months": 0.069,
       "sub_limits": 0.054,
+      "maternity_sub_limit": 0.031,
       "deductible": 0.023,
       "proportionate_exempt_heads": 0.008
     },
@@ -1471,7 +1471,6 @@
         "deductible",
         "exclusions",
         "maternity_cover",
-        "maternity_sub_limit",
         "maternity_waiting_months",
         "post_hospitalisation_days",
         "pre_hospitalisation_days",
@@ -3549,7 +3548,6 @@
         "day_care",
         "exclusions",
         "maternity_cover",
-        "maternity_waiting_months",
         "post_hospitalisation_days",
         "pre_hospitalisation_days",
         "room_category",
@@ -4067,7 +4065,6 @@
         "exclusions",
         "maternity_cover",
         "room_category",
-        "sum_insured_options",
         "waiting_periods"
       ],
       "engine_fields_found": [
@@ -4135,7 +4132,6 @@
         "exclusions",
         "maternity_cover",
         "room_category",
-        "sum_insured_options",
         "waiting_periods"
       ],
       "engine_fields_found": [
@@ -4202,7 +4198,6 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
-        "maternity_sub_limit",
         "room_category",
         "waiting_periods"
       ],
@@ -4271,7 +4266,6 @@
         "exclusions",
         "maternity_cover",
         "room_category",
-        "sum_insured_options",
         "waiting_periods"
       ],
       "engine_fields_found": [
@@ -4559,7 +4553,6 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
-        "maternity_sub_limit",
         "room_category",
         "waiting_periods"
       ],
@@ -4684,7 +4677,6 @@
         "entry_age_min",
         "icu",
         "maternity_cover",
-        "maternity_sub_limit",
         "post_hospitalisation_days",
         "pre_hospitalisation_days",
         "restoration",
@@ -5746,12 +5738,12 @@
     "script": "scripts\\parse_health_wordings.py",
     "argv": [],
     "git": {
-      "commit": "0dbd968b1bb6",
+      "commit": "57a94a9af850",
       "dirty": true,
       "branch": "lead/library"
     },
     "seed": null,
-    "utc": "2026-11-27T06:32:17+00:00",
+    "utc": "2026-11-27T17:28:06+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

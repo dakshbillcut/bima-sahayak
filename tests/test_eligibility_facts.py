@@ -244,3 +244,59 @@ def test_a_spec_written_before_eligibility_still_loads():
         old.pop(k, None)
     s = PolicySpec.model_validate(old)
     assert s.entry_age_min.is_missing and s.sum_insured_options.is_missing
+
+
+# ---- fixes after the first precision sample (27 Nov; results/eligibility_facts.json)
+
+
+def test_a_features_applicable_sums_insured_are_not_the_menu():
+    # Activ One MAX (73ff738922e11968) p. 47
+    assert _si("Option 2 - INR 25,000 10% Discount Applicable Base Sum Insured Options - INR 10 "
+               "Lacs, INR 15 Lacs, INR 20 Lacs and INR 25 Lacs Base Sum Insured Options - INR 10 "
+               "Lacs, INR 15 Lacs, INR 20 Lacs, INR 25 Lacs, and INR 50 Lacs Pre-Existing Disease") is None
+
+
+def test_comma_and_before_the_last_option():
+    o = _si("Base Sum Insured Options : INR 10 Lacs, INR 25 Lacs, and INR 50 Lacs per policy")
+    assert [int(a) / 100000 for a in o.amounts] == [10, 25, 50]
+
+
+def test_another_benefits_waiting_period_is_not_the_maternity_wait():
+    # Heartbeat (10c99ba09f666f6d) p. 54, a benefit table
+    got, _ = _mat("Maternity Benefit (covered for up to 2 pregnancies or terminations) New Born Baby "
+                  "Living Organ Donor Transplant Emergency Ambulance HIV / AIDS (waiting period of 4 "
+                  "years) Emergency assistance services. Maternity Benefit We will indemnify the "
+                  "Maternity Expenses.")
+    assert "waiting_months" not in got
+
+
+def test_a_maternity_limit_by_plan_column_is_not_recorded():
+    # Care (7377ec73b8a13a54) p. 5
+    got, _ = _mat("Maternity Cover - We will pay up to a specified amount, for the delivery of a "
+                  "child, provided that : - The delivery occurs after the completion of a waiting "
+                  "period of 24 months since the r r r r r up to Rs 1 Lac up to Rs 2 Lac r r Clause 3.1.15")
+    assert got["cover"] in ("base", "optional") and "sub_limit" not in got
+
+
+def test_a_percentage_maternity_cap_with_a_rupee_maximum_is_not_recorded():
+    # OSSSP (9dcb37dbebc9e6d6) p. 21
+    got, _ = _mat("A. MATERNITY EXPENSES: The Company shall pay the Medical Expenses for delivery. "
+                  "Maximum liability per delivery or termination shall be limited to upto 10% of the "
+                  "Sum Insured max 2 lakhs as stated.")
+    assert "sub_limit" not in got
+
+
+def test_a_maternity_limit_per_policy_period():
+    # Star Super Surplus Floater (dee7ad7164961f85) p. 2
+    got, _ = _mat("11. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean "
+                  "section up to Rs.50,000/- per policy period III(H)")
+    assert got["sub_limit"].amount == 50000 and got["sub_limit"].per == "policy_year"
+
+
+def test_maternity_listed_under_an_optional_benefits_heading_is_optional():
+    # Care Classic CIS (e694b13914542855) pp. 4-5
+    got, _ = _mat("Base Benefits 1. In-patient Care. Optional Benefits 1. Waiver of Sub-limits. "
+                  "13. Air Ambulance Cover: covered Up to Rs. 5 Lacs per Policy Year. 14. Maternity & "
+                  "New Born Cover: Medical Expenses for Hospitalization of Insured Person for the "
+                  "delivery of a child, covered up to specified amount.")
+    assert got["cover"] == "optional"
