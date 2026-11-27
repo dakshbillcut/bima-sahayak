@@ -364,6 +364,30 @@ def _lock(text: str, facts: Facts) -> dict:
     return {"passed": not violations, "violations": violations}
 
 
-def lock(text: str, facts: Facts) -> dict:
-    return _lock(text, facts)
+#: A model reply must be in the language asked for. Product names are Latin
+#: in a Hindi reply, so Hindi needs only this share of Devanagari letters.
+MIN_DEVANAGARI_HI, MAX_DEVANAGARI_EN = 0.4, 0.2
+
+
+def devanagari_share(text: str) -> float:
+    """Devanagari code points (vowel signs included: they are not ``isalpha``)
+    over Devanagari plus Latin letters."""
+    dev = sum("ऀ" <= c <= "ॿ" and c not in "।॥" for c in text)
+    latin = sum(c.isascii() and c.isalpha() for c in text)
+    return dev / (dev + latin) if dev + latin else 0.0
+
+
+def lock(text: str, facts: Facts, lang: str | None = None) -> dict:
+    """The fact lock, plus, for a model reply (``lang`` given), the language
+    asked for. Template replies are in their language by construction."""
+    out = _lock(text, facts)
+    if lang is not None:
+        share = devanagari_share(text)
+        if (lang == "hi" and share < MIN_DEVANAGARI_HI) or (
+                lang == "en" and share > MAX_DEVANAGARI_EN):
+            out["violations"].append({
+                "kind": "language", "raw": text[:40], "normalised": f"{share:.2f}",
+                "reason": f"the reply must be in {'Hindi' if lang == 'hi' else 'English'}"})
+            out["passed"] = False
+    return out
 

@@ -209,19 +209,20 @@ def run(*, message: str, lang: str, profile: NeedsProfile, ex: slots.Extracted, 
     try:
         text, msg = _loop(client, messages, state)
         attempts = 1
-        check = conv.lock(text, state.facts)
+        check = conv.lock(text, state.facts, lang)
         if not check["passed"]:
             messages.append({"role": "assistant", "content": msg["content"]})
             messages.append({"role": "user", "content": (
                 "The fact checker rejected that reply: "
                 + "; ".join(f"{v['raw']} ({v['reason']})" for v in check["violations"])
                 + ". Rewrite it using only figures that appear in this turn's tool results "
-                  "or the user's words, without recommending or judging a policy. Reply "
-                  "with the rewritten text only.")})
+                  "or the user's words, without recommending or judging a policy, in "
+                  + ("Hindi (Devanagari)" if lang == "hi" else "English")
+                  + ". Reply with the rewritten text only.")})
             msg = client.send(SYSTEM, TOOLS, messages)
             attempts = 2
             text = text_of(msg) if msg.get("stop_reason") != "tool_use" else ""
-            check = conv.lock(text, state.facts) if text else {
+            check = conv.lock(text, state.facts, lang) if text else {
                 "passed": False, "violations": [{"kind": "format", "raw": "",
                                                  "reason": "no text on regeneration"}]}
             if not check["passed"]:

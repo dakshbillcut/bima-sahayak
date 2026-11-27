@@ -81,6 +81,7 @@ def run_dialogue(name, turns, model, spent) -> tuple[list[dict], float]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["claude-haiku-5-5"])
+    ap.add_argument("--out", default=str(OUT.relative_to(ROOT)))
     args = ap.parse_args()
     spent, out = 0.0, {}
     for model in args.models:
@@ -101,7 +102,7 @@ def main() -> None:
     body = {"summary": summary, "dialogues": out, "synthetic": True,
             "note": "Synthetic development dialogues; not the step-5 evaluation.",
             "_provenance": stamp(script=__file__, seed=None, inputs=[])}
-    OUT.write_bytes((json.dumps(body, indent=1, ensure_ascii=False, default=str) + "\n")
+    (ROOT / args.out).write_bytes((json.dumps(body, indent=1, ensure_ascii=False, default=str) + "\n")
                     .encode("utf-8"))
     print(json.dumps(summary, indent=1))
 

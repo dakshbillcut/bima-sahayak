@@ -227,3 +227,17 @@ def test_a_cached_reply_is_served_offline(tmp_path):
 def test_cache_key_is_stable_and_order_free():
     assert cache_key({"a": 1, "b": [1, 2]}) == cache_key({"b": [1, 2], "a": 1})
     assert cache_key({"a": 1}) != cache_key({"a": 2})
+
+
+def test_a_model_reply_in_the_wrong_language_is_regenerated(tmp_path):
+    script = Script(_text("Here is the comparison for your father."),
+                    _text("ठीक है, आपके पापा के लिए बीमा राशि बताइए।"))
+    r = conv.turn({"message": "मेरे पापा की उम्र 64 साल है", "use_model": True},
+                  today=TODAY, client=_client(tmp_path, script))
+    assert r["reply"]["source"] == "model" and r["reply"]["attempts"] == 2
+    assert "Hindi" in script.bodies[1]["messages"][-1]["content"]
+
+
+def test_language_share():
+    assert conv.devanagari_share("पहली पॉलिसी Care Heart है, आपकी जेब से कुछ नहीं") > 0.4
+    assert conv.devanagari_share("Hello") == 0.0
