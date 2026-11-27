@@ -111,6 +111,10 @@ def main() -> None:
     v2f = ROOT / "results" / "a3_v2.json"
     if v2f.exists():
         v2 = json.loads(v2f.read_text(encoding="utf-8"))["arms"]
+    v2c = ROOT / "results" / "a3_v2_claude_models.json"   # the 5.5-generation arms on v2 (351 ex.)
+    if v2c.exists():
+        for r in json.loads(v2c.read_text(encoding="utf-8"))["arms"]:
+            v2.setdefault(r["arm"], {"macro_f1": round(r["macro_f1"], 4)})
     out = {"test": {"examples": len(test), "awards": len(clusters), "books": sorted(set(book))},
            "arms": {}, "comparisons": []}
     for a, rs in arms.items():
