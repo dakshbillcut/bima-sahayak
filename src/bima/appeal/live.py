@@ -35,7 +35,8 @@ from ..llm import anthropic_direct as ad
 from ..llm.budget import BudgetError, Ledger
 from ..models.llm import LlmResponse
 
-#: Chosen by the pre-registered check (reports/A5_live_prereg.md).
+#: Chosen by the pre-registered check (reports/A5_live_prereg.md): Haiku 5.5 passed
+#: P1-P6 on 46 letters, $0.0016 a letter (reports/A5_live_letters.md).
 DEFAULT_MODEL = "claude-haiku-5-5"
 TASK = "A4A5_claims"
 TRACK = "A"

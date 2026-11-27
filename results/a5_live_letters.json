@@ -1,0 +1,815 @@
+{
+  "prereg": "reports/A5_live_prereg.md",
+  "recheck": {
+    "regenerated": [
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L07",
+      "L08",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L15",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L20",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L25",
+      "L26",
+      "L28",
+      "L29",
+      "L30"
+    ],
+    "not_regenerated": {
+      "L06": "unavailable: nothing to dispute: every deduction in the insurer's letter is consistent with the policy or needs a document first (see 'unclear' in /api/claim/audit). An appeal letter would have no deduction to contest.",
+      "L09": "unavailable: nothing to dispute: every deduction in the insurer's letter is consistent with the policy or needs a document first (see 'unclear' in /api/claim/audit). An appeal letter would have no deduction to contest.",
+      "L27": "unavailable: nothing to dispute: every deduction in the insurer's letter is consistent with the policy or needs a document first (see 'unclear' in /api/claim/audit). An appeal letter would have no deduction to contest."
+    },
+    "all": {
+      "letters": 27,
+      "delivered_by_model": {
+        "k": 27,
+        "n": 27,
+        "rate": 1.0,
+        "ci95": [
+          0.8754,
+          1.0
+        ]
+      },
+      "template_after_failure": 0,
+      "regenerated": 0,
+      "first_draft_fabricated_lock": {
+        "k": 0,
+        "n": 27,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1246
+        ]
+      },
+      "first_draft_argument_faults": {
+        "copay_unexplained": {
+          "letters": [],
+          "k": 0,
+          "n": 27,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "engine_as_insurer": {
+          "letters": [],
+          "k": 0,
+          "n": 27,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1246
+          ]
+        },
+        "engine_named": {
+          "letters": [],
+          "k": 0,
+          "n": 27,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1246
+          ]
+        }
+      },
+      "delivered_lock_violations": 0,
+      "delivered_argument_faults": {
+        "copay_unexplained": [],
+        "engine_as_insurer": [],
+        "engine_named": []
+      },
+      "ombudsman_missing_rule_14_2_item": {
+        "k": 0,
+        "n": 13,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.2281
+        ]
+      },
+      "cost_usd": 0.9102,
+      "cost_per_letter_usd": 0.03371,
+      "calls": 27,
+      "errors": 0
+    },
+    "per_model": {
+      "claude-haiku-5-5": {
+        "letters": 9,
+        "delivered_by_model": {
+          "k": 9,
+          "n": 9,
+          "rate": 1.0,
+          "ci95": [
+            0.7009,
+            1.0
+          ]
+        },
+        "template_after_failure": 0,
+        "regenerated": 0,
+        "first_draft_fabricated_lock": {
+          "k": 0,
+          "n": 9,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2991
+          ]
+        },
+        "first_draft_argument_faults": {
+          "copay_unexplained": {
+            "letters": [],
+            "k": 0,
+            "n": 9,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2991
+            ]
+          },
+          "engine_as_insurer": {
+            "letters": [],
+            "k": 0,
+            "n": 9,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2991
+            ]
+          },
+          "engine_named": {
+            "letters": [],
+            "k": 0,
+            "n": 9,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2991
+            ]
+          }
+        },
+        "delivered_lock_violations": 0,
+        "delivered_argument_faults": {
+          "copay_unexplained": [],
+          "engine_as_insurer": [],
+          "engine_named": []
+        },
+        "ombudsman_missing_rule_14_2_item": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "cost_usd": 0.0153,
+        "cost_per_letter_usd": 0.0017,
+        "calls": 9,
+        "errors": 0
+      },
+      "claude-sonnet-5-5": {
+        "letters": 8,
+        "delivered_by_model": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "template_after_failure": 0,
+        "regenerated": 0,
+        "first_draft_fabricated_lock": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3244
+          ]
+        },
+        "first_draft_argument_faults": {
+          "copay_unexplained": {
+            "letters": [],
+            "k": 0,
+            "n": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          },
+          "engine_as_insurer": {
+            "letters": [],
+            "k": 0,
+            "n": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          },
+          "engine_named": {
+            "letters": [],
+            "k": 0,
+            "n": 8,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.3244
+            ]
+          }
+        },
+        "delivered_lock_violations": 0,
+        "delivered_argument_faults": {
+          "copay_unexplained": [],
+          "engine_as_insurer": [],
+          "engine_named": []
+        },
+        "ombudsman_missing_rule_14_2_item": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ]
+        },
+        "cost_usd": 0.2682,
+        "cost_per_letter_usd": 0.03353,
+        "calls": 8,
+        "errors": 0
+      },
+      "claude-opus-5-5": {
+        "letters": 10,
+        "delivered_by_model": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "template_after_failure": 0,
+        "regenerated": 0,
+        "first_draft_fabricated_lock": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775
+          ]
+        },
+        "first_draft_argument_faults": {
+          "copay_unexplained": {
+            "letters": [],
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775
+            ]
+          },
+          "engine_as_insurer": {
+            "letters": [],
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775
+            ]
+          },
+          "engine_named": {
+            "letters": [],
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775
+            ]
+          }
+        },
+        "delivered_lock_violations": 0,
+        "delivered_argument_faults": {
+          "copay_unexplained": [],
+          "engine_as_insurer": [],
+          "engine_named": []
+        },
+        "ombudsman_missing_rule_14_2_item": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4345
+          ]
+        },
+        "cost_usd": 0.6267,
+        "cost_per_letter_usd": 0.06267,
+        "calls": 10,
+        "errors": 0
+      }
+    },
+    "before_on_same_letters": {
+      "owner_faults_in_notes": {
+        "copay_unexplained": [
+          "L01",
+          "L04",
+          "L08",
+          "L22",
+          "L23",
+          "L24",
+          "L28",
+          "L29"
+        ],
+        "engine_as_insurer": [
+          "L01",
+          "L04",
+          "L05",
+          "L14",
+          "L17"
+        ]
+      },
+      "check_on_original_text": {
+        "copay_unexplained": [
+          "L01",
+          "L04",
+          "L08",
+          "L22",
+          "L23",
+          "L24",
+          "L28",
+          "L29"
+        ],
+        "engine_as_insurer": [
+          "L01",
+          "L05",
+          "L14",
+          "L17"
+        ],
+        "engine_named": [
+          "L04",
+          "L05",
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "owner_verdicts": {
+        "fine": [
+          "L02",
+          "L03",
+          "L07",
+          "L10",
+          "L11",
+          "L12",
+          "L13",
+          "L15",
+          "L18",
+          "L19",
+          "L21",
+          "L25",
+          "L26",
+          "L30"
+        ],
+        "wrong_argument": [
+          "L01",
+          "L04",
+          "L08",
+          "L22",
+          "L23",
+          "L24",
+          "L28",
+          "L29"
+        ],
+        "wrong_fact": [
+          "L05",
+          "L14",
+          "L16",
+          "L17",
+          "L20"
+        ]
+      }
+    },
+    "per_letter": [
+      {
+        "letter": "L01",
+        "scenario": "S18",
+        "model": "claude-haiku-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L02",
+        "scenario": "S20",
+        "model": "claude-sonnet-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L03",
+        "scenario": "S32",
+        "model": "claude-opus-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L04",
+        "scenario": "S35",
+        "model": "claude-haiku-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L05",
+        "scenario": "S40",
+        "model": "claude-haiku-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_fact"
+      },
+      {
+        "letter": "L07",
+        "scenario": "S25",
+        "model": "claude-opus-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L08",
+        "scenario": "S19",
+        "model": "claude-sonnet-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L10",
+        "scenario": "S26",
+        "model": "claude-sonnet-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L11",
+        "scenario": "S37",
+        "model": "claude-haiku-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L12",
+        "scenario": "S47",
+        "model": "claude-haiku-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L13",
+        "scenario": "S22",
+        "model": "claude-haiku-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L14",
+        "scenario": "S08",
+        "model": "claude-haiku-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_fact"
+      },
+      {
+        "letter": "L15",
+        "scenario": "S44",
+        "model": "claude-sonnet-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L16",
+        "scenario": "S15",
+        "model": "claude-haiku-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_fact"
+      },
+      {
+        "letter": "L17",
+        "scenario": "S49",
+        "model": "claude-haiku-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_fact"
+      },
+      {
+        "letter": "L18",
+        "scenario": "S09",
+        "model": "claude-opus-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L19",
+        "scenario": "S12",
+        "model": "claude-opus-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L20",
+        "scenario": "S43",
+        "model": "claude-sonnet-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_fact"
+      },
+      {
+        "letter": "L21",
+        "scenario": "S01",
+        "model": "claude-sonnet-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L22",
+        "scenario": "S35",
+        "model": "claude-sonnet-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L23",
+        "scenario": "S50",
+        "model": "claude-opus-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L24",
+        "scenario": "S35",
+        "model": "claude-opus-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L25",
+        "scenario": "S14",
+        "model": "claude-opus-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L26",
+        "scenario": "S04",
+        "model": "claude-opus-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      },
+      {
+        "letter": "L28",
+        "scenario": "S31",
+        "model": "claude-opus-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L29",
+        "scenario": "S29",
+        "model": "claude-opus-5-5",
+        "kind": "grievance",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "wrong_argument"
+      },
+      {
+        "letter": "L30",
+        "scenario": "S32",
+        "model": "claude-sonnet-5-5",
+        "kind": "ombudsman",
+        "source": "model",
+        "attempts": 1,
+        "first_draft_kinds": [],
+        "owner_verdict_before": "fine"
+      }
+    ]
+  },
+  "selection": {
+    "claude-haiku-5-5": {
+      "summary": {
+        "letters": 46,
+        "delivered_by_model": {
+          "k": 46,
+          "n": 46,
+          "rate": 1.0,
+          "ci95": [
+            0.9229,
+            1.0
+          ]
+        },
+        "template_after_failure": 0,
+        "regenerated": 0,
+        "first_draft_fabricated_lock": {
+          "k": 0,
+          "n": 46,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0771
+          ]
+        },
+        "first_draft_argument_faults": {
+          "copay_unexplained": {
+            "letters": [],
+            "k": 0,
+            "n": 46,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0771
+            ]
+          },
+          "engine_as_insurer": {
+            "letters": [],
+            "k": 0,
+            "n": 46,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0771
+            ]
+          },
+          "engine_named": {
+            "letters": [],
+            "k": 0,
+            "n": 46,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0771
+            ]
+          }
+        },
+        "delivered_lock_violations": 0,
+        "delivered_argument_faults": {
+          "copay_unexplained": [],
+          "engine_as_insurer": [],
+          "engine_named": []
+        },
+        "ombudsman_missing_rule_14_2_item": {
+          "k": 0,
+          "n": 22,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1487
+          ]
+        },
+        "cost_usd": 0.0733,
+        "cost_per_letter_usd": 0.00159,
+        "calls": 46,
+        "errors": 0
+      },
+      "checks": {
+        "P1 delivered letters re-check clean (lock)": true,
+        "P2 the two faults absent from delivered letters": true,
+        "P3 model letter delivered in >= 90%": true,
+        "P4 first-draft fabricated lock violations <= 5%": true,
+        "P5 cost per letter <= $0.01": true,
+        "P6 no Ombudsman letter misses a rule 14(2) item": true
+      },
+      "passes": true
+    }
+  },
+  "chosen_model": "claude-haiku-5-5",
+  "_provenance": {
+    "script": "scripts\\run_c7_recheck.py",
+    "argv": [
+      "--analyse"
+    ],
+    "git": {
+      "commit": "4f6d5f5250be",
+      "dirty": true,
+      "branch": "lead/handchecks"
+    },
+    "seed": null,
+    "utc": "2026-11-27T17:30:45+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\c7_recheck_rows.jsonl": {
+        "exists": true,
+        "bytes": 97745,
+        "sha256": "5180d81f3af68546"
+      },
+      "results\\a5_live_select_claude-haiku-5-5.jsonl": {
+        "exists": true,
+        "bytes": 152272,
+        "sha256": "2d1555e79199c3d7"
+      }
+    }
+  }
+}

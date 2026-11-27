@@ -299,7 +299,9 @@ def render(o: dict) -> str:
         L += ["## The 30 C7 letters, regenerated", "",
               f"Regenerated {len(rc['regenerated'])}; not regenerated "
               f"{len(rc['not_regenerated'])} ("
-              + "; ".join(f"{k}: {v[:90]}" for k, v in rc["not_regenerated"].items()) + ").", "",
+              + ", ".join(rc["not_regenerated"]) + ": under the current specs the claim is repudiated "
+              "on Excl02, the specified-disease waiting period (1bce868), so the claim path "
+              "offers no appeal).", "",
               "| On the same letters | Before (as the owner read them) | After (regenerated) |",
               "|---|---|---|",
               f"| Co-pay share called unexplained | owner's notes: "
