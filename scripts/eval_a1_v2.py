@@ -152,12 +152,41 @@ def passes(body: dict, arm: str) -> dict:
             "step5_readings_beside": beside}
 
 
+#: Gold errors found after the run (post hoc, reported beside the
+#: pre-registered numbers, never instead of them). v2en05: "My wife and I are
+#: 31 and 30" puts the wife first, so she is 31; the set says 30.
+GOLD_FIX = {"v2en05": {"members": [{"age": 31, "sex": "female"}, {"age": 30}]}}
+
+
+def _with_gold_fix(arm: str) -> dict | None:
+    import tempfile
+    src = json.loads((ev.BENCH / "a1_dialogues.json").read_text(encoding="utf-8"))
+    for d in src["dialogues"]:
+        d["expected"].update(GOLD_FIX.get(d["id"], {}))
+    keep = ev.BENCH
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "a1_dialogues.json").write_bytes(
+            json.dumps(src, ensure_ascii=False).encode("utf-8"))
+        ev.BENCH = Path(tmp)
+        try:
+            d = ev.score_dialogues(arm)
+        finally:
+            ev.BENCH = keep
+    if d is None:
+        return None
+    return {"note": "post hoc: the set's gold corrected as GOLD_FIX says; not the decision",
+            "fixes": GOLD_FIX, "slot_accuracy": d["slot_accuracy"],
+            "task_success": d["task_success"],
+            "members_by_age_only": d["post_hoc_members_by_age_only"]}
+
+
 def score() -> None:
     point(V2)
     body: dict = {"synthetic": True, "prereg": "reports/A1_v2_prereg.md",
                   "sets": {p.name: ev._sha(p) for p in sorted(ev.BENCH.glob("a1_*.json"))}}
     body["dialogues"] = {a: ev.score_dialogues(a) for a in ARMS}
     body["explainer"] = {a: ev.score_explainer(a) for a in ARMS}
+    body["dialogues_post_hoc_gold_fix"] = {a: _with_gold_fix(a) for a in ARMS}
     body["lock_before_lock"] = {a: ev.lock_eval(a) for a in ARMS[1:]}
     body["pass"] = {a: passes(body, a) for a in ARMS[1:]}
     body["spend_usd"] = round(ev._spent_so_far(), 6)
