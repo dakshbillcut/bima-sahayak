@@ -265,3 +265,45 @@ def test_amount_with_a_multiplier_after_the_digits_and_ages_are_not_false_alarms
     assert conv.lock("पापा (64 वर्ष) के लिए ₹10 लाख का कवर दर्ज है।", facts)["passed"]
     assert not conv.lock("₹12 लाख का कवर", facts)["passed"]
     assert not conv.lock("a 65 year waiting period", facts)["passed"]
+
+
+# The clause quotes ask_policy passes to the model are in the lock's
+# allow-list (28 Nov, after A1 step 5: figures in those quotes caused 332
+# false alarms and a regeneration on 17% of explainer turns).
+
+HEARTBEAT = "10c99ba09f666f6d"      # step 5 item fi002: a quote states "4 years"
+
+
+def _restate_a_quoted_period(body):
+    """A faithful model: repeat a period that is only in a clause quote."""
+    from bima.assistant.lock import PERIOD
+    res = json.loads(body["messages"][-1]["content"][0]["content"])
+    for c in res["citations"]:
+        m = next((m for m in PERIOD.finditer(c["quote"])
+                  if m.group(0) not in res["text"]), None)
+        if m:
+            return _text(f"The clause quoted says: {m.group(0)}.")
+    raise AssertionError("no quote with a period of its own")
+
+
+def test_a_figure_from_a_clause_quote_the_model_was_shown_passes(tmp_path):
+    spec = load_spec(HEARTBEAT)
+    script = Script(_tool("ask_policy", {"question": "waiting period for specific diseases"}),
+                    _restate_a_quoted_period)
+    r = conv.turn({"message": "What is the waiting period for specific diseases?",
+                   "_spec": spec, "use_model": True},
+                  today=TODAY, client=_client(tmp_path, script))
+    assert r["reply"]["source"] == "model" and r["reply"]["attempts"] == 1
+    assert r["reply"]["model_violations"] == [], r["reply"]["model_violations"]
+
+
+def test_a_figure_in_no_quote_is_still_caught_after_ask_policy(tmp_path):
+    spec = load_spec(HEARTBEAT)
+    script = Script(_tool("ask_policy", {"question": "waiting period for specific diseases"}),
+                    _text("The waiting period is 41 months."),
+                    _text("The waiting period is 41 months."))
+    r = conv.turn({"message": "What is the waiting period for specific diseases?",
+                   "_spec": spec, "use_model": True},
+                  today=TODAY, client=_client(tmp_path, script))
+    assert r["reply"]["fell_back"]
+    assert {v["kind"] for v in r["reply"]["model_violations"]} == {"period"}
