@@ -7,6 +7,14 @@ holds it; nothing here is reconstructed from memory. Compiled 14 October 2026
 from the repository at `main` (`ae36eb1` and later), by reading files and
 re-running analyses that need no API calls.
 
+**Refreshed 28 November 2026** (lead, B10 records refresh, on `7afcaec`): the
+November facts are in sections 20 to 22 (Track B and the lead's streams) and
+20c (Track A's product evaluations); October statements that November work
+replaced are marked superseded in place, with the reason. The numbers
+themselves live in `reports/HEADLINE_NUMBERS.md` (row ids cited). Two streams
+are not merged and stay placeholders: voice adaptation `[PENDING lead/voice]`
+and the A1 step-5 evaluations `[PENDING lead/a1-evals]`.
+
 Three findings from this compilation change what the paper can claim. They
 are listed first, with full detail in the items below.
 
@@ -15,7 +23,11 @@ are listed first, with full detail in the items below.
    because one Ombudsman book was in the corpus twice under different filename
    casing. On the 141 clean examples, fine-tuned encoders still beat Gemini
    prompting, but **none beats Claude Haiku prompting** with an interval
-   clear of zero. `results/a3_leakage_audit.json`.
+   clear of zero. `results/a3_leakage_audit.json`. *Superseded for the paper's
+   A3 health claim (13 and 27 Nov):* the split was rebuilt twice (v2 by source
+   book, then v3 with five test books and a near-duplicate check); on v3 the
+   best prompted arm (3-shot Opus 5.5, 0.793) beats every fine-tuned encoder
+   after BH (HEADLINE N-A3-8, N-A3-9).
 2. **B4 is reported as detection** (owner's decision, 14 Oct; Q2). The
    deterministic gate flags **38 of 53** wrong Claude drafts (71.7%
    [58.4, 82.0]) and **42 of 48** wrong Gemini drafts (87.5% [75.3, 94.1]),
@@ -185,9 +197,11 @@ on today's `awards.jsonl` gives 2,985/259/392 examples; on `awards.jsonl.bak`
 
 ### 4. Annotation
 
-**No human annotation was done.** `data/gold/` and `data/interim/` are empty;
-no label files exist; no agreement figure exists. Every label is produced by
-a script:
+**No human annotation was done** (14 Oct; *superseded for the hand checks by
+the 18, 26 and 27 Nov entries below: C1, C2, C3, C4 and C7 are done by hand by
+the two authors; the corpus-level labels in this table are still made by
+script*). `data/gold/` and `data/interim/` were empty; no label files existed;
+no agreement figure existed. Every label is produced by a script:
 
 | Labels | Count | Produced by |
 |---|---|---|
@@ -209,11 +223,12 @@ recorded.
 
 **18 Nov update.** The first human-reviewed annotation is R6 (section 21):
 two LLM annotators on 25 policy wordings, the owner reviewing every
-disagreement and 20 agreed cells (pending). Of the eight human checks planned
+disagreement and 20 agreed cells (*pending on 18 Nov; done 27 Nov*, section
+22, HEADLINE N-R6-6b to N-R6-10). Of the eight human checks planned
 (C1 to C8), the owner kept C1, C2, C3, C4 and C7 and dropped C5 (A3 labels),
 C6 (detector re-check) and C8 (B1 relevance); see section 18, items 12 to 14.
 
-**25 Nov, owner's statement for the record:** every answer in the hand checks (C1, C2, C3, C4, C7) is entered by the owner (Daksh) himself, without a model, in one page (https://claude.ai/artifact/B6GQvc1JQTX7LXVxfu8hCJ, `tools/handchecks/`); the owner does all five alone, so C3 and C4 have a single annotator and no between-person agreement.
+~~**25 Nov, owner's statement for the record:** every answer in the hand checks (C1, C2, C3, C4, C7) is entered by the owner (Daksh) himself, without a model, in one page (https://claude.ai/artifact/B6GQvc1JQTX7LXVxfu8hCJ, `tools/handchecks/`); the owner does all five alone, so C3 and C4 have a single annotator and no between-person agreement.~~ **Superseded 26 Nov 2026 by the owner's statement L2** (lead prompt): "Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script." The record is the page "Bima Sahayak Hand Checks" (artifact `4pT9833wD9sJ1ZycruZdGJ`, L3), not the page above. **In the paper:** hand-check labels were made by hand by the two authors (C3 and C4 by both, C1, C2 and C7 by Daksh); R6 annotators A (Claude) and B (Gemini) are model annotators. Results: section 22.
 
 ### 5. Synthetic bills
 
@@ -348,8 +363,19 @@ OpenRouter actually served is not persisted. Cost per call is OpenRouter's
 | **B8.5** exchangeability replication (pre-registered) | HuggingFaceTB/SmolLM3-3B-Base, local bf16 | — | — | — | 60 × 100 shuffles (same sequences) | — | 0 | 12 Nov |
 
 R5's ledger total (`results/spend.jsonl`, task R5) is **$12.96** settled over
-3,105 calls plus $0.33 reserved for calls in flight at the 01:43 interruption;
+3,097 calls (*3,105, written here before, is the reserved count*; HEADLINE
+"Superseded or withdrawn (November)") plus $0.33 reserved for calls in flight at the 01:43 interruption;
 the per-run figures above are the runners' own counters.
+
+**November (not in this table):** Claude 5-generation models (Haiku 5.5,
+Sonnet 5.5, Opus 5.5, Fable 5.2) and Haiku 4.5 in B2 v3, B3, B6, A5 and A1 were
+called through the **Anthropic API directly** (mostly batches), Gemini 2.5
+Flash-Lite still through OpenRouter, and speech through **Sarvam** (`saaras:v4`
+speech-to-text, `bulbul` text-to-speech); every call through the shared ledger
+with its cap. Models, settings and calls per run are in each report
+(`reports/B2_A3_v3_results.md`, `B3_results.md`, `B6_dicey_terms.md`,
+`B7_readers.md`, `A5_appeal.md` §4, `A1_advisor.md`, `A1_voice.md`); the
+prompts in `docs/prompts/`; spend in section 20 ("Spend, reconciled").
 
 Accounting defects: B4 scaled never merged the Claude judge's 100 calls on
 Google's drafts into its counter (same pattern as bug 12); their cost is not
@@ -376,7 +402,9 @@ ModernBERT ~324 s; ContractNLI stage ~229 s (base) / ~848 s (ModernBERT).
 Four unseeded health runs exist and are excluded.
 
 **Weights:** only ContractNLI-stage checkpoints were saved
-(`docs/INVENTORY.md` §3b); no evaluated A3 model survives. The demo model was
+(`docs/INVENTORY.md` §3b); no evaluated A3 model survives (*October; from
+November B2 v3 and B6 save every evaluated model with its sha256*, see the
+model cards and `docs/LIMITATIONS.md` Track B 14). The demo model was
 retrained on 14 Oct (seed 0): full-test macro-F1 0.8192 against the reported
 0.8232, clean-test 0.6818 (`models/build_records/entailment.json`).
 
@@ -398,7 +426,9 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
 
 ### 9. Totals
 
-- **GPU hours: 4.78** (17,206.9 s of recorded training loops on one RTX
+- *Superseded by HEADLINE N-GPU (about 19.1 h measured to 13 Nov, plus the B6
+  retrain's 151 GPU minutes, N-B6-14, and the voice LoRA `[PENDING lead/voice]`):
+  4.78 omitted A3 v2 and R2 and predates November.* **GPU hours: 4.78** (17,206.9 s of recorded training loops on one RTX
   A4000: health 4,530.7 s + life 8,297.0 s + the discarded pre-bug-18 life runs
   4,379.2 s). Excluding discarded runs: 3.56 h. Not included: evaluation,
   model loading, BGE-M3 encoding (~37 s), exchangeability (runtime not
@@ -406,7 +436,9 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
 - **14 Oct GPU, research:** R3 on Qwen2.5-3B about 0.65 h (13:28–14:07 IST;
   a first run of 0.7 h was killed at 01:43 and discarded); R2's 24 runs are
   added when they finish. R7 used the CPU only (476 s).
-- **API spend: $18.00** recorded through 25 September (the last OpenRouter
+- *Superseded for the total by section 20 "Spend, reconciled" (HEADLINE S4):
+  **$298.39** all time at the 27 Nov 18:30 UTC snapshot, which includes this
+  $18.00; the ledger grows while runs continue.* **API spend: $18.00** recorded through 25 September (the last OpenRouter
   ledger reading, $17.79, plus $0.21 for the one run after it). Of this,
   $7.34 is attributable to result files and $13.32 including the A1 console
   log and B4's draft cost; ~$4.68 is smoke tests, discarded runs and probe
@@ -420,7 +452,7 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
 
 ### 10. Exact prompts
 
-**Generated set (28 Nov):** `docs/prompts/*.prompt.txt`, written by `scripts/extract_prompts.py` verbatim from the code (14 prompt sites; the A1 advisor's is pending the merge of `lead/a1-advisor`), each with the source commit, line ranges, body SHA-256 and a check of whether the code at each result file's recorded run commit was the same; `tests/test_prompts_extracted.py` fails if a prompt drifts from the code. Index: `docs/prompts/README.md`. The hand-written October files listed below are kept for their run notes.
+**Generated set (28 Nov):** `docs/prompts/*.prompt.txt`, written by `scripts/extract_prompts.py` verbatim from the code (14 prompt sites; the A1 advisor's orchestrator prompt was added after `lead/a1-advisor` merged, `a1_advisor_orchestrator.prompt.txt`), each with the source commit, line ranges, body SHA-256 and a check of whether the code at each result file's recorded run commit was the same; `tests/test_prompts_extracted.py` fails if a prompt drifts from the code. Index: `docs/prompts/README.md`. The hand-written October files listed below are kept for their run notes.
 
 Every LLM condition's template, verbatim, with source file, line numbers and
 call parameters in a header: **`docs/prompts/`** (15 files). A1:
@@ -447,7 +479,11 @@ raw log-likelihoods, no prompt.
   `cumulative_bonus_pct`, `deductible`, `co_pay`, `room_rent` (4 of its 5
   sub-fields), `sub_limits`, `waiting_periods`, `zone`). **`exclusions` is
   never read**, although the module docstring says stage 1 applies them.
-  Stage 1 checks waiting periods only.
+  Stage 1 checks waiting periods only. *Superseded 11 Nov (A0, HEADLINE
+  N-A0-1):* stage 1 now applies the policy's own exclusions
+  (`src/bima/engine/exclusions.py`); since 27 Nov the road-ambulance rule (List I
+  item 67, L8(b)) is a step of stage 2 (`bima.engine.ambulance`,
+  `reports/A0b_engine_rules.md` §2).
 - **Rules:** waiting periods by kind (initial, PED, specific disease,
   maternity) with the accident carve-out; the 145 IRDAI non-payable items (in
   code, `src/bima/reference/non_payable.py`).
@@ -458,7 +494,10 @@ raw log-likelihoods, no prompt.
   skips 80% "because most claims are pre-existing"; in fact 41 of 200 are
   pre-existing, MR8 checks exactly those and skips the 159 that are not.)
   Six deliberately injected engine defects are each caught by a relation and
-  missed by the gate's bound checks.
+  missed by the gate's bound checks (October, `reports/03` §4.2, HEADLINE G7).
+  Since A0, **10 of the 13 relations have a planted-mutant test** (MR2, MR8,
+  MR11 do not; HEADLINE G6b, `docs/LIMITATIONS.md` P1), so "each relation kills
+  a planted mutant" is not claimed.
 
 ### 12. The gate
 
@@ -515,7 +554,7 @@ cannot be computed**: the study never passes per-head working to the gate.
 
 ### 14. Figure data
 
-**Paper figures and tables (28 Nov):** `docs/paper/figures_data/` (written by `scripts/make_paper_data.py` from the result JSONs; `MANIFEST.json` has each source file's SHA-256 and producing commit; `tests/test_paper_data.py` fails if a CSV goes stale): Figure 1 (B3 ladder), Figure 2 (A3 by test set), Tables 1-5, A3 v2 and Phase 2, B6 human-test and silver-dev, B7 readers, and Table 9's spend (`spend_by_task.csv`, from `scripts/spend_reconciliation.py`). Figure 2's v3 prompted point in `docs/paper/build_paper.py` (0.745, Haiku 5.5) predates the L10 arms; the best prompted arm is now 0.793 (Opus 5.5, `N-A3-8`). The October CSVs:
+**Paper figures and tables (28 Nov):** `docs/paper/figures_data/` (written by `scripts/make_paper_data.py` from the result JSONs; `MANIFEST.json` has each source file's SHA-256 and producing commit; `tests/test_paper_data.py` fails if a CSV goes stale): Figure 1 (B3 ladder), Figure 2 (A3 by test set), Tables 1-5, A3 v2 and Phase 2, B6 human-test and silver-dev, B7 readers, and Table 9's spend (`spend_by_task.csv`, from `scripts/spend_reconciliation.py`). Figure 2's v3 prompted point in `docs/paper/build_paper.py` was 0.745 (Haiku 5.5), which predates the L10 arms; the best prompted arm is now 0.793 (3-shot Opus 5.5, `N-A3-8`), and the B10 paper refresh is to use it. The October CSVs:
 
 CSV files in `results/figures/` (written by `scripts/make_paper_figures.py`;
 see `results/figures/README.md` for columns, sources and n):
@@ -574,6 +613,11 @@ claims).
 | Wording D1 | median 0 defined terms | 12 | bug 20 |
 | Corpus "fold recent awards into B2 adds 195 documents" | 195 | 1 (113 health awards) | composition not checked |
 | Gate "560 claims over seven seeds" | cited, no test behind it | measured 14 Oct: 0 / 560 and 0 / 4,000 | no artefact |
+| **A3 health, fine-tuned v. prompted (November)** | v2 (2 test books): encoders 0.814–0.837 v. zero-shot Claude 0.702, "fine-tuning beats prompting" | **reversed on v3** (5 books, 794 ex.): 3-shot Opus 5.5 0.793 beats every encoder after BH (ModernBERT −0.067 [−0.115, −0.019] to InLegalBERT+CNLI −0.108), HEADLINE N-A3-8, N-A3-9 | v2's ranking reversed by book (A3v2-3); v3 split |
+| A3 health ContractNLI (November) | "helps", +0.059 on the Phase 2 clean set | −0.011 [−0.029, +0.007], p_BH 0.24 on v3 (N-A3-3) | v3 split |
+| Metamorphic relations | "nine relations", then "thirteen, each kills a planted mutant" | 13 relations, 10 with a mutant test (G6b) | A0 added four; corrected `0972a97` |
+| B6 classifier quality | macro-F1 0.821 on silver-dev (N-B6-4) | owner macro 0.359, micro 0.292 on two people's labels (N-B6-8) | silver-dev is two models' agreement |
+| A1 voice | Sarvam 24/30 clips right (N-A1V-1) | 28/30 after the number-word fix (N-A1V-2) | explainer normalises number words |
 
 ### 17. Built features
 
@@ -582,8 +626,10 @@ insurer scorecard (Ombudsman awards plus insurers' own NL-37/NL-39 returns
 and the Ombudsman's H3 statement, every used total re-checked;
 `reports/W1_scorecard.md`) and **W4** porting advisor (window, credits and
 waits from each policy's own clause, a dated checklist, and V1 scores and
-basket side by side, never ranked; `reports/W4_porting.md`). Both await
-route registration by Track A. What
+basket side by side, never ranked; `reports/W4_porting.md`). ~~Both await
+route registration by Track A.~~ Registered: `POST /api/scorecard` and
+`POST /api/porting` (`src/bima/api/router.py`). Track A's November
+features (A0 to A7) are in `FEATURES.md` and section 20c. What
 exists today: the prototype (`prototype/app.py`), which runs the real engine
 and gate on four scenarios. Engine latency **0.15 ms/claim**
 (`docs/STATUS_REPORT.md` §3, A1). Laptop latency: **not yet measured**
@@ -620,6 +666,9 @@ FP 0, FN 6.
    wrong drafts flagged, 0 of 99 right drafts flagged.
 4. **A3 health is compromised by a duplicated document**; the clean subset is
    141 examples from 2 documents. A re-split and retraining would settle it.
+   *Done (v2 by source book, then v3 with five test books and a near-duplicate
+   check; HEADLINE A3v2-0, N-A3-1 to N-A3-10):* the v3 test has 229 awards and
+   detects differences of about 0.08 macro-F1 (`docs/LIMITATIONS.md` Track B 13).
 5. **Labels are regex-derived.** Outcomes, grounds and therefore every A3, B1
    and B2 label come from rules with no human-checked sample and no agreement
    figure. A3's "ENTAILED/CONTRADICTED" equates the award's outcome with the
@@ -639,11 +688,16 @@ FP 0, FN 6.
    the rules (for example, the TPA order of operations, and proportionate
    deduction defaults). Where a real insurer reads a clause differently, both
    the engine and the "exact" metric inherit the engine's reading.
-9. **Reproducibility gaps:** no evaluated A3 weights were saved; the A1
+9. **Reproducibility gaps:** no evaluated A3 weights were saved (*October; v3
+   and B6 weights are saved from November*); the A1
    150-claim per-claim records were lost (bug 15); the A3 health split files
    cannot be regenerated by current code; several run files lack provenance
    (A2 model, A1 n = 12 token limits).
-10. **Personal data** in the corpus blocks release until redaction exists.
+10. ~~**Personal data** in the corpus blocks release until redaction exists.~~
+    *Superseded 28 Nov:* the corpus is published with names, by the owner's
+    decision N3, with Aadhaar- and PAN-shaped strings masked; award text in the
+    app is redacted (section 6, HEADLINE N-B9-2, P-1;
+    `docs/LIMITATIONS.md` Track B 6).
 11. **Model versions behind OpenRouter IDs** are not pinned or recorded.
 12. **A3 label noise is unmeasured.** The owner dropped the human label check
     (C5, 18 Nov); A3 labels stay script-made from award outcomes with no
@@ -711,7 +765,7 @@ FP 0, FN 6.
 | B7 readers | payable exact of 600: OCR+rules 204, OCR+Haiku 350, OCR+Flash-Lite 345, Haiku vision 462, Flash-Lite vision 471; Sonnet vision 161/200 poor; every LLM arm beats OCR+rules on the primary test (BH); OCR word-joining on scans breaks head classification | 600 readings per arm | `reports/B7_readers.md` |
 | B7 re-score (27 Nov, post hoc) | after three OCR word-join fixes written from B7's failures: OCR+rules 444 of 600 (was 204), OCR+Haiku 476, OCR+Flash-Lite 472, Flash-Lite vision 471 (unchanged); heads alone moved 2 of 600, the money was lost to glued IRDAI item names and a glued total | 600 stored readings per arm | `reports/B7_readers.md` addendum |
 | A4 default reader | Flash-Lite on the image since 27 Nov; A4's 60 images payout exact 16/16/14 of 20 (clean/scan/poor), was 5/3/4 with OCR (OCR with the word-join fixes 16/16/11); about $0.00029 a bill | 20 bills per quality | `reports/A4_claim_understander.md` 5.5 |
-| LifeSpec precision | 43/50 = 0.86 [0.74, 0.93] as measured, agent-judged; four defects fixed after | 50 fields | `results/life_field_sample.json` |
+| LifeSpec precision | 43/50 = 0.86 [0.74, 0.93] as measured, agent-judged; four defects fixed after. *Superseded 28 Nov for the current parser* by P 0.918, R 0.713, **F1 0.803** [0.771, 0.834] over every field of the same 49 documents (HEADLINE N-B4-L2, `results/lifespec_f1.json`) | 50 fields | `results/life_field_sample.json` |
 | Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
 | Premium tables | none in 3,392 held PDFs (before the crawls; see 20b for the tables read from crawled prospectuses) | — | `scripts/survey_premium_tables.py` |
 | Spend | **Superseded 28 Nov by the next row** (it was the ledger at 22:46 UTC on 15 Nov and left out the $18.00 spent before the ledger). all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |
@@ -729,6 +783,25 @@ FP 0, FN 6.
 | Field precision, new specs | 39/50 = 0.78 [0.65, 0.87] strict; 45/50 = 0.90 [0.79, 0.96] allowing a left-out cap; agent-checked against full page text, pre-registered seed 20261127 | 50 fields | `results/b4_field_sample.json` |
 | Premium tables | 238 tables, 19,105 printed premiums, 20 products (10 new outside HDFC ERGO), 0 against the grain | — | `results/b5_premiums.json` |
 | CGHS city tiers | not fetched: cghs.mohfw.gov.in (robots.txt 404, no rules) links no rate files from its home page; the 2025 X/Y/Z lists sit behind its rate-list portal's login page. The basket keeps CGHS 2020 NABH × the user's price level | — | `results/b5_cghs_fetch.json`; `data/census/crawl_log_cghs.csv` |
+
+### 20c. Added on 28 November 2026 (B10): Track A's product evaluations
+
+Synthetic users, bills, letters, households and illustrations throughout; "checked by code" means a second
+calculator or Excel written apart from the product, not a person. Rows are in `reports/HEADLINE_NUMBERS.md`,
+section "Track A product evaluations, November" (and A6's own section).
+
+| Item | What | n / interval | HEADLINE / file |
+|---|---|---|---|
+| A0 engine | reads each policy's exclusions (no number moved then; applied to the V1 coverage score on 16 Nov, V1-7b); metamorphic relations 9 → 13, 10 with a mutant test; ICU path under 7 tests; mixed ward + ICU stay priced as all ICU (limitation) | — | N-A0-1, G6b; `reports/A0_engine_fixes.md` |
+| A0b engine rules (27 Nov) | road ambulance as List I item 67 unless the policy states a benefit (L8(b)); 660 frozen keys would change in 83 cases, flagged not re-keyed; non-payable citation the 2020 list (2024 has none, L8(d)); Annexure 30 still in force (L8(e)); L9 not settled, range kept | 660 cases | E4; `reports/A0b_engine_rules.md` |
+| A2 My policy | 30 / 30 synthetic users exact, 157 / 157 schedule fields, 30 / 30 estimates reconciled (second calculator); hand check C2 30 / 30 within Rs 1; re-run after Excl02 unchanged (repudiated rooms 6 → 15) | 30 users | N-A2-1, N-C2-1, E6 |
+| A4 My claim | first untuned run pays exact 26 / 140; after dev-set fixes and the Excl02 re-run 140 / 140, wrongful found 116 / 117, F1 0.996 [0.986, 1.000]; image path: OCR + rules 5 / 3 / 4 of 20 (11 Nov), Flash-Lite on the image 16 / 16 / 14 (default since 27 Nov) | 140; 20 per quality | N-A4-0, E5, E5-F1, N-A4-OCR, N-A4-IMG |
+| A5 Appeal | 450 model letters: 0 / 450 delivered with a violation, 12,163 / 12,163 figures traced; first-draft real errors Haiku 1 / 150, Sonnet 0, Opus 0 (owner's reading); C7 read 16 / 30 fine, 8 wrong argument, 6 wrong fact, both recurring faults fixed (0 in 27 regenerated letters, deterministic check); live model Haiku 5.5 at $0.0016 a letter; fact-lock F1 0.997; claim number F1 1.000 (synthetic) | 450; 30; 46 | N-A5-1, N-C7-1..4, N-A5L-1, N-A5-FL, N-A5-CN |
+| A1 voice | 30 real clips (15 en, 15 hi): Sarvam 24 / 30 → **28 / 30** [0.79, 0.98] after the number-word fix; Whisper large-v3 20 → 24 / 30; voice adaptation `[PENDING lead/voice]` | 30 clips | N-A1V-1, N-A1V-2, N-A1V-3 |
+| A1 advisor | eligibility on the merged facts: 94 / 100 synthetic profiles have one policy meeting every condition; premiums for 0 of 110 candidates; pilot 18 / 18 replies passed the lock; step-5 evaluations `[PENDING lead/a1-evals]` | 100 profiles; 18 replies | N-A1-1, N-A1-2, N-A1-E |
+| A3 Terms to watch | market flags on 18 of 123 in-patient policies (27 flags; population not restated on the 110); dicey-wording flags: 0 shown as flags, every kind "possible" and provisional (no human-CV threshold supported) | 123 | N-A3T-1, N-A3T-2, N-B6-12 |
+| A6 My policies | 100 / 100 synthetic households and 411 / 411 basket claims exact against an independent calculator; upload reader F1 1.00 on its own layouts, 0.36 (health) and 0.46 (life) on wordings it was not written for | 100 | N-A6-1, N-A6-2 |
+| A7 ULIP true cost | IRR v. Excel 14 / 14 within 1e-7; parser round trip 126 / 126 synthetic illustrations; no real benefit illustration obtained | 14; 126 | N-A7-1..3; `reports/A7_ulip.md` |
 
 ### 21. Added on 18 November 2026 (Track B): R6 silver PolicySpecs and the spec product-line check
 
@@ -748,7 +821,7 @@ round-robin over insurers (`tools/r6/selection.json`). 15 fields
 | Agreement before review, hosp21 | cell agreement **U 0.648 [0.568, 0.714]**, **N 0.708 [0.638, 0.768]**; value agreement (cells where either gave a value) U 0.573 [0.480, 0.652], N 0.646 [0.563, 0.718]. Outcomes (N): 168 agree on a value, 55 both "not stated", 61 one-sided, 17 disagree, 14 unanchored | 315 cells, 21 policies; policy-cluster bootstrap | same → `agreement.hosp21` |
 | Agreement, other sets | all25 U 0.624 [0.555, 0.683], N 0.685 [0.624, 0.741]; hosp19 U 0.646 [0.561, 0.719], N 0.712 [0.635, 0.779] | 375 / 285 cells | same |
 | Lowest-agreement fields (hosp21, N) | cataract sub-limit 5/21, co-pay % 11/21, exempt heads 12/21, room limit 14/21, maternity 14/21 | 21 each, Wilson in file | same → `per_field` |
-| Parser v. pre-review silver, hosp21 | **U: P 0.788 [0.726, 0.845] (n 99), R 0.524 [0.430, 0.614] (n 149); N: P 0.822 [0.769, 0.874] (n 118), R 0.577 [0.491, 0.665] (n 168)**. Provisional: cells the annotators disagree on are left out until the owner's review | policy-cluster bootstrap | same → `parser.hosp21` |
+| Parser v. pre-review silver, hosp21 | **U: P 0.788 [0.726, 0.845] (n 99), R 0.524 [0.430, 0.614] (n 149); N: P 0.822 [0.769, 0.874] (n 118), R 0.577 [0.491, 0.665] (n 168)**. Provisional: cells the annotators disagree on are left out until the owner's review. *Superseded by section 22 (scored against the silver after the review, HEADLINE N-R6-8b, N-R6-10)* | policy-cluster bootstrap | same → `parser.hosp21` |
 | Parser v. each family alone, hosp21, N | v. annotator A (Claude): P 0.744 [0.673, 0.810], R 0.552 [0.478, 0.625]; v. annotator B (Gemini): P 0.782 [0.722, 0.841], R 0.562 [0.486, 0.638] | — | same |
 | Parser weak spots (hosp21, N) | room limit P 1/9 (5 of the misses are a room category the parser filled where neither annotator found a room limit stated); ICU R 0/7; exempt heads R 0/5; proportionate deduction R 5/16 | Wilson in file | same |
 | C1 review page | 161 items: 141 undecided cells (one-sided, disagree or unanchored in either view; 30 of them on the four non-hospitalisation policies, optional) + 20 agreed cells at seed 20261118; about one minute each | — | `tools/r6/review.html`; importer `scripts/import_r6_review.py` |
@@ -884,6 +957,7 @@ debug claims are the first claims of every test set.
 |---|---|---|---|
 | C1 (R6 review), record page | 161 items reviewed (131 required); audit of 20 agreed cells: **2 not confirmed (0.10 [0.028, 0.301])**; silver after review 265 values, 110 "not stated", 0 undecided; every cell's value in `results/r6_silver_reviewed.csv` | 375 cells | `results/r6_review.json`, `reports/R6_review.md`, `tools/r6/r6_review_Daksh.csv` |
 | C1 parser score, record page | v. silver after review, hosp21: **P 0.741 [0.656, 0.818], R 0.514 [0.441, 0.585]**; all25 P 0.728 / R 0.506; hosp19 P 0.764 / R 0.539; per field in `reports/R6_review.md`; annotator A (Claude) P 0.937 / R 0.845, B (Gemini) P 0.900 / R 0.771 | policy-cluster bootstrap | same |
+| C1 F1 (28 Nov, from counts) | v. silver after review, hosp21, micro over 15 fields: **parser 0.607** [0.542, 0.670] (TP 126, FP 44, FN 119), **A (Claude, a model) 0.888**, **B (Gemini, a model) 0.831**; macro 0.563 / 0.874 / 0.825; weakest parser fields exempt heads 0.000, ICU 0.133, room limit 0.240 | policy bootstrap, 1,000 | HEADLINE N-R6-10; `results/r6_review.json` → `sets.*.*.f1` |
 | C3, record page | **Daksh 40 / 40 and Amey 40 / 40 agree with the engine within Rs 1** (each Wilson [0.912, 1.0]); the two agree with each other on 40 / 40; no disagreement to settle; 5 claims carry a judgement note for the two to confirm together. Four claims (00093, 00199, 00214, 00626) are flagged as an **ambulance-rule ambiguity** (owner, 27 Nov: flagged, not re-keyed): under L8b (`lead/engine`) their engine payable would change; both people kept the ambulance line as payable, as the frozen key does. **Without them: each 36 / 36** (Wilson [0.904, 1.0]) | 40 claims x 2 | `results/b3_handcalc.json`, `reports/B3_handcalc.md`, `tools/handcalc/results_{daksh,amey}.csv` |
 | C2 | A2 "My policy" v. the hand check: **30 / 30 within Rs 1** (Wilson [0.886, 1.0]); 30 / 30 with the independent calculator; four differences of 4-5 paise | 10 users x 3 rooms | `results/a2_handcheck.json`, `reports/A2_handcheck.md` |
 | C7 Part 1 | 30 delivered model letters: **16 fine, 8 wrong argument, 6 wrong fact**; faults: co-pay share called "unexplained" 8, engine figure given to the insurer 6 | 30 | `results/c7_letter_review.json`, `reports/A5_letter_review.md` |
