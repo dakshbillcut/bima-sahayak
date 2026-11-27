@@ -207,3 +207,23 @@ def test_r6_review_audit_rate_and_owner_answers_override(tmp_path):
     assert res["coverage"]["answered"] == len(items)
     # every reviewed disagreement is now "not stated"; nothing is left undecided
     assert res["silver_after_review"].get("undecided", 0) == 0
+
+
+def test_r6_review_writes_per_field_silver_and_report(tmp_path):
+    """C1: the reviewed silver value of every cell, a per-field summary and a
+    report next to the JSON (fakes go to the scratch folder, never reports/)."""
+    comp = json.loads((ROOT / "results" / "r6_compare.json").read_text(encoding="utf-8"))
+    items = [c for c in comp["cells"] if c.get("review")]
+    rows = [[c["id"], c["policy"], c["field"], "both" if c["review"] == "audit" else "not_stated",
+             c["a"]["raw"] if c["review"] == "audit" else "", FAKE_MARK] for c in items]
+    f = _write(tmp_path / "r6_review_fake.csv", ["item_id", "policy", "field", "answer", "value", "note"], rows)
+    r = _run("import_r6_review.py", f, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "r6_review.json").read_text(encoding="utf-8"))
+    pf = res["per_field_silver"]
+    assert sum(sum(v.values()) for v in pf["all25"].values()) == len(comp["cells"])
+    with (tmp_path / "out" / "r6_silver_reviewed.csv").open(encoding="utf-8", newline="") as fh:
+        silver = list(csv.DictReader(fh))
+    assert len(silver) == len(comp["cells"])
+    assert {"policy", "field", "silver", "value", "source"} <= set(silver[0])
+    assert (tmp_path / "out" / "R6_review.md").exists()

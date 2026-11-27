@@ -9,89 +9,87 @@
     "required_hosp21": 131,
     "required_answered": 131,
     "answers": {
-      "both": 72,
-      "b": 19,
-      "not_stated": 34,
-      "other": 7,
-      "a": 27,
-      "cant_tell": 2
+      "not_stated": 25,
+      "other": 12,
+      "both": 70,
+      "b": 30,
+      "a": 24
     }
   },
   "audit": {
     "n": 20,
     "judged": 20,
-    "not_confirmed": 1,
-    "error_rate": 0.05,
+    "not_confirmed": 2,
+    "error_rate": 0.1,
     "ci": [
-      0.0089,
-      0.2361
+      0.0279,
+      0.301
     ],
     "ids": [
+      "p01:co_pay_condition",
       "p17:proportionate_deduction"
     ]
   },
   "silver_after_review": {
-    "ns": 119,
-    "value": 254,
-    "undecided": 2
+    "ns": 110,
+    "value": 265
   },
   "sets": {
     "all25": {
       "silver": {
-        "ns": 119,
-        "value": 254,
-        "undecided": 2
+        "ns": 110,
+        "value": 265
       },
       "parser": {
         "precision": {
-          "point": 0.7377,
+          "point": 0.7283,
           "ci": [
-            0.6522,
-            0.8125
+            0.6464,
+            0.8
           ],
-          "n": 183,
+          "n": 184,
           "clusters": 24,
           "fragile": false
         },
         "recall": {
-          "point": 0.5315,
+          "point": 0.5057,
           "ci": [
-            0.4569,
-            0.6024
+            0.4351,
+            0.572
           ],
-          "n": 254,
+          "n": 265,
           "clusters": 25,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 17,
+            "tp": 15,
             "pred": 24,
             "ref_values": 20,
-            "precision": 0.7083,
+            "precision": 0.625,
             "precision_ci": [
-              0.5083,
-              0.8509
+              0.4271,
+              0.7884
             ],
-            "recall": 0.85,
+            "recall": 0.75,
             "recall_ci": [
-              0.6396,
-              0.9476
+              0.5313,
+              0.8881
             ]
           },
           "co_pay_condition": {
-            "tp": 18,
+            "tp": 17,
             "pred": 23,
             "ref_values": 25,
-            "precision": 0.7826,
+            "precision": 0.7391,
             "precision_ci": [
-              0.581,
-              0.9034
+              0.5353,
+              0.8745
             ],
-            "recall": 0.72,
+            "recall": 0.68,
             "recall_ci": [
-              0.5242,
-              0.8572
+              0.4841,
+              0.8279
             ]
           },
           "room_rent_limit": {
@@ -142,13 +140,13 @@
           "proportionate_exempt_heads": {
             "tp": 0,
             "pred": 0,
-            "ref_values": 12,
+            "ref_values": 14,
             "precision": null,
             "precision_ci": null,
             "recall": 0.0,
             "recall_ci": [
               0.0,
-              0.2425
+              0.2153
             ]
           },
           "initial_waiting_days": {
@@ -199,16 +197,16 @@
           "maternity_waiting_months": {
             "tp": 11,
             "pred": 14,
-            "ref_values": 21,
+            "ref_values": 24,
             "precision": 0.7857,
             "precision_ci": [
               0.5241,
               0.9243
             ],
-            "recall": 0.5238,
+            "recall": 0.4583,
             "recall_ci": [
-              0.3237,
-              0.7166
+              0.2789,
+              0.6493
             ]
           },
           "pre_hospitalisation_days": {
@@ -244,100 +242,100 @@
           "day_care_covered": {
             "tp": 12,
             "pred": 15,
-            "ref_values": 22,
+            "ref_values": 24,
             "precision": 0.8,
             "precision_ci": [
               0.5481,
               0.9295
             ],
-            "recall": 0.5455,
+            "recall": 0.5,
             "recall_ci": [
-              0.3466,
-              0.7308
+              0.3143,
+              0.6857
             ]
           },
           "ayush_covered": {
             "tp": 14,
             "pred": 16,
-            "ref_values": 22,
+            "ref_values": 24,
             "precision": 0.875,
             "precision_ci": [
               0.6398,
               0.965
             ],
-            "recall": 0.6364,
+            "recall": 0.5833,
             "recall_ci": [
-              0.4295,
-              0.8027
+              0.3883,
+              0.7553
             ]
           },
           "cataract_sub_limit": {
-            "tp": 11,
-            "pred": 23,
-            "ref_values": 14,
-            "precision": 0.4783,
+            "tp": 13,
+            "pred": 24,
+            "ref_values": 16,
+            "precision": 0.5417,
             "precision_ci": [
-              0.2924,
-              0.6704
+              0.3507,
+              0.7211
             ],
-            "recall": 0.7857,
+            "recall": 0.8125,
             "recall_ci": [
-              0.5241,
-              0.9243
+              0.5699,
+              0.9341
             ]
           }
         }
       },
       "annotator_a": {
         "precision": {
-          "point": 0.952,
+          "point": 0.9391,
           "ci": [
-            0.9213,
-            0.9793
+            0.9102,
+            0.9665
           ],
-          "n": 229,
+          "n": 230,
           "clusters": 25,
           "fragile": false
         },
         "recall": {
-          "point": 0.8583,
+          "point": 0.8151,
           "ci": [
-            0.8229,
-            0.8927
+            0.7669,
+            0.8587
           ],
-          "n": 254,
+          "n": 265,
           "clusters": 25,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 17,
+            "tp": 15,
             "pred": 22,
             "ref_values": 20,
-            "precision": 0.7727,
+            "precision": 0.6818,
             "precision_ci": [
-              0.5656,
-              0.8988
+              0.4732,
+              0.8364
             ],
-            "recall": 0.85,
+            "recall": 0.75,
             "recall_ci": [
-              0.6396,
-              0.9476
+              0.5313,
+              0.8881
             ]
           },
           "co_pay_condition": {
-            "tp": 23,
+            "tp": 21,
             "pred": 25,
             "ref_values": 25,
-            "precision": 0.92,
+            "precision": 0.84,
             "precision_ci": [
-              0.7503,
-              0.9778
+              0.6535,
+              0.936
             ],
-            "recall": 0.92,
+            "recall": 0.84,
             "recall_ci": [
-              0.7503,
-              0.9778
+              0.6535,
+              0.936
             ]
           },
           "room_rent_limit": {
@@ -386,18 +384,18 @@
             ]
           },
           "proportionate_exempt_heads": {
-            "tp": 10,
-            "pred": 12,
-            "ref_values": 12,
-            "precision": 0.8333,
+            "tp": 12,
+            "pred": 13,
+            "ref_values": 14,
+            "precision": 0.9231,
             "precision_ci": [
-              0.552,
-              0.953
+              0.6669,
+              0.9863
             ],
-            "recall": 0.8333,
+            "recall": 0.8571,
             "recall_ci": [
-              0.552,
-              0.953
+              0.6006,
+              0.9599
             ]
           },
           "initial_waiting_days": {
@@ -448,16 +446,16 @@
           "maternity_waiting_months": {
             "tp": 18,
             "pred": 18,
-            "ref_values": 21,
+            "ref_values": 24,
             "precision": 1.0,
             "precision_ci": [
               0.8241,
               1.0
             ],
-            "recall": 0.8571,
+            "recall": 0.75,
             "recall_ci": [
-              0.6536,
-              0.9502
+              0.551,
+              0.88
             ]
           },
           "pre_hospitalisation_days": {
@@ -493,85 +491,85 @@
           "day_care_covered": {
             "tp": 20,
             "pred": 20,
-            "ref_values": 22,
+            "ref_values": 24,
             "precision": 1.0,
             "precision_ci": [
               0.8389,
               1.0
             ],
-            "recall": 0.9091,
+            "recall": 0.8333,
             "recall_ci": [
-              0.7219,
-              0.9747
+              0.6415,
+              0.9332
             ]
           },
           "ayush_covered": {
             "tp": 20,
             "pred": 20,
-            "ref_values": 22,
+            "ref_values": 24,
             "precision": 1.0,
             "precision_ci": [
               0.8389,
               1.0
             ],
-            "recall": 0.9091,
+            "recall": 0.8333,
             "recall_ci": [
-              0.7219,
-              0.9747
+              0.6415,
+              0.9332
             ]
           },
           "cataract_sub_limit": {
             "tp": 5,
             "pred": 5,
-            "ref_values": 14,
+            "ref_values": 16,
             "precision": 1.0,
             "precision_ci": [
               0.5655,
               1.0
             ],
-            "recall": 0.3571,
+            "recall": 0.3125,
             "recall_ci": [
-              0.1634,
-              0.6124
+              0.1416,
+              0.556
             ]
           }
         }
       },
       "annotator_b": {
         "precision": {
-          "point": 0.8489,
+          "point": 0.8673,
           "ci": [
-            0.7742,
-            0.9057
+            0.797,
+            0.9208
           ],
-          "n": 225,
+          "n": 226,
           "clusters": 25,
           "fragile": false
         },
         "recall": {
-          "point": 0.752,
+          "point": 0.7396,
           "ci": [
-            0.6553,
-            0.8326
+            0.6402,
+            0.8249
           ],
-          "n": 254,
+          "n": 265,
           "clusters": 25,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 13,
+            "tp": 15,
             "pred": 17,
             "ref_values": 20,
-            "precision": 0.7647,
+            "precision": 0.8824,
             "precision_ci": [
-              0.5274,
-              0.9044
+              0.6566,
+              0.9671
             ],
-            "recall": 0.65,
+            "recall": 0.75,
             "recall_ci": [
-              0.4329,
-              0.8188
+              0.5313,
+              0.8881
             ]
           },
           "co_pay_condition": {
@@ -637,16 +635,16 @@
           "proportionate_exempt_heads": {
             "tp": 5,
             "pred": 10,
-            "ref_values": 12,
+            "ref_values": 14,
             "precision": 0.5,
             "precision_ci": [
               0.2366,
               0.7634
             ],
-            "recall": 0.4167,
+            "recall": 0.3571,
             "recall_ci": [
-              0.1933,
-              0.6805
+              0.1634,
+              0.6124
             ]
           },
           "initial_waiting_days": {
@@ -695,18 +693,18 @@
             ]
           },
           "maternity_waiting_months": {
-            "tp": 16,
+            "tp": 17,
             "pred": 20,
-            "ref_values": 21,
-            "precision": 0.8,
+            "ref_values": 24,
+            "precision": 0.85,
             "precision_ci": [
-              0.584,
-              0.9193
+              0.6396,
+              0.9476
             ],
-            "recall": 0.7619,
+            "recall": 0.7083,
             "recall_ci": [
-              0.5491,
-              0.8937
+              0.5083,
+              0.8509
             ]
           },
           "pre_hospitalisation_days": {
@@ -742,46 +740,46 @@
           "day_care_covered": {
             "tp": 18,
             "pred": 22,
-            "ref_values": 22,
+            "ref_values": 24,
             "precision": 0.8182,
             "precision_ci": [
               0.6148,
               0.9269
             ],
-            "recall": 0.8182,
+            "recall": 0.75,
             "recall_ci": [
-              0.6148,
-              0.9269
+              0.551,
+              0.88
             ]
           },
           "ayush_covered": {
             "tp": 17,
             "pred": 19,
-            "ref_values": 22,
+            "ref_values": 24,
             "precision": 0.8947,
             "precision_ci": [
               0.6861,
               0.9706
             ],
-            "recall": 0.7727,
+            "recall": 0.7083,
             "recall_ci": [
-              0.5656,
-              0.8988
+              0.5083,
+              0.8509
             ]
           },
           "cataract_sub_limit": {
-            "tp": 10,
-            "pred": 18,
-            "ref_values": 14,
-            "precision": 0.5556,
+            "tp": 12,
+            "pred": 19,
+            "ref_values": 16,
+            "precision": 0.6316,
             "precision_ci": [
-              0.3372,
-              0.7544
+              0.4104,
+              0.8085
             ],
-            "recall": 0.7143,
+            "recall": 0.75,
             "recall_ci": [
-              0.4535,
-              0.8828
+              0.505,
+              0.8982
             ]
           }
         }
@@ -789,60 +787,59 @@
     },
     "hosp21": {
       "silver": {
-        "ns": 73,
-        "value": 240,
-        "undecided": 2
+        "ns": 70,
+        "value": 245
       },
       "parser": {
         "precision": {
-          "point": 0.7515,
+          "point": 0.7412,
           "ci": [
-            0.6646,
-            0.8291
+            0.656,
+            0.8182
           ],
-          "n": 169,
+          "n": 170,
           "clusters": 20,
           "fragile": false
         },
         "recall": {
-          "point": 0.5292,
+          "point": 0.5143,
           "ci": [
-            0.4523,
-            0.6026
+            0.4409,
+            0.5846
           ],
-          "n": 240,
+          "n": 245,
           "clusters": 21,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 13,
+            "tp": 11,
             "pred": 20,
             "ref_values": 16,
-            "precision": 0.65,
+            "precision": 0.55,
             "precision_ci": [
-              0.4329,
-              0.8188
+              0.3421,
+              0.7418
             ],
-            "recall": 0.8125,
+            "recall": 0.6875,
             "recall_ci": [
-              0.5699,
-              0.9341
+              0.444,
+              0.8584
             ]
           },
           "co_pay_condition": {
-            "tp": 14,
+            "tp": 13,
             "pred": 19,
             "ref_values": 21,
-            "precision": 0.7368,
+            "precision": 0.6842,
             "precision_ci": [
-              0.5121,
-              0.8819
+              0.4601,
+              0.8464
             ],
-            "recall": 0.6667,
+            "recall": 0.619,
             "recall_ci": [
-              0.4537,
-              0.8281
+              0.4088,
+              0.7925
             ]
           },
           "room_rent_limit": {
@@ -893,13 +890,13 @@
           "proportionate_exempt_heads": {
             "tp": 0,
             "pred": 0,
-            "ref_values": 12,
+            "ref_values": 14,
             "precision": null,
             "precision_ci": null,
             "recall": 0.0,
             "recall_ci": [
               0.0,
-              0.2425
+              0.2153
             ]
           },
           "initial_waiting_days": {
@@ -950,16 +947,16 @@
           "maternity_waiting_months": {
             "tp": 11,
             "pred": 14,
-            "ref_values": 19,
+            "ref_values": 20,
             "precision": 0.7857,
             "precision_ci": [
               0.5241,
               0.9243
             ],
-            "recall": 0.5789,
+            "recall": 0.55,
             "recall_ci": [
-              0.3628,
-              0.7686
+              0.3421,
+              0.7418
             ]
           },
           "pre_hospitalisation_days": {
@@ -1023,72 +1020,72 @@
             ]
           },
           "cataract_sub_limit": {
-            "tp": 11,
-            "pred": 19,
-            "ref_values": 14,
-            "precision": 0.5789,
-            "precision_ci": [
-              0.3628,
-              0.7686
-            ],
-            "recall": 0.7857,
-            "recall_ci": [
-              0.5241,
-              0.9243
-            ]
-          }
-        }
-      },
-      "annotator_a": {
-        "precision": {
-          "point": 0.95,
-          "ci": [
-            0.9183,
-            0.9783
-          ],
-          "n": 220,
-          "clusters": 21,
-          "fragile": false
-        },
-        "recall": {
-          "point": 0.8708,
-          "ci": [
-            0.8408,
-            0.9031
-          ],
-          "n": 240,
-          "clusters": 21,
-          "fragile": false
-        },
-        "per_field": {
-          "co_pay_percent": {
             "tp": 13,
-            "pred": 18,
+            "pred": 20,
             "ref_values": 16,
-            "precision": 0.7222,
+            "precision": 0.65,
             "precision_ci": [
-              0.4913,
-              0.875
+              0.4329,
+              0.8188
             ],
             "recall": 0.8125,
             "recall_ci": [
               0.5699,
               0.9341
             ]
+          }
+        }
+      },
+      "annotator_a": {
+        "precision": {
+          "point": 0.9367,
+          "ci": [
+            0.9062,
+            0.9657
+          ],
+          "n": 221,
+          "clusters": 21,
+          "fragile": false
+        },
+        "recall": {
+          "point": 0.8449,
+          "ci": [
+            0.8101,
+            0.8828
+          ],
+          "n": 245,
+          "clusters": 21,
+          "fragile": false
+        },
+        "per_field": {
+          "co_pay_percent": {
+            "tp": 11,
+            "pred": 18,
+            "ref_values": 16,
+            "precision": 0.6111,
+            "precision_ci": [
+              0.3862,
+              0.7969
+            ],
+            "recall": 0.6875,
+            "recall_ci": [
+              0.444,
+              0.8584
+            ]
           },
           "co_pay_condition": {
-            "tp": 19,
+            "tp": 17,
             "pred": 21,
             "ref_values": 21,
-            "precision": 0.9048,
+            "precision": 0.8095,
             "precision_ci": [
-              0.7109,
-              0.9735
+              0.6,
+              0.9233
             ],
-            "recall": 0.9048,
+            "recall": 0.8095,
             "recall_ci": [
-              0.7109,
-              0.9735
+              0.6,
+              0.9233
             ]
           },
           "room_rent_limit": {
@@ -1137,18 +1134,18 @@
             ]
           },
           "proportionate_exempt_heads": {
-            "tp": 10,
-            "pred": 12,
-            "ref_values": 12,
-            "precision": 0.8333,
+            "tp": 12,
+            "pred": 13,
+            "ref_values": 14,
+            "precision": 0.9231,
             "precision_ci": [
-              0.552,
-              0.953
+              0.6669,
+              0.9863
             ],
-            "recall": 0.8333,
+            "recall": 0.8571,
             "recall_ci": [
-              0.552,
-              0.953
+              0.6006,
+              0.9599
             ]
           },
           "initial_waiting_days": {
@@ -1199,16 +1196,16 @@
           "maternity_waiting_months": {
             "tp": 17,
             "pred": 17,
-            "ref_values": 19,
+            "ref_values": 20,
             "precision": 1.0,
             "precision_ci": [
               0.8157,
               1.0
             ],
-            "recall": 0.8947,
+            "recall": 0.85,
             "recall_ci": [
-              0.6861,
-              0.9706
+              0.6396,
+              0.9476
             ]
           },
           "pre_hospitalisation_days": {
@@ -1274,55 +1271,55 @@
           "cataract_sub_limit": {
             "tp": 5,
             "pred": 5,
-            "ref_values": 14,
+            "ref_values": 16,
             "precision": 1.0,
             "precision_ci": [
               0.5655,
               1.0
             ],
-            "recall": 0.3571,
+            "recall": 0.3125,
             "recall_ci": [
-              0.1634,
-              0.6124
+              0.1416,
+              0.556
             ]
           }
         }
       },
       "annotator_b": {
         "precision": {
-          "point": 0.8852,
+          "point": 0.9,
           "ci": [
-            0.8263,
-            0.9315
+            0.8415,
+            0.9462
           ],
-          "n": 209,
+          "n": 210,
           "clusters": 21,
           "fragile": false
         },
         "recall": {
-          "point": 0.7708,
+          "point": 0.7714,
           "ci": [
-            0.6748,
-            0.8504
+            0.6717,
+            0.8565
           ],
-          "n": 240,
+          "n": 245,
           "clusters": 21,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 11,
+            "tp": 13,
             "pred": 14,
             "ref_values": 16,
-            "precision": 0.7857,
+            "precision": 0.9286,
             "precision_ci": [
-              0.5241,
-              0.9243
+              0.6853,
+              0.9873
             ],
-            "recall": 0.6875,
+            "recall": 0.8125,
             "recall_ci": [
-              0.444,
-              0.8584
+              0.5699,
+              0.9341
             ]
           },
           "co_pay_condition": {
@@ -1388,16 +1385,16 @@
           "proportionate_exempt_heads": {
             "tp": 5,
             "pred": 10,
-            "ref_values": 12,
+            "ref_values": 14,
             "precision": 0.5,
             "precision_ci": [
               0.2366,
               0.7634
             ],
-            "recall": 0.4167,
+            "recall": 0.3571,
             "recall_ci": [
-              0.1933,
-              0.6805
+              0.1634,
+              0.6124
             ]
           },
           "initial_waiting_days": {
@@ -1448,16 +1445,16 @@
           "maternity_waiting_months": {
             "tp": 15,
             "pred": 18,
-            "ref_values": 19,
+            "ref_values": 20,
             "precision": 0.8333,
             "precision_ci": [
               0.6078,
               0.9416
             ],
-            "recall": 0.7895,
+            "recall": 0.75,
             "recall_ci": [
-              0.5667,
-              0.9149
+              0.5313,
+              0.8881
             ]
           },
           "pre_hospitalisation_days": {
@@ -1521,18 +1518,18 @@
             ]
           },
           "cataract_sub_limit": {
-            "tp": 10,
-            "pred": 14,
-            "ref_values": 14,
-            "precision": 0.7143,
+            "tp": 12,
+            "pred": 15,
+            "ref_values": 16,
+            "precision": 0.8,
             "precision_ci": [
-              0.4535,
-              0.8828
+              0.5481,
+              0.9295
             ],
-            "recall": 0.7143,
+            "recall": 0.75,
             "recall_ci": [
-              0.4535,
-              0.8828
+              0.505,
+              0.8982
             ]
           }
         }
@@ -1540,60 +1537,59 @@
     },
     "hosp19": {
       "silver": {
-        "ns": 60,
-        "value": 224,
-        "undecided": 1
+        "ns": 57,
+        "value": 228
       },
       "parser": {
         "precision": {
-          "point": 0.775,
+          "point": 0.764,
           "ci": [
-            0.6974,
-            0.8443
+            0.6886,
+            0.8312
           ],
-          "n": 160,
+          "n": 161,
           "clusters": 19,
           "fragile": false
         },
         "recall": {
-          "point": 0.5536,
+          "point": 0.5395,
           "ci": [
-            0.4847,
-            0.6244
+            0.4775,
+            0.6062
           ],
-          "n": 224,
+          "n": 228,
           "clusters": 19,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 12,
+            "tp": 10,
             "pred": 19,
             "ref_values": 15,
-            "precision": 0.6316,
+            "precision": 0.5263,
             "precision_ci": [
-              0.4104,
-              0.8085
+              0.3171,
+              0.7267
             ],
-            "recall": 0.8,
+            "recall": 0.6667,
             "recall_ci": [
-              0.5481,
-              0.9295
+              0.4171,
+              0.8482
             ]
           },
           "co_pay_condition": {
-            "tp": 14,
+            "tp": 13,
             "pred": 18,
             "ref_values": 19,
-            "precision": 0.7778,
+            "precision": 0.7222,
             "precision_ci": [
-              0.5479,
-              0.91
+              0.4913,
+              0.875
             ],
-            "recall": 0.7368,
+            "recall": 0.6842,
             "recall_ci": [
-              0.5121,
-              0.8819
+              0.4601,
+              0.8464
             ]
           },
           "room_rent_limit": {
@@ -1644,13 +1640,13 @@
           "proportionate_exempt_heads": {
             "tp": 0,
             "pred": 0,
-            "ref_values": 11,
+            "ref_values": 12,
             "precision": null,
             "precision_ci": null,
             "recall": 0.0,
             "recall_ci": [
               0.0,
-              0.2588
+              0.2425
             ]
           },
           "initial_waiting_days": {
@@ -1701,16 +1697,16 @@
           "maternity_waiting_months": {
             "tp": 10,
             "pred": 13,
-            "ref_values": 17,
+            "ref_values": 18,
             "precision": 0.7692,
             "precision_ci": [
               0.4974,
               0.9182
             ],
-            "recall": 0.5882,
+            "recall": 0.5556,
             "recall_ci": [
-              0.3601,
-              0.7839
+              0.3372,
+              0.7544
             ]
           },
           "pre_hospitalisation_days": {
@@ -1774,72 +1770,72 @@
             ]
           },
           "cataract_sub_limit": {
-            "tp": 11,
-            "pred": 18,
-            "ref_values": 13,
-            "precision": 0.6111,
+            "tp": 13,
+            "pred": 19,
+            "ref_values": 15,
+            "precision": 0.6842,
             "precision_ci": [
-              0.3862,
-              0.7969
+              0.4601,
+              0.8464
             ],
-            "recall": 0.8462,
+            "recall": 0.8667,
             "recall_ci": [
-              0.5777,
-              0.9567
+              0.6212,
+              0.9626
             ]
           }
         }
       },
       "annotator_a": {
         "precision": {
-          "point": 0.9512,
+          "point": 0.9366,
           "ci": [
-            0.9176,
-            0.9806
+            0.9031,
+            0.9679
           ],
           "n": 205,
           "clusters": 19,
           "fragile": false
         },
         "recall": {
-          "point": 0.8705,
+          "point": 0.8421,
           "ci": [
-            0.8403,
-            0.9031
+            0.8059,
+            0.8812
           ],
-          "n": 224,
+          "n": 228,
           "clusters": 19,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 12,
+            "tp": 10,
             "pred": 17,
             "ref_values": 15,
-            "precision": 0.7059,
+            "precision": 0.5882,
             "precision_ci": [
-              0.4687,
-              0.8672
+              0.3601,
+              0.7839
             ],
-            "recall": 0.8,
+            "recall": 0.6667,
             "recall_ci": [
-              0.5481,
-              0.9295
+              0.4171,
+              0.8482
             ]
           },
           "co_pay_condition": {
-            "tp": 17,
+            "tp": 15,
             "pred": 19,
             "ref_values": 19,
-            "precision": 0.8947,
+            "precision": 0.7895,
             "precision_ci": [
-              0.6861,
-              0.9706
+              0.5667,
+              0.9149
             ],
-            "recall": 0.8947,
+            "recall": 0.7895,
             "recall_ci": [
-              0.6861,
-              0.9706
+              0.5667,
+              0.9149
             ]
           },
           "room_rent_limit": {
@@ -1888,18 +1884,18 @@
             ]
           },
           "proportionate_exempt_heads": {
-            "tp": 9,
+            "tp": 10,
             "pred": 11,
-            "ref_values": 11,
-            "precision": 0.8182,
+            "ref_values": 12,
+            "precision": 0.9091,
             "precision_ci": [
-              0.523,
-              0.9486
+              0.6226,
+              0.9838
             ],
-            "recall": 0.8182,
+            "recall": 0.8333,
             "recall_ci": [
-              0.523,
-              0.9486
+              0.552,
+              0.953
             ]
           },
           "initial_waiting_days": {
@@ -1950,16 +1946,16 @@
           "maternity_waiting_months": {
             "tp": 16,
             "pred": 16,
-            "ref_values": 17,
+            "ref_values": 18,
             "precision": 1.0,
             "precision_ci": [
               0.8064,
               1.0
             ],
-            "recall": 0.9412,
+            "recall": 0.8889,
             "recall_ci": [
-              0.7302,
-              0.9895
+              0.672,
+              0.969
             ]
           },
           "pre_hospitalisation_days": {
@@ -2025,55 +2021,55 @@
           "cataract_sub_limit": {
             "tp": 5,
             "pred": 5,
-            "ref_values": 13,
+            "ref_values": 15,
             "precision": 1.0,
             "precision_ci": [
               0.5655,
               1.0
             ],
-            "recall": 0.3846,
+            "recall": 0.3333,
             "recall_ci": [
-              0.1771,
-              0.6448
+              0.1518,
+              0.5829
             ]
           }
         }
       },
       "annotator_b": {
         "precision": {
-          "point": 0.9067,
+          "point": 0.9227,
           "ci": [
-            0.8579,
-            0.9453
+            0.8743,
+            0.9598
           ],
-          "n": 193,
+          "n": 194,
           "clusters": 19,
           "fragile": false
         },
         "recall": {
-          "point": 0.7812,
+          "point": 0.7851,
           "ci": [
-            0.6803,
-            0.8673
+            0.6818,
+            0.8756
           ],
-          "n": 224,
+          "n": 228,
           "clusters": 19,
           "fragile": false
         },
         "per_field": {
           "co_pay_percent": {
-            "tp": 11,
+            "tp": 13,
             "pred": 14,
             "ref_values": 15,
-            "precision": 0.7857,
+            "precision": 0.9286,
             "precision_ci": [
-              0.5241,
-              0.9243
+              0.6853,
+              0.9873
             ],
-            "recall": 0.7333,
+            "recall": 0.8667,
             "recall_ci": [
-              0.4805,
-              0.891
+              0.6212,
+              0.9626
             ]
           },
           "co_pay_condition": {
@@ -2139,16 +2135,16 @@
           "proportionate_exempt_heads": {
             "tp": 4,
             "pred": 9,
-            "ref_values": 11,
+            "ref_values": 12,
             "precision": 0.4444,
             "precision_ci": [
               0.1888,
               0.7333
             ],
-            "recall": 0.3636,
+            "recall": 0.3333,
             "recall_ci": [
-              0.1517,
-              0.6462
+              0.1381,
+              0.6094
             ]
           },
           "initial_waiting_days": {
@@ -2199,16 +2195,16 @@
           "maternity_waiting_months": {
             "tp": 14,
             "pred": 16,
-            "ref_values": 17,
+            "ref_values": 18,
             "precision": 0.875,
             "precision_ci": [
               0.6398,
               0.965
             ],
-            "recall": 0.8235,
+            "recall": 0.7778,
             "recall_ci": [
-              0.5897,
-              0.9381
+              0.5479,
+              0.91
             ]
           },
           "pre_hospitalisation_days": {
@@ -2272,21 +2268,206 @@
             ]
           },
           "cataract_sub_limit": {
-            "tp": 9,
-            "pred": 12,
-            "ref_values": 13,
-            "precision": 0.75,
+            "tp": 11,
+            "pred": 13,
+            "ref_values": 15,
+            "precision": 0.8462,
             "precision_ci": [
-              0.4677,
-              0.9111
+              0.5777,
+              0.9567
             ],
-            "recall": 0.6923,
+            "recall": 0.7333,
             "recall_ci": [
-              0.4237,
-              0.8732
+              0.4805,
+              0.891
             ]
           }
         }
+      }
+    }
+  },
+  "per_field_silver": {
+    "all25": {
+      "co_pay_percent": {
+        "ns": 5,
+        "value": 20
+      },
+      "co_pay_condition": {
+        "value": 25
+      },
+      "room_rent_limit": {
+        "ns": 13,
+        "value": 12
+      },
+      "icu_limit": {
+        "ns": 12,
+        "value": 13
+      },
+      "proportionate_deduction": {
+        "value": 19,
+        "ns": 6
+      },
+      "proportionate_exempt_heads": {
+        "ns": 11,
+        "value": 14
+      },
+      "initial_waiting_days": {
+        "value": 19,
+        "ns": 6
+      },
+      "ped_waiting_months": {
+        "ns": 9,
+        "value": 16
+      },
+      "specific_disease_waiting_months": {
+        "value": 17,
+        "ns": 8
+      },
+      "maternity_waiting_months": {
+        "value": 24,
+        "ns": 1
+      },
+      "pre_hospitalisation_days": {
+        "ns": 14,
+        "value": 11
+      },
+      "post_hospitalisation_days": {
+        "ns": 14,
+        "value": 11
+      },
+      "day_care_covered": {
+        "value": 24,
+        "ns": 1
+      },
+      "ayush_covered": {
+        "value": 24,
+        "ns": 1
+      },
+      "cataract_sub_limit": {
+        "value": 16,
+        "ns": 9
+      }
+    },
+    "hosp21": {
+      "co_pay_percent": {
+        "ns": 5,
+        "value": 16
+      },
+      "co_pay_condition": {
+        "value": 21
+      },
+      "room_rent_limit": {
+        "ns": 9,
+        "value": 12
+      },
+      "icu_limit": {
+        "ns": 8,
+        "value": 13
+      },
+      "proportionate_deduction": {
+        "value": 19,
+        "ns": 2
+      },
+      "proportionate_exempt_heads": {
+        "ns": 7,
+        "value": 14
+      },
+      "initial_waiting_days": {
+        "value": 19,
+        "ns": 2
+      },
+      "ped_waiting_months": {
+        "ns": 5,
+        "value": 16
+      },
+      "specific_disease_waiting_months": {
+        "value": 17,
+        "ns": 4
+      },
+      "maternity_waiting_months": {
+        "value": 20,
+        "ns": 1
+      },
+      "pre_hospitalisation_days": {
+        "ns": 10,
+        "value": 11
+      },
+      "post_hospitalisation_days": {
+        "ns": 10,
+        "value": 11
+      },
+      "day_care_covered": {
+        "value": 20,
+        "ns": 1
+      },
+      "ayush_covered": {
+        "value": 20,
+        "ns": 1
+      },
+      "cataract_sub_limit": {
+        "value": 16,
+        "ns": 5
+      }
+    },
+    "hosp19": {
+      "co_pay_percent": {
+        "ns": 4,
+        "value": 15
+      },
+      "co_pay_condition": {
+        "value": 19
+      },
+      "room_rent_limit": {
+        "ns": 8,
+        "value": 11
+      },
+      "icu_limit": {
+        "ns": 7,
+        "value": 12
+      },
+      "proportionate_deduction": {
+        "value": 18,
+        "ns": 1
+      },
+      "proportionate_exempt_heads": {
+        "ns": 7,
+        "value": 12
+      },
+      "initial_waiting_days": {
+        "value": 18,
+        "ns": 1
+      },
+      "ped_waiting_months": {
+        "ns": 4,
+        "value": 15
+      },
+      "specific_disease_waiting_months": {
+        "value": 17,
+        "ns": 2
+      },
+      "maternity_waiting_months": {
+        "value": 18,
+        "ns": 1
+      },
+      "pre_hospitalisation_days": {
+        "ns": 8,
+        "value": 11
+      },
+      "post_hospitalisation_days": {
+        "ns": 8,
+        "value": 11
+      },
+      "day_care_covered": {
+        "value": 18,
+        "ns": 1
+      },
+      "ayush_covered": {
+        "value": 18,
+        "ns": 1
+      },
+      "cataract_sub_limit": {
+        "value": 15,
+        "ns": 4
       }
     }
   },
@@ -2304,7 +2485,7 @@
       "id": "p01:co_pay_condition",
       "final": [
         "value",
-        "age:61",
+        "age:60",
         "owner"
       ],
       "parser": "none"
@@ -2537,8 +2718,8 @@
     {
       "id": "p02:day_care_covered",
       "final": [
-        "ns",
-        null,
+        "value",
+        "false",
         "owner"
       ],
       "parser": null
@@ -2546,8 +2727,8 @@
     {
       "id": "p02:ayush_covered",
       "final": [
-        "ns",
-        null,
+        "value",
+        "false",
         "owner"
       ],
       "parser": null
@@ -2645,8 +2826,8 @@
     {
       "id": "p03:maternity_waiting_months",
       "final": [
-        "ns",
-        null,
+        "value",
+        "not_covered",
         "owner"
       ],
       "parser": null
@@ -2780,8 +2961,8 @@
     {
       "id": "p04:maternity_waiting_months",
       "final": [
-        "ns",
-        null,
+        "value",
+        "not_covered",
         "owner"
       ],
       "parser": null
@@ -2807,8 +2988,8 @@
     {
       "id": "p04:day_care_covered",
       "final": [
-        "ns",
-        null,
+        "value",
+        "false",
         "owner"
       ],
       "parser": null
@@ -2816,8 +2997,8 @@
     {
       "id": "p04:ayush_covered",
       "final": [
-        "ns",
-        null,
+        "value",
+        "false",
         "owner"
       ],
       "parser": null
@@ -3014,9 +3195,9 @@
     {
       "id": "p06:proportionate_exempt_heads",
       "final": [
-        "undecided",
-        null,
-        "owner: can't tell"
+        "value",
+        "none",
+        "owner"
       ],
       "parser": null
     },
@@ -3645,7 +3826,7 @@
       "id": "p11:co_pay_percent",
       "final": [
         "value",
-        "n:0",
+        "n:20",
         "owner"
       ],
       "parser": "n:0"
@@ -3654,7 +3835,7 @@
       "id": "p11:co_pay_condition",
       "final": [
         "value",
-        "none",
+        "text:higher room category than shared room variant 2023 only",
         "owner"
       ],
       "parser": "none"
@@ -3905,9 +4086,9 @@
     {
       "id": "p12:cataract_sub_limit",
       "final": [
-        "undecided",
-        null,
-        "owner: can't tell"
+        "value",
+        "none",
+        "owner"
       ],
       "parser": "none"
     },
@@ -4130,8 +4311,8 @@
     {
       "id": "p14:maternity_waiting_months",
       "final": [
-        "ns",
-        null,
+        "value",
+        "not_covered",
         "owner"
       ],
       "parser": null
@@ -4175,8 +4356,8 @@
     {
       "id": "p14:cataract_sub_limit",
       "final": [
-        "ns",
-        null,
+        "value",
+        "none",
         "owner"
       ],
       "parser": "none"
@@ -4229,8 +4410,8 @@
     {
       "id": "p15:proportionate_exempt_heads",
       "final": [
-        "ns",
-        null,
+        "value",
+        "set:consumables,devices,diagnostics,implants,pharmacy",
         "owner"
       ],
       "parser": null
@@ -5130,7 +5311,7 @@
       "id": "p22:co_pay_percent",
       "final": [
         "value",
-        "n:0",
+        "n:10",
         "owner"
       ],
       "parser": "n:0"
@@ -5580,7 +5761,7 @@
       "id": "p25:proportionate_exempt_heads",
       "final": [
         "value",
-        "set:consumables,diagnostics,icu,implants,pharmacy",
+        "set:consumables,diagnostics,implants,pharmacy",
         "owner"
       ],
       "parser": null
@@ -5673,12 +5854,12 @@
       "tools/r6/r6_review_Daksh.csv"
     ],
     "git": {
-      "commit": "76df3d6896ce",
+      "commit": "abf55a96c517",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/handchecks"
     },
     "seed": 20261118,
-    "utc": "2026-11-26T05:40:39+00:00",
+    "utc": "2026-11-27T06:21:01+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -5694,13 +5875,13 @@
     "inputs": {
       "results\\r6_compare.json": {
         "exists": true,
-        "bytes": 601643,
-        "sha256": "351abbf25102111d"
+        "bytes": 582266,
+        "sha256": "7a0a66f8ae370182"
       },
       "tools\\r6\\r6_review_Daksh.csv": {
         "exists": true,
-        "bytes": 22301,
-        "sha256": "a125c58867fa71f6"
+        "bytes": 27963,
+        "sha256": "03261754e5d1f24a"
       }
     }
   }
