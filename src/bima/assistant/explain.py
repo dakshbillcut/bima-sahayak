@@ -164,7 +164,7 @@ def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
     text."""
     asked_as = question
     question = normalise(question)
-    lang = lang or language(question)
+    lang = lang or language(asked_as)
     calls: list[tools.ToolResult] = []
     sentences: list[str] = []
     clauses: list[dict] = []

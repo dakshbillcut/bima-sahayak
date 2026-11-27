@@ -298,7 +298,7 @@ def turn(payload: dict, *, today: date | None = None, client=None) -> dict:
     if asking is not None and asking not in NeedsProfile.model_fields:
         raise ProfileError(f"asking: not a profile slot ({asking!r})")
     lang = payload.get("lang") if payload.get("lang") in ("en", "hi") else \
-        explain.language(normalise(message))
+        explain.language(message)
     spec = payload.get("_spec")                # resolved by the API layer
 
     ex = slots.extract(message, asking=asking, today=today)

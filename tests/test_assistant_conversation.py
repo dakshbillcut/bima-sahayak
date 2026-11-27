@@ -241,3 +241,10 @@ def test_a_model_reply_in_the_wrong_language_is_regenerated(tmp_path):
 def test_language_share():
     assert conv.devanagari_share("पहली पॉलिसी Care Heart है, आपकी जेब से कुछ नहीं") > 0.4
     assert conv.devanagari_share("Hello") == 0.0
+
+
+def test_a_hindi_message_made_only_of_number_words_is_still_hindi():
+    """"दस लाख" normalises to digits; the language is read before that."""
+    r = _turn("दस लाख", profile={"members": [{"age": 64}]}, asking="sum_insured")
+    assert r["reply"]["lang"] == "hi"
+    assert r["profile"]["sum_insured"]["value"] == 1000000.0
