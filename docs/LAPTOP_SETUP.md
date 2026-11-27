@@ -4,9 +4,10 @@ Written for someone who has never used a terminal. If a step does not look like
 what you see on screen, skip to **Troubleshooting** at the end — the five most
 likely problems are there, with the fix for each.
 
-**You need:** a Windows or Mac laptop, about 500 MB of free disk space, and
-fifteen minutes. **You do not need:** a GPU, an internet connection at demo
-time, or any API key.
+**You need:** a Windows or Mac laptop, about 500 MB of free disk space (1.5 GB
+with the optional trained models), and fifteen minutes. **You do not need:** a
+GPU, an internet connection at demo time, any API key, or a Hugging Face
+account.
 
 ---
 
@@ -87,7 +88,18 @@ This downloads two small packages: `pydantic`, which the engine needs, and
 `uharfbuzz`, which prints the rupee sign and Hindi in the appeal letter's PDF
 (without it the PDF falls back to a built-in font and the Word file is the one
 to send). It takes a few seconds. You need internet **for this step only** —
-never again.
+never again (unless you also do the optional step 6b).
+
+**Optional extras**, each for one thing the demo otherwise does without:
+
+```
+pip install pymupdf==1.28.2               # reading an uploaded PDF (policy wording, ULIP illustration)
+pip install rapidocr-onnxruntime==1.4.4   # reading a PHOTO of a hospital bill offline
+```
+
+Without `pymupdf` you paste text instead of uploading a PDF; without the OCR
+reader, "My claim" asks for typed lines or a PDF with selectable text when a
+photo is uploaded offline. The worked examples in the demo script use neither.
 
 ---
 
@@ -104,13 +116,16 @@ This prints a list with `[  ok  ]`, `[ note ]` or `[ FAIL ]` beside each item.
   missing trained models are both notes, not problems.
 - **`FAIL`** — must be fixed. The line underneath tells you how.
 
-The line to look for is:
+The lines to look for are:
 
 ```
+[  ok  ] data the screens read                 all 17 present
 [  ok  ] the engine computes the demo claim    The room upgrade: Rs 261,000 billed -> Rs 148,275 payable
 ```
 
-That means the engine works. If you see it, the demo will run.
+The first means every screen has its data (a missing file is a note naming
+the screen that needs it); the second means the engine works. If you see both,
+the demo will run.
 
 ---
 
@@ -129,6 +144,56 @@ That is the whole demo. It works with the wifi switched off.
 
 ---
 
+## 6b. Optional: download the trained models (once, with internet)
+
+Three screens use trained models: the appeal screen's **model estimates** (the
+win chance and the entailment reading) and the **precedent search**. Without
+them those panels say the model is not on this machine; every rupee figure,
+and every other screen, is unchanged.
+
+The models (442 MB) are on the project's **private GitHub** release, so the
+download needs a **GitHub login** with read access to the repository. Nothing
+is downloaded from Hugging Face, so no Hugging Face login or `HF_TOKEN` is
+needed on the laptop (`HF_TOKEN` is only for publishing the award corpus).
+
+1. Install the model packages (about 1 GB, CPU only):
+
+   ```
+   pip install -r requirements-demo-models.txt
+   pip install torch --index-url https://download.pytorch.org/whl/cpu
+   ```
+
+   Use that second line exactly: a plain `pip install torch` pulls the 2.5 GB
+   GPU build.
+
+2. Log in to GitHub once, either way:
+   - install the GitHub CLI (<https://cli.github.com/>) and run `gh auth login`
+     (choose GitHub.com, HTTPS, log in with a browser); or
+   - set a token with read access for this terminal only:
+     `$env:GITHUB_TOKEN="..."` (Windows PowerShell) or
+     `export GITHUB_TOKEN=...` (Mac). Do not put it in a file you share.
+
+   If `git clone` of the repository already works on this laptop, Git's
+   credential manager holds a token and this step is already done.
+
+3. Download and check them:
+
+   ```
+   python scripts/fetch_models.py
+   ```
+
+   Every file is checked against the hashes committed in
+   `data/manifests/models_manifest.json`; a file that does not match is
+   deleted, never loaded. At the end it writes `models/MANIFEST.json`, which is
+   what the app looks for.
+
+**No internet, or the download is blocked?** Copy the `models/` folder from the
+USB stick into the project folder, then run
+`python scripts/fetch_models.py --verify-only`. Run `python scripts/doctor.py`
+again: the models line now says `trained models loaded`.
+
+---
+
 ## 7. Optional: turn on the live explanations and voice
 
 The demo works completely without this. With keys, written explanations come
@@ -142,8 +207,19 @@ instead of showing a text box.
 ```
 ANTHROPIC_API_KEY=your-key-here
 SARVAM_API_KEY=your-key-here
+OPENROUTER_API_KEY=your-key-here
+BIMA_SPEND_LEDGER=C:/Users/you/bima-laptop/results/spend.jsonl
 BIMA_MODE=online
 ```
+
+What each one turns on:
+
+| Line | Turns on | Without it |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | model-phrased replies on **Find a policy** and **Ask**, and model-drafted appeal letters (the fact lock still checks every figure) | templates, which is how the demo is rehearsed |
+| `SARVAM_API_KEY` | **Speak** and **Listen** (voice, English and Hindi) | the text box |
+| `OPENROUTER_API_KEY` | reading a **photo** or scanned PDF of a bill on **My claim** with Gemini 2.5 Flash-Lite. The photo then leaves this laptop, and the screen says so; tick "Keep a photo or scan on this computer" to stop that | the offline OCR reader, if installed (step 4) |
+| `BIMA_SPEND_LEDGER` | **required by all three above.** Every paid call is written to this file before it is sent, and refused without it | every paid call falls back to its offline path |
 
 4. Save, and restart the demo (Ctrl+C, then `python prototype/app.py` again)
 
@@ -154,12 +230,11 @@ Set `BIMA_MODE=offline` to go back to templates without deleting your keys —
 which is what you should do before presenting, so a bad wifi connection cannot
 interrupt you.
 
-**Voice** needs `SARVAM_API_KEY`, `BIMA_MODE=online` and a spend ledger, not the
-Anthropic key. Every voice call is recorded in that ledger before it is sent
-(and refused without one), so add a line pointing at a file in the project
-folder, for example
-`BIMA_SPEND_LEDGER=C:/Users/you/bima-laptop/results/spend.jsonl` (use the
-real path; the file is created on the first call). On **Ask about a policy**, **Speak** records up to 25 seconds and
+**Voice** needs `SARVAM_API_KEY`, `BIMA_MODE=online` and the spend ledger, not
+the Anthropic key. Use the real path for `BIMA_SPEND_LEDGER`, to a file inside
+the project folder; it is created on the first call. `python scripts/doctor.py`
+says `spend ledger set` when it is right, and warns when keys are set without
+it. On **Ask about a policy**, **Speak** records up to 25 seconds and
 **Listen** reads an answer aloud. The browser asks for the microphone the
 first time. Open the demo at `http://127.0.0.1:8000` (as the server prints it),
 because browsers only allow the microphone on this machine's own address or
@@ -258,10 +333,10 @@ The owner's laptop was not available to measure, so these are from the lab PC
 | Cold start to first response | about 2 seconds |
 | Memory, engine and gate only | about 300 MB |
 | `/api/adjudicate`, 17-line bill | under 100 ms |
-| Built frontend | 154 kB (50 kB gzipped) |
+| Built frontend | 314 kB (90 kB gzipped), 28 Nov |
 | Install size, `requirements-demo.txt` | about 18 MB (15 MB, plus 3.4 MB for uharfbuzz since 27 Nov: the letter PDF with ₹ and Hindi) |
+| `bima-laptop.zip` contents | about 8 MB compressed, 421 files (a scratch build of 28 Nov; the data every screen reads, no models) |
 
-The trained models are not included in these figures because they are not yet
-built. When they are, expect roughly 450 MB more on disk and about 600 MB more
-RAM while the entailment screen is open. The claim screen — the main demo —
-does not load them at all.
+The trained models (step 6b) add 442 MB on disk; the RAM they take while a
+model panel is open was not measured. The claim screen — the main demo — does
+not load them at all.

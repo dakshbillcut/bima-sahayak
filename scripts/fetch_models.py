@@ -145,7 +145,12 @@ def main() -> None:
     bad = verify(args.dest)
     if bad:
         sys.exit(f"{len(bad)} file(s) missing or not matching the manifest: {bad}")
-    print(f"all {len(artefacts())} model files present and verified against {MANIFEST.name}")
+    # The app loads models only when models/MANIFEST.json is there
+    # (bima.api.models.get_provider), so a verified folder gets the committed
+    # manifest, byte for byte. Written only after every hash matched.
+    (args.dest / "MANIFEST.json").write_bytes(MANIFEST.read_bytes())
+    print(f"all {len(artefacts())} model files present and verified against {MANIFEST.name}; "
+          f"{args.dest / 'MANIFEST.json'} written")
 
 
 if __name__ == "__main__":

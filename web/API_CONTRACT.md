@@ -156,7 +156,7 @@ A1. A question about one policy: `{"policy": {"doc_id" | "uin" | "spec"}, "quest
 
 ## `POST /api/assistant/scenario`
 
-A1. What the policy would pay on a bill, at the user's own sum insured: `policy` plus `procedure_cost`, `sum_insured` (required: the wording does not state it), `days`, optional `room_rate` and `city_tier`. `result` is the `/api/mypolicy/estimate` response (engine steps with clauses, gate interval); `answer` is as in `/api/assistant/ask`.
+A1. What the policy would pay on a bill, at the user's own sum insured: `policy` plus `procedure_cost`, `sum_insured` (required: the wording does not state it), `days`, optional `room_rate`, `city_tier` and `today` (the admission date, default the clock). `result` is the `/api/mypolicy/estimate` response (engine steps with clauses, gate interval); `answer` is as in `/api/assistant/ask`.
 
 ---
 
@@ -216,9 +216,13 @@ A4. Read the insurer's settlement letter or deduction sheet. Send `{text}` or `{
 
 ## `POST /api/entailment`
 
+R2/A3. Does an award's text support a hypothesis about the denial ground: `{premise, hypothesis}`, both required (`400` otherwise). Returns `{available, value, confidence, reason, model_id}`; `available: false` with a `reason`, never a guess, when the model is not on the machine. No fixture: model-backed (`tests/test_api_models.py`).
+
 ---
 
 ## `POST /api/estimate`
+
+V0. What a typed-in policy pays and what you pay for each room choice: `policy` (`sum_insured` required, `room_cap_pct`, ...), `procedure_cost` (positive), `procedure_name`, `procedure_source`, `days` (1 to 60, default 4), `city_tier`, `admission_date`, `is_pre_existing`. Returns `options[]`, `best_for_you`, `upgrade_cost`, `assumptions` and `disclaimer`. For the user's own parsed policy use `/api/mypolicy/estimate`.
 
 ---
 
@@ -255,6 +259,8 @@ A full recorded example is in [`fixtures/health.json`](fixtures/health.json).
 ---
 
 ## `GET /api/languages`
+
+A1. The voice languages: `languages[]` (codes for `/api/voice`) and `available` (false with no Sarvam key or offline; the screen then keeps the text box only).
 
 ---
 
@@ -310,6 +316,8 @@ A2. Parse the user's own policy wording PDF in memory, for a policy that is not 
 
 ## `POST /api/outcome`
 
+B2. How often the ombudsman allowed complaints like this one: `{facts, ...}` (`facts` required). A base rate from award metadata and the grounds in the text, not a forecast about one policy: `p_allowed` (calibrated), `p_allowed_uncalibrated`, `grounds[]` and `note` say so. `available: false` with a `reason` without the model. No fixture: model-backed (`tests/test_api_models.py`).
+
 ---
 
 ## `POST /api/policies`
@@ -325,6 +333,8 @@ V1. `summary` is computed on the 110 standalone hospitalisation products (`popul
 ---
 
 ## `POST /api/policy`
+
+V1. One scored policy from the demo library: `{doc_id}` (required). `400` for a doc_id that is not in the scored set or is hidden under L6. No fixture (exempt in `tests/test_api_contract.py`).
 
 ---
 
@@ -350,6 +360,8 @@ A6 My policies. Read one uploaded document in memory (the replacement for an acc
 
 ## `POST /api/porting`
 
+W4. Porting from one parsed policy to another: `current_spec`, `target_spec`, `continuous_months`, `old_sum_insured`, `new_sum_insured`, `renewal_date`, `today?`. Returns the porting `window` (from either policy's own clause, with page and quote, or a status saying neither states one), `credits_transferable`, `waiting_periods_on_new_policy[]` (served and remaining months, with the clause), `increase_restarts_waits`, `checklist`, `scores`, `basket` and `not_shown` (no recommendation, ranking or prices). No fixture (`tests/test_api_porting.py` covers it).
+
 ---
 
 ## `POST /api/porting/policies`
@@ -360,13 +372,19 @@ W4. Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospit
 
 ## `POST /api/preauth`
 
+W2. The pre-authorisation pack for a planned admission on a typed-in policy: `policy`, `patient`, `admission`, `procedure_cost` and the procedure fields. Returns `fields[]` with `blank_count` and `filled_count`, `flags[]`, `checklist[]`, `expected` and `source`.
+
 ---
 
 ## `POST /api/precedents`
 
+W5. Real award ids from the corpus ranked by BM25: `{query, k?}` (`k` 1 to 25, default 5). `value[]` are award rows with `score`; `indexed_awards` and `note` say nothing is generated. `available: false` with a `reason` without the index. No fixture: model-backed (`tests/test_api_models.py`).
+
 ---
 
 ## `POST /api/procedures`
+
+V0. Search the published CGHS and PMJAY schedules: `{query, limit?}` (default 20). No fuzzy matching: a near miss here becomes a wrong cost estimate.
 
 ---
 
@@ -411,6 +429,8 @@ A full recorded example is in [`fixtures/scenarios.json`](fixtures/scenarios.jso
 ---
 
 ## `POST /api/scorecard`
+
+W1. The insurer scorecard from `results/w1_scorecard.json`: `{sector?}` filters by sector (`400` for an unknown one; `503` when the file has not been built). `insurers[]` in alphabetical order (`order` says there is no ranking), with `warning`, `rules`, `sources_available` and `corpus`.
 
 ---
 

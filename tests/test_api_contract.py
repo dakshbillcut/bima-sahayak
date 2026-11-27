@@ -283,3 +283,49 @@ def test_money_fields_are_numbers_not_preformatted_strings():
     for step in body["steps"]:
         assert isinstance(step["amount"], (int, float))
         assert isinstance(step["running_total"], (int, float))
+
+
+def _contract_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_api_contract", ROOT / "scripts" / "make_api_contract.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_committed_contract_is_exactly_what_the_generator_writes():
+    """A8. The contract was hand-edited for a month while the generator fell
+    behind; running it then silently dropped five streams' text. Descriptions
+    now live only in `DESCRIPTIONS` in the script, and this pins the two."""
+    committed = (ROOT / "web" / "API_CONTRACT.md").read_bytes().decode("utf-8")
+    generated = _contract_module().render()
+    assert committed.replace("\r\n", "\n") == generated, (
+        "web/API_CONTRACT.md differs from scripts/make_api_contract.py. Edit the "
+        "description in the script's DESCRIPTIONS, then run "
+        "python scripts/make_api_contract.py; never edit the .md by hand.")
+
+
+def test_every_route_has_a_described_section_in_the_contract():
+    import re
+    text = (ROOT / "web" / "API_CONTRACT.md").read_text(encoding="utf-8")
+    sections = set(re.findall(r"^## `(GET|POST) ([^`]+)`$", text, flags=re.M))
+    missing = sorted(f"{m} {p}" for m, p in ROUTES if (m, p) not in sections)
+    assert not missing, f"routes with no section in API_CONTRACT.md: {missing}"
+    stale = sorted(f"{m} {p}" for m, p in sections if (m, p) not in ROUTES)
+    assert not stale, f"sections for routes the router no longer has: {stale}"
+    descriptions = _contract_module().DESCRIPTIONS
+    undescribed = sorted(f"{m} {p}" for m, p in ROUTES
+                         if not descriptions.get((m, p), "").strip())
+    assert not undescribed, f"routes with an empty description: {undescribed}"
+
+
+def test_assistant_scenario_fixture_does_not_depend_on_the_clock():
+    """A8. The scenario request used to carry no date, so the engine dated the
+    admission by the clock and every make_fixtures run rewrote the fixture. The
+    request now pins `today`; re-recording must give the committed values."""
+    path, request = _assistant_requests()["assistant_scenario"]
+    assert request.get("today"), "the scenario fixture request must pin today"
+    status, live = dispatch("POST", path, request)
+    assert status == 200, live
+    assert json.loads(json.dumps(live)) == load("assistant_scenario")
