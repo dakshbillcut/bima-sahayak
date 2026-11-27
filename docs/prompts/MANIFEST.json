@@ -1,0 +1,325 @@
+{
+  "generated_by": "scripts/extract_prompts.py",
+  "head": "331960faa8d7",
+  "entries": [
+    {
+      "id": "a1_settlement_methods",
+      "title": "Settlement arithmetic: direct, chain of thought, structured JSON, PAL, with paraphrases v0-v4",
+      "file": "a1_settlement_methods.prompt.txt",
+      "source": "src/bima/models/deduction_a1.py",
+      "source_last_commit": "79e9022 2026-11-11",
+      "symbols": {
+        "SYSTEM": "L154-168",
+        "PROMPT_VARIANTS": "L220-389",
+        "describe_policy": "L48-119",
+        "describe_claim": "L122-151",
+        "prompt_for": "L590-596",
+        "max_tokens_for": "L599-603"
+      },
+      "body_sha256": "2724afa9ea32cb4c35528bd5d0f98fde4e8c429806b58a14e74689127ee9330a",
+      "runs": [
+        "A1 (Phase 3/5, OpenRouter)",
+        "R5 paraphrase study (variants v1-v4)",
+        "Track A model ladder M1 (22 Oct, outside the ledger)",
+        "fresh-claims holdout v1 and v2",
+        "pilot_claude_models",
+        "B3 ladder: main, M2/M3 effort, hard repeats, stress, others, Fable 5.2",
+        "B4 generator drafts"
+      ],
+      "run_checks": [
+        "results/b3_main.json: run at 3c730646c9a7 (commit found in bima-trackB): identical",
+        "results/b3_m2_low.json: run at eb81d3dee338 (dirty tree): identical",
+        "results/b3_m3_medium.json: run at 84f55fef61c8 (dirty tree): identical",
+        "results/b3_m3_high.json: run at 7f86eaab00c7 (dirty tree): identical",
+        "results/b3_hard_repeats.json: run at f5f01a4bbe39 (dirty tree) (commit found in bima-trackB): identical",
+        "results/b3_stress.json: run at a9f34a9ab98d (dirty tree) (commit found in bima-trackB): identical",
+        "results/b3_others.json: run at 275a11019416: identical",
+        "results/b3_others_sonnet46.json: run at 84f55fef61c8 (dirty tree): identical",
+        "results/b3_reserve_fable52.json: run at 3b15a9f46b53 (dirty tree): identical",
+        "results/holdout_v2.json: run at ca960091a7b9: changed since: describe_policy, describe_claim; identical: SYSTEM, PROMPT_VARIANTS, prompt_for, max_tokens_for",
+        "results/model_ladder_m1.json: run at a5f9d8c4160f (dirty tree): changed since: describe_policy, describe_claim; identical: SYSTEM, PROMPT_VARIANTS, prompt_for, max_tokens_for",
+        "results/pilot_claude_models.json: run at 4e6911cc1121 (dirty tree): changed since: describe_policy, describe_claim; identical: SYSTEM, PROMPT_VARIANTS, prompt_for, max_tokens_for"
+      ]
+    },
+    {
+      "id": "b4_verification_rungs",
+      "title": "B4 verification ladder: LLM judge, chain of verification, self-consistency draft",
+      "file": "b4_verification_rungs.prompt.txt",
+      "source": "src/bima/models/verification_b4.py",
+      "source_last_commit": "6776793 2026-10-13",
+      "symbols": {
+        "JUDGE_SYSTEM": "L433-437",
+        "JUDGE": "L439-451",
+        "COVE_SYSTEM": "L453-456",
+        "COVE": "L458-473",
+        "COT_FOR_SAMPLING": "L614-623",
+        "SELF_CONSISTENCY_K": "L82-82",
+        "SELF_CONSISTENCY_TEMPERATURE": "L87-87"
+      },
+      "body_sha256": "d0b250aca2820e466007f1cfe6bb5be762a8325fa00fa063cfdb049ce91195d8",
+      "runs": [
+        "B4 (Phase 4) and B4 scaled (n = 100 per arm)",
+        "fresh-claims holdout v1/v2 (B4 draft)"
+      ],
+      "run_checks": [
+        "results/holdout_v2.json: run at ca960091a7b9: identical"
+      ]
+    },
+    {
+      "id": "b4_lineitem_generator",
+      "title": "B4 scaled: head-by-head generator whose output the line-item gate reads",
+      "file": "b4_lineitem_generator.prompt.txt",
+      "source": "scripts/run_b4_scaled.py",
+      "source_last_commit": "fbc0bbe 2026-11-27",
+      "symbols": {
+        "LINEITEM_SYSTEM": "L72-75",
+        "LINEITEM": "L78-95"
+      },
+      "body_sha256": "e8c577e940e773b11f0e9f93d094e92ba7df9971ba86bd9f46fd48f2b8836de3",
+      "runs": [
+        "B4 scaled, line-item rung"
+      ],
+      "run_checks": []
+    },
+    {
+      "id": "a3_entailment",
+      "title": "A3 clause-denial entailment, zero-shot and 3-shot (system, task, user template, shot template)",
+      "file": "a3_entailment.prompt.txt",
+      "source": "src/bima/models/entailment_llm.py",
+      "source_last_commit": "6776793 2026-10-13",
+      "symbols": {
+        "SYSTEM": "L33-37",
+        "TASK": "L39-49",
+        "PROMPT": "L51-61",
+        "SHOT": "L63-74",
+        "PREMISE_CHARS": "L79-79",
+        "LABELS": "L31-31",
+        "build_shots": "L104-134"
+      },
+      "body_sha256": "02bc87d3d43362c1a2c3566238f610a205ffa7a280f7a610d0a3a872cfa7714e",
+      "runs": [
+        "A3 Phase 2 prompted arms (run_a3_llm.py)",
+        "A3 v2 prompted (OpenRouter and Claude batches)",
+        "A3 v3 prompted: Haiku 4.5, Haiku 5.5, Gemini Flash-Lite, Sonnet 5.5 and Opus 5.5 (L10)",
+        "B8 item 4 counterfactual"
+      ],
+      "run_checks": [
+        "results/a3_v2.json: run at 2c4a387ca156: identical",
+        "results/a3_v2_claude_models.json: run at be1bb37475dd (dirty tree): identical",
+        "results/a3_v3.json: run at e416966f0a28 (dirty tree): identical",
+        "results/b8_counterfactual.json: run at 9da4f0b5d816 (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "a3_v3_prompted_runner",
+      "title": "A3 v3 prompted runner: how the zero-shot and 3-shot prompts are filled",
+      "file": "a3_v3_prompted_runner.prompt.txt",
+      "source": "scripts/run_a3_v3_prompted.py",
+      "source_last_commit": "80d0d12 2026-11-27",
+      "symbols": {
+        "prompts": "L61-65"
+      },
+      "body_sha256": "82290879bd6d7ae49d62a1636bf7014a74e50be2448b18d309829a66b6c1614e",
+      "runs": [
+        "A3 v3 prompted arms, including the L10 Sonnet 5.5 and Opus 5.5 arms"
+      ],
+      "run_checks": [
+        "results/a3_v3.json: run at e416966f0a28 (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "b8_counterfactual_prompts",
+      "title": "B8 item 4: the same A3 prompt on the published and the rewritten premise",
+      "file": "b8_counterfactual_prompts.prompt.txt",
+      "source": "scripts/b8_counterfactual.py",
+      "source_last_commit": "8e47cb5 2026-11-16",
+      "symbols": {
+        "_prompts": "L264-269"
+      },
+      "body_sha256": "ba6c7d05e96d45947f76e0458c0a61077c663e234f1ef6da55c8ef2a84a0476d",
+      "runs": [
+        "B8 item 4 counterfactual contamination"
+      ],
+      "run_checks": [
+        "results/b8_counterfactual.json: run at 9da4f0b5d816 (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "a2_cis_extraction",
+      "title": "A2 / R4: Customer Information Sheet extraction to JSON",
+      "file": "a2_cis_extraction.prompt.txt",
+      "source": "src/bima/models/cis_extraction_llm.py",
+      "source_last_commit": "6776793 2026-10-13",
+      "symbols": {
+        "SCHEMA_FIELDS": "L30-47",
+        "SYSTEM": "L49-58",
+        "PROMPT": "L60-79",
+        "build_prompt": "L95-99"
+      },
+      "body_sha256": "d0e993f14d77f048af39aa4f023d99c582d511d1f6569751c437432cd6e7da4f",
+      "runs": [
+        "A2 CIS extraction (run_a2_llm.py)",
+        "R4 uncertain-CIS recheck"
+      ],
+      "run_checks": [
+        "results/r4_uncertain_cis.json: run at 7a329df5595e (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "contamination_guided_completion",
+      "title": "Contamination probe: guided and control completion of an award's opening",
+      "file": "contamination_guided_completion.prompt.txt",
+      "source": "src/bima/eval/contamination.py",
+      "source_last_commit": "9f26ad7 2026-10-13",
+      "symbols": {
+        "GUIDED_SYSTEM": "L105-109",
+        "GUIDED": "L113-121",
+        "CONTROL": "L125-130",
+        "build_prompts": "L133-150"
+      },
+      "body_sha256": "ecff532002f9cb683a3bc6306d5cc588562fd2d4d59332a5b816c6082c3b04ff",
+      "runs": [
+        "Contamination study (report 04)",
+        "R5 guided completion at n = 200 (Claude)"
+      ],
+      "run_checks": [
+        "results/contamination.json: run commit not recorded (tree uncommitted)"
+      ]
+    },
+    {
+      "id": "b6_term_prelabel",
+      "title": "B6 clause pre-labels (dicey terms), Claude Haiku 5.5 and Gemini 2.5 Flash-Lite",
+      "file": "b6_term_prelabel.prompt.txt",
+      "source": "src/bima/models/term_prelabel.py",
+      "source_last_commit": "bc28379 2026-11-11",
+      "symbols": {
+        "SYSTEM": "L18-19",
+        "GUIDE": "L21-28",
+        "PROMPT": "L30-38",
+        "FLAGS": "L16-16",
+        "build_prompt": "L41-42"
+      },
+      "body_sha256": "e5b8d725cb8a0beffee00cfd7dd55f1f494ce65cef6e6271a7eeaffce662d178",
+      "runs": [
+        "B6 pre-label pilot (40 texts)",
+        "B6 full pre-labels (silver training data)"
+      ],
+      "run_checks": [
+        "results/b6_prelabels_pilot.json: run at cd9b299fdfae (dirty tree) (commit found in bima-trackB): identical",
+        "results/b6_prelabels_full.json: run at a9f34a9ab98d (dirty tree) (commit found in bima-trackB): identical"
+      ]
+    },
+    {
+      "id": "b7_bill_readers",
+      "title": "B7 LLM bill readers (vision and OCR-text arms)",
+      "file": "b7_bill_readers.prompt.txt",
+      "source": "scripts/run_b7_llm_readers.py",
+      "source_last_commit": "b816925 2026-11-16",
+      "symbols": {
+        "PROMPT": "L50-56",
+        "claude_content": "L136-141"
+      },
+      "body_sha256": "4598143e3d58098db8d21d76c9bd8b4a87e9f3f4068702712b3cb2ee866005df",
+      "runs": [
+        "B7 reader comparison (Haiku 5.5, Sonnet 5.5, Gemini Flash-Lite; vision and OCR text)"
+      ],
+      "run_checks": [
+        "results/b7_readers_v2.json: run at e7a42ed651ed (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "a4_vision_reader",
+      "title": "A4 default bill reader (Gemini 2.5 Flash-Lite on the image), the B7 prompt word for word",
+      "file": "a4_vision_reader.prompt.txt",
+      "source": "src/bima/bills/vision.py",
+      "source_last_commit": "3428ffc 2026-11-27",
+      "symbols": {
+        "MODEL": "L43-43",
+        "PROMPT": "L56-62",
+        "TEMPERATURE": "L49-49",
+        "MAX_TOKENS": "L50-50"
+      },
+      "body_sha256": "7b69d0791c71cefa35867b022077a891102831a6f368cfa9668676b20e8bed27",
+      "runs": [
+        "A4 claim understander, default reader since 27 Nov",
+        "A4 vision evaluation"
+      ],
+      "run_checks": [
+        "results/a4_claims_eval_vision.json: run at 7e8fc050c69a (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "a5_appeal_letters",
+      "title": "A5 appeal and Ombudsman letters: system prompt, first prompt, retry after the fact lock",
+      "file": "a5_appeal_letters.prompt.txt",
+      "source": "src/bima/appeal/letters.py",
+      "source_last_commit": "f3ea667 2026-11-27",
+      "symbols": {
+        "SYSTEM": "L321-346",
+        "DISCLAIMER": "L42-42",
+        "_prompt": "L349-365",
+        "_retry_prompt": "L368-385"
+      },
+      "body_sha256": "402d8b9312df953b44f189f3a593637674456bbdc2a5d17346552647e2e38853",
+      "runs": [
+        "A5 450-letter evaluation (run_a5_letters.py)",
+        "A5 live letters (cheapest passing model)",
+        "C7 recheck after the owner's letter review"
+      ],
+      "run_checks": [
+        "results/a5_letters_eval.json: run at 6f9324169c97 (dirty tree): changed since: SYSTEM, _retry_prompt; identical: DISCLAIMER, _prompt",
+        "results/a5_live_letters.json: run at 4f6d5f5250be (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "r6_annotator_b",
+      "title": "R6 annotator B (Gemini 2.5 Flash): the annotation guide plus the policy text",
+      "file": "r6_annotator_b.prompt.txt",
+      "source": "scripts/run_r6_annotator_b.py",
+      "source_last_commit": "7f86eaa 2026-11-12",
+      "symbols": {
+        "SYSTEM": "L28-28",
+        "MODEL": "L27-27",
+        "main": "L37-73"
+      },
+      "body_sha256": "1d1dc5cf92ad5a431b7d2b12319bed5583b899a58a4915e010034063d0e11ae8",
+      "runs": [
+        "R6 second annotator, 25 policy wordings"
+      ],
+      "run_checks": [
+        "results/r6_compare.json: run at 11533f695953 (dirty tree): identical"
+      ]
+    },
+    {
+      "id": "anthropic_direct_settings",
+      "title": "Call parameters for direct Anthropic calls and batches (effort, thinking, max tokens)",
+      "file": "anthropic_direct_settings.prompt.txt",
+      "source": "src/bima/llm/anthropic_direct.py",
+      "source_last_commit": "79e9022 2026-11-11",
+      "symbols": {
+        "SETTINGS": "L63-74",
+        "EFFORT_MODELS": "L77-79",
+        "params_for": "L104-118"
+      },
+      "body_sha256": "8ba61b73ff289a453ded1a69603481988da088fbdcedc47fd08fd7d3aba5a034",
+      "runs": [
+        "every direct Anthropic run: B3, holdout v2, A3 v2/v3 Claude arms, B6, B7, B8, A5"
+      ],
+      "run_checks": [
+        "results/b3_main.json: run at 3c730646c9a7 (commit found in bima-trackB): identical",
+        "results/a3_v3.json: run at e416966f0a28 (dirty tree): identical"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "id": "a1_advisor_orchestrator",
+      "title": "A1 advisor and explainer: the model's system prompt and tools",
+      "source": "src/bima/assistant/orchestrator.py",
+      "symbols": [
+        "SYSTEM"
+      ],
+      "why": "lead/a1-advisor (not merged into this branch when the script was written)"
+    }
+  ]
+}
