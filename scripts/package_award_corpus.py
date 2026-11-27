@@ -40,7 +40,7 @@ OUT = ROOT / "dist" / "award_corpus"
 CARD_HEADER = """---
 pretty_name: Indian Insurance Ombudsman awards (Bima Sahayak)
 license: other
-license_name: "No licence granted; research use only"
+license_name: no-licence-granted-research-use-only
 language:
 - en
 size_categories:

@@ -23,7 +23,9 @@ def test_card_is_yaml_header_then_the_datasheet_unchanged():
 def test_card_states_the_owners_licence_and_grants_nothing_more():
     header = pkg.CARD_HEADER.lower()
     assert "license: other" in header
-    assert "no licence granted; research use only" in header
+    assert "license_name: no-licence-granted-research-use-only" in header   # Hub wants a slug
+    sheet = (ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md").read_text(encoding="utf-8")
+    assert "No licence granted; research use only" in pkg.card(sheet)
     for open_licence in ("cc-by", "cc0", "mit", "apache", "odc", "pddl"):
         assert open_licence not in header
 
