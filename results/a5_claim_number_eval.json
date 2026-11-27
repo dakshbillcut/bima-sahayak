@@ -1,0 +1,73 @@
+{
+  "what": "claim number read from synthetic settlement letters; one generator's format plus three hand-written letters",
+  "letters": 347,
+  "with_number": 174,
+  "without_number": 173,
+  "micro": {
+    "tp": 174,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "ci95_bootstrap": {
+    "precision": [
+      1.0,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      1.0
+    ],
+    "f1": [
+      1.0,
+      1.0
+    ]
+  },
+  "bootstrap": {
+    "unit": "letter",
+    "resamples": 1000,
+    "seed": 20261127
+  },
+  "wilson95": {
+    "precision": [
+      0.9784,
+      1.0
+    ],
+    "recall": [
+      0.9784,
+      1.0
+    ],
+    "false_positive_rate_on_letters_without_a_number": [
+      0.0,
+      0.0217
+    ]
+  },
+  "failures": [],
+  "synthetic": true,
+  "_provenance": {
+    "script": "scripts\\eval_claim_number.py",
+    "argv": [],
+    "git": {
+      "commit": "189cbaa7655d",
+      "dirty": true,
+      "branch": "lead/appeal-ui"
+    },
+    "seed": 20261127,
+    "utc": "2026-11-27T18:39:58+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
