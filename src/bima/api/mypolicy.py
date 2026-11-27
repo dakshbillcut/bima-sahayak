@@ -203,13 +203,23 @@ def build_admission(a: dict, pp: PersonalPolicy) -> personal_estimate.Admission:
         except (KeyError, TypeError) as exc:
             raise BadRequest("admission.room_rates: each needs label and rate") from exc
     age = a.get("member_age")
+    picked = None
+    if a.get("procedure_source") or a.get("procedure_code"):
+        from .estimate import find_procedure
+        picked = find_procedure(a.get("procedure_source"), a.get("procedure_code"),
+                                a.get("procedure_name"))
+        if picked is None:
+            raise BadRequest("admission.procedure_source: that procedure is not in "
+                             "the published schedules; search with /api/procedures")
+    cost = (_decimal(a["procedure_cost"], "admission.procedure_cost")
+            if a.get("procedure_cost") not in (None, "") else
+            picked.cost if picked is not None else None)
     exceptions = ["Excl18"] if (pp.maternity_benefit.given
                                 and pp.maternity_benefit.value) else []
     return personal_estimate.Admission(
         admission_date=_date(a["date"], "admission.date"),
         procedure_name=str(a.get("procedure_name") or "Planned procedure").strip(),
-        procedure_cost=(_decimal(a["procedure_cost"], "admission.procedure_cost")
-                        if a.get("procedure_cost") not in (None, "") else None),
+        procedure_cost=cost, procedure=picked,
         lines=tuple(lines) if lines else None,
         city_tier=str(a.get("city_tier") or "tier1").lower(),
         days=days, room_rates=rates,
@@ -378,5 +388,7 @@ def preauth(payload: dict) -> dict:
                 "cashless amount, and they will state it in Part D."),
         })
     return {**pack.as_dict(), "personal_fields": est["fields"],
+            "procedure": est["admission"]["procedure"],
+            "bill_source": est["admission"]["bill_source"],
             "sum_insured": est["sum_insured"], "gate": option["gate"],
             "schedule": schedule_info, "stored": False, "privacy": NOT_STORED}

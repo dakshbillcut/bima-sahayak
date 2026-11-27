@@ -61,6 +61,9 @@ class Admission:
     procedure_name: str = "Planned procedure"
     #: A procedure cost from the published schedules, before the city tier.
     procedure_cost: Decimal | None = None
+    #: The schedule row the procedure was picked from (``bima.api.estimate.
+    #: Procedure``, looked up on the server), or None for a typed cost.
+    procedure: object | None = None
     #: Or the hospital's written estimate, as lines the user has confirmed:
     #: ``[{"description", "head", "amount"}]``. Room lines are ignored; the
     #: room is priced per option.
@@ -439,6 +442,38 @@ def _long(d: date) -> str:
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
+def _procedure_view(adm: Admission) -> dict | None:
+    """The picked procedure, its published rate and what was used."""
+    p = adm.procedure
+    if p is None or adm.lines:
+        return None
+    _, _, tiers = _shape()
+    mult = tiers.get(adm.city_tier)
+    return {"name": p.name, "code": p.code, "source": p.source, "year": p.year,
+            "schedule_cost": float(p.cost),
+            "cost_used": float(adm.procedure_cost) if adm.procedure_cost is not None else None,
+            "edited": adm.procedure_cost != p.cost,
+            "city_tier": adm.city_tier,
+            "tier_multiplier": float(mult) if mult is not None else None}
+
+
+def _bill_source(adm: Admission) -> str:
+    if adm.lines:
+        return "the hospital's written estimate, as you confirmed it"
+    _, _, tiers = _shape()
+    mult = tiers.get(adm.city_tier)
+    tier = (f"times {mult} for a {adm.city_tier} city (an assumption, not a "
+            f"published schedule)" if mult is not None else "")
+    shape = "split across heads by the synthetic bill shape"
+    p = adm.procedure
+    if p is None:
+        return f"the cost you typed, Rs {inr(adm.procedure_cost or 0)}, {tier}, {shape}"
+    rate = f"the {p.source} ({p.year}) rate for {p.name}, Rs {inr(p.cost)}"
+    if adm.procedure_cost != p.cost:
+        rate += f", which you changed to Rs {inr(adm.procedure_cost or 0)}"
+    return f"{rate}, {tier}, {shape}"
+
+
 def inr(x: Decimal) -> str:
     """Whole rupees with Indian grouping: 7,50,000."""
     digits = str(int(x))
@@ -570,10 +605,8 @@ def estimate(pp: PersonalPolicy, adm: Admission) -> dict:
                       "admission_date": adm.admission_date.isoformat(),
                       "days": adm.days, "city_tier": adm.city_tier,
                       "network": adm.network,
-                      "bill_source": ("the hospital's written estimate, as you "
-                                      "confirmed it" if adm.lines else
-                                      "a published schedule rate, split across "
-                                      "heads by the synthetic bill shape")},
+                      "bill_source": _bill_source(adm),
+                      "procedure": _procedure_view(adm)},
         "fields": pp.field_table(),
         "eligible_room_per_day": float(eligible) if eligible else None,
         "options": options,
