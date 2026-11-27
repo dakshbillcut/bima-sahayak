@@ -87,13 +87,51 @@ only when a test shows it is gone.
    sentence from the 2024 Policyholders' Interests Master Circular, read from
    the OCR layer of a scan; amendments after January 2025 were not checked.
 
-### To be added with A1 (the advisor)
+### The advisor ("Find a policy", A1)
 
-A public launch of a feature that helps choose a policy needs legal review or
-a licensed partner. The advisor will say on screen that it is decision
-support, not a recommendation by a licensed adviser (November plan, section
-1.2 rule 3). Recorded here now so it is not forgotten; the full entry is
-written when A1 is built.
+1. **Decision support, not advice.** The advisor filters, runs the engine on a
+   basket of likely claims and orders by the criterion the user picks. It does
+   not rank by judgement, takes no commission and says on every report and
+   reply that it is not a recommendation by a licensed adviser. **A public
+   launch of a feature that helps choose a policy needs legal review or a
+   licensed partner** (owner's decision L13).
+2. **Eligibility is mostly "not stated".** Entry ages and sum-insured options
+   were not in the parse when this was built, so no policy is shown as
+   eligible on them; every listed policy says "confirm on the insurer's page"
+   (e.g. a "Young Adult" product is listed for a 38-year-old because its entry
+   age is not read). Restoration is read on 16 of the 110. OPD cover and
+   network hospitals are never checked. The fact adapter
+   (`bima.advisor.eligibility.FIELD_NAMES`) reads the new facts once the parse
+   has them.
+3. **The basket is a stated model, not a forecast.** Six claims chosen by age
+   and sex (ADVISOR.md section 2), priced from the CGHS 2020 Delhi/NCR list
+   (government package rates, below private prices) times a price level the
+   user sets; no city-tier adjustment, because no rule for one is on file. A
+   CGHS package already includes a standard room and the room is added on top,
+   which overstates every bill by about the same amount. No ICU stay is in the
+   basket. Each claim is priced alone, in the fifth year, with every waiting
+   period served unless a planned date is given. Expected cost a year uses NSS
+   75 (2017-18) admission rates, which exclude childbirth.
+4. **Premiums are almost always "not available".** The printed premium tables
+   on file (B5, 17,304 cells) are for 11 HDFC ERGO products, none of them among
+   the 110 candidates; only a quote the user types is used. The "lowest
+   premium" order therefore lists only quoted policies in order and the rest
+   unordered.
+5. **Many policies tie.** At CGHS rates many policies pay a basket in full;
+   ties are in product-name order, and the report says so. The candidates are
+   110 documents, not 110 products: a product with a wording and a CIS, or two
+   versions, appears more than once (shown with its UIN).
+6. **The candidate list is agent-judged** (Track B, 18 Nov, `N-SPEC-1`), not
+   checked by a person.
+7. **Slot filling is pattern-based offline.** The deterministic parser reads
+   ages with relation words, sums insured, room rates, price levels and a few
+   yes/no answers in English, Hindi and Hinglish; anything else is left for the
+   user to type into the profile, which is always shown and editable. Its
+   accuracy on scripted dialogues is a step-5 evaluation, not yet run.
+8. **The fact lock checks figures, not meaning.** It refuses amounts, dates,
+   periods, percentages, clauses and UINs no tool produced, and a short list of
+   recommending phrases; it does not check that a sentence uses a correct
+   figure in the wrong place, and bare counts and ages are not checked.
 
 ---
 
