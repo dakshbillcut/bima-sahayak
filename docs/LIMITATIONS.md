@@ -130,14 +130,30 @@ names the file where the evidence is.
    16 Nov): no screen, letter or precedent snippet shows a complainant's name.
    The redactor's held-out recall is 0.835, so about one mention in six can
    still leak; anything shown publicly needs a human look as well.
-7. **Market coverage is measured, and low for health** (16 Nov, against the
-   owner's IRDAI downloads, plus the 16 Nov crawl of insurers' own sites): 71
-   of 691 retail individual health products (10.3%) and 265 of 971 active
-   individual life products (27.3%) have a held document. The health list
-   stops at FY2022-23 and marks nothing withdrawn, so health coverage is a
-   floor; held health UINs filed after the list ends are counted separately
-   (`reports/B4_coverage.md`). LIC, HDFC Life and ICICI Lombard blocked the
-   crawler (HTTP 503 or a firewall on robots.txt), so their gaps remain.
+7. **Market coverage is measured, and low for health** (against the owner's
+   IRDAI downloads, plus the 16 and 27 Nov crawls of insurers' own sites): 87
+   of 691 retail individual health products (12.6%; 71, 10.3%, on 16 Nov) and
+   294 of 971 active individual life products (30.3%; 265, 27.3%, on 16 Nov)
+   have a held document. The health list stops at FY2022-23 and marks nothing
+   withdrawn, so health coverage is a floor; 197 held health UINs filed after
+   the list ends are counted separately (`reports/B4_coverage.md`). HDFC Life,
+   ICICI Lombard, Care, Star, Royal Sundaram, Liberty and Zurich Kotak answer
+   robots.txt with HTTP 403 and IndusInd General answered 503s, so their gaps
+   remain; LIC answered on 27 Nov.
+7b. **The parser is less precise on insurers it was not built on** (28 Nov):
+   0.78 [0.65, 0.87] strict on a fresh sample of the 342 new specs, against
+   0.90–0.92 on the development library; the main miss is a limit's printed cap
+   left out. Agent-checked, not by hand. The new specs are not in the demo
+   library yet.
+7c. **The scorecard has NL figures for 13 of 61 insurers.** 27 are life
+   insurers (no NL forms; life claims forms not collected), 5 no longer file, 2
+   are held back for the owner (Care, Star), and 14 could not be read under the
+   crawl rules (9 blocked, 3 not found, 2 held back because their health
+   totals do not reconcile) (`reports/W1_scorecard.md` § L7).
+7d. **Basket prices have no city tier.** CGHS's 2025 X/Y/Z rate lists are not
+   linked from cghs.mohfw.gov.in's pages (its rate list is a portal behind a
+   login page), so the basket keeps CGHS 2020 NABH rates times the user's price
+   level; nothing on disk (CGHS 2020, PM-JAY HBP 2.0, NSS 75) has a city tier.
 8. **The B1 benchmark cannot be regenerated as run:** query ids were not
    saved, the run used the pre-dedup corpus, and the code of the day is not
    recoverable.

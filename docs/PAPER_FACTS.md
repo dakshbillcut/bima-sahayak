@@ -647,7 +647,7 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 |---|---|---|---|
 | Census, health | 1,820 UIN rows, 1,342 products, 30 insurers (IRDAI list, FY2013-14 to FY2022-23) | — | `results/b4_census.json` |
 | Census, life | 7,196 UIN rows, 3,617 products (1,224 active), 27 insurers (to 2025) | — | same |
-| Coverage | retail individual health 71/691 products (10.3% [8.2, 12.8], a floor; 57/691 before the 16 Nov crawl and the last-page UIN read); active individual life 265/971 (27.3% [24.6, 30.2]) | whole census | `reports/B4_coverage.md` |
+| Coverage | *superseded 28 Nov (see 20b):* retail individual health 71/691 products (10.3% [8.2, 12.8], a floor; 57/691 before the 16 Nov crawl and the last-page UIN read); active individual life 265/971 (27.3% [24.6, 30.2]) | whole census | `reports/B4_coverage.md` |
 | Census source | owner's hand downloads of 15 Nov 2026, 44 files, SHA-256 each | — | `data/manual/irdai/MANIFEST.sha256` |
 | Parser fixes | exclusion quotes clean 388 → 1,552 / 1,638 (proxy); 34/40 held-out, agent-read; field precision on the same 50 fields 46/50 before and after; with Excl02 lists attached 45/50 as measured (46/50 post-hoc after the exception fix) | — | `reports/B_parser_fixes_nov.md` |
 | Bonus split | 45 specs stop crediting a rate as bonus; 296 of 26,600 basket pairs change payout | — | `results/spec_change_16nov_bonus.json` |
@@ -659,7 +659,7 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | B7 readers | payable exact of 600: OCR+rules 204, OCR+Haiku 350, OCR+Flash-Lite 345, Haiku vision 462, Flash-Lite vision 471; Sonnet vision 161/200 poor; every LLM arm beats OCR+rules on the primary test (BH); OCR word-joining on scans breaks head classification | 600 readings per arm | `reports/B7_readers.md` |
 | LifeSpec precision | 43/50 = 0.86 [0.74, 0.93] as measured, agent-judged; four defects fixed after | 50 fields | `results/life_field_sample.json` |
 | Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
-| Premium tables | none in 3,392 held PDFs | — | `scripts/survey_premium_tables.py` |
+| Premium tables | none in 3,392 held PDFs (before the crawls; see 20b for the tables read from crawled prospectuses) | — | `scripts/survey_premium_tables.py` |
 | Spend | all-time $243.92 recorded (incl. $30 estimated outside the ledger); November $98.13 + B8 $0.81 + B7 so far | — | `reports/SPEND_RECONCILIATION.md` |
 
 ### 20b. Added on 27 November 2026 (lead stream B4/L7/B5)
@@ -668,6 +668,11 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 |---|---|---|---|
 | L7 disclosures | NL forms fetched politely from 10 more insurers' own sites (robots.txt first, 2 s gap, every request logged; 6 sites answered robots.txt with HTTP 403 and were not touched); NL figures on 13 of 61 census cards (was 7 shown + 2 held back); 4,846 values, 1,277 printed-total checks (988 pass, 83 fail, 200 not checkable); every new raw string found on its page (1,171/1,171) | 18 insurers | `reports/W1_scorecard.md` § L7; `data/census/crawl_log_l7.csv` |
 | W1 repudiated share | FY2024-25 YTD, 10 insurers: 1.6% (New India) to 16.4% (Cholamandalam MS); supersedes "1.6% to 7.4% across 6" (Niva Bupa is 7.45%, displayed 7.5%) | per-insurer Wilson | `results/w1_scorecard.json` |
+| Coverage (28 Nov) | after the 27 Nov crawl: retail individual health 87/691 (12.6% [10.3, 15.3], a floor); active individual life 294/971 (30.3% [27.5, 33.2]); supersedes 71/691 and 265/971 | whole census | `reports/B4_coverage.md` |
+| Crawl, 27 Nov | 22 insurers' own sites, 4,742 logged requests, 889 documents; HDFC Life and ICICI Lombard robots.txt 403 again; LIC answered; IndusInd General three 503s, stopped | — | `data/census/crawl_log_{a,b,c}.csv` |
+| New specs | 342 parsed (V1 parser), 174 UINs; standalone hospitalisation 265 specs / 137 UINs (agent-judged; 15 not judged) | — | `results/b4_spec_product_lines.json` |
+| Field precision, new specs | 39/50 = 0.78 [0.65, 0.87] strict; 45/50 = 0.90 [0.79, 0.96] allowing a left-out cap; agent-checked against full page text, pre-registered seed 20261127 | 50 fields | `results/b4_field_sample.json` |
+| Premium tables | 238 tables, 19,105 printed premiums, 20 products (10 new outside HDFC ERGO), 0 against the grain | — | `results/b5_premiums.json` |
 | CGHS city tiers | not fetched: cghs.mohfw.gov.in (robots.txt 404, no rules) links no rate files from its home page; the 2025 X/Y/Z lists sit behind its rate-list portal's login page. The basket keeps CGHS 2020 NABH × the user's price level | — | `results/b5_cghs_fetch.json`; `data/census/crawl_log_cghs.csv` |
 
 ### 21. Added on 18 November 2026 (Track B): R6 silver PolicySpecs and the spec product-line check
