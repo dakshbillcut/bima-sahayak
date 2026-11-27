@@ -60,6 +60,39 @@ in rupees a year, with "excluding GST" only where the page says so. The table
 heading must be shown beside the figure, because it carries the plan, city
 tier, deductible and number of adults.
 
+# B5.2 update: tables beyond HDFC ERGO (28 Nov 2026)
+
+Same extractor and checks, now over the 27 Nov crawl as well
+(`python scripts/extract_premium_tables.py`; it reads every crawl batch log
+for each file's source address). **Supersedes the 16 Nov counts above.**
+
+| | 16 Nov | 28 Nov |
+|---|---|---|
+| Documents with a table read | 10 (HDFC ERGO) | 19 |
+| Tables | 208 | 238 (HDFC ERGO 207, Cholamandalam 17, Tata AIG 6, IFFCO-Tokio 3, Bajaj 2, Generali Central, National, Shriram 1 each) |
+| Printed premiums | 17,304 | 19,105 (HDFC ERGO 17,188; others 1,917) |
+| Products (UINs) | 11 | 20: HDFC ERGO 10 and BAJHLIP23213V052223, CHOHLIP21299V032021, CHOHLIP21303V022021, CHOHLIP27040V032627, GCIHLIP24025V012324, IFFHLIP19036V011920, NICHLIP26055V012526, SGLHLIP26035V032627, TATHLIP24113V012324, TATHLIP24132V012324 |
+| In IRDAI's census | 3 | 6 |
+| Priced against the grain | 0 | 0 |
+
+**Two new drop rules** (`bima.parsing.premium_tables.tables_on_page`, two
+known-answer tests), found by the against-the-grain check on the new files:
+* *Age bands repeat*: two grids printed side by side are read as one with
+  their rows interleaved (Chola Classic Health Family Floater pp. 12-13, four
+  tables). The same rule now drops HDFC ERGO Equicover p.40 (its 58 rows held
+  each single age twice), so HDFC ERGO has 207 tables and 10 products, not 208
+  and 11.
+* *One sum insured heads several columns*: year 1, 2 and 3 premiums at one
+  sum insured (IFFCO-Tokio Critical Illness Benefit micro, p.11) are not a
+  sum-insured grid.
+
+**Independent check:** every one of the 1,917 premiums read outside HDFC ERGO
+appears as a printed number on its stated page (separate PyMuPDF read). Tax
+basis: 9,390 cells "excluding GST" as printed, 9,715 unstated. Two of the new
+products are fixed-benefit (IFFCO Critical Illness Benefit) or narrow covers;
+the table's heading is kept verbatim, so the advisor must still show it beside
+any figure. Tables printed as pictures are still not read (no OCR).
+
 # B5 city-tier prices for the advisor's basket (27 Nov 2026)
 
 **Question.** The basket (`docs/ADVISOR.md` §2) prices each claim at the CGHS
