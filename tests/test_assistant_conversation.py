@@ -389,3 +389,12 @@ def test_an_explainer_turn_is_not_told_what_the_profile_lacks():
     text = orch._user_content("What is the co-pay?", "en", conv.from_payload({}),
                               load_spec(CARE_HEART), "explain")
     assert "Missing from the profile" not in text
+
+
+def test_a_question_without_a_question_mark_is_still_a_question():
+    # The QUESTION pattern had a backspace byte where \b was meant, so its
+    # start-word branch never matched (found by test_no_control_bytes).
+    assert conv.QUESTION.search("how long after I buy can I claim")
+    r = conv.turn({"message": "how long after I buy can I make a claim",
+                   "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain"

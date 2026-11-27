@@ -55,7 +55,7 @@ CHOOSE_WORDS = re.compile(
 #: A message that asks something (English, Hindi, Hinglish).
 QUESTION = re.compile(
     r"\?|^\s*(?:what|how|when|where|is|are|does|do|can|will|after|within|kya|kitna|kitni|"
-    r"kab)|क्या|कितन|कब|कैसे", re.I)
+    r"kab)\b|क्या|कितन|कब|कैसे", re.I)
 ADVISOR_WORDS = re.compile(
     r"which\s+(?:health\s+)?(?:policy|plan|insurance)|recommend|suggest|compare|best\s+policy|"
     r"look\s+at|buy|कौन\s+सी|कौनसी|kaun\s*si|konsi|सुझा|policy\s+chahiye|पॉलिसी\s+ठीक", re.I)
