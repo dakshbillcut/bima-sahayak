@@ -59,6 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bima.api.router import dispatch  # noqa: E402
+from bima.eval.f1 import f1_report  # noqa: E402
 from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.synth.bills import generate_corpus  # noqa: E402
@@ -529,6 +530,24 @@ def rate(k: int, n: int) -> dict:
     return {"k": k, "n": n, "rate": round(k / n, 4), "wilson95": [round(iv.lo, 4), round(iv.hi, 4)]}
 
 
+def wrongful_f1(rows: list[dict], by: str = "category") -> dict:
+    """F1 of wrongful-deduction detection from counts (owner's rule, 27 Nov 2026).
+
+    One record per letter item: TP = a wrongful deduction called "not supported",
+    FP = any other item called "not supported", FN = a wrongful deduction called
+    anything else. Classes are the item's ``by`` field: ``category`` (the
+    deduction category the audit filed it under) or ``kind`` (the injected
+    fault). The unit resampled is the letter (one per case with a letter).
+    """
+    recs = []
+    for r in rows:
+        for i in r["items"]:
+            flagged, wrong = i["verdict"] == "not_supported", i["label"] == "wrongful"
+            recs.append((r["id"], i.get(by) or "none", int(flagged and wrong),
+                         int(flagged and not wrong), int(wrong and not flagged)))
+    return f1_report(recs, seed=SEED, unit_name="letter")
+
+
 def summarise(rows: list[dict]) -> dict:
     items = [i for r in rows for i in r["items"]]
     wrongful = [i for i in items if i["label"] == "wrongful"]
@@ -556,6 +575,8 @@ def summarise(rows: list[dict]) -> dict:
         "wrongful_detection_precision": rate(
             sum(i["label"] == "wrongful" for i in flagged), len(flagged)),
         "wrongful_recall_by_kind": by_kind,
+        "wrongful_detection_f1": {"by_category": wrongful_f1(rows, "category"),
+                                  "by_kind": wrongful_f1(rows, "kind")},
         "wrongful_called_unclear": sum(i["verdict"] == "unclear" for i in wrongful),
         "wrongful_called_consistent": sum(i["verdict"] == "consistent" for i in wrongful),
         "correct_deductions_called_not_supported": rate(

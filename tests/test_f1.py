@@ -83,3 +83,34 @@ def test_fmt():
     assert fmt_f1(r["micro"]).startswith("0.625 [")
     assert fmt_f1(r["micro"]).endswith("(TP 5, FP 3, FN 3)")
     assert fmt_f1(None) == "n/a"
+
+
+def _score_f1():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "score_f1.py"
+    spec = importlib.util.spec_from_file_location("score_f1", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_b7_line_matching_head_and_one_rupee():
+    m = _score_f1().match_lines
+    true = [("room", 6500.0, False), ("pharmacy", 1840.0, False),
+            ("pharmacy", 1840.0, False), ("other", 100.0, True)]
+    read = [("room", 6500.6),                   # within Rs 1: match
+            ("pharmacy", 1840.0),               # one of the two equal lines
+            ("pharmacy", 1842.0),               # Rs 2 off: no match
+            ("consumables", 100.0)]             # non-payable, head differs
+    strict = {h: (tp, fp, fn) for h, tp, fp, fn in m(true, read)}
+    assert strict == {"room": (1, 0, 0), "pharmacy": (1, 1, 1),
+                      "other": (0, 0, 1), "consumables": (0, 1, 0)}
+    # Heads compared on payable lines only: the non-payable line matches on amount.
+    assert m(true, read, heads_on_non_payable=False) == [("line", 3, 1, 1)]
+    # One to one and the largest matching: 1001.4 can pair only with 1000.5, so
+    # 1000.0 must take 999.4 (greedy "closest first" takes 1000.5 and strands 1001.4).
+    t2 = [("doctor", 1000.0, False), ("doctor", 1001.4, False)]
+    r2 = [("doctor", 1000.5), ("doctor", 999.4)]
+    assert m(t2, r2) == [("doctor", 2, 0, 0)]
