@@ -26,6 +26,7 @@ import {
   auditClaim,
   claimPack,
   EXAMPLE,
+  EXAMPLE_ICU,
   fileToBase64,
   readBill,
   readSettlement,
@@ -111,6 +112,20 @@ export function ClaimScreen() {
     setLetterText(EXAMPLE.letter);
     setAdmission(EXAMPLE.admission); setDischarge(EXAMPLE.discharge);
     setDiagnosis(EXAMPLE.diagnosis); setAge(EXAMPLE.age); setDeclared("no");
+    setDraft(null); setLines([]); setBillOk(false); setLetter(null);
+    setDeductions([]); setLetterOk(false); setAudit(null); setPack(null); setError(null);
+  }
+
+  /** An ICU-only bill, no insurer letter: the ICU limit check. */
+  function loadIcuExample() {
+    setPolicy({ doc_id: EXAMPLE_ICU.doc_id, label: EXAMPLE_ICU.policy_label });
+    setPersonal(Object.fromEntries(PERSONAL.map(([k]) =>
+      [k, String((EXAMPLE_ICU.personal as Record<string, unknown>)[k] ?? "")])));
+    setSince(EXAMPLE_ICU.personal.continuous_since); setPolicyNo("");
+    setBillText(EXAMPLE_ICU.bill); setBillFile(null); setLetterText("");
+    setAdmission(EXAMPLE_ICU.admission); setDischarge(EXAMPLE_ICU.discharge);
+    setDiagnosis(EXAMPLE_ICU.diagnosis); setAge(EXAMPLE_ICU.age); setDeclared("no");
+    setIcuRate(""); setIcuDays(""); setRoomRate(""); setRoomDays("");
     setDraft(null); setLines([]); setBillOk(false); setLetter(null);
     setDeductions([]); setLetterOk(false); setAudit(null); setPack(null); setError(null);
   }
@@ -206,6 +221,7 @@ export function ClaimScreen() {
         line by line, check each deduction your insurer made, and get the
         claim form filled from what is known.
         {" "}<button className="add" onClick={loadExample}>Load the worked example</button>
+        {" "}<button className="add" onClick={loadIcuExample}>Load the ICU example</button>
       </p>
       {error && <div className="error" role="alert">{error}</div>}
 

@@ -221,3 +221,23 @@ Net amount paid                                  1,18,260
          "Pharmacy Bill"],
   today: "2026-09-05",
 };
+
+/** An ICU-only stay on a policy with an ICU limit (2% of the sum insured a
+ * day): the ICU check. Same as `icu_example` in prototype/claim_demo.json. */
+export const EXAMPLE_ICU = {
+  doc_id: "d6b8e0206cd1e4a6",
+  policy_label: "Special Care Gold (parsed wording), ICU limit 2% of sum insured a day",
+  personal: { sum_insured: 500000, cumulative_bonus: 0, deductible: 0, co_pay_pct: 0,
+              claims_paid_this_year: 0, continuous_since: "2021-04-01",
+              declared_conditions: [] as string[] },
+  bill: `CITY CARE HOSPITAL - FINAL BILL (invented example)
+Patient: R. Mehta          Diagnosis: Dengue fever
+1. ICU charges   3 days   15,000   45,000
+2. Intensivist visits   18,000
+3. Pharmacy and medicines   21,500
+4. Lab investigations   9,800
+Total   94,300
+`,
+  admission: "2026-08-11", discharge: "2026-08-14",
+  diagnosis: "Dengue fever", age: 42,
+};

@@ -20,3 +20,14 @@ def test_the_screen_schedule_matches_the_demo_schedule():
     missing = [ln for ln in demo["schedule_text"].replace("\f", "\n").splitlines()
                if ln.strip() and ln not in screen]
     assert not missing, missing
+
+
+def test_the_claim_screens_icu_example_is_the_demo_icu_example():
+    demo = json.loads((ROOT / "prototype" / "claim_demo.json").read_text(encoding="utf-8"))
+    icu = demo["icu_example"]
+    screen = (ROOT / "web" / "src" / "features" / "claim" / "api.ts").read_text(encoding="utf-8")
+    missing = [ln for ln in icu["bill_text"].splitlines() if ln.strip() and ln not in screen]
+    assert not missing, missing
+    for value in (icu["policy"]["doc_id"], icu["bill"]["admission_date"],
+                  icu["bill"]["discharge_date"], icu["bill"]["diagnosis"]):
+        assert value in screen, value

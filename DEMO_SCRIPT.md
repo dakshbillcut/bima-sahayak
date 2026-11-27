@@ -221,6 +221,34 @@ estimate again:
 
 Cover left this year: ₹8,25,000 before, ₹6,88,470 after.
 
+### W2 · The pre-authorisation pack, on your policy (1 minute)
+
+Straight after the A2 estimate above (hospital estimate confirmed), open
+**Pre-authorisation pack**. It opens on **On my policy** and says it is using
+the policy, schedule and admission from **My policy**. Enter **Room rate
+offered** `12000`, **Room type** `Deluxe room`, **Name** `Rohan Mehta`, and
+click **Build the pack on my policy**:
+
+> The first flag: the room is ₹4,500 a day above your entitlement. On your own
+> policy the bill is ₹1,67,000 and the policy should pay ₹1,36,530, so you pay
+> ₹30,470: ₹13,500 of room excess, ₹1,800 of gloves and your 10% co-pay. Part C
+> of the regulator's cashless form is filled from your policy, and everything
+> else is left blank for the hospital. **Type the policy's terms** is still
+> there for a policy that is not in the library.
+
+### A2b · No hospital estimate yet: pick the procedure (30 seconds)
+
+Back on **My policy**, click **Load the worked example** again and do not
+read the hospital's estimate. Under **Or a procedure from the published schedules** type `hernia`
+and **Search**; pick **Femoral Hernia Repair**, ₹18,285, CGHS rate list (NABH)
+2020. Leave the city at **Tier 1 city** and click **Estimate on my policy**:
+
+> No quote from the hospital, so the cost is the government schedule's rate:
+> ₹18,285, and the line above the table says which schedule and which year.
+> At your entitlement the bill is ₹40,784 and the policy pays ₹36,705.60. The
+> city multiplier is our assumption and the screen says so; hospitals are not
+> bound by these rates, so change the cost if yours quoted more.
+
 ---
 
 ## A4 · My claim: from the bill to what you may be owed (3 minutes)
@@ -271,6 +299,17 @@ Click **Prepare my claim pack**:
 > blank where it is not. It never guesses a policy number, and it never asks
 > for bank details. A checklist, and a cover letter. No language model wrote
 > any of it.
+
+### A4b · An ICU-only bill (30 seconds)
+
+Click **Load the ICU example**, then **Read the bill**, **I have checked these
+lines against the bill** and **Check my claim** (no insurer letter):
+
+> Three days in ICU at ₹15,000 a day, read from the bill's own line. This
+> policy limits ICU to 2% of the sum insured, ₹10,000 a day, so ₹15,000 of the
+> ICU charge is above the limit: the bill is ₹94,300 and the policy should pay
+> ₹79,300. A stay with both ward and ICU days is still checked on the ward days
+> only, and the screen says why: no regulation we hold says how the two combine.
 
 ## A5 · Appeal: from the claim to the Ombudsman (2 minutes)
 
