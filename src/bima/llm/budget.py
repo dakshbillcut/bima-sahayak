@@ -152,6 +152,10 @@ class LedgerCorrupt(BudgetError):
     """A ledger line does not parse. Fix the file; do not skip the line."""
 
 
+class SharedLedgerMissing(BudgetError):
+    """``BIMA_SPEND_LEDGER`` is not set, so there is no shared ledger to charge."""
+
+
 def _from_dotenv(key: str) -> str | None:
     """``key`` from the checkout's ``.env`` (gitignored), if set there.
 
@@ -186,6 +190,25 @@ def default_ledger_path() -> Path:
         # No git (for example the laptop zip): the package's own repository.
         main_checkout = here.parents[2]
     return main_checkout / "results" / "spend.jsonl"
+
+
+def shared_ledger() -> Ledger:
+    """The ledger every checkout on this machine shares, or a refusal.
+
+    ``Ledger()`` falls back to the git checkout's own ``results/spend.jsonl``
+    when ``BIMA_SPEND_LEDGER`` is unset. In a separate clone (not a worktree)
+    that is a second, private ledger: Track A's A1 voice spend (36 Sarvam
+    calls, $0.0197, 25 Nov 2026) went there and was missing from the shared
+    total until it was imported (``Ledger.import_events``). Paid code that
+    must never do that again asks for this instead: the path comes from the
+    environment or ``.env``, and nothing else.
+    """
+    path = os.environ.get("BIMA_SPEND_LEDGER") or _from_dotenv("BIMA_SPEND_LEDGER")
+    if not path:
+        raise SharedLedgerMissing(
+            "no shared spend ledger: set BIMA_SPEND_LEDGER in .env to the "
+            "shared results/spend.jsonl before making paid calls")
+    return Ledger(Path(path))
 
 
 def _now() -> datetime:
@@ -480,6 +503,57 @@ class Ledger:
                         prompt_tokens=None, completion_tokens=None,
                         note=f"stale reservation closed at its estimate: {note}")
         return [e["id"] for e in open_]
+
+    def import_events(self, source: Path | str, *, note: str) -> dict:
+        """Append another ledger's events to this one, once, unchanged.
+
+        For spend that reached the wrong file (a clone's own ledger). Every
+        event of ``source`` is appended as it was, ids included, plus
+        ``imported_from``, ``import_note`` and ``imported_utc``; an event
+        already here (same id and event type, same fields) is skipped, so a
+        second run adds nothing and nothing is counted twice. An id that is
+        here with different fields is refused: two records would then claim
+        one call. The source file is only read.
+
+        Returns counts and the dollars the imported events add.
+        """
+        source = Path(source)
+        if not note.strip():
+            raise ValueError("say where the events come from and why")
+        if source.resolve() == self.path.resolve():
+            raise BudgetError("a ledger cannot be imported into itself")
+        incoming = Ledger(source, caps=self.caps, total_cap=self.total_cap)._events()
+        mark = ("imported_from", "import_note", "imported_utc")
+        with self._locked():
+            here: dict[tuple, dict] = {}
+            for e in self._events():
+                if e.get("id"):
+                    here[(e["id"], e["event"])] = {k: v for k, v in e.items() if k not in mark}
+            new, present = [], 0
+            for e in incoming:
+                if not e.get("id"):
+                    raise LedgerCorrupt(f"{source}: an event without an id cannot be "
+                                        f"imported safely: {e}")
+                key = (e["id"], e["event"])
+                if key in here:
+                    if here[key] != e:
+                        raise LedgerCorrupt(
+                            f"{source}: {e['event']} {e['id']} is already in {self.path} "
+                            f"with different fields; not importing either")
+                    present += 1
+                    continue
+                new.append(e)
+            when = self._clock().isoformat()
+            for e in new:
+                self._append({**e, "imported_from": str(source), "import_note": note,
+                              "imported_utc": when})
+        closed = {e["id"] for e in new if e["event"] in ("settle", "cancel")}
+        return {"imported": len(new), "already_present": present,
+                "settled_usd": sum((Decimal(e["cost_usd"]) for e in new
+                                    if e["event"] == "settle"), ZERO),
+                "open_usd": sum((Decimal(e["estimate_usd"]) for e in new
+                                 if e["event"] == "reserve" and e["id"] not in closed),
+                                ZERO)}
 
     def cancel(self, reservation_id: str, note: str = "") -> None:
         """Release a reservation for a call that was never sent."""
