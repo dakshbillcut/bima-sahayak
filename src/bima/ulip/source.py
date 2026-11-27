@@ -1,24 +1,25 @@
-"""A7 — the prescribed benefit-illustration format, from the primary sources.
+"""A7 — the prescribed benefit-illustration format, and the rules A7 cites.
 
-Everything in this module is read out of two IRDAI documents downloaded from
-irdai.gov.in, with the reference, date, retrieval date and a SHA-256 of the
-file recorded next to it. Nothing here is from recollection, and following the
-cross-reference mattered: the Life Insurance Products master circular does not
-contain the illustration format at all. It points elsewhere.
+Everything here is read out of three IRDAI documents the owner supplied in
+``data/manual/irdai/regulations/`` (downloaded through his Chrome on
+15 Nov 2026; ``data/manual/irdai/SOURCES.txt`` gives each file's URL and
+``MANIFEST.sha256`` its hash). Nothing here is from recollection. Every quote
+below is checked word for word against the PDF, on the page given, by
+``tests/test_ulip_source.py`` whenever the PDFs are on the machine.
 
 **The chain, because a reader has to be able to walk it.**
 
-1. `IRDAI/ACTL/MSTCIR/MISC/89/6/2024`, 12 June 2024, Master Circular on Life
+1. ``IRDAI/ACTL/MSTCIR/MISC/89/6/2024``, 12 June 2024, Master Circular on Life
    Insurance Products. Clause 54.7 governs the customized benefit
    illustration: the gross return scenarios, that all charges and taxes are
    included, and that net yield and reduction in net yield are disclosed.
    Clause 54.7.5 then says the *format* is prescribed by the master circular
    issued under Regulation 56 of the Protection of Policyholders' Interests
-   Regulations, 2024 — so this document is not the format's source.
-2. Master Circular on Protection of Policyholders' interests, 2024, Schedule B
-   ("Form and manner of policy documents and Benefits Illustration"). This is
-   where the nine annexures live, and where the column layout below is taken
-   from, verbatim.
+   Regulations, 2024, so this document is not the format's source.
+2. ``IRDAI/PP&GR/CIR/MISC/117/9/2024``, 5 September 2024, Master Circular on
+   Protection of Policyholders' Interests, Schedule B ("Form and manner of
+   policy documents and Benefits Illustration"). This is where the nine
+   annexures live, and where the column layout below is taken from.
 
 **Two findings in the source text that change what the feature may claim.**
 
@@ -34,48 +35,85 @@ says the net yield is "net of all charges but does not consider mortality,
 morbidity charges, underwriting extra if any, guarantee charges and cost of
 riders, if deducted by cancellation of units." Those charges are nonetheless
 cancelled out of the policyholder's units. The printed net yield therefore
-understates what the policy costs its holder, and reporting it as "your real
-return" would repeat the brochure's own flattery. `bima.ulip.finance` computes
+understates what the policy costs its holder. ``bima.ulip.finance`` computes
 an IRR over the actual cash flows instead, which includes every charge by
-construction, and reports it beside the printed figure with the difference
-named.
+construction, and the result is shown beside the printed figure with the
+difference named.
+
+Corrections to the uncommitted draft of 18 Nov (made 27 Nov, on checking every
+line against the PDFs): the draft gave a retrieval date of 18 Nov and two
+shortened URLs that are not the ones the files came from; it gave no reference
+number for the Policyholders' Interests circular; and it reworded one Part B
+column heading ("less" for the printed "--"). All are fixed below.
 """
 from __future__ import annotations
 
-#: The two documents, as downloaded. The hash is of the exact bytes read, so a
-#: later reader can tell whether IRDAI has reissued the file underneath us.
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+MANUAL = ROOT / "data" / "manual" / "irdai"
+
+#: The documents, as supplied. The hash is of the exact bytes read (it equals
+#: the line in ``MANIFEST.sha256``), so a later reader can tell whether IRDAI
+#: has reissued the file underneath us. The URL is in ``SOURCES.txt``; see
+#: :func:`source_url`.
 SOURCES: dict[str, dict] = {
     "life_products": {
         "title": "Master Circular on Life Insurance Products",
         "ref": "IRDAI/ACTL/MSTCIR/MISC/89/6/2024",
         "dated": "2024-06-12",
         "pages": 69,
-        "retrieved": "2026-11-18",
+        "file": "regulations/Master_Circular_on_Life_Insurance_Products_English.pdf",
+        "retrieved": "2026-11-15",
         "sha256": ("b385a0a6834879067afa5877981e1c44"
                    "f959f209ed2ab99f246670ca65dd7223"),
         "bytes": 1_102_008,
-        "url": ("https://irdai.gov.in/documents/37343/991022/"
-                "Master+Circular+on+Life+Insurance+Products+-+English.pdf"),
         "governs": "clause 54.7, the customized benefit illustration",
     },
     "policyholders_interests": {
-        "title": ("Master Circular on Protection of Policyholders' "
-                  "interests 2024"),
+        "title": "Master Circular on Protection of Policyholders' Interests, 2024",
+        "ref": "IRDAI/PP&GR/CIR/MISC/117/9/2024",
+        "dated": "2024-09-05",
+        "pages": 203,
         "made_under": ("Regulation 56, IRDAI (Protection of Policyholders' "
                        "Interests, Operations and Allied Matters of Insurers) "
                        "Regulations, 2024"),
-        "retrieved": "2026-11-18",
+        "file": "regulations/Master_Circular_on_Protection_of_Policyholders_Interests_2024.pdf",
+        "retrieved": "2026-11-15",
         "sha256": ("2356489207c4959ef14206f3fd15a441"
                    "5580cb35a6ade00f788777417de8b00e"),
         "bytes": 1_999_750,
-        "url": ("https://irdai.gov.in/documents/37343/365525/"
-                "Master+Circular+on+Protection+of+Policyholders%27"
-                "+interests+2024.pdf"),
         "governs": "Schedule B, the illustration format and its annexures",
+    },
+    "ppi_regulations": {
+        "title": ("IRDAI (Protection of Policyholders' Interests, Operations "
+                  "and Allied Matters of Insurers) Regulations, 2024"),
+        "ref": "F. No. IRDAI/Reg/11/205/2024 (Gazette of India, Extraordinary, No. 208)",
+        "dated": "2024-03-22",
+        "pages": 32,
+        "file": "regulations/IRDAI_Protection_of_Policyholders_Interests_Regulations_2024.pdf",
+        "retrieved": "2026-11-15",
+        "sha256": ("9223b941381edb53dd992505aa19ae5c"
+                   "8501bbc8b366ba254759f51485ca1875"),
+        "bytes": 1_644_109,
+        "governs": "Regulation 5(9), the definition of mis-selling",
     },
 }
 
-#: Clause 54.7.1 and Schedule B clause 7. "for other than annuity products".
+
+def source_url(key: str) -> str | None:
+    """The URL the file was downloaded from, read from ``SOURCES.txt``."""
+    want = SOURCES[key]["file"]
+    path = MANUAL / "SOURCES.txt"
+    if not path.exists():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith(want + " |"):
+            return line.split("|", 1)[1].strip().split(" (found via")[0]
+    return None
+
+
+#: Clause 54.7.1 and Schedule B clause 7, "for other than annuity products".
 GROSS_RATES_PCT: tuple[float, float] = (4.0, 8.0)
 
 #: Clause 54.7.1. One net yield, at 8%, however many projections there are.
@@ -103,7 +141,9 @@ ILLUSTRATION_NOT_REQUIRED: tuple[str, ...] = (
     "group fund based products",
 )
 
-#: Schedule B clause 9. The nine prescribed formats, by product type.
+#: Schedule B clause 9. The nine prescribed formats, by product type, as the
+#: clause names them (the annexure pages print slightly different titles, for
+#: example "Annexure 1 : BI for Linked Insurance Products - Life").
 ANNEXURES: dict[int, str] = {
     1: "BI for Linked Life Insurance Products",
     2: "BI for Linked Pension Products",
@@ -117,14 +157,13 @@ ANNEXURES: dict[int, str] = {
         "Linked Life Insurance Products"),
 }
 
-#: Annexure 1, Part A. The circular numbers these columns 1 to 14 itself, and
-#: the numbering is kept because a parser that reports "column 9 was missing"
-#: can be checked against the printed form.
+#: Annexure 1, Part A (printed page 161). The circular numbers these columns
+#: 1 to 14 itself, and the numbering is kept because a parser that reports
+#: "column 9 was missing" can be checked against the printed form.
 #:
 #: Columns 3 to 8 repeat for 4% and columns 9 to 14 for 8%, so the same six
 #: measures appear twice. A parser that matched on header text alone would
-#: collapse the two blocks; the block is decided by which gross-rate heading
-#: the column sits under.
+#: collapse the two blocks; the block is decided by position.
 PART_A_COLUMNS: tuple[tuple[int, str, float | None], ...] = (
     (1, "Policy Year", None),
     (2, "Annualized Premium", None),
@@ -142,13 +181,15 @@ PART_A_COLUMNS: tuple[tuple[int, str, float | None], ...] = (
     (14, "Death Benefit", 8.0),
 )
 
-#: Annexure 1, Part B. One block per gross rate, each with these columns in
-#: this order. "Other charges" carries a "*Specify details, if any" footnote.
+#: Annexure 1, Part B (printed page 162). One block per gross rate, each with
+#: these columns in this order. "Other charges" carries a "*Specify details,
+#: if any" footnote. The fourth heading is printed "Annualized Premium --
+#: Premium Allocation Charges".
 PART_B_COLUMNS: tuple[str, ...] = (
     "Policy Year",
     "Annualized Premium (AP)",
     "Premium Allocation Charge (PAC)",
-    "Annualized Premium less Premium Allocation Charges",
+    "Annualized Premium - Premium Allocation Charges",
     "Mortality charge, Morbidity Charges",
     "GST",
     "Policy Admin. Charge",
@@ -162,10 +203,25 @@ PART_B_COLUMNS: tuple[str, ...] = (
     "Death Benefit",
 )
 
+#: Annexure 6 (Non-Linked Non-Par, Life; printed pages 177-178). No charge
+#: columns at all: an endowment illustration shows benefits, not charges, so a
+#: charges breakdown for one is "not disclosed in this format", never zero.
+ANNEX_6_COLUMNS: tuple[str, ...] = (
+    "Policy year",
+    "Single/Annualized Premium",
+    "Survival benefits/Loyalty Additions",
+    "Other Benefits if any",
+    "Maturity Benefit",
+    "Death Benefit",
+    "guaranteed surrender value (GSV)",
+    "Special surrender value (SSV)",
+    "surrender value payable",
+)
+
 #: Annexure 9. The reduction-in-yield sheet runs month by month, not year by
-#: year — its worked example is a 15-year term over months 1 to 180 — so a
-#: yearly reimplementation is not the prescribed calculation. The circular
-#: also marks that sheet "NOT a point of sale document".
+#: year (its worked example is a 15-year term over months 1 to 180), so a
+#: yearly reimplementation is not the prescribed calculation. The sheet's own
+#: note says it is "NOT a point or sale document" (sic, printed page 187).
 RIY_IS_MONTHLY = True
 RIY_DEFINITION = (
     "Reduction in Yield is the gross investment return less the net yield, "
@@ -173,65 +229,190 @@ RIY_DEFINITION = (
     "month by month over the policy term."
 )
 
-#: Verbatim fragments, so a screen or a report can quote the circular rather
-#: than paraphrase it. Paraphrase is where a regulatory claim goes wrong.
-QUOTES: dict[str, str] = {
-    "54.7.1": (
-        "At the point of sale, a benefit illustration shall be shown as per "
-        "the gross investment returns. Considering the dynamic nature of "
-        "movement of interest rates, currently the gross investment returns "
-        "are stipulated as 4% p.a. and 8% p.a. The corresponding net yield "
-        "shall be demonstrated only with respect to gross investment return "
-        "as stipulated by the Competent Authority. Currently such rate is "
-        "8% p.a."),
-    "54.7.3": (
-        "The customized benefit illustration shall include all charges and "
-        "taxes as applicable, and fund values including commission or "
-        "remuneration payable."),
-    "54.7.4": (
-        "The net yield and hence reduction in net yield as calculated, shall "
-        "be disclosed in the benefit illustration indicating gross yield "
-        "figures."),
-    "54.7.5": (
-        "The benefit illustration shall be in the format as prescribed in the "
-        "master circular issued in exercise of power vested under Regulation "
-        "56 of IRDAI (Protection of Policyholders' Interests, Operations and "
-        "Allied Matters of Insurers) Regulations, 2024."),
-    "schedule_b_5": (
-        "The illustrations shall be clear and fair to enable a customer to "
-        "make an informed decision. They shall clearly distinguish between "
-        "guaranteed and non-guaranteed benefits and state that the quantum "
-        "of benefits in respect of non-guaranteed category may vary."),
-    "schedule_b_7": (
-        "Except for those life insurance products where all the benefits are "
-        "assured in absolute amounts at the outset of the contract, all other "
-        "life insurance products shall provide the prospective policyholder a "
-        "customized benefit illustration at the point of sale, illustrating "
-        "the guaranteed and non-guaranteed benefits at gross investment "
-        "returns as stipulated by the Authority."),
-    "annexure_1_net_yield": (
-        "Net yield mentioned corresponds to the gross investment return of "
-        "8% p.a. net of all charges but does not consider mortality, "
-        "morbidity charges, underwriting extra if any, guarantee charges and "
-        "cost of riders, if deducted by cancellation of units. It "
-        "demonstrates the impact of charges and taxes on the net yield."),
-    "annexure_1_purpose": (
-        "This benefit illustration is intended to show what charges are "
-        "deducted from your premiums and how the unit fund, net of charges "
-        "and taxes, may grow over the years of the policy term if the fund "
-        "earns a gross return of 8% p.a. or 4% p.a. These rates ... are "
-        "assumed only for the purpose of illustrating the flow of benefits if "
-        "the returns are at this level. It should not be interpreted that the "
-        "returns under the plan are going to be either 8% p.a. or 4% p.a."),
-    "annexure_1_risk": (
-        "IN THIS POLICY, THE INVESTMENT RISK IS BORNE BY THE POLICYHOLDER "
-        "AND THE ABOVE INTEREST RATES ARE ONLY FOR ILLUSTRATIVE PURPOSE."),
-    "annexure_1_note_3": (
-        "In case rider charges are collected explicitly through collection of "
-        "rider premium, and not by way of cancellation of units, then, such "
-        "charges are not considered in this illustration. In other cases, "
-        "rider charges are included in other charges."),
+#: Every rule A7 quotes, verbatim, with the document and the PDF page it is
+#: on (1-based; for the Policyholders' Interests circular the PDF page equals
+#: the printed page). ``tests/test_ulip_source.py`` finds each quote on its
+#: page. Paraphrase is where a regulatory claim goes wrong, so a screen or a
+#: report quotes these rather than rewording them.
+REFS: dict[str, dict] = {
+    "54.7.1": {
+        "doc": "life_products", "clause": "54.7.1", "page": 34,
+        "quote": (
+            "At the point of sale, a benefit illustration shall be shown as per "
+            "the gross investment returns. Considering the dynamic nature of "
+            "movement of interest rates, currently the gross investment returns "
+            "are stipulated as 4% p.a. and 8% p.a. The corresponding net yield "
+            "shall be demonstrated only with respect to gross investment return "
+            "as stipulated by the Competent Authority. Currently such rate is "
+            "8% p.a.")},
+    "54.7.3": {
+        "doc": "life_products", "clause": "54.7.3", "page": 35,
+        "quote": (
+            "The customized benefit illustration shall include all charges and "
+            "taxes as applicable, and fund values including commission or "
+            "remuneration payable.")},
+    "54.7.4": {
+        "doc": "life_products", "clause": "54.7.4", "page": 35,
+        "quote": (
+            "The net yield and hence reduction in net yield as calculated, shall "
+            "be disclosed in the benefit illustration indicating gross yield "
+            "figures.")},
+    "54.7.5": {
+        "doc": "life_products", "clause": "54.7.5", "page": 35,
+        "quote": (
+            "The benefit illustration shall be in the format as prescribed in the "
+            "master circular issued in exercise of power vested under Regulation "
+            "56 of IRDAI (Protection of Policyholders' Interests, Operations and "
+            "Allied Matters of Insurers) Regulations, 2024.")},
+    "lock_in": {
+        "doc": "life_products", "clause": "Section I, Key features, item 4",
+        "page": 4,
+        "quote": (
+            "Lock-in period of 5 years for Linked Insurance products during which "
+            "period the policy proceeds are not allowed to be payable to "
+            "policyholders except in case of death or other covered "
+            "contingencies.")},
+    "54.2": {
+        "doc": "life_products", "clause": "54.2", "page": 33,
+        "quote": (
+            "the Linked Insurance Products do not offer any liquidity during the "
+            "first five years of the contract. The policyholder will not be able "
+            "to surrender or withdraw the monies invested in Linked Insurance "
+            "Products completely or partially till the end of the fifth year")},
+    "free_look": {
+        "doc": "life_products", "clause": "Section I, item 5(a)", "page": 4,
+        "quote": (
+            "A period of 30 days (from the date of receipt of the policy "
+            "document) is available to the policyholder to review the terms and "
+            "conditions of the policy.")},
+    "38.1": {
+        "doc": "life_products", "clause": "38.1", "page": 24,
+        "quote": ("Minimum policy term shall be at least: 38.1. five years for "
+                  "individual Unit linked insurance products.")},
+    "36": {
+        "doc": "life_products", "clause": "36", "page": 23,
+        "quote": ("For the purpose of minimum Sum Assured in terms of clause 3 of "
+                  "Schedule I of IRDAI (Insurance Products) regulations, 2024")},
+    "84_C2": {
+        "doc": "life_products", "clause": "84, C2", "page": 41,
+        "quote": ("C2: 4 is an alphabet to indicate the nature of product/rider: "
+                  "L would indicate Linked product; N: Non-linked product; A: "
+                  "Rider (linked); B: Rider (non-linked)")},
+    "schedule_b_5": {
+        "doc": "policyholders_interests", "clause": "Schedule B, clause 5",
+        "page": 158,
+        "quote": (
+            "The illustrations shall be clear and fair to enable a customer to "
+            "make an informed decision. They shall clearly distinguish between "
+            "guaranteed and non-guaranteed benefits and state that the quantum "
+            "of benefits in respect of non-guaranteed category may vary.")},
+    "schedule_b_7": {
+        "doc": "policyholders_interests", "clause": "Schedule B, clause 7",
+        "page": 158,
+        "quote": (
+            "Except for those life insurance products where all the benefits are "
+            "assured in absolute amounts at the outset of the contract, all other "
+            "life insurance products shall provide the prospective policyholder a "
+            "customized benefit illustration at the point of sale, illustrating "
+            "the guaranteed and non-guaranteed benefits at gross investment "
+            "returns as stipulated by the Authority.")},
+    "annexure_1_net_yield": {
+        "doc": "policyholders_interests", "clause": "Schedule B, Annexure 1",
+        "page": 160,
+        "quote": (
+            "Net yield mentioned corresponds to the gross investment return of "
+            "8% p.a. net of all charges but does not consider mortality, "
+            "morbidity charges, underwriting extra if any, guarantee charges and "
+            "cost of riders, if deducted by cancellation of units. It "
+            "demonstrates the impact of charges and taxes on the net yield.")},
+    "annexure_1_purpose": {
+        "doc": "policyholders_interests", "clause": "Schedule B, Annexure 1",
+        "page": 160,
+        "quote": (
+            "This benefit illustration is intended to show what charges are "
+            "deducted from your premiums and how the unit fund, net of charges "
+            "and taxes, may grow over the years of the policy term if the fund "
+            "earns a gross return of 8% p.a. or 4% p.a. These rates ... are "
+            "assumed only for the purpose of illustrating the flow of benefits if "
+            "the returns are at this level. It should not be interpreted that the "
+            "returns under the plan are going to be either 8% p.a. or 4% p.a.")},
+    "annexure_1_risk": {
+        "doc": "policyholders_interests", "clause": "Schedule B, Annexure 1, Part A",
+        "page": 161,
+        "quote": (
+            "IN THIS POLICY, THE INVESTMENT RISK IS BORNE BY THE POLICYHOLDER "
+            "AND THE ABOVE INTEREST RATES ARE ONLY FOR ILLUSTRATIVE PURPOSE.")},
+    "annexure_1_note_3": {
+        "doc": "policyholders_interests", "clause": "Schedule B, Annexure 1, Part B, note 3",
+        "page": 162,
+        "quote": (
+            "In case rider charges are collected explicitly through collection of "
+            "rider premium, and not by way of cancellation of units, then, such "
+            "charges are not considered in this illustration. In other cases, "
+            "rider charges are included in other charges.")},
+    "annexure_4_guaranteed": {
+        "doc": "policyholders_interests", "clause": "Schedule B, Annexure 4",
+        "page": 170,
+        "quote": ("If your policy offers guaranteed benefits, then these will be "
+                  "clearly marked `guaranteed' in the illustration table on this "
+                  "page.")},
+    "suitability": {
+        "doc": "policyholders_interests",
+        "clause": "Section 2, Chapter II, clause 5.1", "page": 140,
+        "quote": (
+            "Suitability assessment shall be done in case of savings related life "
+            "insurance products and annuity products except those annuities "
+            "purchased from proceeds of NPS and from employer offered "
+            "superannuation fund.")},
+    "affordability": {
+        "doc": "policyholders_interests",
+        "clause": "Section 1, Part A, I.5(i)", "page": 100,
+        "quote": (
+            "Insurer/distribution channel who source insurance policy obtain "
+            "details like need for buying insurance, income of the prospect and "
+            "affordability")},
+    "financial_underwriting": {
+        "doc": "policyholders_interests",
+        "clause": "Section 2, Chapter II, clause 7.6", "page": 141,
+        "quote": (
+            "Insurers shall ensure that the financial underwriting requirements "
+            "are clearly spelt out to assess the continued financial capacity of "
+            "the prospect to pay the premium for the duration of the premium "
+            "paying term along with the sources available to the prospect for "
+            "such premium payments.")},
+    "fair_treatment_affordable": {
+        "doc": "policyholders_interests",
+        "clause": "Section 2, Chapter I, clause 2.2", "page": 138,
+        "quote": (
+            "products solicited and services offered are designed to meet the "
+            "needs of prospects or policyholders and are targeted accordingly; "
+            "and are affordable.")},
+    "mis_selling": {
+        "doc": "ppi_regulations", "clause": "Regulation 5(9)", "page": 20,
+        "quote": (
+            "\"Mis-selling\" includes sale or solicitation of policies by the "
+            "insurer or through distribution channels, directly or indirectly by")},
+    "mis_selling_b": {
+        "doc": "ppi_regulations", "clause": "Regulation 5(9)(b)", "page": 20,
+        "quote": ("making a false or misleading statement or misrepresenting the "
+                  "facts or benefits")},
+    "mis_selling_d": {
+        "doc": "ppi_regulations", "clause": "Regulation 5(9)(d)", "page": 20,
+        "quote": ("not taking reasonable care to ensure suitability of the policy "
+                  "to the prospects/policyholders.")},
 }
+
+#: Kept for callers of the draft: the quotes alone, by key.
+QUOTES: dict[str, str] = {k: v["quote"] for k, v in REFS.items()}
+
+
+def cite(key: str) -> dict:
+    """A citation ready for a response: document, reference, clause, page, quote."""
+    ref = REFS[key]
+    doc = SOURCES[ref["doc"]]
+    return {"document": doc["title"], "ref": doc["ref"], "dated": doc["dated"],
+            "clause": ref["clause"], "page": ref["page"], "quote": ref["quote"]}
+
 
 #: Shown on every screen and in every export. V4 step 5.
 DISCLAIMER = ("This compares cash flows under stated assumptions. It is not "
