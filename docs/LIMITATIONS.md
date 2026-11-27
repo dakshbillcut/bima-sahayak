@@ -189,15 +189,47 @@ only when a test shows it is gone.
    versions, appears more than once (shown with its UIN).
 6. **The candidate list is agent-judged** (Track B, 18 Nov, `N-SPEC-1`), not
    checked by a person.
-7. **Slot filling is pattern-based offline.** The deterministic parser reads
-   ages with relation words, sums insured, room rates, price levels and a few
-   yes/no answers in English, Hindi and Hinglish; anything else is left for the
-   user to type into the profile, which is always shown and editable. Its
-   accuracy on scripted dialogues is a step-5 evaluation, not yet run.
+7. **Slot filling is pattern-based offline, and weak.** On 50 scripted
+   synthetic dialogues (step 5, 28 Nov) the offline parser gets 110 of 167
+   slots right (0.66) and completes 16 of 50 dialogues; it misses common
+   phrasings of the household ("Me 38, wife 35", "myself 50", "we are both
+   29", "दो बच्चों के लिए"). With a model as orchestrator 0.96-0.97, but the
+   model is off by default (item 10). The profile is always shown and editable.
 8. **The fact lock checks figures, not meaning.** It refuses amounts, dates,
    periods, percentages, clauses and UINs no tool produced, and a short list of
    recommending phrases; it does not check that a sentence uses a correct
    figure in the wrong place, and bare counts and ages are not checked.
+   Measured on 2,410 model first attempts against an independent checker: it
+   raises **332 false alarms** for figures in clause quotes the model was
+   shown (its allow-list holds the explainer's facts, not the quotes), costing
+   a regeneration on 17% of explainer turns; it **does not read Hindi section
+   words** (धारा, खंड), so a Hindi clause number goes unchecked (10 replies);
+   and it allows figures the template computed that the model was not shown
+   (14). On planted faults it caught 960 of 960.
+9. **Eligibility edge cases (step 5, against an independent script).** A child
+   aged 0 is compared with a minimum in days (91 days) and the policy is
+   excluded, though a child of 0 whole years can be 0 to 364 days old (22 of
+   11,000 pairs; it removes the only "eligible" policy for 2 of 100
+   profiles); a maternity waiting period is checked only against a planned
+   date, so a policy with no stated waiting period is "eligible" when no date
+   is given (8 pairs). Ties are broken by product name case-folded, which
+   ADVISOR.md does not say.
+10. **No orchestrator model passed the pre-registered bar** (step 5): neither
+   Haiku 5.5 nor Sonnet 5.5 describes the fit report when the profile becomes
+   complete often enough (7/50 and 27/50 final turns), and both fail the
+   scenario and abstention criteria as written (mostly on declines that quote
+   a policy figure). The demo runs the template path; a model is an opt-in.
+11. **The explainer's typed path is keyword routing.** Field questions without
+   the field's word fail on the template (PED waiting period 9 of 27,
+   specified-disease 12 of 27), "buy" or "pregnancy" in an explainer question
+   routes it to the advisor (44 of 350), Hindi "रूम रेंट" is not a room-rent
+   keyword, and a typed "how much will I pay" question with figures is not
+   computed (the scenario form is). Explainer gold is the parse, so a wrong
+   parse answered faithfully counts as right; the template's citation lands on
+   one of the field's evidence pages for 28% of answers.
+12. **The step-5 sets are synthetic and written by the agent that ran them**
+   (one writer's phrasing, no users), and the profiles are the advisor's own
+   generator.
 
 ---
 
