@@ -111,3 +111,19 @@ def test_too_close():
     hit, worst = too_close("How many days of hospital stay before admission are paid?", scripts)
     assert not hit
     assert 0 <= worst["char_jaccard"] < 0.45
+
+
+def test_template_number_words_round_trip():
+    """Every number the training-text templates speak comes back as its digits."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import voice_adapt_templates as vt
+
+    values = set(vt.AGES + vt.CHILD_AGES + vt.AMOUNTS + vt.SUMS + vt.PERCENTS + vt.DAYS
+                 + vt.WAIT_DAYS + vt.MONTHS + vt.YEARS + vt.ROOM_RENT) | set(range(2, 100))
+    for v in sorted(values):
+        assert n(vt.en_words(v)) == str(v), vt.en_words(v)
+        # Lone दो is ambiguous ("give") and stays a word; with a unit it is 2.
+        unit = " साल" if v == 2 else ""
+        assert n(vt.hi_words(v) + unit) == str(v) + unit, vt.hi_words(v)
