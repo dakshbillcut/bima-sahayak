@@ -84,8 +84,10 @@ warning. Step 2 of the engine's order now includes it.
 through an ambulance step (the B3 generator adds "Ambulance charges" to about 20% of bills under
 a synthetic policy that states no ambulance benefit). At the commit before the rule, 0 of 660
 differ. 4 of the 40 C3 hand-calculation cases are among them (B3-20261111-00093, -00199, -00214,
--00626). The B3 and B7 model scores were made against the old keys; whether to re-key, flag or
-leave them is the owner's call.
+-00626). **Owner decision (27 Nov 2026): flag, don't re-key.** The cases are listed under
+`ambulance_rule_ambiguous` in that file, and every B3 and B7 headline score is now given with and
+without them (`reports/B3_results.md`, `reports/B7_readers.md`, HEADLINE N-B3-1 to 9 and N-B7-2).
+The B7 re-score (`scripts/rescore_b7_excluding.py`) reproduces the published all-200 table exactly.
 
 ## 3. L8(d): the non-payable citation
 
