@@ -98,7 +98,7 @@ class _EffortClient:
 def build_claims(n: int) -> list[tuple]:
     """n (spec, claim, truth) triples, built exactly as run_a1_scaled does so
     the two studies are over the same claim population."""
-    bills = generate_corpus(n, seed=SEED)
+    bills = generate_corpus(n, seed=SEED, version=1)
     out = []
     for bill in bills:
         spec = spec_for(bill.sum_insured,

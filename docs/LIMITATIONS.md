@@ -85,7 +85,16 @@ only when a test shows it is gone.
 7. **Scanned bills need an OCR engine the laptop demo does not install.**
    Without it the product says so and takes a text PDF, pasted text or typed
    lines. Which OCR reader is best is Track B's B7; RapidOCR is used
-   meanwhile.
+   meanwhile. *Superseded 27 Nov:* a photo or scan now goes to Gemini 2.5
+   Flash-Lite on the image when online with a key (B7's recommended reader;
+   A4's 60 images payout exact 16 / 16 / 14 of 20 without the confirmation
+   step). This **sends the bill image to OpenRouter and Google**, which real
+   users would have to consent to; the screen says so and offers to keep it
+   on the computer. Offline, OCR + rules is still the reader, and it still
+   needs RapidOCR. Even the default reader gets 4 to 6 bills in 20 wrong, and
+   13 of those 14 reconcile, so the confirmation step stays the safeguard;
+   four of them fail for OCR too with every line found (probably long item
+   names cut by the image renderer), not investigated.
 8. **The claim form's field labels were transcribed from scanned pages** of
    IRDAI's circular. No document after 2020 that the project holds
    supersedes or amends the form (checked 27 Nov 2026; documents not held,
@@ -219,7 +228,15 @@ names the file where the evidence is.
     whole stay (Track A, A0.3), so the correct answer on a mixed stay is open.
 12. **Models are told which lines are non-payable**, so B3 measures rule
     application, not detection. The generator also charges "Oxygen mask" as
-    payable although it is on the IRDAI list.
+    payable although it is on the IRDAI list. *Updated 27 Nov:* bill
+    generator v2 (now the default) flags every line on the IRDAI list, so the
+    mask (List I item 62) is non-payable. Every stored set and every script
+    that reproduces a recorded result stays on v1, so no recorded number
+    moves; if they were rebuilt on v2 these would change: B3 dev 29/60, test
+    100/300, hard 38/100 cases; B7 82/200; the A4 evaluation 87/200 bills
+    (its truth already corrects the mask by name, so its results would not
+    move); the frozen holdout 55/150; holdout v2 103/300; R7 21/60; the
+    seed-11 basket 70/200.
 
 ### Models and statistics
 

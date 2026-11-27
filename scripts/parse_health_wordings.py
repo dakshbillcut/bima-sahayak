@@ -78,7 +78,7 @@ def _slug(text: str, n: int = 50) -> str:
 
 def main() -> None:
     meta = sources()
-    basket = [b.claim for b in generate_corpus(20, seed=11)]
+    basket = [b.claim for b in generate_corpus(20, seed=11, version=1)]
     OUT_SPECS.mkdir(parents=True, exist_ok=True)
     for old in OUT_SPECS.glob("*.json"):
         old.unlink()

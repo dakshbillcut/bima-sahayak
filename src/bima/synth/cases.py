@@ -52,7 +52,7 @@ from ..schemas.policy_spec import (
     SubLimit,
     WaitingPeriod,
 )
-from .bills import generate_bill
+from .bills import GENERATOR_VERSION, generate_bill
 
 DOC = "synth-b3"
 
@@ -244,11 +244,13 @@ class Case:
                 "claim": json.loads(self.claim.model_dump_json())}
 
 
-def make_case(rng: random.Random, claim_id: str) -> Case:
+def make_case(rng: random.Random, claim_id: str, *, bill_version: int = GENERATOR_VERSION) -> Case:
+    """One case. ``bill_version`` is the bill generator's (``bima.synth.bills``);
+    the stored B3 and B7 sets were built on version 1."""
     si = Decimal(rng.choice([300_000, 500_000, 500_000, 750_000, 1_000_000,
                              1_000_000, 1_500_000, 2_500_000]))
     spec = random_policy(rng, si)
-    claim = generate_bill(rng, sum_insured=si, claim_id=claim_id).claim
+    claim = generate_bill(rng, sum_insured=si, claim_id=claim_id, version=bill_version).claim
     diag = (claim.diagnosis or "").lower()
 
     if rng.random() < (0.5 if any(k in diag for k in ICU_LIKELY) else 0.08):
@@ -285,6 +287,6 @@ def make_case(rng: random.Random, claim_id: str) -> Case:
                 stratum=stratum(stages), repudiation_codes=codes)
 
 
-def generate_cases(n: int, *, seed: int) -> list[Case]:
+def generate_cases(n: int, *, seed: int, bill_version: int = GENERATOR_VERSION) -> list[Case]:
     rng = random.Random(seed)
-    return [make_case(rng, f"B3-{seed}-{i:05d}") for i in range(n)]
+    return [make_case(rng, f"B3-{seed}-{i:05d}", bill_version=bill_version) for i in range(n)]

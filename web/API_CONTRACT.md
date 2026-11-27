@@ -174,9 +174,9 @@ A4. What the policy should pay on the confirmed bill, and which of the insurer's
 
 ## `POST /api/claim/bill`
 
-A4. Read the final hospital bill into line items. Send `{text}`, or `{file_base64}` holding a PDF or an image.
+A4. Read the final hospital bill into line items. Send `{text}`, or `{file_base64}` holding a PDF or an image, and optionally `local_only: true`.
 
-`reading.method` says how it was read: `text`, `pdf_text` or `ocr`. An image needs the OCR engine; without it the response is a `400` that says so and asks for text. `reconciliation.status` is `ok`, `mismatch` (with the difference) or `no_total`; a mismatch is never repaired.
+`reading.method` says how it was read: `text`, `pdf_text`, `vision` or `ocr`. `reading.reader` says who turned it into lines: `text_rules`, `pdf_text_rules`, `vision_flashlite` or `ocr_rules`. **A photo or a scanned PDF goes to Gemini 2.5 Flash-Lite by default** (B7's recommended reader: payable exact 471 of 600 synthetic readings, about US$0.00029 a bill, median 2.6 s); then `reading.sent_outside` is `true`, `reading.model` names the model, `reading.cost_usd` is what the call cost and `reading.measured` carries B7's figures. It falls back to OCR + rules (`ocr_rules`) in offline mode, without an OpenRouter key, with `BIMA_BILL_READER=ocr`, when the request says `local_only: true`, or when the call fails or the reply is unusable; `reading.fallback_reason` says which. Typed text, PDF text layers and settlement letters never go to a model. Without the OCR engine as well, the response is a `400` that says so, with the fallback reason, and asks for text. `reconciliation.status` is `ok`, `mismatch` (with the difference) or `no_total`; a mismatch is never repaired.
 
 The response is a **draft** (`confirmed: false`). Show the lines for the user to check against the paper bill and edit; nothing is computed on them until they are sent back with `confirmed: true`. Bill reading has been measured on synthetic bills only, and `check` says so.
 

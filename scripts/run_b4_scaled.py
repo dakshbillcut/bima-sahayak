@@ -190,7 +190,7 @@ def main() -> None:
         sys.exit(1)
 
     cases = []
-    for bill in generate_corpus(args.claims, seed=SEED):
+    for bill in generate_corpus(args.claims, seed=SEED, version=1):
         spec = spec_for(bill.sum_insured,
                         exempt=["pharmacy", "consumables", "implant"])
         cases.append((spec, bill.claim, ground_truth(spec, bill.claim)))

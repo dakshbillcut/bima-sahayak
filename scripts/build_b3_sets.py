@@ -36,7 +36,7 @@ def draw(seed: int, quota: dict[str, int]) -> list:
     got: dict[str, list] = {k: [] for k in quota}
     repudiated = 0
     for i in range(POOL_LIMIT):
-        case = make_case(rng, f"B3-{seed}-{i:05d}")
+        case = make_case(rng, f"B3-{seed}-{i:05d}", bill_version=1)
         key = "stress" if "stress" in quota else case.stratum
         if key == "stress" and ("repudiated" in case.stages or interacting_rules(case.stages) < 4):
             continue

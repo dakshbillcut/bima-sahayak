@@ -53,7 +53,7 @@ def main() -> None:
     args = ap.parse_args()
 
     cases = []
-    for bill in generate_corpus(args.claims, seed=args.seed):
+    for bill in generate_corpus(args.claims, seed=args.seed, version=1):
         spec = spec_for(bill.sum_insured,
                         exempt=["pharmacy", "consumables", "implant"])
         cases.append((spec, bill.claim, adjudicate(spec, bill.claim).payable_amount))

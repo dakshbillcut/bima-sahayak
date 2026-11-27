@@ -38,7 +38,7 @@ METHODS = ["llm_direct", "llm_cot", "llm_structured", "pal"]
 
 def main() -> None:
     cases = []
-    for bill in generate_corpus(3, seed=777001):
+    for bill in generate_corpus(3, seed=777001, version=1):
         spec = spec_for(bill.sum_insured, exempt=["pharmacy", "consumables", "implant"])
         cases.append((spec, bill.claim, ground_truth(spec, bill.claim)))
     jobs = []

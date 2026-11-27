@@ -2,6 +2,9 @@
 
     python scripts/eval_a4_claims.py                 # text reading only (seconds)
     python scripts/eval_a4_claims.py --images        # plus clean / scan / poor images (OCR)
+    BIMA_MODE=online python scripts/eval_a4_claims.py --images --reader vision
+                                                     # images read by the default reader,
+                                                     # Flash-Lite (paid, cap B7_readers)
 
 **Everything here is synthetic**: the bills (``bima.synth.bills``, Track B's
 generator), the people, and the insurers' settlement letters. The policies are
@@ -411,7 +414,7 @@ def make_cases(rng: random.Random) -> list[dict]:
     proportionate = [s for s in with_room
                      if s["room_rent"]["proportionate_deduction_applies"]["value"]]
     cases = []
-    for i, bill in enumerate(generate_corpus(N_CASES, seed=SEED)):
+    for i, bill in enumerate(generate_corpus(N_CASES, seed=SEED, version=1)):
         sj = rng.choice((without, with_room, proportionate)[i % 3])
         c = bill.claim
         lines = [(ln.description, ln.head.value, ln.amount,
@@ -454,7 +457,11 @@ def run_case(case: dict, reading: str, r7=None) -> dict:
     status, read = dispatch("POST", "/api/claim/bill", payload)
     row = {"id": case["id"], "split": case["split"], "reading": reading,
            "uin": sj["uin"], "read_status": status, "true_pays": float(truth["pays"]),
-           "true_repudiated": truth["repudiated"]}
+           "true_repudiated": truth["repudiated"],
+           "reader": (read.get("reading") or {}).get("reader") if status == 200 else None,
+           "fallback_reason": (read.get("reading") or {}).get("fallback_reason")
+           if status == 200 else None,
+           "read_cost_usd": (read.get("reading") or {}).get("cost_usd") if status == 200 else None}
     if status != 200:
         row.update(error=read.get("error"), reconciled=False, lines=score_lines(t["lines"], []),
                    pays_exact=False, items=[], owed_error=None)
@@ -576,13 +583,35 @@ def main() -> None:
                     help="image readings use the first N test cases (OCR is slow)")
     ap.add_argument("--fresh", action="store_true",
                     help="discard checkpointed image rows first")
+    ap.add_argument("--reader", choices=("ocr", "vision"), default="ocr",
+                    help="image reader: ocr (OCR + rules, free; the October default) or "
+                         "vision (Flash-Lite, the A4 default since 27 Nov; paid, charged "
+                         "to B7_readers, replies cached in data/cache/a4_bill_vision)")
     args = ap.parse_args()
+    global OUT, PARTIAL
+    if args.reader == "vision":
+        from bima.bills import vision
+        os.environ["BIMA_BILL_READER_TASK"] = "B7_readers"
+        os.environ.setdefault("BIMA_BILL_VISION_CACHE", str(ROOT / "data" / "cache" / "a4_bill_vision"))
+        os.environ["BIMA_LEDGER_PURPOSE"] = "A4 image re-measure with the default reader (vision_flashlite)"
+        ok, why = vision.status()
+        if not ok:
+            raise SystemExit(f"--reader vision needs the image reader: {why}")
+        OUT = ROOT / "results" / "a4_claims_eval_vision.json"
+        PARTIAL = ROOT / "results" / "a4_claims_rows_vision.partial.jsonl"
+    else:
+        os.environ["BIMA_BILL_READER"] = "ocr"
 
     cases = make_cases(random.Random(SEED))[: args.limit]
     readings = ["text"]
     r7 = None
     ocr_note = "images not requested"
-    if args.images:
+    if args.images and args.reader == "vision":
+        r7 = _r7()
+        readings += ["clean", "scan", "poor"]
+        ocr_note = (f"images read by {args.reader} (bima.bills.vision); OCR + rules only "
+                    f"where it fell back (row 'reader')")
+    elif args.images:
         from bima.bills.reader import _ocr_engine
         engine, reason = _ocr_engine()
         if engine is None:
@@ -593,7 +622,7 @@ def main() -> None:
             ocr_note = ("RapidOCR via BIMA_OCR_VENDOR="
                         + os.environ.get("BIMA_OCR_VENDOR", "(installed)"))
 
-    out = {"design": {"seed": SEED, "cases": len(cases), "dev": N_DEV,
+    out = {"design": {"seed": SEED, "cases": len(cases), "dev": N_DEV, "image_reader": args.reader,
                       "test": len(cases) - N_DEV, "readings": readings, "ocr": ocr_note,
                       "confirmation_step": "not simulated: lines used as read",
                       "synthetic": "bills, people and settlement letters are synthetic"},

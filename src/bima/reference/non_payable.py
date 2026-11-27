@@ -358,7 +358,14 @@ _KEYWORDS: list[tuple[str, NonPayableItem]] = sorted(
 )
 
 
-def match(description: str) -> NonPayableItem | None:
+#: The same names and keywords with their spaces removed, for lines whose
+#: spaces the OCR lost ("Oxygenmaskadult"). Used only when asked for.
+_JOINED_INDEX: dict[str, NonPayableItem] = {k.replace(" ", ""): v for k, v in _INDEX.items()}
+_JOINED_KEYWORDS: list[tuple[str, NonPayableItem]] = sorted(
+    ((k.replace(" ", ""), item) for k, item in _KEYWORDS), key=lambda pair: -len(pair[0]))
+
+
+def match(description: str, *, joined: bool = False) -> NonPayableItem | None:
     """Match a bill line against the list.
 
     Exact match first, then longest-substring. Longest-first ordering matters:
@@ -369,6 +376,13 @@ def match(description: str) -> NonPayableItem | None:
     abbreviate heavily ("Neb kit", "Disp. syringe") and a fuzzy or learned
     matcher will beat it; the point here is a transparent, auditable default
     that a human can check line by line.
+
+    ``joined=True`` adds a fallback for text read by OCR, which on scans
+    drops spaces and glues the serial number on ("20Oxygenmaskadult"): when
+    nothing matched, the line and the list are compared with every space
+    removed and a leading serial number dropped. B7's scans had 291
+    non-payable lines that only this finds. Off by default, so callers that
+    read typed text keep exactly the matches they had.
     """
     normalised = _normalise(description)
     if not normalised:
@@ -378,6 +392,13 @@ def match(description: str) -> NonPayableItem | None:
     for keyword, item in _KEYWORDS:
         if keyword in normalised:
             return item
+    if joined:
+        squeezed = re.sub(r"^\d+", "", normalised.replace(" ", ""))
+        if squeezed in _JOINED_INDEX:
+            return _JOINED_INDEX[squeezed]
+        for keyword, item in _JOINED_KEYWORDS:
+            if keyword in squeezed:
+                return item
     return None
 
 

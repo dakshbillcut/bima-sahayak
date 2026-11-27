@@ -117,7 +117,9 @@ def _claim_lines(bill: Bill) -> list[ClaimLine]:
         if head is None:
             raise NeedInput(f"lines[{i}].head: not one of {sorted(HEADS)}")
         # Non-payable status comes from the IRDAI table, never from the caller.
-        hit = match_non_payable(desc)
+        # joined: lines read from a scan may have lost their spaces
+        # ("Oxygenmaskadult"); see bima.reference.non_payable.match.
+        hit = match_non_payable(desc, joined=True)
         out.append(ClaimLine(
             description=desc, head=head, amount=amount,
             qty=Decimal(str(row["qty"])) if row.get("qty") is not None else None,

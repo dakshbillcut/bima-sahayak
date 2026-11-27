@@ -87,7 +87,7 @@ def main() -> None:
         print(f"excluded:  {', '.join(dropped)} "
               f"(A1: 97% unparsed on this task, 50s/call)")
 
-    bills = generate_corpus(args.claims, seed=11)
+    bills = generate_corpus(args.claims, seed=11, version=1)
     cases = []
     for bill in bills:
         spec = spec_for(bill.sum_insured, exempt=["pharmacy", "consumables", "implant"])

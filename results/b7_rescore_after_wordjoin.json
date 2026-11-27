@@ -1,0 +1,2952 @@
+{
+  "synthetic": true,
+  "letters": "v2",
+  "what": "B7 stored readings re-scored; stored = heads as B7 recorded them, current = re-parsed (ocr_rules) or re-classified (LLM arms) with today's code",
+  "not_a_first_look": "B7 results were published before this re-score, and the classify_head word-join fix was written from B7 failure examples",
+  "arms": {
+    "ocr_rules": {
+      "stored": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.9871,
+          "line_recall_cluster95": [
+            0.9846,
+            0.9895
+          ],
+          "bills_all_lines_found": {
+            "k": 466,
+            "n": 600,
+            "wilson95": [
+              0.7416,
+              0.8082
+            ]
+          },
+          "head_accuracy_payable_found": 0.9313,
+          "spurious_lines_per_bill": 0.873,
+          "reconciled": {
+            "k": 194,
+            "n": 600,
+            "wilson95": [
+              0.2871,
+              0.3618
+            ]
+          },
+          "payable_exact": {
+            "k": 204,
+            "n": 600,
+            "wilson95": [
+              0.3032,
+              0.3788
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 104,
+            "flagged_false": 37,
+            "missed": 103,
+            "missed_as_unclear": 93,
+            "precision": 0.7376,
+            "precision_wilson95": [
+              0.6594,
+              0.8032
+            ],
+            "recall": 0.5024,
+            "recall_wilson95": [
+              0.4349,
+              0.5699
+            ]
+          },
+          "owed_exact": {
+            "k": 224,
+            "n": 600,
+            "wilson95": [
+              0.3356,
+              0.4127
+            ]
+          },
+          "owed_mean_abs_error_rs": 81224.46,
+          "cost_usd_total": 0.0,
+          "cost_usd_per_bill": 0.0,
+          "seconds_median": 15.3,
+          "seconds_p95": 26.34
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9953,
+            "line_recall_cluster95": [
+              0.9933,
+              0.9971
+            ],
+            "bills_all_lines_found": {
+              "k": 177,
+              "n": 200,
+              "wilson95": [
+                0.8334,
+                0.9221
+              ]
+            },
+            "head_accuracy_payable_found": 0.9834,
+            "spurious_lines_per_bill": 0.725,
+            "reconciled": {
+              "k": 53,
+              "n": 200,
+              "wilson95": [
+                0.2087,
+                0.3302
+              ]
+            },
+            "payable_exact": {
+              "k": 71,
+              "n": 200,
+              "wilson95": [
+                0.292,
+                0.4235
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 39,
+              "flagged_false": 8,
+              "missed": 30,
+              "missed_as_unclear": 27,
+              "precision": 0.8298,
+              "precision_wilson95": [
+                0.6986,
+                0.9111
+              ],
+              "recall": 0.5652,
+              "recall_wilson95": [
+                0.4479,
+                0.6757
+              ]
+            },
+            "owed_exact": {
+              "k": 74,
+              "n": 200,
+              "wilson95": [
+                0.3061,
+                0.4388
+              ]
+            },
+            "owed_mean_abs_error_rs": 91670.54,
+            "cost_usd_total": 0.0,
+            "cost_usd_per_bill": 0.0,
+            "seconds_median": 15.73,
+            "seconds_p95": 26.72
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9744,
+            "line_recall_cluster95": [
+              0.9685,
+              0.9802
+            ],
+            "bills_all_lines_found": {
+              "k": 129,
+              "n": 200,
+              "wilson95": [
+                0.5765,
+                0.708
+              ]
+            },
+            "head_accuracy_payable_found": 0.9396,
+            "spurious_lines_per_bill": 1.0,
+            "reconciled": {
+              "k": 91,
+              "n": 200,
+              "wilson95": [
+                0.3875,
+                0.5242
+              ]
+            },
+            "payable_exact": {
+              "k": 81,
+              "n": 200,
+              "wilson95": [
+                0.3394,
+                0.4742
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 37,
+              "flagged_false": 23,
+              "missed": 32,
+              "missed_as_unclear": 29,
+              "precision": 0.6167,
+              "precision_wilson95": [
+                0.4902,
+                0.7291
+              ],
+              "recall": 0.5362,
+              "recall_wilson95": [
+                0.4198,
+                0.6489
+              ]
+            },
+            "owed_exact": {
+              "k": 96,
+              "n": 200,
+              "wilson95": [
+                0.4118,
+                0.549
+              ]
+            },
+            "owed_mean_abs_error_rs": 50594.88,
+            "cost_usd_total": 0.0,
+            "cost_usd_per_bill": 0.0,
+            "seconds_median": 15.0,
+            "seconds_p95": 25.32
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9917,
+            "line_recall_cluster95": [
+              0.989,
+              0.9939
+            ],
+            "bills_all_lines_found": {
+              "k": 160,
+              "n": 200,
+              "wilson95": [
+                0.7391,
+                0.8495
+              ]
+            },
+            "head_accuracy_payable_found": 0.8708,
+            "spurious_lines_per_bill": 0.895,
+            "reconciled": {
+              "k": 50,
+              "n": 200,
+              "wilson95": [
+                0.1951,
+                0.3143
+              ]
+            },
+            "payable_exact": {
+              "k": 52,
+              "n": 200,
+              "wilson95": [
+                0.2041,
+                0.3249
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 28,
+              "flagged_false": 6,
+              "missed": 41,
+              "missed_as_unclear": 37,
+              "precision": 0.8235,
+              "precision_wilson95": [
+                0.6649,
+                0.9165
+              ],
+              "recall": 0.4058,
+              "recall_wilson95": [
+                0.2979,
+                0.5236
+              ]
+            },
+            "owed_exact": {
+              "k": 54,
+              "n": 200,
+              "wilson95": [
+                0.2132,
+                0.3354
+              ]
+            },
+            "owed_mean_abs_error_rs": 101407.97,
+            "cost_usd_total": 0.0,
+            "cost_usd_per_bill": 0.0,
+            "seconds_median": 15.31,
+            "seconds_p95": 26.13
+          }
+        }
+      },
+      "current": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.9871,
+          "line_recall_cluster95": [
+            0.9846,
+            0.9895
+          ],
+          "bills_all_lines_found": {
+            "k": 466,
+            "n": 600,
+            "wilson95": [
+              0.7416,
+              0.8082
+            ]
+          },
+          "head_accuracy_payable_found": 0.9848,
+          "spurious_lines_per_bill": 0.873,
+          "reconciled": {
+            "k": 194,
+            "n": 600,
+            "wilson95": [
+              0.2871,
+              0.3618
+            ]
+          },
+          "payable_exact": {
+            "k": 206,
+            "n": 600,
+            "wilson95": [
+              0.3064,
+              0.3822
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 104,
+            "flagged_false": 34,
+            "missed": 103,
+            "missed_as_unclear": 93,
+            "precision": 0.7536,
+            "precision_wilson95": [
+              0.6755,
+              0.818
+            ],
+            "recall": 0.5024,
+            "recall_wilson95": [
+              0.4349,
+              0.5699
+            ]
+          },
+          "owed_exact": {
+            "k": 224,
+            "n": 600,
+            "wilson95": [
+              0.3356,
+              0.4127
+            ]
+          },
+          "owed_mean_abs_error_rs": 81451.15,
+          "cost_usd_total": 0.0,
+          "cost_usd_per_bill": 0.0,
+          "seconds_median": 15.3,
+          "seconds_p95": 26.34
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9953,
+            "line_recall_cluster95": [
+              0.9933,
+              0.9971
+            ],
+            "bills_all_lines_found": {
+              "k": 177,
+              "n": 200,
+              "wilson95": [
+                0.8334,
+                0.9221
+              ]
+            },
+            "head_accuracy_payable_found": 0.9865,
+            "spurious_lines_per_bill": 0.725,
+            "reconciled": {
+              "k": 53,
+              "n": 200,
+              "wilson95": [
+                0.2087,
+                0.3302
+              ]
+            },
+            "payable_exact": {
+              "k": 71,
+              "n": 200,
+              "wilson95": [
+                0.292,
+                0.4235
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 39,
+              "flagged_false": 8,
+              "missed": 30,
+              "missed_as_unclear": 27,
+              "precision": 0.8298,
+              "precision_wilson95": [
+                0.6986,
+                0.9111
+              ],
+              "recall": 0.5652,
+              "recall_wilson95": [
+                0.4479,
+                0.6757
+              ]
+            },
+            "owed_exact": {
+              "k": 74,
+              "n": 200,
+              "wilson95": [
+                0.3061,
+                0.4388
+              ]
+            },
+            "owed_mean_abs_error_rs": 91671.95,
+            "cost_usd_total": 0.0,
+            "cost_usd_per_bill": 0.0,
+            "seconds_median": 15.73,
+            "seconds_p95": 26.72
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9744,
+            "line_recall_cluster95": [
+              0.9685,
+              0.9802
+            ],
+            "bills_all_lines_found": {
+              "k": 129,
+              "n": 200,
+              "wilson95": [
+                0.5765,
+                0.708
+              ]
+            },
+            "head_accuracy_payable_found": 0.9838,
+            "spurious_lines_per_bill": 1.0,
+            "reconciled": {
+              "k": 91,
+              "n": 200,
+              "wilson95": [
+                0.3875,
+                0.5242
+              ]
+            },
+            "payable_exact": {
+              "k": 83,
+              "n": 200,
+              "wilson95": [
+                0.3489,
+                0.4843
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 37,
+              "flagged_false": 20,
+              "missed": 32,
+              "missed_as_unclear": 29,
+              "precision": 0.6491,
+              "precision_wilson95": [
+                0.5194,
+                0.76
+              ],
+              "recall": 0.5362,
+              "recall_wilson95": [
+                0.4198,
+                0.6489
+              ]
+            },
+            "owed_exact": {
+              "k": 96,
+              "n": 200,
+              "wilson95": [
+                0.4118,
+                0.549
+              ]
+            },
+            "owed_mean_abs_error_rs": 50760.91,
+            "cost_usd_total": 0.0,
+            "cost_usd_per_bill": 0.0,
+            "seconds_median": 15.0,
+            "seconds_p95": 25.32
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9917,
+            "line_recall_cluster95": [
+              0.989,
+              0.9939
+            ],
+            "bills_all_lines_found": {
+              "k": 160,
+              "n": 200,
+              "wilson95": [
+                0.7391,
+                0.8495
+              ]
+            },
+            "head_accuracy_payable_found": 0.9841,
+            "spurious_lines_per_bill": 0.895,
+            "reconciled": {
+              "k": 50,
+              "n": 200,
+              "wilson95": [
+                0.1951,
+                0.3143
+              ]
+            },
+            "payable_exact": {
+              "k": 52,
+              "n": 200,
+              "wilson95": [
+                0.2041,
+                0.3249
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 28,
+              "flagged_false": 6,
+              "missed": 41,
+              "missed_as_unclear": 37,
+              "precision": 0.8235,
+              "precision_wilson95": [
+                0.6649,
+                0.9165
+              ],
+              "recall": 0.4058,
+              "recall_wilson95": [
+                0.2979,
+                0.5236
+              ]
+            },
+            "owed_exact": {
+              "k": 54,
+              "n": 200,
+              "wilson95": [
+                0.2132,
+                0.3354
+              ]
+            },
+            "owed_mean_abs_error_rs": 101920.59,
+            "cost_usd_total": 0.0,
+            "cost_usd_per_bill": 0.0,
+            "seconds_median": 15.31,
+            "seconds_p95": 26.13
+          }
+        }
+      }
+    },
+    "ocr_llm_haiku55": {
+      "stored": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.9936,
+          "line_recall_cluster95": [
+            0.9921,
+            0.9952
+          ],
+          "bills_all_lines_found": {
+            "k": 513,
+            "n": 600,
+            "wilson95": [
+              0.8246,
+              0.8809
+            ]
+          },
+          "head_accuracy_payable_found": 0.949,
+          "spurious_lines_per_bill": 0.127,
+          "reconciled": {
+            "k": 579,
+            "n": 600,
+            "wilson95": [
+              0.9471,
+              0.977
+            ]
+          },
+          "payable_exact": {
+            "k": 350,
+            "n": 600,
+            "wilson95": [
+              0.5435,
+              0.6221
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 113,
+            "flagged_false": 31,
+            "missed": 94,
+            "missed_as_unclear": 93,
+            "precision": 0.7847,
+            "precision_wilson95": [
+              0.7107,
+              0.844
+            ],
+            "recall": 0.5459,
+            "recall_wilson95": [
+              0.4778,
+              0.6123
+            ]
+          },
+          "owed_exact": {
+            "k": 364,
+            "n": 600,
+            "wilson95": [
+              0.567,
+              0.645
+            ]
+          },
+          "owed_mean_abs_error_rs": 605.11,
+          "cost_usd_total": 0.2161,
+          "cost_usd_per_bill": 0.00036,
+          "seconds_median": 2.45,
+          "seconds_p95": 12.25
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9965,
+            "line_recall_cluster95": [
+              0.9946,
+              0.9981
+            ],
+            "bills_all_lines_found": {
+              "k": 183,
+              "n": 200,
+              "wilson95": [
+                0.8681,
+                0.9463
+              ]
+            },
+            "head_accuracy_payable_found": 0.9837,
+            "spurious_lines_per_bill": 0.07,
+            "reconciled": {
+              "k": 196,
+              "n": 200,
+              "wilson95": [
+                0.9497,
+                0.9922
+              ]
+            },
+            "payable_exact": {
+              "k": 159,
+              "n": 200,
+              "wilson95": [
+                0.7337,
+                0.8451
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 42,
+              "flagged_false": 7,
+              "missed": 27,
+              "missed_as_unclear": 27,
+              "precision": 0.8571,
+              "precision_wilson95": [
+                0.7333,
+                0.929
+              ],
+              "recall": 0.6087,
+              "recall_wilson95": [
+                0.4907,
+                0.7152
+              ]
+            },
+            "owed_exact": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "owed_mean_abs_error_rs": 180.83,
+            "cost_usd_total": 0.0703,
+            "cost_usd_per_bill": 0.00035,
+            "seconds_median": 2.45,
+            "seconds_p95": 12.25
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9917,
+            "line_recall_cluster95": [
+              0.9893,
+              0.9941
+            ],
+            "bills_all_lines_found": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "head_accuracy_payable_found": 0.9635,
+            "spurious_lines_per_bill": 0.145,
+            "reconciled": {
+              "k": 188,
+              "n": 200,
+              "wilson95": [
+                0.8981,
+                0.9653
+              ]
+            },
+            "payable_exact": {
+              "k": 117,
+              "n": 200,
+              "wilson95": [
+                0.5157,
+                0.6511
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 40,
+              "flagged_false": 12,
+              "missed": 29,
+              "missed_as_unclear": 29,
+              "precision": 0.7692,
+              "precision_wilson95": [
+                0.6387,
+                0.8628
+              ],
+              "recall": 0.5797,
+              "recall_wilson95": [
+                0.4621,
+                0.6889
+              ]
+            },
+            "owed_exact": {
+              "k": 123,
+              "n": 200,
+              "wilson95": [
+                0.546,
+                0.6797
+              ]
+            },
+            "owed_mean_abs_error_rs": 482.89,
+            "cost_usd_total": 0.0731,
+            "cost_usd_per_bill": 0.00037,
+            "seconds_median": 2.45,
+            "seconds_p95": 12.25
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9926,
+            "line_recall_cluster95": [
+              0.9903,
+              0.9951
+            ],
+            "bills_all_lines_found": {
+              "k": 168,
+              "n": 200,
+              "wilson95": [
+                0.7829,
+                0.8843
+              ]
+            },
+            "head_accuracy_payable_found": 0.8998,
+            "spurious_lines_per_bill": 0.165,
+            "reconciled": {
+              "k": 195,
+              "n": 200,
+              "wilson95": [
+                0.9428,
+                0.9893
+              ]
+            },
+            "payable_exact": {
+              "k": 74,
+              "n": 200,
+              "wilson95": [
+                0.3061,
+                0.4388
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 31,
+              "flagged_false": 12,
+              "missed": 38,
+              "missed_as_unclear": 37,
+              "precision": 0.7209,
+              "precision_wilson95": [
+                0.5731,
+                0.8325
+              ],
+              "recall": 0.4493,
+              "recall_wilson95": [
+                0.3377,
+                0.5662
+              ]
+            },
+            "owed_exact": {
+              "k": 79,
+              "n": 200,
+              "wilson95": [
+                0.3298,
+                0.4641
+              ]
+            },
+            "owed_mean_abs_error_rs": 1151.63,
+            "cost_usd_total": 0.0728,
+            "cost_usd_per_bill": 0.00036,
+            "seconds_median": 2.45,
+            "seconds_p95": 12.25
+          }
+        }
+      },
+      "current": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.9936,
+          "line_recall_cluster95": [
+            0.9921,
+            0.9952
+          ],
+          "bills_all_lines_found": {
+            "k": 513,
+            "n": 600,
+            "wilson95": [
+              0.8246,
+              0.8809
+            ]
+          },
+          "head_accuracy_payable_found": 0.9847,
+          "spurious_lines_per_bill": 0.127,
+          "reconciled": {
+            "k": 579,
+            "n": 600,
+            "wilson95": [
+              0.9471,
+              0.977
+            ]
+          },
+          "payable_exact": {
+            "k": 352,
+            "n": 600,
+            "wilson95": [
+              0.5468,
+              0.6254
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 114,
+            "flagged_false": 24,
+            "missed": 93,
+            "missed_as_unclear": 93,
+            "precision": 0.8261,
+            "precision_wilson95": [
+              0.7543,
+              0.8803
+            ],
+            "recall": 0.5507,
+            "recall_wilson95": [
+              0.4827,
+              0.6169
+            ]
+          },
+          "owed_exact": {
+            "k": 362,
+            "n": 600,
+            "wilson95": [
+              0.5637,
+              0.6417
+            ]
+          },
+          "owed_mean_abs_error_rs": 597.05,
+          "cost_usd_total": 0.2161,
+          "cost_usd_per_bill": 0.00036,
+          "seconds_median": 2.45,
+          "seconds_p95": 12.25
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9965,
+            "line_recall_cluster95": [
+              0.9946,
+              0.9981
+            ],
+            "bills_all_lines_found": {
+              "k": 183,
+              "n": 200,
+              "wilson95": [
+                0.8681,
+                0.9463
+              ]
+            },
+            "head_accuracy_payable_found": 0.9865,
+            "spurious_lines_per_bill": 0.07,
+            "reconciled": {
+              "k": 196,
+              "n": 200,
+              "wilson95": [
+                0.9497,
+                0.9922
+              ]
+            },
+            "payable_exact": {
+              "k": 159,
+              "n": 200,
+              "wilson95": [
+                0.7337,
+                0.8451
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 42,
+              "flagged_false": 7,
+              "missed": 27,
+              "missed_as_unclear": 27,
+              "precision": 0.8571,
+              "precision_wilson95": [
+                0.7333,
+                0.929
+              ],
+              "recall": 0.6087,
+              "recall_wilson95": [
+                0.4907,
+                0.7152
+              ]
+            },
+            "owed_exact": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "owed_mean_abs_error_rs": 182.24,
+            "cost_usd_total": 0.0703,
+            "cost_usd_per_bill": 0.00035,
+            "seconds_median": 2.45,
+            "seconds_p95": 12.25
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9917,
+            "line_recall_cluster95": [
+              0.9893,
+              0.9941
+            ],
+            "bills_all_lines_found": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "head_accuracy_payable_found": 0.9839,
+            "spurious_lines_per_bill": 0.145,
+            "reconciled": {
+              "k": 188,
+              "n": 200,
+              "wilson95": [
+                0.8981,
+                0.9653
+              ]
+            },
+            "payable_exact": {
+              "k": 118,
+              "n": 200,
+              "wilson95": [
+                0.5208,
+                0.6558
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 40,
+              "flagged_false": 11,
+              "missed": 29,
+              "missed_as_unclear": 29,
+              "precision": 0.7843,
+              "precision_wilson95": [
+                0.6537,
+                0.8751
+              ],
+              "recall": 0.5797,
+              "recall_wilson95": [
+                0.4621,
+                0.6889
+              ]
+            },
+            "owed_exact": {
+              "k": 124,
+              "n": 200,
+              "wilson95": [
+                0.5511,
+                0.6844
+              ]
+            },
+            "owed_mean_abs_error_rs": 469.81,
+            "cost_usd_total": 0.0731,
+            "cost_usd_per_bill": 0.00037,
+            "seconds_median": 2.45,
+            "seconds_p95": 12.25
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9926,
+            "line_recall_cluster95": [
+              0.9903,
+              0.9951
+            ],
+            "bills_all_lines_found": {
+              "k": 168,
+              "n": 200,
+              "wilson95": [
+                0.7829,
+                0.8843
+              ]
+            },
+            "head_accuracy_payable_found": 0.9839,
+            "spurious_lines_per_bill": 0.165,
+            "reconciled": {
+              "k": 195,
+              "n": 200,
+              "wilson95": [
+                0.9428,
+                0.9893
+              ]
+            },
+            "payable_exact": {
+              "k": 75,
+              "n": 200,
+              "wilson95": [
+                0.3109,
+                0.4439
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 32,
+              "flagged_false": 6,
+              "missed": 37,
+              "missed_as_unclear": 37,
+              "precision": 0.8421,
+              "precision_wilson95": [
+                0.6958,
+                0.9256
+              ],
+              "recall": 0.4638,
+              "recall_wilson95": [
+                0.3511,
+                0.5802
+              ]
+            },
+            "owed_exact": {
+              "k": 76,
+              "n": 200,
+              "wilson95": [
+                0.3156,
+                0.4489
+              ]
+            },
+            "owed_mean_abs_error_rs": 1139.11,
+            "cost_usd_total": 0.0728,
+            "cost_usd_per_bill": 0.00036,
+            "seconds_median": 2.45,
+            "seconds_p95": 12.25
+          }
+        }
+      }
+    },
+    "ocr_llm_flashlite": {
+      "stored": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.991,
+          "line_recall_cluster95": [
+            0.9883,
+            0.9931
+          ],
+          "bills_all_lines_found": {
+            "k": 492,
+            "n": 600,
+            "wilson95": [
+              0.7873,
+              0.8487
+            ]
+          },
+          "head_accuracy_payable_found": 0.9489,
+          "spurious_lines_per_bill": 0.187,
+          "reconciled": {
+            "k": 567,
+            "n": 600,
+            "wilson95": [
+              0.9238,
+              0.9606
+            ]
+          },
+          "payable_exact": {
+            "k": 345,
+            "n": 600,
+            "wilson95": [
+              0.5351,
+              0.614
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 113,
+            "flagged_false": 33,
+            "missed": 94,
+            "missed_as_unclear": 93,
+            "precision": 0.774,
+            "precision_wilson95": [
+              0.6996,
+              0.8343
+            ],
+            "recall": 0.5459,
+            "recall_wilson95": [
+              0.4778,
+              0.6123
+            ]
+          },
+          "owed_exact": {
+            "k": 360,
+            "n": 600,
+            "wilson95": [
+              0.5603,
+              0.6384
+            ]
+          },
+          "owed_mean_abs_error_rs": 628.66,
+          "cost_usd_total": 0.2437,
+          "cost_usd_per_bill": 0.00041,
+          "seconds_median": 0.78,
+          "seconds_p95": 1.02
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9938,
+            "line_recall_cluster95": [
+              0.991,
+              0.9959
+            ],
+            "bills_all_lines_found": {
+              "k": 173,
+              "n": 200,
+              "wilson95": [
+                0.8107,
+                0.9055
+              ]
+            },
+            "head_accuracy_payable_found": 0.9841,
+            "spurious_lines_per_bill": 0.125,
+            "reconciled": {
+              "k": 189,
+              "n": 200,
+              "wilson95": [
+                0.9042,
+                0.969
+              ]
+            },
+            "payable_exact": {
+              "k": 155,
+              "n": 200,
+              "wilson95": [
+                0.7123,
+                0.8274
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 42,
+              "flagged_false": 10,
+              "missed": 27,
+              "missed_as_unclear": 27,
+              "precision": 0.8077,
+              "precision_wilson95": [
+                0.681,
+                0.892
+              ],
+              "recall": 0.6087,
+              "recall_wilson95": [
+                0.4907,
+                0.7152
+              ]
+            },
+            "owed_exact": {
+              "k": 159,
+              "n": 200,
+              "wilson95": [
+                0.7337,
+                0.8451
+              ]
+            },
+            "owed_mean_abs_error_rs": 228.33,
+            "cost_usd_total": 0.0815,
+            "cost_usd_per_bill": 0.00041,
+            "seconds_median": 0.78,
+            "seconds_p95": 1.02
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9878,
+            "line_recall_cluster95": [
+              0.9837,
+              0.9913
+            ],
+            "bills_all_lines_found": {
+              "k": 155,
+              "n": 200,
+              "wilson95": [
+                0.7123,
+                0.8274
+              ]
+            },
+            "head_accuracy_payable_found": 0.9641,
+            "spurious_lines_per_bill": 0.25,
+            "reconciled": {
+              "k": 187,
+              "n": 200,
+              "wilson95": [
+                0.892,
+                0.9616
+              ]
+            },
+            "payable_exact": {
+              "k": 118,
+              "n": 200,
+              "wilson95": [
+                0.5208,
+                0.6558
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 40,
+              "flagged_false": 10,
+              "missed": 29,
+              "missed_as_unclear": 29,
+              "precision": 0.8,
+              "precision_wilson95": [
+                0.6696,
+                0.8876
+              ],
+              "recall": 0.5797,
+              "recall_wilson95": [
+                0.4621,
+                0.6889
+              ]
+            },
+            "owed_exact": {
+              "k": 123,
+              "n": 200,
+              "wilson95": [
+                0.546,
+                0.6797
+              ]
+            },
+            "owed_mean_abs_error_rs": 482.49,
+            "cost_usd_total": 0.081,
+            "cost_usd_per_bill": 0.00041,
+            "seconds_median": 0.78,
+            "seconds_p95": 1.02
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9915,
+            "line_recall_cluster95": [
+              0.988,
+              0.9941
+            ],
+            "bills_all_lines_found": {
+              "k": 164,
+              "n": 200,
+              "wilson95": [
+                0.7609,
+                0.8671
+              ]
+            },
+            "head_accuracy_payable_found": 0.8986,
+            "spurious_lines_per_bill": 0.185,
+            "reconciled": {
+              "k": 191,
+              "n": 200,
+              "wilson95": [
+                0.9167,
+                0.9761
+              ]
+            },
+            "payable_exact": {
+              "k": 72,
+              "n": 200,
+              "wilson95": [
+                0.2967,
+                0.4286
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 31,
+              "flagged_false": 13,
+              "missed": 38,
+              "missed_as_unclear": 37,
+              "precision": 0.7045,
+              "precision_wilson95": [
+                0.5578,
+                0.8184
+              ],
+              "recall": 0.4493,
+              "recall_wilson95": [
+                0.3377,
+                0.5662
+              ]
+            },
+            "owed_exact": {
+              "k": 78,
+              "n": 200,
+              "wilson95": [
+                0.3251,
+                0.4591
+              ]
+            },
+            "owed_mean_abs_error_rs": 1175.18,
+            "cost_usd_total": 0.0812,
+            "cost_usd_per_bill": 0.00041,
+            "seconds_median": 0.78,
+            "seconds_p95": 1.02
+          }
+        }
+      },
+      "current": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.991,
+          "line_recall_cluster95": [
+            0.9883,
+            0.9931
+          ],
+          "bills_all_lines_found": {
+            "k": 492,
+            "n": 600,
+            "wilson95": [
+              0.7873,
+              0.8487
+            ]
+          },
+          "head_accuracy_payable_found": 0.9853,
+          "spurious_lines_per_bill": 0.187,
+          "reconciled": {
+            "k": 567,
+            "n": 600,
+            "wilson95": [
+              0.9238,
+              0.9606
+            ]
+          },
+          "payable_exact": {
+            "k": 347,
+            "n": 600,
+            "wilson95": [
+              0.5384,
+              0.6172
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 114,
+            "flagged_false": 26,
+            "missed": 93,
+            "missed_as_unclear": 93,
+            "precision": 0.8143,
+            "precision_wilson95": [
+              0.7418,
+              0.87
+            ],
+            "recall": 0.5507,
+            "recall_wilson95": [
+              0.4827,
+              0.6169
+            ]
+          },
+          "owed_exact": {
+            "k": 358,
+            "n": 600,
+            "wilson95": [
+              0.5569,
+              0.6352
+            ]
+          },
+          "owed_mean_abs_error_rs": 620.6,
+          "cost_usd_total": 0.2437,
+          "cost_usd_per_bill": 0.00041,
+          "seconds_median": 0.78,
+          "seconds_p95": 1.02
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9938,
+            "line_recall_cluster95": [
+              0.991,
+              0.9959
+            ],
+            "bills_all_lines_found": {
+              "k": 173,
+              "n": 200,
+              "wilson95": [
+                0.8107,
+                0.9055
+              ]
+            },
+            "head_accuracy_payable_found": 0.9869,
+            "spurious_lines_per_bill": 0.125,
+            "reconciled": {
+              "k": 189,
+              "n": 200,
+              "wilson95": [
+                0.9042,
+                0.969
+              ]
+            },
+            "payable_exact": {
+              "k": 155,
+              "n": 200,
+              "wilson95": [
+                0.7123,
+                0.8274
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 42,
+              "flagged_false": 10,
+              "missed": 27,
+              "missed_as_unclear": 27,
+              "precision": 0.8077,
+              "precision_wilson95": [
+                0.681,
+                0.892
+              ],
+              "recall": 0.6087,
+              "recall_wilson95": [
+                0.4907,
+                0.7152
+              ]
+            },
+            "owed_exact": {
+              "k": 159,
+              "n": 200,
+              "wilson95": [
+                0.7337,
+                0.8451
+              ]
+            },
+            "owed_mean_abs_error_rs": 229.74,
+            "cost_usd_total": 0.0815,
+            "cost_usd_per_bill": 0.00041,
+            "seconds_median": 0.78,
+            "seconds_p95": 1.02
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9878,
+            "line_recall_cluster95": [
+              0.9837,
+              0.9913
+            ],
+            "bills_all_lines_found": {
+              "k": 155,
+              "n": 200,
+              "wilson95": [
+                0.7123,
+                0.8274
+              ]
+            },
+            "head_accuracy_payable_found": 0.9843,
+            "spurious_lines_per_bill": 0.25,
+            "reconciled": {
+              "k": 187,
+              "n": 200,
+              "wilson95": [
+                0.892,
+                0.9616
+              ]
+            },
+            "payable_exact": {
+              "k": 119,
+              "n": 200,
+              "wilson95": [
+                0.5258,
+                0.6606
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 40,
+              "flagged_false": 9,
+              "missed": 29,
+              "missed_as_unclear": 29,
+              "precision": 0.8163,
+              "precision_wilson95": [
+                0.6864,
+                0.9002
+              ],
+              "recall": 0.5797,
+              "recall_wilson95": [
+                0.4621,
+                0.6889
+              ]
+            },
+            "owed_exact": {
+              "k": 124,
+              "n": 200,
+              "wilson95": [
+                0.5511,
+                0.6844
+              ]
+            },
+            "owed_mean_abs_error_rs": 469.41,
+            "cost_usd_total": 0.081,
+            "cost_usd_per_bill": 0.00041,
+            "seconds_median": 0.78,
+            "seconds_p95": 1.02
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9915,
+            "line_recall_cluster95": [
+              0.988,
+              0.9941
+            ],
+            "bills_all_lines_found": {
+              "k": 164,
+              "n": 200,
+              "wilson95": [
+                0.7609,
+                0.8671
+              ]
+            },
+            "head_accuracy_payable_found": 0.9846,
+            "spurious_lines_per_bill": 0.185,
+            "reconciled": {
+              "k": 191,
+              "n": 200,
+              "wilson95": [
+                0.9167,
+                0.9761
+              ]
+            },
+            "payable_exact": {
+              "k": 73,
+              "n": 200,
+              "wilson95": [
+                0.3014,
+                0.4337
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 32,
+              "flagged_false": 7,
+              "missed": 37,
+              "missed_as_unclear": 37,
+              "precision": 0.8205,
+              "precision_wilson95": [
+                0.6733,
+                0.9102
+              ],
+              "recall": 0.4638,
+              "recall_wilson95": [
+                0.3511,
+                0.5802
+              ]
+            },
+            "owed_exact": {
+              "k": 75,
+              "n": 200,
+              "wilson95": [
+                0.3109,
+                0.4439
+              ]
+            },
+            "owed_mean_abs_error_rs": 1162.66,
+            "cost_usd_total": 0.0812,
+            "cost_usd_per_bill": 0.00041,
+            "seconds_median": 0.78,
+            "seconds_p95": 1.02
+          }
+        }
+      }
+    },
+    "vision_haiku55": {
+      "stored": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.949,
+          "line_recall_cluster95": [
+            0.9345,
+            0.9622
+          ],
+          "bills_all_lines_found": {
+            "k": 523,
+            "n": 600,
+            "wilson95": [
+              0.8425,
+              0.8961
+            ]
+          },
+          "head_accuracy_payable_found": 0.9925,
+          "spurious_lines_per_bill": 1.272,
+          "reconciled": {
+            "k": 559,
+            "n": 600,
+            "wilson95": [
+              0.9086,
+              0.9492
+            ]
+          },
+          "payable_exact": {
+            "k": 462,
+            "n": 600,
+            "wilson95": [
+              0.7347,
+              0.8019
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 128,
+            "flagged_false": 31,
+            "missed": 79,
+            "missed_as_unclear": 76,
+            "precision": 0.805,
+            "precision_wilson95": [
+              0.7366,
+              0.8591
+            ],
+            "recall": 0.6184,
+            "recall_wilson95": [
+              0.5506,
+              0.6818
+            ]
+          },
+          "owed_exact": {
+            "k": 481,
+            "n": 600,
+            "wilson95": [
+              0.7679,
+              0.8316
+            ]
+          },
+          "owed_mean_abs_error_rs": 648.6,
+          "cost_usd_total": 0.3244,
+          "cost_usd_per_bill": 0.00054,
+          "seconds_median": 2.45,
+          "seconds_p95": 3.42
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9977,
+            "line_recall_cluster95": [
+              0.9964,
+              0.9989
+            ],
+            "bills_all_lines_found": {
+              "k": 188,
+              "n": 200,
+              "wilson95": [
+                0.8981,
+                0.9653
+              ]
+            },
+            "head_accuracy_payable_found": 0.9923,
+            "spurious_lines_per_bill": 0.05,
+            "reconciled": {
+              "k": 198,
+              "n": 200,
+              "wilson95": [
+                0.9643,
+                0.9973
+              ]
+            },
+            "payable_exact": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 44,
+              "flagged_false": 4,
+              "missed": 25,
+              "missed_as_unclear": 25,
+              "precision": 0.9167,
+              "precision_wilson95": [
+                0.8045,
+                0.9671
+              ],
+              "recall": 0.6377,
+              "recall_wilson95": [
+                0.5198,
+                0.741
+              ]
+            },
+            "owed_exact": {
+              "k": 165,
+              "n": 200,
+              "wilson95": [
+                0.7664,
+                0.8714
+              ]
+            },
+            "owed_mean_abs_error_rs": 159.28,
+            "cost_usd_total": 0.0955,
+            "cost_usd_per_bill": 0.00048,
+            "seconds_median": 2.45,
+            "seconds_p95": 3.42
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.8517,
+            "line_recall_cluster95": [
+              0.8073,
+              0.8904
+            ],
+            "bills_all_lines_found": {
+              "k": 147,
+              "n": 200,
+              "wilson95": [
+                0.6698,
+                0.7913
+              ]
+            },
+            "head_accuracy_payable_found": 0.993,
+            "spurious_lines_per_bill": 3.715,
+            "reconciled": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "payable_exact": {
+              "k": 137,
+              "n": 200,
+              "wilson95": [
+                0.6177,
+                0.7454
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 40,
+              "flagged_false": 23,
+              "missed": 29,
+              "missed_as_unclear": 26,
+              "precision": 0.6349,
+              "precision_wilson95": [
+                0.5115,
+                0.7428
+              ],
+              "recall": 0.5797,
+              "recall_wilson95": [
+                0.4621,
+                0.6889
+              ]
+            },
+            "owed_exact": {
+              "k": 150,
+              "n": 200,
+              "wilson95": [
+                0.6857,
+                0.8049
+              ]
+            },
+            "owed_mean_abs_error_rs": 1628.25,
+            "cost_usd_total": 0.1249,
+            "cost_usd_per_bill": 0.00062,
+            "seconds_median": 2.45,
+            "seconds_p95": 3.42
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9977,
+            "line_recall_cluster95": [
+              0.9964,
+              0.9989
+            ],
+            "bills_all_lines_found": {
+              "k": 188,
+              "n": 200,
+              "wilson95": [
+                0.8981,
+                0.9653
+              ]
+            },
+            "head_accuracy_payable_found": 0.9923,
+            "spurious_lines_per_bill": 0.05,
+            "reconciled": {
+              "k": 198,
+              "n": 200,
+              "wilson95": [
+                0.9643,
+                0.9973
+              ]
+            },
+            "payable_exact": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 44,
+              "flagged_false": 4,
+              "missed": 25,
+              "missed_as_unclear": 25,
+              "precision": 0.9167,
+              "precision_wilson95": [
+                0.8045,
+                0.9671
+              ],
+              "recall": 0.6377,
+              "recall_wilson95": [
+                0.5198,
+                0.741
+              ]
+            },
+            "owed_exact": {
+              "k": 166,
+              "n": 200,
+              "wilson95": [
+                0.7718,
+                0.8757
+              ]
+            },
+            "owed_mean_abs_error_rs": 158.26,
+            "cost_usd_total": 0.104,
+            "cost_usd_per_bill": 0.00052,
+            "seconds_median": 2.45,
+            "seconds_p95": 3.42
+          }
+        }
+      },
+      "current": {
+        "all": {
+          "readings": 600,
+          "unread": 0,
+          "line_recall": 0.949,
+          "line_recall_cluster95": [
+            0.9345,
+            0.9622
+          ],
+          "bills_all_lines_found": {
+            "k": 523,
+            "n": 600,
+            "wilson95": [
+              0.8425,
+              0.8961
+            ]
+          },
+          "head_accuracy_payable_found": 0.9925,
+          "spurious_lines_per_bill": 1.272,
+          "reconciled": {
+            "k": 559,
+            "n": 600,
+            "wilson95": [
+              0.9086,
+              0.9492
+            ]
+          },
+          "payable_exact": {
+            "k": 462,
+            "n": 600,
+            "wilson95": [
+              0.7347,
+              0.8019
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 128,
+            "flagged_false": 31,
+            "missed": 79,
+            "missed_as_unclear": 76,
+            "precision": 0.805,
+            "precision_wilson95": [
+              0.7366,
+              0.8591
+            ],
+            "recall": 0.6184,
+            "recall_wilson95": [
+              0.5506,
+              0.6818
+            ]
+          },
+          "owed_exact": {
+            "k": 481,
+            "n": 600,
+            "wilson95": [
+              0.7679,
+              0.8316
+            ]
+          },
+          "owed_mean_abs_error_rs": 648.6,
+          "cost_usd_total": 0.3244,
+          "cost_usd_per_bill": 0.00054,
+          "seconds_median": 2.45,
+          "seconds_p95": 3.42
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9977,
+            "line_recall_cluster95": [
+              0.9964,
+              0.9989
+            ],
+            "bills_all_lines_found": {
+              "k": 188,
+              "n": 200,
+              "wilson95": [
+                0.8981,
+                0.9653
+              ]
+            },
+            "head_accuracy_payable_found": 0.9923,
+            "spurious_lines_per_bill": 0.05,
+            "reconciled": {
+              "k": 198,
+              "n": 200,
+              "wilson95": [
+                0.9643,
+                0.9973
+              ]
+            },
+            "payable_exact": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 44,
+              "flagged_false": 4,
+              "missed": 25,
+              "missed_as_unclear": 25,
+              "precision": 0.9167,
+              "precision_wilson95": [
+                0.8045,
+                0.9671
+              ],
+              "recall": 0.6377,
+              "recall_wilson95": [
+                0.5198,
+                0.741
+              ]
+            },
+            "owed_exact": {
+              "k": 165,
+              "n": 200,
+              "wilson95": [
+                0.7664,
+                0.8714
+              ]
+            },
+            "owed_mean_abs_error_rs": 159.28,
+            "cost_usd_total": 0.0955,
+            "cost_usd_per_bill": 0.00048,
+            "seconds_median": 2.45,
+            "seconds_p95": 3.42
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.8517,
+            "line_recall_cluster95": [
+              0.8073,
+              0.8904
+            ],
+            "bills_all_lines_found": {
+              "k": 147,
+              "n": 200,
+              "wilson95": [
+                0.6698,
+                0.7913
+              ]
+            },
+            "head_accuracy_payable_found": 0.993,
+            "spurious_lines_per_bill": 3.715,
+            "reconciled": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "payable_exact": {
+              "k": 137,
+              "n": 200,
+              "wilson95": [
+                0.6177,
+                0.7454
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 40,
+              "flagged_false": 23,
+              "missed": 29,
+              "missed_as_unclear": 26,
+              "precision": 0.6349,
+              "precision_wilson95": [
+                0.5115,
+                0.7428
+              ],
+              "recall": 0.5797,
+              "recall_wilson95": [
+                0.4621,
+                0.6889
+              ]
+            },
+            "owed_exact": {
+              "k": 150,
+              "n": 200,
+              "wilson95": [
+                0.6857,
+                0.8049
+              ]
+            },
+            "owed_mean_abs_error_rs": 1628.25,
+            "cost_usd_total": 0.1249,
+            "cost_usd_per_bill": 0.00062,
+            "seconds_median": 2.45,
+            "seconds_p95": 3.42
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9977,
+            "line_recall_cluster95": [
+              0.9964,
+              0.9989
+            ],
+            "bills_all_lines_found": {
+              "k": 188,
+              "n": 200,
+              "wilson95": [
+                0.8981,
+                0.9653
+              ]
+            },
+            "head_accuracy_payable_found": 0.9923,
+            "spurious_lines_per_bill": 0.05,
+            "reconciled": {
+              "k": 198,
+              "n": 200,
+              "wilson95": [
+                0.9643,
+                0.9973
+              ]
+            },
+            "payable_exact": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 44,
+              "flagged_false": 4,
+              "missed": 25,
+              "missed_as_unclear": 25,
+              "precision": 0.9167,
+              "precision_wilson95": [
+                0.8045,
+                0.9671
+              ],
+              "recall": 0.6377,
+              "recall_wilson95": [
+                0.5198,
+                0.741
+              ]
+            },
+            "owed_exact": {
+              "k": 166,
+              "n": 200,
+              "wilson95": [
+                0.7718,
+                0.8757
+              ]
+            },
+            "owed_mean_abs_error_rs": 158.26,
+            "cost_usd_total": 0.104,
+            "cost_usd_per_bill": 0.00052,
+            "seconds_median": 2.45,
+            "seconds_p95": 3.42
+          }
+        }
+      }
+    },
+    "vision_flashlite": {
+      "stored": {
+        "all": {
+          "readings": 600,
+          "unread": 1,
+          "line_recall": 0.951,
+          "line_recall_cluster95": [
+            0.9344,
+            0.9657
+          ],
+          "bills_all_lines_found": {
+            "k": 519,
+            "n": 600,
+            "wilson95": [
+              0.8353,
+              0.89
+            ]
+          },
+          "head_accuracy_payable_found": 0.992,
+          "spurious_lines_per_bill": 1.222,
+          "reconciled": {
+            "k": 568,
+            "n": 600,
+            "wilson95": [
+              0.9257,
+              0.962
+            ]
+          },
+          "payable_exact": {
+            "k": 471,
+            "n": 600,
+            "wilson95": [
+              0.7504,
+              0.816
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 128,
+            "flagged_false": 21,
+            "missed": 77,
+            "missed_as_unclear": 75,
+            "precision": 0.8591,
+            "precision_wilson95": [
+              0.7941,
+              0.9059
+            ],
+            "recall": 0.6244,
+            "recall_wilson95": [
+              0.5564,
+              0.6878
+            ]
+          },
+          "owed_exact": {
+            "k": 482,
+            "n": 599,
+            "wilson95": [
+              0.771,
+              0.8344
+            ]
+          },
+          "owed_mean_abs_error_rs": 8125.05,
+          "cost_usd_total": 0.1718,
+          "cost_usd_per_bill": 0.00029,
+          "seconds_median": 2.63,
+          "seconds_p95": 3.73
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 1,
+            "line_recall": 0.9381,
+            "line_recall_cluster95": [
+              0.9063,
+              0.9627
+            ],
+            "bills_all_lines_found": {
+              "k": 171,
+              "n": 200,
+              "wilson95": [
+                0.7995,
+                0.8971
+              ]
+            },
+            "head_accuracy_payable_found": 0.9918,
+            "spurious_lines_per_bill": 1.47,
+            "reconciled": {
+              "k": 196,
+              "n": 200,
+              "wilson95": [
+                0.9497,
+                0.9922
+              ]
+            },
+            "payable_exact": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 43,
+              "flagged_false": 5,
+              "missed": 24,
+              "missed_as_unclear": 24,
+              "precision": 0.8958,
+              "precision_wilson95": [
+                0.7783,
+                0.9547
+              ],
+              "recall": 0.6418,
+              "recall_wilson95": [
+                0.5222,
+                0.746
+              ]
+            },
+            "owed_exact": {
+              "k": 165,
+              "n": 199,
+              "wilson95": [
+                0.7707,
+                0.8751
+              ]
+            },
+            "owed_mean_abs_error_rs": 5083.15,
+            "cost_usd_total": 0.0582,
+            "cost_usd_per_bill": 0.00029,
+            "seconds_median": 2.63,
+            "seconds_p95": 3.73
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9307,
+            "line_recall_cluster95": [
+              0.9024,
+              0.9588
+            ],
+            "bills_all_lines_found": {
+              "k": 166,
+              "n": 200,
+              "wilson95": [
+                0.7718,
+                0.8757
+              ]
+            },
+            "head_accuracy_payable_found": 0.9923,
+            "spurious_lines_per_bill": 1.795,
+            "reconciled": {
+              "k": 176,
+              "n": 200,
+              "wilson95": [
+                0.8277,
+                0.918
+              ]
+            },
+            "payable_exact": {
+              "k": 146,
+              "n": 200,
+              "wilson95": [
+                0.6646,
+                0.7868
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 42,
+              "flagged_false": 12,
+              "missed": 27,
+              "missed_as_unclear": 25,
+              "precision": 0.7778,
+              "precision_wilson95": [
+                0.6506,
+                0.868
+              ],
+              "recall": 0.6087,
+              "recall_wilson95": [
+                0.4907,
+                0.7152
+              ]
+            },
+            "owed_exact": {
+              "k": 151,
+              "n": 200,
+              "wilson95": [
+                0.691,
+                0.8094
+              ]
+            },
+            "owed_mean_abs_error_rs": 14208.56,
+            "cost_usd_total": 0.0568,
+            "cost_usd_per_bill": 0.00028,
+            "seconds_median": 2.63,
+            "seconds_p95": 3.73
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9841,
+            "line_recall_cluster95": [
+              0.9696,
+              0.996
+            ],
+            "bills_all_lines_found": {
+              "k": 182,
+              "n": 200,
+              "wilson95": [
+                0.8622,
+                0.9423
+              ]
+            },
+            "head_accuracy_payable_found": 0.992,
+            "spurious_lines_per_bill": 0.4,
+            "reconciled": {
+              "k": 196,
+              "n": 200,
+              "wilson95": [
+                0.9497,
+                0.9922
+              ]
+            },
+            "payable_exact": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 43,
+              "flagged_false": 4,
+              "missed": 26,
+              "missed_as_unclear": 26,
+              "precision": 0.9149,
+              "precision_wilson95": [
+                0.8007,
+                0.9664
+              ],
+              "recall": 0.6232,
+              "recall_wilson95": [
+                0.5052,
+                0.7282
+              ]
+            },
+            "owed_exact": {
+              "k": 166,
+              "n": 200,
+              "wilson95": [
+                0.7718,
+                0.8757
+              ]
+            },
+            "owed_mean_abs_error_rs": 5068.21,
+            "cost_usd_total": 0.0569,
+            "cost_usd_per_bill": 0.00028,
+            "seconds_median": 2.63,
+            "seconds_p95": 3.73
+          }
+        }
+      },
+      "current": {
+        "all": {
+          "readings": 600,
+          "unread": 1,
+          "line_recall": 0.951,
+          "line_recall_cluster95": [
+            0.9344,
+            0.9657
+          ],
+          "bills_all_lines_found": {
+            "k": 519,
+            "n": 600,
+            "wilson95": [
+              0.8353,
+              0.89
+            ]
+          },
+          "head_accuracy_payable_found": 0.992,
+          "spurious_lines_per_bill": 1.222,
+          "reconciled": {
+            "k": 568,
+            "n": 600,
+            "wilson95": [
+              0.9257,
+              0.962
+            ]
+          },
+          "payable_exact": {
+            "k": 471,
+            "n": 600,
+            "wilson95": [
+              0.7504,
+              0.816
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 128,
+            "flagged_false": 21,
+            "missed": 77,
+            "missed_as_unclear": 75,
+            "precision": 0.8591,
+            "precision_wilson95": [
+              0.7941,
+              0.9059
+            ],
+            "recall": 0.6244,
+            "recall_wilson95": [
+              0.5564,
+              0.6878
+            ]
+          },
+          "owed_exact": {
+            "k": 482,
+            "n": 599,
+            "wilson95": [
+              0.771,
+              0.8344
+            ]
+          },
+          "owed_mean_abs_error_rs": 8125.05,
+          "cost_usd_total": 0.1718,
+          "cost_usd_per_bill": 0.00029,
+          "seconds_median": 2.63,
+          "seconds_p95": 3.73
+        },
+        "by_quality": {
+          "clean": {
+            "readings": 200,
+            "unread": 1,
+            "line_recall": 0.9381,
+            "line_recall_cluster95": [
+              0.9063,
+              0.9627
+            ],
+            "bills_all_lines_found": {
+              "k": 171,
+              "n": 200,
+              "wilson95": [
+                0.7995,
+                0.8971
+              ]
+            },
+            "head_accuracy_payable_found": 0.9918,
+            "spurious_lines_per_bill": 1.47,
+            "reconciled": {
+              "k": 196,
+              "n": 200,
+              "wilson95": [
+                0.9497,
+                0.9922
+              ]
+            },
+            "payable_exact": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 43,
+              "flagged_false": 5,
+              "missed": 24,
+              "missed_as_unclear": 24,
+              "precision": 0.8958,
+              "precision_wilson95": [
+                0.7783,
+                0.9547
+              ],
+              "recall": 0.6418,
+              "recall_wilson95": [
+                0.5222,
+                0.746
+              ]
+            },
+            "owed_exact": {
+              "k": 165,
+              "n": 199,
+              "wilson95": [
+                0.7707,
+                0.8751
+              ]
+            },
+            "owed_mean_abs_error_rs": 5083.15,
+            "cost_usd_total": 0.0582,
+            "cost_usd_per_bill": 0.00029,
+            "seconds_median": 2.63,
+            "seconds_p95": 3.73
+          },
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9307,
+            "line_recall_cluster95": [
+              0.9024,
+              0.9588
+            ],
+            "bills_all_lines_found": {
+              "k": 166,
+              "n": 200,
+              "wilson95": [
+                0.7718,
+                0.8757
+              ]
+            },
+            "head_accuracy_payable_found": 0.9923,
+            "spurious_lines_per_bill": 1.795,
+            "reconciled": {
+              "k": 176,
+              "n": 200,
+              "wilson95": [
+                0.8277,
+                0.918
+              ]
+            },
+            "payable_exact": {
+              "k": 146,
+              "n": 200,
+              "wilson95": [
+                0.6646,
+                0.7868
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 42,
+              "flagged_false": 12,
+              "missed": 27,
+              "missed_as_unclear": 25,
+              "precision": 0.7778,
+              "precision_wilson95": [
+                0.6506,
+                0.868
+              ],
+              "recall": 0.6087,
+              "recall_wilson95": [
+                0.4907,
+                0.7152
+              ]
+            },
+            "owed_exact": {
+              "k": 151,
+              "n": 200,
+              "wilson95": [
+                0.691,
+                0.8094
+              ]
+            },
+            "owed_mean_abs_error_rs": 14208.56,
+            "cost_usd_total": 0.0568,
+            "cost_usd_per_bill": 0.00028,
+            "seconds_median": 2.63,
+            "seconds_p95": 3.73
+          },
+          "scan": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.9841,
+            "line_recall_cluster95": [
+              0.9696,
+              0.996
+            ],
+            "bills_all_lines_found": {
+              "k": 182,
+              "n": 200,
+              "wilson95": [
+                0.8622,
+                0.9423
+              ]
+            },
+            "head_accuracy_payable_found": 0.992,
+            "spurious_lines_per_bill": 0.4,
+            "reconciled": {
+              "k": 196,
+              "n": 200,
+              "wilson95": [
+                0.9497,
+                0.9922
+              ]
+            },
+            "payable_exact": {
+              "k": 162,
+              "n": 200,
+              "wilson95": [
+                0.75,
+                0.8583
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 43,
+              "flagged_false": 4,
+              "missed": 26,
+              "missed_as_unclear": 26,
+              "precision": 0.9149,
+              "precision_wilson95": [
+                0.8007,
+                0.9664
+              ],
+              "recall": 0.6232,
+              "recall_wilson95": [
+                0.5052,
+                0.7282
+              ]
+            },
+            "owed_exact": {
+              "k": 166,
+              "n": 200,
+              "wilson95": [
+                0.7718,
+                0.8757
+              ]
+            },
+            "owed_mean_abs_error_rs": 5068.21,
+            "cost_usd_total": 0.0569,
+            "cost_usd_per_bill": 0.00028,
+            "seconds_median": 2.63,
+            "seconds_p95": 3.73
+          }
+        }
+      }
+    },
+    "vision_sonnet55": {
+      "stored": {
+        "all": {
+          "readings": 200,
+          "unread": 0,
+          "line_recall": 0.995,
+          "line_recall_cluster95": [
+            0.9888,
+            0.9989
+          ],
+          "bills_all_lines_found": {
+            "k": 189,
+            "n": 200,
+            "wilson95": [
+              0.9042,
+              0.969
+            ]
+          },
+          "head_accuracy_payable_found": 0.9925,
+          "spurious_lines_per_bill": 0.13,
+          "reconciled": {
+            "k": 199,
+            "n": 200,
+            "wilson95": [
+              0.9722,
+              0.9991
+            ]
+          },
+          "payable_exact": {
+            "k": 161,
+            "n": 200,
+            "wilson95": [
+              0.7446,
+              0.8539
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 44,
+            "flagged_false": 3,
+            "missed": 25,
+            "missed_as_unclear": 25,
+            "precision": 0.9362,
+            "precision_wilson95": [
+              0.8284,
+              0.9781
+            ],
+            "recall": 0.6377,
+            "recall_wilson95": [
+              0.5198,
+              0.741
+            ]
+          },
+          "owed_exact": {
+            "k": 163,
+            "n": 200,
+            "wilson95": [
+              0.7554,
+              0.8627
+            ]
+          },
+          "owed_mean_abs_error_rs": 225.28,
+          "cost_usd_total": 1.9453,
+          "cost_usd_per_bill": 0.00973,
+          "seconds_median": 2.46,
+          "seconds_p95": 3.06
+        },
+        "by_quality": {
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.995,
+            "line_recall_cluster95": [
+              0.9888,
+              0.9989
+            ],
+            "bills_all_lines_found": {
+              "k": 189,
+              "n": 200,
+              "wilson95": [
+                0.9042,
+                0.969
+              ]
+            },
+            "head_accuracy_payable_found": 0.9925,
+            "spurious_lines_per_bill": 0.13,
+            "reconciled": {
+              "k": 199,
+              "n": 200,
+              "wilson95": [
+                0.9722,
+                0.9991
+              ]
+            },
+            "payable_exact": {
+              "k": 161,
+              "n": 200,
+              "wilson95": [
+                0.7446,
+                0.8539
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 44,
+              "flagged_false": 3,
+              "missed": 25,
+              "missed_as_unclear": 25,
+              "precision": 0.9362,
+              "precision_wilson95": [
+                0.8284,
+                0.9781
+              ],
+              "recall": 0.6377,
+              "recall_wilson95": [
+                0.5198,
+                0.741
+              ]
+            },
+            "owed_exact": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "owed_mean_abs_error_rs": 225.28,
+            "cost_usd_total": 1.9453,
+            "cost_usd_per_bill": 0.00973,
+            "seconds_median": 2.46,
+            "seconds_p95": 3.06
+          }
+        }
+      },
+      "current": {
+        "all": {
+          "readings": 200,
+          "unread": 0,
+          "line_recall": 0.995,
+          "line_recall_cluster95": [
+            0.9888,
+            0.9989
+          ],
+          "bills_all_lines_found": {
+            "k": 189,
+            "n": 200,
+            "wilson95": [
+              0.9042,
+              0.969
+            ]
+          },
+          "head_accuracy_payable_found": 0.9925,
+          "spurious_lines_per_bill": 0.13,
+          "reconciled": {
+            "k": 199,
+            "n": 200,
+            "wilson95": [
+              0.9722,
+              0.9991
+            ]
+          },
+          "payable_exact": {
+            "k": 161,
+            "n": 200,
+            "wilson95": [
+              0.7446,
+              0.8539
+            ]
+          },
+          "wrongful_deductions": {
+            "flagged_true": 44,
+            "flagged_false": 3,
+            "missed": 25,
+            "missed_as_unclear": 25,
+            "precision": 0.9362,
+            "precision_wilson95": [
+              0.8284,
+              0.9781
+            ],
+            "recall": 0.6377,
+            "recall_wilson95": [
+              0.5198,
+              0.741
+            ]
+          },
+          "owed_exact": {
+            "k": 163,
+            "n": 200,
+            "wilson95": [
+              0.7554,
+              0.8627
+            ]
+          },
+          "owed_mean_abs_error_rs": 225.28,
+          "cost_usd_total": 1.9453,
+          "cost_usd_per_bill": 0.00973,
+          "seconds_median": 2.46,
+          "seconds_p95": 3.06
+        },
+        "by_quality": {
+          "poor": {
+            "readings": 200,
+            "unread": 0,
+            "line_recall": 0.995,
+            "line_recall_cluster95": [
+              0.9888,
+              0.9989
+            ],
+            "bills_all_lines_found": {
+              "k": 189,
+              "n": 200,
+              "wilson95": [
+                0.9042,
+                0.969
+              ]
+            },
+            "head_accuracy_payable_found": 0.9925,
+            "spurious_lines_per_bill": 0.13,
+            "reconciled": {
+              "k": 199,
+              "n": 200,
+              "wilson95": [
+                0.9722,
+                0.9991
+              ]
+            },
+            "payable_exact": {
+              "k": 161,
+              "n": 200,
+              "wilson95": [
+                0.7446,
+                0.8539
+              ]
+            },
+            "wrongful_deductions": {
+              "flagged_true": 44,
+              "flagged_false": 3,
+              "missed": 25,
+              "missed_as_unclear": 25,
+              "precision": 0.9362,
+              "precision_wilson95": [
+                0.8284,
+                0.9781
+              ],
+              "recall": 0.6377,
+              "recall_wilson95": [
+                0.5198,
+                0.741
+              ]
+            },
+            "owed_exact": {
+              "k": 163,
+              "n": 200,
+              "wilson95": [
+                0.7554,
+                0.8627
+              ]
+            },
+            "owed_mean_abs_error_rs": 225.28,
+            "cost_usd_total": 1.9453,
+            "cost_usd_per_bill": 0.00973,
+            "seconds_median": 2.46,
+            "seconds_p95": 3.06
+          }
+        }
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\rescore_b7_heads.py",
+    "argv": [
+      "--out",
+      "results/b7_rescore_after_wordjoin.json"
+    ],
+    "git": {
+      "commit": "07ea4f87ff13",
+      "dirty": false,
+      "branch": "lead/claims"
+    },
+    "seed": null,
+    "utc": "2026-11-27T06:26:40+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "data\\benchmarks\\b7\\letters_v2.json": {
+        "exists": true,
+        "bytes": 133241,
+        "sha256": "a56ea8290a64372f"
+      },
+      "runs\\b7\\ocr_rules.rows.jsonl": {
+        "exists": true,
+        "bytes": 4311276,
+        "sha256": "d43345bb33768dd4"
+      },
+      "runs\\b7\\ocr_llm_haiku55.rows.jsonl": {
+        "exists": true,
+        "bytes": 1809989,
+        "sha256": "393b85b945adcc56"
+      },
+      "runs\\b7\\ocr_llm_flashlite.rows.jsonl": {
+        "exists": true,
+        "bytes": 1809391,
+        "sha256": "ef7aaab57610a2f4"
+      },
+      "runs\\b7\\vision_haiku55.rows.jsonl": {
+        "exists": true,
+        "bytes": 1825110,
+        "sha256": "84848cb21d891240"
+      },
+      "runs\\b7\\vision_flashlite.rows.jsonl": {
+        "exists": true,
+        "bytes": 1831376,
+        "sha256": "487230764c38759e"
+      },
+      "runs\\b7\\vision_sonnet55.rows.jsonl": {
+        "exists": true,
+        "bytes": 608308,
+        "sha256": "e09fc292a0c92e2a"
+      }
+    }
+  }
+}

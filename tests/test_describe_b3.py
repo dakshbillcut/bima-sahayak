@@ -18,7 +18,7 @@ OCTOBER_PROMPTS_SHA256 = "f341c2018577cfe81c66bd4c32e0b614af4a779900a97db08ea38e
 
 def test_october_prompts_are_byte_identical():
     h = hashlib.sha256()
-    for b in generate_corpus(40, seed=11):
+    for b in generate_corpus(40, seed=11, version=1):
         s = spec_for(b.sum_insured, exempt=["pharmacy", "consumables", "implant"])
         h.update((describe_policy(s) + "\n---\n" + describe_claim(b.claim)).encode())
     assert h.hexdigest() == OCTOBER_PROMPTS_SHA256

@@ -676,6 +676,8 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | B8 item 5 | SmolLM3-3B-Base exchangeability excess p = 0.102 | 56 seq. | `reports/B8_exchangeability_replication.md` |
 | B7 answer key | v1 letters disagreed with the engine in 92/200 cases; letters v2 built; ceiling arm on v2 precision 1.00 [0.92, 1.00], recall 0.65 | 200 cases | `reports/B7_design.md` |
 | B7 readers | payable exact of 600: OCR+rules 204, OCR+Haiku 350, OCR+Flash-Lite 345, Haiku vision 462, Flash-Lite vision 471; Sonnet vision 161/200 poor; every LLM arm beats OCR+rules on the primary test (BH); OCR word-joining on scans breaks head classification | 600 readings per arm | `reports/B7_readers.md` |
+| B7 re-score (27 Nov, post hoc) | after three OCR word-join fixes written from B7's failures: OCR+rules 444 of 600 (was 204), OCR+Haiku 476, OCR+Flash-Lite 472, Flash-Lite vision 471 (unchanged); heads alone moved 2 of 600, the money was lost to glued IRDAI item names and a glued total | 600 stored readings per arm | `reports/B7_readers.md` addendum |
+| A4 default reader | Flash-Lite on the image since 27 Nov; A4's 60 images payout exact 16/16/14 of 20 (clean/scan/poor), was 5/3/4 with OCR (OCR with the word-join fixes 16/16/11); about $0.00029 a bill | 20 bills per quality | `reports/A4_claim_understander.md` 5.5 |
 | LifeSpec precision | 43/50 = 0.86 [0.74, 0.93] as measured, agent-judged; four defects fixed after | 50 fields | `results/life_field_sample.json` |
 | Advisor data | NSS 75th round (2017-18) Tables A10 and A16, cross-checked (51 figures) | — | `results/nss75_extract.json` |
 | Premium tables | none in 3,392 held PDFs | — | `scripts/survey_premium_tables.py` |

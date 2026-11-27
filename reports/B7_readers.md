@@ -122,3 +122,50 @@ Synthetic bills from one generator and one layout family; one run per arm
 (temperature 0 for Flash-Lite; Haiku and Sonnet at default); latency from
 batch calls for Claude arms is per request inside a batch, not a user's wait;
 the OCR arm ran on this lab PC's CPU.
+
+## Addendum, 27 Nov 2026: re-scored after the word-join fixes (lead, branch `lead/claims`)
+
+The recommendation was carried out: Flash-Lite on the image is A4's default
+reader, with OCR + rules as the offline fallback (`reports/A4_claim_understander.md`
+5.5). The `classify_head` fix suggested above was made, and B7's stored
+readings were re-scored with today's code (`scripts/rescore_b7_heads.py`; no
+image re-read, no spend). **This is post hoc**: the fixes were written from
+B7's failure examples, so the gains show the fixes work on the failures they
+were written for, not how they do on new bills.
+
+**The diagnosis above was incomplete.** Fixing heads alone raised OCR head
+accuracy on scans from 0.871 to 0.984 and moved payable exact by 2 bills of
+600 (`results/b7_rescore_after_wordjoin.json`). Two other word-join faults
+cost the money: glued IRDAI item names ("Oxygenmaskadult") escaped the
+non-payable matcher, so 291 non-payable lines on scans were paid; and the
+total printed as "GROSSTOTAL" (544 of 600 OCR readings) was read as one more
+charge, doubling the bill. Both are fixed (the matcher's fallback is opt-in
+and used by the claim audit only).
+
+Payable exact of 600 (clean / scan / poor), current code at each step:
+
+| Arm | B7 (16 Nov) | + heads | + IRDAI matcher | + glued totals |
+|---|---|---|---|---|
+| `ocr_rules` | 204 (71/52/81) | 206 | 235 | **444 (157/157/130)** |
+| `ocr_llm_haiku55` | 350 | 352 | 476 | 476 (163/159/154) |
+| `ocr_llm_flashlite` | 345 | 347 | 472 | 472 (159/158/155) |
+| `vision_haiku55` | 462 | 462 | 462 | 462 |
+| `vision_flashlite` | 471 | 471 | 471 | **471 (163/162/146)** |
+| `vision_sonnet55` (poor only) | 161/200 | 161 | 161 | 161 |
+
+Files: `results/b7_rescore_before_wordjoin.json` (reproduces the table above
+exactly), `..._after_wordjoin.json`, `..._after_wordjoin_matcher.json`,
+`..._after_wordjoin_all.json`. Wilson 95% for `ocr_rules` now: clean and scan
+0.785 [0.72, 0.84], poor 0.65 [0.58, 0.71]; `vision_flashlite` clean 0.815
+[0.76, 0.86], scan 0.81 [0.75, 0.86], poor 0.73 [0.66, 0.79].
+Wrongful-deduction precision, pooled: `ocr_rules` 0.66 (was 0.74),
+`vision_flashlite` 0.86 (unchanged), OCR-then-LLM arms 0.81–0.82.
+
+**What it means for the recommendation.** On payable exact the OCR-then-LLM
+arms now tie with Flash-Lite on the image (476 and 472 against 471), and the
+free reader is 27 bills behind. The design's "keep the free reader" rule
+still does not apply (poor images: 0.65 against 0.73). Flash-Lite on the
+image stays the default: it needs no OCR engine (the laptop demo has none),
+takes 2.6 s against about 15 s of CPU OCR plus a call, and has the best
+precision on wrongful deductions. No arm was re-run, and none of this is a
+fresh test.

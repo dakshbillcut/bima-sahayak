@@ -123,7 +123,7 @@ def main() -> None:
               f"${args.budget:.2f} budget cap. Raise --budget deliberately.")
         sys.exit(1)
 
-    bills = generate_corpus(args.claims, seed=SEED)
+    bills = generate_corpus(args.claims, seed=SEED, version=1)
     cases = []
     for bill in bills:
         spec = spec_for(bill.sum_insured,
