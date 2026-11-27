@@ -64,6 +64,7 @@ def main() -> None:
                     by_sha.setdefault(r["sha256"], (r["url"], r["utc"]))
     rows, table_rows, docs, tables, breaks, skipped = [], [], Counter(), [], 0, Counter()
     not_offered = 0
+    rejected: list = []
     for pdf in sorted(f for f in CRAWL.rglob("*") if f.is_file()):
         data = pdf.read_bytes()
         if data[:4] != b"%PDF":
@@ -78,7 +79,7 @@ def main() -> None:
         for pno, text in enumerate(texts, 1):
             if "premium" not in text.lower():
                 continue
-            found = tables_on_page(text, pno, index)
+            found = tables_on_page(text, pno, index, rejected=rejected)
             index += len(found)
             uin = uin_on(text) or doc_uin
             for t in found:
@@ -136,6 +137,7 @@ def main() -> None:
                                        "deductible costing more, in the same row",
             "non_age_rows_skipped": dict(skipped),
             "cells_printed_as_not_offered": not_offered,
+            "tables_dropped": dict(Counter(why for _, why in rejected)),
         },
         "not_read": "premium tables printed as images (scripts/survey_premium_tables.py b4_crawl "
                     "lists the candidate pages); they need OCR",
