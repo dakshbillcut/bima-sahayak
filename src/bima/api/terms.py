@@ -6,9 +6,12 @@ wording the user uploaded). Response, three kinds of flag (docs/TERM_FLAGS.md):
 * ``market``: unfavourable terms against the 123 parsed in-patient policies,
   computed now, deterministically, for any policy;
 * ``wording``: B6's dicey-wording flags, precomputed for library documents
-  (``data/term_flags/library.json``). Their threshold is **provisional**
-  (silver labels) and every one says so; not available for an uploaded
-  wording in the offline demo;
+  (``data/term_flags/library.json``). Thresholds come from the two people's
+  labels (C4) by cross-validation; a flag kind is ``provisional: false`` only
+  where the bootstrap interval supports the precision target, and every other
+  kind stays provisional and is shown only as "possible"
+  (reports/B6_dicey_terms.md §2.2). Not available for an uploaded wording in
+  the offline demo;
 * ``evidence``: how often each kind of term is a ground in Ombudsman health
   complaints and how often the policyholder won, with redacted award
   excerpts (names removed).
@@ -59,7 +62,9 @@ def _wording(doc_id: str, lib: dict | None) -> dict:
         hits.sort(key=lambda r: -r["flags"][f]["p"])
         flagged = [r for r in hits if r["flags"][f]["status"] == "flag"]
         possible = [r for r in hits if r["flags"][f]["status"] == "possible"]
-        th = lib["thresholds"][f]["chosen"]
+        meta = lib["thresholds"][f]
+        th = meta["chosen"]
+        supported = bool(meta.get("supported")) and th is not None
 
         def view(r, f=f):
             return {"clause_id": r["clause_id"], "page": r["page"],
@@ -68,8 +73,12 @@ def _wording(doc_id: str, lib: dict | None) -> dict:
         by_flag[f] = {
             "why": lib["why"][f],
             "threshold": th["threshold"] if th else None,
-            "precision_on_silver_dev": th["precision"] if th else None,
-            "provisional": True,
+            "precision": ({"out_of_fold": th["precision"], "ci95": th["precision_ci95"],
+                           "weighted": th.get("precision_weighted"),
+                           "weighted_ci95": th.get("precision_weighted_ci95")}
+                          if supported else None),
+            "threshold_basis": meta.get("basis", "silver_dev"),
+            "provisional": not supported,
             "flagged": [view(r) for r in flagged[:FLAGGED_SHOWN]],
             "flagged_total": len(flagged),
             "possible": [view(r) for r in possible[:POSSIBLE_SHOWN]],

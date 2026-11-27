@@ -2,11 +2,16 @@
 
     python scripts/build_term_flags.py      # CPU, after scripts/predict_b6_clauses.py
 
-1. **Provisional thresholds** (docs/TERM_FLAGS.md §2): per flag, the lowest
-   threshold from ``threshold_floor`` in steps of 0.01 at which precision on
-   the set named by ``threshold_set`` (configs/term_flags.json) reaches
-   ``precision_target``, with at least ``min_predictions_above_threshold``
-   predictions above it. -> ``results/a3_thresholds.json``.
+1. **Thresholds** (docs/TERM_FLAGS.md §2). With ``threshold_set`` = ``human_cv``
+   (configs/term_flags.json, since 27 Nov 2026): the per-flag thresholds chosen on
+   the two people's labels by cross-validation (reports/B6_dicey_terms.md §2.2,
+   ``scripts/b6_thresholds_to_config.py``); a flag gets a threshold only where the
+   bootstrap interval supports ``precision_target``, every other flag is shown
+   only as "possible" and stays provisional. With ``silver_dev`` (the earlier,
+   provisional set): the lowest threshold from ``threshold_floor`` in steps of
+   0.01 at which silver-dev precision reaches ``precision_target``, with at
+   least ``min_predictions_above_threshold`` predictions above it.
+   -> ``results/a3_thresholds.json``.
 2. **Clause flags per document**: every clause whose mean probability is at
    least the floor on some flag, with its page, heading and status ("flag" at
    or above the threshold, "possible" below it).
@@ -94,7 +99,33 @@ def thresholds(probs: dict, dev: list[dict], flags: list[str], cfg: dict) -> dic
         out[f] = {"labelled": len(pairs), "positives": positives,
                   "precision_at_0.5": round(sum(y == 1 for _, y in at_half) / len(at_half), 4)
                   if at_half else None,
-                  "chosen": chosen}
+                  "chosen": chosen, "supported": False, "basis": "silver_dev"}
+    return out
+
+
+def thresholds_human(cfg: dict) -> dict:
+    """Per-flag thresholds from the human labels (configs/term_flags.json -> ``flags``).
+
+    ``chosen`` is set only for a supported flag; an unsupported flag has no threshold, so
+    every clause from the floor up is "possible" (reports/B6_dicey_terms.md §2.2).
+    """
+    out = {}
+    for f in SHOWN:
+        c = cfg["flags"][f]
+        chosen = None
+        if c["supported"]:
+            chosen = {"threshold": c["threshold"], "precision": c["oof_precision"],
+                      "precision_ci95": c["oof_precision_ci"],
+                      "precision_weighted": c["oof_precision_weighted"],
+                      "precision_weighted_ci95": c["oof_precision_weighted_ci"],
+                      "predicted": c["oof_predicted"], "recall": c["oof_recall"]}
+        out[f] = {"labelled": c["labelled"], "positives": c["positives"], "chosen": chosen,
+                  "supported": bool(c["supported"]), "basis": "human_cv",
+                  "threshold_all_labelled": c["threshold"],
+                  "oof_precision": c["oof_precision"], "oof_precision_ci": c["oof_precision_ci"],
+                  "oof_precision_weighted": c["oof_precision_weighted"],
+                  "oof_precision_weighted_ci": c["oof_precision_weighted_ci"],
+                  "oof_predicted": c["oof_predicted"]}
     return out
 
 
@@ -111,9 +142,12 @@ def main() -> None:
     p = json.loads(PROBS.read_text(encoding="utf-8"))
     flags = p["flags"]
     dev = json.loads(DEV.read_text(encoding="utf-8"))
-    if cfg["threshold_set"] != "silver_dev":
-        raise SystemExit("only silver_dev is available until the human dev set (C4) exists")
-    th = thresholds(p["silver_dev"], dev, flags, cfg)
+    if cfg["threshold_set"] == "human_cv":
+        th = thresholds_human(cfg)
+    elif cfg["threshold_set"] == "silver_dev":
+        th = thresholds(p["silver_dev"], dev, flags, cfg)
+    else:
+        raise SystemExit(f"unknown threshold_set {cfg['threshold_set']!r}")
     write_json(THRESHOLDS, {"config": cfg, "flags": th, "model": p["model"]},
                script=__file__, inputs=[PROBS, DEV, CONFIG])
 
