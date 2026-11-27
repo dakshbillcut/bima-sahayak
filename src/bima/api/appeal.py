@@ -95,8 +95,14 @@ def eligibility(payload: dict) -> dict:
     return check_eligibility(_facts(payload, disputed)).as_dict()
 
 
-def letter(payload: dict) -> dict:
-    """The fact sheet, the eligibility result and one drafted letter."""
+def letter(payload: dict, *, with_estimates: bool = True) -> dict:
+    """The fact sheet, the eligibility result and one drafted letter.
+
+    Beside them, ``model_estimates``: the win chance, past awards on the same
+    ground and the entailment model's reading of the offered precedents
+    (`bima.appeal.estimates`). Computed after the letter, from the sheet, and
+    never passed back to it: no estimate can change a figure or a fact.
+    """
     if not isinstance(payload, dict):
         raise BadRequest("expected a JSON object")
 
@@ -121,8 +127,13 @@ def letter(payload: dict) -> dict:
         "source_of_rules": dict(rules.SOURCE),
         "offline": client is None,
     }
+    award_ids = None
     if "bill" in payload:
         out["precedent_suggestions"] = _suggest_precedents(payload, sheet)
+        award_ids = [a["award_id"] for a in out["precedent_suggestions"]["awards"]]
+    if with_estimates:
+        from bima.appeal.estimates import model_estimates
+        out["model_estimates"] = model_estimates(PROVIDER, sheet, award_ids)
     return out
 
 
@@ -335,7 +346,7 @@ def export_letter(payload: dict) -> dict:
 
     request = {k: v for k, v in payload.items()
                if k not in ("format", "edited_text")}
-    drafted = letter(request)
+    drafted = letter(request, with_estimates=False)
     text = drafted["letter"]["text"]
     source = drafted["letter"]["source"]
     violations: list[dict] = list(drafted["letter"]["violations_after"])
