@@ -435,6 +435,56 @@ quote).
 
 ---
 
+## A6 · My policies: the family's cover on one page (2 minutes)
+
+Open **My policies**. Click **Load the synthetic example household**, then
+**Check my policies**. Say first:
+
+> The family, both schedules, the employer cover and the endowment are
+> invented. The health policy's rules are a real wording from the library:
+> Star Health Assure. Nothing is fetched from any account aggregator or ABHA:
+> the user uploads or pastes their own schedules, and nothing is stored.
+
+Point at **Gaps**:
+
+> Suresh, 68, is on no policy. And the hernia cover for Rohan and Anita is
+> still in its 24-month waiting period under the Star policy, until
+> 15 March 2027 (clause Excl02).
+
+Point at **Health: what you would pay**, at 1× the CGHS rate with an
+₹8,000 room:
+
+| | |
+|---|---|
+| Basket of likely claims, each once | **₹4,30,645** |
+| You would pay | **₹1,87,373 to ₹2,26,373** |
+| Of which Suresh, with no cover | ₹1,87,373 |
+| Rohan | ₹0 to ₹21,000 |
+
+> Why a range? Rohan has two policies. The IRDAI circular says you claim
+> under one and that insurer settles the balance with the other "as per the
+> policy conditions". It does not say how, so we show the least and the most
+> you would get back. His hernia: a ₹42,974 bill; the Star policy alone
+> leaves the ₹9,000 room excess (₹8,000 against its ₹5,000 limit, 3 days),
+> and the employer cover could pay that balance.
+
+Scroll to the table under it: at 2× and 3× the CGHS rate the household would
+pay up to ₹3,49,745 and ₹4,73,120.
+
+Point at **Life cover**. Say:
+
+> The 8 is what this family typed: how many years of income they want
+> covered. We set no default and cite no rule, because none is on file.
+> Rohan's ₹1 crore term plan is 5.56 years of his income, ₹44,00,000 short of
+> 8; Anita's endowment is 0.56 years.
+
+Then **Renewals**: the term premium is due in **17 days** and the employer
+cover ends in **22**. **Premiums**: ₹82,310 a year where known; the employer
+cover's premium is "not stated", not guessed. End on the notice at the
+bottom: it is not a recommendation by a licensed adviser and ranks nothing.
+
+---
+
 ## If something goes wrong
 
 | | |

@@ -383,6 +383,15 @@ Provenance for every row (owner's statement, 26 Nov 2026, lead prompt L2): "Amey
 | N-B6-6 | **B6 classifier on the human test set (mean of 5 seeds, 0.50): macro-F1 0.368** over the 4 flags with test positives; Claude pre-labels 0.399, Gemini 0.280. Per flag F1: discretionary 0.71, undefined term 0.47, hidden limitation 0.18, ambiguous 0.11 | 198 test clauses | `results/b6_gold_scores.json`; `python scripts/score_b6_on_gold.py` |
 | N-B6-7 | **No flag reaches 0.80 precision on the human dev set** (with >= 10 predictions): no display threshold; per docs/TERM_FLAGS.md flags show only as "possible" | 102 dev | same |
 
+### A6 My policies (Track A, 28 Nov): `reports/A6_my_policies.md`
+
+Synthetic households, schedules and bills; real parsed wordings for library policies. New rows; no earlier number moves.
+
+| ID | Number | n / interval | File |
+|---|---|---|---|
+| N-A6-1 | **100 / 100 synthetic households exact** against an independent calculator (every claim's bill and you-pay range, expected cost a year, floater drawdown, gaps, overlaps, renewals, premium total, life cover); **411 / 411 basket claims**. Checked by code, not by hand; six planted mutants each caught (2 to 64 households flagged) | households Wilson [0.963, 1.0]; claims [0.991, 1.0] | `results/a6_portfolio_eval.json`; `python scripts/eval_a6_portfolio.py` |
+| N-A6-2 | Upload reader on its own three layouts (synthetic): health F1 **1.00** (TP 116, FP 0, FN 0), life F1 **1.00** (231, 0, 0), micro; on a wording the patterns were not written for: health **0.36** [0.26, 0.43] (8, 0, 29), life **0.46** [0.40, 0.50] (22, 0, 52), precision 1.00 | 30 + 30 + 10 + 10 schedules; bootstrap over schedules, 1,000 | `results/a6_reader_eval.json`; `python scripts/eval_a6_reader.py` |
+
 ### Superseded or withdrawn (November)
 
 | Old | New | Reason |
