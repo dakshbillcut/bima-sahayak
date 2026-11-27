@@ -381,8 +381,9 @@ then click **Stop**.
 > The words heard appear in the box, so you can see what the system understood,
 > and they are answered like typed text. Speech goes to Sarvam through our
 > server, and the key never reaches the browser. On 30 recorded questions from
-> several speakers, 24 got the same answer as the typed question, and 28 when
-> the script's spelled-out numbers count as digits (`reports/A1_voice.md`).
+> several speakers, 28 got the same answer as the typed question (Wilson 95%
+> 0.79 to 0.98; English 14/15, Hindi 14/15), now that spelled-out numbers are
+> read as digits; the two misses are mishearings (`reports/A1_voice.md`).
 
 Click **Listen** under the answer: it is read aloud in the answer's language.
 With voice off, both buttons explain why and the text box works as before.
