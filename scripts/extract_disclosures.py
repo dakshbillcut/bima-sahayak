@@ -163,6 +163,73 @@ for _form in ("NL-37", "NL-39", "NL-45"):
                             notes=f"member of {Path(_zip).name}; zip listed on "
                                   "nationalinsurance.nic.co.in/about-us/public-disclosure/non-life-disclosure-forms"))
 
+# --------------------------------------------------------------------------
+# L7 (owner's decision, 26 Nov 2026): NL forms of further insurers, fetched on
+# 27 Nov 2026 by scripts/l7_collect_disclosures.py from each insurer's own
+# site (robots.txt read first, 2 s gap, every request in
+# data/census/crawl_log_l7.csv). URL, robots verdict and the referring listing
+# page come from results/l7_disclosures_fetch.json; the retrieval time from the
+# log. The period of each file was read from the form's own printed heading
+# ("Upto the quarter ending ...") before it was listed here.
+# --------------------------------------------------------------------------
+L7_FETCH = ROOT / "results" / "l7_disclosures_fetch.json"
+L7_LOG = ROOT / "data" / "census" / "crawl_log_l7.csv"
+L7_INSURER = {"bajaj_general": "Bajaj Allianz General", "chola_ms": "Cholamandalam MS",
+              "iffco_tokio": "IFFCO Tokio", "magma": "Magma HDI", "go_digit": "Go Digit",
+              "hdfc_ergo": "HDFC ERGO", "tata_aig": "Tata AIG", "kshema": "Raheja QBE",
+              "universal_sompo": "Universal Sompo", "reliance_general": "Reliance General"}
+Q2_27 = "FY2026-27 Q2 (as at 30 Sep 2026)"
+#: local file -> (period as printed, forms read from it)
+L7_FILES = {
+    "bajaj_general/FY202425Q4__download-documents_financialinformation_general_2024-25q4_NL-37.pdf": (Q4_25, ["NL-37"]),
+    "bajaj_general/FY202425Q4__download-documents_financialinformation_general_2024-25q4_NL-39.pdf": (Q4_25, ["NL-39"]),
+    "bajaj_general/FY202425Q4__download-documents_financialinformation_general_2024-25q4_NL-45.pdf": (Q4_25, ["NL-45"]),
+    "chola_ms/FY202425Q4__documents_20121_o_Public_Disclosures_for_Q4_FY_2024-25.pdf_229a6908-e442-a042-6b3b-"
+    "8ba7c0ac3bb8.pdf": (Q4_25, ["NL-37", "NL-39", "NL-45"]),
+    "iffco_tokio/FY202425Q4__content_dam_iffcotokio_iffco-pdf_public-disclosure-march-2025.pdf":
+        (Q4_25, ["NL-37", "NL-39", "NL-45"]),
+    "magma/FY202425Q4__documents_d_magmainsurance_NL_Q4FY_24-25_v1.pdf": (Q4_25, ["NL-37", "NL-39", "NL-45"]),
+    "go_digit/FY202425Q4__content_dam_godigit_general_financials_public-disclosure_2024-2025_nl-37-claims-data.pdf":
+        (Q4_25, ["NL-37"]),
+    "hdfc_ergo/latesttochec__documents_NL-37-CLAIMSDATA-778585677281.pdf": (Q2_27, ["NL-37"]),
+    "hdfc_ergo/latesttochec__documents_NL-39-AGEINGOFCLAIMS-621488864472.pdf": (Q2_27, ["NL-39"]),
+    "tata_aig/FY202425Q4to__s3_NL_37_ad5b0fc01a.pdf": (Q4_25, ["NL-37"]),
+    "tata_aig/latesttochec__s3_NL_37_b48893062d.pdf": (Q2_27, ["NL-37"]),
+    "tata_aig/latesttochec__s3_NL_39_4f6e7a838e.pdf": (Q2_27, ["NL-39"]),
+    "kshema/FY202425Q4__uploads_images_public-disclosures_pdf_2024-25_quarter4_NL-37-Claims-Data.pdf":
+        (Q4_25, ["NL-37"]),
+    "kshema/FY202425Q4__uploads_images_public-disclosures_pdf_2024-25_quarter4_NL-39-Ageing-of-Claims.pdf":
+        (Q4_25, ["NL-39"]),
+    "universal_sompo/FY202425Q4__assets_file_public-disclosure_FY-2024-2025_Q4_NL-37-CLAIMS-DATA.pdf":
+        (Q4_25, ["NL-37"]),
+    "universal_sompo/FY202425Q4__assets_file_public-disclosure_FY-2024-2025_Q4_NL-39-AGEING-OF-CLAIMS.pdf":
+        (Q4_25, ["NL-39"]),
+    "reliance_general/FY202425Q4__downloads_pd-q4-24-25.pdf": (Q4_25, ["NL-37", "NL-39", "NL-45"]),
+}
+
+
+def _l7_sources() -> list[dict]:
+    if not L7_FETCH.exists():
+        return []
+    utc = {}
+    if L7_LOG.exists():
+        with L7_LOG.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["kind"] == "pdf" and r["status"] == "200":
+                    utc[r["url"]] = r["utc"]
+    out = []
+    for f in json.loads(L7_FETCH.read_text(encoding="utf-8"))["files"]:
+        if f.get("status") != "saved" or f["local"] not in L7_FILES:
+            continue
+        period, forms = L7_FILES[f["local"]]
+        where = (f"link read from {f['referrer']}" if f.get("referrer") else f["how_found"])
+        out.append(_src(L7_INSURER[f["key"]], period, f["url"], f["local"], utc.get(f["url"], "not recorded"),
+                        "yes; " + f["robots"], forms, notes=f"L7 polite fetch, 27 Nov 2026; {where}"))
+    return out
+
+
+SOURCES += _l7_sources()
+
 CIO_SOURCES = [
     _src("Council for Insurance Ombudsmen", "FY2023-24 (01.04.2023 to 31.03.2024)",
          "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf", "cio/CIO_AnnualReport2023-2024.pdf",

@@ -42,6 +42,8 @@ DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT))
 CRAWL = DATA / "data" / "raw" / "b4_crawl"
 CENSUS = ROOT / "data" / "census" / "products.csv"
 LOG = ROOT / "data" / "census" / "crawl_log.csv"
+#: 27 Nov 2026: the B4 crawl's batches each keep their own log (crawl_log_a/b/c.csv).
+LOGS = [LOG, *sorted(LOG.parent.glob("crawl_log_[a-z].csv"))]
 OUT_TABLES = ROOT / "data" / "premiums" / "tables.csv"
 OUT_CELLS = ROOT / "data" / "premiums" / "cells.csv"
 OUT_JSON = ROOT / "results" / "b5_premiums.json"
@@ -55,12 +57,14 @@ def main() -> None:
     with CENSUS.open(encoding="utf-8") as fh:
         census = {r["uin"]: r for r in csv.DictReader(fh) if r["uin"]}
     by_sha = {}
-    with LOG.open(encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            if r["kind"] == "pdf" and r["sha256"]:
-                by_sha.setdefault(r["sha256"], (r["url"], r["utc"]))
+    for log in LOGS:
+        with log.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["kind"] == "pdf" and r["sha256"]:
+                    by_sha.setdefault(r["sha256"], (r["url"], r["utc"]))
     rows, table_rows, docs, tables, breaks, skipped = [], [], Counter(), [], 0, Counter()
     not_offered = 0
+    rejected: list = []
     for pdf in sorted(f for f in CRAWL.rglob("*") if f.is_file()):
         data = pdf.read_bytes()
         if data[:4] != b"%PDF":
@@ -75,7 +79,7 @@ def main() -> None:
         for pno, text in enumerate(texts, 1):
             if "premium" not in text.lower():
                 continue
-            found = tables_on_page(text, pno, index)
+            found = tables_on_page(text, pno, index, rejected=rejected)
             index += len(found)
             uin = uin_on(text) or doc_uin
             for t in found:
@@ -118,8 +122,8 @@ def main() -> None:
         w.writerows(rows)
     uins = {r["uin"] for r in table_rows if r["uin"]}
     out = {
-        "source": "insurers' own prospectuses and brochures from the 16 Nov polite crawl "
-                  "(data/census/crawl_log.csv); no quote engine or aggregator",
+        "source": "insurers' own prospectuses and brochures from the 16 and 27 Nov polite crawls "
+                  "(data/census/crawl_log*.csv); no quote engine or aggregator",
         "documents_with_tables": len(docs), "tables": len(tables), "cells": len(rows),
         "by_insurer": dict(Counter(k[0] for k in docs)),
         "uins": sorted(uins), "uins_in_census": sorted(u for u in uins if u in census),
@@ -133,11 +137,12 @@ def main() -> None:
                                        "deductible costing more, in the same row",
             "non_age_rows_skipped": dict(skipped),
             "cells_printed_as_not_offered": not_offered,
+            "tables_dropped": dict(Counter(why for _, why in rejected)),
         },
         "not_read": "premium tables printed as images (scripts/survey_premium_tables.py b4_crawl "
                     "lists the candidate pages); they need OCR",
     }
-    write_json(OUT_JSON, out, script=__file__, inputs=[CENSUS, LOG])
+    write_json(OUT_JSON, out, script=__file__, inputs=[CENSUS, *LOGS])
     print({k: v for k, v in out.items() if k not in ("uins", "uins_in_census")})
 
 

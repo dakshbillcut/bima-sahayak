@@ -1,0 +1,614 @@
+{
+ "insurer": "magma",
+ "product_name": "Documents 5553002 5571069 OneHealth Senior W E F 1st Oct",
+ "uin": "MAGHLIP27042V022627",
+ "doc_id": "5ce53a61fe62962f",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 59,
+    "clause_id": "cumulative_bonus",
+    "quote": "Sum Insured Once per policy year Once per policy year 7 Cumulative Bonus 10% per year, max 100% 10% per year, max 100% 8 Non-payable",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 18,
+    "clause_id": "restoration",
+    "quote": "cable for this optional cover. 2.B.6 Recharge of Sum Insured We will provide 100% Recharge of the",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "30",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 31,
+    "clause_id": "co_pay",
+    "quote": "al on the basis of individual claim experience. 5.2) Mandatory Co–Payment A Co-payment of 30% shall be applicable. Such Co-payment shall not be applicable for claim arising out of an Accident.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "5ce53a61fe62962f",
+     "page": 11,
+     "clause_id": "room_rent",
+     "quote": "Page 11 of 59 Reimbursement or payment of Room Rent and associated charges incurred at the Hospital shall not exceed 1% of the Sum Insured per day. In case of admission to Intensive Care Unit or Int",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "5ce53a61fe62962f",
+     "page": 11,
+     "clause_id": "icu",
+     "quote": "ceed 1% of the Sum Insured per day. In case of admission to Intensive Care Unit or Intensive Cardiac Care Unit (ICCU), reimbursement or payment of such Medical Expenses shall not exceed 2% of the Sum Insured per day. Proportionate Deduction: In case of admission t",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": "Single Private AC room",
+   "evidence": [
+    {
+     "doc_id": "5ce53a61fe62962f",
+     "page": 9,
+     "clause_id": "room_category",
+     "quote": ", or to allow a person to live an independent life, such as after a stroke. Single Private AC room means basic category of Single room in the Hospital wherein a single patient i",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "5ce53a61fe62962f",
+     "page": 11,
+     "clause_id": "proportionate_deduction",
+     "quote": "are Unit or Intensive Cardiac Care Unit (ICCU), reimbursement or payment of such Medical Expenses shall not exceed 2% of the Sum Insured per day. Proportionate Deduction: In case of admission to a room at rates exceeding the aforesaid limits, the reimbursement or payment of all associated Medical Ex",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 58,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "vate AC room Single private AC room ICU- no sublimit 2 Pre Hospitalisation Expenses 30 days 60 days 3 Post Hospitalisation Expenses 60 days, max u",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 58,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "mit 2 Pre Hospitalisation Expenses 30 days 60 days 3 Post Hospitalisation Expenses 60 days, max up to 7,500 90 days, up to SI 4 Day Care Treatment",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 58,
+    "clause_id": "day_care",
+    "quote": "max up to 7,500 90 days, up to SI 4 Day Care Treatment Covered Covered 5 Ambulance Cover Up to Rs",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 23,
+    "clause_id": "ayush",
+    "quote": "t for the Benefits under Section 2.A.7 (AYUSH Treatment) 3.2.3) Charges related to a Hospital stay not expressly mentioned as being covered. Service charges levied by the Hospita",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "1500",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 58,
+    "clause_id": "ambulance",
+    "quote": "Ambulance Cover Up to Rs 1,500 per hosp. Road Amb",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "fibroid",
+     "myoma",
+     "endometriosis",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "joint replacement",
+     "arthroplasty",
+     "gout",
+     "rheumatoid",
+     "spondylosis",
+     "spondylitis",
+     "intervertebral disc",
+     "disc prolapse",
+     "nasal septum",
+     "septoplasty",
+     "curettage",
+     "tympanoplasty",
+     "mastoid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 20,
+    "clause_id": "Excl02",
+    "quote": "Specific Diseases Waiting Period (Code- Excl02): a) Expenses related to the treatment of the following listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.20): following listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage, as may be the case after the date of inception of the first policy with the Insurer. This exclusion shall not be applicable for claims arising due to an accident. b) In case",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 20,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01): a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months b) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. OneHealth Senior Registered Oﬃce: Equinox Business Park, Tower 3, Ambedkar Nagar, 2nd Flo",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specific Diseases Waiting Period (Code- Excl02): a) Expenses related to the treatment of the following listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage, as may be the case after the date of inception of the first policy with the Insurer. This exclusion shall not be applicable for claims arising due to an accident. b) In case of enh",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period (Code- Excl03) i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. OneHealth Senior Registered Oﬃce: Equinox Business Park, Tower 3, Ambedkar Nagar, 2nd Floor, Unit Number 1B & 2B, LBS Marg, Kurla (West), Mumbai -",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code Excl04): a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded. 3.1.5)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and respite Care (Code Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled pers",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Code Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or b) g",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change of Gender treatment (Code Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 3.1.8)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code- Excl09) OneHealth Senior Registered Oﬃce: Equinox Business Park, Tower 3, Ambedkar Nagar, 2nd Floor, Unit Number 1B & 2B, LBS Marg, Kurla (West), Mumbai - 400070, Maharashtra, India. Website: www.magmainsurance.com | Toll Free No. 1800-266-3202 | IRDAI Registered No. 149| CIN: U66000MH2009PLC460693 UIN[MAGHLIP27042V022627]",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. 3.1.11)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.(Code- Excl12) 3.1.13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons . Code- Excl13 3.1.14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. Code- Excl14 3.1.15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. 3.1.16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness 3.1.17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code Excl17) Expenses related to sterility and infertility. This includes: (i) Any type of contraception, sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization 3.1.18)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity expenses (Code Excl18) i. medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. OneHealth Senior Registered Oﬃce: Equinox Business Park,",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 19,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01): a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months b) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. OneHealth Senior Registered Oﬃce: Equinox Business Park, Tower 3, Ambedkar Nagar, 2nd Flo",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 20,
+    "clause_id": "Excl02",
+    "quote": "Specific Diseases Waiting Period (Code- Excl02): a) Expenses related to the treatment of the following listed conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage, as may be the case after the date of inception of the first policy with the Insurer. This exclusion shall not be applicable for claims arising due to an accident. b) In case of enh",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 20,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period (Code- Excl03) i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. OneHealth Senior Registered Oﬃce: Equinox Business Park, Tower 3, Ambedkar Nagar, 2nd Floor, Unit Number 1B & 2B, LBS Marg, Kurla (West), Mumbai -",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 21,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code Excl04): a) Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded. 3.1.5)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 21,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and respite Care (Code Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled pers",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 21,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Code Excl06) Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or b) g",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 21,
+    "clause_id": "Excl07",
+    "quote": "Change of Gender treatment (Code Excl07) Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. 3.1.8)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 21,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 21,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code- Excl09) OneHealth Senior Registered Oﬃce: Equinox Business Park, Tower 3, Ambedkar Nagar, 2nd Floor, Unit Number 1B & 2B, LBS Marg, Kurla (West), Mumbai - 400070, Maharashtra, India. Website: www.magmainsurance.com | Toll Free No. 1800-266-3202 | IRDAI Registered No. 149| CIN: U66000MH2009PLC460693 UIN[MAGHLIP27042V022627]",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. 3.1.11)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.(Code- Excl12) 3.1.13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl13",
+    "quote": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons . Code- Excl13 3.1.14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. Code- Excl14 3.1.15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. 3.1.16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness 3.1.17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code Excl17) Expenses related to sterility and infertility. This includes: (i) Any type of contraception, sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization 3.1.18)",
+    "bbox": null
+   },
+   {
+    "doc_id": "5ce53a61fe62962f",
+    "page": 22,
+    "clause_id": "Excl18",
+    "quote": "Maternity expenses (Code Excl18) i. medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. OneHealth Senior Registered Oﬃce: Equinox Business Park,",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

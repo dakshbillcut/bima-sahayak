@@ -1,0 +1,233 @@
+{
+ "insurer": "hdfc_ergo",
+ "product_name": "Documents Dengue Pw 671855809030",
+ "uin": "HDHHLIP21319V022021",
+ "doc_id": "4b68699ec1d6736c",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "4b68699ec1d6736c",
+     "page": 7,
+     "clause_id": "proportionate_deduction",
+     "quote": "aforesaid category, the reimbursement/payment of Room Rent charges including all Associated Medical Expenses incurred at Hospital shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent charges Note pertaining specifically to AYUSH Treatm",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4b68699ec1d6736c",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 15,
+  "evidence": [
+   {
+    "doc_id": "4b68699ec1d6736c",
+    "page": 8,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "– 400 059. UIN: Dengue Care- HDHHLIP21319V022021 8 b. Pre-Hospitalization expenses: Expenses for consultations, investigations and medicines incurred upto 15 days before Hospitalisation. c. Post-Hospitalization expenses:",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 15,
+  "evidence": [
+   {
+    "doc_id": "4b68699ec1d6736c",
+    "page": 8,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "edicines incurred upto 15 days before Hospitalisation. c. Post-Hospitalization expenses: Expenses for consultations, investigations and medicines incurred upto 15 days after discharge from Hospitalisation. d. Shared accommoda",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "4b68699ec1d6736c",
+    "page": 7,
+    "clause_id": "ayush",
+    "quote": "harges Note pertaining specifically to AYUSH Treatments only: Medical expenses pertaining only to In-patient care AYUSH treatment and arising due to Dengue are also covered under 'In-Patient Treatment' cover if u",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4b68699ec1d6736c",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers- Code – Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an Accident, expenses up to the stage of stabilization are payable but not the c",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "4b68699ec1d6736c",
+    "page": 8,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers- Code – Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an Accident, expenses up to the stage of stabilization are payable but not the c",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

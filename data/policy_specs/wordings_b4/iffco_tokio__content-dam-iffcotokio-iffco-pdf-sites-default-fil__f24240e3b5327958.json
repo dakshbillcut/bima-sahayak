@@ -1,0 +1,248 @@
+{
+ "insurer": "iffco_tokio",
+ "product_name": "Iffcotokio Iffco EHP",
+ "uin": "IFFHLIP25040V022425",
+ "doc_id": "f24240e3b5327958",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'ignment Cover- 50% of the Policy Basic Sum Insured maximum up to Rs.4 Lakhs (within the Policy Basic Sum Insured). Co-pa'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1.50",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "f24240e3b5327958",
+     "page": 6,
+     "clause_id": "room_rent",
+     "quote": "um Insured maximum up to 10,000 /-, whichever is lower d) Room Rent • For Sum Insured below 10 Lakhs: I. In respect of class “A” cities, a limit of 1.50% of the sum insured on per day basis or actual, whichever is less. II. In resp",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2.5",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "f24240e3b5327958",
+     "page": 6,
+     "clause_id": "icu",
+     "quote": "ngle Standard Air Conditioned Room, whichever is less. e) Intensive Care Unit Expenses • For Sum Insured below 10 Lakhs: I.In respect of class “A” cities, a limit of 2.5% of the sum insured on per day basis or actual, whichever is less. II.In respe",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f24240e3b5327958",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "f24240e3b5327958",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "such case(s) of less than 24 hours of hospitalization, no pre-hospitalization expenses will be allowed and post-hospitalization will be limited to a duration of 15 days from date of discharge) b) Pre-hospitalisation (treatment prior to admission in hospital) of 60 days c) Post-hospitalisation (treat",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 15,
+  "evidence": [
+   {
+    "doc_id": "f24240e3b5327958",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ation, no pre-hospitalization expenses will be allowed and post-hospitalization will be limited to a duration of 15 days from date of discharge) b) Pre-hospitalisation (treatme",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "10000",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "f24240e3b5327958",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance charges in connection with any admissible claim subject to a limit of Rs. 10,000 or actuals, whichev",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f24240e3b5327958",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f24240e3b5327958",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

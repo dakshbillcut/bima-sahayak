@@ -1,0 +1,463 @@
+{
+ "insurer": "magma",
+ "product_name": "Documents 5553002 5571135 Saksham Health Insurance W E F 1st Oct",
+ "uin": "MAGHLIP23189V012223",
+ "doc_id": "433f97adb3d3d799",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 5,
+    "clause_id": "co_pay",
+    "quote": "bulance subject to a maximum of Rs.2000/- per hospitalisation. Section 4 2. Co- payment Each and every claim under the policy shall be subject to a co-payment of 20% applicable to claim amount admissible and payable as per the terms and conditions of the policy. Section 10.5 9 Claims/ Claims Procedures For Cashless Service: • The standard claim form (Part A and Part B) and the cashless pre-authorisation request",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "40000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 1,
+    "clause_id": "cataract",
+    "quote": "ured person, per hospitalization. 4.5 Cataract Treatment: Expenses incurred for treatment of cataract up to Rs.40,000/- per each eye in one policy year. 4.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": ", incurred on hospitalization under AYUSH Treatment. 4.2 Pre-Hospitalisation Expenses: (treatment prior to admission in hospital) of 30 days. 4.3 Post-Hospitalisation Expenses: (treatment after dis",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "undergone in a Day Care Centre. 4.1 AYUSH Coverage – Expenses up to SI, incurred on hospitalization under",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "Ambulance: Reasonable charges for expenses up to Rs.2000 incurred towards a",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and respite Care (Code- Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Code Excl06)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change of Gender treatment (Code - Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code - Excl08)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code - Excl09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code - Excl10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code - Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Code - Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code - Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code - Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code - Excl17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity expenses (Code Excl18)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period (Code- Excl03): 30 days for all illnesses (not applicable on renewal or for accidents) Specific Waiting Periods: 24 months on treatment towards specified diseases 1. Benign ENT disorders 2. Tonsillectomy 3. Adenoidectomy 4. Mastoidectomy 5. Tympanoplasty 6. Hysterectomy 7. All internal and external benign tumors, cysts, polyps of any kind, including benign",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01): Pre- Existing Diseases (other than pre-existing HIV/AIDS and Disability) will be covered after a waiting period of thirty- six (36) months of continuous coverage. Expenses related to the treatment of Pre-existing Disability covered after 24 months of continuous coverage from date of commencement of policy. 8 Financial limits of coverage 1. Sub-limit",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and respite Care (Code- Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Code Excl06)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change of Gender treatment (Code - Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code - Excl08)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code - Excl09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code - Excl10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code - Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereo",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Code - Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code - Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code - Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code - Excl17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 2,
+    "clause_id": "Excl18",
+    "quote": "Maternity expenses (Code Excl18)",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period (Code- Excl03): 30 days for all illnesses (not applicable on renewal or for accidents) Specific Waiting Periods: 24 months on treatment towards specified diseases 1. Benign ENT disorders 2. Tonsillectomy 3. Adenoidectomy 4. Mastoidectomy 5. Tympanoplasty 6. Hysterectomy 7. All internal and external benign tumors, cysts, polyps of any kind, including benign",
+    "bbox": null
+   },
+   {
+    "doc_id": "433f97adb3d3d799",
+    "page": 5,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01): Pre- Existing Diseases (other than pre-existing HIV/AIDS and Disability) will be covered after a waiting period of thirty- six (36) months of continuous coverage. Expenses related to the treatment of Pre-existing Disability covered after 24 months of continuous coverage from date of commencement of policy. 8 Financial limits of coverage 1. Sub-limit",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

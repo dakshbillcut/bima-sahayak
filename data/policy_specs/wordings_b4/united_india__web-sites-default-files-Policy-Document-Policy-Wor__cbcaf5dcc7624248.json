@@ -1,0 +1,529 @@
+{
+ "insurer": "united_india",
+ "product_name": "ASP",
+ "uin": "UIIHLIP26045V032526",
+ "doc_id": "cbcaf5dcc7624248",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 22,
+    "clause_id": "cumulative_bonus",
+    "quote": "al, the policyholder will automatically be entitled to the Cumulative Bonus. a. No Claim Discount (NCD): The Insured Person(s) shall receive a 2.5% discount on the renewal premium for each slab, up to a max",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "5",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 17,
+    "clause_id": "co_pay",
+    "quote": "HLIP26045V032526 Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to a claim amount admissible and payable as per the terms and conditions of the Policy. The amount payable shall be after deduction of the co-payment. 9. Claim Settlement (provision for Penal Interest) i. The Company shall settle or reject a cl",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "5",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "cbcaf5dcc7624248",
+     "page": 9,
+     "clause_id": "icu",
+     "quote": "m insured subject to a maximum of Rs. 5000/- per day. ii. Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses up to 5% of the sum insured subject to a maximum of Rs. 10,000/- per day. iii. Surgeo",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "cbcaf5dcc7624248",
+     "page": 6,
+     "clause_id": "proportionate_deduction",
+     "quote": "and consumables ii. cost of implants/medical devices iii. cost of diagnostics The scope of this definition is limited to admissible claims where a proportionate deduction is applicable. 3. Cancellation defines the terms on which the policy contract can be terminated either by the Insurer or the Insu",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 5,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "e effective date of the policy or its reinstatement. 35. Pre-Hospitalisation Medical Expenses means medical expenses incurred during the period of 30 days preceding the hospitalisation of the Insured Person, provi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 5,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "spitalisation is admissible by the Insurance Company. 36. Post-Hospitalisation Medical Expenses means medical expenses incurred during the period of 60 days immediately after insured person is discharged from the ho",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 9,
+    "clause_id": "ambulance",
+    "quote": "road Ambulance subject to a maximum of Rs. 2000/- per hospitalisation. Note 1. Expenses",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 11,
+    "clause_id": "Excl01",
+    "quote": "pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 11,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code-Excl01) United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 11 | Page Arogya Sanjeevani Policy, United India insurance Company Limited– Terms & Conditions UIN: UIIHLIP26045V032526 i. Expenses related to the treatment of a disclosed pre-existing dis",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period (Code-Excl03) i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. ii. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. iii. The within referred waiting per",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specific Waiting Period (Code-Excl02) i. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24/36 months of continuous coverage, as may be the case after the date of inception of the first policy with the insurer. This exclusion shall not be applicable for claims arising due to an accident. ii. In case of enhancemen",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code-Excl04) i. Expenses related to any admission primarily for diagnostics and evaluation purposes. ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care (Code-Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled pers",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Code-Excl06) Expenses related to the surgical treatment of obesity that does not fulfill all the below conditions: i. Surgery to be conducted is upon the advice of the Doctor ii. The surgery/procedure conducted should be supported by clinical protocols iii. The member has to be 18 years of age or older and iv. Body Mass Index (BMI); a. greater than or equal to 40 or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender Treatments: (Code-Excl07) United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 13 | Page Arogya Sanjeevani Policy, United India insurance Company Limited– Terms & Conditions UIN: UIIHLIP26045V032526 Expenses related to any treatment, including surgical manageme",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery: (Code-Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitio",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code-Excl09) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: (Code-Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: (Code-Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the c",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code-Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code-Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. (Code-Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: (Code-Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: (Code-Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: (Code-Excl17) Expenses related to sterility and infertility. This includes: i. Any type of sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity Expenses (Code-Excl18): i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalisation) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 5.16 War (whether declared or not) and war like occurrence",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code-Excl01) United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 11 | Page Arogya Sanjeevani Policy, United India insurance Company Limited– Terms & Conditions UIN: UIIHLIP26045V032526 i. Expenses related to the treatment of a disclosed pre-existing dis",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 11,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period (Code-Excl03) i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. ii. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. iii. The within referred waiting per",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 11,
+    "clause_id": "Excl02",
+    "quote": "Specific Waiting Period (Code-Excl02) i. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24/36 months of continuous coverage, as may be the case after the date of inception of the first policy with the insurer. This exclusion shall not be applicable for claims arising due to an accident. ii. In case of enhancemen",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 12,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code-Excl04) i. Expenses related to any admission primarily for diagnostics and evaluation purposes. ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 12,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care (Code-Excl05) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled pers",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 12,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Code-Excl06) Expenses related to the surgical treatment of obesity that does not fulfill all the below conditions: i. Surgery to be conducted is upon the advice of the Doctor ii. The surgery/procedure conducted should be supported by clinical protocols iii. The member has to be 18 years of age or older and iv. Body Mass Index (BMI); a. greater than or equal to 40 or",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 12,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender Treatments: (Code-Excl07) United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 13 | Page Arogya Sanjeevani Policy, United India insurance Company Limited– Terms & Conditions UIN: UIIHLIP26045V032526 Expenses related to any treatment, including surgical manageme",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery: (Code-Excl08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitio",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code-Excl09) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: (Code-Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: (Code-Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the c",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code-Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code-Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. (Code-Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: (Code-Excl15) Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: (Code-Excl16) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 13,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: (Code-Excl17) Expenses related to sterility and infertility. This includes: i. Any type of sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road,",
+    "bbox": null
+   },
+   {
+    "doc_id": "cbcaf5dcc7624248",
+    "page": 14,
+    "clause_id": "Excl18",
+    "quote": "Maternity Expenses (Code-Excl18): i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalisation) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 5.16 War (whether declared or not) and war like occurrence",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

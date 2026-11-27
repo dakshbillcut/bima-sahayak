@@ -1,0 +1,348 @@
+{
+ "insurer": "chola_ms",
+ "product_name": "Documents 20121 O Chola Surrogate Oocyte Donor Protector CHOHLIP24093V012324 Policywording",
+ "uin": "CHOHLIP24093V012324",
+ "doc_id": "709ace9753074b7a",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "709ace9753074b7a",
+     "page": 6,
+     "clause_id": "proportionate_deduction",
+     "quote": "whilst undergoing treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do no",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 13,
+    "clause_id": "ambulance",
+    "quote": "road Ambulance subject to a maximum of Rs 2,000/- per hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation – Code – Excl04: a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care – code – Excl05: a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skille",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitioner. Code – Excl08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. Code – Excl09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Insured Person committing or attempting to commit a breach of law with criminal intent. Code – Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code-Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations following an accident, expenses upto the stage of stabilization are payable but not the comple",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.Excl12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons.Code-Excl13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical CHOLA SURROGATE AND OOCYTE DONOR PROTECTOR CHOHLIP24093V012324 PAGE 13 OF 29 practitioner as part of hospitalisation claim or day care procedure. Code – Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Code – Excl16 11. Any illness, sickness or disease other than complications arising out of pregnancy and post- partum delivery for the surrogate mother or complications arising out of oocyte retrieval for the oocyte donor. 12. Medical Expenses incurred towards:",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation – Code – Excl04: a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care – code – Excl05: a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skille",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitioner. Code – Excl08",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl09",
+    "quote": "participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. Code – Excl09",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl10",
+    "quote": "Insured Person committing or attempting to commit a breach of law with criminal intent. Code – Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code-Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations following an accident, expenses upto the stage of stabilization are payable but not the comple",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof.Excl12",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl13",
+    "quote": "or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons.Code-Excl13",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 14,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to vitamins, minerals and organic substances unless prescribed by a medical CHOLA SURROGATE AND OOCYTE DONOR PROTECTOR CHOHLIP24093V012324 PAGE 13 OF 29 practitioner as part of hospitalisation claim or day care procedure. Code – Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "709ace9753074b7a",
+    "page": 15,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Code – Excl16 11. Any illness, sickness or disease other than complications arising out of pregnancy and post- partum delivery for the surrogate mother or complications arising out of oocyte retrieval for the oocyte donor. 12. Medical Expenses incurred towards:",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

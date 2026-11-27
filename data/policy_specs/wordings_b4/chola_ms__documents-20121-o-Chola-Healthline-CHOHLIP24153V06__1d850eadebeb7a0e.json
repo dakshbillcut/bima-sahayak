@@ -1,0 +1,352 @@
+{
+ "insurer": "chola_ms",
+ "product_name": "Documents 20121 O Chola Healthline CHOHLIP24153V062526",
+ "uin": null,
+ "doc_id": "1d850eadebeb7a0e",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "10",
+   "applies_when": "age_above_55",
+   "age_threshold": 55
+  },
+  "evidence": [
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "co_pay",
+    "quote": "allowed for all Sum Insured except for Rs 1 Lakh/2 Lakhs. 10% of the claim as co-payment (for claims from customers over 55 yrs) in value Healthline plan - 10% of the claim as co-payment (for claims from customers over 55 yrs) in Value Healthline plan - A Co-payment of 20% shall be applied on each and every admissible claim in case of treatment taken in a hospital from Tier 1 location and the premium has been paid",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "absolute",
+    "amount": "3000",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "1d850eadebeb7a0e",
+     "page": 1,
+     "clause_id": "room_rent",
+     "quote": "g sub-limits: For Rs 1 Lakh/2 Lakhs Sum Insured the maximum room rent allowed is Rs 1500 and Rs 3000 per day, respectively. Single occupancy AC room is allowed for all",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code-Excl11: In case of a claim, this policy requires you to share the following costs: Expenses exceeding the following sub-limits: For Rs 1 Lakh/2 Lakhs Sum Insured the maximum room rent allowed is Rs 1500 and Rs 3000 per day, respectively. Single occupancy AC room is allowed for all Sum Insured except for Rs 1 Lakh/2 Lakhs. 10% of the claim as co-payment (for claims from",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code-Excl08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code-Excl09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code-Excl 10 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Excl12 6 i. Sublimit (It is a pre-defined limit and the insurance company will not pay any amount in excess of this limit) Waiting Period Time Period during which specified diseases/treatments are not covered. IT is counted from the beginning of the policy coverage CHOLAMANDALAM MS GENERAL INSURANCE COMP",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "establishments or where admission is arranged wholly or partly for domestic reasons. Code-Excl13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation-Code-Excl04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care-code-Excl05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control: Code-Excl06:",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code-Excl07 The policy does not cover any losses caused directly due to the following GENERAL EXCLUSIONS Sum Insured (Basis) (Along with Amount) 4 a. Hospital admission longer than 24 hrs Medical Second Opinion - Add On Cover Flexi OP Care - Add On Cover b. Listed day care procedures requiring hospitalization for less than 24 hrs k. Child Hospitalization Allowance per",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code-Excl11: In case of a claim, this policy requires you to share the following costs: Expenses exceeding the following sub-limits: For Rs 1 Lakh/2 Lakhs Sum Insured the maximum room rent allowed is Rs 1500 and Rs 3000 per day, respectively. Single occupancy AC room is allowed for all Sum Insured except for Rs 1 Lakh/2 Lakhs. 10% of the claim as co-payment (for claims from",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code-Excl08",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code-Excl09",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code-Excl 10 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Excl12 6 i. Sublimit (It is a pre-defined limit and the insurance company will not pay any amount in excess of this limit) Waiting Period Time Period during which specified diseases/treatments are not covered. IT is counted from the beginning of the policy coverage CHOLAMANDALAM MS GENERAL INSURANCE COMP",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl13",
+    "quote": "establishments or where admission is arranged wholly or partly for domestic reasons. Code-Excl13",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation-Code-Excl04",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care-code-Excl05",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control: Code-Excl06:",
+    "bbox": null
+   },
+   {
+    "doc_id": "1d850eadebeb7a0e",
+    "page": 1,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code-Excl07 The policy does not cover any losses caused directly due to the following GENERAL EXCLUSIONS Sum Insured (Basis) (Along with Amount) 4 a. Hospital admission longer than 24 hrs Medical Second Opinion - Add On Cover Flexi OP Care - Add On Cover b. Listed day care procedures requiring hospitalization for less than 24 hrs k. Child Hospitalization Allowance per",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

@@ -1,0 +1,355 @@
+{
+ "insurer": "chola_ms",
+ "product_name": "Documents 20121 O Family Arogya Raksha CHOHLIP27041V012627",
+ "uin": null,
+ "doc_id": "4463bc89c98cad82",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "0",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "co_pay",
+    "quote": "ernity Cover: Up to Rs.20000/- per delivery Section 3 ii. Co-Payment Not Applicable iii. Deductible Not Applicable iv. Any other limi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 1,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "of more than 24 hours/AYUSH/Modern Treatment Section.4.1 Pre-hospitalisation - 30 days prior to date of admission Section.4.2 Post-hospitalisati",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 1,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "lisation - 30 days prior to date of admission Section.4.2 Post-hospitalisation- 60 days from date of discharge Section.4.3 Day care procedures re",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation-Code-Excl04 1 CHOLAMANDALAM MS GENERAL INSURANCE COMPANY LIMITED Registered Office: 2nd Floor, \"DARE House\", 2, N.S.C. Bose Road, Chennai 600 001. Toll free: 1800 208 9100, T: +91 (0) 44 4044 5400, F: +91 (0) 44 4044 5550 E: customercare@cholams.murugappa.com; website: www.cholainsurance.com IRDA Regn. No.123; PAN AABCC6633K CIN U66030TN2001PLC047977 Refer",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care-code-Excl05 2",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control: Code-Excl06 3",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code-Excl07 4",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code-Excl08 5",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code-Excl 09 6",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code-Excl 10 7",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code-Excl11: 8 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code Excl12 9",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Treatments received in health hydros, nature cure clinics, spas or similar establishments Code-Excl13 10 For Complete list of exclusions please refer policy wording available on our website www.cholainsurance.com 7 Waiting Period Time Period during which specified diseases/treatments are not covered. IT is counted from the beginning of the policy coverage Initial Waiting Period:",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 1,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation-Code-Excl04 1 CHOLAMANDALAM MS GENERAL INSURANCE COMPANY LIMITED Registered Office: 2nd Floor, \"DARE House\", 2, N.S.C. Bose Road, Chennai 600 001. Toll free: 1800 208 9100, T: +91 (0) 44 4044 5400, F: +91 (0) 44 4044 5550 E: customercare@cholams.murugappa.com; website: www.cholainsurance.com IRDA Regn. No.123; PAN AABCC6633K CIN U66030TN2001PLC047977 Refer",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care-code-Excl05 2",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control: Code-Excl06 3",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code-Excl07 4",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code-Excl08 5",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code-Excl 09 6",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code-Excl 10 7",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code-Excl11: 8 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code Excl12 9",
+    "bbox": null
+   },
+   {
+    "doc_id": "4463bc89c98cad82",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "Treatments received in health hydros, nature cure clinics, spas or similar establishments Code-Excl13 10 For Complete list of exclusions please refer policy wording available on our website www.cholainsurance.com 7 Waiting Period Time Period during which specified diseases/treatments are not covered. IT is counted from the beginning of the policy coverage Initial Waiting Period:",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

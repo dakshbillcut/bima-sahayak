@@ -91,3 +91,30 @@ def test_family_composition_columns():
     assert t.column_kind == "members" and t.columns == ["1A", "2A", "2A 1C", "Additional Child"]
     assert t.fixed_sum_insured == 5000000 and t.tax_basis == "excluding GST"
     assert t.rows[0] == ("0-17", [11285, None, None, None])
+
+
+def test_two_tables_printed_side_by_side_are_dropped_not_interleaved():
+    # Chola Classic Health Family Floater prospectus p.12: two plans' grids side by side, so
+    # the text alternates rows of the two tables under a repeated "Age" header.
+    text = "\n".join([
+        "16. Premium Table", "Plan1-2Adults", "Plan5-1Adult+1Child",
+        "Age", "100,000", "200,000", "Age", "100,000", "200,000",
+        "18-35", "3,314", "5,170", "18-35", "3,260", "5,008",
+        "36-45", "3,653", "5,912", "36-45", "3,593", "5,728",
+        "46-50", "5,064", "8,477", "46-50", "4,981", "8,212",
+    ])
+    rejected: list = []
+    assert tables_on_page(text, page=12, rejected=rejected) == []
+    assert len(rejected) == 1 and "repeat" in rejected[0][1]
+
+
+def test_columns_repeating_one_sum_insured_are_not_read_as_sums_insured():
+    # IFFCO-Tokio Critical Illness Benefit (Micro) p.11: Year 1/2/3 premiums, each headed 1,00,000.
+    text = "\n".join([
+        "RATING CHART", "Year 1 Premium", "Year 2 Premium", "Year 3 Premium", "Age/SI",
+        "1,00,000", "1,00,000", "1,00,000",
+        "<25", "257", "238", "221", "25-35", "326", "302", "281", "36-40", "422", "391", "363",
+    ])
+    rejected: list = []
+    assert tables_on_page(text, page=11, rejected=rejected) == []
+    assert "sum insured" in rejected[0][1]

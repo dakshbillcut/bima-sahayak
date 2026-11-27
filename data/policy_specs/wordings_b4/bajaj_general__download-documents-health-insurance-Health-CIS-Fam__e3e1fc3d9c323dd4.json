@@ -1,0 +1,369 @@
+{
+ "insurer": "bajaj_general",
+ "product_name": "Documents Health Insurance Health Family Health Care",
+ "uin": "BAJHLIP22024V032122",
+ "doc_id": "e3e1fc3d9c323dd4",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "• Any hospital admission primarily for investigation diagnostic purpose (Excl04) • Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. (",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl05) •",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Excl06) – •",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-gender treatments (Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "• Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) etc. (Excl08) • Expenses for treatment arising from Insured committing or attempting to commit a",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "breach of law with criminal intent. (Excl10) • Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse. (Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "• Treatments received in heath hydros, nature cure clinics, etc. where admission is arranged wholly or partly for domestic reasons. (Excl 13) •",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances unless prescribed as part of hospitalization claim or day care procedure. (Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Excl11)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "• Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. (Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "• Expenses related to any unproven treatment, services and supplies. (Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "• Expenses related to sterility and infertility. (Excl17)",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl04",
+    "quote": "• Any hospital admission primarily for investigation diagnostic purpose (Excl04) • Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. (",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl05",
+    "quote": "Excl05) •",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Excl06) – •",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl07",
+    "quote": "Change-of-gender treatments (Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl08",
+    "quote": "• Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) etc. (Excl08) • Expenses for treatment arising from Insured committing or attempting to commit a",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl10",
+    "quote": "breach of law with criminal intent. (Excl10) • Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse. (Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl13",
+    "quote": "• Treatments received in heath hydros, nature cure clinics, etc. where admission is arranged wholly or partly for domestic reasons. (Excl 13) •",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances unless prescribed as part of hospitalization claim or day care procedure. (Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 1,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Excl11)",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "• Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. (Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "• Expenses related to any unproven treatment, services and supplies. (Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "e3e1fc3d9c323dd4",
+    "page": 2,
+    "clause_id": "Excl17",
+    "quote": "• Expenses related to sterility and infertility. (Excl17)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

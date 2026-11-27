@@ -1,0 +1,556 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "S3 Tata Aig Medi Care Protect",
+ "uin": "TATHLIP21225V022021",
+ "doc_id": "a51b6750f917937b",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 9,
+    "clause_id": "cumulative_bonus",
+    "quote": "ver is specifically mentioned in the policy schedule. B14. Cumulative Bonus i. 10% Cumulative Bonus will be applied on the Sum Insured for ne",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 8,
+    "clause_id": "restoration",
+    "quote": "b. In case of Family Floater policy, Reinstatement of Sum Insured will be available for all Insured Pers",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 7,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ctly related to the hospitalization would be payable. B2. Pre-Hospitalization expenses We will cover for expenses for Pre- H o s p i t a l i z a t i o n c o n s u l t a t i o n s , investigations and medicines incurred upto 30 days before the date of admission to the hospital. The benefi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 7,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ble if We have admitted a claim under B1 or B4 or B6. B3. Post-Hospitalization expenses We will cover for expenses for Post- Hospitalization consultations, investigations and medicines incurred upto 60 days after discharge from the hospital. The benefit is payabl",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 7,
+    "clause_id": "day_care",
+    "quote": "or a Day Care Centre. The list of such day care procedures covered is available on our website (www.tataa",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 8,
+    "clause_id": "ayush",
+    "quote": "In-Patient or Day Care Treatment in an AYUSH Hospital/ AYUSH day care centre. This benefit shall also cover Pre- Hospitalization medical expenses for a period of upto 30 days before the date of admission t",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 48,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "glaucoma",
+     "hydrocele",
+     "hysterectomy",
+     "endometriosis",
+     "polycystic ovar",
+     "pcod",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "joint replacement",
+     "arthroplasty",
+     "gout",
+     "rheumatoid",
+     "nasal septum",
+     "septoplasty",
+     "pancreatitis",
+     "retina",
+     "tympanoplasty",
+     "mastoid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases Waiting Period (Code- Excl01); a. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 48 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 10,
+    "clause_id": "Excl02",
+    "quote": "Specified Disease/Procedure Waiting Period (Code- Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/ treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.10): List of Specific Diseases/Procedures as furnished below: I. Tumors, Cysts, polyps including breast lumps (benign) II. Polycystic ovarian disease III. Fibromyoma IV. Adenomyosis V. Endometriosis VI. Prolapsed Uterus VII. Non-infective arthritis VIII. Gout an",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 11,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-existing Diseases Waiting Period (Code- Excl01); a. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 48 months of continuous coverage after the date of inception of the first policy with us. b. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured in",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified Disease/Procedure Waiting Period (Code- Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/ treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. b. In case of enhancement of sum ins",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30 Days Waiting Period (Code- Excl03): a. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within referred wai",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation and evaluation (Code- Excl04): a. Expenses related to any admission primaril y for diagnostics and evaluation purposes only are excluded. b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest cure, rehabilitation and respite care (Code- Excl05): a. Expenses related to any admission primaril y for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facilit y for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistan",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity and weight control : (Code- Excl06) Regd Office: 15th Floor, Tower A, Peninsula Business Park, G. K. Marg, Lower Parel, Mumbai - 400 013 Toll Free No. (24x7): 1800 266 7780 | Email: customersupport@tataaig.com IRDA of India Registration No: 108 | website: www.tataaig.com | CIN: U85110MH2000PLC128425 UIN: TATHLIP21225V022021 12 Expenses related to surgical treatment of obesity tha",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change of Gender Treatment (Code- Excl07): Expenses related to any treatment , including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code- Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical P",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) vii. Treatments received in heath",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13) viii. D i e t a r y s u p p l e m e n t s a n d substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care proced",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive error (Code- Excl15): Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code- Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code- Excl17): d. Expenses related to Sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction s e r v i c e s i n c l u d i n g artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Code- Excl18): a. Medical treatment expenses Regd Office: 15th Floor, Tower A, Peninsula Business Park, G. K. Marg, Lower Parel, Mumbai - 400 013 Toll Free No. (24x7): 1800 266 7780 | Email: customersupport@tataaig.com IRDA of India Registration No: 108 | website: www.tataaig.com | CIN: U85110MH2000PLC128425 UIN: TATHLIP21225V022021 13 t r a c e a b l e t o c h i l d b i r t h",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure Sports (Code – Excl09): Expenses related to any treatment necessitated due to participation as a professional i n h a z a r d o u s o r a d v e n t u re sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving..",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code – Excl10): Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code Excl11): E x p e n s e s i n c u r re d to w a r d s treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilizat",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases Waiting Period (Code- Excl01); a. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 48 months of continuous coverage after the date of inception of the first policy with us. b. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured in",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 10,
+    "clause_id": "Excl02",
+    "quote": "Specified Disease/Procedure Waiting Period (Code- Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/ treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. b. In case of enhancement of sum ins",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 11,
+    "clause_id": "Excl03",
+    "quote": "30 Days Waiting Period (Code- Excl03): a. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within referred wai",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 11,
+    "clause_id": "Excl04",
+    "quote": "Investigation and evaluation (Code- Excl04): a. Expenses related to any admission primaril y for diagnostics and evaluation purposes only are excluded. b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 11,
+    "clause_id": "Excl05",
+    "quote": "Rest cure, rehabilitation and respite care (Code- Excl05): a. Expenses related to any admission primaril y for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facilit y for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistan",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 11,
+    "clause_id": "Excl06",
+    "quote": "Obesity and weight control : (Code- Excl06) Regd Office: 15th Floor, Tower A, Peninsula Business Park, G. K. Marg, Lower Parel, Mumbai - 400 013 Toll Free No. (24x7): 1800 266 7780 | Email: customersupport@tataaig.com IRDA of India Registration No: 108 | website: www.tataaig.com | CIN: U85110MH2000PLC128425 UIN: TATHLIP21225V022021 12 Expenses related to surgical treatment of obesity tha",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl07",
+    "quote": "Change of Gender Treatment (Code- Excl07): Expenses related to any treatment , including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code- Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical P",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12) vii. Treatments received in heath",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl13",
+    "quote": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13) viii. D i e t a r y s u p p l e m e n t s a n d substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care proced",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl14",
+    "quote": "Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl15",
+    "quote": "Refractive error (Code- Excl15): Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code- Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code- Excl17): d. Expenses related to Sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction s e r v i c e s i n c l u d i n g artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 12,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Code- Excl18): a. Medical treatment expenses Regd Office: 15th Floor, Tower A, Peninsula Business Park, G. K. Marg, Lower Parel, Mumbai - 400 013 Toll Free No. (24x7): 1800 266 7780 | Email: customersupport@tataaig.com IRDA of India Registration No: 108 | website: www.tataaig.com | CIN: U85110MH2000PLC128425 UIN: TATHLIP21225V022021 13 t r a c e a b l e t o c h i l d b i r t h",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 13,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure Sports (Code – Excl09): Expenses related to any treatment necessitated due to participation as a professional i n h a z a r d o u s o r a d v e n t u re sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving..",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 13,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code – Excl10): Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "a51b6750f917937b",
+    "page": 13,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code Excl11): E x p e n s e s i n c u r re d to w a r d s treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilizat",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

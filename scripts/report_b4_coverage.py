@@ -32,6 +32,7 @@ def row(label: str, c: dict) -> str:
 def main() -> None:
     d = json.loads(CENSUS.read_text(encoding="utf-8"))
     held = json.loads(HELD.read_text(encoding="utf-8"))
+    pdfs_read = json.loads((ROOT / "results" / "b4_held_uins.json").read_text(encoding="utf-8"))["pdfs"]
     c, h, cov = d["census"], d["held"], d["coverage"]
     L = [
         "# B4: market coverage against IRDAI's product lists",
@@ -82,9 +83,10 @@ def main() -> None:
         "",
         "## What we hold, joined to the census",
         "",
-        f"* {held['documents']:,} held documents; {h['distinct_uins_read']:,} distinct UINs read "
+        f"* {pdfs_read:,} held PDFs read ({held['documents']:,} documents in the 16 Nov held "
+        f"inventory, plus the 27 Nov crawl); {h['distinct_uins_read']:,} distinct UINs read "
         "from their first three and last two pages, file names and URLs, and the parsed specs "
-        "(held folders plus the 16 Nov polite crawl in `b4_crawl`).",
+        "(held folders plus the 16 and 27 Nov polite crawls in `b4_crawl`).",
         f"* {h['in_census']:,} of those UINs are in the census; {h['not_in_census']:,} are not "
         "(mostly health filings after FY2022-23, below).",
         f"* Life: {h['life_uins_read']:,} UINs read, {h['life_uins_in_census']:,} in the census, "
@@ -144,16 +146,21 @@ def main() -> None:
         "  documents (all withdrawn plans, so LIC's active individual segment is still 0 held);",
         "  HDFC Life and ICICI Lombard answer robots.txt with a firewall page, so nothing was",
         "  fetched from them. Blocked sites are reported, not retried.",
-        "* **Health:** the census holds 30 insurers' filings; we hold documents from 14.",
-        "  The others were never crawled (general insurers' health lines).",
-        "* Reasons per request (robots-disallowed, firewall, HTTP status) are in the crawl log.",
+        "* **Second crawl (27 Nov 2026, lead stream B4; `results/b4_crawl_{a,b,c}.json`, every",
+        "  URL in `data/census/crawl_log_{a,b,c}.csv`):** 22 insurers' own sites, health documents",
+        "  only at general insurers; 889 documents saved. LIC answered this time (150",
+        "  documents); HDFC Life and ICICI Lombard again answered robots.txt with HTTP 403;",
+        "  IndusInd General (Reliance General) answered three 503s and was stopped; Acko's,",
+        "  Zuno's and Go Digit's document hosts refuse robots.txt. Details: `reports/B4_collection_nov.md`.",
+        "* Reasons per request (robots-disallowed, firewall, HTTP status) are in the crawl logs.",
         "",
         "## Not done yet",
         "",
-        "* Insurer-site collection for the gaps and for post-FY2022-23 health products.",
+        "* Insurers that block the crawler (HDFC Life, ICICI Lombard, Care, Star, Royal Sundaram,",
+        "  Liberty, Zurich Kotak, IndusInd General): hand downloads only.",
         "* Checking `bima` against the 2024 Health master circular and the Standardisation",
         "  circular (standard exclusion codes, standard products).",
-        "* Scorecard for every census insurer; `LifeSpec` and its parser.",
+        "* `LifeSpec` and its parser.",
     ]
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")

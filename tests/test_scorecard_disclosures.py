@@ -70,6 +70,17 @@ def test_an_ambiguous_period_label_is_never_used():
     assert (fig["period"], fig["k"]) == ("FY2023-24 Q4", 1)
 
 
+def test_a_held_back_form_hides_only_that_form(monkeypatch):
+    monkeypatch.setitem(ds.HELD_BACK_FORMS, ("A", "NL-37"), "totals do not reconcile")
+    values = _block("A") + [
+        _v("A", None, 9, form="NL-39", printed="No. of claims paid: upto 1 month"),
+        _v("A", None, 10, form="NL-39", printed="Total No. of claims paid")]
+    out = ds.derive({"values": values, "reconciliations": []})["A"]
+    assert [f["figure"] for f in out["figures"]] == ["paid_within_1_month"]
+    assert out["held_back"] == [{"figure": "repudiated_share", "form": "NL-37",
+                                 "reason": "totals do not reconcile"}]
+
+
 def test_held_back_insurers_are_reported_but_not_shown():
     name = next(iter(ds.HELD_BACK))
     out = ds.derive({"values": _block(name), "reconciliations": []})[name]

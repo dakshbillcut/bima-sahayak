@@ -1,0 +1,411 @@
+{
+ "insurer": "bajaj_allianz",
+ "product_name": "HERizon Care",
+ "uin": "BAJHLIP25040V012425",
+ "doc_id": "4ce98c579064f082",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Excl17) stands waived up to the limit covered under this cover/benefit. a. Expenses towards Surgical management for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Excl18) stands waived up to the limit covered under this cover/benefit. a. Assisted Reproductive Technology Expenses: We will indemnify You against reasonable and customary Medical Expenses incurred for the Insured Person for the below listed procedures subject to following conditions, 1. The Insured Member can avail this cover only in a single Policy Period during the lifetime o",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation and Evaluation (Code-Excl04) stands waived up to the limit covered under this benefit. CIN: U66010PN2000PLC015329 | UIN: BAJHLIP25040V012425 15 Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Regd. Office & Head Office: Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113 | CIN: U66010PN2000PLC",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-daywaiting period (Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first HERizon Care Policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within referred waiting per",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care (Code-Excl05): a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled p",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Excl06): Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1. Surgery to be conducted is upon the advice of the Doctor. 2. The surgery/Procedure conducted should be supported by clinical protocols. 3. The member has to be 18 years of age or older and. 4. Body Mass Index (BMI); CIN: U66010PN2000PLC015329 | UIN: BAJHLI",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-gender treatments (Excl07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery (Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure Sports (Excl09): Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horseracing or scuba diving, hand gliding, skydiving, deep- sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Excl10): Expenses for treatment directly arising from or consequent upon any Insure Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Excl11): Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/ notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the compl",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless pre- scribed by a medical practitioner as part of hospitalization claim or day care procedure. (Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Excl15): Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 diopters",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments (Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or sup- plies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 13,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Excl17) stands waived up to the limit covered under this cover/benefit. a. Expenses towards Surgical management for",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 14,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Excl18) stands waived up to the limit covered under this cover/benefit. a. Assisted Reproductive Technology Expenses: We will indemnify You against reasonable and customary Medical Expenses incurred for the Insured Person for the below listed procedures subject to following conditions, 1. The Insured Member can avail this cover only in a single Policy Period during the lifetime o",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 14,
+    "clause_id": "Excl04",
+    "quote": "Investigation and Evaluation (Code-Excl04) stands waived up to the limit covered under this benefit. CIN: U66010PN2000PLC015329 | UIN: BAJHLIP25040V012425 15 Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Regd. Office & Head Office: Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113 | CIN: U66010PN2000PLC",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 17,
+    "clause_id": "Excl03",
+    "quote": "30-daywaiting period (Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first HERizon Care Policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within referred waiting per",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 17,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care (Code-Excl05): a) Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled p",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 17,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Excl06): Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1. Surgery to be conducted is upon the advice of the Doctor. 2. The surgery/Procedure conducted should be supported by clinical protocols. 3. The member has to be 18 years of age or older and. 4. Body Mass Index (BMI); CIN: U66010PN2000PLC015329 | UIN: BAJHLI",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl07",
+    "quote": "Change-of-gender treatments (Excl07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery (Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitione",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure Sports (Excl09): Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horseracing or scuba diving, hand gliding, skydiving, deep- sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Excl10): Expenses for treatment directly arising from or consequent upon any Insure Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Excl11): Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/ notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the compl",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl13",
+    "quote": "as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless pre- scribed by a medical practitioner as part of hospitalization claim or day care procedure. (Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Excl15): Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 diopters",
+    "bbox": null
+   },
+   {
+    "doc_id": "4ce98c579064f082",
+    "page": 18,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments (Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or sup- plies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

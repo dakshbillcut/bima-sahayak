@@ -1,0 +1,463 @@
+{
+ "insurer": "magma",
+ "product_name": "Documents 5553002 16463588 OneHealth Senior W E F 1st",
+ "uin": null,
+ "doc_id": "48d94dc94cf30f64",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": "to 100% of base sum insured, in case base sum insured and No Claim Bonus is insufficient due to previous claims in the policy year 2.B.6 Cumulative Bonus: Cumulative Bonus will be accrued at the rate of 10% per claim free year. Max up to 100%. 2.B.7 Non-payable e",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "restoration",
+    "quote": "edicines an out-patient basis. 2.B.5 Recharge of Sum Insured: Recharge of Sum Insured up to 100% of",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "co_pay",
+    "quote": "ional cover, post hospitalization is increased to 90 days 2.B.1 Reduction in Co-payment: Applicable Co-pay as per clause 5.2 is reduced to 20% 2.B.2 Nursing at Home: Coverage for expenses up to Rs. XX incurred for the medical services of a Qualified Nurse at Your home 2.B.3 Hospital Daily Cash: Lump sum Benefit per day of Rs. XX for each continuous and completed period of 24 hours of Hospita",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Shared Room",
+   "evidence": [
+    {
+     "doc_id": "48d94dc94cf30f64",
+     "page": 1,
+     "clause_id": "room_category",
+     "quote": "unselling. Each service can be availed maximum 3 times per Policy Year 2.A.11 Shared Room Daily Cash: A daily cash amount up to Rs. XX will be payable per day in case o",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ant Surgery up to Rs. XX. 2.A.13 Optional Covers Enhanced Post hospitalization Cover: With this optional cover, post hospitalization is increased to 90 days 2.B.1 Reduction in Co-payment: Applicable Co-pay as per c",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 1,
+    "clause_id": "ayush",
+    "quote": "upted period of at least 3 days 2.A.6 AYUSH Treatment: Medical expenses up to the SI for in-patient AYUSH Treatment",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and respite Care (Code- Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control (Code Excl06)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change of Gender treatment (Code - Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code - Excl08)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code - Excl09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code - Excl10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code - Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Code - Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code - Excl15) Section 3 Head Office: Magma HDI General Insurance Co. Ltd. Equinox Business Park, Tower 3, 2nd Floor, Unit Number 1B & 2B, LBS Marg, Kurla (West),",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments (Code - Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code - Excl17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity expenses (Code Excl18)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period (Code- Excl03): 30 days for all illnesses (not applicable on renewal or for accidents)  Specific Waiting Periods: 24 months on treatment towards specified diseases 1. Cataract 2. Stones in biliary and urinary systems 3. Hernia / Hydrocele 4. Hysterectomy for any benign disorder 5. Lumps / cysts / nodules / polyps / internal tumours 6. Gastric and Duodenal Ul",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01): A waiting period of 12 months for coverage of declared and accepted Pre-existing diseases is applicable. 8 Financial limits of coverage 1. Sub-limit (it is pre-defined limit, and We will not pay any amount in excess of this limit) In case of a claim, this policy requires you to share the following costs: Expenses exceeding the following Sub- limits-",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and respite Care (Code- Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control (Code Excl06)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change of Gender treatment (Code - Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code - Excl08)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code - Excl09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code - Excl10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code - Excl11) 9. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereo",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code - Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. (Code - Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code - Excl15) Section 3 Head Office: Magma HDI General Insurance Co. Ltd. Equinox Business Park, Tower 3, 2nd Floor, Unit Number 1B & 2B, LBS Marg, Kurla (West),",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments (Code - Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code - Excl17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity expenses (Code Excl18)",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period (Code- Excl03): 30 days for all illnesses (not applicable on renewal or for accidents)  Specific Waiting Periods: 24 months on treatment towards specified diseases 1. Cataract 2. Stones in biliary and urinary systems 3. Hernia / Hydrocele 4. Hysterectomy for any benign disorder 5. Lumps / cysts / nodules / polyps / internal tumours 6. Gastric and Duodenal Ul",
+    "bbox": null
+   },
+   {
+    "doc_id": "48d94dc94cf30f64",
+    "page": 5,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01): A waiting period of 12 months for coverage of declared and accepted Pre-existing diseases is applicable. 8 Financial limits of coverage 1. Sub-limit (it is pre-defined limit, and We will not pay any amount in excess of this limit) In case of a claim, this policy requires you to share the following costs: Expenses exceeding the following Sub- limits-",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

@@ -154,7 +154,16 @@ def _fixed_si(cells: list[str]) -> int | None:
     return None
 
 
-def tables_on_page(text: str, page: int, start_index: int = 0) -> list[Table]:
+def tables_on_page(text: str, page: int, start_index: int = 0,
+                   rejected: list | None = None) -> list[Table]:
+    """Every premium table printed as text on one page.
+
+    Dropped whole (27 Nov 2026): a table whose age bands repeat (two grids
+    printed side by side read as one, rows interleaved), and a table whose
+    "sum insured" columns repeat one value (year 1/2/3 premiums at one sum
+    insured, not a sum-insured grid).
+    ``rejected``, when given, collects ``(table, reason)`` for such tables.
+    """
     cells = _cells(text)
     found: list[Table] = []
     last_end = 0
@@ -192,6 +201,16 @@ def tables_on_page(text: str, page: int, start_index: int = 0) -> list[Table]:
                 break
             k += 1 + n
         priced = [p for _, ps in t.rows for p in ps if p is not None]
+        ages = [a for a, _ in t.rows]
+        why = ("age bands repeat: two grids side by side read as one" if len(set(ages)) < len(ages) else
+               "the same sum insured heads several columns, so they are not sums insured"
+               if kind == "sum_insured" and len(set(sis)) < len(sis) else None)
+        if len(t.rows) >= 3 and priced and why:
+            if rejected is not None:
+                rejected.append((t, why))
+            i = k
+            last_end = k
+            continue
         if len(t.rows) >= 3 and priced and all(100 <= p <= 50_000_000 for p in priced):
             found.append(t)
             last_end = k

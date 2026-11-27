@@ -43,6 +43,19 @@ HELD_BACK = {
                     "www.starhealth.in and its robots.txt could not be reached; "
                     "owner to confirm before use"),
 }
+#: One form of one insurer held back (L7, 27 Nov 2026): the health block the
+#: figure would come from does not reconcile with the form's own printed
+#: totals, so it is not shown until a person reads the page. Each reason
+#: names the failed check, read from results/w1_disclosures.json.
+HELD_BACK_FORMS: dict[tuple[str, str], str] = {
+    ("Go Digit", "NL-37"): ("FY2024-25 Q4 health block: the 'reported', 'settled' and 'O/S at end' totals are "
+                            "printed blank, and the roll-forward from the printed rows is off by 11,520 claims"),
+    ("Tata AIG", "NL-37"): ("health block: 'Claims Settled' equals paid + repudiated (5,27,918 = 4,96,862 + "
+                            "31,056 at Q2 FY2026-27), so the form's own roll-forward fails and the share's "
+                            "denominator would count repudiations twice"),
+    ("Raheja QBE", "NL-37"): ("FY2024-25 Q4 health block: 'Claims reported during the period' is printed as 0 "
+                              "beside 5,322 booked and 41 reopened; the roll-forward fails"),
+}
 NL_FORMS = ("NL-37", "NL-39")
 OK_RESULTS = ("pass", "not checkable", "no match (informational)")
 
@@ -196,9 +209,9 @@ def derive(disclosures: dict) -> dict[str, dict]:
             fig = fn(vals, recs, key) if key else None
             if fig is None:
                 continue
-            if insurer in HELD_BACK:
-                out[insurer]["held_back"].append(
-                    {"figure": fig["figure"], "form": form, "reason": HELD_BACK[insurer]})
+            reason = HELD_BACK.get(insurer) or HELD_BACK_FORMS.get((insurer, form))
+            if reason:
+                out[insurer]["held_back"].append({"figure": fig["figure"], "form": form, "reason": reason})
             else:
                 out[insurer]["figures"].append(fig)
     for insurer, fig in _cio(values, recs).items():

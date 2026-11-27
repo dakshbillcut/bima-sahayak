@@ -1,0 +1,313 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "S3 Arogya Sanjeevani",
+ "uin": "TATHLIP20169V011920",
+ "doc_id": "1a81e3bcb4c09eec",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 8,
+    "clause_id": "cumulative_bonus",
+    "quote": "ist-II, List-Ill and List-IV of Annexure-A respectively. 8. Cumulative Bonus (CB) Cumulative Bonus will be increased by 5% in respect of each claim free policy year (where no claims",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'ubmission may be condoned on merit where delay is proved to be for reasons beyond the control of the Insured Person 5. C'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "1a81e3bcb4c09eec",
+     "page": 7,
+     "clause_id": "proportionate_deduction",
+     "quote": "said limits, the reimbursement/payment of all other expenses incurred at the Hospital, 2. with the exception of cost of medicines, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ ICCU charges. AYUSH Treatment We will cover Me",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "icu"
+   ],
+   "evidence": [
+    {
+     "doc_id": "1a81e3bcb4c09eec",
+     "page": 7,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "shall not apply in respect of Day Care Treatment 2. In case of admission to a room/ICU/ ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, 2. with the exception of cost of medicines, shall be effected in the same proportion as the ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 5,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ths prior to the date of commencement of the policy. 34. Pre-hospitalisation Medical Expenses means medical expenses incurred during the period of 30days preceding the hospitalisation of the Insured Person, provi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 5,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "pitalisation is admissible by the Insurance Company. 35. Post-hospitalisation Medical Expenses means medical expenses incurred during the period of 60days immediately after the insured person is discharged from th",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 7,
+    "clause_id": "ayush",
+    "quote": "In-Patient or Day Care Treatment in an AYUSH Hospital/ AYUSH day care centre. This benefit shall also cover Pre­ Hospitalization medical expenses for a period of upto 30 days before the date of admission to",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 7,
+    "clause_id": "ambulance",
+    "quote": "road Ambulance subject to a maximum of Rs.2000/- per hospitalisation. Note: 1. Expenses",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 9,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases(Code- Exel 01) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 10,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Thirty Days Waiting Period(Code­ Excl 03) i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. ii. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. iii. The within referred waiting period",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation(Code­ Excl 04) a) Expenses related to any a d m is s io n p r im a r ily fo r diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment ii. Rest Cure, rehabilitation and respite care(Code- Exel 05) iii. a. Expenses related to any a d m is s io n p r im a r ily fo r enforced bed rest",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: (Code­ Excl 08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 10,
+    "clause_id": "Excl03",
+    "quote": "Thirty Days Waiting Period(Code­ Excl 03) i. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. ii. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. iii. The within referred waiting period",
+    "bbox": null
+   },
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 11,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation(Code­ Excl 04) a) Expenses related to any a d m is s io n p r im a r ily fo r diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment ii. Rest Cure, rehabilitation and respite care(Code- Exel 05) iii. a. Expenses related to any a d m is s io n p r im a r ily fo r enforced bed rest",
+    "bbox": null
+   },
+   {
+    "doc_id": "1a81e3bcb4c09eec",
+    "page": 11,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: (Code­ Excl 08) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

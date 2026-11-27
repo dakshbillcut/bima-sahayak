@@ -1,0 +1,265 @@
+{
+ "insurer": "manipal_cigna",
+ "product_name": "Documents 20124 PGIP Base TnC 25Jan23 Fef22f8e Dc0c 6215 5649 2cf19efef04b",
+ "uin": "MCIHLGP21172V032021",
+ "doc_id": "4adbe1b98e1414c6",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 8,
+    "clause_id": "day_care",
+    "quote": "ion (under In-patient Hospitalization, Day Care Treatment or Domiciliary Hospitalization) primarily for enteral feedings will be covered, up to 15 days in a Policy <HDU\u000f\u0003 RU\u0003",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02 a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded XQWLO\u0003WKH\u0003H[SLU\\\u0003RI\u0003SHULRG\u0003 DV\u0003VSHFL¿HG\u0003LQ\u0003WKH\u00033ROLF\\\u0003 6FKHGXOH\u0012&HUWL¿FDWH\u0003 RI\u0003 ,QVXUDQFH \u0003 RI\u0003 FRQWLQXRXV\u0003 FRYHUDJH\u0003DIWHU\u0003WKH\u0003GDWH\u0003RI\u0003LQFHSWLRQ\u0003RI\u0003WKH\u0003¿UVW\u0003SROLF\\\u0003 with us. This exclusion shall not be applicable for claims arising due to an accident. b. In case of enhancement of sum i",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Excl 05 a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled persons. ii. Any services for people who are ter",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code-Excl 12) E.I.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code-Excl 13) E.I.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. (Code-Excl 14) (\u0011,\u0011\u0014\u0018\u0011\u0003 5HIUDFWLYH\u0003(UURU \u0003&RGH\u0010([FO\u0003\u0014\u0018 Expenses related to the treatment for correction of eye sight due to refractive error l",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 10,
+    "clause_id": "Excl02",
+    "quote": "Excl 02 a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded XQWLO\u0003WKH\u0003H[SLU\\\u0003RI\u0003SHULRG\u0003 DV\u0003VSHFL¿HG\u0003LQ\u0003WKH\u00033ROLF\\\u0003 6FKHGXOH\u0012&HUWL¿FDWH\u0003 RI\u0003 ,QVXUDQFH \u0003 RI\u0003 FRQWLQXRXV\u0003 FRYHUDJH\u0003DIWHU\u0003WKH\u0003GDWH\u0003RI\u0003LQFHSWLRQ\u0003RI\u0003WKH\u0003¿UVW\u0003SROLF\\\u0003 with us. This exclusion shall not be applicable for claims arising due to an accident. b. In case of enhancement of sum i",
+    "bbox": null
+   },
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 11,
+    "clause_id": "Excl05",
+    "quote": "Excl 05 a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled persons. ii. Any services for people who are ter",
+    "bbox": null
+   },
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 12,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code-Excl 12) E.I.",
+    "bbox": null
+   },
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 12,
+    "clause_id": "Excl13",
+    "quote": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code-Excl 13) E.I.",
+    "bbox": null
+   },
+   {
+    "doc_id": "4adbe1b98e1414c6",
+    "page": 12,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. (Code-Excl 14) (\u0011,\u0011\u0014\u0018\u0011\u0003 5HIUDFWLYH\u0003(UURU \u0003&RGH\u0010([FO\u0003\u0014\u0018 Expenses related to the treatment for correction of eye sight due to refractive error l",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

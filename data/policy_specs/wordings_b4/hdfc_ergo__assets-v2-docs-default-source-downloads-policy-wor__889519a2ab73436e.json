@@ -1,0 +1,564 @@
+{
+ "insurer": "hdfc_ergo",
+ "product_name": "V2 Docs Source Downloads Health Group Health Insurance Group Health Insurance Pw 100009864323",
+ "uin": "HDFHLGP24095V032425",
+ "doc_id": "889519a2ab73436e",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 53,
+    "clause_id": "restoration",
+    "quote": "st discharge of the Insured Person. d. Reinstatement of Sum Insured We will add to the Sum Insured, an amo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "deductible clause without a plausible amount: 're the Company pays for claims of any Family Member covered under the Policy in '"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'care procedures Specific Conditions applicable to Global Emergency Hospitalization Cover (outside India only) a. A Co-pa'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "General Ward",
+   "evidence": [
+    {
+     "doc_id": "889519a2ab73436e",
+     "page": 10,
+     "clause_id": "room_category",
+     "quote": "this Policy as at the Commencement Date on floater Sum Insured basis. Def. 20 General Ward means a room in a Hospital with more than double occupancy having shared washr",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "889519a2ab73436e",
+     "page": 8,
+     "clause_id": "proportionate_deduction",
+     "quote": "whilst undergoing treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do no",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "icu"
+   ],
+   "evidence": [
+    {
+     "doc_id": "889519a2ab73436e",
+     "page": 8,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "shall not be applicable to ‘ICU charges’ also. Def. 6 AYUSH Treatment refers to the medical and/or hospitalisation treatments given under Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homeopathy systems Def. 7 Bank rate means the rate fixed by the Reserve Bank of India (RBI) at the beginning of ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 20,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "- HDFHLGP24095V032425 20 during a Surgical Procedure. b. Pre-Hospitalization Medical Expenses Cover We will indemnify the Pre-Hospitalization Medical Expenses incurred during the 30 days (unless specified otherwise in the Policy Schedule / Certi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 20,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ediately before Hospitalization of an Insured Person. c. Post-Hospitalization Medical Expenses Cover We will indemnify the Post-HospitalizationMedical Expenses incurred upto 60 days (unless specified otherwise in the Policy Schedule / Certi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 20,
+    "clause_id": "day_care",
+    "quote": "g is excluded under the Coverage. f. Day Care Procedures We will indemnify the Medical Expenses under Section 2.A",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 23,
+    "clause_id": "ayush",
+    "quote": "ed Restore Benefit (if in force) 8. AYUSH Treatment We will indemnify Medical Expenses covered under Section",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 21,
+    "clause_id": "ambulance",
+    "quote": "Ambulance expenses shall be upto INR 2000 on a per hospitalization basis (unless speci",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   },
+   {
+    "kind": "maternity",
+    "months": 48,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 58,
+    "clause_id": "Excl01",
+    "quote": "PRE-EXISTING DISEASES: CODE – EXCL01 a) Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 59,
+    "clause_id": "Excl02",
+    "quote": "SPECIFIED DISEASE / PROCEDURE WAITING PERIOD: CODE – EXCL02 a) Expenses related to the treatment of the listed Conditions, surgeries/treatmentsshall be excluded until the expiry of 12 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 60,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first Policy commencement",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 27,
+    "clause_id": "Excl18",
+    "quote": "Maternity Cover does not have an independent Sum Insured, hence any claim admissible under this cover shall reduce the Sum Insured of Section 2.A.I. d. An additional waiting period of 48 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "PRE-EXISTING DISEASES: CODE – EXCL01 a) Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insurer. b) In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of sum HDFC ERGO General Insurance Com",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "SPECIFIED DISEASE / PROCEDURE WAITING PERIOD: CODE – EXCL02 a) Expenses related to the treatment of the listed Conditions, surgeries/treatmentsshall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Policy with us. This exclusion shall not be applicable for claims arising due to an Accident. b) In case of enhancement of sum insured the e",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-DAY WAITING PERIOD: CODE – EXCL03 a) Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered. b) This exclusion shall not, however, apply if the Insured Person has continuous coverage for more than twelve months. c) The within referred waiting period is",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation: Code Excl04 a. Expenses related to any admission primarily for diagnostic and evaluation purposes only are excluded. b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and HDFC ERGO General Insurance Company Limited Policy Wording HDFC ERGO Group Health Insurance HDFC ERGO General Insurance Company Limited. IRDAI Re",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care: Code – Excl05: Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: a. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled per",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight control: Code – Excl06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: a. Surgery to be conducted is upon the advice of the doctor b. The surgery/procedure conducted should be supported by clinical protocols c. The member has to be 18 years of age or older and d. Body Mass Index (BMI) i. Greater than or equal to 40 or, i",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code – Excl07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic surgery: Code – Excl08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Necessary Treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practiti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure Sports: Code – Excl09: Expenses related to any treatment necessitated due to participation as a professional in Hazardous or Adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of Law: Code – Excl10: Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. HDFC ERGO General Insurance Company Limited Policy Wording HDFC ERGO Group Health Insurance HDFC ERGO General Insurance Company Limited. IRDAI Reg. No.146 CIN: U66030MH2007PLC177117. Registered & Corpora",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code – Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an Accident, expenses up to the stage of stabilization are payable but not the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code – Excl12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code – Excl13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. Code – Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Code – Excl15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Code – Excl16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code – Excl17: Expenses related to sterility and infertility. This includes: a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: Code – Excl18 a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the Policy period. II. SPECIFIC PERMANENT EXCLUSIONS 1. War or any act of war, invasi",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 58,
+    "clause_id": "Excl01",
+    "quote": "PRE-EXISTING DISEASES: CODE – EXCL01 a) Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insurer. b) In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of sum HDFC ERGO General Insurance Com",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 59,
+    "clause_id": "Excl02",
+    "quote": "SPECIFIED DISEASE / PROCEDURE WAITING PERIOD: CODE – EXCL02 a) Expenses related to the treatment of the listed Conditions, surgeries/treatmentsshall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Policy with us. This exclusion shall not be applicable for claims arising due to an Accident. b) In case of enhancement of sum insured the e",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 60,
+    "clause_id": "Excl03",
+    "quote": "30-DAY WAITING PERIOD: CODE – EXCL03 a) Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered. b) This exclusion shall not, however, apply if the Insured Person has continuous coverage for more than twelve months. c) The within referred waiting period is",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 60,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation: Code Excl04 a. Expenses related to any admission primarily for diagnostic and evaluation purposes only are excluded. b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and HDFC ERGO General Insurance Company Limited Policy Wording HDFC ERGO Group Health Insurance HDFC ERGO General Insurance Company Limited. IRDAI Re",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 61,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care: Code – Excl05: Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: a. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled per",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 61,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight control: Code – Excl06: Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: a. Surgery to be conducted is upon the advice of the doctor b. The surgery/procedure conducted should be supported by clinical protocols c. The member has to be 18 years of age or older and d. Body Mass Index (BMI) i. Greater than or equal to 40 or, i",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 61,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code – Excl07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 61,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic surgery: Code – Excl08: Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Necessary Treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practiti",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 61,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure Sports: Code – Excl09: Expenses related to any treatment necessitated due to participation as a professional in Hazardous or Adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 61,
+    "clause_id": "Excl10",
+    "quote": "Breach of Law: Code – Excl10: Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent. HDFC ERGO General Insurance Company Limited Policy Wording HDFC ERGO Group Health Insurance HDFC ERGO General Insurance Company Limited. IRDAI Reg. No.146 CIN: U66030MH2007PLC177117. Registered & Corpora",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code – Excl11: Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an Accident, expenses up to the stage of stabilization are payable but not the",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code – Excl12",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl13",
+    "quote": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code – Excl13",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. Code – Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl15",
+    "quote": "Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres. Code – Excl15",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Code – Excl16",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code – Excl17: Expenses related to sterility and infertility. This includes: a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization",
+    "bbox": null
+   },
+   {
+    "doc_id": "889519a2ab73436e",
+    "page": 62,
+    "clause_id": "Excl18",
+    "quote": "Maternity: Code – Excl18 a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the Policy period. II. SPECIFIC PERMANENT EXCLUSIONS 1. War or any act of war, invasi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

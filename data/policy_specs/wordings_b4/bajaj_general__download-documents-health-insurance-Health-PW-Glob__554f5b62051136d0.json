@@ -1,0 +1,564 @@
+{
+ "insurer": "bajaj_general",
+ "product_name": "Documents Health Insurance Health PW Global Health Care PW",
+ "uin": "BAJHLIP23209V022223",
+ "doc_id": "554f5b62051136d0",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "20",
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 33,
+    "clause_id": "cumulative_bonus",
+    "quote": "expenses under Inpatient plan benefits outside India. 14. Cumulative Bonus (For Domestic Cover only): If You renew Your Global Health Care Policy with Us without any break and there has been no claim in the preceding year, We will increase the Limit of Indemnity by 20% of Domestic Cover’s base Sum I",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 16,
+    "clause_id": "co_pay",
+    "quote": "penses incurred for the below mentioned Dental related covers with a mandatory Co-Payment of 20% on each and every claim, subject to terms, conditions and definitions, exclusions, up to the limit specified in the Policy Schedule. 1. Dental treatment outside India: We will pay Customary and Reasonable expenses up to the limits specifies in the Policy",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private room",
+   "evidence": [
+    {
+     "doc_id": "554f5b62051136d0",
+     "page": 8,
+     "clause_id": "room_category",
+     "quote": "medical conditions following stabilisation of their acute medical issues. 48. Single Private room: Single Private Room means a single occupancy air-conditioned room with an atta",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 9,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ization for Dental Treatment arising from an Accident. 2. Pre-Hospitalization: The Medical Expenses incurred during the 60 days immediately before You were Hospitalized, provided that: S",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 180,
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 9,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "tion claim under Inpatient Hospitalization Treatment. 3. Post-Hospitalization: The Medical Expenses incurred during the 180 days immediately after You were discharged post Hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 10,
+    "clause_id": "day_care",
+    "quote": "spectrum disorder, admissions, stays or day care treatment at specialized educational facilities are not covered. i. Out-patient Treatment for Mental",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 10,
+    "clause_id": "ayush",
+    "quote": "dicines, drugs and Medical consumables, AYUSH treatment procedures; v. Our maximum liability is up to In-patient Hospitalization Sum Insured.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "endometriosis",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "joint replacement",
+     "arthroplasty",
+     "gout",
+     "rheumatoid",
+     "nasal septum",
+     "septoplasty",
+     "pancreatitis"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 18,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 18,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period (Code - Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.18): List of specific diseases/procedures is as below, 1. Any type gastrointestinal ulcers 2. Cataracts 3. Any type of fistula 4. Macular Degeneration 5. Benign prostatic hypertrophy 6. Fissure in ano 7. Hernia of all types 8. Haemorrhoids, piles 9. Hydrocele 10. Dysfunctional uterine bleeding",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first Policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code -Excl01): Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113. CIN: U66010PN2000PLC015329 | UIN: BAJHLIP23209V022223 Email: careforyou@bajajgeneral.com | Website: www.bajajgeneralinsurance.com Sales - 1800 209 0144 / Service - 1800 209",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period (Code - Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Global Health Care Policy with Us. This exclusion shall not be applicable for claims arising due to an Accident. b. In case of enhancemen",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period (Code - Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered. b. This exclusion shall not, however apply if the Insured has Continuous Coverage for more than twelve months. c. The within referred waiting period is mad",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04): a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care (Code -Excl05): Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes, a. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled pe",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/Weight Control (Code- Excl06): Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions; a. Surgery to be conducted is upon the advice of the Doctor; b. The surgery/Procedure conducted should be supported by clinical protocols; c. The member has to be 18 years of age or older; and d. Body Mass Index (BMI); i. greater than or equal to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-gender treatments (Code- Excl07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery (Code- Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Necessary Treatment to remove a direct and immediate health risk to the Insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitio",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code -Excl09): Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. Bajaj General Insurance Limited (Formerly known as Bajaj",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law (Code -Excl10): Expenses for treatment directly arising from or consequent upon any Insured committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers (Code -Excl11): Expenses incurred towards treatment in any Hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an Accident, expenses up to the stage of stabilization are payable but not the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code -Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code -Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or Day Care Treatment. (Code - Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code -Excl15): Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments (Code -Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven Treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code -Excl17): Expenses related to sterility and infertility. This includes: a. Any type of contraception, sterilization. b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI. c. Gestational Surrogacy. d. Reversal of sterilization.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Code -Excl18): a. Medical Treatment Expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during Hospitalization) except ectopic pregnancy. b. Expenses towards miscarriage (unless due to an Accident) and lawful medical termination of pregnancy during the Policy Period. SECTION D) EXCLUSIONS–",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 17,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code -Excl01): Bajaj General Insurance Limited (Formerly known as Bajaj Allianz General Insurance Co. Ltd.) Bajaj Insurance House, Airport Road, Yerawada, Pune - 411006. IRDAI Reg No.: 113. CIN: U66010PN2000PLC015329 | UIN: BAJHLIP23209V022223 Email: careforyou@bajajgeneral.com | Website: www.bajajgeneralinsurance.com Sales - 1800 209 0144 / Service - 1800 209",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 18,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period (Code - Excl02): a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Global Health Care Policy with Us. This exclusion shall not be applicable for claims arising due to an Accident. b. In case of enhancemen",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period (Code - Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered. b. This exclusion shall not, however apply if the Insured has Continuous Coverage for more than twelve months. c. The within referred waiting period is mad",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04): a. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded b. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care (Code -Excl05): Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes, a. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled pe",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl06",
+    "quote": "Obesity/Weight Control (Code- Excl06): Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions; a. Surgery to be conducted is upon the advice of the Doctor; b. The surgery/Procedure conducted should be supported by clinical protocols; c. The member has to be 18 years of age or older; and d. Body Mass Index (BMI); i. greater than or equal to",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl07",
+    "quote": "Change-of-gender treatments (Code- Excl07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery (Code- Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Necessary Treatment to remove a direct and immediate health risk to the Insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practitio",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 19,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code -Excl09): Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. Bajaj General Insurance Limited (Formerly known as Bajaj",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl10",
+    "quote": "Breach of law (Code -Excl10): Expenses for treatment directly arising from or consequent upon any Insured committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers (Code -Excl11): Expenses incurred towards treatment in any Hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an Accident, expenses up to the stage of stabilization are payable but not the",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code -Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code -Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or Day Care Treatment. (Code - Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code -Excl15): Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments (Code -Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven Treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code -Excl17): Expenses related to sterility and infertility. This includes: a. Any type of contraception, sterilization. b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI. c. Gestational Surrogacy. d. Reversal of sterilization.",
+    "bbox": null
+   },
+   {
+    "doc_id": "554f5b62051136d0",
+    "page": 20,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Code -Excl18): a. Medical Treatment Expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during Hospitalization) except ectopic pregnancy. b. Expenses towards miscarriage (unless due to an Accident) and lawful medical termination of pregnancy during the Policy Period. SECTION D) EXCLUSIONS–",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

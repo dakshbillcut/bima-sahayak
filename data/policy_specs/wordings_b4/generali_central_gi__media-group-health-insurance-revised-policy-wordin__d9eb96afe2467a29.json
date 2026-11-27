@@ -1,0 +1,489 @@
+{
+ "insurer": "generali_central_gi",
+ "product_name": "Media Group Health Insurance Revised",
+ "uin": "GCIHLGP21165V022021",
+ "doc_id": "d9eb96afe2467a29",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 7,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ised) – Policy Wordings UIN: GCIHLGP21165V022021 3. Pre-hospitalisation Medical Expenses We will pay the Reasonable and Customary Charges for Medical Expenses incurred up to 30 days prior to hospitalization on disease/ injury/ illness, prov",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 7,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "pitalization is admissible by the Insurance Company. 4. Post-hospitalisation Medical Expenses We will pay the Reasonable and Customary Charges for Medical Expenses incurred up to 60 days after discharge from the hospital, provided that: i. Such",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "sinusitis",
+     "varicose",
+     "osteoarthritis",
+     "joint replacement",
+     "arthroplasty"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Disease- Excl 01 i. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 8,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period- Code- Excl02 i. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 12months of continuous coverage | list (p.8): List of specific diseases/procedures: i. Waiting period of 12 months: a. Cataract b. Benign Prostatic Hypertrophy c. Hysterectomy/ myomectomy for menorrhagia or fibromyoma or prolapse of uterus d. Hernia e. Hydrocele f. Fistula in anus, piles g. Sinusitis and related disorders h. Surger",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 8,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Disease- Excl 01 i. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with us. ii. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. Group Health In",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period- Code- Excl02 i. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 12months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. ii. In case of enhancement of sum insured the ex",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation- Code- Excl04 i. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care- Code- Excl05 Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: Group Health Insurance (Revised) – Policy Wordings UIN: GCIHLGP21165V022021 i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bath",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control: Code- Excl06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code- Excl07 Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery: Code- Excl08 Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medically necessity, it must be certified by the attending Medical Practiti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code- Excl09 Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to scuba diving, motor racing, parachuting, hang gliding, rock or mountain climbing etc. unless specifically agreed by the Insurance Company.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/ notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the c",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12 Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. j) Code-",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13 Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or a Hospital where the Hospital has effectively become the Insured Person’s home or permanent abode or where admission is arranged wholly or partly for domestic reasons. Group Health Insurance (Revised) – Policy Wo",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14 Dietary supplements and substances which are available naturally and that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedures.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: Code- Excl15 Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: Code- Excl16 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. n) Birth control,",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code- Excl17 Expenses related to Birth Control, sterility and infertility. This includes: (i) Any type of contraception, sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: Code Excl 18 i. Medical treatment expenses traceable to child birth (including complicated deliveries and caesarean section incurred during hospitalization) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during policy period.",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Disease- Excl 01 i. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with us. ii. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. Group Health In",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 8,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period- Code- Excl02 i. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 12months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. ii. In case of enhancement of sum insured the ex",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 8,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation- Code- Excl04 i. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded. ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 8,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care- Code- Excl05 Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: Group Health Insurance (Revised) – Policy Wordings UIN: GCIHLGP21165V022021 i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bath",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control: Code- Excl06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code- Excl07 Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery: Code- Excl08 Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medically necessity, it must be certified by the attending Medical Practiti",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code- Excl09 Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to scuba diving, motor racing, parachuting, hang gliding, rock or mountain climbing etc. unless specifically agreed by the Insurance Company.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/ notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the c",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl12",
+    "quote": "Excl12 Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. j) Code-",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 9,
+    "clause_id": "Excl13",
+    "quote": "Excl13 Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or a Hospital where the Hospital has effectively become the Insured Person’s home or permanent abode or where admission is arranged wholly or partly for domestic reasons. Group Health Insurance (Revised) – Policy Wo",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 10,
+    "clause_id": "Excl14",
+    "quote": "Excl14 Dietary supplements and substances which are available naturally and that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedures.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 10,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: Code- Excl15 Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 10,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: Code- Excl16 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. n) Birth control,",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 10,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code- Excl17 Expenses related to Birth Control, sterility and infertility. This includes: (i) Any type of contraception, sterilization (ii) Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization",
+    "bbox": null
+   },
+   {
+    "doc_id": "d9eb96afe2467a29",
+    "page": 10,
+    "clause_id": "Excl18",
+    "quote": "Maternity: Code Excl 18 i. Medical treatment expenses traceable to child birth (including complicated deliveries and caesarean section incurred during hospitalization) except ectopic pregnancy; ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during policy period.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

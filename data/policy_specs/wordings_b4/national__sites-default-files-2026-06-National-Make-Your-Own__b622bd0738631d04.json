@@ -1,0 +1,285 @@
+{
+ "insurer": "national",
+ "product_name": "Page 1 of 40 National Health Make - Your - Own - Policy",
+ "uin": "NICHLIP26055V012526",
+ "doc_id": "b622bd0738631d04",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "50",
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 10,
+    "clause_id": "cumulative_bonus",
+    "quote": "cy and on individual basis for an individual Policy. b) No Cumulative Bonus will be added if the Policy is not renewed with the Company within the Grace Period. c) The Cumulative Bonus will not be accumulated in excess of 50% in Bronze Plan and 100% in Silver, Gold, Diamond Plan, of",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "23",
+   "applies_when": "zone_mismatch",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 30,
+    "clause_id": "co_pay",
+    "quote": "d paying premium as per Zone II a. Can avail treatment in Zone II without any Co-Payment b. Availing treatment in Zone I will be subject to a Co-Payment of 23% 6.19 Compulsory Co-Payment (only for Bronze, Silver and Gold Plan) A Co-Payment of 15% for Bronze Plan, 10% for Silver Plan and 5% for Gold Plan shall apply to each admissible claim under section 3.1, in respect of Insured Persons aged 50 years and abov",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Shared Room",
+   "evidence": [
+    {
+     "doc_id": "b622bd0738631d04",
+     "page": 5,
+     "clause_id": "room_category",
+     "quote": "er, Basic Sum Insured, Cumulative Bonus, premium and the Policy Period. 2.54 Shared Room means hospitalisation in a Hospital room with two or more In-Patient beds. 2",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "b622bd0738631d04",
+     "page": 6,
+     "clause_id": "proportionate_deduction",
+     "quote": " Admission to higher category: In the event of admission to a room category exceeding the Insured Person’s eligibility, the Company shall apply a Proportionate Deduction (defined below) to the claim as specified in the Table of Benefits under Bronze, Silver and Gold Plan.  Admission to Shared Room",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "30000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 33,
+    "clause_id": "cataract",
+    "quote": "le claim amount, whichever is lower) Cataract Surgery Up to ₹ 30,000 Up to ₹ 50,000/- Up to ₹ 65,000/- Up",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 14,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "re and Post Hospitalisation expenses shall be ₹ 50,000.  Pre-Hospitalisation: if covered for 30 days, this shall become 60 days.  Post-Hospitalisation: if cov",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 14,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "e from the cover inception.  The Pre-Hospitalization and Post-Hospitalization periods are extended by an additional 30 days each.  Post-Hospitalization coverage shall include expen",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 6,
+    "clause_id": "day_care",
+    "quote": "me limit shall not apply in respect of Day Care Procedures. 2. Proportionate Deduction: In case of admission to a room of category higher than the aforesaid limit, the indemnification of associated Medical Expenses",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 7,
+    "clause_id": "ayush",
+    "quote": "icy UIN: NICHLIP26055V012526 3.1.5. AYUSH Treatment The Company shall indemnify Medical Expenses incurred for In-Patie",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2500",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 33,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance Cover (per Policy Year) Up to ₹ 2,500/- Up to ₹ 5,000/- U",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b622bd0738631d04",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

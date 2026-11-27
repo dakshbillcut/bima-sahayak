@@ -1,0 +1,499 @@
+{
+ "insurer": "go_digit",
+ "product_name": "Godigit Life Documents Digit Life Healthy Glow",
+ "uin": "GODHLIP26044V022526",
+ "doc_id": "d274022b3ec22002",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "100",
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 32,
+    "clause_id": "cumulative_bonus",
+    "quote": "nite Cumulative Bonus Digit Simplification: Get additional Cumulative Bonus, upto Infinite. If You have opted for this Optional cover, We will provide an additional Cumulative Bonus at the end of each policy year, which will be 100% of base annual Sum Insured , subject to the conditions ment",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "shared room",
+   "evidence": [
+    {
+     "doc_id": "d274022b3ec22002",
+     "page": 17,
+     "clause_id": "room_category",
+     "quote": "y Cash For Choosing Shared Accommodation Digit Simplification: If you choose a shared room accommodation while any hospitalization, we give you daily cash as a reward fo",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "d274022b3ec22002",
+     "page": 33,
+     "clause_id": "proportionate_deduction",
+     "quote": "person has been admitted and will not include the cost of pharmacy and consumables, cost of implants, medical devices and cost of diagnostics. b. Proportionate deductions are not applicable for ICU charges. c. Proportionate deductions shall not be applicable for hospitals which do not follow differe",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 12,
+    "clause_id": "day_care",
+    "quote": "it or category restrictions! 1.2. Day Care Procedures Digit Simplification: Technology has speed up healthcare. Get covered for treatments such as, shoulder dislo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 63,
+    "clause_id": "ayush",
+    "quote": "to Sum Insured Upto Sum Insured x Ayush Hospitalizati on Upto Sum Insured Upto Sum Insured Upto",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "10000",
+   "percent": null,
+   "per": "unstated"
+  },
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 63,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance 1% of Sum Insured max upto INR 10,000 1% of Sum Insured",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 42,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation and Evaluation Code- Excl04” as mentioned under “D – Exclusions” of policy shall be deleted to the extent of coverage provided under this Optional cover. f. Benefit under this optional cover will be over and above of benefit provided under Section 1.8 Health Check Up. Please note: • The health check-up needs to be booked through Digit App only, unless specifically waived by",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01) shall not apply to the extent coverage is provided in this Optional cover, if this Optional cover has been opted by the You. Note: This optional cover 18 will have to be opted for a period of 3 continuous policy years. List of diseases/illnesses/conditions covered under Optional cover 18 Fast Track 1. Asthma 2. Chronic Obstructive Pulmonary Disease (COP",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period- Code- Excl02 Digit Simplification: There are certain disease or procedures which has a specific waiting period as per plan opted by You. a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of number of months, as per plan opted by You and specified in the Policy Schedule, of cont",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl03 a. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within referred waiting period is made applicable to the enhance",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care- Code- Excl05 Digit Simplification: If you get hospitalised only for the purpose of bed rest and not to receive treatment, you do not get covered. a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control: Code- Excl06 Digit Simplification: Surgery related to weight loss is not covered until and unless it is advised by your doctor and is totally on medical grounds. Any surgery done just to enhance your outer appearance is not covered. Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code- Excl07 Digit Simplification: Medical expenses related to treatment for changing characteristics of the body in order to change one’s gender is not covered under your policy. Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code- Excl08 Digit Simplification: You are covered for plastic surgery only if it is medically necessary due to Accident, Burn or Cancer. Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code- Excl09 Digit Simplification: You are covered for hazardous or adventure sports only if you are not a professional in this field and have met with an accident under the supervision of a trained personne",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Excl12- Digit Simplification – Any illness or injury arising while under the influence of drinking alcohol, taking drugs or any other type of addictive substance will not be covered. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. 13. Domestic Treatment- Code-",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "Excl13- Digit Simplification – Any treatment taken at a place which qualifies as a domestic treatment such as in spas, nature cure clinics etc, is not covered in your policy. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for do",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Excl14 – Digit Simplification – Medicines and supplements such as vitamins, organic substances, minerals etc. which can be bought without doctor’s prescription are not covered. P.S. – These are only covered if they’re part of your hospitalization claim and prescribed by the doctor. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vit",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: Code- Excl15 Digit Simplification – Only surgery for Refractive error more than 7.5 dioptres will be covered but expenses toward Implantable collamer lens will not be payable. Expenses related to the treatment for correction of eyesight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: Code- Excl16 Digit Simplification: Any treatment which is not approved/authorized by Medical Council of India or any other regulatory body within India is not covered. Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentati",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code- Excl17 Digit Simplification: Any treatment or medical expenses arising from Sterility or Infertility (a condition where a person is not able to produce offspring) is not covered. Digit Life Healthy Glow",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: Code Excl18 a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. Please note: This exclusion stands deleted to the extent of the covera",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 25,
+    "clause_id": "Excl04",
+    "quote": "Investigation and Evaluation Code- Excl04” as mentioned under “D – Exclusions” of policy shall be deleted to the extent of coverage provided under this Optional cover. f. Benefit under this optional cover will be over and above of benefit provided under Section 1.8 Health Check Up. Please note: • The health check-up needs to be booked through Digit App only, unless specifically waived by",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 31,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01) shall not apply to the extent coverage is provided in this Optional cover, if this Optional cover has been opted by the You. Note: This optional cover 18 will have to be opted for a period of 3 continuous policy years. List of diseases/illnesses/conditions covered under Optional cover 18 Fast Track 1. Asthma 2. Chronic Obstructive Pulmonary Disease (COP",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 41,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period- Code- Excl02 Digit Simplification: There are certain disease or procedures which has a specific waiting period as per plan opted by You. a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of number of months, as per plan opted by You and specified in the Policy Schedule, of cont",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 42,
+    "clause_id": "Excl03",
+    "quote": "Excl03 a. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within referred waiting period is made applicable to the enhance",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 43,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care- Code- Excl05 Digit Simplification: If you get hospitalised only for the purpose of bed rest and not to receive treatment, you do not get covered. a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 43,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control: Code- Excl06 Digit Simplification: Surgery related to weight loss is not covered until and unless it is advised by your doctor and is totally on medical grounds. Any surgery done just to enhance your outer appearance is not covered. Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 43,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code- Excl07 Digit Simplification: Medical expenses related to treatment for changing characteristics of the body in order to change one’s gender is not covered under your policy. Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 43,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code- Excl08 Digit Simplification: You are covered for plastic surgery only if it is medically necessary due to Accident, Burn or Cancer. Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 43,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code- Excl09 Digit Simplification: You are covered for hazardous or adventure sports only if you are not a professional in this field and have met with an accident under the supervision of a trained personne",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl12",
+    "quote": "Excl12- Digit Simplification – Any illness or injury arising while under the influence of drinking alcohol, taking drugs or any other type of addictive substance will not be covered. Treatment for, Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. 13. Domestic Treatment- Code-",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl13",
+    "quote": "Excl13- Digit Simplification – Any treatment taken at a place which qualifies as a domestic treatment such as in spas, nature cure clinics etc, is not covered in your policy. Treatments received in heath hydros, nature cure clinics, spas or similar establishments or private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for do",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl14",
+    "quote": "Excl14 – Digit Simplification – Medicines and supplements such as vitamins, organic substances, minerals etc. which can be bought without doctor’s prescription are not covered. P.S. – These are only covered if they’re part of your hospitalization claim and prescribed by the doctor. Dietary supplements and substances that can be purchased without prescription, including but not limited to Vit",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: Code- Excl15 Digit Simplification – Only surgery for Refractive error more than 7.5 dioptres will be covered but expenses toward Implantable collamer lens will not be payable. Expenses related to the treatment for correction of eyesight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: Code- Excl16 Digit Simplification: Any treatment which is not approved/authorized by Medical Council of India or any other regulatory body within India is not covered. Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentati",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 44,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code- Excl17 Digit Simplification: Any treatment or medical expenses arising from Sterility or Infertility (a condition where a person is not able to produce offspring) is not covered. Digit Life Healthy Glow",
+    "bbox": null
+   },
+   {
+    "doc_id": "d274022b3ec22002",
+    "page": 45,
+    "clause_id": "Excl18",
+    "quote": "Maternity: Code Excl18 a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. Please note: This exclusion stands deleted to the extent of the covera",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

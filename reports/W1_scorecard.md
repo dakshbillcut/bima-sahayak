@@ -50,13 +50,21 @@ Ombudsman. A card has three parts.
 | ManipalCigna | 6.3% (30,779 of 4,89,587), FY25, basis not printed | 99.1% (3,90,668 of 3,94,074), **FY24** YTD¹ | 55.2% (132 of 239) |
 | National Insurance | 6.1% (1,19,683 of 19,66,592), FY25 YTD; plus 1,02,425 "claims closed during the period" | 77.3% (14,28,566 of 18,46,909), FY25 YTD | 66.2% (687 of 1,038) |
 | New India Assurance | 1.6% (1,88,923 of 1,16,85,321), FY25, basis not printed | 71.3% (81,94,803 of 1,14,96,398), FY25 YTD | 54.1% (386 of 713) |
-| Niva Bupa | 7.4% (75,892 of 10,18,435), FY25 YTD | >99.9% (9,42,090 of 9,42,543), FY25 YTD | 58.7% (237 of 404) |
+| Niva Bupa | 7.5% (75,892 of 10,18,435), FY25 YTD³ | >99.9% (9,42,090 of 9,42,543), FY25 YTD | 58.7% (237 of 404) |
 | Oriental Insurance | not obtained² | not obtained² | 67.4% (403 of 598) |
 | Star Health | *held back* | *held back* | 63.5% (2,029 of 3,195) |
-| United India | 4.0% (1,17,565 of 29,44,067), FY25 YTD; plus 15,030 "claims closed without payment" | 96.2% (27,17,939 of 28,26,502), FY25 YTD | 67.2% (233 of 347) |
+| United India | 4.0% (1,17,565 of 29,44,067), FY25 YTD; plus 15,030 "claims closed without payment" | 96.2% (27,17,939 of 28,26,502), FY25 YTD | 67.1% (233 of 347)³ |
 
 FY25 means the year to 31 March 2025, and Ombudsman figures are for
-FY2023-24. Every figure's block passes all its printed-total checks.
+FY2023-24.
+
+³ Corrected 27 Nov 2026 to what `results/w1_scorecard.json` has printed since
+14 Oct: 75,892 / 10,18,435 = 7.45% displays as 7.5% (this table said 7.4%), and
+233 / 347 = 67.15% as 67.1% (it said 67.2%). The figures themselves did not
+change. Likewise the award corpus line above: the current results file uses
+15,305 award texts with 0 dropped here, because the corpus was deduplicated
+upstream after October (B1 answers, N-C-1); 15,308 and 3,136 are the October
+counts. Every figure's block passes all its printed-total checks.
 
 ¹ ManipalCigna's FY2024-25 NL-39 page has two blocks that the extractor
 labelled with the same period. It cannot tell which is the quarter and which
@@ -133,6 +141,105 @@ the general insurer of the same brand, or unmatched), Navi General, DHFL
 General, Edelweiss General and Reliance Health (kept separate; successors
 noted). 20 awards that were unmatched now match ("Bajaj Life Insurance Co.
 Ltd." 11, "ICICI Life Insurance Co." 9).
+
+## L7: NL forms for every census insurer we could reach (27 Nov 2026)
+
+Owner's decision L7 (26 Nov) lets the polite crawler fetch insurers' NL
+public-disclosure forms. `scripts/l7_collect_disclosures.py` first read each
+insurer's own listing page (`discover`, every link kept in
+`results/l7_disclosure_links.json`), then fetched a reviewed selection
+(`data/census/l7_selection.csv` → `results/l7_disclosures_fetch.json`); every
+request is in `data/census/crawl_log_l7.csv` (robots.txt first, one request
+every 2 s, nothing from irdai.gov.in or an aggregator). The period of each file
+was read from its own printed heading before it was listed in
+`scripts/extract_disclosures.py` (`L7_FILES`). FY2024-25 Q4 was taken where it
+was listed, to match the October cards; HDFC ERGO's listing page offers only
+FY2026-27 Q1 and Q2, so its card is for the half year to 30 Sep 2026.
+
+**Result.** NL figures are now on **13 cards** (was 7 shown and 2 held back):
+
+| Insurer | Repudiated share (NL-37) | Paid within a month (NL-39) | Period |
+|---|---|---|---|
+| Bajaj Allianz General | not shown (health "Claims Repudiated" row read as blank) | 99.4% (28,93,396 of 29,10,885) | FY25 YTD |
+| Cholamandalam MS | 16.4% (25,139 of 1,53,008) | 97.0% (1,24,088 of 1,27,869) | FY25 YTD |
+| HDFC ERGO | 1.8% (8,617 of 4,69,480) | 95.8% (4,41,630 of 4,60,863) | **FY27 H1** YTD |
+| IFFCO Tokio | not shown (no health repudiated row found) | 56.6% (18,674 of 32,976), **Q4 quarter only** | FY25 Q4 |
+| Magma HDI | 8.9% (9,342 of 1,05,033); plus 2,359 "claims closed without payment" | 100.0% (95,691 of 95,691) | FY25 YTD |
+| Reliance General (now IndusInd General) | 12.6% (74,630 of 5,94,652); plus 32,253 "claims closed without payment" | 95.4% (4,96,024 of 5,20,022) | FY25 YTD |
+| Universal Sompo | 8.0% (9,304 of 1,16,283) | 78.1% (83,537 of 1,06,979) | FY25 YTD |
+
+Every block shown passes all its printed-total checks (`tests/test_scorecard_disclosures.py`,
+47 tests pass). **Independent page check:** all **1,171 of 1,171** raw strings
+read for the ten L7 insurers were found on their stated PDF page by a separate
+PyMuPDF text read. Extraction totals: 4,846 values (3,411 before; the 8 October
+insurers' values are byte-for-byte unchanged), 1,277 checks: 988 pass, 83 fail,
+200 not checkable.
+
+**Held back, not shown (`HELD_BACK_FORMS`)**, because the health block does not
+reconcile with the form's own totals:
+* Go Digit NL-37 (FY25 Q4): the reported, settled and closing totals are printed
+  blank; the roll-forward from the printed rows is off by 11,520 claims.
+* Tata AIG NL-37: "Claims Settled" equals paid + repudiated (5,27,918 =
+  4,96,862 + 31,056 at FY27 Q2), so repudiations would be counted twice. Tata's
+  NL-39 file was read but its layout gave no values.
+* Raheja QBE (now Kshema General) NL-37 (FY25 Q4): "Claims reported" printed
+  as 0 beside 5,322 booked and 41 reopened. Its NL-39 page has two blocks with
+  the same period label, so neither is used (the October rule).
+
+**Not collected, and why** (each card's `collection_note`):
+
+| Insurer | What happened on 27 Nov 2026 |
+|---|---|
+| ICICI Lombard | robots.txt HTTP 403 (as on 16 Nov) |
+| Kotak General (Zurich Kotak) | robots.txt HTTP 403 at www.zurichkotak.com |
+| Liberty General | robots.txt HTTP 403 |
+| Royal Sundaram | robots.txt HTTP 403 |
+| Care Health | robots.txt HTTP 403 at www.careinsurance.com; October figures stay held back |
+| Star Health | robots.txt HTTP 403 at www.starhealth.in; October figures stay held back |
+| Acko General | listing page read; forms on acko-cms.ackoassets.com, robots.txt HTTP 403 |
+| Zuno (Edelweiss General) | listing page read (latest quarter only); forms on cms.hizuno.com, robots.txt HTTP 403 |
+| Go Digit NL-39 | on the insurer's CloudFront host, robots.txt HTTP 403 |
+| SBI General | robots.txt disallows the public-disclosure page |
+| Oriental Insurance | unchanged from October (token-gated API; file host disallows all) |
+| Generali Central (Future Generali General) | old host answers robots.txt with an HTML page (treated as blocked); new host links no disclosure page from its home page |
+| Navi General | no disclosure page found from navi.com/insurance |
+| Shriram General | disclosure pages read, but they list no form links in their HTML |
+| 27 life insurers | not applicable: life insurers publish L-forms, not NL forms; life claims forms were not collected |
+| Apollo Munich, Bharti AXA General, DHFL General, L&T General, Reliance Health | no current disclosures; merged or renamed (name map, not verified) |
+
+So of the 61 census entities, 13 show NL figures, 2 are held back for the
+owner (Care, Star), 27 are life insurers, 5 no longer exist as filers, and 14
+general or health insurers show no NL figure: blocked by robots.txt or
+disallowed 9 (Acko, Zuno, Go Digit, ICICI Lombard, Zurich Kotak, Liberty,
+Royal Sundaram, SBI General, Oriental; Go Digit's NL-37 is also held back), no
+disclosure page found 3 (Generali Central, Navi, Shriram), held back for failed
+totals 2 (Tata AIG, Raheja QBE). The scorecard does not cover all 61 with NL figures,
+and cannot under the crawl rules.
+
+### Files the owner can download by hand (about 20 minutes)
+
+Save each into `data/manual/disclosures/<insurer>/`; the lead then hashes
+them and adds them to `SOURCES` in `scripts/extract_disclosures.py`.
+
+1. **Care Health**, page https://www.careinsurance.com/public-disclosures.html:
+   "Public Disclosures" FY 2024-25, Quarter 4 (up to 31 Mar 2025) and FY
+   2023-24 Quarter 4, the full bundles (they contain NL-37 and NL-39). Equal
+   SHA-256 with the held files (`data/raw/disclosures/care_health/`) releases
+   the October figures; the FY25 Q4 file on the CMS host found by search
+   (`PublicDisclosure_1747814892.pdf`) is not the one held
+   (`PublicDisclosure_1756111277.pdf`), so one of them may be a revision.
+2. **Star Health**, page https://www.starhealth.in/public-disclosures/: FY
+   2024-25 Q4 (31 Mar 2025) bundle, and the FY 2024-25 Q3 and FY 2022-23 Q4
+   bundles to compare with the held CloudFront copies.
+3. **ICICI Lombard**, its public-disclosures page: FY 2024-25 Q4 NL-37 and
+   NL-39 (search shows them at
+   www.icicilombard.com/docs/default-source/public-disclosures/2024-25/q4-2025/nl-37.pdf
+   and .../nl-39.pdf; not fetched).
+4. **Zurich Kotak (Kotak General)**, Royal Sundaram, Liberty General, SBI
+   General: FY 2024-25 Q4 NL-37 and NL-39 from each public-disclosures page.
+5. Optional: Acko General FY 2024-25 Q4 bundle
+   (www.acko.com/gi/public-disclosure/, "Public Disclosure Q4 FY 2024-25");
+   Go Digit FY 2024-25 Q4 NL-39 (www.godigit.com/financials).
 
 ## Held back for the owner
 

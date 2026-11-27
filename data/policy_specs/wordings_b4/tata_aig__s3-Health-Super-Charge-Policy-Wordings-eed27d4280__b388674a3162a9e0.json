@@ -1,0 +1,359 @@
+{
+ "insurer": "tata_aig",
+ "product_name": "S3 Health Super Charge",
+ "uin": null,
+ "doc_id": "b388674a3162a9e0",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 26,
+    "clause_id": "restoration",
+    "quote": "C1. Restore Infinity We will provide reinstatement of Sum Insured unlimited number of times during a Poli",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "30",
+   "applies_when": "zone_mismatch",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 42,
+    "clause_id": "co_pay",
+    "quote": "n below: Available for Premium Plan insured Applicable Network Specific Co-Payment as Selected person(s) Applicable applicable# residing in* per: Value Anywhere within Premium as per Valued Provider 30% Co-Payment if Plan India Value Plan - Pan India/\\ Hospitalization happens outside Our network of Valued Provider - Pan India. Geo Plan Zone B or Zone Premium as per Network 20% Co-Payment if C Geo Plan for Provider Ho",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "b388674a3162a9e0",
+     "page": 9,
+     "clause_id": "room_category",
+     "quote": "wo or more in-patient beds. This definition does not apply to ICU or ICCU. 9. Single Private Room Single Private Room means an air-conditioned room in a Hospital where a single",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "b388674a3162a9e0",
+     "page": 12,
+     "clause_id": "proportionate_deduction",
+     "quote": "itted. \"Associated Medical Expenses\" does not include cost of pharmacy & consumables, cost of implants & medical devices and cost of diagnostics. • Proportionate deductions are not applicable for ICU Charges. • Such proportionate deductions, if any, will not be applied in respect of the Hospitals wh",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 12,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "ntial billing is not adopted based on the room category B2. Pre-Hospitalization expenses We will cover for expenses for Pre-Hospitalization consultations, investigations and medicines incurred upto 90 days prior to the date of admission to the Hospital. Any pre-hos",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 12,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "able if We have admitted a claim under B 1, B4 or B5. B3. Post-Hospitalization expenses We will cover for expenses for Post-Hospitalization consultations, investigations and medicines incurred upto 90 days after discharge from the Hospital. The benefit is payable",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 13,
+    "clause_id": "ayush",
+    "quote": "ys before the date of admission to the AYUSH hospital/ AYUSH day care centre and Post­ Hospitalization Medical Expenses for a period upto 90 days, subject to AYUSH In-Patient h",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "glaucoma",
+     "hydrocele",
+     "hysterectomy",
+     "endometriosis",
+     "polycystic ovar",
+     "pcod",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "tonsil",
+     "adenoid",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "osteoarthritis",
+     "joint replacement",
+     "arthroplasty",
+     "gout",
+     "rheumatoid",
+     "nasal septum",
+     "septoplasty",
+     "pancreatitis",
+     "retina",
+     "tympanoplasty",
+     "mastoid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 29,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases Waiting Period (Code- Exel 01 ): a. Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 30,
+    "clause_id": "Excl02",
+    "quote": "Specified Disease/Procedure Waiting Period (Code- Exel 02): a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.30): List of Specific disease/conditions/treatments: I. Tumors, Cysts, polyps including breast lumps (benign) II. Polycystic ovarian disease, Fibromyoma, Adenomyosis, Endometriosis 111. Prolapsed Uterus IV. Rheumatism V. Ligament, Tendon or Meniscal tear VI. Prolapsed Inter-Vertebral Disc VI I. Choleli",
+    "bbox": null
+   },
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 31,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first Policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code- Excl07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. v. Cosmetic or Plastic Surgery (Code- Exel 08): Expenses for cosmetic or plastic Surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Neces",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. (Code-Excl14) ix. Refractive error (Code- Exel 15): Expenses related to the treatment for correction of eye sight due to refractive error less than",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 32,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code- Excl07: Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. v. Cosmetic or Plastic Surgery (Code- Exel 08): Expenses for cosmetic or plastic Surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of Medically Neces",
+    "bbox": null
+   },
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 32,
+    "clause_id": "Excl13",
+    "quote": "private beds registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "b388674a3162a9e0",
+    "page": 32,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a Medical Practitioner as part of Hospitalization claim or day care procedure. (Code-Excl14) ix. Refractive error (Code- Exel 15): Expenses related to the treatment for correction of eye sight due to refractive error less than",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

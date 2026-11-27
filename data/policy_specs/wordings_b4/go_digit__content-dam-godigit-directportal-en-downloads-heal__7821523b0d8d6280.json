@@ -1,0 +1,502 @@
+{
+ "insurer": "go_digit",
+ "product_name": "I Feel Good’ policy aka Digit Health Care Plus Policy",
+ "uin": "GODHLIP27048V052627",
+ "doc_id": "7821523b0d8d6280",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 46,
+    "clause_id": "cumulative_bonus",
+    "quote": "r Hospitalisation Section = INR 10,000 d. Maximum Limit on No Claim Bonus Benefit = 5 times (Maximum Discount 5%) e. No Claim Discount per claim free Policy Period = 1% on",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'e extent of the Sum Insured opted by You and mentioned in Your Policy Schedule against this Section and subject to the C'"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "absolute",
+    "amount": "1500",
+    "percent": null,
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "7821523b0d8d6280",
+     "page": 8,
+     "clause_id": "room_rent",
+     "quote": "oned in Your Policy Schedule. Example, if You have opted a room rent limit of ₹1,500 per day but You go in for a room with a rent of ₹4,500 per day whi",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "twin sharing",
+   "evidence": [
+    {
+     "doc_id": "7821523b0d8d6280",
+     "page": 8,
+     "clause_id": "room_category",
+     "quote": "modation/Room Rent Hospital accommodation in a ward, shared, twin sharing room or private room subject to a Limit Per Day as opted by You and mentioned",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "7821523b0d8d6280",
+     "page": 8,
+     "clause_id": "proportionate_deduction",
+     "quote": "f ₹4,500 per day which is three times the allowed limit, when You claim, We will pay one-third of the Total bill amount and deduct the balance i.e. in the same proportion as it increased. This is because the other charges related to Your treatment like Doctor’s fees, also increase with the room type",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables"
+   ],
+   "evidence": [
+    {
+     "doc_id": "7821523b0d8d6280",
+     "page": 8,
+     "clause_id": "proportionate_exempt_heads",
+     "quote": "except for the cost of medicines and consumables, unless this condition is specifically waived off and mentioned in Your Policy Schedule. Example, if You have opted a room rent limit of ₹1,500 per day but You go in for a room with a rent of ₹4,500 per day which is three times the allowed limit, when",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 11,
+    "clause_id": "ayush",
+    "quote": "r Sum Insured. It is additional. A9. AYUSH COVER Digit Simplification: We'll cover Your in-patient medical expenses for treatments in Ayurveda, Unani, Siddha, or Homeopathy. This coverage is up to the sum insured specified in Your polic",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 49,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation and Evaluation Code- Excl04” as mentioned under “D – Exclusions” of policy shall be deleted to the extent of coverage provided under this section. Go Digit General Insurance Ltd. Digit Health Care Plus Policy – Policy Wording (UIN: GODHLIP27048V052627) Page 38 of 71 Please note: • The health",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases (Code- Excl01) shall not apply to the extent coverage is provided in this section, if this section has been opted by the You. List of diseases/illnesses/conditions covered under this section 1. Asthma 2. Chronic Obsutructive Pulmonary Disease (COPD) 3. Diabetes 4. Hypertension 5. Hyperlipidaemia 6. Obesity 7. Bilateral Cataract 8. Bilateral Knee Replacement",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specified disease/procedure waiting period- Code- Excl02 a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of number of months, as opted by You and specified in the Policy Schedule, of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due t",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period/ Initial Waiting Period- Code- Excl03 a. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within refe",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care- Code- Excl05 a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non- skilled",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control: Code- Excl06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: Code- Excl07 Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. Go Digit General Insurance Ltd. Digit Health Care Plus Policy – Policy Wording (UIN: GODHLIP27048V052627) Page 50 of 71",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code- Excl08 Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practiti",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code- Excl09 Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. However, You would be covered if you participate in a non-p",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code- Excl12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code- Excl13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. Code- Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: Code- Excl15 Expenses related to the treatment for correction of eyesight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: Code- Excl16 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Code- Excl17 Expenses related to sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization This exclusion stands deleted to extent of the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: Code Excl18 Go Digit General Insurance Ltd. Digit Health Care Plus Policy – Policy Wording (UIN: GODHLIP27048V052627) Page 51 of 71 i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 37,
+    "clause_id": "Excl04",
+    "quote": "Investigation and Evaluation Code- Excl04” as mentioned under “D – Exclusions” of policy shall be deleted to the extent of coverage provided under this section. Go Digit General Insurance Ltd. Digit Health Care Plus Policy – Policy Wording (UIN: GODHLIP27048V052627) Page 38 of 71 Please note: • The health",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 40,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases (Code- Excl01) shall not apply to the extent coverage is provided in this section, if this section has been opted by the You. List of diseases/illnesses/conditions covered under this section 1. Asthma 2. Chronic Obsutructive Pulmonary Disease (COPD) 3. Diabetes 4. Hypertension 5. Hyperlipidaemia 6. Obesity 7. Bilateral Cataract 8. Bilateral Knee Replacement",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 48,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period- Code- Excl02 a. Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of number of months, as opted by You and specified in the Policy Schedule, of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due t",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 49,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period/ Initial Waiting Period- Code- Excl03 a. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered. b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The within refe",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 49,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care- Code- Excl05 a. Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i. Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non- skilled",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 49,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control: Code- Excl06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a) greater than or equal to 40 or",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 49,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: Code- Excl07 Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex. Go Digit General Insurance Ltd. Digit Health Care Plus Policy – Policy Wording (UIN: GODHLIP27048V052627) Page 50 of 71",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code- Excl08 Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practiti",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code- Excl09 Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving. However, You would be covered if you participate in a non-p",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website / notified to the policyholders are not admissible. However, in case of life-threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code- Excl12",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code- Excl13",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. Code- Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: Code- Excl15 Expenses related to the treatment for correction of eyesight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: Code- Excl16 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Code- Excl17 Expenses related to sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization This exclusion stands deleted to extent of the",
+    "bbox": null
+   },
+   {
+    "doc_id": "7821523b0d8d6280",
+    "page": 50,
+    "clause_id": "Excl18",
+    "quote": "Maternity: Code Excl18 Go Digit General Insurance Ltd. Digit Health Care Plus Policy – Policy Wording (UIN: GODHLIP27048V052627) Page 51 of 71 i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

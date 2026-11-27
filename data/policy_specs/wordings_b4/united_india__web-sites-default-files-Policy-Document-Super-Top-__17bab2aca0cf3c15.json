@@ -1,0 +1,455 @@
+{
+ "insurer": "united_india",
+ "product_name": "IRDAI REG NO.545 1 Super Top-Up Medicare Policy",
+ "uin": "UIIHLIP22187V032122",
+ "doc_id": "17bab2aca0cf3c15",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 7,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "cover, on a reimbursement basis, the Insured Person’s: a. Pre-hospitalisation Medical Expenses incurred due to an Illness or Injury during the period subject to following limits: Threshold Limit <10 Lakhs up to 30 days immediately prior to hospitalisation 10 Lakhs and above u",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 7,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ove up to 60 days immediately prior to hospitalisation b. Post- hospitalisation Medical Expenses incurred due to an Illness or Injury during the period subject to following limits: Threshold Limit <10 Lakhs up to 60 days immediately after the discharge from the hospital 10 Lakh",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 7,
+    "clause_id": "day_care",
+    "quote": "due to disease or injury iii. All the day care treatments iv. Mental Illness Cover: The Company shall indemnify the Insured the Medical Expenses (incl",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2500",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 8,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance Cover We will cover the expenses incurred: • subject to a maximum of Rs. 2500 per event; and further • su",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Disease Waiting Period (Code- Excl01): a. Expenses related to the treatment of disclosed pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Disease Waiting Period (Code- Excl01): a. Expenses related to the treatment of disclosed pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with us. b. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increa",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code-Excl04): i. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded; ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, Rehabilitation and Respite Care (Code-Excl05): Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 11 Super Top-Up Medicare Policy Wordings UIN: UIIHLIP",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control (Code-Excl06): Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: i. Surgery to be conducted is upon the advice of the Doctor ii. The surgery/Procedure conducted should be supported by clinical protocols iii. The member has to be 18 years of age or older and iv. Body Mass Index (BMI) a. greater than or equal to",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments (Code-Excl07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or Plastic Surgery (Code-Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the Insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports (Code- Excl09): Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: (Code-Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: (Code-Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the c",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code-Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code-Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. (Code-Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error (Code-Excl15): Expenses related to the treatment for correction of eyesight due to refractive error less than 7.5 dioptres. United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 12 Super Top-Up Medicare Policy Wordings UIN: UIIHLIP22187V032122",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments (Code- Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility (Code-Excl17): Expenses related to Sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (Code- Excl18): a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalisation) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. C. SPECIFIC PERMANENT EXCLUSIONS 4.17 All expenses caused by or",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Disease Waiting Period (Code- Excl01): a. Expenses related to the treatment of disclosed pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with us. b. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increa",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 10,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code-Excl04): i. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded; ii. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded.",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 10,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, Rehabilitation and Respite Care (Code-Excl05): Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 11 Super Top-Up Medicare Policy Wordings UIN: UIIHLIP",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control (Code-Excl06): Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: i. Surgery to be conducted is upon the advice of the Doctor ii. The surgery/Procedure conducted should be supported by clinical protocols iii. The member has to be 18 years of age or older and iv. Body Mass Index (BMI) a. greater than or equal to",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments (Code-Excl07): Expenses related to any treatment, including surgical management, to change characteristics of the body to those of the opposite sex.",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or Plastic Surgery (Code-Excl08): Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the Insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports (Code- Excl09): Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: (Code-Excl10) Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: (Code-Excl11) Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by the Insurer and disclosed in its website/notified to the policyholders are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the c",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code-Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code-Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalisation claim or day care procedure. (Code-Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 11,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error (Code-Excl15): Expenses related to the treatment for correction of eyesight due to refractive error less than 7.5 dioptres. United India Insurance Company Limited Corporate Identity Number: U93090TN1938GOI000108 Registered Office: 24 Whites Road, Chennai – 600014 IRDAI REG NO.545 12 Super Top-Up Medicare Policy Wordings UIN: UIIHLIP22187V032122",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 12,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments (Code- Excl16): Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 12,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility (Code-Excl17): Expenses related to Sterility and infertility. This includes: i. Any type of contraception, sterilization ii. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI iii. Gestational Surrogacy iv. Reversal of sterilization",
+    "bbox": null
+   },
+   {
+    "doc_id": "17bab2aca0cf3c15",
+    "page": 12,
+    "clause_id": "Excl18",
+    "quote": "Maternity (Code- Excl18): a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalisation) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. C. SPECIFIC PERMANENT EXCLUSIONS 4.17 All expenses caused by or",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

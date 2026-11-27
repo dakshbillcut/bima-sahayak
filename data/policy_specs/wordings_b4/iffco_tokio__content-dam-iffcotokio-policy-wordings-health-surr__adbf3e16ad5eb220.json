@@ -1,0 +1,428 @@
+{
+ "insurer": "iffco_tokio",
+ "product_name": "Iffcotokio Health Surrogac Schedule",
+ "uin": "IFFHLIP25039V012425",
+ "doc_id": "adbf3e16ad5eb220",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "adbf3e16ad5eb220",
+     "page": 10,
+     "clause_id": "room_rent",
+     "quote": "The following hospitalization expenses are payable: 1. Room Rent Expenses: a. Room rent expenses subject to following limits: For Normal Room Rent Expenses: A limit of 2% of the sum insured on per day basis or charges of a Single Standard Air Condit",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "3",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "adbf3e16ad5eb220",
+     "page": 10,
+     "clause_id": "icu",
+     "quote": "ngle Standard Air Conditioned Room, whichever is less For Intensive Care Unit/Therapeutic Expenses: A limit of 3% of the sum insured on per day basis or actual, whichever is less.",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "adbf3e16ad5eb220",
+     "page": 11,
+     "clause_id": "proportionate_deduction",
+     "quote": "as the entitled room rent bears to availed room rent (if hospital tariff is not available or no room available within the eligible room rent). This proportionate payment will not be less than 50% (fifty percent) of the claim amount for item 2&3 of “What is Covered”. The proportionate deduction will ",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "wording does not name heads exempt from proportionate deduction"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 15,
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": ": 1. Pre and Post Hospitalization Medical Expenses: a) Pre-Hospitalization Medical Expenses incurred up to 15 days prior to covered Hospitalization. b) Post Hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "d below in accordance with the main-coverage: 1. Pre and Post Hospitalization Medical Expenses: a) Pre-Hospitalization Medical Expenses incurred up to 15 days prior to covered Hospitalization. b) Post Hospitalization Medical Expenses incurred during period up to 30 days after covered Hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "day_care",
+    "quote": "livery, listed in Annexure – B “List of Day Care Procedures” of the policy document, will be payable even if the duration of hospitalization",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 11,
+    "clause_id": "ayush",
+    "quote": "s arising out of such a delivery. 4. AYUSH expenses including pre-hospitalization and post hospitalization expenses up to the limit of the Sum Insured of the in",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 14,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: Code- Excl08 Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation(Code- Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care- Code- Excl05 Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i) Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled per",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code- Excl",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code- Excl13 Policy Wording – Surrogacy Protector Policy Page 13 of 39 UIN: IFFHLIP25039V012425 IFFCO TOKIO General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 106",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. Code- Excl14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control: Code- Excl06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a. greater than or equal to 40 or",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: Code- Excl09 Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by Us and disclosed in Our website / notified to the Insured Person are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the complet",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: Code- Excl15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: Code- Excl16 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Policy Wording – Surrogacy Protector Policy Page 14 of 39 UIN: IFFHLIP25039V012425 IFFCO TOKIO General I",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: Code- Excl08 Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the attending Medical Practition",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation(Code- Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care- Code- Excl05 Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: i) Custodial care either at home or in a nursing facility for personal care such as help with activities of daily living such as bathing, dressing, moving around either by skilled nurses or assistant or non-skilled per",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. Code- Excl",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 12,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons. Code- Excl13 Policy Wording – Surrogacy Protector Policy Page 13 of 39 UIN: IFFHLIP25039V012425 IFFCO TOKIO General Insurance Company Limited. CIN: U74899DL2000PLC107621, IRDA Reg. No. 106",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure. Code- Excl14",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control: Code- Excl06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) The surgery/Procedure conducted should be supported by clinical protocols 3) The member has to be 18 years of age or older and 4) Body Mass Index (BMI); a. greater than or equal to 40 or",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: Code- Excl09 Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: Code- Excl10 Expenses for treatment directly arising from or consequent upon any Insured Person committing or attempting to commit a breach of law with criminal intent.",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: Code- Excl11 Expenses incurred towards treatment in any hospital or by any Medical Practitioner or any other provider specifically excluded by Us and disclosed in Our website / notified to the Insured Person are not admissible. However, in case of life threatening situations or following an accident, expenses up to the stage of stabilization are payable but not the complet",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: Code- Excl15: Expenses related to the treatment for correction of eye sight due to refractive error less than 7.5 dioptres.",
+    "bbox": null
+   },
+   {
+    "doc_id": "adbf3e16ad5eb220",
+    "page": 13,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: Code- Excl16 Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness. Policy Wording – Surrogacy Protector Policy Page 14 of 39 UIN: IFFHLIP25039V012425 IFFCO TOKIO General I",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

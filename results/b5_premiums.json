@@ -1,15 +1,26 @@
 {
-  "source": "insurers' own prospectuses and brochures from the 16 Nov polite crawl (data/census/crawl_log.csv); no quote engine or aggregator",
-  "documents_with_tables": 10,
-  "tables": 208,
-  "cells": 17304,
+  "source": "insurers' own prospectuses and brochures from the 16 and 27 Nov polite crawls (data/census/crawl_log*.csv); no quote engine or aggregator",
+  "documents_with_tables": 19,
+  "tables": 238,
+  "cells": 19105,
   "by_insurer": {
-    "hdfc_ergo": 10
+    "bajaj_general": 1,
+    "chola_ms": 3,
+    "generali_central_gi": 1,
+    "hdfc_ergo": 9,
+    "iffco_tokio": 1,
+    "national": 1,
+    "shriram_general": 1,
+    "tata_aig": 2
   },
   "uins": [
+    "BAJHLIP23213V052223",
+    "CHOHLIP21299V032021",
+    "CHOHLIP21303V022021",
+    "CHOHLIP27040V032627",
+    "GCIHLIP24025V012324",
     "HDFHLIP20175V011920",
     "HDFHLIP21131V012021",
-    "HDFHLIP23192V012223",
     "HDFHLIP24079V072324",
     "HDFHLIP25040V042425",
     "HDFHLIP25041V062425",
@@ -17,21 +28,29 @@
     "HDFHLIP26055V102526",
     "HDFHLIP26058V082526",
     "HDFHLIP27065V032627",
-    "HDHHLIP21340V022021"
+    "HDHHLIP21340V022021",
+    "IFFHLIP19036V011920",
+    "NICHLIP26055V012526",
+    "SGLHLIP26035V032627",
+    "TATHLIP24113V012324",
+    "TATHLIP24132V012324"
   ],
   "uins_in_census": [
+    "CHOHLIP21299V032021",
+    "CHOHLIP21303V022021",
     "HDFHLIP20175V011920",
     "HDFHLIP21131V012021",
-    "HDHHLIP21340V022021"
+    "HDHHLIP21340V022021",
+    "IFFHLIP19036V011920"
   ],
-  "census_products_with_premiums": 3,
+  "census_products_with_premiums": 6,
   "cells_without_uin": 0,
   "tax_basis_by_cell": {
-    "excluding GST": 8581,
-    "unstated": 8723
+    "unstated": 9715,
+    "excluding GST": 9390
   },
   "column_kind_by_table": {
-    "sum_insured": 147,
+    "sum_insured": 177,
     "members": 60,
     "deductible": 1
   },
@@ -41,19 +60,23 @@
     "non_age_rows_skipped": {
       "Reserve Benefit": 35
     },
-    "cells_printed_as_not_offered": 638
+    "cells_printed_as_not_offered": 638,
+    "tables_dropped": {
+      "age bands repeat: two grids side by side read as one": 5,
+      "the same sum insured heads several columns, so they are not sums insured": 1
+    }
   },
   "not_read": "premium tables printed as images (scripts/survey_premium_tables.py b4_crawl lists the candidate pages); they need OCR",
   "_provenance": {
     "script": "scripts\\extract_premium_tables.py",
     "argv": [],
     "git": {
-      "commit": "f42b57edf686",
+      "commit": "18131ce7a902",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/data"
     },
     "seed": null,
-    "utc": "2026-11-16T01:28:19+00:00",
+    "utc": "2026-11-27T18:28:09+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -69,13 +92,28 @@
     "inputs": {
       "data\\census\\products.csv": {
         "exists": true,
-        "bytes": 2624607,
-        "sha256": "4cf81c90685e5465"
+        "bytes": 2624367,
+        "sha256": "921c2c821b714f46"
       },
       "data\\census\\crawl_log.csv": {
         "exists": true,
-        "bytes": 71781,
-        "sha256": "87c69b036342745a"
+        "bytes": 71371,
+        "sha256": "c4996a4734e6bae2"
+      },
+      "data\\census\\crawl_log_a.csv": {
+        "exists": true,
+        "bytes": 279067,
+        "sha256": "f7461a69d9288332"
+      },
+      "data\\census\\crawl_log_b.csv": {
+        "exists": true,
+        "bytes": 390142,
+        "sha256": "f70276625d116570"
+      },
+      "data\\census\\crawl_log_c.csv": {
+        "exists": true,
+        "bytes": 207078,
+        "sha256": "9b8caa8a06404895"
       }
     }
   }
