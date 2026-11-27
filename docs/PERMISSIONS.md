@@ -1,7 +1,10 @@
 # Permissions and licence status
 
-**Status: incomplete. Do not publish any dataset from this repository until the
-confirmation line in §1 is filled in.**
+**Status (27 Nov 2026): the professor's permission is recorded (§1, owner's
+confirmation of 26 Nov 2026, decision L4), and the award corpus may be published
+(decision L5). A licence statement for the release is still open (§0, item 4).
+Everything else in this file that says "not cleared" still applies to every
+other source.**
 
 This file records, per source, what we collected, what permission we believe we
 have, and who said so. It is deliberately conservative: where a licence was
@@ -9,7 +12,8 @@ never stated by the publisher, this file says "not stated", not "public domain".
 A document being reachable without a login is not a licence.
 
 Maintained under task T0 (Track A). Last updated 13 October 2026; §0 added by
-Track B on 11 November 2026.
+Track B on 11 November 2026; §1 confirmation and §0 status updated on 27 November
+2026 (lead prompt L4, L5).
 
 ---
 
@@ -23,18 +27,35 @@ Track B on 11 November 2026.
 * **Basis stated:** the owner's decision and the professor's permission.
 * **Redaction:** none is to be added unless the owner asks (N3). This supersedes the "redaction required before release" line in §1 and §6 for this corpus.
 
-**Still needed before anything is published** (Track B has prepared the package, `scripts/package_award_corpus.py`, and published nothing):
+**Still needed before anything is published** (Track B has prepared the package, `scripts/package_award_corpus.py`, and published nothing). Status on 27 Nov 2026:
 
-1. **The professor's permission in writing.** Fill in the confirmation block in §1 (who, when, scope; does it cover public release?).
-2. **The destination:** a public Hugging Face dataset under the owner's account, or a public GitHub release. The owner chooses.
-3. **A takedown contact address** for the datasheet. The owner supplies it; Track B will not choose one.
-4. **A licence statement**, or an explicit "no licence granted; research use", for the release.
+1. **The professor's permission in writing.** **Done:** recorded in §1 as the owner's confirmation of 26 Nov 2026 (L4); the written proof is attached to the final report.
+2. **The destination:** **done:** a Hugging Face dataset under the owner's account, `dakshchpra12/bima-sahayak-ombudsman-awards` (L5; account name read from the token with `whoami`).
+3. **A takedown contact address** for the datasheet: **done:** `dc163@snu.edu.in`, given by the owner for this purpose (L5).
+4. **A licence statement**, or an explicit "no licence granted; research use", for the release. **Still open:** L4 and L5 don't state one, and the Council publishes no reuse licence.
 
 **Recorded so the decision is made knowingly, not reopened.** The awards name complainants, and many state a medical condition. Under India's Digital Personal Data Protection Act, 2023, health information is personal data, and the §1 caveat about the publishers' copyright still applies. The datasheet (`docs/AWARD_CORPUS_DATASHEET.md`) says what the corpus contains, gives a takedown route, and lists uses it is not for.
 
 ---
 
-## 1. The professor's permission — reported, not yet evidenced
+## 1. The professor's permission — confirmed by the owner (26 Nov 2026)
+
+PROFESSOR PERMISSION: RECORDED
+
+**Owner's confirmation, 26 November 2026 (lead prompt decision L4):** the
+professor's permission has been given. The owner confirms it, and the written
+proof will be attached to the final report; the agents don't hold it and don't
+need it. It unblocks publishing the award corpus (decision L5).
+
+> **Written confirmation (filled in 27 Nov 2026 from the owner's statement).**
+> Granted by: the project's professor (name not recorded in this repository)  Role: academic supervisor  Date: confirmed by the owner on 26 Nov 2026 (date of the permission itself: not recorded here)
+> Scope — covers which sources: the Insurance Ombudsman award corpus (source #1 below)
+> Covers public release of derived data? yes / no: yes, per the owner's confirmation ("it unblocks publishing", L4)
+> Evidence stored at: held by the owner; to be attached to the final report
+
+The text below is the original 13 October entry, kept for the record.
+
+### Original entry (13 Oct 2026): reported, not yet evidenced
 
 The project owner reports that **their professor obtained permission to use and
 release the corpus**. That is recorded here as decision D7 of the build plan.
