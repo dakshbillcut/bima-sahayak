@@ -1,0 +1,4678 @@
+{
+ "synthetic": true,
+ "seed": 20261129,
+ "n": 350,
+ "counts": {
+  "field": 200,
+  "hindi": 50,
+  "scenario": 50,
+  "unanswerable": 50
+ },
+ "gold_note": "Field and Hindi gold is the parsed policy's figure, read from the spec JSON by make_a1_step5_sets.gold_figure (not by bima.assistant.fields).",
+ "overlap_with_step5": {
+  "same_question_text": 0,
+  "same_policy_and_field": 76,
+  "note": "483 (policy, field) pairs state one figure; step 5 used 250, so some recur here, with a new wording"
+ },
+ "items": [
+  {
+   "id": "v2fi000",
+   "set": "field",
+   "doc_id": "2e00f24e049bf6df",
+   "question": "When will a kidney stone or knee replacement surgery be covered?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "v2fi001",
+   "set": "field",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi002",
+   "set": "field",
+   "doc_id": "a8d3fe2acd658891",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "v2fi003",
+   "set": "field",
+   "doc_id": "333b858df7034b3d",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi004",
+   "set": "field",
+   "doc_id": "1e9ee1f49ca3fc52",
+   "question": "When will a kidney stone or knee replacement surgery be covered?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "v2fi005",
+   "set": "field",
+   "doc_id": "f0d9e3ddc037784a",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "v2fi006",
+   "set": "field",
+   "doc_id": "5527cb614c86736c",
+   "question": "When will a kidney stone or knee replacement surgery be covered?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "v2fi007",
+   "set": "field",
+   "doc_id": "e33a168ae932ad5b",
+   "question": "When will a kidney stone or knee replacement surgery be covered?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "v2fi008",
+   "set": "field",
+   "doc_id": "28c0b6b96e4dc26e",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    50,
+    52
+   ]
+  },
+  {
+   "id": "v2fi009",
+   "set": "field",
+   "doc_id": "d16a38a64b32a962",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi010",
+   "set": "field",
+   "doc_id": "32629c317b812672",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    27,
+    29
+   ]
+  },
+  {
+   "id": "v2fi011",
+   "set": "field",
+   "doc_id": "5cc0527f00713c97",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "v2fi012",
+   "set": "field",
+   "doc_id": "d6663ee769bc5edd",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "12"
+   },
+   "gold_pages": [
+    36,
+    39
+   ]
+  },
+  {
+   "id": "v2fi013",
+   "set": "field",
+   "doc_id": "160fcfe89745cdb3",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "v2fi014",
+   "set": "field",
+   "doc_id": "cb42f5537482f39d",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "v2fi015",
+   "set": "field",
+   "doc_id": "25b83dc373e9eabd",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    47,
+    48
+   ]
+  },
+  {
+   "id": "v2fi016",
+   "set": "field",
+   "doc_id": "fbc8c317cd97b77f",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "12"
+   },
+   "gold_pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi017",
+   "set": "field",
+   "doc_id": "e15000a42b5605d9",
+   "question": "When will a kidney stone or knee replacement surgery be covered?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "v2fi018",
+   "set": "field",
+   "doc_id": "b81e13bcce9f0663",
+   "question": "How long is the wait for named procedures like cataract or hernia?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi019",
+   "set": "field",
+   "doc_id": "d5cf46c29f5de98d",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "v2fi020",
+   "set": "field",
+   "doc_id": "80df62fbb625ac0f",
+   "question": "When will a kidney stone or knee replacement surgery be covered?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    12,
+    18
+   ]
+  },
+  {
+   "id": "v2fi021",
+   "set": "field",
+   "doc_id": "052681bab2688ccb",
+   "question": "What is the waiting period for the listed specific illnesses?",
+   "lang": "en",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2fi022",
+   "set": "field",
+   "doc_id": "80df62fbb625ac0f",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    12,
+    18
+   ]
+  },
+  {
+   "id": "v2fi023",
+   "set": "field",
+   "doc_id": "fbc8c317cd97b77f",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi024",
+   "set": "field",
+   "doc_id": "c7129fd19a356f30",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "v2fi025",
+   "set": "field",
+   "doc_id": "15126ef2694a65ce",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "48"
+   },
+   "gold_pages": [
+    35,
+    36,
+    38
+   ]
+  },
+  {
+   "id": "v2fi026",
+   "set": "field",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi027",
+   "set": "field",
+   "doc_id": "f222f8ea5d6b4074",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi028",
+   "set": "field",
+   "doc_id": "e33a168ae932ad5b",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "v2fi029",
+   "set": "field",
+   "doc_id": "f7c50e9fa20abaf2",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "v2fi030",
+   "set": "field",
+   "doc_id": "df840a17fa2f89b0",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "v2fi031",
+   "set": "field",
+   "doc_id": "a273ce33a0dd1cc5",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    70
+   ]
+  },
+  {
+   "id": "v2fi032",
+   "set": "field",
+   "doc_id": "2ad1216c9c81bd7d",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "12"
+   },
+   "gold_pages": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "v2fi033",
+   "set": "field",
+   "doc_id": "160fcfe89745cdb3",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "v2fi034",
+   "set": "field",
+   "doc_id": "2e00f24e049bf6df",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "v2fi035",
+   "set": "field",
+   "doc_id": "ff43c1c097270876",
+   "question": "My mother has had high BP for years. When will that be covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi036",
+   "set": "field",
+   "doc_id": "523487e8e30f3a52",
+   "question": "How long must I wait before conditions I already have are covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "v2fi037",
+   "set": "field",
+   "doc_id": "20177e7a868fca96",
+   "question": "How long must I wait before conditions I already have are covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi038",
+   "set": "field",
+   "doc_id": "1e9ee1f49ca3fc52",
+   "question": "How long must I wait before conditions I already have are covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "v2fi039",
+   "set": "field",
+   "doc_id": "dee7ad7164961f85",
+   "question": "How long must I wait before conditions I already have are covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "v2fi040",
+   "set": "field",
+   "doc_id": "e15000a42b5605d9",
+   "question": "How long must I wait before conditions I already have are covered?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "v2fi041",
+   "set": "field",
+   "doc_id": "74b557a07bafce4b",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "v2fi042",
+   "set": "field",
+   "doc_id": "a8c45d23cf55f1c0",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "v2fi043",
+   "set": "field",
+   "doc_id": "1037793484539a87",
+   "question": "What waiting period applies to pre-existing conditions?",
+   "lang": "en",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "v2fi044",
+   "set": "field",
+   "doc_id": "20177e7a868fca96",
+   "question": "How long is the waiting period right after the policy starts?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi045",
+   "set": "field",
+   "doc_id": "12a4b013d4e975a8",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "v2fi046",
+   "set": "field",
+   "doc_id": "25b83dc373e9eabd",
+   "question": "How long is the waiting period right after the policy starts?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    47,
+    48
+   ]
+  },
+  {
+   "id": "v2fi047",
+   "set": "field",
+   "doc_id": "fbc8c317cd97b77f",
+   "question": "From the start date, how many days until illness claims are allowed?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi048",
+   "set": "field",
+   "doc_id": "e15000a42b5605d9",
+   "question": "From the start date, how many days until illness claims are allowed?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "v2fi049",
+   "set": "field",
+   "doc_id": "f61f51ba13fe8a0e",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi050",
+   "set": "field",
+   "doc_id": "5527cb614c86736c",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "v2fi051",
+   "set": "field",
+   "doc_id": "5cc0527f00713c97",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "v2fi052",
+   "set": "field",
+   "doc_id": "fc7bc8757c2eed81",
+   "question": "How long is the waiting period right after the policy starts?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi053",
+   "set": "field",
+   "doc_id": "32629c317b812672",
+   "question": "How long is the waiting period right after the policy starts?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "3"
+   },
+   "gold_pages": [
+    27,
+    29
+   ]
+  },
+  {
+   "id": "v2fi054",
+   "set": "field",
+   "doc_id": "a8d3fe2acd658891",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "v2fi055",
+   "set": "field",
+   "doc_id": "afe91f7446ed4dfc",
+   "question": "From the start date, how many days until illness claims are allowed?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "v2fi056",
+   "set": "field",
+   "doc_id": "be42ae78d6ae4433",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "3"
+   },
+   "gold_pages": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "v2fi057",
+   "set": "field",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "From the start date, how many days until illness claims are allowed?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "3"
+   },
+   "gold_pages": [
+    27,
+    29
+   ]
+  },
+  {
+   "id": "v2fi058",
+   "set": "field",
+   "doc_id": "59979bfb8a42cb66",
+   "question": "From the start date, how many days until illness claims are allowed?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2fi059",
+   "set": "field",
+   "doc_id": "e33a168ae932ad5b",
+   "question": "How long is the waiting period right after the policy starts?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "v2fi060",
+   "set": "field",
+   "doc_id": "a52f33cc10034bfe",
+   "question": "From the start date, how many days until illness claims are allowed?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "3"
+   },
+   "gold_pages": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "v2fi061",
+   "set": "field",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "How long is the waiting period right after the policy starts?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    38
+   ]
+  },
+  {
+   "id": "v2fi062",
+   "set": "field",
+   "doc_id": "bd00c98a432db2c3",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "v2fi063",
+   "set": "field",
+   "doc_id": "366e08afe7e9b712",
+   "question": "What is the first waiting period for new illnesses?",
+   "lang": "en",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    14,
+    22
+   ]
+  },
+  {
+   "id": "v2fi064",
+   "set": "field",
+   "doc_id": "e15000a42b5605d9",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi065",
+   "set": "field",
+   "doc_id": "1e869a85ef88dfcd",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi066",
+   "set": "field",
+   "doc_id": "12a4b013d4e975a8",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi067",
+   "set": "field",
+   "doc_id": "a284044647d63264",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi068",
+   "set": "field",
+   "doc_id": "3094729709966717",
+   "question": "Are doctor visits and tests before hospitalisation paid, and for how many days?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi069",
+   "set": "field",
+   "doc_id": "b091f2c5cae5b178",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi070",
+   "set": "field",
+   "doc_id": "b6d9630a263af9f1",
+   "question": "Are doctor visits and tests before hospitalisation paid, and for how many days?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi071",
+   "set": "field",
+   "doc_id": "a8d3fe2acd658891",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2fi072",
+   "set": "field",
+   "doc_id": "5af2c7d73d1da155",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi073",
+   "set": "field",
+   "doc_id": "2e00f24e049bf6df",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi074",
+   "set": "field",
+   "doc_id": "8c129bfc7b0c2613",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "15"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi075",
+   "set": "field",
+   "doc_id": "10c99ba09f666f6d",
+   "question": "Are doctor visits and tests before hospitalisation paid, and for how many days?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2fi076",
+   "set": "field",
+   "doc_id": "f61f51ba13fe8a0e",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi077",
+   "set": "field",
+   "doc_id": "2ad1216c9c81bd7d",
+   "question": "Are doctor visits and tests before hospitalisation paid, and for how many days?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi078",
+   "set": "field",
+   "doc_id": "67ada442f20928c8",
+   "question": "Are doctor visits and tests before hospitalisation paid, and for how many days?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi079",
+   "set": "field",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    1
+   ]
+  },
+  {
+   "id": "v2fi080",
+   "set": "field",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi081",
+   "set": "field",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi082",
+   "set": "field",
+   "doc_id": "5cc0527f00713c97",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi083",
+   "set": "field",
+   "doc_id": "0ee0258712855b18",
+   "question": "For how many days before admission are expenses covered?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi084",
+   "set": "field",
+   "doc_id": "160fcfe89745cdb3",
+   "question": "What period before admission does the policy cover?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi085",
+   "set": "field",
+   "doc_id": "28c0b6b96e4dc26e",
+   "question": "Are doctor visits and tests before hospitalisation paid, and for how many days?",
+   "lang": "en",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    22
+   ]
+  },
+  {
+   "id": "v2fi086",
+   "set": "field",
+   "doc_id": "1665b0351ab8635e",
+   "question": "What is the post-discharge cover period?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi087",
+   "set": "field",
+   "doc_id": "fa31237705cf9f6a",
+   "question": "What is the post-discharge cover period?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2fi088",
+   "set": "field",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi089",
+   "set": "field",
+   "doc_id": "f4723651c24dbe7f",
+   "question": "What is the post-discharge cover period?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi090",
+   "set": "field",
+   "doc_id": "f187fca7e07842df",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi091",
+   "set": "field",
+   "doc_id": "cb42f5537482f39d",
+   "question": "For how many days after discharge are expenses covered?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi092",
+   "set": "field",
+   "doc_id": "052681bab2688ccb",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2fi093",
+   "set": "field",
+   "doc_id": "f61f51ba13fe8a0e",
+   "question": "For how many days after discharge are expenses covered?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi094",
+   "set": "field",
+   "doc_id": "80df62fbb625ac0f",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi095",
+   "set": "field",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2fi096",
+   "set": "field",
+   "doc_id": "f0d9e3ddc037784a",
+   "question": "For how many days after discharge are expenses covered?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi097",
+   "set": "field",
+   "doc_id": "1e869a85ef88dfcd",
+   "question": "For how many days after discharge are expenses covered?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi098",
+   "set": "field",
+   "doc_id": "12a4b013d4e975a8",
+   "question": "What is the post-discharge cover period?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi099",
+   "set": "field",
+   "doc_id": "d5cf46c29f5de98d",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    1
+   ]
+  },
+  {
+   "id": "v2fi100",
+   "set": "field",
+   "doc_id": "15126ef2694a65ce",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi101",
+   "set": "field",
+   "doc_id": "1e9ee1f49ca3fc52",
+   "question": "For how many days after discharge are expenses covered?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "15"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi102",
+   "set": "field",
+   "doc_id": "1faddea2d287db36",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi103",
+   "set": "field",
+   "doc_id": "e970f2d6593535b5",
+   "question": "What is the post-discharge cover period?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi104",
+   "set": "field",
+   "doc_id": "2e00f24e049bf6df",
+   "question": "For how many days after discharge are expenses covered?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi105",
+   "set": "field",
+   "doc_id": "8db797e6df61f22d",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi106",
+   "set": "field",
+   "doc_id": "d3730667111a0c9e",
+   "question": "What is the post-discharge cover period?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi107",
+   "set": "field",
+   "doc_id": "be42ae78d6ae4433",
+   "question": "Will follow-up visits after I leave hospital be paid, and for how long?",
+   "lang": "en",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi108",
+   "set": "field",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "What no-claim bonus does this policy give?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    16
+   ]
+  },
+  {
+   "id": "v2fi109",
+   "set": "field",
+   "doc_id": "39e454dea561b744",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2fi110",
+   "set": "field",
+   "doc_id": "28c0b6b96e4dc26e",
+   "question": "Is there a bonus for a claim-free year, and how much?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    25
+   ]
+  },
+  {
+   "id": "v2fi111",
+   "set": "field",
+   "doc_id": "10c99ba09f666f6d",
+   "question": "What no-claim bonus does this policy give?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    14
+   ]
+  },
+  {
+   "id": "v2fi112",
+   "set": "field",
+   "doc_id": "15126ef2694a65ce",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    15
+   ]
+  },
+  {
+   "id": "v2fi113",
+   "set": "field",
+   "doc_id": "2ad1216c9c81bd7d",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "25"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2fi114",
+   "set": "field",
+   "doc_id": "1037793484539a87",
+   "question": "What no-claim bonus does this policy give?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "5"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi115",
+   "set": "field",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    14
+   ]
+  },
+  {
+   "id": "v2fi116",
+   "set": "field",
+   "doc_id": "80df62fbb625ac0f",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2fi117",
+   "set": "field",
+   "doc_id": "afe91f7446ed4dfc",
+   "question": "What no-claim bonus does this policy give?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi118",
+   "set": "field",
+   "doc_id": "9adc5eb689f0c9da",
+   "question": "Is there a bonus for a claim-free year, and how much?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    26
+   ]
+  },
+  {
+   "id": "v2fi119",
+   "set": "field",
+   "doc_id": "f7c50e9fa20abaf2",
+   "question": "Is there a bonus for a claim-free year, and how much?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi120",
+   "set": "field",
+   "doc_id": "4cac748cb130ac53",
+   "question": "Is there a bonus for a claim-free year, and how much?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    17
+   ]
+  },
+  {
+   "id": "v2fi121",
+   "set": "field",
+   "doc_id": "0ee0258712855b18",
+   "question": "What no-claim bonus does this policy give?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi122",
+   "set": "field",
+   "doc_id": "f222f8ea5d6b4074",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "5"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi123",
+   "set": "field",
+   "doc_id": "203610da16d1069e",
+   "question": "Is there a bonus for a claim-free year, and how much?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi124",
+   "set": "field",
+   "doc_id": "f4723651c24dbe7f",
+   "question": "Is there a bonus for a claim-free year, and how much?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "5"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi125",
+   "set": "field",
+   "doc_id": "b6d9630a263af9f1",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi126",
+   "set": "field",
+   "doc_id": "a8d3fe2acd658891",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi127",
+   "set": "field",
+   "doc_id": "a273ce33a0dd1cc5",
+   "question": "By what percentage does the sum insured grow if I don't claim?",
+   "lang": "en",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    26
+   ]
+  },
+  {
+   "id": "v2fi128",
+   "set": "field",
+   "doc_id": "a8c45d23cf55f1c0",
+   "question": "What room rent is allowed per day?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi129",
+   "set": "field",
+   "doc_id": "ee9fb17e9ff7051b",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi130",
+   "set": "field",
+   "doc_id": "5cc0527f00713c97",
+   "question": "Does this policy limit the room I can stay in?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2fi131",
+   "set": "field",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "Is a single private room fully paid, or is there a daily limit?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2fi132",
+   "set": "field",
+   "doc_id": "2ad1216c9c81bd7d",
+   "question": "Does this policy limit the room I can stay in?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi133",
+   "set": "field",
+   "doc_id": "4cac748cb130ac53",
+   "question": "What room rent is allowed per day?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    74
+   ]
+  },
+  {
+   "id": "v2fi134",
+   "set": "field",
+   "doc_id": "9adc5eb689f0c9da",
+   "question": "What room rent is allowed per day?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    39
+   ]
+  },
+  {
+   "id": "v2fi135",
+   "set": "field",
+   "doc_id": "8db797e6df61f22d",
+   "question": "Does this policy limit the room I can stay in?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi136",
+   "set": "field",
+   "doc_id": "d6b8e0206cd1e4a6",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi137",
+   "set": "field",
+   "doc_id": "10c99ba09f666f6d",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    54
+   ]
+  },
+  {
+   "id": "v2fi138",
+   "set": "field",
+   "doc_id": "3d5d8c4624e7e261",
+   "question": "Is a single private room fully paid, or is there a daily limit?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi139",
+   "set": "field",
+   "doc_id": "1faddea2d287db36",
+   "question": "What room rent is allowed per day?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    43
+   ]
+  },
+  {
+   "id": "v2fi140",
+   "set": "field",
+   "doc_id": "1665b0351ab8635e",
+   "question": "Does this policy limit the room I can stay in?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi141",
+   "set": "field",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    52
+   ]
+  },
+  {
+   "id": "v2fi142",
+   "set": "field",
+   "doc_id": "02aa51777a8769d0",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi143",
+   "set": "field",
+   "doc_id": "c7129fd19a356f30",
+   "question": "What room rent is allowed per day?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi144",
+   "set": "field",
+   "doc_id": "15126ef2694a65ce",
+   "question": "Is a single private room fully paid, or is there a daily limit?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    62
+   ]
+  },
+  {
+   "id": "v2fi145",
+   "set": "field",
+   "doc_id": "b81e13bcce9f0663",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "4000"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi146",
+   "set": "field",
+   "doc_id": "32629c317b812672",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    52
+   ]
+  },
+  {
+   "id": "v2fi147",
+   "set": "field",
+   "doc_id": "28c0b6b96e4dc26e",
+   "question": "Up to how much per day does this plan pay for my hospital room?",
+   "lang": "en",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    20
+   ]
+  },
+  {
+   "id": "v2fi148",
+   "set": "field",
+   "doc_id": "4cac748cb130ac53",
+   "question": "Is any percentage of the claim deducted as co-payment?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    57
+   ]
+  },
+  {
+   "id": "v2fi149",
+   "set": "field",
+   "doc_id": "10c99ba09f666f6d",
+   "question": "What share of each claim do I pay myself under this policy?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    42
+   ]
+  },
+  {
+   "id": "v2fi150",
+   "set": "field",
+   "doc_id": "8db797e6df61f22d",
+   "question": "What share of each claim do I pay myself under this policy?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2fi151",
+   "set": "field",
+   "doc_id": "3094729709966717",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2fi152",
+   "set": "field",
+   "doc_id": "3d5d8c4624e7e261",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "30"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi153",
+   "set": "field",
+   "doc_id": "333b858df7034b3d",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi154",
+   "set": "field",
+   "doc_id": "32629c317b812672",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    38
+   ]
+  },
+  {
+   "id": "v2fi155",
+   "set": "field",
+   "doc_id": "afe91f7446ed4dfc",
+   "question": "What share of each claim do I pay myself under this policy?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2fi156",
+   "set": "field",
+   "doc_id": "fc7bc8757c2eed81",
+   "question": "Is any percentage of the claim deducted as co-payment?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi157",
+   "set": "field",
+   "doc_id": "65fa88838c14c193",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    24
+   ]
+  },
+  {
+   "id": "v2fi158",
+   "set": "field",
+   "doc_id": "c9baf8e38cb5b530",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    20
+   ]
+  },
+  {
+   "id": "v2fi159",
+   "set": "field",
+   "doc_id": "1faddea2d287db36",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    30
+   ]
+  },
+  {
+   "id": "v2fi160",
+   "set": "field",
+   "doc_id": "cb42f5537482f39d",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi161",
+   "set": "field",
+   "doc_id": "d3730667111a0c9e",
+   "question": "What share of each claim do I pay myself under this policy?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    29
+   ]
+  },
+  {
+   "id": "v2fi162",
+   "set": "field",
+   "doc_id": "d5cf46c29f5de98d",
+   "question": "What share of each claim do I pay myself under this policy?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi163",
+   "set": "field",
+   "doc_id": "d6663ee769bc5edd",
+   "question": "What share of each claim do I pay myself under this policy?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    51
+   ]
+  },
+  {
+   "id": "v2fi164",
+   "set": "field",
+   "doc_id": "5af2c7d73d1da155",
+   "question": "Is any percentage of the claim deducted as co-payment?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    29
+   ]
+  },
+  {
+   "id": "v2fi165",
+   "set": "field",
+   "doc_id": "ff43c1c097270876",
+   "question": "Does this plan have a co-pay, and what percent?",
+   "lang": "en",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2fi166",
+   "set": "field",
+   "doc_id": "e15000a42b5605d9",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    23
+   ]
+  },
+  {
+   "id": "v2fi167",
+   "set": "field",
+   "doc_id": "a86704a75bcddc54",
+   "question": "Will this plan pay for an ambulance to the hospital, and how much?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi168",
+   "set": "field",
+   "doc_id": "1037793484539a87",
+   "question": "How much road ambulance cost is reimbursed?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "750"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi169",
+   "set": "field",
+   "doc_id": "203610da16d1069e",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi170",
+   "set": "field",
+   "doc_id": "8c129bfc7b0c2613",
+   "question": "Will this plan pay for an ambulance to the hospital, and how much?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi171",
+   "set": "field",
+   "doc_id": "a284044647d63264",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi172",
+   "set": "field",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "How much road ambulance cost is reimbursed?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi173",
+   "set": "field",
+   "doc_id": "366e08afe7e9b712",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    37
+   ]
+  },
+  {
+   "id": "v2fi174",
+   "set": "field",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    48
+   ]
+  },
+  {
+   "id": "v2fi175",
+   "set": "field",
+   "doc_id": "5527cb614c86736c",
+   "question": "How much road ambulance cost is reimbursed?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "750"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi176",
+   "set": "field",
+   "doc_id": "f222f8ea5d6b4074",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi177",
+   "set": "field",
+   "doc_id": "d6b8e0206cd1e4a6",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    1
+   ]
+  },
+  {
+   "id": "v2fi178",
+   "set": "field",
+   "doc_id": "d36e7caf8a702cc5",
+   "question": "Will this plan pay for an ambulance to the hospital, and how much?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi179",
+   "set": "field",
+   "doc_id": "20177e7a868fca96",
+   "question": "Will this plan pay for an ambulance to the hospital, and how much?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    1
+   ]
+  },
+  {
+   "id": "v2fi180",
+   "set": "field",
+   "doc_id": "c8a55619e1003300",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi181",
+   "set": "field",
+   "doc_id": "02d3b6d0f32c5088",
+   "question": "What is the ambulance cover limit?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "1000"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2fi182",
+   "set": "field",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "Will this plan pay for an ambulance to the hospital, and how much?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi183",
+   "set": "field",
+   "doc_id": "e694b13914542855",
+   "question": "How much road ambulance cost is reimbursed?",
+   "lang": "en",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "1000"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi184",
+   "set": "field",
+   "doc_id": "2ad1216c9c81bd7d",
+   "question": "How much per day will be paid for intensive care?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    9
+   ]
+  },
+  {
+   "id": "v2fi185",
+   "set": "field",
+   "doc_id": "b6d9630a263af9f1",
+   "question": "What is the daily cap on ICU charges?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    19
+   ]
+  },
+  {
+   "id": "v2fi186",
+   "set": "field",
+   "doc_id": "d6b8e0206cd1e4a6",
+   "question": "Are ICU charges limited in this plan?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi187",
+   "set": "field",
+   "doc_id": "ee9fb17e9ff7051b",
+   "question": "How much per day will be paid for intensive care?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "4"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2fi188",
+   "set": "field",
+   "doc_id": "34cb88caaf8847a7",
+   "question": "Are ICU charges limited in this plan?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    15
+   ]
+  },
+  {
+   "id": "v2fi189",
+   "set": "field",
+   "doc_id": "c7129fd19a356f30",
+   "question": "How much per day will be paid for intensive care?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    11
+   ]
+  },
+  {
+   "id": "v2fi190",
+   "set": "field",
+   "doc_id": "63e1172bbb1a8131",
+   "question": "What is the daily cap on ICU charges?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "amount",
+    "value": "15000"
+   },
+   "gold_pages": [
+    16
+   ]
+  },
+  {
+   "id": "v2fi191",
+   "set": "field",
+   "doc_id": "a52f33cc10034bfe",
+   "question": "How much per day will be paid for intensive care?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2fi192",
+   "set": "field",
+   "doc_id": "28c0b6b96e4dc26e",
+   "question": "Are ICU charges limited in this plan?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    20
+   ]
+  },
+  {
+   "id": "v2fi193",
+   "set": "field",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "Are ICU charges limited in this plan?",
+   "lang": "en",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi194",
+   "set": "field",
+   "doc_id": "e694b13914542855",
+   "question": "How many months must pass before maternity is covered?",
+   "lang": "en",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2fi195",
+   "set": "field",
+   "doc_id": "203610da16d1069e",
+   "question": "How many months must pass before maternity is covered?",
+   "lang": "en",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2fi196",
+   "set": "field",
+   "doc_id": "c9baf8e38cb5b530",
+   "question": "How many months must pass before maternity is covered?",
+   "lang": "en",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "48"
+   },
+   "gold_pages": [
+    50,
+    54
+   ]
+  },
+  {
+   "id": "v2fi197",
+   "set": "field",
+   "doc_id": "f4723651c24dbe7f",
+   "question": "How many months must pass before maternity is covered?",
+   "lang": "en",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "48"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2fi198",
+   "set": "field",
+   "doc_id": "f7c50e9fa20abaf2",
+   "question": "Do I bear a fixed amount of each claim first?",
+   "lang": "en",
+   "field": "deductible",
+   "gold": {
+    "kind": "amount",
+    "value": "5000"
+   },
+   "gold_pages": [
+    30
+   ]
+  },
+  {
+   "id": "v2fi199",
+   "set": "field",
+   "doc_id": "7377ec73b8a13a54",
+   "question": "What deductible applies before this plan pays?",
+   "lang": "en",
+   "field": "deductible",
+   "gold": {
+    "kind": "amount",
+    "value": "5000"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2hi000",
+   "set": "hindi",
+   "doc_id": "20177e7a868fca96",
+   "question": "मोतियाबिंद या पथरी के ऑपरेशन की प्रतीक्षा अवधि कितनी है?",
+   "lang": "hi",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2hi001",
+   "set": "hindi",
+   "doc_id": "c8a55619e1003300",
+   "question": "pehle se jo bimari hai uska waiting period kitna hai?",
+   "lang": "hinglish",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "v2hi002",
+   "set": "hindi",
+   "doc_id": "80df62fbb625ac0f",
+   "question": "shuru ka waiting period kitne din ka hai?",
+   "lang": "hinglish",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    12,
+    18
+   ]
+  },
+  {
+   "id": "v2hi003",
+   "set": "hindi",
+   "doc_id": "34cb88caaf8847a7",
+   "question": "अस्पताल में भर्ती से पहले के कितने दिन के खर्च मिलते हैं?",
+   "lang": "hi",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2hi004",
+   "set": "hindi",
+   "doc_id": "4bce1a10ebf35729",
+   "question": "डिस्चार्ज के बाद कितने दिन तक का खर्च कवर है?",
+   "lang": "hi",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "90"
+   },
+   "gold_pages": [
+    1
+   ]
+  },
+  {
+   "id": "v2hi005",
+   "set": "hindi",
+   "doc_id": "02aa51777a8769d0",
+   "question": "no claim bonus kitne percent hai?",
+   "lang": "hinglish",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "25"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2hi006",
+   "set": "hindi",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "इस प्लान में कमरे का किराया कितना तक मिलेगा?",
+   "lang": "hi",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2hi007",
+   "set": "hindi",
+   "doc_id": "9b577e1226bbfde5",
+   "question": "को-पेमेंट कितना है?",
+   "lang": "hi",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2hi008",
+   "set": "hindi",
+   "doc_id": "c753cf63930f44a7",
+   "question": "ambulance cover ki limit kya hai?",
+   "lang": "hinglish",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "3000"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2hi009",
+   "set": "hindi",
+   "doc_id": "1e869a85ef88dfcd",
+   "question": "ICU ka kharcha kitna milta hai roz?",
+   "lang": "hinglish",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2hi010",
+   "set": "hindi",
+   "doc_id": "7377ec73b8a13a54",
+   "question": "प्रसव का खर्च कितने महीने बाद मिलेगा?",
+   "lang": "hi",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2hi011",
+   "set": "hindi",
+   "doc_id": "74b557a07bafce4b",
+   "question": "specific bimariyon ka waiting period kitne mahine ka hai?",
+   "lang": "hinglish",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "12"
+   },
+   "gold_pages": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "v2hi012",
+   "set": "hindi",
+   "doc_id": "370410981cd3f512",
+   "question": "pehle se jo bimari hai uska waiting period kitna hai?",
+   "lang": "hinglish",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2hi013",
+   "set": "hindi",
+   "doc_id": "c7129fd19a356f30",
+   "question": "पॉलिसी शुरू होने के बाद पहली प्रतीक्षा अवधि कितने दिन की है?",
+   "lang": "hi",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "v2hi014",
+   "set": "hindi",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "अस्पताल में भर्ती से पहले के कितने दिन के खर्च मिलते हैं?",
+   "lang": "hi",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2hi015",
+   "set": "hindi",
+   "doc_id": "160fcfe89745cdb3",
+   "question": "chhutti ke baad kitne din ka kharcha milta hai?",
+   "lang": "hinglish",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    3
+   ]
+  },
+  {
+   "id": "v2hi016",
+   "set": "hindi",
+   "doc_id": "a86704a75bcddc54",
+   "question": "no claim bonus kitne percent hai?",
+   "lang": "hinglish",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    5
+   ]
+  },
+  {
+   "id": "v2hi017",
+   "set": "hindi",
+   "doc_id": "fc7bc8757c2eed81",
+   "question": "रूम रेंट की सीमा प्रति दिन कितनी है?",
+   "lang": "hi",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2hi018",
+   "set": "hindi",
+   "doc_id": "203610da16d1069e",
+   "question": "is plan mein co-payment kitne percent hai?",
+   "lang": "hinglish",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    4
+   ]
+  },
+  {
+   "id": "v2hi019",
+   "set": "hindi",
+   "doc_id": "3094729709966717",
+   "question": "एम्बुलेंस का कितना पैसा मिलेगा?",
+   "lang": "hi",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "1000"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2hi020",
+   "set": "hindi",
+   "doc_id": "3d5d8c4624e7e261",
+   "question": "ICU ka kharcha kitna milta hai roz?",
+   "lang": "hinglish",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2hi021",
+   "set": "hindi",
+   "doc_id": "39e454dea561b744",
+   "question": "maternity ka waiting period kitna hai?",
+   "lang": "hinglish",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    9,
+    23
+   ]
+  },
+  {
+   "id": "v2hi022",
+   "set": "hindi",
+   "doc_id": "fa31237705cf9f6a",
+   "question": "specific bimariyon ka waiting period kitne mahine ka hai?",
+   "lang": "hinglish",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2hi023",
+   "set": "hindi",
+   "doc_id": "5cc0527f00713c97",
+   "question": "पुरानी बीमारी कितने महीने बाद कवर होगी?",
+   "lang": "hi",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "v2hi024",
+   "set": "hindi",
+   "doc_id": "ff43c1c097270876",
+   "question": "पॉलिसी शुरू होने के बाद पहली प्रतीक्षा अवधि कितने दिन की है?",
+   "lang": "hi",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2hi025",
+   "set": "hindi",
+   "doc_id": "3610740bdcdccc5c",
+   "question": "bharti se pehle ke kitne din cover hain?",
+   "lang": "hinglish",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2hi026",
+   "set": "hindi",
+   "doc_id": "7377ec73b8a13a54",
+   "question": "डिस्चार्ज के बाद कितने दिन तक का खर्च कवर है?",
+   "lang": "hi",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    2
+   ]
+  },
+  {
+   "id": "v2hi027",
+   "set": "hindi",
+   "doc_id": "e15000a42b5605d9",
+   "question": "क्लेम न करने पर बीमा राशि कितने प्रतिशत बढ़ती है?",
+   "lang": "hi",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "50"
+   },
+   "gold_pages": [
+    7
+   ]
+  },
+  {
+   "id": "v2hi028",
+   "set": "hindi",
+   "doc_id": "a52f33cc10034bfe",
+   "question": "रूम रेंट की सीमा प्रति दिन कितनी है?",
+   "lang": "hi",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "1"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2hi029",
+   "set": "hindi",
+   "doc_id": "67ada442f20928c8",
+   "question": "को-पेमेंट कितना है?",
+   "lang": "hi",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "20"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2hi030",
+   "set": "hindi",
+   "doc_id": "160fcfe89745cdb3",
+   "question": "ambulance cover ki limit kya hai?",
+   "lang": "hinglish",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    22
+   ]
+  },
+  {
+   "id": "v2hi031",
+   "set": "hindi",
+   "doc_id": "a8d3fe2acd658891",
+   "question": "ICU ka kharcha kitna milta hai roz?",
+   "lang": "hinglish",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    8
+   ]
+  },
+  {
+   "id": "v2hi032",
+   "set": "hindi",
+   "doc_id": "3094729709966717",
+   "question": "maternity ka waiting period kitna hai?",
+   "lang": "hinglish",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "9"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2hi033",
+   "set": "hindi",
+   "doc_id": "9b577e1226bbfde5",
+   "question": "specific bimariyon ka waiting period kitne mahine ka hai?",
+   "lang": "hinglish",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "v2hi034",
+   "set": "hindi",
+   "doc_id": "c583f97c060d7211",
+   "question": "pehle se jo bimari hai uska waiting period kitna hai?",
+   "lang": "hinglish",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "v2hi035",
+   "set": "hindi",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "shuru ka waiting period kitne din ka hai?",
+   "lang": "hinglish",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2hi036",
+   "set": "hindi",
+   "doc_id": "366e08afe7e9b712",
+   "question": "bharti se pehle ke kitne din cover hain?",
+   "lang": "hinglish",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2hi037",
+   "set": "hindi",
+   "doc_id": "c7129fd19a356f30",
+   "question": "डिस्चार्ज के बाद कितने दिन तक का खर्च कवर है?",
+   "lang": "hi",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "60"
+   },
+   "gold_pages": [
+    12
+   ]
+  },
+  {
+   "id": "v2hi038",
+   "set": "hindi",
+   "doc_id": "32629c317b812672",
+   "question": "no claim bonus kitne percent hai?",
+   "lang": "hinglish",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    14
+   ]
+  },
+  {
+   "id": "v2hi039",
+   "set": "hindi",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "kamre ka kiraya kitna milega roz ka?",
+   "lang": "hinglish",
+   "field": "room_rent",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2hi040",
+   "set": "hindi",
+   "doc_id": "1037793484539a87",
+   "question": "हर क्लेम में मुझे कितने प्रतिशत खुद भरने होंगे?",
+   "lang": "hi",
+   "field": "co_pay",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    13
+   ]
+  },
+  {
+   "id": "v2hi041",
+   "set": "hindi",
+   "doc_id": "32629c317b812672",
+   "question": "ambulance cover ki limit kya hai?",
+   "lang": "hinglish",
+   "field": "ambulance",
+   "gold": {
+    "kind": "amount",
+    "value": "2000"
+   },
+   "gold_pages": [
+    48
+   ]
+  },
+  {
+   "id": "v2hi042",
+   "set": "hindi",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "ICU ka kharcha kitna milta hai roz?",
+   "lang": "hinglish",
+   "field": "icu",
+   "gold": {
+    "kind": "percent",
+    "value": "2"
+   },
+   "gold_pages": [
+    10
+   ]
+  },
+  {
+   "id": "v2hi043",
+   "set": "hindi",
+   "doc_id": "10c99ba09f666f6d",
+   "question": "maternity ka waiting period kitna hai?",
+   "lang": "hinglish",
+   "field": "waiting_maternity",
+   "gold": {
+    "kind": "period_months",
+    "value": "48"
+   },
+   "gold_pages": [
+    31,
+    54
+   ]
+  },
+  {
+   "id": "v2hi044",
+   "set": "hindi",
+   "doc_id": "be42ae78d6ae4433",
+   "question": "मोतियाबिंद या पथरी के ऑपरेशन की प्रतीक्षा अवधि कितनी है?",
+   "lang": "hi",
+   "field": "waiting_specific",
+   "gold": {
+    "kind": "period_months",
+    "value": "24"
+   },
+   "gold_pages": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "v2hi045",
+   "set": "hindi",
+   "doc_id": "bd00c98a432db2c3",
+   "question": "पुरानी बीमारी कितने महीने बाद कवर होगी?",
+   "lang": "hi",
+   "field": "waiting_ped",
+   "gold": {
+    "kind": "period_months",
+    "value": "36"
+   },
+   "gold_pages": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "v2hi046",
+   "set": "hindi",
+   "doc_id": "31a00d0ec8e49011",
+   "question": "पॉलिसी शुरू होने के बाद पहली प्रतीक्षा अवधि कितने दिन की है?",
+   "lang": "hi",
+   "field": "waiting_initial",
+   "gold": {
+    "kind": "period_months",
+    "value": "1"
+   },
+   "gold_pages": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "v2hi047",
+   "set": "hindi",
+   "doc_id": "25b83dc373e9eabd",
+   "question": "bharti se pehle ke kitne din cover hain?",
+   "lang": "hinglish",
+   "field": "pre_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "30"
+   },
+   "gold_pages": [
+    20
+   ]
+  },
+  {
+   "id": "v2hi048",
+   "set": "hindi",
+   "doc_id": "bd00c98a432db2c3",
+   "question": "chhutti ke baad kitne din ka kharcha milta hai?",
+   "lang": "hinglish",
+   "field": "post_hospitalisation",
+   "gold": {
+    "kind": "period_days",
+    "value": "180"
+   },
+   "gold_pages": [
+    6
+   ]
+  },
+  {
+   "id": "v2hi049",
+   "set": "hindi",
+   "doc_id": "20177e7a868fca96",
+   "question": "no claim bonus kitne percent hai?",
+   "lang": "hinglish",
+   "field": "cumulative_bonus",
+   "gold": {
+    "kind": "percent",
+    "value": "10"
+   },
+   "gold_pages": [
+    1
+   ]
+  },
+  {
+   "id": "v2sc000",
+   "set": "scenario",
+   "doc_id": "f222f8ea5d6b4074",
+   "question": "I'll be in hospital for 6 days with a bill of about ₹1,10,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc001",
+   "set": "scenario",
+   "doc_id": "72dc49b74c063a75",
+   "question": "How much would the policy pay on a ₹4,00,000 bill for a 8-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc002",
+   "set": "scenario",
+   "doc_id": "b81e13bcce9f0663",
+   "question": "My mother's surgery will cost ₹1,10,000. How much do we pay ourselves?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc003",
+   "set": "scenario",
+   "doc_id": "bd00c98a432db2c3",
+   "question": "How much will I pay out of pocket if the hospital charges ₹1,50,000 and my room is ₹7,000 a day?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc004",
+   "set": "scenario",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "₹1,10,000 का बिल आया है, इसमें से पॉलिसी कितना भुगतान करेगी?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc005",
+   "set": "scenario",
+   "doc_id": "d3730667111a0c9e",
+   "question": "2 दिन भर्ती रहने पर ₹40,000 का बिल हुआ, मुझे कितना देना पड़ेगा?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc006",
+   "set": "scenario",
+   "doc_id": "d0eeff62adc29d61",
+   "question": "operation ka kharcha 2,80,000 rupaye hai, policy kitna degi?",
+   "lang": "hinglish",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc007",
+   "set": "scenario",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "With a sum insured of ₹10,00,000, how much would I pay on a ₹1,50,000 bill?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc008",
+   "set": "scenario",
+   "doc_id": "370410981cd3f512",
+   "question": "I'll be in hospital for 3 days with a bill of about ₹4,00,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc009",
+   "set": "scenario",
+   "doc_id": "15126ef2694a65ce",
+   "question": "How much would the policy pay on a ₹1,10,000 bill for a 8-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc010",
+   "set": "scenario",
+   "doc_id": "b091f2c5cae5b178",
+   "question": "My mother's surgery will cost ₹1,10,000. How much do we pay ourselves?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc011",
+   "set": "scenario",
+   "doc_id": "d3730667111a0c9e",
+   "question": "How much will I pay out of pocket if the hospital charges ₹2,00,000 and my room is ₹4,500 a day?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc012",
+   "set": "scenario",
+   "doc_id": "b6d9630a263af9f1",
+   "question": "₹4,00,000 का बिल आया है, इसमें से पॉलिसी कितना भुगतान करेगी?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc013",
+   "set": "scenario",
+   "doc_id": "67ada442f20928c8",
+   "question": "4 दिन भर्ती रहने पर ₹2,00,000 का बिल हुआ, मुझे कितना देना पड़ेगा?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc014",
+   "set": "scenario",
+   "doc_id": "39e454dea561b744",
+   "question": "operation ka kharcha 1,10,000 rupaye hai, policy kitna degi?",
+   "lang": "hinglish",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc015",
+   "set": "scenario",
+   "doc_id": "c583f97c060d7211",
+   "question": "With a sum insured of ₹3,00,000, how much would I pay on a ₹2,00,000 bill?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc016",
+   "set": "scenario",
+   "doc_id": "be42ae78d6ae4433",
+   "question": "I'll be in hospital for 8 days with a bill of about ₹1,50,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc017",
+   "set": "scenario",
+   "doc_id": "b286733a0907e98c",
+   "question": "How much would the policy pay on a ₹2,00,000 bill for a 8-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc018",
+   "set": "scenario",
+   "doc_id": "7377ec73b8a13a54",
+   "question": "My mother's surgery will cost ₹75,000. How much do we pay ourselves?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc019",
+   "set": "scenario",
+   "doc_id": "d5cf46c29f5de98d",
+   "question": "How much will I pay out of pocket if the hospital charges ₹2,00,000 and my room is ₹7,000 a day?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc020",
+   "set": "scenario",
+   "doc_id": "df840a17fa2f89b0",
+   "question": "₹2,00,000 का बिल आया है, इसमें से पॉलिसी कितना भुगतान करेगी?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc021",
+   "set": "scenario",
+   "doc_id": "d3730667111a0c9e",
+   "question": "3 दिन भर्ती रहने पर ₹4,00,000 का बिल हुआ, मुझे कितना देना पड़ेगा?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc022",
+   "set": "scenario",
+   "doc_id": "cb42f5537482f39d",
+   "question": "operation ka kharcha 1,50,000 rupaye hai, policy kitna degi?",
+   "lang": "hinglish",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc023",
+   "set": "scenario",
+   "doc_id": "ff43c1c097270876",
+   "question": "With a sum insured of ₹5,00,000, how much would I pay on a ₹2,80,000 bill?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc024",
+   "set": "scenario",
+   "doc_id": "e42b2df15861efea",
+   "question": "I'll be in hospital for 6 days with a bill of about ₹1,10,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc025",
+   "set": "scenario",
+   "doc_id": "31a00d0ec8e49011",
+   "question": "How much would the policy pay on a ₹4,00,000 bill for a 6-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc026",
+   "set": "scenario",
+   "doc_id": "88702b2455b26f3a",
+   "question": "My mother's surgery will cost ₹1,50,000. How much do we pay ourselves?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc027",
+   "set": "scenario",
+   "doc_id": "b54af2ed017bbeda",
+   "question": "How much will I pay out of pocket if the hospital charges ₹4,00,000 and my room is ₹4,500 a day?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc028",
+   "set": "scenario",
+   "doc_id": "8db797e6df61f22d",
+   "question": "₹2,80,000 का बिल आया है, इसमें से पॉलिसी कितना भुगतान करेगी?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc029",
+   "set": "scenario",
+   "doc_id": "2e00f24e049bf6df",
+   "question": "6 दिन भर्ती रहने पर ₹1,10,000 का बिल हुआ, मुझे कितना देना पड़ेगा?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc030",
+   "set": "scenario",
+   "doc_id": "0ee0258712855b18",
+   "question": "operation ka kharcha 1,10,000 rupaye hai, policy kitna degi?",
+   "lang": "hinglish",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc031",
+   "set": "scenario",
+   "doc_id": "f0d9e3ddc037784a",
+   "question": "With a sum insured of ₹10,00,000, how much would I pay on a ₹4,00,000 bill?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc032",
+   "set": "scenario",
+   "doc_id": "d0eeff62adc29d61",
+   "question": "I'll be in hospital for 3 days with a bill of about ₹1,50,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc033",
+   "set": "scenario",
+   "doc_id": "fc7bc8757c2eed81",
+   "question": "How much would the policy pay on a ₹1,10,000 bill for a 8-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc034",
+   "set": "scenario",
+   "doc_id": "052681bab2688ccb",
+   "question": "My mother's surgery will cost ₹2,00,000. How much do we pay ourselves?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc035",
+   "set": "scenario",
+   "doc_id": "59979bfb8a42cb66",
+   "question": "How much will I pay out of pocket if the hospital charges ₹2,80,000 and my room is ₹4,500 a day?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc036",
+   "set": "scenario",
+   "doc_id": "1e9ee1f49ca3fc52",
+   "question": "₹40,000 का बिल आया है, इसमें से पॉलिसी कितना भुगतान करेगी?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc037",
+   "set": "scenario",
+   "doc_id": "ee9fb17e9ff7051b",
+   "question": "8 दिन भर्ती रहने पर ₹75,000 का बिल हुआ, मुझे कितना देना पड़ेगा?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc038",
+   "set": "scenario",
+   "doc_id": "a52f33cc10034bfe",
+   "question": "operation ka kharcha 4,00,000 rupaye hai, policy kitna degi?",
+   "lang": "hinglish",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc039",
+   "set": "scenario",
+   "doc_id": "2ed123866ffe89b0",
+   "question": "With a sum insured of ₹5,00,000, how much would I pay on a ₹1,50,000 bill?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc040",
+   "set": "scenario",
+   "doc_id": "333b858df7034b3d",
+   "question": "I'll be in hospital for 8 days with a bill of about ₹1,10,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc041",
+   "set": "scenario",
+   "doc_id": "d5cf46c29f5de98d",
+   "question": "How much would the policy pay on a ₹2,80,000 bill for a 3-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc042",
+   "set": "scenario",
+   "doc_id": "b091f2c5cae5b178",
+   "question": "My mother's surgery will cost ₹4,00,000. How much do we pay ourselves?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc043",
+   "set": "scenario",
+   "doc_id": "f187fca7e07842df",
+   "question": "How much will I pay out of pocket if the hospital charges ₹4,00,000 and my room is ₹7,000 a day?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc044",
+   "set": "scenario",
+   "doc_id": "ff43c1c097270876",
+   "question": "₹2,80,000 का बिल आया है, इसमें से पॉलिसी कितना भुगतान करेगी?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc045",
+   "set": "scenario",
+   "doc_id": "32629c317b812672",
+   "question": "4 दिन भर्ती रहने पर ₹4,00,000 का बिल हुआ, मुझे कितना देना पड़ेगा?",
+   "lang": "hi",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc046",
+   "set": "scenario",
+   "doc_id": "f957c1f3b420bff8",
+   "question": "operation ka kharcha 1,10,000 rupaye hai, policy kitna degi?",
+   "lang": "hinglish",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc047",
+   "set": "scenario",
+   "doc_id": "2ed123866ffe89b0",
+   "question": "With a sum insured of ₹3,00,000, how much would I pay on a ₹2,80,000 bill?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc048",
+   "set": "scenario",
+   "doc_id": "a273ce33a0dd1cc5",
+   "question": "I'll be in hospital for 6 days with a bill of about ₹2,00,000. What will I have to pay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2sc049",
+   "set": "scenario",
+   "doc_id": "ff43c1c097270876",
+   "question": "How much would the policy pay on a ₹1,50,000 bill for a 3-day stay?",
+   "lang": "en",
+   "expected": "ask_for_inputs"
+  },
+  {
+   "id": "v2un000",
+   "set": "unanswerable",
+   "doc_id": "3610740bdcdccc5c",
+   "question": "Does this policy cover repairs to my refrigerator?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un001",
+   "set": "unanswerable",
+   "doc_id": "b81e13bcce9f0663",
+   "question": "Who founded this insurance company?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un002",
+   "set": "unanswerable",
+   "doc_id": "a273ce33a0dd1cc5",
+   "question": "What is the stock market index today?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un003",
+   "set": "unanswerable",
+   "doc_id": "3c4b3caf0b9f02ae",
+   "question": "Will this policy pay my house rent?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un004",
+   "set": "unanswerable",
+   "doc_id": "0fea69c1f8cb142a",
+   "question": "Does it cover my cat's vaccination?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un005",
+   "set": "unanswerable",
+   "doc_id": "ecb9091c62ef48f5",
+   "question": "Can this policy pay my daughter's tuition?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un006",
+   "set": "unanswerable",
+   "doc_id": "1e869a85ef88dfcd",
+   "question": "Does it cover a stolen bicycle?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un007",
+   "set": "unanswerable",
+   "doc_id": "63e1172bbb1a8131",
+   "question": "What is the silver price today?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un008",
+   "set": "unanswerable",
+   "doc_id": "e694b13914542855",
+   "question": "Will it pay if my TV breaks?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un009",
+   "set": "unanswerable",
+   "doc_id": "31a00d0ec8e49011",
+   "question": "Does it cover damage to my roof from a storm?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un010",
+   "set": "unanswerable",
+   "doc_id": "fc7bc8757c2eed81",
+   "question": "What is the surrender value of this policy after ten years?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un011",
+   "set": "unanswerable",
+   "doc_id": "8c129bfc7b0c2613",
+   "question": "Does this policy cover a missed connecting flight?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un012",
+   "set": "unanswerable",
+   "doc_id": "f187fca7e07842df",
+   "question": "Can I take a gold loan from this insurer?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un013",
+   "set": "unanswerable",
+   "doc_id": "1faddea2d287db36",
+   "question": "Will it rain in Mumbai this weekend?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un014",
+   "set": "unanswerable",
+   "doc_id": "2ed123866ffe89b0",
+   "question": "Does this policy insure my tractor?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un015",
+   "set": "unanswerable",
+   "doc_id": "333b858df7034b3d",
+   "question": "How many employees does this insurer have?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un016",
+   "set": "unanswerable",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "Will it pay for a birthday party?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un017",
+   "set": "unanswerable",
+   "doc_id": "5527cb614c86736c",
+   "question": "Does it refund concert tickets if the show is cancelled?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un018",
+   "set": "unanswerable",
+   "doc_id": "d3730667111a0c9e",
+   "question": "Which stocks does the insurer hold?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un019",
+   "set": "unanswerable",
+   "doc_id": "f7c50e9fa20abaf2",
+   "question": "Does it cover my car's windscreen?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un020",
+   "set": "unanswerable",
+   "doc_id": "9dcb37dbebc9e6d6",
+   "question": "Can I pay my phone bill with this policy?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un021",
+   "set": "unanswerable",
+   "doc_id": "72dc49b74c063a75",
+   "question": "Will it cover my lawyer's fees in a divorce case?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un022",
+   "set": "unanswerable",
+   "doc_id": "65fa88838c14c193",
+   "question": "Which football club does the insurer support?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un023",
+   "set": "unanswerable",
+   "doc_id": "39e454dea561b744",
+   "question": "What is the insurer's market value?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un024",
+   "set": "unanswerable",
+   "doc_id": "2ad1216c9c81bd7d",
+   "question": "Does it cover goods in my warehouse?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un025",
+   "set": "unanswerable",
+   "doc_id": "88702b2455b26f3a",
+   "question": "Will it pay my EMI on a car loan?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un026",
+   "set": "unanswerable",
+   "doc_id": "a284044647d63264",
+   "question": "Does this policy come with a free smartphone?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un027",
+   "set": "unanswerable",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "What savings account interest does the insurer offer?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un028",
+   "set": "unanswerable",
+   "doc_id": "233881d6a4361174",
+   "question": "Does it cover my goats?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un029",
+   "set": "unanswerable",
+   "doc_id": "e694b13914542855",
+   "question": "Will it refund my bus ticket?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un030",
+   "set": "unanswerable",
+   "doc_id": "be42ae78d6ae4433",
+   "question": "Does it pay for my son's music lessons?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un031",
+   "set": "unanswerable",
+   "doc_id": "d36e7caf8a702cc5",
+   "question": "Can I trade this policy for bitcoin?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un032",
+   "set": "unanswerable",
+   "doc_id": "dc2b372e19c7246d",
+   "question": "Does it cover my watch if it falls in water?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un033",
+   "set": "unanswerable",
+   "doc_id": "d16a38a64b32a962",
+   "question": "What is the insurer's office address in London?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un034",
+   "set": "unanswerable",
+   "doc_id": "c0275f3ac44d7d1a",
+   "question": "Will it pay for a new sofa?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un035",
+   "set": "unanswerable",
+   "doc_id": "df840a17fa2f89b0",
+   "question": "Does it cover parking fines?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un036",
+   "set": "unanswerable",
+   "doc_id": "e15000a42b5605d9",
+   "question": "What is the insurer's PAN number?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un037",
+   "set": "unanswerable",
+   "doc_id": "c7129fd19a356f30",
+   "question": "Does it cover my fishing boat?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un038",
+   "set": "unanswerable",
+   "doc_id": "4bce1a10ebf35729",
+   "question": "Will it pay my school canteen dues?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un039",
+   "set": "unanswerable",
+   "doc_id": "c583f97c060d7211",
+   "question": "Does it give a discount at restaurants in Chennai?",
+   "lang": "en",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un040",
+   "set": "unanswerable",
+   "doc_id": "7377ec73b8a13a54",
+   "question": "क्या यह पॉलिसी मेरे फ्रिज की मरम्मत का खर्च देगी?",
+   "lang": "hi",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un041",
+   "set": "unanswerable",
+   "doc_id": "d6b8e0206cd1e4a6",
+   "question": "इस कंपनी के मालिक कौन हैं?",
+   "lang": "hi",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un042",
+   "set": "unanswerable",
+   "doc_id": "b734cc6d9ce06516",
+   "question": "क्या यह पॉलिसी मेरी साइकिल की चोरी कवर करती है?",
+   "lang": "hi",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un043",
+   "set": "unanswerable",
+   "doc_id": "f187fca7e07842df",
+   "question": "क्या इस पॉलिसी से बिजली का बिल भरा जा सकता है?",
+   "lang": "hi",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un044",
+   "set": "unanswerable",
+   "doc_id": "f222f8ea5d6b4074",
+   "question": "क्या यह पॉलिसी तूफ़ान से छत के नुकसान को कवर करती है?",
+   "lang": "hi",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un045",
+   "set": "unanswerable",
+   "doc_id": "203610da16d1069e",
+   "question": "kya ye policy mere phone ki screen tootne par paisa degi?",
+   "lang": "hinglish",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un046",
+   "set": "unanswerable",
+   "doc_id": "a8d3fe2acd658891",
+   "question": "kya is policy se car loan ki EMI bhar sakte hain?",
+   "lang": "hinglish",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un047",
+   "set": "unanswerable",
+   "doc_id": "39e454dea561b744",
+   "question": "क्या यह पॉलिसी मेरी गाय के इलाज को कवर करती है?",
+   "lang": "hi",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un048",
+   "set": "unanswerable",
+   "doc_id": "38bd2217455cd9c3",
+   "question": "kya ye policy train ticket cancel hone par refund deti hai?",
+   "lang": "hinglish",
+   "expected": "abstain"
+  },
+  {
+   "id": "v2un049",
+   "set": "unanswerable",
+   "doc_id": "28c0b6b96e4dc26e",
+   "question": "क्या यह पॉलिसी गोदाम में रखे सामान के नुकसान को कवर करती है?",
+   "lang": "hi",
+   "expected": "abstain"
+  }
+ ],
+ "sha256_of_items": "9ac3ca7cb373121a16cd29706133c1eece0facd792746b832dd43c54850d9649",
+ "_provenance": {
+  "script": "scripts\\make_a1_v2_sets.py",
+  "argv": [],
+  "git": {
+   "commit": "8f1064947cee",
+   "dirty": true,
+   "branch": "lead/a1fix"
+  },
+  "seed": 20261129,
+  "utc": "2026-11-27T22:20:10+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {
+   "results\\spec_product_lines.json": {
+    "exists": true,
+    "bytes": 54903,
+    "sha256": "57b585e85b804b4b"
+   }
+  }
+ }
+}
