@@ -31,6 +31,7 @@ from decimal import Decimal
 from ..schemas.policy_spec import PolicySpec
 from . import fields, tools
 from .lock import Facts, verify
+from .numwords import normalise
 
 #: Keywords per catalogue entry. Lower case; matched as substrings of the
 #: lower-cased question, so Hindi needs no tokeniser.
@@ -155,7 +156,14 @@ _SCENARIO_NEEDS = {
 
 
 def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
-    """The template answer. Every figure in ``text`` is in ``facts``."""
+    """The template answer. Every figure in ``text`` is in ``facts``.
+
+    Number words are written as digits first (``numwords.normalise``), so
+    "sixty four" and "64" route, search and lock the same way. ``question``
+    in the answer stays as the user wrote it; the tools see the normalised
+    text."""
+    asked_as = question
+    question = normalise(question)
     lang = lang or language(question)
     calls: list[tools.ToolResult] = []
     sentences: list[str] = []
@@ -163,7 +171,7 @@ def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
     abstained = False
     route = "search"
     # Figures the user typed may be repeated back to them.
-    facts = tools.facts_in(question)
+    facts = tools.facts_in(question) | tools.facts_in(asked_as)
 
     asked = _define_term(question)
     if asked:
@@ -181,7 +189,7 @@ def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
     if route == "search" and not keys and _SCENARIO.search(question):
         route = "scenario_needs"
         sentences.append(_SCENARIO_NEEDS[lang])
-        return _finish(spec, question, lang, route, sentences, calls, clauses, facts,
+        return _finish(spec, asked_as, lang, route, sentences, calls, clauses, facts,
                        needs=["procedure_cost", "days", "room_rate", "sum_insured"])
 
     if route == "search":
@@ -216,7 +224,7 @@ def answer(spec: PolicySpec, question: str, lang: str | None = None) -> Answer:
             sentences.append(_NOT_SAID[lang])
             abstained = True
 
-    return _finish(spec, question, lang, route, sentences, calls, clauses, facts,
+    return _finish(spec, asked_as, lang, route, sentences, calls, clauses, facts,
                    abstained=abstained)
 
 
