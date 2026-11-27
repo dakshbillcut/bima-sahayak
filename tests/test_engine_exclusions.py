@@ -299,7 +299,10 @@ def test_ordinary_non_payable_lines_still_cite_the_irdai_circular():
     ], diagnosis="Hernia repair")
     [step] = adjudicate(spec, claim).steps
     assert step.rule_id == "non_payable_items"
-    assert step.clause_id == "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I"
+    # The 2020 list, marked as superseded (owner decision L8(d), 26 Nov 2026;
+    # docs/REGULATORY_FINDINGS.md): the 2024 Master Circular on Health
+    # Insurance Business carries no list of its own.
+    assert step.clause_id == "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)"
 
 
 # -------------------------------------------- product-specific exclusions

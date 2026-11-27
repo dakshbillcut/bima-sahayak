@@ -159,7 +159,10 @@ def test_non_payable_step_cites_the_regulator_not_a_policy_clause():
     ])
     step = adjudicate(spec, claim).steps[0]
 
-    assert step.clause_id == "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I"
+    # The 2020 list, marked as superseded (owner decision L8(d), 26 Nov 2026;
+    # docs/REGULATORY_FINDINGS.md): the 2024 Master Circular on Health
+    # Insurance Business carries no list of its own.
+    assert step.clause_id == "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)"
     # The itemisation matters: a lump-sum deduction is not auditable.
     assert "Gloves" in step.explanation and "1,500" in step.explanation
 
