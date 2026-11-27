@@ -18,6 +18,7 @@ Every case below is worked by hand in its docstring. All bills are synthetic.
 from __future__ import annotations
 
 import random
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -198,7 +199,7 @@ def test_a_repudiated_claim_takes_no_ambulance_step():
     from bima.schemas.policy_spec import WaitingPeriod
     spec = with_ambulance(make_spec(room_limit=None, proportionate=None, waiting_periods=[
         WaitingPeriod(kind="initial", months=1)]), None)
-    claim = make_claim([amb("3000")], policy_inception=__import__("datetime").date(2024, 5, 20))
+    claim = make_claim([amb("3000")], policy_inception=date(2024, 5, 20))
     result = adjudicate(spec, claim)
     assert result.payable_amount == 0 and result.steps == []
 
@@ -271,7 +272,11 @@ def _ambulance_cases():
                  line("Medicines", ChargeHead.PHARMACY, str(rng.randint(2, 20) * 1000))]
         lines += [amb(str(rng.randint(5, 40) * 100), f"Ambulance trip {j}")
                   for j in range(rng.randint(1, 2))]
-        claim = make_claim(lines, claim_id=f"AMB{i}", room_rate_charged=rate, room_days=days)
+        # The stay matches the room days: MR11 re-prices the room over the
+        # length of stay.
+        claim = make_claim(lines, claim_id=f"AMB{i}", room_rate_charged=rate,
+                           admission_date=date(2024, 6, 1),
+                           discharge_date=date(2024, 6, 1) + timedelta(days=days))
         cases.append((spec, claim))
     return cases
 
