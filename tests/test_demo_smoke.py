@@ -326,7 +326,9 @@ def _dump_dom(chrome: str, url: str, tmp_path: Path) -> str | None:
 
 @pytest.mark.parametrize("anchor,texts", [
     # W2 on the user's own policy, with the typed-in path kept (lead/product)
-    ("preauth", ("On my policy", "Type the policy's terms", "Build the pack on my policy")),
+    # (a fresh page has no hand-over from My policy, so it opens on the
+    # typed-in tab; both tabs are there)
+    ("preauth", ("On my policy", "Type the policy's terms", "What we know")),
     # A2's procedure picker and city tier (lead/product)
     ("mypolicy", ("Or a procedure from the published schedules", "Tier 1 city")),
     # A4's ICU example (lead/product)

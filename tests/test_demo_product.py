@@ -75,3 +75,20 @@ def test_the_icu_bill_figures():
         "icu", 3, 15000.0, 10000.0)
     icu = next(r for r in body["bill"]["lines"] if r["description"] == "ICU charges")
     assert icu["deducted"] == 15000.0
+
+
+SECTIONS = {
+    "## W2 ·": {"12000", "4,500", "1,67,000", "1,36,530", "30,470", "13,500", "1,800"},
+    "## A2b ·": {"18,285", "40,784", "36,705"},
+    "## A4b ·": {"15,000", "10,000", "94,300", "79,300"},
+}
+
+
+def test_every_figure_in_these_demo_script_sections_is_asserted_above():
+    import re
+    text = (ROOT / "DEMO_SCRIPT.md").read_text(encoding="utf-8")
+    for head, allowed in SECTIONS.items():
+        section = text[text.index(head):]
+        section = section[:section.index("\n## ", 5)] if "\n## " in section[5:] else section
+        quoted = {q.rstrip(",") for q in re.findall(r"₹(\d[\d,]*)", section)}
+        assert quoted <= allowed, f"{head}: unasserted figures {quoted - allowed}"

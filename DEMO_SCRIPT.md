@@ -221,7 +221,7 @@ estimate again:
 
 Cover left this year: ₹8,25,000 before, ₹6,88,470 after.
 
-### W2 · The pre-authorisation pack, on your policy (1 minute)
+## W2 · The pre-authorisation pack, on your policy (1 minute)
 
 Straight after the A2 estimate above (hospital estimate confirmed), open
 **Pre-authorisation pack**. It opens on **On my policy** and says it is using
@@ -236,7 +236,7 @@ click **Build the pack on my policy**:
 > else is left blank for the hospital. **Type the policy's terms** is still
 > there for a policy that is not in the library.
 
-### A2b · No hospital estimate yet: pick the procedure (30 seconds)
+## A2b · No hospital estimate yet: pick the procedure (30 seconds)
 
 Back on **My policy**, click **Load the worked example** again and do not
 read the hospital's estimate. Under **Or a procedure from the published schedules** type `hernia`
@@ -300,7 +300,7 @@ Click **Prepare my claim pack**:
 > for bank details. A checklist, and a cover letter. No language model wrote
 > any of it.
 
-### A4b · An ICU-only bill (30 seconds)
+## A4b · An ICU-only bill (30 seconds)
 
 Click **Load the ICU example**, then **Read the bill**, **I have checked these
 lines against the bill** and **Check my claim** (no insurer letter):
