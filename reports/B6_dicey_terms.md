@@ -244,4 +244,12 @@ The 11 phrase clauses (8 dev, 3 test); none is excluded from the gold for `ambig
 
 ## Amendments
 
-(none yet)
+* **27 Nov, zero-shot estimate (§2.4), before submitting.** The estimate used prompt characters / 3
+  (the ledger's own rule, `bima.llm.budget.estimate_usd`) instead of / 4, which is stricter; both are
+  recorded ($1.344 and $1.305 against $1.465 left). No effect on the run.
+* **27 Nov, scoring detail, before any classifier score was read.** An arm is scored only on a block
+  whose clauses it covers entirely: the zero-shot ran on the test set only, so it has no all-300 row.
+  A descriptive "best precision any threshold reaches with >= 10 clauses above it" is added to item 2's
+  output; it is not used for the supported / possible decision.
+* **27 Nov, retrain restarted.** The item 3 retraining died at seed 0, epoch 2, when the lead's session
+  ended (no record or weights were saved); it was restarted from the beginning, unchanged, at 22:54.
