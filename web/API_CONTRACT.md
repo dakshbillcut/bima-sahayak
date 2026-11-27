@@ -264,6 +264,8 @@ A2. Read a hospital's written estimate into line items. Send `{text}` or `{pdf_b
 
 A2. Find a parsed policy by UIN, insurer or product name. Send `{query, limit?}`. Substring match on every word, no fuzzy matching: picking the wrong product silently is worse than finding nothing. `results[].doc_id` is what the other `/api/mypolicy` routes take.
 
+Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospitalisation products (4 personal accident, 3 out-patient only, 1 drone policy) are not returned, and every row carries `product_line` (`hospitalisation` | `add_on` | `narrow_hospitalisation` | `package_optional_health` | `unclassified`), `rider` (true for the 8 add-ons) and `product_line_label`, the words to show next to the name. Source: `results/spec_product_lines.json` via `bima.library`.
+
 ---
 
 ## `POST /api/mypolicy/preauth`
@@ -294,9 +296,13 @@ A2. Parse the user's own policy wording PDF in memory, for a policy that is not 
 
 ## `POST /api/policies`
 
+V1. Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospitalisation products (4 personal accident, 3 out-patient only, 1 drone policy) are not returned, and every row carries `product_line` (`hospitalisation` | `add_on` | `narrow_hospitalisation` | `package_optional_health` | `unclassified`), `rider` (true for the 8 add-ons) and `product_line_label`, the words to show next to the name. Source: `results/spec_product_lines.json` via `bima.library`. `/api/policy` returns 400 for a hidden doc_id.
+
 ---
 
 ## `GET /api/policies/summary`
+
+V1. `summary` is computed on the 110 standalone hospitalisation products (`population`, `n_parsed` = 130 and `product_lines` say so).
 
 ---
 
@@ -309,6 +315,8 @@ A2. Parse the user's own policy wording PDF in memory, for a policy that is not 
 ---
 
 ## `POST /api/porting/policies`
+
+W4. Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not hospitalisation products (4 personal accident, 3 out-patient only, 1 drone policy) are not returned, and every row carries `product_line` (`hospitalisation` | `add_on` | `narrow_hospitalisation` | `package_optional_health` | `unclassified`), `rider` (true for the 8 add-ons) and `product_line_label`, the words to show next to the name. Source: `results/spec_product_lines.json` via `bima.library`.
 
 ---
 

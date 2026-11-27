@@ -9,25 +9,22 @@
     "question": "scenario",
     "lang": "en",
     "route": "scenario",
-    "text": "On a bill of \u20b92,32,000, the policy would pay \u20b91,98,000 and you would pay \u20b934,000.",
+    "text": "On a bill of \u20b92,32,000, the policy would pay \u20b92,20,000 and you would pay \u20b912,000.",
     "citations": [],
     "clauses": [],
     "facts": {
       "amounts": [
         "0.0",
         "12000.0",
-        "130499.5",
-        "130500",
-        "198000.0",
-        "198000.5",
+        "144999.5",
+        "145000",
         "200000",
-        "22000.0",
         "220000.0",
+        "220000.5",
         "232000.0",
         "25000",
         "250000",
-        "302000.0",
-        "34000.0",
+        "280000.0",
         "5000.0",
         "500000",
         "8000"
@@ -41,11 +38,10 @@
         "4 day"
       ],
       "dates": [
-        "2025-11-18",
-        "2026-11-18"
+        "2025-11-27",
+        "2026-11-27"
       ],
       "sections": [
-        "co_pay",
         "excl02",
         "excl03",
         "room_rent"
@@ -74,7 +70,7 @@
           },
           "admission": {
             "procedure_name": "Planned procedure",
-            "admission_date": "2026-11-18",
+            "admission_date": "2026-11-27",
             "days": 4,
             "city_tier": "tier1",
             "network": null,
@@ -216,8 +212,8 @@
               "multiple_of_entitlement": 1.6,
               "within_entitlement": false,
               "bill": 232000.0,
-              "policy_pays": 198000.0,
-              "you_pay": 34000.0,
+              "policy_pays": 220000.0,
+              "you_pay": 12000.0,
               "outcome": "partially_payable",
               "repudiated": false,
               "grounds": [],
@@ -230,24 +226,15 @@
                   "page": 11,
                   "rule": "room_rent_cap",
                   "because": "Room charged at 8,000.00/day against an entitlement of 5,000.00/day for 4 day(s)"
-                },
-                {
-                  "label": "Co-pay (10%)",
-                  "amount": 22000.0,
-                  "running_total": 198000.0,
-                  "clause_id": "co_pay",
-                  "page": 10,
-                  "rule": "co_pay",
-                  "because": "10% co-payment applied on the balance (always)"
                 }
               ],
               "warnings": [],
               "gate": {
                 "flagged": false,
                 "violations": [],
-                "p_lo": 130499.5,
-                "p_hi": 198000.5,
-                "relative_width": 0.29095258620689657
+                "p_lo": 144999.5,
+                "p_hi": 220000.5,
+                "relative_width": 0.3232801724137931
               }
             }
           ],
@@ -273,7 +260,7 @@
             "bonus": 0.0,
             "already_paid_this_year": 0.0,
             "available_before": 500000.0,
-            "available_after": 302000.0,
+            "available_after": 280000.0,
             "at_room": "Your room"
           },
           "assumptions": [
@@ -284,11 +271,11 @@
               "alternative": "a bonus of Rs 2,50,000 (half the sum insured)",
               "alternative_is_illustration": true,
               "at_room": "Your room",
-              "you_pay_assumed": 34000.0,
-              "you_pay_alternative": 34000.0,
+              "you_pay_assumed": 12000.0,
+              "you_pay_alternative": 12000.0,
               "moves_by": 0.0,
-              "policy_pays_assumed": 198000.0,
-              "policy_pays_alternative": 198000.0
+              "policy_pays_assumed": 220000.0,
+              "policy_pays_alternative": 220000.0
             },
             {
               "field": "deductible",
@@ -297,24 +284,37 @@
               "alternative": "a deductible of Rs 25,000",
               "alternative_is_illustration": true,
               "at_room": "Your room",
-              "you_pay_assumed": 34000.0,
-              "you_pay_alternative": 56500.0,
-              "moves_by": 22500.0,
-              "policy_pays_assumed": 198000.0,
-              "policy_pays_alternative": 175500.0
+              "you_pay_assumed": 12000.0,
+              "you_pay_alternative": 37000.0,
+              "moves_by": 25000.0,
+              "policy_pays_assumed": 220000.0,
+              "policy_pays_alternative": 195000.0
+            },
+            {
+              "field": "co_pay_pct",
+              "question": "Does your schedule show a co-pay percentage?",
+              "assumed": "no co-pay (the wording states none the engine can apply)",
+              "alternative": "a 10% co-pay",
+              "alternative_is_illustration": true,
+              "at_room": "Your room",
+              "you_pay_assumed": 12000.0,
+              "you_pay_alternative": 34000.0,
+              "moves_by": 22000.0,
+              "policy_pays_assumed": 220000.0,
+              "policy_pays_alternative": 198000.0
             },
             {
               "field": "continuous_since",
               "question": "When did your continuous cover start (your first policy without a break)?",
               "assumed": "every waiting period already served",
-              "alternative": "cover that started on 18 November 2025, 12 months before admission",
+              "alternative": "cover that started on 27 November 2025, 12 months before admission",
               "alternative_is_illustration": true,
               "at_room": "Your room",
-              "you_pay_assumed": 34000.0,
-              "you_pay_alternative": 34000.0,
+              "you_pay_assumed": 12000.0,
+              "you_pay_alternative": 12000.0,
               "moves_by": 0.0,
-              "policy_pays_assumed": 198000.0,
-              "policy_pays_alternative": 198000.0
+              "policy_pays_assumed": 220000.0,
+              "policy_pays_alternative": 220000.0
             },
             {
               "field": "claims_paid_this_year",
@@ -323,11 +323,11 @@
               "alternative": "Rs 2,50,000 already paid this year",
               "alternative_is_illustration": true,
               "at_room": "Your room",
-              "you_pay_assumed": 34000.0,
-              "you_pay_alternative": 34000.0,
+              "you_pay_assumed": 12000.0,
+              "you_pay_alternative": 12000.0,
               "moves_by": 0.0,
-              "policy_pays_assumed": 198000.0,
-              "policy_pays_alternative": 198000.0
+              "policy_pays_assumed": 220000.0,
+              "policy_pays_alternative": 220000.0
             },
             {
               "field": "for_declared_condition",
@@ -336,11 +336,11 @@
               "alternative": "the admission is for a pre-existing condition",
               "alternative_is_illustration": true,
               "at_room": "Your room",
-              "you_pay_assumed": 34000.0,
-              "you_pay_alternative": 34000.0,
+              "you_pay_assumed": 12000.0,
+              "you_pay_alternative": 12000.0,
               "moves_by": 0.0,
-              "policy_pays_assumed": 198000.0,
-              "policy_pays_alternative": 198000.0
+              "policy_pays_assumed": 220000.0,
+              "policy_pays_alternative": 220000.0
             }
           ],
           "still_to_ask": [
@@ -351,6 +351,10 @@
             {
               "field": "deductible",
               "question": "Does your schedule show a deductible?"
+            },
+            {
+              "field": "co_pay_pct",
+              "question": "Does your schedule show a co-pay percentage?"
             },
             {
               "field": "continuous_since",
@@ -371,18 +375,15 @@
           "amounts": [
             "0.0",
             "12000.0",
-            "130499.5",
-            "130500",
-            "198000.0",
-            "198000.5",
+            "144999.5",
+            "145000",
             "200000",
-            "22000.0",
             "220000.0",
+            "220000.5",
             "232000.0",
             "25000",
             "250000",
-            "302000.0",
-            "34000.0",
+            "280000.0",
             "5000.0",
             "500000",
             "8000"
@@ -396,11 +397,10 @@
             "4 day"
           ],
           "dates": [
-            "2025-11-18",
-            "2026-11-18"
+            "2025-11-27",
+            "2026-11-27"
           ],
           "sections": [
-            "co_pay",
             "excl02",
             "excl03",
             "room_rent"
@@ -429,7 +429,7 @@
     },
     "admission": {
       "procedure_name": "Planned procedure",
-      "admission_date": "2026-11-18",
+      "admission_date": "2026-11-27",
       "days": 4,
       "city_tier": "tier1",
       "network": null,
@@ -571,8 +571,8 @@
         "multiple_of_entitlement": 1.6,
         "within_entitlement": false,
         "bill": 232000.0,
-        "policy_pays": 198000.0,
-        "you_pay": 34000.0,
+        "policy_pays": 220000.0,
+        "you_pay": 12000.0,
         "outcome": "partially_payable",
         "repudiated": false,
         "grounds": [],
@@ -585,24 +585,15 @@
             "page": 11,
             "rule": "room_rent_cap",
             "because": "Room charged at 8,000.00/day against an entitlement of 5,000.00/day for 4 day(s)"
-          },
-          {
-            "label": "Co-pay (10%)",
-            "amount": 22000.0,
-            "running_total": 198000.0,
-            "clause_id": "co_pay",
-            "page": 10,
-            "rule": "co_pay",
-            "because": "10% co-payment applied on the balance (always)"
           }
         ],
         "warnings": [],
         "gate": {
           "flagged": false,
           "violations": [],
-          "p_lo": 130499.5,
-          "p_hi": 198000.5,
-          "relative_width": 0.29095258620689657
+          "p_lo": 144999.5,
+          "p_hi": 220000.5,
+          "relative_width": 0.3232801724137931
         }
       }
     ],
@@ -628,7 +619,7 @@
       "bonus": 0.0,
       "already_paid_this_year": 0.0,
       "available_before": 500000.0,
-      "available_after": 302000.0,
+      "available_after": 280000.0,
       "at_room": "Your room"
     },
     "assumptions": [
@@ -639,11 +630,11 @@
         "alternative": "a bonus of Rs 2,50,000 (half the sum insured)",
         "alternative_is_illustration": true,
         "at_room": "Your room",
-        "you_pay_assumed": 34000.0,
-        "you_pay_alternative": 34000.0,
+        "you_pay_assumed": 12000.0,
+        "you_pay_alternative": 12000.0,
         "moves_by": 0.0,
-        "policy_pays_assumed": 198000.0,
-        "policy_pays_alternative": 198000.0
+        "policy_pays_assumed": 220000.0,
+        "policy_pays_alternative": 220000.0
       },
       {
         "field": "deductible",
@@ -652,24 +643,37 @@
         "alternative": "a deductible of Rs 25,000",
         "alternative_is_illustration": true,
         "at_room": "Your room",
-        "you_pay_assumed": 34000.0,
-        "you_pay_alternative": 56500.0,
-        "moves_by": 22500.0,
-        "policy_pays_assumed": 198000.0,
-        "policy_pays_alternative": 175500.0
+        "you_pay_assumed": 12000.0,
+        "you_pay_alternative": 37000.0,
+        "moves_by": 25000.0,
+        "policy_pays_assumed": 220000.0,
+        "policy_pays_alternative": 195000.0
+      },
+      {
+        "field": "co_pay_pct",
+        "question": "Does your schedule show a co-pay percentage?",
+        "assumed": "no co-pay (the wording states none the engine can apply)",
+        "alternative": "a 10% co-pay",
+        "alternative_is_illustration": true,
+        "at_room": "Your room",
+        "you_pay_assumed": 12000.0,
+        "you_pay_alternative": 34000.0,
+        "moves_by": 22000.0,
+        "policy_pays_assumed": 220000.0,
+        "policy_pays_alternative": 198000.0
       },
       {
         "field": "continuous_since",
         "question": "When did your continuous cover start (your first policy without a break)?",
         "assumed": "every waiting period already served",
-        "alternative": "cover that started on 18 November 2025, 12 months before admission",
+        "alternative": "cover that started on 27 November 2025, 12 months before admission",
         "alternative_is_illustration": true,
         "at_room": "Your room",
-        "you_pay_assumed": 34000.0,
-        "you_pay_alternative": 34000.0,
+        "you_pay_assumed": 12000.0,
+        "you_pay_alternative": 12000.0,
         "moves_by": 0.0,
-        "policy_pays_assumed": 198000.0,
-        "policy_pays_alternative": 198000.0
+        "policy_pays_assumed": 220000.0,
+        "policy_pays_alternative": 220000.0
       },
       {
         "field": "claims_paid_this_year",
@@ -678,11 +682,11 @@
         "alternative": "Rs 2,50,000 already paid this year",
         "alternative_is_illustration": true,
         "at_room": "Your room",
-        "you_pay_assumed": 34000.0,
-        "you_pay_alternative": 34000.0,
+        "you_pay_assumed": 12000.0,
+        "you_pay_alternative": 12000.0,
         "moves_by": 0.0,
-        "policy_pays_assumed": 198000.0,
-        "policy_pays_alternative": 198000.0
+        "policy_pays_assumed": 220000.0,
+        "policy_pays_alternative": 220000.0
       },
       {
         "field": "for_declared_condition",
@@ -691,11 +695,11 @@
         "alternative": "the admission is for a pre-existing condition",
         "alternative_is_illustration": true,
         "at_room": "Your room",
-        "you_pay_assumed": 34000.0,
-        "you_pay_alternative": 34000.0,
+        "you_pay_assumed": 12000.0,
+        "you_pay_alternative": 12000.0,
         "moves_by": 0.0,
-        "policy_pays_assumed": 198000.0,
-        "policy_pays_alternative": 198000.0
+        "policy_pays_assumed": 220000.0,
+        "policy_pays_alternative": 220000.0
       }
     ],
     "still_to_ask": [
@@ -706,6 +710,10 @@
       {
         "field": "deductible",
         "question": "Does your schedule show a deductible?"
+      },
+      {
+        "field": "co_pay_pct",
+        "question": "Does your schedule show a co-pay percentage?"
       },
       {
         "field": "continuous_since",
