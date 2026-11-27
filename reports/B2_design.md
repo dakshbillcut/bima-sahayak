@@ -88,3 +88,52 @@ Seeds 0–2 are trained twice (once per phase) rather than keeping 45 sweep mode
 * **GPU:** about 5–6 h (A4000), written as a `RUNNING:` line in `PROGRESS.md`.
 * **API:** prompted arms, 794 × 2 arms × 3 runs per model, about $5 in all (Haiku 4.5 via Anthropic batch about $4, Gemini about $0.4, Haiku 5.5 about $1).
   * Ledger task: **`B3_ladder`**. The plan gives B2 no API cap; N5 groups "re-run the main LLM comparisons" with B3. This is my decision, recorded in PROGRESS.
+
+## Amendment 2, 27 Nov 2026: Sonnet 5.5 and Opus 5.5 prompted arms (owner decision L10). Fixed before any call to either model
+
+The owner approved these two arms (lead prompt L10) with cap **`B2_frontier_arms` = $40** (ledger commit `44e0bf6`).
+Nothing below changes the split, the encoder results or the earlier prompted rows.
+
+**Data.** The frozen v3 split; file hashes re-checked on 27 Nov and equal to `results/a3_v3_split.json`
+(test `c0012f1f…ab8a81`, dev `202e4324…fad0b6`, train `1ac80607…eba0cd2`).
+
+**Arms.** `claude-sonnet-5-5` and `claude-opus-5-5`, zero-shot and 3-shot, with exactly the protocol of the Haiku 5.5 arm:
+`scripts/run_a3_v3_prompted.py`, Phase 2's `PROMPT`, `TASK`, `SYSTEM`, the same 3 shots from v3 train (`build_shots`),
+premise cut at `PREMISE_CHARS`, `parse_label` (last label token), `max_tokens` 16,000, Message Batches, and the
+models' defaults: no temperature and no effort sent (adaptive thinking on; default effort is high for Sonnet 5.5 and
+medium for Opus 5.5). Refused, errored or unparsed answers count as wrong, as before.
+
+**Pilot (dev only, before any test call).** 30 dev examples (seeded sample, `pilot_sample`, seed 20261127), both arms,
+1 run, both models, through batches, charged to `B2_frontier_arms`; rows in `runs/a3_v3_frontier_pilot/`. It's a parse
+and cost check only. Its scores are never reported as findings, and **nothing in the prompt, shots, parser or settings
+changes after it, whatever it shows.** If more than 10% of a model's pilot answers fail to parse, stop and report; the
+parser is not changed.
+
+**Projection and number of runs.**
+* For each model, one test run's cost P = (794 test prompts' characters × pilot input tokens per character, at batch input price)
+  + (794 × pilot mean output tokens per call, per arm, at batch output price), times a 1.25 safety factor.
+* Runs R = the largest of 3, 2, 1 with R × (P_Sonnet + P_Opus) ≤ $40 − pilot spend. The design's protocol is 3 runs.
+* If even R = 1 doesn't fit both models, run Sonnet 5.5 once if it fits, record Opus 5.5 as not run, and stop.
+* Sonnet's batch (all R runs) settles before Opus's is reserved. The reservation per request is the pilot's measured
+  mean × 1.5 (the runner's rule). If the ledger refuses a reservation, stop; no money is moved between caps.
+
+**No second look.** Each model's test batch is submitted once. No arm is re-run after its numbers are seen.
+If more than 2% of a model's test requests come back errored or expired for infrastructure reasons, stop and report
+before doing anything else; below that, they count as wrong, with the count reported.
+
+**Analysis (unchanged script, `scripts/analyse_a3_v3.py`; new arms enter automatically).**
+1. Per arm: macro-F1 and per-class F1, award-clustered bootstrap (10,000, seed 20261111), runs averaged within each
+   resample, per-book scores, run sd, and pass^R for R ≥ 2.
+2. **Primary family, as fixed above:** each fine-tuned arm minus the best prompted arm by test mean (which may now be
+   a new arm), plus InLegalBERT+CNLI minus InLegalBERT; BH over these 6.
+3. **Continuity:** if the best prompted arm changes, the earlier family (fine-tuned minus 3-shot Haiku 5.5, plus the
+   ContractNLI contrast; BH over 6) is reported beside it unchanged, so N-A3-6 stays checkable.
+4. **Secondary family (new):** each of the four new arms minus 3-shot Haiku 5.5; BH over 4. It asks whether paying
+   for a larger model buys anything on this task.
+5. Effects with 95% intervals, never a p-value alone. Differences below the design's detectable size (~0.076) are
+   reported as unresolved.
+
+**What the result can and can't change.** "Fine-tuning beats prompting" is already unsupported on v3 (N-A3-6). A
+stronger prompted arm can only widen that gap or leave it as it is. The new question is whether a frontier model
+beats the best encoder and Haiku 5.5 by a margin the test set can resolve. If the best prompted arm changes, headline
+rows N-A3-5 and N-A3-6 move, and the owner is asked before the merge (lead prompt §0).
