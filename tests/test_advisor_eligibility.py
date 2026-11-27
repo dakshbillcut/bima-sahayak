@@ -97,7 +97,10 @@ def test_child_limits_in_days():
     s = _spec(entry_age_min=_age(18), entry_age_max=_age(65),
               child_entry_age_min=_age(91, "days"), child_entry_age_max=_age(25))
     e = el.filter_eligible(s, _profile(members=[{"age": 40}, {"age": 0}]), START)
-    assert [c.status for c in e.conditions] == [el.MET, el.NOT_MET, el.MET]   # 0 < 91 days
+    # A child of 0 whole years is 0 to 364 days old: against a 91-day minimum
+    # that cannot be decided, so it is "not stated", never "not met".
+    assert [c.status for c in e.conditions] == [el.MET, el.NOT_STATED, el.MET]
+    assert e.status == "unconfirmed"
     assert el.filter_eligible(s, _profile(members=[{"age": 40}, {"age": 5}]),
                               START).status == "eligible"
 
