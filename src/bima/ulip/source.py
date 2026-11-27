@@ -364,6 +364,14 @@ REFS: dict[str, dict] = {
             "insurance products and annuity products except those annuities "
             "purchased from proceeds of NPS and from employer offered "
             "superannuation fund.")},
+    "suitability_assessment": {
+        "doc": "policyholders_interests",
+        "clause": "Section 2, Chapter II, clause 5.1(ii)", "page": 140,
+        "quote": (
+            "'Suitability Assessment' means evaluation of suitability of a product for "
+            "the prospect, based on the suitability information collected from them and "
+            "considering the nature of product, mode of premium payment and tenure of "
+            "policy as well as premium payment period.")},
     "affordability": {
         "doc": "policyholders_interests",
         "clause": "Section 1, Part A, I.5(i)", "page": 100,
