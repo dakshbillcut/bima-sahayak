@@ -15,12 +15,18 @@ poorest scan quality once rows were grouped along the median text slope
 ``rows_from_boxes`` is that grouping, with no OCR dependency of its own so it
 can be tested without the engine installed.
 
-**Which OCR engine.** R7 used RapidOCR 1.4.4 on CPU. Track B's B7 benchmark is
-to say which reader is best; until it does this uses RapidOCR when it can be
-imported (``BIMA_OCR_VENDOR`` may point at a directory holding it) and
-otherwise says, in the response, that scans cannot be read on this machine and
-asks for a text PDF or typed lines. Everything measured so far is on
-synthetic images; nothing here has seen a real hospital bill.
+**Which reader for an image.** B7 found Gemini 2.5 Flash-Lite on the image
+the best reader for its cost (``bima.bills.vision``), so a bill image (or a
+scanned PDF page) goes there first when the backend is online with an
+OpenRouter key and the user has not asked to keep the bill on this computer.
+Otherwise, or if that call fails, OCR + rules reads it: RapidOCR, as in R7,
+when it can be imported (``BIMA_OCR_VENDOR`` may point at a directory holding
+it); without it the response says scans cannot be read on this machine and
+asks for a text PDF or typed lines. ``Reading.reader`` and
+``Reading.fallback_reason`` say which reader was used and why. Typed text and
+PDF text layers never go to a model, and neither do settlement letters.
+Everything measured so far is on synthetic images; nothing here has seen a
+real hospital bill.
 
 Nothing is written to disk.
 """
@@ -31,7 +37,10 @@ import math
 import os
 import sys
 from dataclasses import dataclass, field
+from decimal import Decimal
 from statistics import median
+
+from . import vision
 
 MAX_PAGES = 12
 
@@ -39,10 +48,21 @@ MAX_PAGES = 12
 @dataclass
 class Reading:
     text: str = ""
-    method: str = "none"            # text | pdf_text | ocr | none
+    method: str = "none"            # text | pdf_text | vision | ocr | none
     pages: int = 0
     skew_degrees: list[float] = field(default_factory=list)
     reason: str = ""
+    #: Who turned the document into lines: ``text_rules`` (typed text),
+    #: ``pdf_text_rules``, ``vision_flashlite`` or ``ocr_rules``; "" when unread.
+    reader: str = ""
+    model: str = ""
+    #: Why the default image reader was not used, when it was not.
+    fallback_reason: str = ""
+    cost_usd: float = 0.0
+    sent_outside: bool = False
+    #: Lines and total as the vision reader gave them; None for the rule reader.
+    lines: list[dict] | None = None
+    printed_total: Decimal | None = None
 
     @property
     def ok(self) -> bool:
@@ -51,7 +71,11 @@ class Reading:
     def as_dict(self) -> dict:
         return {"method": self.method, "pages": self.pages,
                 "skew_degrees": [round(a, 2) for a in self.skew_degrees],
-                "reason": self.reason, "characters": len(self.text)}
+                "reason": self.reason, "characters": len(self.text),
+                "reader": self.reader, "model": self.model or None,
+                "fallback_reason": self.fallback_reason or None,
+                "cost_usd": round(self.cost_usd, 6), "sent_outside": self.sent_outside,
+                "measured": vision.MEASURED if self.reader == vision.READER else None}
 
 
 def skew_angle(boxes: list) -> float:
@@ -130,10 +154,56 @@ def _ocr_image(image) -> tuple[list[str], float] | tuple[None, str]:
     return rows_from_boxes(list(result or []))
 
 
-def read_document(*, text: str | None = None, data: bytes | None = None) -> Reading:
-    """Text of a bill or a letter, by the gentlest route that works."""
+def _png(image) -> bytes:
+    buf = io.BytesIO()
+    image.convert("RGB").save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _vision(pages: list[tuple[bytes, str]]) -> tuple[Reading | None, str]:
+    """The default image reader on every page, or ``(None, why it was not used)``."""
+    lines: list[dict] = []
+    total = None
+    cost = 0.0
+    for data, mime in pages:
+        got = vision.read_image(data, mime)
+        cost += got.cost_usd
+        if not got.ok:
+            why = f"the image reader failed ({got.error})"
+            return None, why + (f"; ${cost:.5f} was spent on it" if cost else "")
+        lines += got.lines
+        total = got.total if got.total is not None else total
+    text = "\n".join(f"{ln['description']}  {ln['amount']:,.2f}" for ln in lines)
+    if total is not None:
+        text += f"\nTotal  {total:,.2f}"
+    return Reading(text=text, method="vision", pages=len(pages), reader=vision.READER,
+                   model=vision.MODEL, cost_usd=cost, sent_outside=True,
+                   lines=lines, printed_total=total), ""
+
+
+def _image_mime(image) -> tuple[str, bool]:
+    """(mime type, whether the bytes can be sent as they are)."""
+    fmt = (image.format or "").upper()
+    known = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
+    return (known[fmt], True) if fmt in known else ("image/png", False)
+
+
+def read_document(*, text: str | None = None, data: bytes | None = None,
+                  purpose: str = "bill", local_only: bool = False) -> Reading:
+    """Text of a bill or a letter, by the gentlest route that works.
+
+    ``purpose="bill"`` lets an image go to the default image reader
+    (``bima.bills.vision``); any other purpose, or ``local_only``, keeps it
+    on this machine (OCR + rules). Typed text and PDF text never leave it.
+    """
     if text and text.strip():
-        return Reading(text=text, method="text", pages=text.count("\f") + 1)
+        return Reading(text=text, method="text", pages=text.count("\f") + 1,
+                       reader="text_rules")
+    use_vision, not_vision = vision.status()
+    if purpose != "bill":
+        use_vision, not_vision = False, "only bills are read by the image model"
+    elif local_only:
+        use_vision, not_vision = False, "the user asked to keep the bill on this computer"
     if not data:
         return Reading(reason="nothing was uploaded: send text, a PDF or an image")
 
@@ -149,17 +219,24 @@ def read_document(*, text: str | None = None, data: bytes | None = None) -> Read
                 texts = [(p.extract_text() or "") for p in pages]
                 if any(t.strip() for t in texts):
                     return Reading(text="\f".join(texts), method="pdf_text",
-                                   pages=len(pages))
-                # A scan inside a PDF: render each page and OCR it.
+                                   pages=len(pages), reader="pdf_text_rules")
+                # A scan inside a PDF: render each page, then read it.
+                images = [p.to_image(resolution=200).original for p in pages]
+                if use_vision:
+                    got_v, not_vision = _vision([(_png(im), "image/png") for im in images])
+                    if got_v is not None:
+                        return got_v
                 rows_all, skews = [], []
-                for p in pages:
-                    got = _ocr_image(p.to_image(resolution=200).original)
+                for im in images:
+                    got = _ocr_image(im)
                     if got[0] is None:
-                        return Reading(pages=len(pages), reason=got[1])
+                        return Reading(pages=len(pages), reason=got[1],
+                                       fallback_reason=not_vision)
                     rows_all.append("\n".join(got[0]))
                     skews.append(math.degrees(got[1]))
                 return Reading(text="\f".join(rows_all), method="ocr",
-                               pages=len(pages), skew_degrees=skews)
+                               pages=len(pages), skew_degrees=skews, reader="ocr_rules",
+                               fallback_reason=not_vision)
         except Exception as exc:                                  # noqa: BLE001
             return Reading(reason=f"the PDF could not be read ({type(exc).__name__})")
 
@@ -170,8 +247,14 @@ def read_document(*, text: str | None = None, data: bytes | None = None) -> Read
     except Exception:                                             # noqa: BLE001
         return Reading(reason="the file is neither a PDF nor an image this "
                               "machine can open")
+    if use_vision:
+        mime, as_is = _image_mime(image)
+        got_v, not_vision = _vision([(data if as_is else _png(image), mime)])
+        if got_v is not None:
+            return got_v
     got = _ocr_image(image)
     if got[0] is None:
-        return Reading(pages=1, reason=got[1])
+        return Reading(pages=1, reason=got[1], fallback_reason=not_vision)
     return Reading(text="\n".join(got[0]), method="ocr", pages=1,
-                   skew_degrees=[math.degrees(got[1])])
+                   skew_degrees=[math.degrees(got[1])], reader="ocr_rules",
+                   fallback_reason=not_vision)

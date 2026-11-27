@@ -22,7 +22,7 @@ import binascii
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
-from ..bills.lines import parse_bill_text
+from ..bills.lines import BillLine, BillParse, parse_bill_text
 from ..bills.reader import read_document
 from ..claims import audit as claim_audit
 from ..claims import writer as claim_writer
@@ -35,7 +35,7 @@ SYNTHETIC_ONLY = (
     "layouts, stamps and handwriting it has not seen: check every line.")
 
 
-def _read(payload: dict, what: str):
+def _read(payload: dict, what: str, purpose: str):
     data = None
     raw = payload.get("file_base64") or payload.get("pdf_base64")
     if raw:
@@ -46,16 +46,30 @@ def _read(payload: dict, what: str):
         if len(data) > MAX_UPLOAD_BYTES:
             raise BadRequest("file_base64: the file is larger than 15 MB")
     text = payload.get("text") if isinstance(payload.get("text"), str) else None
-    reading = read_document(text=text, data=data)
+    reading = read_document(text=text, data=data, purpose=purpose,
+                            local_only=bool(payload.get("local_only")))
     if not reading.ok:
-        raise BadRequest(f"{what}: {reading.reason}")
+        why = (f" (the image reader was not used: {reading.fallback_reason})"
+               if reading.fallback_reason else "")
+        raise BadRequest(f"{what}: {reading.reason}{why}")
     return reading
 
 
 def bill(payload: dict) -> dict:
-    """The final bill as draft lines, with reconciliation."""
-    reading = _read(payload, "bill")
-    parsed = parse_bill_text(reading.text.replace("\f", "\n"))
+    """The final bill as draft lines, with reconciliation.
+
+    An image goes to the default image reader when it can; ``reading.reader``
+    says which reader was used and ``reading.fallback_reason`` why not the
+    default. ``local_only: true`` keeps the image on this machine.
+    """
+    reading = _read(payload, "bill", "bill")
+    if reading.lines is not None:
+        parsed = BillParse(
+            lines=[BillLine(ln["description"], ln["head"], Decimal(str(ln["amount"])),
+                            source_line=i + 1) for i, ln in enumerate(reading.lines)],
+            printed_total=reading.printed_total)
+    else:
+        parsed = parse_bill_text(reading.text.replace("\f", "\n"))
     if not parsed.lines:
         raise BadRequest("bill: no line ending in an amount was found")
     return {**parsed.as_dict(), "reading": reading.as_dict(),
@@ -65,7 +79,7 @@ def bill(payload: dict) -> dict:
 
 def settlement(payload: dict) -> dict:
     """The insurer's settlement letter or deduction sheet as draft deductions."""
-    reading = _read(payload, "settlement")
+    reading = _read(payload, "settlement", "letter")
     parsed = parse_settlement_text(reading.text.replace("\f", "\n"))
     if not parsed.deductions and parsed.paid is None and not parsed.repudiated:
         raise BadRequest("settlement: no deduction, paid amount or rejection "
