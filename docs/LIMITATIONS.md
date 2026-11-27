@@ -125,7 +125,11 @@ names the file where the evidence is.
 6. **Personal data, two rules.** (a) The research corpus names complainants
    and states medical conditions, and is to be published **unredacted** as a
    dataset on the owner's decision (N3); see `docs/PERMISSIONS.md` §0 and the
-   datasheet. (b) Inside the app, award text is **always redacted** first
+   datasheet. On 27 Nov 2026 it was uploaded to Hugging Face as a **private**
+   dataset (`dakshchpra12/bima-sahayak-ombudsman-awards`); going public waits
+   on a licence statement, and the release file also holds phone numbers
+   (2,386 records by pattern), addresses, emails and 110 Aadhaar-shaped
+   numbers, which the datasheet now lists. (b) Inside the app, award text is **always redacted** first
    (`bima.privacy.redact.redact_award`, owner's decision of 14 Oct, confirmed
    16 Nov): no screen, letter or precedent snippet shows a complainant's name.
    The redactor's held-out recall is 0.835, so about one mention in six can

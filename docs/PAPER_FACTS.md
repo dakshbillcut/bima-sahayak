@@ -297,6 +297,19 @@ six still leaks, so any release of award text needs human review on top.
 Every award text shown in the app must pass `redact_award`
 (`reports/redaction_eval.md`).
 
+**Release of the corpus (B9, 27 Nov 2026; decisions N3, L4, L5).** The parsed
+corpus (15,305 rows, unredacted by decision N3, with the datasheet as its card)
+is on the Hugging Face dataset
+<https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards>,
+uploaded **private** (revision `a30e564`); every file's SHA-256 matches
+`results/b9_package.json` (`results/b9_upload.json`). It is not public yet: no
+licence statement has been given (`docs/PERMISSIONS.md` §0, item 4), and the
+datasheet now counts, by the redactor's patterns on the release file, phone
+numbers in 2,386 records, address blocks in 5,838, emails in 392 and
+Aadhaar-shaped 4-4-4 digit groups in 110 (not hand-checked). Award text inside
+the app stays redacted. The professor's permission is recorded as the owner's
+confirmation of 26 Nov 2026 (`docs/PERMISSIONS.md` §1).
+
 ## Models and compute
 
 ### 7. Every LLM used
