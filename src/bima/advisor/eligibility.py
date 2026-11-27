@@ -6,15 +6,22 @@ way, and it is never read as met or as not met. A policy is *eligible* only
 when every condition is met; with no "not met" it is *listed, unconfirmed*;
 with one "not met" it is *not eligible*, with the reason and the clause.
 
-**One adapter for the policy facts.** The eligibility facts (entry ages,
-sum-insured options, maternity cover) are being added to ``PolicySpec`` by
-another stream while this is written, and their final names are not known.
-Every read of them goes through ``read_fact``, and ``FIELD_NAMES`` lists the
-attribute names tried for each fact, in order. Wiring the final names at
-merge is a change to that table only. A fact may arrive as a ``Sourced``
-(``.value``, ``.is_missing``, ``.evidence``) or a bare value; years, or a
-``{"value", "unit"}`` / "91 days" form for child entry ages; sum-insured
-options as a list of rupees (or ``Money``) or a ``{"min", "max"}`` range.
+**One adapter for the policy facts.** Every read of an eligibility fact goes
+through ``read_fact``; ``FIELD_NAMES`` maps each fact to the ``PolicySpec``
+field it comes from (wired on 28 Nov to the library stream's fields:
+``entry_age_min``/``entry_age_max`` (``AgeBound``: ``.years``, ``.no_limit``),
+``child_entry_age_min``/``child_entry_age_max``, ``sum_insured_options``
+(``SumInsuredOptions``), ``maternity_cover`` ("base" | "optional" |
+"excluded") and ``maternity_waiting_months``). A ``Sourced`` with
+``value=None`` is "not stated". Bare values (years, "91 days", a list or a
+``{"min", "max"}`` range) are still read, for specs built by hand.
+
+On the 110 the parse states entry ages for 13, sum-insured options for 11 and
+maternity for 90 (lead, 28 Nov), so "not stated" is the usual outcome.
+
+Children: the child limits when stated; otherwise the general limits when the
+general minimum is under 18 years (then they cover every insured person);
+otherwise "not stated".
 """
 from __future__ import annotations
 
@@ -29,14 +36,18 @@ from ..schemas.policy_spec import PolicySpec
 #: Fact -> PolicySpec attribute names tried in order. THE ONLY PLACE the final
 #: field names need wiring (lead, at merge).
 FIELD_NAMES: dict[str, tuple[str, ...]] = {
-    "entry_age_min_adult": ("entry_age_min_adult", "entry_age_min", "min_entry_age"),
-    "entry_age_max_adult": ("entry_age_max_adult", "entry_age_max", "max_entry_age"),
-    "entry_age_min_child": ("entry_age_min_child", "child_entry_age_min"),
-    "entry_age_max_child": ("entry_age_max_child", "child_entry_age_max"),
-    "sum_insured_options": ("sum_insured_options", "si_options"),
-    "maternity_covered": ("maternity_covered", "maternity_cover"),
+    "entry_age_min_adult": ("entry_age_min",),
+    "entry_age_max_adult": ("entry_age_max",),
+    "entry_age_min_child": ("child_entry_age_min",),
+    "entry_age_max_child": ("child_entry_age_max",),
+    "sum_insured_options": ("sum_insured_options",),
+    "maternity_covered": ("maternity_cover",),
+    "maternity_waiting_months": ("maternity_waiting_months",),
     "restoration_available": ("restoration_available",),
 }
+#: ``maternity_cover`` values read as "maternity is available".
+MATERNITY_AVAILABLE = ("base", "optional")
+NO_LIMIT = object()     # an AgeBound that states there is no such limit
 
 MET, NOT_MET, NOT_STATED = "met", "not_met", "not_stated"
 CONFIRM = "not stated in the policy as we parsed it: confirm on the insurer's page"
@@ -89,6 +100,8 @@ def age_years(value) -> Decimal | None:
     """An entry age in years: 18, "18 years", "91 days", {"value": 91, "unit": "days"}."""
     if value is None or isinstance(value, bool):
         return None
+    if hasattr(value, "no_limit") and hasattr(value, "years"):      # AgeBound
+        return None if value.no_limit else value.years
     if isinstance(value, dict):
         n, unit = value.get("value", value.get("amount")), str(value.get("unit") or "years")
     elif isinstance(value, int | float | Decimal):
@@ -152,27 +165,52 @@ class Eligibility:
                 "never_checked": list(self.never_checked)}
 
 
+def _bound(f: Fact):
+    """(stated, years or NO_LIMIT) of an entry-age fact."""
+    if not f.stated:
+        return False, None
+    v = f.value
+    if hasattr(v, "no_limit") and v.no_limit:
+        return True, NO_LIMIT
+    y = age_years(v)
+    return (y is not None), y
+
+
+def _age_limits(spec: PolicySpec, age: int) -> tuple[str, Fact, Fact]:
+    """(whose limits, min fact, max fact) for a member of this age."""
+    if age >= 18:
+        return ("adult", read_fact(spec, "entry_age_min_adult"),
+                read_fact(spec, "entry_age_max_adult"))
+    lo, hi = read_fact(spec, "entry_age_min_child"), read_fact(spec, "entry_age_max_child")
+    if lo.stated or hi.stated:
+        return "child", lo, hi
+    glo, ghi = read_fact(spec, "entry_age_min_adult"), read_fact(spec, "entry_age_max_adult")
+    stated, y = _bound(glo)
+    if stated and y is not NO_LIMIT and y < 18:
+        return "entry", glo, ghi          # one range for every insured person
+    return "child", lo, hi
+
+
 def _entry_age(spec: PolicySpec, profile: NeedsProfile) -> list[Condition]:
     out = []
     for i, m in enumerate(profile.members.value or []):
         who = f"member {i + 1} ({m.relation or 'age'} {m.age})"
-        kind = "child" if m.age < 18 else "adult"
-        lo = read_fact(spec, f"entry_age_min_{kind}")
-        hi = read_fact(spec, f"entry_age_max_{kind}")
-        lo_y, hi_y = age_years(lo.value), age_years(hi.value)
-        if lo_y is not None and m.age < lo_y:
-            out.append(Condition(f"entry age, {who}", NOT_MET,
-                                 f"{m.age} is below the {kind} entry age the policy states",
-                                 lo))
-        elif hi_y is not None and m.age > hi_y:
-            out.append(Condition(f"entry age, {who}", NOT_MET,
-                                 f"{m.age} is above the {kind} entry age the policy states",
-                                 hi))
-        elif lo_y is not None and hi_y is not None:
-            out.append(Condition(f"entry age, {who}", MET,
-                                 f"within the {kind} entry ages the policy states", hi))
+        kind, lo, hi = _age_limits(spec, m.age)
+        lo_ok, lo_y = _bound(lo)
+        hi_ok, hi_y = _bound(hi)
+        name = f"entry age, {who}"
+        if lo_ok and lo_y is not NO_LIMIT and m.age < lo_y:
+            out.append(Condition(name, NOT_MET,
+                                 f"{m.age} is below the {kind} entry age the policy states", lo))
+        elif hi_ok and hi_y is not NO_LIMIT and m.age > hi_y:
+            out.append(Condition(name, NOT_MET,
+                                 f"{m.age} is above the {kind} entry age the policy states", hi))
+        elif lo_ok and hi_ok:
+            out.append(Condition(name, MET, (
+                f"within the {kind} entry ages the policy states"
+                + (" (no upper limit)" if hi_y is NO_LIMIT else "")), hi))
         else:
-            out.append(Condition(f"entry age, {who}", NOT_STATED,
+            out.append(Condition(name, NOT_STATED,
                                  f"the {kind} entry age is not stated in full",
                                  lo if lo.stated else hi if hi.stated else None))
     return out
@@ -182,67 +220,99 @@ def _sum_insured(spec: PolicySpec, profile: NeedsProfile) -> Condition | None:
     si = profile.sum_insured.value if profile.sum_insured.given else None
     if si is None:
         return None
+    name = "sum insured offered"
     f = read_fact(spec, "sum_insured_options")
     if not f.stated:
-        return Condition("sum insured offered", NOT_STATED,
-                         "the sum-insured options are not stated", None)
+        return Condition(name, NOT_STATED, "the sum-insured options are not stated", None)
     v = f.value
-    if isinstance(v, dict) and ("min" in v or "max" in v):
+    if hasattr(v, "amounts") and hasattr(v, "is_range"):           # SumInsuredOptions
+        if v.is_range:
+            if not v.min_amount <= si <= v.max_amount:
+                return Condition(name, NOT_MET, "your sum insured is outside the range the "
+                                 "policy states", f)
+            if v.step and (si - v.min_amount) % v.step:
+                return Condition(name, NOT_MET, "your sum insured is inside the range but not "
+                                 "one of its steps", f)
+            return Condition(name, MET, "within the sum-insured range the policy states", f)
+        options = [Decimal(x) for x in v.amounts]
+    elif isinstance(v, dict) and ("min" in v or "max" in v):
         lo, hi = _rupees(v.get("min")), _rupees(v.get("max"))
         if (lo is not None and si < lo) or (hi is not None and si > hi):
-            return Condition("sum insured offered", NOT_MET,
+            return Condition(name, NOT_MET,
                              "your sum insured is outside the range the policy states", f)
         if lo is None or hi is None:
-            return Condition("sum insured offered", NOT_STATED,
+            return Condition(name, NOT_STATED,
                              "the policy states only one end of its sum-insured range", f)
-        return Condition("sum insured offered", MET,
-                         "within the sum-insured range the policy states", f)
-    options = [x for x in (_rupees(o) for o in (v if isinstance(v, list | tuple) else [v]))
-               if x is not None]
+        return Condition(name, MET, "within the sum-insured range the policy states", f)
+    else:
+        options = [x for x in (_rupees(o) for o in (v if isinstance(v, list | tuple) else [v]))
+                   if x is not None]
     if not options:
-        return Condition("sum insured offered", NOT_STATED,
-                         "the sum-insured options could not be read", f)
+        return Condition(name, NOT_STATED, "the sum-insured options could not be read", f)
     if any(abs(o - si) < 1 for o in options):
-        return Condition("sum insured offered", MET, "your sum insured is one of its options", f)
-    return Condition("sum insured offered", NOT_MET,
+        return Condition(name, MET, "your sum insured is one of its options", f)
+    return Condition(name, NOT_MET,
                      "your sum insured is not one of the options the policy states", f)
+
+
+def _maternity_available(f: Fact) -> bool | None:
+    if not f.stated:
+        return None
+    if isinstance(f.value, bool):
+        return f.value
+    if f.value in MATERNITY_AVAILABLE:
+        return True
+    if f.value == "excluded":
+        return False
+    return None
 
 
 def _maternity(spec: PolicySpec, profile: NeedsProfile, start: date) -> Condition | None:
     if not (profile.plans_child.given and profile.plans_child.value):
         return None
     from ..personal.estimate import add_months
-    waits = [w for w in (spec.waiting_periods.value or []) if w.kind == "maternity"]
-    wait_ev = next((e for e in spec.waiting_periods.evidence
-                    if waits and e.clause_id == (waits[0].exclusion_code or "Excl18")), None)
+    name = "maternity cover"
     covered = read_fact(spec, "maternity_covered")
+    available = _maternity_available(covered)
     planned = profile.planned_delivery.value if profile.planned_delivery.given else None
-    if covered.stated and covered.value is False:
-        return Condition("maternity cover", NOT_MET, "the policy states it does not cover "
-                         "maternity", covered)
+    if available is False:
+        return Condition(name, NOT_MET, "the policy states it does not cover maternity",
+                         covered)
+    waits = [w for w in (spec.waiting_periods.value or []) if w.kind == "maternity"]
+    months, fact = None, None
     if waits:
-        end = add_months(start, waits[0].months)
-        fact = Fact("maternity_wait", waits[0].months, True,
-                    wait_ev.page if wait_ev else None, wait_ev.quote if wait_ev else None,
-                    wait_ev.clause_id if wait_ev else waits[0].exclusion_code)
+        months = waits[0].months
+        ev = next((e for e in spec.waiting_periods.evidence
+                   if e.clause_id == (waits[0].exclusion_code or "Excl18")), None)
+        fact = Fact("maternity_wait", months, True, ev.page if ev else None,
+                    ev.quote if ev else None, ev.clause_id if ev else waits[0].exclusion_code)
+    else:
+        mw = read_fact(spec, "maternity_waiting_months")
+        if mw.stated and mw.value is not None:
+            months, fact = int(mw.value), mw
+    optional = covered.stated and covered.value == "optional"
+    extra = " (as an optional cover you choose)" if optional else ""
+    if months is not None and (available or not covered.stated):
+        end = add_months(start, months)
         if planned is not None and planned < end:
-            return Condition("maternity cover", NOT_MET,
-                             f"the {waits[0].months}-month maternity waiting period ends on "
-                             f"{end.isoformat()}, after your planned date "
-                             f"{planned.isoformat()}", fact, end.isoformat())
-        return Condition("maternity cover", MET,
-                         f"covered after a {waits[0].months}-month waiting period, which ends "
-                         f"on {end.isoformat()}", fact, end.isoformat())
-    if covered.stated and covered.value is True:
-        return Condition("maternity cover", MET, "the policy states it covers maternity",
+            return Condition(name, NOT_MET,
+                             f"the {months}-month maternity waiting period ends on "
+                             f"{end.isoformat()}, after your planned date {planned.isoformat()}",
+                             fact, end.isoformat())
+        return Condition(name, MET, f"covered{extra} after a {months}-month waiting period, "
+                         f"which ends on {end.isoformat()}", fact, end.isoformat())
+    if available:
+        return Condition(name, MET if planned is None else NOT_STATED,
+                         f"the policy states it covers maternity{extra}"
+                         + ("" if planned is None else "; its waiting period is not stated"),
                          covered)
     if "Excl18" in spec.standard_exclusion_codes():
         ev = _excl_evidence(spec, "Excl18")
-        return Condition("maternity cover", NOT_MET,
+        return Condition(name, NOT_MET,
                          "the policy lists the standard maternity exclusion (Excl18) and no "
                          "maternity waiting period (unless your schedule adds a maternity "
                          "benefit)", ev)
-    return Condition("maternity cover", NOT_STATED, "maternity cover is not stated", None)
+    return Condition(name, NOT_STATED, "maternity cover is not stated", None)
 
 
 def _excl_evidence(spec: PolicySpec, code: str) -> Fact:

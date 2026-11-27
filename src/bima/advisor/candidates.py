@@ -1,6 +1,7 @@
 """The advisor's candidate policies: the 110 standalone hospitalisation products.
 
-The list is Track B's spec check (``results/spec_product_lines.json``,
+Membership is ``bima.library.is_standalone`` (the app's single answer to
+which specs are offered). The list is Track B's spec check (``results/spec_product_lines.json``,
 ``category == "hospitalisation"``; HEADLINE N-SPEC-1, agent-judged, 18 Nov
 2026). Personal accident, out-patient-only, add-ons, narrow covers and the
 home-and-health package are never offered as health policies. The readable
@@ -14,6 +15,7 @@ from dataclasses import dataclass
 from functools import cache, lru_cache
 from pathlib import Path
 
+from .. import library
 from ..schemas.policy_spec import PolicySpec
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -45,7 +47,7 @@ def candidates() -> tuple[Candidate, ...]:
     rows = json.loads(PRODUCT_LINES.read_text(encoding="utf-8"))["rows"]
     out = [Candidate(r["doc_id"], r["spec"], r["insurer"], r.get("product") or r["spec"],
                      r.get("uin") or None)
-           for r in rows if r.get("category") == CATEGORY]
+           for r in rows if library.is_standalone(r["doc_id"])]
     return tuple(sorted(out, key=lambda c: (c.product.lower(), c.doc_id)))
 
 
