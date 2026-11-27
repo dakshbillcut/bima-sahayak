@@ -266,7 +266,8 @@ bootstrap, 10,000 resamples, seed 20261014).
 | # | Number | Status | Source |
 |---|---|---|---|
 | S1 | API spend recorded through 25 Sep: **$18.00** (last OpenRouter ledger reading $17.79 + $0.21); attributable to result files $7.34; with A1 console log and B4 drafts $13.32 | current | `docs/PAPER_FACTS.md` item 9 |
-| S2 | Spend since the $25 top-up: **$0.00** | current | `results/spend.jsonl` (empty); `python -m bima.llm.budget` |
+| S2 | Spend since the $25 top-up: **$0.00** | **superseded 28 Nov by S4** (written 13 Oct, before the shared ledger's first call) | `results/spend.jsonl` (empty); `python -m bima.llm.budget` |
+| S4 | **All API spend recorded, all time: $298.39** (ledger snapshot 27 Nov 18:30 UTC) = $18.00 before the shared ledger (S1) + $250.39 billed calls in it + $30.00 estimated for Track A's 22 Oct ladder (outside it, from tokens). Supersedes the $226.66 and $243.92 of 16 Nov, which are the same ledger at 21:26 and 22:46 UTC on 15 Nov (the $17.26 between them: A5 letters $15.18, B3 $1.28, B8 $0.80) and leave out the $18.00. Provider: Anthropic direct $227.80, OpenRouter $17.80 + $18.00, Sarvam $4.79. One provider-side check: OpenRouter counter $30.06 vs $30.15 recorded (14 Oct); no Anthropic console figure | current (grows while runs continue; re-run the script) | `reports/SPEND_RECONCILIATION.md`; `python scripts/spend_reconciliation.py` |
 | S3 | GPU hours: **4.78** (3.56 excluding discarded runs), RTX A4000 | current | `docs/PAPER_FACTS.md` item 9 |
 
 ## Pending from the build plan (filled as each lands)

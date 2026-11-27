@@ -270,8 +270,13 @@ names the file where the evidence is.
     November (R2 dataset, W5, V1 precision, model ladder M1), so their exact
     code is not recoverable.
 20. **Spend outside the ledger:** Track A's 22 Oct model ladder (about $30) was
-    computed from tokens, not billed figures. No spend has been reconciled
-    with a provider console.
+    computed from tokens, not billed figures. Only one provider-side figure
+    has been read: OpenRouter's own counter, $30.06 on 14 Oct, against $30.15
+    recorded (28 Nov, `reports/SPEND_RECONCILIATION.md`). No Anthropic console
+    figure has been read, so the $227.80 of direct Anthropic spend and the $30
+    estimate are unchecked against the bill. The $18.00 spent before the
+    shared ledger (to 25 Sep) is a reading of the old ledger, and the B4
+    judge's 100 calls were never in a run's counter.
 
 ### Human checks dropped, and R6 (owner's decision, 18 Nov)
 
