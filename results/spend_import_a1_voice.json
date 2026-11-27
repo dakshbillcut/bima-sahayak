@@ -1,0 +1,60 @@
+{
+  "what": "A1 voice spend moved from the clone's ledger into the shared ledger",
+  "note": "A1 voice spend charged to the clone's own ledger on 25 Nov 2026 (Desktop/bima-sahayak had no BIMA_SPEND_LEDGER); moved by scripts/import_clone_spend.py, lead/product, 27 Nov 2026",
+  "shared_ledger": "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\results\\spend.jsonl",
+  "import": {
+    "imported": "72",
+    "already_present": "0",
+    "settled_usd": "0.01965937037037037038570789585",
+    "open_usd": "0"
+  },
+  "before": {
+    "source": {
+      "path": "C:\\Users\\dc163\\Desktop\\bima-sahayak\\results\\spend.jsonl",
+      "sha256": "79326772d0440d7d87e600baa2fd7068f8ac0636f6310447ab54ca6a49d99a85",
+      "events": 72,
+      "calls_settled": 36,
+      "settled_usd": "0.01965937037037037038570789585",
+      "tasks": [
+        "A1_advisor"
+      ],
+      "models": [
+        "bulbul:v4-flash",
+        "saaras:v4"
+      ]
+    },
+    "shared_sha256": "f125391e4c9b05f46afb6afd6ec84cb4bae9eecabac710222b2294b7957d7927",
+    "shared_a1_advisor_settled_usd": "0.24370730000000000054"
+  },
+  "after": {
+    "source_sha256": "79326772d0440d7d87e600baa2fd7068f8ac0636f6310447ab54ca6a49d99a85",
+    "shared_sha256": "a32873cfa11021f44e15b6b6a3fc27eab3db243b62570f84f4f4194409e260a5",
+    "shared_a1_advisor_settled_usd": "0.2633666703703703709257078958"
+  },
+  "_provenance": {
+    "script": "scripts\\import_clone_spend.py",
+    "argv": [
+      "--apply"
+    ],
+    "git": {
+      "commit": "db077ad5e7bb",
+      "dirty": false,
+      "branch": "lead/product"
+    },
+    "seed": null,
+    "utc": "2026-11-27T18:29:33+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
