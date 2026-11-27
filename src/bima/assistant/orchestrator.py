@@ -44,10 +44,19 @@ Record what the user tells you with update_profile (members as the full list).
 5. Facts the policy does not state are "not stated: confirm on the insurer's page". \
 Never say a policy is eligible unless the tool says "eligible".
 6. Reply in the language given (en: English, hi: Hindi in Devanagari), plainly, in at \
-most 120 words."""
+most 120 words.
+7. When the profile is complete (the members and the sum insured are given: the \
+message says "Missing from the profile: nothing", or update_profile returns an empty \
+"missing"), call get_fit_report in this turn and summarise it first: how many policies \
+are listed, the first ones in the user's chosen order with what the household would \
+pay, and what is not stated. Only after that summary may you ask one optional \
+question (such as the room rate or the price level). Do not reply to a complete \
+profile without calling get_fit_report."""
 
 _MEMBER = {"type": "object", "properties": {
     "age": {"type": "integer", "minimum": 0, "maximum": 120},
+    "age_days": {"type": "integer", "minimum": 0,
+                 "description": "a baby's age in days, only if the user says it"},
     "sex": {"type": "string", "enum": ["male", "female"]},
     "relation": {"type": "string"}}, "required": ["age"]}
 
@@ -179,11 +188,20 @@ def _details(e: dict) -> dict:
             "tradeoff": e.get("tradeoff")}
 
 
-def _user_content(message: str, lang: str, profile: NeedsProfile, spec) -> str:
+def _user_content(message: str, lang: str, profile: NeedsProfile, spec,
+                  intent: str = "profile") -> str:
+    """The turn as the model sees it. On an advisor turn it also says what the
+    profile still lacks, or that it is complete and the fit report is due
+    (28 Nov, after A1 step 5 P5); an explainer turn is about the policy only."""
     pol = (f"{spec.doc_id} ({spec.product_name})" if spec is not None else "none")
+    missing = profile.missing()
+    state = ("" if intent == "explain" else
+             f"\n[Missing from the profile: {', '.join(missing)}]" if missing else
+             "\n[Missing from the profile: nothing; the profile is complete, so call "
+             "get_fit_report and summarise it]")
     return (f"{message}\n\n[Profile as shown to the user: "
             f"{json.dumps(profile.as_dict(), ensure_ascii=False, sort_keys=True, default=str)}]"
-            f"\n[Reply language: {lang}] [Selected policy: {pol}]")
+            f"{state}\n[Reply language: {lang}] [Selected policy: {pol}]")
 
 
 def _history(history: list[dict]) -> list[dict]:
@@ -212,7 +230,8 @@ def run(*, message: str, lang: str, profile: NeedsProfile, ex: slots.Extracted, 
     state = _Turn(profile, spec, today)
     state.facts = base_facts
     messages = [*_history(history or []),
-                {"role": "user", "content": _user_content(message, lang, profile, spec)}]
+                {"role": "user", "content": _user_content(message, lang, profile, spec,
+                                                         intent)}]
     attempts = 0
     try:
         text, msg = _loop(client, messages, state)
