@@ -4,6 +4,10 @@ Written rather than hand-maintained because a hand-written contract drifts from
 the code within a week, and a contract that lies is worse than none.
 
     python scripts/make_api_contract.py
+
+Every description lives in `DESCRIPTIONS` below. Edit it there, never in the
+generated file: `tests/test_api_contract.py` fails when the committed contract
+differs from what this script writes, or when a route has no section.
 """
 from __future__ import annotations
 
@@ -18,6 +22,16 @@ from bima.api.router import API_VERSION, ROUTES  # noqa: E402
 
 OUT = ROOT / "web" / "API_CONTRACT.md"
 FIXTURES = ROOT / "web" / "fixtures"
+
+# The L6 library note, shared by every route that lists policies.
+_L6_LIBRARY = (
+    "Since 27 Nov 2026 (owner decision L6) the 8 parsed specs that are not "
+    "hospitalisation products (4 personal accident, 3 out-patient only, 1 "
+    "drone policy) are not returned, and every row carries `product_line` "
+    "(`hospitalisation` | `add_on` | `narrow_hospitalisation` | "
+    "`package_optional_health` | `unclassified`), `rider` (true for the 8 "
+    "add-ons) and `product_line_label`, the words to show next to the name. "
+    "Source: `results/spec_product_lines.json` via `bima.library`.")
 
 DESCRIPTIONS = {
     ("POST", "/api/voice"): (
@@ -60,7 +74,8 @@ DESCRIPTIONS = {
         "A2. Find a parsed policy by UIN, insurer or product name. Send "
         "`{query, limit?}`. Substring match on every word, no fuzzy matching: "
         "picking the wrong product silently is worse than finding nothing. "
-        "`results[].doc_id` is what the other `/api/mypolicy` routes take."),
+        "`results[].doc_id` is what the other `/api/mypolicy` routes take."
+        "\n\n" + _L6_LIBRARY),
     ("POST", "/api/mypolicy/schedule"): (
         "A2. Read a policy schedule, renewal notice or e-card. Send `{text}` "
         "(pages separated by a form feed) or `{pdf_base64}`.\n\n"
@@ -127,17 +142,28 @@ DESCRIPTIONS = {
         "over in memory), and keeps `/api/preauth` for a typed-in policy."),
     ("POST", "/api/claim/bill"): (
         "A4. Read the final hospital bill into line items. Send `{text}`, or "
-        "`{file_base64}` holding a PDF or an image.\n\n"
-        "`reading.method` says how it was read: `text`, `pdf_text` or `ocr`. "
-        "An image needs the OCR engine; without it the response is a `400` "
-        "that says so and asks for text. `reconciliation.status` is `ok`, "
-        "`mismatch` (with the difference) or `no_total`; a mismatch is never "
-        "repaired.\n\n"
+        "`{file_base64}` holding a PDF or an image, and optionally `local_only: "
+        "true`.\n\n"
+        "`reading.method` says how it was read: `text`, `pdf_text`, `vision` or "
+        "`ocr`. `reading.reader` says who turned it into lines: `text_rules`, "
+        "`pdf_text_rules`, `vision_flashlite` or `ocr_rules`. **A photo or a "
+        "scanned PDF goes to Gemini 2.5 Flash-Lite by default** (B7's "
+        "recommended reader: payable exact 471 of 600 synthetic readings, about "
+        "US$0.00029 a bill, median 2.6 s); then `reading.sent_outside` is "
+        "`true`, `reading.model` names the model, `reading.cost_usd` is what "
+        "the call cost and `reading.measured` carries B7's figures. It falls "
+        "back to OCR + rules (`ocr_rules`) in offline mode, without an "
+        "OpenRouter key, with `BIMA_BILL_READER=ocr`, when the request says "
+        "`local_only: true`, or when the call fails or the reply is unusable; "
+        "`reading.fallback_reason` says which. Typed text, PDF text layers and "
+        "settlement letters never go to a model. Without the OCR engine as "
+        "well, the response is a `400` that says so, with the fallback reason, "
+        "and asks for text. `reconciliation.status` is `ok`, `mismatch` (with "
+        "the difference) or `no_total`; a mismatch is never repaired.\n\n"
         "The response is a **draft** (`confirmed: false`). Show the lines for "
-        "the user to check against the paper bill and edit; nothing is "
-        "computed on them until they are sent back with `confirmed: true`. "
-        "Bill reading has been measured on synthetic bills only, and `check` "
-        "says so."),
+        "the user to check against the paper bill and edit; nothing is computed "
+        "on them until they are sent back with `confirmed: true`. Bill reading "
+        "has been measured on synthetic bills only, and `check` says so."),
     ("POST", "/api/claim/settlement"): (
         "A4. Read the insurer's settlement letter or deduction sheet. Send "
         "`{text}` or `{file_base64}`. Returns `claimed`, `paid`, "
@@ -201,28 +227,32 @@ DESCRIPTIONS = {
         "V2/A5. The fact sheet, the eligibility result and one drafted letter "
         "(`kind`: `grievance` to the insurer, or `ombudsman`). Either the V2 "
         "request (`policy`, `claim`, `insurer_paid`, dates) or the A4 claim "
-        "request (see `/api/claim/appeal`). The engine computes the payable; "
-        "a caller cannot post one.\n\n"
+        "request (see `/api/claim/appeal`). The engine computes the payable; a "
+        "caller cannot post one.\n\n"
         "`fact_sheet.deductions_supported[]` are the engine's own deductions, "
         "which the letter concedes; `deductions_disputed[]` are the insurer's "
-        "deductions the policy does not support. `letter.source` is "
-        "`template` unless `use_model: true` and a model is reachable; "
-        "`violations_before` / `violations_after` are the fact lock's "
-        "findings on the model draft and on the letter returned "
-        "(`violations_after` is always empty).\n\n"
+        "deductions the policy does not support. `letter.source` is `template` "
+        "unless `use_model: true`, the server runs with `BIMA_MODE=online` and "
+        "an Anthropic key is set: then the live letter client "
+        "(`bima.appeal.live`, the pre-registered cheapest passing model, "
+        "ledgered under `A4A5_claims`) drafts it, and any failure falls back to "
+        "the template (`template_after_failure`); `letter.model` names the "
+        "model. `violations_before` / `violations_after` are the fact lock's "
+        "and the argument check's findings (kinds include `copay_unexplained`, "
+        "`engine_as_insurer`, `engine_named`) on the model's first draft and on "
+        "the letter returned (`violations_after` is always empty).\n\n"
         "`model_estimates` (A5): **model estimates, never a decision**, "
-        "computed after the letter from the fact sheet and never used by it "
-        "(no rupee figure or fact changes with them). `past_awards` "
-        "(observed shares of health awards decided for the policyholder on "
-        "the grounds read from the disputed deductions, Wilson intervals); "
-        "`win_chance` (the B2 outcome model's calibrated `p_allowed`, the "
-        "`inputs` it was given, `sensitivity[]` (the same model with one "
-        "non-merits input changed), `measured` and `caveats`; `available: false` "
-        "with a `reason` when the model is not on the machine); on the claim "
-        "path, `precedent_readings` (the A3 entailment model's reading of "
-        "each offered precedent on the dispute's grounds, precomputed in "
-        "`data/precedents/entailment.json`, with `in_training_data` per "
-        "award)."),
+        "computed after the letter from the fact sheet and never used by it (no "
+        "rupee figure or fact changes with them). `past_awards` (observed "
+        "shares of health awards decided for the policyholder on the grounds "
+        "read from the disputed deductions, Wilson intervals); `win_chance` "
+        "(the B2 outcome model's calibrated `p_allowed`, the `inputs` it was "
+        "given, `sensitivity[]` (the same model with one non-merits input "
+        "changed), `measured` and `caveats`; `available: false` with a `reason` "
+        "when the model is not on the machine); on the claim path, "
+        "`precedent_readings` (the A3 entailment model's reading of each "
+        "offered precedent on the dispute's grounds, precomputed in "
+        "`data/precedents/entailment.json`, with `in_training_data` per award)."),
     ("POST", "/api/appeal/export"): (
         "A5. The letter as a file: the `/api/appeal/letter` request (either "
         "shape) plus `format` (`docx` or `pdf`). The server drafts again from "
@@ -232,10 +262,10 @@ DESCRIPTIONS = {
         "Returns `filename`, `mime`, `content_base64`, `bytes`. The PDF embeds "
         "Noto Sans and Noto Sans Devanagari (OFL 1.1) and shapes Hindi with "
         "HarfBuzz, so the rupee sign and Devanagari print as written; "
-        "`pdf_font` says which font was used. Without `uharfbuzz` it falls "
-        "back to built-in Courier (rupee sign as `Rs`, no Devanagari), and "
-        "`unsupported_characters[]` and `note` say when to use the Word file "
-        "instead. Not stored."),
+        "`pdf_font` says which font was used (`null` for a .docx). Without "
+        "`uharfbuzz` it falls back to built-in Courier (rupee sign as `Rs`, no "
+        "Devanagari), and `unsupported_characters[]` and `note` say when to use "
+        "the Word file instead. Not stored."),
     ("POST", "/api/claim/appeal"): (
         "A5. The appeal letter straight from the claim understander: the "
         "`/api/claim/audit` request (with a confirmed `settlement`) plus "
@@ -372,6 +402,125 @@ DESCRIPTIONS = {
         "**Errors.** `400` with `kind: \"bad_request\"` and the offending field "
         "named, for anything the caller can fix. `500` only for a genuine "
         "server fault. The endpoint never raises."),
+    ("POST", "/api/advisor/fit"): (
+        'A1 step 2. The fit report for a needs profile: `{"profile": {...}, '
+        '"today"?: "YYYY-MM-DD"}`. Each profile slot is a bare value (counts as '
+        'typed by the user) or `{"value", "source": "user"|"chat"|"assumed", '
+        '"note"?}`; `assumed` with `value: null` means skipped (the stated '
+        "default is used). Slots: `members` (`[{age, sex?, relation?}]`), "
+        "`sum_insured` (both required), `sector`, `city` (recorded only), "
+        "`price_level` (multiple of CGHS), `room_rate`, `plans_child`, "
+        "`planned_delivery`, `requires_restoration`, `criterion` "
+        "(`lowest_out_of_pocket` default, `lowest_premium`, "
+        "`lowest_expected_out_of_pocket`), `start_date`, `premiums` (`{doc_id: "
+        "rupees}`, the user's quotes), `current_policy` (`{doc_id, "
+        "continuous_months?, sum_insured?, renewal_date?}`), `pre_existing`.\n\n"
+        "`ready: false` with `missing[]` when members or the sum insured are "
+        "absent. Otherwise `policies[]` are the listed candidates (no condition "
+        "\"not met\") in the criterion's order, ties by product name "
+        "(`tradeoff.tied_on_criterion`); `not_eligible[]` are apart, with the "
+        "reason. Each policy: `eligibility.status` (`eligible` only when every "
+        "condition is `met`; `unconfirmed` when one is `not_stated`), "
+        "`claims[]` (engine result per basket claim, `steps[]` with `clause_id` "
+        "and `page`), `total_you_pay`, `expected_you_pay_per_year`, `premium` "
+        '(`known: false` and `source: "premium not available"` unless quoted or '
+        "printed), `terms_to_watch[]` (A3 market flags, worst three), "
+        '`ped_waiting_period`, `scorecard` (W1, `order: "not ranked"`), '
+        "`porting` (W4, null without `current_policy`), `tradeoff` (against the "
+        "next policy; null on the last). `basket` has the claims priced from "
+        "CGHS 2020 Delhi/NCR NABH rates with `citation` (file, page, serial); "
+        "`sensitivity.variants[]` gives the order at the price levels and room "
+        "rates not given. Show `notice` (or `notice_hi`) always. "
+        "`profile_table[]` is every slot with its source, for the editable "
+        "profile. Not fixtured in full: the fixture keeps 8 rows of each list."),
+    ("POST", "/api/assistant/turn"): (
+        'A1 step 3. One conversation turn: `{"message", "profile"?, "asking"?, '
+        '"lang"?: "en"|"hi"|"auto", "policy"?: {"doc_id"|"uin"}, "use_model"?: '
+        'bool, "model"?: "claude-haiku-5-5"|"claude-sonnet-5-5", "history"?: '
+        '[{"role", "text"}], "today"?}`. The server keeps no state: send back '
+        "`profile` (edited or not) and `asking` (the previous response's "
+        "`next_question`).\n\n"
+        "`reply.text` is the reply, in `reply.lang`; `reply.lock.passed` is "
+        "always true for the text returned (amounts, dates, periods, "
+        "percentages, clauses and UINs from this turn's tools, the message or "
+        'the profile; no "best policy" or "I recommend"). `reply.source` is '
+        "`template` offline, or `model`; `reply.fell_back` true means a model "
+        "reply failed the lock twice (`model_violations[]`) or no model was "
+        "reachable (`fallback_reason`). `understood[]` says what was read from "
+        "the message (marked `chat` in the profile, shown so the user can "
+        "correct it). `intent` is `profile` or `explain`; `fit` is the fit "
+        "summary (first five, counts, basket, sensitivity) once the profile is "
+        "complete, else null; `answer` is the `/api/assistant/ask` answer for "
+        "an explainer question, else null. `missing[]`, `next_question`, "
+        "`profile_table[]`, `notice` as in `/api/advisor/fit`."),
+    ("POST", "/api/policies"): (
+        "V1. " + _L6_LIBRARY
+        + " `/api/policy` returns 400 for a hidden doc_id."),
+    ("GET", "/api/policies/summary"): (
+        "V1. `summary` is computed on the 110 standalone hospitalisation "
+        "products (`population`, `n_parsed` = 130 and `product_lines` say so)."),
+    ("POST", "/api/porting/policies"): "W4. " + _L6_LIBRARY,
+    ("GET", "/api/languages"): (
+        "A1. The voice languages: `languages[]` (codes for `/api/voice`) and "
+        "`available` (false with no Sarvam key or offline; the screen then "
+        "keeps the text box only)."),
+    ("POST", "/api/entailment"): (
+        "R2/A3. Does an award's text support a hypothesis about the denial "
+        "ground: `{premise, hypothesis}`, both required (`400` otherwise). "
+        "Returns `{available, value, confidence, reason, model_id}`; "
+        "`available: false` with a `reason`, never a guess, when the model is "
+        "not on the machine. No fixture: model-backed "
+        "(`tests/test_api_models.py`)."),
+    ("POST", "/api/outcome"): (
+        "B2. How often the ombudsman allowed complaints like this one: "
+        "`{facts, ...}` (`facts` required). A base rate from award metadata "
+        "and the grounds in the text, not a forecast about one policy: "
+        "`p_allowed` (calibrated), `p_allowed_uncalibrated`, `grounds[]` and "
+        "`note` say so. `available: false` with a `reason` without the model. "
+        "No fixture: model-backed (`tests/test_api_models.py`)."),
+    ("POST", "/api/precedents"): (
+        "W5. Real award ids from the corpus ranked by BM25: `{query, k?}` "
+        "(`k` 1 to 25, default 5). `value[]` are award rows with `score`; "
+        "`indexed_awards` and `note` say nothing is generated. `available: "
+        "false` with a `reason` without the index. No fixture: model-backed "
+        "(`tests/test_api_models.py`)."),
+    ("POST", "/api/procedures"): (
+        "V0. Search the published CGHS and PMJAY schedules: `{query, "
+        "limit?}` (default 20). No fuzzy matching: a near miss here becomes a "
+        "wrong cost estimate."),
+    ("POST", "/api/estimate"): (
+        "V0. What a typed-in policy pays and what you pay for each room "
+        "choice: `policy` (`sum_insured` required, `room_cap_pct`, ...), "
+        "`procedure_cost` (positive), `procedure_name`, `procedure_source`, "
+        "`days` (1 to 60, default 4), `city_tier`, `admission_date`, "
+        "`is_pre_existing`. Returns `options[]`, `best_for_you`, "
+        "`upgrade_cost`, `assumptions` and `disclaimer`. For the user's own "
+        "parsed policy use `/api/mypolicy/estimate`."),
+    ("POST", "/api/preauth"): (
+        "W2. The pre-authorisation pack for a planned admission on a "
+        "typed-in policy: `policy`, `patient`, `admission`, `procedure_cost` "
+        "and the procedure fields. Returns `fields[]` with `blank_count` and "
+        "`filled_count`, `flags[]`, `checklist[]`, `expected` and `source`."),
+    ("POST", "/api/policy"): (
+        "V1. One scored policy from the demo library: `{doc_id}` (required). "
+        "`400` for a doc_id that is not in the scored set or is hidden under "
+        "L6. No fixture (exempt in `tests/test_api_contract.py`)."),
+    ("POST", "/api/scorecard"): (
+        "W1. The insurer scorecard from `results/w1_scorecard.json`: "
+        "`{sector?}` filters by sector (`400` for an unknown one; `503` when "
+        "the file has not been built). `insurers[]` in alphabetical order "
+        "(`order` says there is no ranking), with `warning`, `rules`, "
+        "`sources_available` and `corpus`."),
+    ("POST", "/api/porting"): (
+        "W4. Porting from one parsed policy to another: `current_spec`, "
+        "`target_spec`, `continuous_months`, `old_sum_insured`, "
+        "`new_sum_insured`, `renewal_date`, `today?`. Returns the porting "
+        "`window` (from either policy's own clause, with page and quote, or a "
+        "status saying neither states one), `credits_transferable`, "
+        "`waiting_periods_on_new_policy[]` (served and remaining months, with "
+        "the clause), `increase_restarts_waits`, `checklist`, `scores`, "
+        "`basket` and `not_shown` (no recommendation, ranking or prices). "
+        "No fixture (`tests/test_api_porting.py` covers it)."),
 }
 
 TYPE_NOTES = """
@@ -425,7 +574,8 @@ def kind(v) -> str:
     return "unknown"
 
 
-def main() -> None:
+def render() -> str:
+    """The contract text, exactly as written to `web/API_CONTRACT.md`."""
     lines = [
         "# API contract",
         "",
@@ -509,7 +659,13 @@ def main() -> None:
         "",
     ]
 
-    OUT.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    # Bytes, not write_text: on Windows write_text writes CRLF and the whole
+    # file becomes a diff against the LF copy in git.
+    OUT.write_bytes(render().encode("utf-8"))
     print(f"-> {OUT.relative_to(ROOT)} ({OUT.stat().st_size:,} bytes, "
           f"{len(ROUTES)} endpoints)")
 
