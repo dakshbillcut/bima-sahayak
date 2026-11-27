@@ -73,6 +73,25 @@ its own heading; the owning track decides.
    each kill one in `tests/test_metamorphic.py`. A relation never shown to fail
    could be vacuous. Add one mutant each (found by another session's read of
    the tests, 18 Nov 2026).
+10. **The A2 and A4 evals redraw their cases whenever the library changes.**
+    `scripts/eval_a2_personal.py` and `scripts/eval_a4_claims.py` pick each
+    case's policy with a seeded `random.choice` over the live library, so
+    removing three travel specs (a91c075) redrew 6 of 30 A2 users and 56 of
+    200 A4 cases, and `random.choice`'s rejection sampling also shifted the
+    personal values of A4's C022 to C037. A re-run then mixes data changes
+    with rule changes. Pin the drawn `doc_id`s (and personal values) in a
+    committed case file and re-draw only on purpose (found by lead/engine,
+    27 Nov 2026; `reports/A0b_engine_rules.md` section 1).
+11. **The gate's non-zero floor ignores the deductible.** `gate()` step 4
+    flags a payable of 0 on an admissible claim that still has a covered
+    head, but a deductible larger than the balance legitimately takes the
+    payable to 0. On the frozen benchmark cases this is a false alarm on the
+    engine's own answer in **40 of 660** (B3 dev, test, hard and B7; e.g.
+    B3-20261112-00017: Excl14 2,500, non-payables 4,350, deductible 66,660,
+    payable 0). The count is the same before and after the ambulance rule;
+    the synthetic soundness sweep never hits it, so G3 stands. `_has_live_covered_head`
+    should return False when the deductible can absorb the whole admissible
+    balance (lead/engine, 27 Nov 2026).
 
 ---
 
