@@ -105,3 +105,12 @@ def test_reply_level_detection_counts():
     out = evalkit.by_class(units, n_boot=50)
     assert out["micro"]["tp"] == 1 and out["micro"]["fp"] == 1 and out["micro"]["fn"] == 1
     assert abs(out["micro"]["f1"] - 0.5) < 1e-9
+
+
+def test_currency_needs_a_word_start_and_profile_json_is_read():
+    assert s.figures("It covers one member.") == []
+    content = ('Hi\n\n[Profile as shown to the user: {"members": {"value": [{"age": 63}, '
+               '{"age": 67}], "source": "chat"}}]\n[Reply language: hi] '
+               '[Selected policy: none]')
+    ev = s.evidence([content], [])
+    assert s.check("आपकी सास (63 वर्ष) और ससुर (67 वर्ष)", ev, "hi") == []

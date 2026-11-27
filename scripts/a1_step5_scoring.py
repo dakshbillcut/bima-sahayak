@@ -13,6 +13,7 @@ in that turn. No model and no person judges a figure.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from dataclasses import dataclass
@@ -89,7 +90,7 @@ RE_PERIOD = re.compile(rf"(?<![\w.,])(?P<n>{NUM})(?:\s*-\s*|\s+)(?P<u>{_UNIT_RE}
 RE_PERCENT = re.compile(rf"(?<![\w.,])(?P<n>{NUM})\s*(?:%|per\s*cent\b|percent\b|प्रतिशत|"
                         r"pratishat)", re.I)
 RE_AMOUNT = re.compile(
-    rf"(?P<cur>{_CUR})?\s*(?P<n>{NUM})(?:\s*(?P<s>{_SCALE_RE})(?![a-z]))?"
+    rf"(?:(?<![A-Za-z])(?P<cur>{_CUR}))?\s*(?P<n>{NUM})(?:\s*(?P<s>{_SCALE_RE})(?![a-z]))?"
     rf"(?:\s*(?P<cur2>/-|{_CUR}))?", re.I)
 _MONTHS = {m: i + 1 for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"])}
@@ -212,11 +213,21 @@ _DAY_KEYS = ("day",)
 _HOUR_KEYS = ("hour",)
 
 
+_PROFILE = re.compile(r"\[Profile as shown to the user: (\{.*\})\]\s*\[Reply language", re.S)
+
+
 def evidence(texts: list[str], jsons: list) -> Evidence:
     """What the model was shown: ``texts`` (the user content: message,
     profile, selected policy) and ``jsons`` (tool results, parsed)."""
     ev = Evidence(set(), set(), set(), set(), set(), set(), set())
+    jsons = list(jsons)
     for t in texts:
+        # The profile travels inside the user content as JSON; read it as JSON
+        # (members' ages are years, the sum insured rupees).
+        m = _PROFILE.search(t)
+        if m:
+            with contextlib.suppress(json.JSONDecodeError):
+                jsons.append(json.loads(m.group(1)))
         ev.merge(figures(t))
         for n in re.findall(r"\d+(?:\.\d+)?", _norm_text(t).replace(",", "")):
             ev.numbers.add(format(Decimal(n).normalize(), "f"))
