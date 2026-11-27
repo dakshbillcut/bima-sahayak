@@ -31,6 +31,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from bima.eval.b6_human import (  # noqa: E402
+    averages,
     choose_threshold,
     f1_of,
     grouped_folds,
@@ -48,10 +49,13 @@ PROBS = ROOT / "results" / "a3_clause_probs.json"
 PRE = ROOT / "runs" / "b6" / "full"
 ZEROSHOT = ROOT / "results" / "b6_zeroshot_sonnet55.jsonl"
 RULES = ROOT / "results" / "b6_rule_baselines.json"
+SILVER_V1 = ROOT / "data" / "benchmarks" / "b6" / "silver_dev.json"
+SILVER_V2 = ROOT / "data" / "benchmarks" / "b6" / "silver_dev_v2.json"
 OUT = ROOT / "results" / "b6_gold_scores.json"
 SHOWN = ["ambiguous", "discretionary", "undefined_term", "hidden_limitation"]
 TARGET, MIN_PRED, CUT = 0.80, 10, 0.50
 SEED, N_BOOT, K, ROBUST_SEEDS = 20261127, 10_000, 5, range(1, 21)
+MIN_POS_OWNER, N_BOOT_CLAUSE = 5, 1000   # owner's F1 rules (lead prompt §5, 27 Nov)
 OLD_MACRO = 0.368          # 387f786, hub set, one reader (superseded)
 
 
@@ -90,8 +94,13 @@ def f1_draws(tp, fp, fn):
 
 
 def score_arm(pred: dict[str, dict[str, int]], rows: list[dict], gold_key, flags_for_arm, macro_flags,
-              boot: Boot | None) -> dict:
-    """pred: text_id -> flag -> 0/1. gold_key(row) -> labels dict. Returns per flag, macro, micro."""
+              boot: Boot | None, cboot: Boot | None = None) -> dict:
+    """pred: text_id -> flag -> 0/1. gold_key(row) -> labels dict. Per flag, macro, micro.
+
+    ``boot``: the pre-registered document-cluster bootstrap (10,000; report §2). ``cboot``: the
+    owner's clause bootstrap (1,000; lead prompt §5), used for ``f1_ci_clause`` and the
+    ``owner_averages`` block (macro, weighted and micro over flags with >= 5 positives).
+    """
     out: dict = {"flags": {}}
     G = {f: np.array([gold_key(r).get(f, -1) for r in rows]) for f in flags_for_arm}
     P = {f: np.array([pred.get(r["text_id"], {}).get(f, 0) for r in rows]) for f in flags_for_arm}
@@ -100,7 +109,20 @@ def score_arm(pred: dict[str, dict[str, int]], rows: list[dict], gold_key, flags
         row = prf(pairs)
         if boot is not None:
             row["f1_ci"] = boot.pct(f1_draws(*boot.counts(G[f], P[f])))
+        if cboot is not None:
+            row["f1_ci_clause"] = cboot.pct(f1_draws(*cboot.counts(G[f], P[f])))
         out["flags"][f] = row
+    av = averages({f: (out["flags"][f]["tp"], out["flags"][f]["fp"], out["flags"][f]["fn"])
+                   for f in flags_for_arm}, MIN_POS_OWNER)
+    if cboot is not None and av["flags"]:
+        per = {f: cboot.counts(G[f], P[f]) for f in av["flags"]}
+        f1d = np.vstack([f1_draws(*per[f]) for f in av["flags"]])
+        posd = np.vstack([per[f][0] + per[f][2] for f in av["flags"]])
+        with np.errstate(invalid="ignore", divide="ignore"):
+            av["macro_f1_ci"] = cboot.pct(np.nanmean(f1d, axis=0))
+            av["weighted_f1_ci"] = cboot.pct(np.nansum(np.nan_to_num(f1d) * posd, axis=0) / posd.sum(axis=0))
+            av["micro_f1_ci"] = cboot.pct(f1_draws(*(sum(per[f][k] for f in av["flags"]) for k in range(3))))
+    out["owner_averages"] = av
     mf = [f for f in macro_flags if f in flags_for_arm]
     if len(mf) == len(macro_flags) and mf:
         f1s = [out["flags"][f]["f1"] or 0.0 for f in mf]
@@ -207,7 +229,8 @@ def main() -> None:
         p = json.loads(path.read_text(encoding="utf-8"))
         flags = p["flags"]
         models[key] = {"model": p["model"], "silver": p.get("silver", "v1"),
-                       "probs": p["clauses"], "flags": flags, "file": str(path.relative_to(ROOT))}
+                       "probs": p["clauses"], "silver_dev_probs": p["silver_dev"], "flags": flags,
+                       "file": str(path.relative_to(ROOT))}
         arms[key] = ({t: {f: int(v[j] >= CUT) for j, f in enumerate(flags)} for t, v in p["clauses"].items()},
                      FLAGS)
     if "classifier" in models and models["classifier"]["silver"] == "v1":
@@ -241,11 +264,14 @@ def main() -> None:
             positives = {f: sum(1 for r in rows if golds[variant](r).get(f) == 1) for f in FLAGS}
             mflags = macro_flag_set(positives)
             boot = Boot([r["doc"] for r in rows]) if variant == "primary" else None
-            block = {"clauses": len(rows), "positives": positives, "macro_flags": mflags, "arms": {}}
+            cboot = Boot([r["text_id"] for r in rows], n_boot=N_BOOT_CLAUSE)
+            block = {"clauses": len(rows), "positives": positives, "macro_flags": mflags,
+                     "owner_macro_flags": sorted(f for f, n in positives.items() if n >= MIN_POS_OWNER),
+                     "arms": {}}
             for arm, (pred, fl) in arms.items():
                 if any(r["text_id"] not in pred for r in rows):
                     continue                      # an arm is scored only where it covers every clause
-                block["arms"][arm] = score_arm(pred, rows, golds[variant], fl, mflags, boot)
+                block["arms"][arm] = score_arm(pred, rows, golds[variant], fl, mflags, boot, cboot)
             res["item1"][f"{variant}/{split}"] = block
 
     primary_all = rows_for("primary", "all")
@@ -255,6 +281,39 @@ def main() -> None:
                          f"{K}-fold CV grouped by document (seed {SEED}); supported if the full-data rule "
                          "gives a threshold, >= 10 OOF predictions and both 95% lower bounds >= 0.80")
     res["stratum_weights"] = weights
+
+    # Lead prompt §5 items 6 and 7: each model on its own silver-dev set (two models' agreement,
+    # not people), at 0.50 and at the A3 silver-dev thresholds (in-sample on silver-dev, chosen by
+    # docs/TERM_FLAGS.md §2 before 27 Nov), and those silver thresholds applied to the human labels.
+    res["silver_dev"] = {}
+    test_rows = rows_for("primary", "test")
+    for key, m in models.items():
+        dev = json.loads((SILVER_V2 if m["silver"] == "v2" else SILVER_V1).read_text(encoding="utf-8"))
+        drows = [{"text_id": d["text_id"], "labels": {f: v for f, v in d["labels"].items() if v != -1}}
+                 for d in dev if d["text_id"] in m["silver_dev_probs"]]
+        sp = m["silver_dev_probs"]
+        cb = Boot([r["text_id"] for r in drows], n_boot=N_BOOT_CLAUSE)
+        pos = {f: sum(1 for r in drows if r["labels"].get(f) == 1) for f in FLAGS}
+        at_half = {t: {f: int(v[j] >= CUT) for j, f in enumerate(m["flags"])} for t, v in sp.items()}
+        sil_th = {}
+        for f in SHOWN:
+            j = m["flags"].index(f)
+            sil_th[f] = choose_threshold([(sp[r["text_id"]][j], r["labels"][f]) for r in drows if f in r["labels"]],
+                                         TARGET, MIN_PRED)
+        at_th = {t: {f: int(sil_th[f] is not None and v[m["flags"].index(f)] >= sil_th[f]) for f in SHOWN}
+                 for t, v in sp.items()}
+        human_at_th = {t: {f: int(sil_th[f] is not None and v[m["flags"].index(f)] >= sil_th[f]) for f in SHOWN}
+                       for t, v in m["probs"].items()}
+        tcb = Boot([r["text_id"] for r in test_rows], n_boot=N_BOOT_CLAUSE)
+        res["silver_dev"][key] = {
+            "silver": m["silver"], "clauses": len(drows), "positives": pos,
+            "at_0.50": score_arm(at_half, drows, lambda r: r["labels"], FLAGS, macro_flag_set(pos), None, cb),
+            "a3_silver_thresholds": sil_th,
+            "at_a3_silver_thresholds": score_arm(at_th, drows, lambda r: r["labels"], SHOWN,
+                                                 [f for f in macro_flag_set(pos) if f in SHOWN], None, cb),
+            "human_test_at_a3_silver_thresholds": score_arm(
+                human_at_th, test_rows, golds["primary"], SHOWN,
+                [f for f in res["item1"]["primary/test"]["macro_flags"] if f in SHOWN], None, tcb)}
     inputs = [GOLD, SAMPLE] + [p for p in (PROBS_V1, PROBS, ZEROSHOT, RULES) if p.exists()]
     write_json(OUT, res, script=__file__, seed=SEED, inputs=inputs)
 
