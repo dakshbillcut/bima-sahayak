@@ -1,0 +1,120 @@
+# A0b: engine and regulatory items of the lead prompt (L8(b) to (e), L9, mixed ICU stays)
+
+Lead/engine branch, 27-28 November 2026. **Every bill, letter and person here is synthetic.**
+The regulatory reading behind each item is in `docs/REGULATORY_FINDINGS.md`.
+
+| Item | Outcome |
+|---|---|
+| A2 and A4 re-runs after Excl02 | Done; headline accuracy unchanged, case mix moved (below) |
+| L8(b) ambulance | Done: engine, gate, metamorphic relations, A4 audit |
+| L8(d) non-payable citation | Done: the 2024 text carries no list, so the 2020 citation stays, marked superseded |
+| L8(e) Annexure 30 in force | Done: no document held supersedes it; recorded in `claims/writer.py` and `api/preauth.py` |
+| L8(c) insurers' claim forms | Done: 3 insurers, field-by-field table |
+| L9 exempt heads | Not settled: the file supplied is the 2016 guideline; default unchanged, range kept |
+| Mixed ward + ICU | No primary-source rule found; limitation kept, behaviour unchanged |
+
+## 1. Re-runs on main after the Excl02 switch (1bce868)
+
+Commands: `python scripts/eval_a2_personal.py`, `python scripts/eval_a4_claims.py` (text reading;
+the 60 image readings were not re-run, because the A4 reader is changing on another branch).
+
+**What moved, and why.** The evals draw policies from the live library with a seeded
+`random.choice`. Silent-bug fix a91c075 took 3 travel wordings out of the library (133 → 130), all
+from the "no room rule" stratum. A shorter list changes the drawn index, and `random.choice`'s
+rejection sampling then used a different number of random bits for C022 to C037, which also
+redrew those cases' paid amount, deductible and co-pay. So the re-run measures a partly different
+set of cases. Each moved row is one of two kinds (checked by replaying the draws against the
+7847a63 library, and by the engine trail):
+
+* **A4 (200 cases, `results/a4_claims_eval_text_postexcl02.json`): 63 rows moved.** 56 drew
+  another policy or other personal values (dev C007, C010, C016, C019, C022 to C037, C043, C046,
+  C055; test C070, C073, C076, C079, C085, C088, C091, C094, C097, C100, C106, C109, C115, C118,
+  C121, C127, C130, C133, C136, C139, C142, C145, C148, C151, C154, C166, C172, C178, C184, C187,
+  C193, C196, C199). 7 kept their policy and are now repudiated by the truth and the product
+  alike as a specified-disease wait (Excl02): dev C039, C045; test C084, C096, C125, C128, C177.
+  In every moved row the product and the independent calculator still agree.
+* **A2 (30 users, `results/a2_personal_eval_postexcl02.json`): 9 users moved.** U01, U04, U07,
+  U10, U22, U25 drew other policies (U10's new one repudiates as pre-existing; U22's no longer
+  has a PED wait). U11 (cataract) and U19 (cholecystectomy) are now repudiated under Excl02;
+  U18 was already repudiated (initial wait) and gains an Excl02 ground. Still 30 / 30 exact.
+
+| Measure | 11/15 Nov | After Excl02 | After this branch's engine changes |
+|---|---|---|---|
+| A4 test: policy should pay, exact | 140 / 140 | 140 / 140 [0.973, 1.00] | 140 / 140 |
+| A4 test: wrongful deductions found | 122 / 123 | 116 / 117 = 0.992 [0.953, 0.999] | same |
+| A4 test: flagged that were wrongful | 122 / 122 | 116 / 116 [0.968, 1.00] | same |
+| A4 test: correct cuts called unsupported | 0 / 451 | 0 / 436 [0, 0.009] | same |
+| A4 test: unverifiable called unclear | 36 / 36 | 35 / 35 | same |
+| A4 test: amount owed exact | 128 / 128 | 123 / 123 | same |
+| A4 test: claims the truth repudiates | 12 | 17 | same |
+| A2: users exact | 30 / 30 | 30 / 30 [0.887, 1.00] | 30 / 30 |
+| A2: repudiated room options | 6 | 15 | 15 |
+
+**After the engine changes, nothing moved** (`results/a2_personal_eval.json`,
+`results/a4_claims_eval_text_engine.json`): neither eval's bills carry an ambulance line, and the
+citation text is not part of their rows.
+
+## 2. L8(b): road ambulance
+
+`bima.engine.ambulance`. An ambulance-head line not already non-payable is List I item 67
+(Standardization MC 2020, Section 1, Annexure I, p. 28). With no ambulance benefit in the spec,
+the whole line is deducted (step `ambulance_list_i`, citing the list item). With a stated
+`ambulance_benefit`, the part above the cap is deducted (step `ambulance_benefit_cap`, citing the
+policy's own clause and page); several lines share one cap. The allowed part goes on through every
+later step; the proportionate deduction scales only the allowed part. Caps per policy year and
+caps with no stated basis raise a warning; an unresolvable cap pays in full with an upper-bound
+warning. Step 2 of the engine's order now includes it.
+
+* **Gate** (`eval/gate.py`): the cut is fixed by the contract, so it is in both D_lo and D_hi;
+  the per-head cap and the non-zero floor use the allowed amount.
+* **Metamorphic** (`eval/metamorphic.py`): MR6 scales an absolute ambulance cap with the other
+  rupee limits; MR13 and MR5 lift it with the other per-claim caps.
+* **A4 audit** (`claims/audit.py`): ambulance steps count as non-payable in the comparison, sit on
+  the ambulance line in the line table, and an insurer's ambulance cut is "consistent" up to the
+  engine's cut and "not supported" above it.
+* **Tests:** `tests/test_engine_ambulance.py` (43: 13 hand-worked known answers, gate, monotone
+  in the cap, bounded response, all 13 relations on 24 ambulance bills) and
+  `tests/test_claim_audit_ambulance.py` (4, hand-worked).
+* `bima.reference.non_payable` keeps 67 List I items (the circular has 68): the synthetic
+  generator samples that table, so adding item 67 would change every generated bill.
+
+**What this moves elsewhere (frozen answer keys, not edited):** `python scripts/engine_rule_impact.py`
+→ `results/engine_rule_impact.json`. Recomputed with today's engine, B3 dev 8 / 60, B3 test
+36 / 300, B3 hard 12 / 100 and B7 27 / 200 answers would differ from the stored keys, every one
+through an ambulance step (the B3 generator adds "Ambulance charges" to about 20% of bills under
+a synthetic policy that states no ambulance benefit). At the commit before the rule, 0 of 660
+differ. 4 of the 40 C3 hand-calculation cases are among them (B3-20261111-00093, -00199, -00214,
+-00626). The B3 and B7 model scores were made against the old keys; whether to re-key, flag or
+leave them is the owner's call.
+
+## 3. L8(d): the non-payable citation
+
+The 2024 Master Circular on Health Insurance Business carries no non-payable list and lists the
+2020 Standardization MC as superseded (Annexure-6, item 1). The trail now cites
+`IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)`,
+with page and status in `bima.engine.claims.NON_PAYABLE_SOURCE`. Two tests pinned the old string
+and were changed in their own commit (955541f). Fixtures re-recorded where only this text changed;
+`claim_appeal.json` also carries it but was not re-recorded here (this worktree lacks the award DB,
+so it drifts for unrelated reasons).
+
+## 4. L8(e) and L8(c): the claim form
+
+Annexure 30 of the TPA MC 2020 is still required by that circular's clause 4 (p. 4) and no
+document held supersedes it (`docs/REGULATORY_FINDINGS.md` §3). The 2019 pre-auth circular cited
+by `api/preauth.py` is superseded by TPA MC clause 5.3 and lives on in Annexure 30. Three insurers'
+own forms (National Insurance, Bajaj General, Aditya Birla Health) were fetched politely (6
+requests, no blocks, `data/manifests/claim_forms_log.csv`) and compared field by field (§4): all
+keep Annexure 30's sections A to H and add fields; National drops Sl./certificate no. and age and
+reshapes section E; Aditya Birla's text has no pre/post-hospitalisation period fields.
+
+## 5. L9 and mixed stays
+
+Not settled; see `docs/REGULATORY_FINDINGS.md` §5 and §6. The engine default stays pharmacy,
+consumables, implants, ambulance; the A4 audit keeps stating the rupees the default puts on
+investigations. A mixed ward-ICU stay is still priced on one rate and one limit.
+
+## 6. Checks
+
+Full suite, ruff and `scripts/verify_silent_bugs.py`: see the branch's final report. The gate
+soundness sweep (`scripts/gate_soundness_sweep.py`) is unchanged: 0 false alarms in 560 and in
+4,000 (its generator bills no ambulance).
