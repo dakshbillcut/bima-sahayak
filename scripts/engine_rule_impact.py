@@ -9,6 +9,12 @@ against them. This script recomputes every case with today's engine and
 lists each case whose answer now differs, with the rule that moved it. It
 changes no key and scores no model.
 
+Owner decision (27 Nov 2026): the keys stay frozen; every case whose answer
+the ambulance rule (L8(b)) moves is flagged as an "ambulance-rule ambiguity".
+The flag list is ``ambulance_rule_ambiguous`` in the output, per set, and the
+B3 and B7 reports give every headline score with and without those cases
+(``scripts/analyse_b3.py``, ``scripts/rescore_b7_excluding.py``).
+
 Synthetic bills and synthetic policies throughout.
 """
 from __future__ import annotations
@@ -66,6 +72,13 @@ def main() -> None:
                              "moved": moved}
         print(f"{name}: {len(cases)} cases, {with_amb} with an ambulance line, "
               f"{len(moved)} answers moved ({explained} with an ambulance step)")
+    out["flag"] = "ambulance_rule_ambiguity"
+    out["flag_meaning"] = (
+        "the frozen key was computed before IRDAI List I item 67 (ambulance) was applied; "
+        "today's engine pays this claim differently. Keys are kept as frozen (owner, 27 Nov 2026).")
+    out["ambulance_rule_ambiguous"] = {
+        name: sorted(m["claim_id"] for m in v["moved"] if m["ambulance_steps"])
+        for name, v in out["sets"].items()}
     write_json(OUT, out, script=__file__, inputs=[ROOT / p for p in SETS.values()])
 
 
