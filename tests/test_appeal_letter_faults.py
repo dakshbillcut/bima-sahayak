@@ -228,3 +228,15 @@ def test_a_rule_of_the_ombudsman_rules_called_a_clause_is_checked_as_a_rule():
     bad = "This falls under clause 25(1) of the Insurance Ombudsman Rules, 2017."
     found = factlock.verify(bad, s, extra_rules=("13(1)(b)",))
     assert [v.kind for v in found] == ["rule"]
+
+
+def test_the_engines_total_deducted_is_not_labelled_as_the_insurers():
+    """L05, L16: "the insurer deducted a total of 14,300" was the policy's own
+    conceded deductions, not the insurer's."""
+    label = _sheet().allowed_amounts[Decimal("14917")]
+    assert "policy supports" in label and "not what the insurer deducted" in label
+
+
+def test_without_a_sheet_only_the_engine_check_runs():
+    assert [v.kind for v in argument.check("Your engine says so. An unexplained Rs 763.50.", None)] \
+        == ["engine_as_insurer"]

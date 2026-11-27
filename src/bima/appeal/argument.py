@@ -61,12 +61,12 @@ def _sentences(text: str) -> list[tuple[int, str]]:
     return [(s, t) for s, t in out if t.strip()]
 
 
-def check(text: str, sheet: FactSheet) -> list[factlock.Violation]:
+def check(text: str, sheet: FactSheet | None) -> list[factlock.Violation]:
     """Every sentence with one of the two faults (at most one finding per
-    fault per sentence)."""
+    fault per sentence). Without a sheet only the engine check runs."""
     found: list[factlock.Violation] = []
-    share = sheet.copay_share
-    remainder = sheet.unexplained_remainder
+    share = sheet.copay_share if sheet is not None else None
+    remainder = sheet.unexplained_remainder if sheet is not None else None
     for _, sentence in _sentences(text):
         flat = " ".join(sentence.split())
         if share and _UNEXPLAINED.search(flat) and not _COPAY.search(flat):

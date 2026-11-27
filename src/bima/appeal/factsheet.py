@@ -337,7 +337,7 @@ def build(trace: dict, *, insurer: str, policy_no: str, sum_insured,
         _dec(trace.get("admissible", 0), "admissible"):
             "the admissible amount",
         _dec(trace.get("total_deducted", 0), "total_deducted"):
-            "the total deducted",
+            "the total of the deductions the policy supports (not what the insurer deducted)",
     }
     for d in deductions:
         allowed.setdefault(d.amount, f"deduction: {d.label}")
