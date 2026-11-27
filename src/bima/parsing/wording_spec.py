@@ -474,6 +474,26 @@ CO_PAY_ON_SCHEDULE = re.compile(
     r"(?:in|on)\s+(?:the\s+|your\s+)?(?:policy\s+)?schedule")
 
 
+#: Where a sentence starts: after a full stop, colon, semicolon, ? or !
+#: followed by white space. Clause numbers ("4.1.16. Co-Payment") count too.
+SENTENCE_BREAK = re.compile(r"[.:;?!]\s+")
+
+
+def _sentence_lead(doc: Document, m: re.Match[str], limit: int = 400) -> str:
+    """The sentence holding ``m``, from its start up to the matched percentage.
+
+    Clipped to the page and to ``limit`` characters back, so a page with no
+    full stop (a table) cannot pull in a condition from far away.
+    """
+    lo, _ = doc.page_span(m.start())
+    start = max(m.start() - limit, lo)
+    window = doc.full[start: m.start()]
+    breaks = list(SENTENCE_BREAK.finditer(window))
+    if breaks:
+        window = window[breaks[-1].end():]
+    return window + m.group(0)
+
+
 def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
     found = doc.search(CO_PAY)
     if not found:
@@ -489,7 +509,15 @@ def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
     if not 0 < percent <= 50:
         return None, f"co-pay clause with an implausible {percent}%: {quote[:80]!r}"
     lo, _ = doc.page_span(m.start())
-    if CO_PAY_INCREMENT.search(doc.full[max(m.start() - 40, lo): m.start()] + m.group(0)):
+    # The sentence that leads to the percentage, from its own start: a
+    # condition or an "additional" can open it well before the word
+    # "co-payment" (Care Supreme p. 6: "If the Insured Person takes medical
+    # treatment, without first consulting ..., then ... a co-payment of 10%";
+    # Aspire: "additional co-payment IF ... higher room category" leading into
+    # a table of 10/15/25%).
+    lead = _sentence_lead(doc, m)
+    if CO_PAY_INCREMENT.search(doc.full[max(m.start() - 40, lo): m.start()] + m.group(0)
+                               + " " + lead):
         on_schedule = CO_PAY_ON_SCHEDULE.search(doc.full, max(lo, m.start() - 600), m.start())
         return None, (f"co-payment {percent}% is an increase or additional co-payment on top "
                       "of a rate set elsewhere, not the rate on every claim"
@@ -510,11 +538,15 @@ def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
     if age and 40 <= int(age.group(1)) <= 80:
         return Hit(CoPay(percent=percent, applies_when=f"age_above_{age.group(1)}",
                          age_threshold=int(age.group(1))), page, quote), None
-    # Only the clause itself decides: the sentence holding the percentage.
+    # Only the clause itself decides: the text around the percentage, and the
+    # sentence that leads to it from its own start.
     clause = doc.context(m, 120, 120)
     if CO_PAY_CONDITION.search(clause):
         return None, ("co-payment applies only in a stated circumstance "
                       f"(not representable): {_clean(clause, 120)!r}")
+    if CO_PAY_CONDITION.search(lead):
+        return None, ("co-payment applies only in a stated circumstance "
+                      f"(not representable): {_clean(lead, 240)!r}")
     return Hit(CoPay(percent=percent, applies_when="always"), page, quote), None
 
 

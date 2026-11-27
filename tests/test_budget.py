@@ -324,3 +324,73 @@ def test_the_ledger_path_can_come_from_dotenv(monkeypatch, tmp_path):
     assert b.default_ledger_path() == tmp_path / "shared.jsonl"
     monkeypatch.setenv("BIMA_SPEND_LEDGER", str(tmp_path / "env.jsonl"))
     assert b.default_ledger_path() == tmp_path / "env.jsonl"
+
+
+# ------------------------------------------- one shared ledger (lead/product)
+
+
+def test_shared_ledger_needs_the_setting(monkeypatch, tmp_path):
+    """A clone without BIMA_SPEND_LEDGER once wrote A1's voice spend to its
+    own results/spend.jsonl. Paid voice code asks for the shared ledger by
+    name and is refused when none is set, rather than writing beside itself."""
+    import bima.llm.budget as b
+    monkeypatch.delenv("BIMA_SPEND_LEDGER", raising=False)
+    monkeypatch.setattr(b, "_from_dotenv", lambda key: None)
+    with pytest.raises(b.SharedLedgerMissing):
+        b.shared_ledger()
+    monkeypatch.setenv("BIMA_SPEND_LEDGER", str(tmp_path / "shared.jsonl"))
+    assert b.shared_ledger().path == tmp_path / "shared.jsonl"
+
+
+def _clone_ledger(path):
+    """Two settled calls and one open reservation, as a clone would hold."""
+    led = Ledger(path)
+    a = led.reserve("A1_advisor", Decimal("0.0004"), model="saaras:v4", purpose="clip 1")
+    led.settle(a, Decimal("0.0004"))
+    b = led.reserve("A1_advisor", Decimal("0.0006"), model="saaras:v4", purpose="clip 2")
+    led.settle(b, Decimal("0.0005"))
+    led.reserve("A1_advisor", Decimal("0.0010"), model="bulbul:v4-flash", purpose="tts")
+    return led
+
+
+def test_import_moves_a_stray_ledger_once_and_keeps_every_event(tmp_path):
+    stray = _clone_ledger(tmp_path / "clone" / "spend.jsonl")
+    shared = Ledger(tmp_path / "shared" / "spend.jsonl")
+    shared.settle(shared.reserve("B2_frontier_arms", Decimal("1"), model="m",
+                                 approval="L10"), Decimal("0.5"))
+
+    report = shared.import_events(stray.path, note="clone ledger, 25 Nov")
+    assert report == {"imported": 5, "already_present": 0,
+                      "settled_usd": Decimal("0.0009"), "open_usd": Decimal("0.0010")}
+    s = shared.summary().tasks["A1_advisor"]
+    assert s.settled == Decimal("0.0009") and s.reserved == Decimal("0.0010")
+    assert shared.summary().tasks["B2_frontier_arms"].settled == Decimal("0.5")
+    events = [json.loads(x) for x in shared.path.read_text(encoding="utf-8").splitlines()]
+    moved = [e for e in events if e.get("imported_from")]
+    assert len(moved) == 5
+    assert all(e["import_note"] == "clone ledger, 25 Nov" for e in moved)
+    # the original fields are kept as they were, ids included
+    originals = [json.loads(x) for x in stray.path.read_text(encoding="utf-8").splitlines()]
+    assert [{k: v for k, v in e.items() if not k.startswith("import")} for e in moved] \
+        == originals
+
+    again = shared.import_events(stray.path, note="clone ledger, 25 Nov")
+    assert again["imported"] == 0 and again["already_present"] == 5
+    assert shared.summary().tasks["A1_advisor"].settled == Decimal("0.0009")
+
+
+def test_import_refuses_an_id_that_means_something_else(tmp_path):
+    stray = _clone_ledger(tmp_path / "clone.jsonl")
+    shared = Ledger(tmp_path / "shared.jsonl")
+    first = json.loads(stray.path.read_text(encoding="utf-8").splitlines()[1])
+    shared.path.write_text(json.dumps({**first, "cost_usd": "9"}) + "\n", encoding="utf-8")
+    with pytest.raises(LedgerCorrupt):
+        shared.import_events(stray.path, note="x")
+
+
+def test_import_refuses_a_ledger_into_itself_and_needs_a_note(tmp_path):
+    led = _clone_ledger(tmp_path / "spend.jsonl")
+    with pytest.raises(BudgetError):
+        led.import_events(led.path, note="x")
+    with pytest.raises(ValueError):
+        Ledger(tmp_path / "other.jsonl").import_events(led.path, note=" ")

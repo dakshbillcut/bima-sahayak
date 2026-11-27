@@ -126,7 +126,8 @@ def _mypolicy_requests() -> dict:
 
 @pytest.mark.parametrize("name", [
     "mypolicy_library", "mypolicy_schedule", "mypolicy_hospital_estimate",
-    "mypolicy_estimate", "mypolicy_estimate_no_schedule", "mypolicy_preauth"])
+    "mypolicy_estimate", "mypolicy_estimate_no_schedule", "mypolicy_preauth",
+    "mypolicy_estimate_procedure"])
 def test_mypolicy_matches_its_fixture(name):
     """A2. The requests are the ones the fixtures were recorded from."""
     path, request = _mypolicy_requests()[name]
@@ -146,7 +147,7 @@ def _claim_requests() -> dict:
 
 @pytest.mark.parametrize("name", [
     "claim_bill", "claim_settlement", "claim_audit_no_letter", "claim_audit",
-    "claim_pack"])
+    "claim_pack", "claim_audit_icu"])
 def test_claim_matches_its_fixture(name):
     """A4. The requests are the ones the fixtures were recorded from."""
     path, request = _claim_requests()[name]

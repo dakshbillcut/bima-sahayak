@@ -151,8 +151,12 @@ Set `BIMA_MODE=offline` to go back to templates without deleting your keys —
 which is what you should do before presenting, so a bad wifi connection cannot
 interrupt you.
 
-**Voice** needs only `SARVAM_API_KEY` and `BIMA_MODE=online`, not the Anthropic
-key. On **Ask about a policy**, **Speak** records up to 25 seconds and
+**Voice** needs `SARVAM_API_KEY`, `BIMA_MODE=online` and a spend ledger, not the
+Anthropic key. Every voice call is recorded in that ledger before it is sent
+(and refused without one), so add a line pointing at a file in the project
+folder, for example
+`BIMA_SPEND_LEDGER=C:/Users/you/bima-laptop/results/spend.jsonl` (use the
+real path; the file is created on the first call). On **Ask about a policy**, **Speak** records up to 25 seconds and
 **Listen** reads an answer aloud. The browser asks for the microphone the
 first time. Open the demo at `http://127.0.0.1:8000` (as the server prints it),
 because browsers only allow the microphone on this machine's own address or

@@ -7,11 +7,196 @@
  * place, and every machine already has a print-to-PDF.
  *
  * `@media print` in styles.css hides the controls and prints the pack alone.
+ *
+ * Two ways in. **My policy** (the default when "My policy" has been used in
+ * this session) builds the pack on the user's own parsed policy and schedule
+ * through `/api/mypolicy/preauth`, so the expected amount and the flags are
+ * the personalised estimate's at the room the user intends to take. **Typed
+ * in** is the original W2 path: the user types the policy's terms and the
+ * pack comes from `/api/preauth`.
  */
 import { useEffect, useState } from "react";
 import { buildPreauth, inr, type Preauth } from "../../lib/api";
+import { getMyPolicy } from "../../lib/handoff";
+import {
+  EXAMPLE, myPolicyPreauth, searchLibrary, type LibraryHit, type MyPolicyPreauth,
+} from "../mypolicy/api";
 
 export function PreauthScreen() {
+  const carried = getMyPolicy();
+  const [mode, setMode] = useState<"mine" | "typed">(carried ? "mine" : "typed");
+  return (
+    <div className="screen">
+      <p className="blurb no-print">
+        Fill in what you know; everything else is left blank and marked for the
+        hospital. Print this and hand it to the insurance desk before
+        admission. Nothing here is guessed — a form with an invented policy
+        number is worse than a blank one, because the desk will act on it.
+      </p>
+      <div className="no-print" role="tablist" style={{ marginBottom: 12 }}>
+        <button className={`add ${mode === "mine" ? "on" : ""}`} role="tab"
+                aria-selected={mode === "mine"} onClick={() => setMode("mine")}>
+          On my policy
+        </button>{" "}
+        <button className={`add ${mode === "typed" ? "on" : ""}`} role="tab"
+                aria-selected={mode === "typed"} onClick={() => setMode("typed")}>
+          Type the policy's terms
+        </button>
+      </div>
+      {mode === "mine" ? <MinePack /> : <TypedPack />}
+    </div>
+  );
+}
+
+/** The pack on the user's own policy: from "My policy", or chosen here. */
+function MinePack() {
+  const carried = getMyPolicy();
+  const base = carried?.request as {
+    policy?: { doc_id: string }; schedule_text?: string;
+    personal?: Record<string, unknown>; admission?: Record<string, unknown>;
+  } | undefined;
+  const [query, setQuery] = useState("");
+  const [hits, setHits] = useState<LibraryHit[]>([]);
+  const [policy, setPolicy] = useState<{ doc_id: string; label: string } | null>(
+    base?.policy ? { doc_id: base.policy.doc_id, label: carried!.label } : null);
+  const [scheduleText, setScheduleText] = useState(base?.schedule_text ?? "");
+  const [date, setDate] = useState(String(base?.admission?.date ?? ""));
+  const [procedure, setProcedure] = useState(String(base?.admission?.procedure_name ?? ""));
+  const [cost, setCost] = useState<number | "">(
+    typeof base?.admission?.procedure_cost === "number" ? base.admission.procedure_cost : "");
+  const [days, setDays] = useState(Number(base?.admission?.days ?? 3));
+  const [roomRate, setRoomRate] = useState<number | "">("");
+  const [roomType, setRoomType] = useState("Room as chosen");
+  const [name, setName] = useState("");
+  const [cardId, setCardId] = useState("");
+  const [pack, setPack] = useState<MyPolicyPreauth | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const fromMyPolicy = Boolean(base?.policy) && policy?.doc_id === base?.policy?.doc_id;
+
+  async function find() {
+    try { setHits(await searchLibrary(query)); setError(null); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+  }
+
+  function loadExample() {
+    setPolicy({ doc_id: EXAMPLE.doc_id, label: "Star Health Assure (parsed wording)" });
+    setScheduleText(EXAMPLE.schedule);
+    setDate(EXAMPLE.admission); setDays(EXAMPLE.days); setProcedure(EXAMPLE.procedure);
+    setCost(131000); setRoomRate(12000); setRoomType("Deluxe room"); setName("Rohan Mehta");
+  }
+
+  async function run() {
+    if (!policy) { setError("Choose your policy first, or build the estimate on My policy."); return; }
+    if (!date) { setError("Enter the planned admission date."); return; }
+    if (roomRate === "") { setError("Enter the room rate the hospital offered, per day."); return; }
+    const admission: Record<string, unknown> = fromMyPolicy
+      ? { ...base!.admission, date, days }
+      : { date, days, procedure_name: procedure || "Planned procedure",
+          procedure_cost: cost === "" ? null : cost };
+    setBusy(true);
+    try {
+      const p = await myPolicyPreauth({
+        policy: { doc_id: policy.doc_id },
+        schedule_text: scheduleText.trim() ? scheduleText : undefined,
+        personal: fromMyPolicy ? base!.personal ?? {} : {},
+        patient: { name, card_id: cardId },
+        admission: { ...admission, room_rate_per_day: roomRate, room_type: roomType },
+      });
+      setPack(p); setError(null);
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <>
+      {error && <div className="error" role="alert">{error}</div>}
+      <div className="cols">
+        <section className="card no-print">
+          <h2>Your policy</h2>
+          {fromMyPolicy
+            ? <p className="sub">From <b>My policy</b>: {policy!.label}, with the
+                schedule, the details you gave and the admission you described there.</p>
+            : (
+              <>
+                <p className="sub">
+                  Pick it from the library and paste your schedule, or build the
+                  estimate on <b>My policy</b> first and come back.{" "}
+                  <button className="add" onClick={loadExample}>Load the worked example</button>
+                </p>
+                <div className="tamper" style={{ gridTemplateColumns: "1fr auto" }}>
+                  <input type="text" value={query} placeholder="UIN, insurer or product name"
+                         onChange={(e) => setQuery(e.target.value)}
+                         onKeyDown={(e) => e.key === "Enter" && find()} />
+                  <button className="add" onClick={find}>Search</button>
+                </div>
+                {hits.length > 0 && (
+                  <ul className="hits">
+                    {hits.map((h) => (
+                      <li key={h.doc_id}>
+                        <button onClick={() => {
+                          setPolicy({ doc_id: h.doc_id, label: `${h.product_name} (${h.uin ?? "no UIN"})` });
+                          setHits([]);
+                        }}>
+                          <span>{h.product_name}</span><b>{h.uin ?? "no UIN read"}</b><i>{h.insurer}</i>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {policy && <p className="sub">Using <b>{policy.label}</b>.</p>}
+                <h3>Schedule, renewal notice or e-card</h3>
+                <textarea rows={5} value={scheduleText} style={{ width: "100%" }}
+                          onChange={(e) => setScheduleText(e.target.value)} />
+                <Txt label="Procedure" v={procedure} set={setProcedure} />
+                <label className="field">
+                  <span>Expected cost<i>₹, without the room</i></span>
+                  <input type="number" step={5000} value={cost}
+                         onChange={(e) => setCost(e.target.value === "" ? "" : Number(e.target.value))} />
+                </label>
+              </>
+            )}
+
+          <h3>The admission</h3>
+          <label className="field"><span>Admission date</span>
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
+          <Num label="Nights" unit="" v={days} step={1} set={setDays} />
+          <label className="field">
+            <span>Room rate offered<i>₹ per day</i></span>
+            <input type="number" step={500} value={roomRate}
+                   onChange={(e) => setRoomRate(e.target.value === "" ? "" : Number(e.target.value))} />
+          </label>
+          <Txt label="Room type" v={roomType} set={setRoomType} />
+
+          <h3>Patient</h3>
+          <Txt label="Name" v={name} set={setName} />
+          <Txt label="Insured card ID" v={cardId} set={setCardId} />
+
+          <button className="add" style={{ marginTop: 16 }} onClick={run} disabled={busy}>
+            {busy ? "Working…" : "Build the pack on my policy"}
+          </button>{" "}
+          {pack && <button className="add" onClick={() => window.print()}>Print this pack</button>}
+          <p className="sub">Read in memory for this request; nothing is saved on the server.</p>
+        </section>
+
+        <section className="printable">
+          {pack && (
+            <>
+              <p className="sub no-print">
+                {pack.bill_source}. Sum insured left before this admission:{" "}
+                {inr(pack.sum_insured.available_before)}.
+              </p>
+              <PackBody pack={pack} />
+            </>
+          )}
+        </section>
+      </div>
+    </>
+  );
+}
+
+/** The original W2 path: the policy's terms typed in. */
+function TypedPack() {
   const [sumInsured, setSumInsured] = useState(500000);
   const [capPct, setCapPct] = useState(1);
   const [copay, setCopay] = useState(10);
@@ -52,19 +237,8 @@ export function PreauthScreen() {
   }, [sumInsured, capPct, copay, policyNo, insurer, name, cardId, cost,
       procedure, days, roomRate, ped, accident]);
 
-  const sections = pack
-    ? [...new Set(pack.fields.map((f) => f.section))]
-    : [];
-
   return (
-    <div className="screen">
-      <p className="blurb no-print">
-        Fill in what you know; everything else is left blank and marked for the
-        hospital. Print this and hand it to the insurance desk before
-        admission. Nothing here is guessed — a form with an invented policy
-        number is worse than a blank one, because the desk will act on it.
-      </p>
-
+    <>
       {error && <div className="error" role="alert">{error}</div>}
 
       <div className="cols">
@@ -101,7 +275,17 @@ export function PreauthScreen() {
         </section>
 
         <section className="printable">
-          {pack && (
+          {pack && <PackBody pack={pack} />}
+        </section>
+      </div>
+    </>
+  );
+}
+
+/** Flags, expected amount, checklist and Part C: the same for both paths. */
+function PackBody({ pack }: { pack: Preauth }) {
+  const sections = [...new Set(pack.fields.map((f) => f.section))];
+  return (
             <>
               {pack.flags.length > 0 && (
                 <div className="card">
@@ -185,10 +369,6 @@ export function PreauthScreen() {
                 ))}
               </div>
             </>
-          )}
-        </section>
-      </div>
-    </div>
   );
 }
 

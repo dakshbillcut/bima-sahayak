@@ -172,6 +172,19 @@ def search(query: str, limit: int = 20) -> list[dict]:
              "source": p.source, "year": p.year} for p in hits[:limit]]
 
 
+def find_procedure(source: str, code: str, name: str) -> Procedure | None:
+    """The schedule row a picked procedure came from, or None.
+
+    Matched on all three of source, code and the displayed name, exactly, so
+    the rate used is the published one and never a figure the browser sent.
+    """
+    source, code, name = (str(x or "").strip() for x in (source, code, name))
+    for p in procedures():
+        if p.source == source and p.code == code and p.name == name:
+            return p
+    return None
+
+
 def build_expected_bill(cost: Decimal, room_rate: Decimal, days: int
                         ) -> list[dict]:
     """An itemised bill for a procedure of this cost, at this room rate."""

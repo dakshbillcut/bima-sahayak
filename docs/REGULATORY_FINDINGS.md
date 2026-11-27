@@ -168,3 +168,6 @@ differ.
   (`tests/test_engine_icu.py::test_a_mixed_stay_is_treated_as_all_icu__known_limitation`). A4
   enters a mixed bill at the ward rate with `room_days` set to the ward days, which charges the
   ward excess on ward days only, and does not check ICU days against an ICU limit.
+  *Since 27 Nov (lead/product):* an **ICU-only** bill is checked against the ICU limit (ICU days
+  and rate read from the ICU lines); a mixed bill is still as described here, with a note on
+  screen (`tests/test_claim_audit_icu.py`).

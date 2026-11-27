@@ -118,6 +118,10 @@ def build_bill(b: dict) -> claim_audit.Bill:
         raise BadRequest("bill.lines: expected a list of lines")
     age = b.get("member_age")
     days = b.get("room_days")
+    icu_days = b.get("icu_days")
+    if icu_days not in (None, "") and (not isinstance(icu_days, int) or isinstance(icu_days, bool)
+                                       or not 1 <= icu_days <= 365):
+        raise BadRequest("bill.icu_days: a whole number of ICU days, 1 or more")
     return claim_audit.Bill(
         lines=tuple(lines),
         admission_date=_date(b.get("admission_date"), "bill.admission_date"),
@@ -126,6 +130,9 @@ def build_bill(b: dict) -> claim_audit.Bill:
         room_rate_per_day=(_decimal(b["room_rate_per_day"], "bill.room_rate_per_day")
                            if b.get("room_rate_per_day") not in (None, "") else None),
         room_days=int(days) if isinstance(days, int) and not isinstance(days, bool) else None,
+        icu_rate_per_day=(_decimal(b["icu_rate_per_day"], "bill.icu_rate_per_day")
+                          if b.get("icu_rate_per_day") not in (None, "") else None),
+        icu_days=icu_days if icu_days not in (None, "") else None,
         member_age=int(age) if isinstance(age, int) and not isinstance(age, bool) else None,
         for_declared_condition=(b.get("for_declared_condition")
                                 if isinstance(b.get("for_declared_condition"), bool)

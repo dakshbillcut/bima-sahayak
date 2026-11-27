@@ -148,6 +148,12 @@ the 120-character window), Aspire (`ecb9091c62ef48f5`, `e970f2d6593535b5`:
 10/15/25% only for a room above the eligible category) and Senior First
 (`cb42f5537482f39d`: "default 50% which You can modify" at inception).
 
+*Checked 28 Nov (lead/product, `reports/LEAD_product.md` section 4):* Care Supreme
+and both Aspire wordings fixed (co-pay now absent with the reason); Senior First's 50%
+is the product's stated default and stays. The co-pay fill on the 110 is now 27
+(24.5%), informative 95 (HEADLINE V1-1c, V1-5c); the figures in section 3 are as of
+this report.
+
 ## 5. Limitations
 
 - The 110 is an agent's judgment (Track B, 18 Nov), not a person's.

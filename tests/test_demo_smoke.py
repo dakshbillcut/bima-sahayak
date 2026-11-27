@@ -290,14 +290,9 @@ def test_the_figures_reach_the_rendered_page(server, tmp_path):
     chrome = _chrome()
     if not chrome:
         pytest.skip("no Chrome available to render the page")
-    out = tmp_path / "dom.html"
-    proc = subprocess.run(
-        [chrome, "--headless=new", "--disable-gpu", "--dump-dom",
-         f"--user-data-dir={tmp_path / 'chrome-profile'}",
-         "--virtual-time-budget=8000", server],
-        capture_output=True, timeout=120)
-    out.write_bytes(proc.stdout)
-    dom = proc.stdout.decode("utf-8", errors="ignore")
+    dom = _dump_dom(chrome, server, tmp_path)
+    if dom is None:
+        pytest.skip("headless Chrome did not finish within 120 s")
 
     if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
         pytest.skip("page did not hydrate in headless Chrome")
@@ -318,14 +313,63 @@ def test_the_ulip_screen_renders_from_its_deep_link(server, tmp_path):
     chrome = _chrome()
     if not chrome:
         pytest.skip("no Chrome available to render the page")
-    proc = subprocess.run(
-        [chrome, "--headless=new", "--disable-gpu", "--dump-dom",
-         f"--user-data-dir={tmp_path / 'chrome-profile'}",
-         "--virtual-time-budget=8000", f"{server}/#ulip"],
-        capture_output=True, timeout=120)
-    dom = proc.stdout.decode("utf-8", errors="ignore")
+    dom = _dump_dom(chrome, f"{server}/#ulip", tmp_path)
+    if dom is None:
+        pytest.skip("headless Chrome did not finish within 120 s")
     if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
         pytest.skip("page did not hydrate in headless Chrome")
     assert "ULIP / endowment true cost" in dom
     assert "It is not financial advice." in dom
     assert "Paste the illustration" in dom
+
+
+def _dump_dom(chrome: str, url: str, tmp_path: Path) -> str | None:
+    """The rendered DOM, or None if Chrome does not exit in 120 s.
+
+    Written to a file, not a pipe: on Windows, Chrome's crashpad handler
+    inherits a captured stdout and keeps it open after Chrome exits, so
+    ``subprocess.run(capture_output=True, timeout=...)`` can wait on the pipe
+    forever (the smoke-test hang). With a file there is no pipe to wait on,
+    and the timeout kills Chrome.
+    """
+    out = tmp_path / "dom.html"
+    with out.open("wb") as fh:
+        proc = subprocess.Popen(
+            [chrome, "--headless=new", "--disable-gpu", "--disable-breakpad",
+             "--disable-crash-reporter", "--dump-dom",
+             f"--user-data-dir={tmp_path / 'chrome-profile'}",
+             "--virtual-time-budget=8000", url],
+            stdout=fh, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+        try:
+            proc.wait(timeout=120)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            return None
+    return out.read_bytes().decode("utf-8", errors="ignore")
+
+
+@pytest.mark.parametrize("anchor,texts", [
+    # W2 on the user's own policy, with the typed-in path kept (lead/product)
+    # (a fresh page has no hand-over from My policy, so it opens on the
+    # typed-in tab; both tabs are there)
+    ("preauth", ("On my policy", "Type the policy's terms", "What we know")),
+    # A2's procedure picker and city tier (lead/product)
+    ("mypolicy", ("Or a procedure from the published schedules", "Tier 1 city")),
+    # A4's ICU example (lead/product)
+    ("myclaim", ("Load the ICU example",)),
+])
+def test_the_lead_product_screens_render_from_their_deep_links(server, tmp_path, anchor, texts):
+    """The screens changed on lead/product render their new controls. Their
+    figures need clicks; tests/test_demo_product.py pins them at the API."""
+    if not (ROOT / "web" / "dist" / "index.html").exists():
+        pytest.skip("web/dist is not built: run `cd web && npm run build`.")
+    chrome = _chrome()
+    if not chrome:
+        pytest.skip("no Chrome available to render the page")
+    dom = _dump_dom(chrome, f"{server}/#{anchor}", tmp_path)
+    if dom is None:
+        pytest.skip("headless Chrome did not finish within 120 s")
+    if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
+        pytest.skip("page did not hydrate in headless Chrome")
+    for text in texts:
+        assert text.replace("'", "&#x27;") in dom or text in dom, f"{text!r} not on #{anchor}"

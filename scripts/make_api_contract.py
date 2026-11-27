@@ -30,7 +30,11 @@ DESCRIPTIONS = {
         "or any Sarvam failure, `available` is false and `reason` says why: "
         "show it and keep the text box. It never errors, except `400` for "
         "missing or invalid base64. No fixture: the answer depends on the "
-        "key (`tests/test_api_voice.py` covers it against a fake Sarvam)."),
+        "key (`tests/test_api_voice.py` covers it against a fake Sarvam).\n\n"
+        "Every call is charged to the shared spend ledger (`BIMA_SPEND_LEDGER`, "
+        "task `A1_advisor`) before it is sent, at the 30-second REST maximum; "
+        "with no ledger set, or no headroom under the cap, no call is made and "
+        "`reason` says so (`tests/test_voice_ledger.py`)."),
     ("POST", "/api/voice/speak"): (
         "A1. Text to speech through Sarvam (`bulbul:v4-flash`) for reading an "
         "answer aloud. Send `{text, language}` (`en`, `hi` or a BCP-47 code). "
@@ -40,7 +44,8 @@ DESCRIPTIONS = {
         "reason}`. `audio_base64` is a WAV (`mime: audio/wav`). When "
         "`available` is false, show `reason`; the text answer stays on screen. "
         "`400` when `text` is empty. No fixture, for the same reason as "
-        "`/api/voice`."),
+        "`/api/voice`. Charged to the shared ledger like `/api/voice`, at the "
+        "characters sent."),
     ("GET", "/api/health"): (
         "What the backend can do right now, and why it cannot do the rest. The "
         "UI calls this once on load to decide which banners and buttons to "
@@ -90,7 +95,11 @@ DESCRIPTIONS = {
         "schedule reading; and `admission`: `date` (required), "
         "`procedure_name`, `procedure_cost` *or* confirmed `lines`, `days`, "
         "`city_tier`, `room_rates: [{label, rate}]`, `network`, `member_age`, "
-        "`for_declared_condition`, `is_accident`.\n\n"
+        "`for_declared_condition`, `is_accident`. A procedure picked from "
+        "`/api/procedures` is sent as `procedure_source`, `procedure_code` and "
+        "`procedure_name` exactly as that search returned them; the server "
+        "looks the published rate up itself (`400` if there is no such row), "
+        "uses `procedure_cost` if the user changed it, and says so.\n\n"
         "**Response.** `fields[]`: every personal field with its "
         "`source_label` (\"from your schedule, page 1\", \"you told us\", "
         "\"not provided\"). `options[]`: one per room, with `policy_pays`, "
@@ -100,7 +109,10 @@ DESCRIPTIONS = {
         "row per field that was not given, with the value assumed, a labelled "
         "illustration, and the estimate computed both ways "
         "(`you_pay_assumed`, `you_pay_alternative`, `moves_by`). "
-        "`still_to_ask[]`: the questions to put to the user.\n\n"
+        "`still_to_ask[]`: the questions to put to the user. "
+        "`admission.bill_source` says where the bill came from, in words; "
+        "`admission.procedure` is the picked schedule row (`source`, `year`, "
+        "`schedule_cost`, `cost_used`, `edited`, `tier_multiplier`) or null.\n\n"
         "The frontend must not hide `assumptions`: a personal estimate with a "
         "silent assumption is the thing this endpoint exists to prevent."),
     ("POST", "/api/mypolicy/preauth"): (
@@ -108,8 +120,11 @@ DESCRIPTIONS = {
         "request as `/api/mypolicy/estimate` plus `patient` and "
         "`admission.room_rate_per_day` (required) and `admission.room_type`. "
         "Same response shape as `/api/preauth`, with `personal_fields`, "
-        "`sum_insured` and `gate` added. The expected amount comes from the "
-        "personalised estimate, so the two screens cannot disagree."),
+        "`sum_insured`, `gate`, `procedure` and `bill_source` added. The "
+        "expected amount comes from the personalised estimate, so the two "
+        "screens cannot disagree. The pack screen uses this by default once "
+        "\"My policy\" has been used in the session (its request is handed "
+        "over in memory), and keeps `/api/preauth` for a typed-in policy."),
     ("POST", "/api/claim/bill"): (
         "A4. Read the final hospital bill into line items. Send `{text}`, or "
         "`{file_base64}` holding a PDF or an image.\n\n"
@@ -136,7 +151,8 @@ DESCRIPTIONS = {
         "**Request.** `policy`, `schedule_text` and `personal` exactly as for "
         "`/api/mypolicy/estimate`; `bill`: `{lines, confirmed: true, "
         "admission_date, discharge_date, diagnosis, room_rate_per_day?, "
-        "room_days?, member_age?, for_declared_condition?, is_accident?}`; "
+        "room_days?, icu_rate_per_day?, icu_days?, member_age?, "
+        "for_declared_condition?, is_accident?}`; "
         "optional `settlement`: the object `/api/claim/settlement` returned, "
         "edited as needed, with `confirmed: true`. A bill or settlement not "
         "marked confirmed is a `400`. A deduction's `category` in the request "
@@ -147,7 +163,12 @@ DESCRIPTIONS = {
         "line. `claim_level[]`: deductions that belong to no line (sub-limit, "
         "sum insured, deductible, co-pay); do not spread these across lines. "
         "`policy_should_pay`, `you_bear`, the `gate` interval, dated `flags`, "
-        "`notes`, `assumptions` (each priced both ways).\n\n"
+        "`notes`, `assumptions` (each priced both ways). `bill.stay` is "
+        "`ward`, `icu`, `mixed` or `none`, with `icu_rate_per_day` and "
+        "`icu_days` (read from the ICU lines' quantity and rate, or as sent) "
+        "and `icu_checked`: only an ICU-only stay is checked against "
+        "`eligible_icu_per_day`; a mixed stay's ICU charges are paid as billed "
+        "and a note says why.\n\n"
         "`comparison` is `null` without a settlement. With one: `items[]`, "
         "each with a `verdict` of `consistent`, `not_supported` or `unclear`, "
         "the `supported_amount` and `unsupported_amount`, `why`, the clause, "

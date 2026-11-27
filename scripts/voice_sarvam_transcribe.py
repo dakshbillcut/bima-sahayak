@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bima.api.settings import SETTINGS  # noqa: E402  (reads .env)
-from bima.llm.budget import Ledger  # noqa: E402
+from bima.llm.budget import shared_ledger  # noqa: E402
 
 URL = "https://api.sarvam.ai/speech-to-text"
 MODEL = "saaras:v4"
@@ -101,7 +101,9 @@ def main() -> None:
           f"projected ${total} (Rs {total * INR_PER_USD:.2f})")
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    ledger = Ledger()
+    # The shared ledger or nothing: in a clone without BIMA_SPEND_LEDGER,
+    # the default ledger wrote this run's 30 calls to the clone's own file (25 Nov).
+    ledger = shared_ledger()
     rows, paid = [], Decimal(0)
     for c in clips:
         audio = (CLIPS / c["file"]).read_bytes()
