@@ -61,6 +61,9 @@ class Source(BaseModel):
     kind: Literal["parsed", "manual", "synthetic"]
     file: str | None = None
     note: str | None = None
+    #: True for a synthetic illustration however it arrived (built here, or
+    #: parsed back from its rendered text, which carries a marker line).
+    synthetic: bool = False
 
 
 class Illustration(BaseModel):
@@ -95,7 +98,7 @@ class Illustration(BaseModel):
 
     @property
     def synthetic(self) -> bool:
-        return self.source.kind == "synthetic"
+        return self.source.kind == "synthetic" or self.source.synthetic
 
     def outlays(self) -> list[float]:
         """What leaves the policyholder's pocket in each policy year.

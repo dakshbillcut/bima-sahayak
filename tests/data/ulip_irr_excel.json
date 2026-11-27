@@ -3,7 +3,8 @@
   "what": "IRR of each cash-flow set as computed by Microsoft Excel's IRR() function, used as an external reference for bima.ulip.finance.irr",
   "how": "Excel 16.0 (build 4266) driven over COM from PowerShell on 2026-11-27: flows written to one row, =IRR(row, 0.05) read back as a double. Flows are yearly, element i at the start of year i+1 (t = i).",
   "checked_by": "code (Excel), not by hand",
-  "cases_designed_by": "the A7 agent; three have closed forms (see tests/test_ulip_finance.py)"
+  "cases_designed_by": "the A7 agent; three have closed forms (see tests/test_ulip_finance.py)",
+  "demo_cases": "The four demo_* cases were added the same day by the same method; the A7 agent's first attempt at the demo rows put the maturity one year early (15 flows, not 16), Excel then disagreed with bima (6.29% vs 5.70%), and the row was rebuilt with the maturity at t = 15. The alternative's final value at 8% (18,04,596 with a 10,000 term premium, 1% expenses) was also rebuilt in Excel cell by cell: 1,804,595.75."
  },
  "cases": [
   {
@@ -163,6 +164,88 @@
     5000
    ],
    "excel_irr": 0.7099759466761095
+  },
+  {
+   "id": "demo_ulip_8pct",
+   "flows": [
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1811875
+   ],
+   "excel_irr": 0.05696664239390592,
+   "note": "DEMO_SCRIPT A7: synthetic ULIP at 8%"
+  },
+  {
+   "id": "demo_ulip_4pct",
+   "flows": [
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1203349
+   ],
+   "excel_irr": 0.01766315700073018,
+   "note": "DEMO_SCRIPT A7: synthetic ULIP at 4%"
+  },
+  {
+   "id": "demo_endowment",
+   "flows": [
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    -50000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    850000
+   ],
+   "excel_irr": 0.0508218680699537,
+   "note": "synthetic endowment fixture"
+  },
+  {
+   "id": "demo_surrender_year5_8pct",
+   "flows": [
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    -100000,
+    554670
+   ],
+   "excel_irr": 0.03479016169242488,
+   "note": "synthetic ULIP surrendered at end of year 5, 8%"
   }
  ]
 }

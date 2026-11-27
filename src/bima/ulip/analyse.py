@@ -134,7 +134,8 @@ def _alternative(ill: Illustration, sc: Scenario, outlays: list[float], maturity
     withdrawals = {r.year: r.survival_benefit for r in sc.rows if r.survival_benefit}
     kw = dict(term_years=term_years, gross_pct=gross, expense_pct=a.expense_ratio_pct,
               years=years, withdrawals=withdrawals)
-    out = {"gross_pct": gross, "net_pct": round(gross - a.expense_ratio_pct, 4),
+    out = {"gross_pct": gross, "expense_pct": a.expense_ratio_pct,
+           "net_pct": round(gross - a.expense_ratio_pct, 4),
            "term_cover": cover, "term_years": term_years, "term_premium": a.term_premium,
            "policy_value": maturity, "break_even_term_premium": None, "final_value": None,
            "difference": None, "alternative_irr_pct": None, "shortfall_years": [],

@@ -10,6 +10,7 @@ import { ClaimScreen } from "./features/claim/ClaimScreen";
 import { AppealScreen } from "./features/appeal/AppealScreen";
 import { TermsScreen } from "./features/terms/TermsScreen";
 import { AskScreen } from "./features/assistant/AskScreen";
+import { UlipScreen } from "./features/ulip/UlipScreen";
 import { getHealth, type Health } from "./lib/api";
 
 /**
@@ -26,6 +27,7 @@ const SCREENS = [
   { id: "preauth", label: "Pre-authorisation pack", render: () => <PreauthScreen /> },
   { id: "terms", label: "Terms to watch", render: () => <TermsScreen /> },
   { id: "ask", label: "Ask about a policy", render: () => <AskScreen /> },
+  { id: "ulip", label: "ULIP / endowment true cost", render: () => <UlipScreen /> },
   { id: "policies", label: "Policy scores", render: () => <PoliciesScreen /> },
   { id: "scorecard", label: "Insurer scorecard", render: () => <ScorecardScreen /> },
   { id: "porting", label: "Switching and porting", render: () => <PortingScreen /> },

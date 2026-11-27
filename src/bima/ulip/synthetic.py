@@ -74,6 +74,12 @@ def project(*, premium: float, premium_term: int, policy_term: int, age: int,
     return rows
 
 
+#: First line of every rendered synthetic illustration. The parser keeps the
+#: label (``source.kind == "synthetic"``), so a demo table read back from text
+#: is never shown as a real policy's.
+MARKER = "SYNTHETIC ILLUSTRATION (bima.ulip.synthetic): not a real policy's figures"
+
+
 def ulip(*, premium: float, premium_term: int, policy_term: int, age: int,
          sum_assured: float, charges: UlipCharges | None = None,
          product_name: str = "Synthetic ULIP (demo, not a real product)") -> Illustration:
@@ -128,6 +134,7 @@ def render_annexure_1(ill: Illustration) -> str:
     """The illustration as Annexure 1 text (header and Part A), as a PDF reader would give it."""
     four, eight = ill.scenario("4%"), ill.scenario("8%")
     lines = [
+        MARKER,
         "Annexure 1 : BI for Linked Insurance Products - Life",
         "Name of the Prospect/Policy holder: (synthetic)",
         f"Name of the Product: {ill.product_name}",
@@ -163,6 +170,7 @@ def render_annexure_1(ill: Illustration) -> str:
 def render_annexure_6(ill: Illustration) -> str:
     g = ill.scenario("guaranteed")
     lines = [
+        MARKER,
         "Annexure 6 : BI for Non - Linked Non Par Products-Life",
         f"Name of the Product: {ill.product_name}",
         f"Age: {ill.age}",

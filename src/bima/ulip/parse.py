@@ -24,6 +24,7 @@ from __future__ import annotations
 import re
 
 from .illustration import Illustration, Row, Scenario, Source, problems
+from .synthetic import MARKER
 
 NUM = re.compile(r"^-?\d{1,3}(?:,\d{2,3})*(?:\.\d+)?$|^-?\d+(?:\.\d+)?$")
 UIN = re.compile(r"\b(\d{3}[LN]\d{3}V\d{2})\b", re.I)
@@ -150,7 +151,9 @@ def parse_text(text: str, *, file: str | None = None) -> dict:
         product_name=(head["product_name"] or "").strip() or None, uin=head["uin"],
         age=head["age"], policy_term=term, premium_term=ppt, sum_assured=head["sum_assured"],
         annual_premium=head["annual_premium"], scenarios=scenarios,
-        source=Source(kind="parsed", file=file))
+        source=Source(kind="parsed", file=file, synthetic=MARKER in text,
+                      note=("read from a synthetic illustration's text; not a real policy"
+                            if MARKER in text else None)))
     return {"illustration": ill, "layout": layout, "unread": unread, "warnings": problems(ill)}
 
 
