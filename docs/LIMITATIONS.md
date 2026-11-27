@@ -534,12 +534,18 @@ kits stay in the repository as future work.
     reported (the hub import's median minutes were the kit's printed
     estimates and are withdrawn). The regenerated C7 letters (after the two
     fault fixes) have been checked only deterministically, not re-read.
-27. **The B6 classifier does not hold up on human labels.** Scored on the 198
-    human-labelled test clauses it reaches macro-F1 0.37 (0.82 on the
-    models' silver-dev), below Claude's zero-shot pre-labels (0.40), and no
-    flag reaches 0.80 precision on the human dev set, so every flag is shown
-    only as "possible" (`results/b6_gold_scores.json`). Positives are few
-    (dev: 0 to 18 per flag), so the per-flag numbers are noisy.
+27. **The B6 classifier does not hold up on human labels, and no flag is precise enough to show as a
+    flag** (updated 27 Nov, two annotators; `reports/B6_dicey_terms.md`). On the 183 human test clauses
+    (Daksh and Amey, interim gold: clauses they agree on) the retrained classifier reaches macro-F1 0.36
+    (micro 0.29) against 0.83 to 0.84 on the models' silver-dev; it is not distinguishable from Claude's
+    zero-shot pre-labels (0.35) or a Sonnet 5.5 zero-shot (0.40). Every model flags 4 to 6 times as many
+    clauses as the people do (undefined-term precision 0.13 to 0.21), so recall is high and precision low.
+    By cross-validation over all labelled clauses no flag reaches 0.80 precision, so A3 shows every
+    dicey-wording flag only as "possible", marked provisional. Positives are few (test: 13, 6, 5 and 3 by
+    flag; hidden limitation 4 on all 300), so per-flag intervals are wide, and two flags cannot meet the
+    0.80 rule on this set at all. The gold is interim until Daksh and Amey adjudicate 30 disagreements;
+    the sample is stratified, so sample precision and recall are not library-wide figures. Superseded:
+    the 26 Nov version (one reader, hub set, macro-F1 0.37).
 28. **Eligibility facts are rarely in the wording** (27 Nov). Of the 110
     standalone hospitalisation wordings, 13 state an entry age and 11 a
     sum-insured menu; insurers put both in the prospectus or on the schedule.

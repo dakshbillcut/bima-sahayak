@@ -1,85 +1,133 @@
 {
   "config": {
     "precision_target": 0.8,
-    "threshold_set": "silver_dev",
-    "threshold_status": "provisional: silver-dev labels are two models' agreement; switch threshold_set to the human dev set when C4 is done",
+    "threshold_set": "human_cv",
+    "threshold_status": "human labels (Daksh and Amey, interim gold until adjudication), thresholds by 5-fold cross-validation grouped by document; a flag is shown as a flag only where the 95% bootstrap interval of out-of-fold precision (unweighted and stratum-weighted) is above 0.8. Supported: none; every other flag is shown only as 'possible' and stays provisional (reports/B6_dicey_terms.md \u00a72.2)",
     "threshold_floor": 0.5,
     "min_predictions_above_threshold": 10,
-    "market_worse_than_pct": 75
-  },
-  "flags": {
-    "ambiguous": {
-      "labelled": 780,
-      "positives": 185,
-      "precision_at_0.5": 0.7688,
-      "chosen": {
-        "threshold": 0.63,
-        "precision": 0.8027,
-        "precision_ci95": [
-          0.731,
-          0.859
-        ],
-        "predicted": 147,
-        "recall": 0.6378
-      }
-    },
-    "discretionary": {
-      "labelled": 1159,
-      "positives": 78,
-      "precision_at_0.5": 0.9012,
-      "chosen": {
-        "threshold": 0.5,
-        "precision": 0.9012,
-        "precision_ci95": [
-          0.817,
-          0.9491
-        ],
-        "predicted": 81,
-        "recall": 0.9359
-      }
-    },
-    "undefined_term": {
-      "labelled": 794,
-      "positives": 402,
-      "precision_at_0.5": 0.9002,
-      "chosen": {
-        "threshold": 0.5,
-        "precision": 0.9002,
-        "precision_ci95": [
-          0.8675,
-          0.9256
-        ],
-        "predicted": 411,
-        "recall": 0.9204
-      }
-    },
-    "hidden_limitation": {
-      "labelled": 769,
-      "positives": 50,
-      "precision_at_0.5": 0.8222,
-      "chosen": {
-        "threshold": 0.5,
-        "precision": 0.8222,
-        "precision_ci95": [
-          0.6867,
-          0.9071
-        ],
-        "predicted": 45,
-        "recall": 0.74
+    "market_worse_than_pct": 75,
+    "threshold_model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4, retrained on silver v2 (B6 item 3)",
+    "threshold_source": "results/b6_gold_scores.json -> item2.classifier",
+    "flags": {
+      "ambiguous": {
+        "threshold": null,
+        "threshold_all_labelled_rule": null,
+        "labelled": 268,
+        "positives": 17,
+        "oof_predicted": 0,
+        "oof_precision": null,
+        "oof_precision_ci": null,
+        "oof_precision_weighted": null,
+        "oof_precision_weighted_ci": null,
+        "oof_recall": 0.0,
+        "supported": false
+      },
+      "discretionary": {
+        "threshold": null,
+        "threshold_all_labelled_rule": null,
+        "labelled": 268,
+        "positives": 9,
+        "oof_predicted": 0,
+        "oof_precision": null,
+        "oof_precision_ci": null,
+        "oof_precision_weighted": null,
+        "oof_precision_weighted_ci": null,
+        "oof_recall": 0.0,
+        "supported": false
+      },
+      "undefined_term": {
+        "threshold": null,
+        "threshold_all_labelled_rule": null,
+        "labelled": 259,
+        "positives": 22,
+        "oof_predicted": 0,
+        "oof_precision": null,
+        "oof_precision_ci": null,
+        "oof_precision_weighted": null,
+        "oof_precision_weighted_ci": null,
+        "oof_recall": 0.0,
+        "supported": false
+      },
+      "hidden_limitation": {
+        "threshold": null,
+        "threshold_all_labelled_rule": null,
+        "labelled": 266,
+        "positives": 4,
+        "oof_predicted": 0,
+        "oof_precision": null,
+        "oof_precision_ci": null,
+        "oof_precision_weighted": null,
+        "oof_precision_weighted_ci": null,
+        "oof_recall": 0.0,
+        "supported": false
       }
     }
   },
-  "model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4",
+  "flags": {
+    "ambiguous": {
+      "labelled": 268,
+      "positives": 17,
+      "chosen": null,
+      "supported": false,
+      "basis": "human_cv",
+      "threshold_all_labelled": null,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_predicted": 0
+    },
+    "discretionary": {
+      "labelled": 268,
+      "positives": 9,
+      "chosen": null,
+      "supported": false,
+      "basis": "human_cv",
+      "threshold_all_labelled": null,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_predicted": 0
+    },
+    "undefined_term": {
+      "labelled": 259,
+      "positives": 22,
+      "chosen": null,
+      "supported": false,
+      "basis": "human_cv",
+      "threshold_all_labelled": null,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_predicted": 0
+    },
+    "hidden_limitation": {
+      "labelled": 266,
+      "positives": 4,
+      "chosen": null,
+      "supported": false,
+      "basis": "human_cv",
+      "threshold_all_labelled": null,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_predicted": 0
+    }
+  },
+  "model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4, retrained on silver v2 (B6 item 3)",
   "_provenance": {
     "script": "scripts\\build_term_flags.py",
     "argv": [],
     "git": {
-      "commit": "2090a521db28",
+      "commit": "fe7a46fbf218",
       "dirty": true,
-      "branch": "main"
+      "branch": "lead/b6"
     },
     "seed": null,
-    "utc": "2026-11-15T22:32:07+00:00",
+    "utc": "2026-11-27T20:09:38+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -95,8 +143,8 @@
     "inputs": {
       "results\\a3_clause_probs.json": {
         "exists": true,
-        "bytes": 1381274,
-        "sha256": "b98305a23c369d5a"
+        "bytes": 1379639,
+        "sha256": "1f7d253557a758f1"
       },
       "data\\benchmarks\\b6\\silver_dev.json": {
         "exists": true,
@@ -105,8 +153,8 @@
       },
       "configs\\term_flags.json": {
         "exists": true,
-        "bytes": 304,
-        "sha256": "2acd92c53f2a710c"
+        "bytes": 2208,
+        "sha256": "ab12723c54cf082b"
       }
     }
   }

@@ -14,9 +14,14 @@ export type ClauseHit = {
   probability: number; status: "flag" | "possible";
 };
 
+export type FlagPrecision = {
+  out_of_fold: number; ci95: [number, number]; weighted: number | null;
+  weighted_ci95: [number, number] | null;
+};
+
 export type WordingFlag = {
-  why: string; threshold: number | null; precision_on_silver_dev: number | null;
-  provisional: boolean; flagged: ClauseHit[]; flagged_total: number; possible: ClauseHit[];
+  why: string; threshold: number | null; precision: FlagPrecision | null;
+  threshold_basis: "human_cv" | "silver_dev"; provisional: boolean; flagged: ClauseHit[]; flagged_total: number; possible: ClauseHit[];
   possible_not_listed: number;
 };
 

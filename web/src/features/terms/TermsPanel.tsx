@@ -67,15 +67,21 @@ export function TermsPanel({ docId }: { docId: string }) {
         <h3>2 · Wording that can be read against you</h3>
         {!w.available ? <p className="sub">{w.reason}</p> : (
           <>
-            <div className="banner warn">
-              <b>Provisional.</b> These come from a trained model. Its threshold was set
-              for {pct(w.precision_target ?? 0.8)} precision on labels made by two other
-              models, not yet by people.
-            </div>
+            {Object.values(w.flags ?? {}).some((f) => f.provisional) && (
+              <div className="banner warn">
+                <b>Provisional.</b> These come from a trained model, checked against clauses
+                labelled by two people. Where a kind of flag is marked provisional, the model
+                could not be shown to be right {pct(w.precision_target ?? 0.8)} of the time,
+                so its clauses are shown only as "possible".
+              </div>)}
             {Object.entries(w.flags ?? {}).map(([name, f]) => (
               (f.flagged.length + f.possible.length) > 0 && (
                 <div key={name} className="note">
                   <b>{FLAG_NAMES[name] ?? name}</b>
+                  {f.provisional
+                    ? <span className="clause"> · provisional</span>
+                    : f.precision && <span className="clause"> · right about {pct(f.precision.out_of_fold)} of
+                        the time on clauses people labelled ({pct(f.precision.ci95[0])}–{pct(f.precision.ci95[1])})</span>}
                   <p>{f.why}</p>
                   <ul className="wf">
                     {f.flagged.map((c) => (

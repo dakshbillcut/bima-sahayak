@@ -39,14 +39,21 @@ def test_a_library_policy_gets_all_three_kinds():
 
 
 @needs_library
-def test_every_wording_flag_is_marked_provisional_with_its_threshold():
+def test_a_wording_flag_is_provisional_unless_its_threshold_is_supported():
+    """Lead prompt 2.4 item 5: "provisional" is dropped only where the human-label threshold
+    is supported (reports/B6_dicey_terms.md §2.2); every other flag kind keeps it. Replaces the
+    test that every flag is provisional, written when only silver-label thresholds existed."""
     lib = _library()
     for doc in list(lib["documents"])[:20]:
         _, body = post({"policy": {"doc_id": doc}})
         for name, f in body["wording"]["flags"].items():
-            assert f["provisional"] is True
-            chosen = lib["thresholds"][name]["chosen"]
+            meta = lib["thresholds"][name]
+            chosen = meta["chosen"]
+            supported = bool(meta.get("supported")) and chosen is not None
+            assert f["provisional"] is (not supported)
             assert f["threshold"] == (chosen["threshold"] if chosen else None)
+            if meta.get("basis") == "human_cv" and not supported:
+                assert f["threshold"] is None and f["flagged"] == [] and f["precision"] is None
             for c in f["flagged"]:
                 assert chosen and c["probability"] >= chosen["threshold"]
             for c in f["possible"]:
@@ -90,3 +97,16 @@ def test_award_excerpts_carry_no_complainant_name():
     for g in lib["grounds"].values():
         for e in g["examples"]:
             assert e["names_removed"] is True
+
+
+def test_term_flag_config_promises_precision_only_where_the_interval_supports_it():
+    cfg = json.loads((ROOT / "configs" / "term_flags.json").read_text(encoding="utf-8"))
+    if cfg["threshold_set"] != "human_cv":
+        pytest.skip("thresholds still on silver labels")
+    target = cfg["precision_target"]
+    for name, c in cfg["flags"].items():
+        if c["supported"]:
+            assert c["threshold"] is not None and c["oof_predicted"] >= cfg["min_predictions_above_threshold"]
+            assert c["oof_precision_ci"][0] >= target and c["oof_precision_weighted_ci"][0] >= target
+        else:
+            assert c["threshold"] is None, name

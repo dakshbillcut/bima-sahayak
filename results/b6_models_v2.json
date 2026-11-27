@@ -1,0 +1,135 @@
+{
+  "model": "answerdotai/ModernBERT-large",
+  "silver": "v2 (data/benchmarks/b6/silver_{train,dev}_v2.json)",
+  "runs": {
+    "ModernBERT-large-s0": {
+      "seed": 0,
+      "best_epoch": 4,
+      "best_silver_dev_macro_f1": 0.8241,
+      "train_seconds": 2136.6,
+      "peak_gpu_mem_mb": 11918.9,
+      "weights_sha256": "6e7b98d9286ea8ec7b10375037ba29bba61006621366a00727636c0fd56a9617",
+      "device": "NVIDIA RTX A4000",
+      "curve": [
+        0.5903,
+        0.7993,
+        0.823,
+        0.8241
+      ]
+    },
+    "ModernBERT-large-s1": {
+      "seed": 1,
+      "best_epoch": 4,
+      "best_silver_dev_macro_f1": 0.8217,
+      "train_seconds": 1705.6,
+      "peak_gpu_mem_mb": 11914.1,
+      "weights_sha256": "056c70104e8479074d5877a4e049cce511f780df4853089003e5265ee6378932",
+      "device": "NVIDIA RTX A4000",
+      "curve": [
+        0.745,
+        0.7933,
+        0.8033,
+        0.8217
+      ]
+    },
+    "ModernBERT-large-s2": {
+      "seed": 2,
+      "best_epoch": 4,
+      "best_silver_dev_macro_f1": 0.8357,
+      "train_seconds": 1811.9,
+      "peak_gpu_mem_mb": 11914.4,
+      "weights_sha256": "b049ed2eabaca529aed0399425533b0bd648a81e15b81c5e2951276476ad1718",
+      "device": "NVIDIA RTX A4000",
+      "curve": [
+        0.5797,
+        0.8303,
+        0.8249,
+        0.8357
+      ]
+    },
+    "ModernBERT-large-s3": {
+      "seed": 3,
+      "best_epoch": 4,
+      "best_silver_dev_macro_f1": 0.8304,
+      "train_seconds": 1723.1,
+      "peak_gpu_mem_mb": 11915.4,
+      "weights_sha256": "b5ed689f70fe54b22c80c1f1a644a5e67922e8fe84219c2a5c9ba7cc3089b2c2",
+      "device": "NVIDIA RTX A4000",
+      "curve": [
+        0.6737,
+        0.8244,
+        0.8124,
+        0.8304
+      ]
+    },
+    "ModernBERT-large-s4": {
+      "seed": 4,
+      "best_epoch": 4,
+      "best_silver_dev_macro_f1": 0.8244,
+      "train_seconds": 1692.9,
+      "peak_gpu_mem_mb": 11918.6,
+      "weights_sha256": "3ed02af8aa57a4ab77a0751945b78bc7179a9cb690bf42150f41d3ca0cb686ba",
+      "device": "NVIDIA RTX A4000",
+      "curve": [
+        0.726,
+        0.771,
+        0.8191,
+        0.8244
+      ]
+    }
+  },
+  "train_minutes_total": 151.2,
+  "silver_dev_macro_f1_mean": 0.8273,
+  "silver_dev_macro_f1_sd": 0.0057,
+  "weights_location": "models/b6_v2/ (gitignored, 7.4 GB, lead/b6 worktree)",
+  "_provenance": {
+    "script": "*.json)",
+    "argv": [],
+    "git": {
+      "commit": "fe7a46fbf218",
+      "dirty": true,
+      "branch": "lead/b6"
+    },
+    "seed": null,
+    "utc": "2026-11-27T20:09:51+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "runs\\b6_model_v2\\ModernBERT-large-s0.json": {
+        "exists": true,
+        "bytes": 57109,
+        "sha256": "ae032b816e52f566"
+      },
+      "runs\\b6_model_v2\\ModernBERT-large-s1.json": {
+        "exists": true,
+        "bytes": 57122,
+        "sha256": "b056e4dfeda49d49"
+      },
+      "runs\\b6_model_v2\\ModernBERT-large-s2.json": {
+        "exists": true,
+        "bytes": 57074,
+        "sha256": "969d06b0cb3a4046"
+      },
+      "runs\\b6_model_v2\\ModernBERT-large-s3.json": {
+        "exists": true,
+        "bytes": 57169,
+        "sha256": "98347f45d4127c36"
+      },
+      "runs\\b6_model_v2\\ModernBERT-large-s4.json": {
+        "exists": true,
+        "bytes": 57158,
+        "sha256": "c6c7092129f3834c"
+      }
+    }
+  }
+}

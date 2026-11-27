@@ -11,9 +11,16 @@ probabilities for the 300 human-gold texts (``data/benchmarks/b6/gold_texts.json
 which ``scripts/eval_b6.py`` scores once the human labels exist. The gold
 texts and their near-duplicates were removed from training by
 ``scripts/build_b6_silver.py``. Resumes run by run.
+
+    python scripts/train_b6_classifier.py --silver v2 --arms ModernBERT-large
+
+retrains on the relabelled silver labels (``silver_{train,dev}_v2.json``, B6 item 3,
+reports/B6_dicey_terms.md §2.3) with the same hyperparameters and epoch selection; records go
+to ``runs/b6_model_v2/`` and weights to ``models/b6_v2/``.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -53,8 +60,8 @@ def train_one(name: str, seed: int) -> None:
     record = RUNS / f"{tag}.json"
     if record.exists():
         return
-    train = json.loads((DATA / "silver_train.json").read_text("utf-8"))
-    dev = json.loads((DATA / "silver_dev.json").read_text("utf-8"))
+    train = json.loads((DATA / f"silver_train{SUFFIX}.json").read_text("utf-8"))
+    dev = json.loads((DATA / f"silver_dev{SUFFIX}.json").read_text("utf-8"))
     gold = json.loads((DATA / "gold_texts.json").read_text("utf-8"))
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -143,15 +150,27 @@ def train_one(name: str, seed: int) -> None:
         "peak_gpu_mem_mb": round(torch.cuda.max_memory_allocated() / 2**20, 1),
         "saved_to": str(save), "weights_sha256": sha, "flags": FLAGS,
         "gold_predictions": {g["text_id"]: p for g, p in zip(gold, gold_probs, strict=True)}},
-        script=__file__, seed=seed, inputs=[DATA / "silver_train.json", DATA / "silver_dev.json"])
+        script=__file__, seed=seed,
+        inputs=[DATA / f"silver_train{SUFFIX}.json", DATA / f"silver_dev{SUFFIX}.json"])
     del model, best_state
     torch.cuda.empty_cache()
     print(f"{tag}: best epoch {best_epoch}, silver-dev {best:.4f}, {secs / 60:.1f} min", flush=True)
 
 
+SUFFIX = ""
+
+
 def main() -> None:
+    global RUNS, MODELS, SUFFIX
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--silver", default="v1", choices=["v1", "v2"])
+    ap.add_argument("--arms", nargs="*", default=list(BASES))
+    args = ap.parse_args()
+    if args.silver == "v2":
+        SUFFIX = "_v2"
+        RUNS, MODELS = ROOT / "runs" / "b6_model_v2", ROOT / "models" / "b6_v2"
     RUNS.mkdir(parents=True, exist_ok=True)
-    for name in BASES:
+    for name in args.arms:
         for seed in range(5):
             train_one(name, seed)
 
