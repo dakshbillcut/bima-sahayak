@@ -359,3 +359,26 @@ def test_without_a_policy_buy_still_goes_to_the_advisor():
 def test_buy_in_a_question_about_the_selected_policy_is_not_an_advisor_request(message):
     r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
     assert r["intent"] == "explain"
+
+
+# The orchestrator prompt (28 Nov, after A1 step 5 P5: with the profile
+# complete the models mostly asked the next optional question instead of
+# describing the fit report).
+
+def test_the_prompt_says_to_call_the_fit_report_when_the_profile_is_complete():
+    from bima.assistant import orchestrator as orch
+    assert "get_fit_report" in orch.SYSTEM and "complete" in orch.SYSTEM.lower()
+    done = conv.from_payload(PROFILE)
+    assert "Missing from the profile: nothing" in orch._user_content("hi", "en", done, None)
+    assert "call get_fit_report" in orch._user_content("hi", "en", done, None)
+    part = conv.from_payload({"members": [{"age": 40}]})
+    text = orch._user_content("hi", "en", part, None)
+    assert "Missing from the profile: sum_insured" in text
+    assert "call get_fit_report" not in text
+
+
+def test_update_profile_accepts_an_age_in_days():
+    from bima.assistant import orchestrator as orch
+    member = next(t for t in orch.TOOLS if t["name"] == "update_profile")[
+        "input_schema"]["properties"]["members"]["items"]
+    assert "age_days" in member["properties"]
