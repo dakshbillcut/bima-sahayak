@@ -8,7 +8,7 @@ Each track writes only under its own heading; from 27 Nov the lead writes under 
 
 ### Report L1: 28 November 2026 (A5, A3 and A1 entries, and the combined report)
 
-Written on `lead/records`, rebased on `lead/integ` at `04d2905`. Every stream is merged, including `lead/a1-evals`
+Written on `lead/records`, rebased on `lead/integ` at `126212d`. Every stream is merged, including `lead/a1-evals`
 (A1 step 5) and `lead/a8` (part 1). Every number is a row of `reports/HEADLINE_NUMBERS.md` (cited by id) or names
 its result file. Bills, letters, users, households and illustrations are synthetic unless a row says otherwise. The
 one remaining placeholder is `[PENDING C3/C4 adjudication]` (the adjudicated C4 gold).
@@ -108,7 +108,7 @@ one remaining placeholder is `[PENDING C3/C4 adjudication]` (the adjudicated C4 
   (`bima-sahayak/models/voice_adapt/`) and `bima-trackB`'s weights and runs (`models/a3_v3`, `models/b6`,
   `runs/trackB_*`).
 * **`main`** is at `2869933`. Pushing is the lead's job after the merge.
-* **This branch:** {{GREEN}}.
+* **This branch:** `bafadac` on `lead/records` (rebased on `lead/integ` `126212d`, 28 Nov): 3,043 passed, 35 skipped, exit 0 (web/dist rebuilt first); ruff clean; 23/23 bug reverts (`scripts/verify_silent_bugs.py`).
 
 #### 2. Hand checks: final numbers (report-back 2)
 

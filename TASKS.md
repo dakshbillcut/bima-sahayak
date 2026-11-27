@@ -9,7 +9,7 @@ are checked at the start of every work block.
 ## Lead (one agent from 27 Nov 2026, `AGENT_LEAD_PROMPT.md`)
 
 The lead prompt's queue, closed or open as of 28 Nov (B10 records refresh on `lead/records`, rebased on
-`lead/integ` `04d2905`). Numbers are HEADLINE rows. The Track A and Track B sections below are history; where
+`lead/integ` `126212d`). Numbers are HEADLINE rows. The Track A and Track B sections below are history; where
 they still say IN PROGRESS, this table is the current state.
 
 ### Done
