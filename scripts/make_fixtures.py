@@ -58,7 +58,8 @@ def assistant_requests() -> dict[str, tuple[str, dict]]:
                                         "question": "Does it cover space travel?"}),
         "assistant_scenario": ("/api/assistant/scenario", {
             "policy": ASSISTANT_POLICY, "procedure_cost": 200000, "sum_insured": 500000,
-            "days": 4, "room_rate": 8000}),
+            # Dated, or each run rewrites the fixture with the clock's date.
+            "days": 4, "room_rate": 8000, "today": ADVISOR_TODAY}),
     }
 
 
@@ -441,7 +442,7 @@ def main() -> None:
         json.dumps({"_provenance": stamp(script=__file__, seed=None,
                                          inputs=[ROOT / "prototype" / "scenarios.json"]),
                     "note": "Regenerate with: python scripts/make_fixtures.py"},
-                   indent=2, default=str) + "\n", encoding="utf-8")
+                   indent=2, default=str) + "\n", encoding="utf-8", newline="\n")
     print(f"\n  {len(SCENARIOS) + 2} fixtures + provenance -> web/fixtures/")
 
 

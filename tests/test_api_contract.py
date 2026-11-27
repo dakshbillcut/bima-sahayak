@@ -318,3 +318,14 @@ def test_every_route_has_a_described_section_in_the_contract():
     undescribed = sorted(f"{m} {p}" for m, p in ROUTES
                          if not descriptions.get((m, p), "").strip())
     assert not undescribed, f"routes with an empty description: {undescribed}"
+
+
+def test_assistant_scenario_fixture_does_not_depend_on_the_clock():
+    """A8. The scenario request used to carry no date, so the engine dated the
+    admission by the clock and every make_fixtures run rewrote the fixture. The
+    request now pins `today`; re-recording must give the committed values."""
+    path, request = _assistant_requests()["assistant_scenario"]
+    assert request.get("today"), "the scenario fixture request must pin today"
+    status, live = dispatch("POST", path, request)
+    assert status == 200, live
+    assert json.loads(json.dumps(live)) == load("assistant_scenario")

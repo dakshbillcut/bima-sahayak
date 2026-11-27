@@ -8,8 +8,9 @@ contains, and ``answer.clauses`` are search results shown beneath. When
 ``answer.abstained`` is true, the policy says nothing we could find.
 
 ``scenario``: the same policy plus ``procedure_cost``, ``sum_insured``,
-``days`` and an optional ``room_rate`` and ``city_tier``. It runs the engine
-through A2's estimate, at the sum insured the user states.
+``days`` and an optional ``room_rate``, ``city_tier`` and ``today`` (the
+admission date, YYYY-MM-DD; default the clock). It runs the engine through
+A2's estimate, at the sum insured the user states.
 
 Offline, the answer is the template (``source: "template"``). The model path
 (``source: "model"``) is added in A1 step 3 and falls back to this.
@@ -18,7 +19,7 @@ from __future__ import annotations
 
 from ..assistant import explain, tools
 from .adjudication import BadRequest, _dec
-from .mypolicy import _spec
+from .mypolicy import _date, _spec
 
 MAX_QUESTION = 2_000
 
@@ -70,11 +71,14 @@ def scenario(payload: dict) -> dict:
     if not 1 <= days <= 60:
         raise BadRequest("days: a whole number between 1 and 60")
     room = payload.get("room_rate")
+    # `today` dates the admission (default: the clock), as the advisor routes
+    # take it; the fixtures pass it so a re-run does not rewrite them.
+    today = _date(payload["today"], "today") if payload.get("today") else None
     result = tools.run_scenario(
         spec, procedure_cost=_dec(payload["procedure_cost"], "procedure_cost"),
         sum_insured=_dec(payload["sum_insured"], "sum_insured"), days=days,
         room_rate=None if room in (None, "") else _dec(room, "room_rate"),
-        city_tier=str(payload.get("city_tier") or "tier1"))
+        city_tier=str(payload.get("city_tier") or "tier1"), admission_date=today)
     a = explain.scenario_answer(spec, result, _lang(payload) or "en")
     return {"policy": _policy_info(spec), "answer": a.as_dict(),
             "result": result.data if result.ok else None, "disclaimer": DISCLAIMER}

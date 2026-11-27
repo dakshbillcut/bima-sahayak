@@ -379,7 +379,8 @@ DESCRIPTIONS = {
     ("POST", "/api/assistant/scenario"): (
         "A1. What the policy would pay on a bill, at the user's own sum insured: "
         "`policy` plus `procedure_cost`, `sum_insured` (required: the wording does not "
-        "state it), `days`, optional `room_rate` and `city_tier`. `result` is the "
+        "state it), `days`, optional `room_rate`, `city_tier` and `today` (the "
+        "admission date, default the clock). `result` is the "
         "`/api/mypolicy/estimate` response (engine steps with clauses, gate interval); "
         "`answer` is as in `/api/assistant/ask`."),
     ("POST", "/api/claim/pack"): (

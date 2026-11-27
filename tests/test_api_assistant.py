@@ -54,6 +54,26 @@ def test_scenario_runs_the_engine_at_the_users_sum_insured():
     assert "₹" in a["text"]
 
 
+def test_scenario_takes_the_admission_date_so_fixtures_do_not_drift():
+    """A8: without `today` the scenario was dated by the clock, so every
+    fixture run rewrote assistant_scenario.json. `today` pins the admission
+    date, as the advisor routes do."""
+    req = {"policy": CARE_HEART, "procedure_cost": 200000, "sum_insured": 500000,
+           "days": 4, "room_rate": 8000, "today": "2026-11-27"}
+    status, body = dispatch("POST", "/api/assistant/scenario", req)
+    assert status == 200, body
+    assert "2026-11-27" in str(body["result"])
+    status, again = dispatch("POST", "/api/assistant/scenario", req)
+    assert again == body
+
+
+def test_scenario_rejects_a_bad_today():
+    status, body = dispatch("POST", "/api/assistant/scenario", {
+        "policy": CARE_HEART, "procedure_cost": 200000, "sum_insured": 500000,
+        "today": "27/11/2026"})
+    assert status == 400 and "today" in body["error"]
+
+
 def test_scenario_refuses_without_a_sum_insured():
     status, body = dispatch("POST", "/api/assistant/scenario", {
         "policy": CARE_HEART, "procedure_cost": 200000, "days": 4})
