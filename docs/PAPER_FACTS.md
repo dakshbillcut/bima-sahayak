@@ -297,17 +297,22 @@ six still leaks, so any release of award text needs human review on top.
 Every award text shown in the app must pass `redact_award`
 (`reports/redaction_eval.md`).
 
-**Release of the corpus (B9, 27 Nov 2026; decisions N3, L4, L5).** The parsed
+**Release of the corpus (B9, 27–28 Nov 2026; decisions N3, L4, L5).** The parsed
 corpus (15,305 rows, unredacted by decision N3, with the datasheet as its card)
 is on the Hugging Face dataset
 <https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards>,
-uploaded **private** (revision `a30e564`); every file's SHA-256 matches
-`results/b9_package.json` (`results/b9_upload.json`). It is not public yet: no
-licence statement has been given (`docs/PERMISSIONS.md` §0, item 4), and the
-datasheet now counts, by the redactor's patterns on the release file, phone
-numbers in 2,386 records, address blocks in 5,838, emails in 392 and
-Aadhaar-shaped 4-4-4 digit groups in 110 (not hand-checked). Award text inside
-the app stays redacted. The professor's permission is recorded as the owner's
+**public since 28 Nov 2026** (revision `8f55e58`, history squashed to one commit
+so the earlier private, unmasked revisions `ccfc864` and `a30e564` can't be
+fetched; their LFS files were deleted). Every file's SHA-256 matches
+`results/b9_package.json`, and a logged-out request reached the page, the API
+entry and all 9 files (`results/b9_upload.json`). Licence: "No licence granted;
+research use only" (owner, 28 Nov). Phone numbers (2,386 records by pattern),
+address blocks (5,838) and emails (392) are published as they are (owner's
+decision). Aadhaar-shaped 4-4-4 digit groups are masked: 37 occurrences in 24
+records (2 labelled Aadhaar numbers, 10 credit-card parts, 20 policy numbers,
+5 other); the 158 that are tails of complaint or award numbers are kept.
+PAN-shaped strings: 8 in 7 records, masked (lead's decision, 28 Nov). Award text
+inside the app stays redacted. The professor's permission is recorded as the owner's
 confirmation of 26 Nov 2026 (`docs/PERMISSIONS.md` §1).
 
 ## Models and compute

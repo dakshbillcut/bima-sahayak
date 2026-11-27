@@ -83,6 +83,25 @@ def checks() -> list[tuple[str, bool, str]]:
     return out
 
 
+def logged_out_check(repo: str, files: list[str]) -> dict[str, int]:
+    """HTTP status of the page, the API entry and each file, with no token (2 s between requests)."""
+    import time
+    import urllib.error
+    import urllib.request
+    base = f"https://huggingface.co/datasets/{repo}"
+    urls = [base, f"https://huggingface.co/api/datasets/{repo}"] + [f"{base}/resolve/main/{f}" for f in files]
+    out = {}
+    for u in urls:
+        req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "bima-b9-check/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out[u] = r.status
+        except urllib.error.HTTPError as e:
+            out[u] = e.code
+        time.sleep(2)
+    return out
+
+
 def record(repo: str) -> int:
     """Read the dataset back from the Hub and write what is there (no token in the file)."""
     sys.path.insert(0, str(ROOT / "src"))
@@ -101,6 +120,8 @@ def record(repo: str) -> int:
                                                      if s.rfilename in local else None)}
     out = {"repo": repo, "url": f"https://huggingface.co/datasets/{repo}", "private": info.private,
            "revision": info.sha, "files": files}
+    if not info.private:
+        out["logged_out_check"] = logged_out_check(repo, sorted(files))
     write_json(UPLOAD_RECORD, out, script=__file__)
     print(json.dumps({k: v for k, v in out.items() if k != "files"}))
     return 0
