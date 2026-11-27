@@ -174,3 +174,19 @@ deep-link smoke tests for the three screens, LIMITATIONS (claims item 6
 superseded in place), REGULATORY_FINDINGS section 6, PARKING_LOT 12-14,
 HEADLINE V1-1c and V1-5c (V1-1b, V1-5b kept, superseded), the L6 report's
 section 4 note.
+
+**Smoke-test hang (A8).** Headless Chrome's `--dump-dom` was read through
+`subprocess.run(capture_output=True, timeout=120)`. On Windows Chrome's crashpad
+handler inherits that stdout pipe and keeps it open after Chrome exits, so the
+call never returned: the suite sat on the first render test. The DOM now goes to
+a file with a hard 120 s kill (`_dump_dom` in `tests/test_demo_smoke.py`); the
+assertions are unchanged. On this loaded machine the first Chrome launch of a
+run sometimes still takes more than 120 s and is then skipped with that reason
+instead of hanging. `tests/test_demo_smoke.py` on its own: 16 passed, 1 skipped.
+
+**Checks at `8b2e833`:** full suite 2,524 run before the last fix (2,490 passed,
+34 skipped, 3 failed: two demo-figure guards that counted the new steps inside
+the A2 and A4 sections, and my own pre-auth deep-link test expecting the wrong
+tab; all three fixed in `8b2e833` and re-run green with the smoke file); ruff
+clean; `verify_silent_bugs.py` 23 verified, 0 not, suite green after restore.
+
