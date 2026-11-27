@@ -238,3 +238,16 @@ The synthesis plan (`data/voice/adapt/tts_plan.csv`, seed 0) has 3,079 requests
 (2,869 train, 210 dev) and 190,919 characters: **estimate $4.77** (Rs 381.84 at
 Rs 2 per 1,000 characters and Rs 80 per USD), under the $15 stop. A pilot of
 one request per voice (42 requests) runs first to check every speaker name.
+
+**A2, 28 Nov 2026, after synthesis, before any training.** All 3,079 planned
+requests were synthesised (3.53 h of audio, 396 MB). The first run stopped
+when the lead's session ended (27 Nov, after 466 logged requests); its open
+ledger reservation was settled by hand at the cost of the 25 requests that had
+finished (one had written its audio but not its log row; that row was added,
+request id "not recorded") plus the one possibly in flight, which the second
+run sent again (worst case paid twice, $0.0016). **Spend: $4.7745 settled on
+`A1_voice_adapt`, 33 ledger charges** (estimate was $4.77). Two clips came back
+broken, 49.9 s and 59.3 s long for 41 and 67 characters (every other clip is
+1.0–9.7 s); clips longer than 30 s (Whisper's input window) are dropped, which
+removes exactly these two (both train). Training uses 2,867 train clips and
+210 dev clips. No test clip was used for this rule.

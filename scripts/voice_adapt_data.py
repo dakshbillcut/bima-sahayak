@@ -18,6 +18,7 @@ ADAPT = ROOT / "data" / "voice" / "adapt"
 BASE_MODEL = os.environ.get("VOICE_ADAPT_BASE", "openai/whisper-medium")
 DEVICE = os.environ.get("VOICE_ADAPT_DEVICE", "cuda")
 WHISPER_LANG = {"en-IN": "en", "hi-IN": "hi"}
+MAX_SECONDS = 30.0
 
 
 def items(split: str) -> list[dict]:
@@ -25,7 +26,10 @@ def items(split: str) -> list[dict]:
     with open(ADAPT / "tts_plan.csv", encoding="utf-8") as fh:
         plan = {r["key"]: r for r in csv.DictReader(fh)}
     with open(ADAPT / "tts_done.csv", encoding="utf-8") as fh:
-        done = [r["key"] for r in csv.DictReader(fh)]
+        # Two synthesised clips came back 50-59 s long for 41-67 characters
+        # (broken output, and over Whisper's 30 s window); clips over 30 s are
+        # dropped (docs/VOICE_ADAPT.md, addendum A2).
+        done = [r["key"] for r in csv.DictReader(fh) if float(r["seconds"]) <= MAX_SECONDS]
     out = []
     for k in sorted(set(done)):
         p = plan[k]
