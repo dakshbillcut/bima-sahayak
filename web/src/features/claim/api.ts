@@ -79,7 +79,11 @@ export type Comparison = {
 export type Audit = {
   policy: { insurer: string; product_name: string; uin: string | null; doc_id: string };
   bill: { gross: number; lines: AuditLine[]; room_rate_per_day: number | null;
-          room_days: number; eligible_room_per_day: number | null };
+          room_days: number | null; eligible_room_per_day: number | null;
+          /** ward | icu | mixed | none: only "icu" is checked against the ICU limit */
+          stay: "ward" | "icu" | "mixed" | "none";
+          icu_rate_per_day: number | null; icu_days: number | null;
+          icu_checked: boolean; eligible_icu_per_day: number | null };
   claim_level: ClaimStep[];
   policy_should_pay: number; you_bear: number; outcome: string;
   repudiated: boolean; grounds: string[];

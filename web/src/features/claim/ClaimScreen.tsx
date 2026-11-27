@@ -84,6 +84,8 @@ export function ClaimScreen() {
   const [declared, setDeclared] = useState<"" | "yes" | "no">("");
   const [roomRate, setRoomRate] = useState<number | "">("");
   const [roomDays, setRoomDays] = useState<number | "">("");
+  const [icuRate, setIcuRate] = useState<number | "">("");
+  const [icuDays, setIcuDays] = useState<number | "">("");
 
   const [letterText, setLetterText] = useState("");
   const [letter, setLetter] = useState<SettlementDraft | null>(null);
@@ -155,6 +157,8 @@ export function ClaimScreen() {
         diagnosis: diagnosis || "Hospitalisation",
         room_rate_per_day: roomRate === "" ? null : roomRate,
         room_days: roomDays === "" ? null : roomDays,
+        icu_rate_per_day: icuRate === "" ? null : icuRate,
+        icu_days: icuDays === "" ? null : icuDays,
         member_age: age === "" ? null : age,
         for_declared_condition: declared === "" ? null : declared === "yes",
       },
@@ -303,6 +307,12 @@ export function ClaimScreen() {
                 <label className="field"><span>Days at that rate</span>
                   <input type="number" value={roomDays}
                          onChange={(e) => setRoomDays(e.target.value === "" ? "" : Number(e.target.value))} /></label>
+                <label className="field"><span>ICU rate per day<i>₹; only if the ICU lines do not show it</i></span>
+                  <input type="number" value={icuRate}
+                         onChange={(e) => setIcuRate(e.target.value === "" ? "" : Number(e.target.value))} /></label>
+                <label className="field"><span>Days in ICU</span>
+                  <input type="number" value={icuDays}
+                         onChange={(e) => setIcuDays(e.target.value === "" ? "" : Number(e.target.value))} /></label>
                 <label className="field"><span>Age of the patient</span>
                   <input type="number" value={age}
                          onChange={(e) => setAge(e.target.value === "" ? "" : Number(e.target.value))} /></label>
@@ -453,6 +463,12 @@ export function ClaimScreen() {
                 <p className="sub">
                   Room: {audit.bill.room_rate_per_day !== null ? `${inr(audit.bill.room_rate_per_day)} a day` : "rate not known"}
                   {audit.bill.eligible_room_per_day !== null && `, against a limit of ${inr(audit.bill.eligible_room_per_day)}`}.
+                  {audit.bill.stay !== "ward" && audit.bill.stay !== "none" && (
+                    <> ICU: {audit.bill.icu_days ?? "?"} day(s) at{" "}
+                      {audit.bill.icu_rate_per_day !== null ? `${inr(audit.bill.icu_rate_per_day)} a day` : "a rate not known"}
+                      {audit.bill.eligible_icu_per_day !== null && `, against an ICU limit of ${inr(audit.bill.eligible_icu_per_day)}`}
+                      {audit.bill.icu_checked ? " (checked)." : " (not checked: see the notes below)."}</>
+                  )}
                 </p>
                 <div className="scroll">
                   <table className="bill">

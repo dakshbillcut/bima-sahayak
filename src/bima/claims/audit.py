@@ -94,6 +94,11 @@ class Bill:
     #: when it states quantity and rate; otherwise the user gives them.
     room_rate_per_day: Decimal | None = None
     room_days: int | None = None
+    #: ICU rate per day and ICU days. Taken from the ICU lines when they state
+    #: quantity and rate; otherwise the user gives them. Never worked out by
+    #: dividing an ICU total by days: an ICU total can hold more than the bed.
+    icu_rate_per_day: Decimal | None = None
+    icu_days: int | None = None
     member_age: int | None = None
     for_declared_condition: bool | None = None
     is_accident: bool = False
@@ -135,7 +140,6 @@ def _room_facts(bill: Bill, lines: list[ClaimLine]) -> tuple[Decimal | None, int
     """(ward rate per day, ward days, notes)."""
     notes: list[str] = []
     rooms = [ln for ln in lines if ln.head is ChargeHead.ROOM and not ln.is_non_payable]
-    icus = [ln for ln in lines if ln.head is ChargeHead.ICU]
     rate, days = bill.room_rate_per_day, bill.room_days
     stated = [ln for ln in rooms if ln.qty and ln.rate]
     if rate is None and stated:
@@ -156,14 +160,152 @@ def _room_facts(bill: Bill, lines: list[ClaimLine]) -> tuple[Decimal | None, int
         notes.append(
             "The room line does not state a rate per day, so the room rent "
             "limit was not checked. Enter the rate per day to check it.")
-    if icus:
-        notes.append(
-            "This bill has ICU charges. They are paid as billed here: the ICU "
-            "days are not checked against the policy's ICU limit, and whether "
-            "a room-rent proportionate deduction may be applied to ICU-period "
-            "charges is not decided by this tool. Check the ICU limit in your "
-            "policy.")
     return rate, days, notes
+
+
+@dataclass(frozen=True)
+class Stay:
+    """Ward and ICU facts of one bill, before the engine sees them.
+
+    ``kind`` is ``ward`` (room lines only), ``icu`` (ICU lines only),
+    ``mixed`` (both) or ``none`` (neither). Only a ward or an ICU-only stay
+    is priced against a room limit: the engine has one rate and one limit per
+    claim, and no primary-source rule says how a ward ratio and an ICU ratio
+    combine on one stay (docs/REGULATORY_FINDINGS.md section 6).
+    """
+
+    kind: str
+    ward_rate: Decimal | None
+    ward_days: int | None
+    icu_rate: Decimal | None
+    icu_days: int | None
+    icu_total: Decimal
+    notes: tuple[str, ...]
+
+
+def _icu_facts(bill: Bill, lines: list[ClaimLine]) -> tuple[Decimal | None, int | None, list[str]]:
+    """(ICU rate per day, ICU days, notes), from the ICU lines as printed.
+
+    Same rule as the ward: a line that states quantity and rate gives both;
+    several rates give the highest (which can only over-state the excess); a
+    user's figure wins. ICU days alone never give a rate.
+    """
+    notes: list[str] = []
+    icus = [ln for ln in lines if ln.head is ChargeHead.ICU and not ln.is_non_payable]
+    rate, days = bill.icu_rate_per_day, bill.icu_days
+    stated = [ln for ln in icus if ln.qty and ln.rate]
+    if rate is None and stated:
+        rates = {ln.rate for ln in stated}
+        rate = max(rates)
+        if days is None:
+            days = int(sum((ln.qty for ln in stated), Decimal(0)))
+        if len(rates) > 1:
+            notes.append(
+                f"The bill has ICU lines at {len(rates)} different rates "
+                f"({', '.join(f'{r:,.0f}' for r in sorted(rates))}). One claim has "
+                f"one ICU rate here, so the highest was used for every ICU day; "
+                f"that can only over-state the ICU excess. Enter the ICU rate "
+                f"and days yourself to correct it.")
+    if icus and rate is None:
+        notes.append(
+            "The ICU lines do not state an ICU rate per day, so the ICU limit "
+            "was not checked. Enter the ICU rate per day and the ICU days to "
+            "check it.")
+    return rate, days, notes
+
+
+def stay_facts(bill: Bill, lines: list[ClaimLine]) -> Stay:
+    rooms = [ln for ln in lines if ln.head is ChargeHead.ROOM and not ln.is_non_payable]
+    icus = [ln for ln in lines if ln.head is ChargeHead.ICU and not ln.is_non_payable]
+    w_rate, w_days, notes = _room_facts(bill, lines)
+    i_rate, i_days, i_notes = (_icu_facts(bill, lines) if icus else (None, None, []))
+    kind = ("mixed" if rooms and icus else "icu" if icus else
+            "ward" if rooms or w_rate is not None else "none")
+    if kind == "icu" and w_rate is not None:
+        # A ward rate typed in with no ward line: the ward is not on the bill.
+        kind = "mixed"
+    return Stay(kind, w_rate, w_days, i_rate, i_days,
+                sum((ln.amount for ln in icus), Decimal(0)),
+                tuple(notes + i_notes))
+
+
+def _icu_notes(spec: PolicySpec, stay: Stay, claim: ClaimInput, adj: Adjudication) -> list[str]:
+    """What happened to the ICU charges, in words, with the limit used."""
+    if stay.kind not in ("icu", "mixed"):
+        return []
+    limit = spec.room_rent.icu
+    eligible = None
+    if limit is not None and not limit.is_missing and limit.value is not None:
+        eligible = limit.value.resolve(_si(spec))
+    days = f"{stay.icu_days} ICU day(s)" if stay.icu_days else "ICU days not known"
+    rate = (f"Rs {_rs(stay.icu_rate)} a day" if stay.icu_rate is not None
+            else "no ICU rate per day")
+    if stay.kind == "mixed":
+        cap = (f"your ICU limit of Rs {_rs(eligible)} a day" if eligible
+               else "your policy's ICU limit (none was read from the wording)")
+        return [
+            f"This stay has both ward and ICU days ({days}, {rate}). The ward "
+            f"days were checked against your room limit; the ICU charges "
+            f"(Rs {_rs(stay.icu_total)}) were not checked against {cap}. No "
+            f"IRDAI document this tool holds says how a proportionate deduction "
+            f"works when one stay has a ward rate and an ICU rate, so the two "
+            f"are not combined here. Check the ICU charges against your policy "
+            f"yourself."]
+    if stay.icu_rate is None:
+        return []
+    if eligible is None:
+        return [
+            f"ICU-only stay ({days}, {rate}). Your policy as parsed states no "
+            f"ICU limit, so the ICU charges are paid as billed; the ward room "
+            f"limit is not applied to ICU days."]
+    cut = next((s.amount for s in adj.steps if s.rule_id == "room_rent_cap"), None)
+    clause, page = (limit.evidence[0].clause_id, limit.evidence[0].page) if limit.evidence else (None, None)
+    where = f" (clause {clause}" + (f", page {page})" if page else ")") if clause else ""
+    if cut is None:
+        return [
+            f"ICU-only stay ({days}, {rate}), read from the bill's ICU lines: "
+            f"within your ICU limit of Rs {_rs(eligible)} a day{where}, so "
+            f"nothing is deducted for the ICU rate."]
+    out = [
+        f"ICU-only stay ({days}, {rate}), read from the bill's ICU lines: "
+        f"checked against your ICU limit of Rs {_rs(eligible)} a day{where}. "
+        f"The ICU excess is Rs {_rs(cut)}."]
+    prop = next((s.amount for s in adj.steps if s.rule_id == "room_rent_proportionate"), None)
+    if prop:
+        out.append(
+            f"Rs {_rs(prop)} of the deduction above is a proportionate cut "
+            f"on the associated charges, scaled by your ICU limit over the ICU "
+            f"rate, as the standard product's clause scales by the ratio to "
+            f"'the actual rate per day of Room Rent/ICU/ICCU charges' "
+            f"(IRDAI/HLT/REG/CIR/193/07/2020, Annexure 1, clause 4.1, Note 2, "
+            f"p. 121). IRDAI's June 2020 norm on proportionate "
+            f"deductions (IRDAI/HLT/REG/CIR/151/06/2020, now listed as "
+            f"superseded) did not permit a proportionate deduction for ICU "
+            f"charges. If your policy follows that norm, the policy should pay "
+            f"up to Rs {_rs(prop)} more than shown. Read your policy's "
+            f"proportionate deduction clause.")
+    return out
+
+
+def _rs(x: Decimal) -> str:
+    """Rupees with Indian grouping, and paise when there are any."""
+    x = r2(Decimal(x))
+    whole, paise = divmod(int(x * 100), 100)
+    return pe.inr(Decimal(whole)) + (f".{paise:02d}" if paise else "")
+
+
+def _eligible_icu(spec: PolicySpec) -> float | None:
+    icu = spec.room_rent.icu
+    if icu is None or icu.is_missing or icu.value is None:
+        return None
+    v = icu.value.resolve(_si(spec))
+    return float(v) if v is not None else None
+
+
+def _si(spec: PolicySpec) -> Decimal | None:
+    if spec.sum_insured is None or spec.sum_insured.is_missing:
+        return None
+    return spec.sum_insured.value.amount
 
 
 def _resolve(pp: PersonalPolicy, bill: Bill) -> pe._Resolved:
@@ -188,16 +330,25 @@ def build_claim(r: pe._Resolved, bill: Bill) -> tuple[ClaimInput, list[str]]:
     if bill.discharge_date < bill.admission_date:
         raise NeedInput("discharge_date: cannot be before admission_date")
     lines = _claim_lines(bill)
-    rate, days, notes = _room_facts(bill, lines)
+    stay = stay_facts(bill, lines)
+    rate, days, icu_days, occupied = stay.ward_rate, stay.ward_days, 0, None
+    if stay.kind == "icu" and stay.icu_rate is not None:
+        # An ICU-only stay through the engine's ICU branch: the ICU limit
+        # replaces the room limit and the ICU rate is the rate charged
+        # (tests/test_engine_icu.py). Days unknown: the whole stay.
+        rate, days = stay.icu_rate, stay.icu_days
+        icu_days = days or max((bill.discharge_date - bill.admission_date).days, 1)
+        occupied = "ICU"
     return ClaimInput(
         claim_id="bill", policy_inception=r.inception,
         admission_date=bill.admission_date, discharge_date=bill.discharge_date,
         lines=lines, room_rate_charged=rate, room_days=days,
+        icu_days=icu_days, room_category_occupied=occupied,
         insured_age=r.age, diagnosis=bill.diagnosis,
         is_pre_existing=r.is_pre_existing, is_accident=bill.is_accident,
         sum_insured_already_used=r.already_used,
         asserted_exclusions=list(bill.asserted_exclusions),
-        exclusion_exceptions=list(bill.exclusion_exceptions)), notes
+        exclusion_exceptions=list(bill.exclusion_exceptions)), list(stay.notes)
 
 
 # ------------------------------------------------------------ per-line view
@@ -248,8 +399,10 @@ def line_view(spec: PolicySpec, claim: ClaimInput, adj: Adjudication) -> tuple[l
 
     room = steps.get("room_rent_cap")
     if room is not None:
+        # On an ICU stay the excess is the ICU rate's, so it sits on ICU lines.
+        capped = ChargeHead.ICU if claim.icu_days > 0 else ChargeHead.ROOM
         idx = [i for i, ln in enumerate(claim.lines)
-               if ln.head is ChargeHead.ROOM and not ln.is_non_payable]
+               if ln.head is capped and not ln.is_non_payable]
         total = sum((claim.lines[i].amount for i in idx), Decimal(0))
         if idx and total >= room.amount:
             left = room.amount
@@ -337,6 +490,14 @@ def _match_line(d: InsurerDeduction, claim: ClaimInput, used: set[int]) -> int |
 
 def _why_nothing(category: str, spec: PolicySpec, claim: ClaimInput) -> str:
     """Why the engine deducts nothing of this kind on this claim."""
+    if category == "room" and claim.icu_days > 0:
+        icu = spec.room_rent.icu
+        eligible = (icu.value.resolve(_si(spec))
+                    if icu is not None and not icu.is_missing and icu.value is not None else None)
+        if eligible is None:
+            return "the policy as parsed states no ICU limit"
+        return (f"the ICU was charged at Rs {pe.inr(claim.room_rate_charged)} a "
+                f"day, within your ICU limit of Rs {pe.inr(eligible)} a day")
     if category == "room":
         eligible = pe._eligible_rate(spec)
         if eligible is None:
@@ -631,7 +792,8 @@ def audit(pp: PersonalPolicy, bill: Bill, settlement: Settlement | None = None) 
             "policy_pays_alternative": float(other.payable_amount),
             "moves_by": float(other.payable_amount - adj.payable_amount)})
 
-    notes = notes + _diagnostics_note(r.spec, rows)
+    stay = stay_facts(bill, claim.lines)
+    notes = notes + _diagnostics_note(r.spec, rows) + _icu_notes(r.spec, stay, claim, adj)
 
     comparison = None
     disputed: list[dict] = []
@@ -674,11 +836,20 @@ def audit(pp: PersonalPolicy, bill: Bill, settlement: Settlement | None = None) 
         "policy": {"insurer": r.spec.insurer, "product_name": r.spec.product_name,
                    "uin": r.spec.uin, "doc_id": r.spec.doc_id},
         "bill": {"gross": float(adj.gross_amount), "lines": rows,
-                 "room_rate_per_day": (float(claim.room_rate_charged)
+                 "room_rate_per_day": (None if claim.icu_days else
+                                       float(claim.room_rate_charged)
                                        if claim.room_rate_charged is not None else None),
-                 "room_days": claim.room_days_charged,
+                 "room_days": None if claim.icu_days else claim.room_days_charged,
                  "eligible_room_per_day": (float(pe._eligible_rate(r.spec))
-                                           if pe._eligible_rate(r.spec) else None)},
+                                           if pe._eligible_rate(r.spec) else None),
+                 # ward | icu | mixed | none; only "icu" is priced against
+                 # the ICU limit (a mixed stay is a recorded limitation)
+                 "stay": stay.kind,
+                 "icu_rate_per_day": (float(stay.icu_rate)
+                                      if stay.icu_rate is not None else None),
+                 "icu_days": stay.icu_days,
+                 "icu_checked": bool(claim.icu_days),
+                 "eligible_icu_per_day": _eligible_icu(r.spec)},
         "claim_level": claim_level,
         "policy_should_pay": float(adj.payable_amount),
         "you_bear": float(adj.gross_amount - adj.payable_amount),
