@@ -299,19 +299,22 @@ Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
 > Three things. First, terms worse than most of the 123 in-patient policies we
 > have that state the same term: for this policy, none is in the worst
 > quarter, and it says so rather than inventing a warning. Second, clauses a
-> trained model thinks can be read against you, which we mark provisional,
-> because people have not yet checked its labels. Third, what happens when
+> trained model thinks can be read against you. Two of us labelled 300
+> clauses by hand, and on those labels no kind of flag reaches the precision
+> we set, so every one is shown only as "possible", never as a finding.
+> Third, what happens when
 > such terms reach the Ombudsman: how often the policyholder won (on policy
 > exclusions, 305 of 629 decided complaints), with an award excerpt that has
 > the names removed.
 
-The second part (the model's clause flags, their counts and thresholds) is
-**pending lead/b6**: the B6/C4 stream replaces the silver-label model and its
-thresholds. Read no count from that panel until it merges.
+Do not read a count from the model panel aloud: every wording flag is shown
+as possible and none is supported (`reports/B6_dicey_terms.md`, HEADLINE
+N-B6-8, N-B6-12).
 
 **Pinned by** `tests/test_demo_screens.py::test_a3_star_net_plus_market_and_evidence`
 (market comparison, evidence, every model flag provisional); `tests/test_api_terms.py`,
-`tests/test_terms_market.py`. Evidence: `docs/TERM_FLAGS.md`, HEADLINE N-B6-3.
+`tests/test_terms_market.py`. Evidence: `docs/TERM_FLAGS.md`, `reports/B6_dicey_terms.md`;
+HEADLINE N-B6-3, N-B6-8, N-B6-12, N-C4-1.
 
 ---
 
