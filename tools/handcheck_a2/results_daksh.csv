@@ -1,31 +1,31 @@
 user_id,room_rate_per_day,policy_pays_rupees,minutes,notes
-U05,3000,154960.00,12,"SI 15,00,000 (schedule) + NCB 1,50,000 - paid 14,25,000 = cap 2,25,000. Room limit 2% x 15L = 30,000/day, never binds. Gloves 600 removed. 20% voluntary co-pay (schedule) after cap. No deductible. Waiting served (since 6-Dec-2024)."
+U05,3000,154960.00,,"Schedule SI 15L + NCB 1.5L - paid 14.25L = 2.25L available. Room limit not on schedule, so wording's 2% of schedule SI = Rs 30,000/day (never exceeded). Surgical gloves 600 removed. Waits served (insured since Dec 2024, 26 months > 24). Totals 193,700 / 214,700 / 256,700; the 12,000 option is capped at 225,000. Schedule voluntary co-pay 20% applied to all. Checked by hand."
 U05,6000,171760.00,,
 U05,12000,180000.00,,
-U08,3000,158800.00,12,"SI 3,00,000 (schedule); CB 0 (schedule states none, wording 10% ignored). Room limit Rs 3,000/day (wording), no proportionate clause, so payable 1,58,800 at every rate. Gloves 1,300 removed. Wording co-pay 20% is zone_mismatch only; no zone mismatch shown, so not applied (if applied: 127040.00 each). No deductible."
+U08,3000,158800.00,,"Schedule SI 3L. Wording room cap Rs 3,000/day: excess 15,000 (6k) and 45,000 (12k) removed, so all options give 158,800. Gloves 1,300 removed. No proportionate clause. Wording CB 10% ignored (schedule states none). Wording co-pay is zone-mismatch only and no zone or city mismatch is given, so not applied (judgement). Covered since 2019, so waits served."
 U08,6000,158800.00,,
 U08,12000,158800.00,,
-U12,4500,198360.00,12,"SI 3,00,000; CB nil. Room limit 2% x 3L = 6,000/day. Proportionate applies; wording exempts doctor, icu only, so lab, implant, pharmacy, nursing reduced by (1 - 6000/rate); surgeon exempt. Deductible 10,000 then 10% co-pay (schedule). Deduction rounded once per step (per-head rounding would give 163529.99 / 121950.01)."
+U12,4500,198360.00,,"Schedule SI 3L, deductible 10,000, co-pay 10%, CB nil. Room limit = 2% of 3L = 6,000/day. Proportionate applies with the wording's own exempt heads (doctor, icu), so implant, pharmacy, lab and nursing (138,600) are pro-rated: 9k option 46,200, 18k option 92,400 after room excess 15,000 / 60,000. Then deductible, then 10% co-pay. Inception 2022 (PED wait only)."
 U12,9000,163530.00,,
 U12,18000,121950.00,,
-U13,1250,223155.00,12,"SI 10,00,000 + NCB 2,50,000. Room limit Rs 5,000/day (schedule), never exceeded. No proportionate clause, no deductible. 10% voluntary co-pay (schedule). 1 day stay."
+U13,1250,223155.00,,"Schedule SI 10L + NCB 2.5L, room Rs 5,000/day, voluntary co-pay 10%. All room options are at or below 5,000, so no room deduction. Wording states no waiting periods or proportionate clause. Totals 247,950 / 249,200 / 251,700, less 10% co-pay."
 U13,2500,224280.00,,
 U13,5000,226530.00,,
-U15,1250,181125.00,12,"SI 15L + NCB 1.5L. Room limit Rs 3,000/day (schedule); only 5,000 binds: excess 6,000 plus proportionate 40% on surgeon, nursing, OT, anaesthetist (default exempt list: implant exempt). Deductible 10,000, then 10% co-pay. PED admission, 36-month PED wait served (since Oct 2019)."
+U15,1250,181125.00,,"Schedule SI 15L + NCB 1.5L, room Rs 3,000/day, aggregate deductible 10,000 (no claims paid yet, so full), voluntary co-pay 10%. Declared PED, but insured since 2019, so 36 months served. Only the 5,000 option breaches: room excess 6,000; proportionate with default exempt heads (implant exempt) on 114,300 x 0.4 = 45,720."
 U15,2500,184500.00,,
 U15,5000,144702.00,,
-U18,2000,0.00,12,"Covered continuously since 2027-02-23, admission 2027-03-15: 1-month initial waiting period not served (also 24-month specified-disease wait for cholecystectomy). Pays 0."
+U18,2000,0.00,,Covered continuously only since 2027-02-23; admission 2027-03-15 is inside the wording's 1-month initial waiting period (not an accident). Lap cholecystectomy would also fall in the 24-month specified-disease wait. Pays 0 for every room option.
 U18,4000,0.00,,
 U18,8000,0.00,,
-U20,1250,120000.00,12,"SI 3,00,000, CB nil, deductible/co-pay nil. Room limit Rs 7,500/day (schedule replaces wording 3,000), never binds. Gloves 600 removed. Claims paid 1,80,000 leaves 1,20,000, which caps every option."
+U20,1250,120000.00,,"Schedule room limit Rs 7,500/day overrides the wording's 3,000, so no room deduction. CB nil per schedule (wording's 25% ignored). Gloves 600 removed. Available SI 3L - 1.8L paid = 1.2L caps every option (totals 256,950 / 265,700 / 283,200). No deductible or co-pay. Dengue is not the declared PED (diabetes)."
 U20,2500,120000.00,,
 U20,5000,120000.00,,
-U24,4500,132800.00,12,"SI 7,50,000, NCB 0, paid 1,87,500 (cap 5,62,500). Room limit Rs 7,500/day (schedule). Proportionate applies, exempt doctor, icu: implant and pharmacy reduced by (1 - 7500/rate); anaesthetist treated as doctor (exempt). Aggregate deductible 25,000 applied in full."
+U24,4500,132800.00,,"Schedule SI 7.5L - 1.875L paid; schedule room Rs 7,500/day overrides 2%. Proportionate with wording's exempt heads (doctor, icu), so implant and pharmacy (127,300) are pro-rated: 9k option x 1/6 = 21,216.67, 18k option x 7/12 = 74,258.33. Aggregate deductible 25,000 subtracted per rule step 7. Judgement: with 1.875L already paid this year the aggregate deductible may already be used up; if so, add 25,000 to each figure."
 U24,9000,123583.33,,
 U24,18000,70541.67,,
-U28,2000,124500.00,12,"SI 5,00,000, CB nil, paid 3,00,000 (cap 2,00,000, not binding). Room limit Rs 3,000/day (schedule), no proportionate clause: room paid at 18,000 for 4,000 and 8,000. Deductible 25,000. Wording states no waiting periods, so none applied."
+U28,2000,124500.00,,"Schedule SI 5L - 3L paid = 2L available; schedule room Rs 3,000/day; deductible 25,000; co-pay nil. Wording states no waiting periods, so the inception 20 days before admission does not bar the claim (judgement). Room excess 6,000 (4k) and 30,000 (8k); no proportionate clause. Then deductible."
 U28,4000,130500.00,,
 U28,8000,130500.00,,
-U30,2000,175300.00,12,"SI 3,00,000 + CB 30,000. Room limit Rs 7,500/day (schedule replaces wording 2%); only 8,000 binds: excess 2,000 plus proportionate 1/16 on implant 64,400 and OT 24,900 (wording exempts doctor, icu; surgeon exempt). No deductible or co-pay."
+U30,2000,175300.00,,"Schedule SI 3L + CB 30,000; schedule room Rs 7,500/day overrides 2%. Only the 8,000 option breaches: excess 2,000; proportionate with exempt heads doctor, icu on implant + OT 89,300 x 1/16 = 5,581.25. No deductible or co-pay. Inception 2023 (PED wait only)."
 U30,4000,183300.00,,
 U30,8000,191718.75,,

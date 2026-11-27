@@ -1,162 +1,162 @@
 item_id,policy,field,answer,value,note
-p01:ayush_covered,p01,ayush_covered,both,true,B(i) p3: 'Ayush (In-patient Hospitalization) What is covered ... Ayush Treatment undergone'.
-p01:cataract_sub_limit,p01,cataract_sub_limit,b,none,"Cataract only in 24-month waiting list (C.B.ii p12); full PDF fetched, no cataract amount limit."
-p01:co_pay_condition,p01,co_pay_condition,both,age above 61,C.A p12: co-pay applies if 'Age at entry ... is 61 years or above' -> age-based.
-p01:co_pay_percent,p01,co_pay_percent,not_stated,,C.A p12: age 61+ at entry 'shall bear a Copayment per claim ... as specified in Product Benefit Table/Policy Schedule'; % not in wording (fetched full PDF: no benefit table).
-p01:maternity_waiting_months,p01,maternity_waiting_months,both,not covered,Perm. exclusion 26 p14: 'maternity or birth (including caesarean section)' excluded.
-p01:ped_waiting_months,p01,ped_waiting_months,not_stated,,C.B.iii p13: PED excluded 'until the time period specified in the Policy Schedule / Product Benefit Table'; no months in wording (48 is the PED definition look-back).
-p02:ayush_covered,p02,ayush_covered,not_stated,,AYUSH not mentioned in available pages.
-p02:cataract_sub_limit,p02,cataract_sub_limit,not_stated,,Cataract not mentioned (PA policy).
-p02:co_pay_condition,p02,co_pay_condition,both,none,No co-payment clause stated.
-p02:co_pay_percent,p02,co_pay_percent,both,0,"Group PA wording; no co-payment clause on available pages (p2,p7)."
-p02:day_care_covered,p02,day_care_covered,not_stated,,Only the definition 1.15 (p2); no benefit covering day care seen; PA policy covering accidents only (excl. (s) p7).
-p02:icu_limit,p02,icu_limit,not_stated,,PA policy; no ICU limit stated in available pages.
-p02:maternity_waiting_months,p02,maternity_waiting_months,b,not covered,Exclusion (q) p7: 'Resulting from pregnancy or childbirth' excluded.
-p02:proportionate_deduction,p02,proportionate_deduction,not_stated,,No proportionate-deduction clause in available pages (PA policy).
-p02:room_rent_limit,p02,room_rent_limit,not_stated,,PA policy; no room rent limit in available pages; source PDF not fetchable.
-p03:ayush_covered,p03,ayush_covered,other,false,AYUSH only in optional cover 3.2(b)(vi) p6; base covers (3.1) are death/disablement only.
-p03:cataract_sub_limit,p03,cataract_sub_limit,not_stated,,Cataract not mentioned (PA policy).
-p03:co_pay_condition,p03,co_pay_condition,both,none,No co-payment.
-p03:co_pay_percent,p03,co_pay_percent,both,0,No co-payment in wording (fetched: 'Co-payment: Not mentioned').
-p03:day_care_covered,p03,day_care_covered,other,false,"Day care appears only in 3.2(b) Hospitalisation Expenses due to Accident, which 3.2 lists as 'optional benefits'; base covers 3.1 = Death, PTD, PPD, Cumulative Bonus."
-p03:maternity_waiting_months,p03,maternity_waiting_months,not_stated,,Pregnancy/maternity not mentioned in wording (PA policy).
-p03:proportionate_deduction,p03,proportionate_deduction,not_stated,,No proportionate deduction clause anywhere (fetched full PDF).
-p04:ayush_covered,p04,ayush_covered,not_stated,,Drone policy; AYUSH not addressed.
-p04:cataract_sub_limit,p04,cataract_sub_limit,not_stated,,Drone policy; cataract not addressed.
-p04:co_pay_condition,p04,co_pay_condition,a,none,"No health co-payment; 5% is a hull deductible (Section 1 excl. 2, p7)."
-p04:co_pay_percent,p04,co_pay_percent,a,0,"Drone/UAV policy; the 5% p7 is a hull-damage deductible, not a health co-payment; no co-pay stated."
-p04:day_care_covered,p04,day_care_covered,not_stated,,Drone policy; day care not addressed.
-p04:maternity_waiting_months,p04,maternity_waiting_months,not_stated,,Base (hull/liability) has no medical cover; pregnancy exclusion p27 belongs to an add-on cover.
-p04:proportionate_deduction,p04,proportionate_deduction,not_stated,,Non-health (drone) policy; no proportionate deduction clause.
-p05:ayush_covered,p05,ayush_covered,not_stated,,AYUSH not mentioned; terms incorporated from MoU.
-p05:cataract_sub_limit,p05,cataract_sub_limit,not_stated,,Limits are 'up to the limits mentioned in the MoU' (p1); not in document.
-p05:co_pay_condition,p05,co_pay_condition,both,none,No co-payment stated.
-p05:co_pay_percent,p05,co_pay_percent,both,0,"3-page wording, no co-payment clause (p2 'no coinsurance arrangement' refers to risk sharing); terms in MoU."
-p05:day_care_covered,p05,day_care_covered,not_stated,,"Only incidental phrase 'day care procedures (as applicable)' in excl. 1 p2; coverage defined in MoU, not in wording."
-p05:maternity_waiting_months,p05,maternity_waiting_months,not_stated,,"Not mentioned; excl. 5 p3 is sex-change/fertility, not maternity."
-p05:proportionate_deduction,p05,proportionate_deduction,not_stated,,Not in wording; cover per MoU packages (p1).
-p06:cataract_sub_limit,p06,cataract_sub_limit,b,none,No cataract limit on available pages; p8 cond. 5 'Policy Year maximum is unlimited unless the limit is stated under the specific benefit'.
-p06:co_pay_condition,p06,co_pay_condition,a,always,p8 cond. 3-4: 'Coinsurance (if applicable) shall be borne by the Insured Person on each Claim'; all benefits subject to it unless otherwise specified.
-p06:maternity_waiting_months,p06,maternity_waiting_months,other,0,"Maternity is a base benefit (2.1.3 p12); no waiting period in months stated, only 'Conception must occur after the Policy Period Start Date'."
-p06:ped_waiting_months,p06,ped_waiting_months,a,0,p32: 'No waiting period shall be applicable for Pre-Existing Condition provided ... declared'.
-p06:post_hospitalisation_days,p06,post_hospitalisation_days,not_stated,,"No post-hospitalisation benefit seen; 90 days (p8 cond. 8, p12) is post-natal care only."
-p06:proportionate_deduction,p06,proportionate_deduction,both,true,Room Charges p9: 'shall bear the ratable proportion of the total Associate Medical Expenses'.
-p06:proportionate_exempt_heads,p06,proportionate_exempt_heads,cant_tell,,Operative clause p9 uses the defined term 'total Associate Medical Expenses'; its definition (where Care wordings list exempt heads) is not in the pages and the source PDF could not be fetched.
-p07:ayush_covered,p07,ayush_covered,both,true,"Coverage F p7: AYUSH up to 25% of SI max Rs 25,000."
-p07:cataract_sub_limit,p07,cataract_sub_limit,not_stated,,p9: 'liability for specified ailment / surgical procedure is up to the limits mentioned in the schedule'; no cataract amount in wording (fetched).
-p07:proportionate_deduction,p07,proportionate_deduction,both,true,p9: 'Expenses relating to hospitalization will be considered in proportion to the room rent limit'.
-p08:ayush_covered,p08,ayush_covered,b,false,Excl. (viii) 'Alternative Treatment' p32 for hospitalisation optional covers; base PA has no medical cover either.
-p08:cataract_sub_limit,p08,cataract_sub_limit,not_stated,,Cataract not mentioned (PA policy).
-p08:co_pay_condition,p08,co_pay_condition,a,none,No co-payment stated.
-p08:co_pay_percent,p08,co_pay_percent,a,0,Individual PA wording; no co-payment clause on available pages.
-p08:day_care_covered,p08,day_care_covered,other,false,Hospitalisation/day care only under 'Optional Covers related to Hospitalization occurring due to Injury' (p31); base PA does not cover; b cites only the definition.
-p08:maternity_waiting_months,p08,maternity_waiting_months,both,not covered,"Excl. (xxiii) p31: pregnancy, childbirth, maternity excluded."
-p08:proportionate_deduction,p08,proportionate_deduction,not_stated,,No proportionate clause; hospitalisation only under optional covers (excl. (b) heading p31).
-p09:co_pay_condition,p09,co_pay_condition,both,none,No co-payment stated.
-p09:co_pay_percent,p09,co_pay_percent,both,0,No co-payment clause on pages (only definition p1).
-p09:icu_limit,p09,icu_limit,b,no limit,C.I(a) p5 lists '2) ICU Charges' with no limit (room rent alone is per schedule); 'Proportionate deductions are not applicable for ICU charges'.
-p09:proportionate_exempt_heads,p09,proportionate_exempt_heads,a,"pharmacy, consumables, implants, medical devices, diagnostics, ICU charges","p5: AME 'does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics'; 'Proportionate deductions are not applicable for ICU charges'."
-p10:cataract_sub_limit,p10,cataract_sub_limit,b,none,Scope of cover 3.1-3.5 p4: only room (1%) and ICU (2%) sub-limits; cataract only in 24-month list.
-p10:co_pay_condition,p10,co_pay_condition,both,none,No co-payment stated.
-p10:co_pay_percent,p10,co_pay_percent,both,0,No co-payment clause on pages.
-p10:maternity_waiting_months,p10,maternity_waiting_months,both,not covered,Excl18 p5: maternity excluded.
-p10:proportionate_exempt_heads,p10,proportionate_exempt_heads,a,none,Operative 3.3(a) p4: 'ratable proportion of the Medical Expenses' with no exemption (def. 2.2.27 AME is not used by the operative clause).
-p11:cataract_sub_limit,p11,cataract_sub_limit,b,none,Fetched: cataract only in 24-month waiting list 4.1.2(f)(ii); no sub-limit.
-p11:co_pay_condition,p11,co_pay_condition,a,none,No age/zone/voluntary/general co-pay; the 20% is a Variant-2023 room-upgrade penalty.
-p11:co_pay_percent,p11,co_pay_percent,a,0,Only co-pay is 3.2 p5 'For Variant 2023 ... 20% co-payment will apply in case of higher room category' - not a general co-pay; fetched: no other co-pay.
-p11:post_hospitalisation_days,p11,post_hospitalisation_days,both,180,3.3 p5: '180 days after date of discharge'.
-p12:cataract_sub_limit,p12,cataract_sub_limit,cant_tell,,"Limits table p25 is cut off after item vii; source PDF not fetchable (robots blocked), so can't confirm whether a cataract cap exists."
-p12:co_pay_condition,p12,co_pay_condition,both,none,No co-payment stated.
-p12:co_pay_percent,p12,co_pay_percent,both,0,No co-payment on available pages.
-p12:post_hospitalisation_days,p12,post_hospitalisation_days,both,60,p25 vii: 'upto 60 days post hospitalisation'.
-p12:pre_hospitalisation_days,p12,pre_hospitalisation_days,both,30,p25 vii: '30days prior to hospitalisation'.
-p12:proportionate_exempt_heads,p12,proportionate_exempt_heads,both,"pharmacy, implants",p25 note a: 'medicines / pharmaceuticals and body implants would be payable on actual basis'.
-p12:room_rent_limit,p12,room_rent_limit,both,1% of deductible amount,Table p25: '1 % of the Deductible Amount (mentioned in the Policy Schedule) per day'.
-p12:specific_disease_waiting_months,p12,specific_disease_waiting_months,a,24,4.2 table p31: most listed conditions incl. cataract 24 months (ENT and PCOD 12 months).
-p13:ayush_covered,p13,ayush_covered,both,true,"C.F p5: AYUSH covered (up to Rs 10,000 for SI up to 4L)."
-p13:cataract_sub_limit,p13,cataract_sub_limit,both,"Rs 12,000 per eye","C.J p6: SI 2,00,000 'Up to 12,000/-per eye'."
-p13:co_pay_condition,p13,co_pay_condition,both,none,No co-payment.
-p13:co_pay_percent,p13,co_pay_percent,both,0,Fetched: no co-payment outside definitions.
-p13:icu_limit,p13,icu_limit,b,no limit,No ICU sub-limit in coverage table or elsewhere (fetched).
-p13:initial_waiting_days,p13,initial_waiting_days,both,30,Excl03 p9: 30 days.
-p13:maternity_waiting_months,p13,maternity_waiting_months,both,not covered,Excl18 p10.
-p13:room_rent_limit,p13,room_rent_limit,both,Rs 2000,"C.A p5: SI 2,00,000 'Up to 2,000/- per day' (lowest SI)."
-p14:ayush_covered,p14,ayush_covered,both,true,Base 3 p4: AYUSH inpatient for COVID up to SI.
-p14:cataract_sub_limit,p14,cataract_sub_limit,not_stated,,COVID-only policy; cataract not mentioned.
-p14:co_pay_condition,p14,co_pay_condition,both,none,No co-payment.
-p14:co_pay_percent,p14,co_pay_percent,both,0,No co-payment in benefits/exclusions p3-4.
-p14:icu_limit,p14,icu_limit,a,no limit,"Base cover 1.II p3: ICU/ICCU expenses up to SI, no cap."
-p14:maternity_waiting_months,p14,maternity_waiting_months,not_stated,,COVID-only policy; maternity not mentioned on pages.
-p14:post_hospitalisation_days,p14,post_hospitalisation_days,both,30,p4: 'fixed period of 30days from the date of discharge'.
-p14:pre_hospitalisation_days,p14,pre_hospitalisation_days,both,15,p4: 'fixed period of 15 days prior'.
-p14:proportionate_deduction,p14,proportionate_deduction,b,false,No room cap and no proportionate clause in benefits p3-4.
-p14:room_rent_limit,p14,room_rent_limit,a,no limit,Base cover 1 p3: room rent covered 'up to the Sum Insured'; no per-day cap.
-p15:cataract_sub_limit,p15,cataract_sub_limit,b,none,Hospitalization conditions p11 set no sub-limits; cataract only in 24-month list p17.
-p15:co_pay_condition,p15,co_pay_condition,b,none,Only co-pay is Optional Benefit 3.2.7 'If this Optional Benefit is opted' (p14); base product: none.
-p15:co_pay_percent,p15,co_pay_percent,both,0,Co-pay only via Optional Benefit 3.2.7 p14; base has none.
-p15:icu_limit,p15,icu_limit,both,no limit,3.1.1(ix)(ii) p11: ICU 'No limit'.
-p15:initial_waiting_days,p15,initial_waiting_days,both,30,Excl03 p18: 30 days.
-p15:proportionate_deduction,p15,proportionate_deduction,a,false,Base room 'No limit' p11; proportionate clause p13 only under Optional Benefit 3.2.2 Room Rent Modification.
-p15:proportionate_exempt_heads,p15,proportionate_exempt_heads,not_stated,,"Base cover has no proportionate deduction (no room limit); exempt-heads text (from AME definition, page not available) relates only to optional 3.2.2."
-p15:room_rent_limit,p15,room_rent_limit,both,no limit,3.1.1(ix)(i) p11: room rent 'No limit'.
-p15:specific_disease_waiting_months,p15,specific_disease_waiting_months,both,24,Excl02 p17: 24 months.
-p16:cataract_sub_limit,p16,cataract_sub_limit,b,none,Fetched: no cataract sub-limit; only 24-month waiting list.
-p16:co_pay_percent,p16,co_pay_percent,not_stated,,4.1 p6: 'Co-payment once chosen ... percentage of admissible claim amount You would have to bear'; no % stated in wording (fetched).
-p16:initial_waiting_days,p16,initial_waiting_days,both,30,Excl03 p7: 30 days.
-p16:ped_waiting_months,p16,ped_waiting_months,both,24,Excl01 p7: 24 months.
-p16:proportionate_deduction,p16,proportionate_deduction,b,false,Higher room -> 'additional 10% co-payment' (4.1(b) p6); fetched: no 'proportion'/'ratable' anywhere.
-p16:specific_disease_waiting_months,p16,specific_disease_waiting_months,both,24,Excl02 p7: 24 months.
-p17:ayush_covered,p17,ayush_covered,a,false,"AYUSH only in Section II(a) Outpatient, under 'Optional Covers' p8; base = tele-consultations."
-p17:cataract_sub_limit,p17,cataract_sub_limit,not_stated,,No cataract cover/limit in base (tele-consult); cataract only in waiting list p23 for optional Section III/IV.
-p17:co_pay_percent,p17,co_pay_percent,a,0,"Only co-pay is voluntary (p22 'If the Group Administrator opts for Voluntary Co-pay'), applying to optional Sections II/III; base none."
-p17:day_care_covered,p17,day_care_covered,a,false,"Day care only in Section III In-patient (p10 g), listed under 'Optional Covers' (p8); base = tele-consultations."
-p17:proportionate_deduction,p17,proportionate_deduction,not_stated,,"Base cover = tele-consultation only (Section I p8); room rent/proportionate clause p9 is in Section III In-patient, an optional cover ('cannot be opted if Section III ... is chosen')."
-p18:cataract_sub_limit,p18,cataract_sub_limit,both,"Rs 40,000 per eye","Platinum-Essential sub-limits p12: cataract per eye Rs 40,000 (Zone I); note Zone II Rs 30,000, Zone III Rs 20,000."
-p18:co_pay_condition,p18,co_pay_condition,a,always,C.I(21) p20: mandatory co-pay 'shall apply to all payable claims amount'.
-p18:co_pay_percent,p18,co_pay_percent,not_stated,,C.I(21) p20: 'A mandatory Co-payment as specified in the Policy Schedule shall apply to all payable claims'; % not in wording (fetched). Zone co-pay 10/15/25% only for higher-zone treatment.
-p18:maternity_waiting_months,p18,maternity_waiting_months,a,not covered,"Maternity Expenses is an Optional Cover (C.V.39, fetched); base: Excl18 p54 excludes childbirth."
-p18:ped_waiting_months,p18,ped_waiting_months,not_stated,,Excl01 p54: months 'as specified in the Policy Schedule / ... Product Benefit Table'; not in wording (fetched).
-p18:specific_disease_waiting_months,p18,specific_disease_waiting_months,both,24,Excl02 p54: 24 months.
-p19:cataract_sub_limit,p19,cataract_sub_limit,a,none,Cataract sub-limit only 'If this Optional Benefit is opted' (p12); base none.
-p19:co_pay_percent,p19,co_pay_percent,both,0,Base none; co-pay only via Optional Benefit 3.2.7 Voluntary Co-payment p13.
-p19:initial_waiting_days,p19,initial_waiting_days,both,30,Excl03 p18: 30 days.
-p19:post_hospitalisation_days,p19,post_hospitalisation_days,both,90,p9: '90 days immediately after ... discharge'.
-p19:proportionate_exempt_heads,p19,proportionate_exempt_heads,a,"pharmacy, consumables, implants, medical devices, diagnostics",Def. AME p5: not part of AME 'Cost of pharmacy and consumables; Cost of implants and medical devices; Cost of diagnostics' (operative clause uses AME).
-p19:room_rent_limit,p19,room_rent_limit,both,1% of sum insured,p9/p12: SI<Rs 5L eligibility 'Up to 1% of SI per day' (lowest SI).
-p19:specific_disease_waiting_months,p19,specific_disease_waiting_months,both,24,Excl02 p18: 24 months.
-p20:cataract_sub_limit,p20,cataract_sub_limit,b,none,Cataract only in 24-month list p10; benefit schedule p28 shows no cataract sub-limit.
-p20:co_pay_percent,p20,co_pay_percent,b,20,VIII.11 p15: 'A compulsory Co-payment of 20% is applicable on all claims for Insured Persons aged 65 years and above'.
-p20:icu_limit,p20,icu_limit,b,no limit,p6 In-patient b. 'Intensive Care Unit charges for accommodation in ICU' with no cap; benefit schedule p28 has none.
-p20:maternity_waiting_months,p20,maternity_waiting_months,a,not covered,Benefit schedule p28: Maternity Expenses 'Not Available' for Protect (lowest plan); 48 months only for higher plans.
-p21:ayush_covered,p21,ayush_covered,both,true,p2: AYUSH inpatient covered.
-p21:cataract_sub_limit,p21,cataract_sub_limit,both,none,No cataract sub-limit; cataract only in waiting list.
-p21:co_pay_condition,p21,co_pay_condition,b,zone,Zone-wise co-pay 10.14 p24 is the base-product co-pay; 5.1 co-pay applies only if selected.
-p21:co_pay_percent,p21,co_pay_percent,other,20,"10.14 p24: 'If You select Zone 2, then 20% Co-payment will apply for treatment in Mumbai ... Delhi NCR, Kolkata & Gujarat'; voluntary co-pay 5.1 p15 is an opted option with % not stated; b's 10 is wrong."
-p21:proportionate_exempt_heads,p21,proportionate_exempt_heads,a,"pharmacy, consumables, implants","1 p1: AME = room rent, nursing, practitioners' fees, investigations/diagnostics, OT, ICU; so medicines/drugs, consumables, implants are not pro-rated."
-p22:co_pay_percent,p22,co_pay_percent,a,0,Benefit xxxvi p18: 10% co-pay (Premium plan) only for treatment in non-network hospitals; fixed-amount co-pay is optional (3.2.2 p33); none applies to all claims.
-p22:icu_limit,p22,icu_limit,both,2% of sum insured,Benefit table p10: '2% of the Sum Insured per day'.
-p22:post_hospitalisation_days,p22,post_hospitalisation_days,both,60,60 days for PREMIUM (lowest) plan p7/p15.
-p22:room_rent_limit,p22,room_rent_limit,both,1% of sum insured,Benefit table p10: '1 % of the Sum Insured per day'.
-p22:specific_disease_waiting_months,p22,specific_disease_waiting_months,a,24,"4.2 table p37: most conditions incl. cataract 2 years (ENT, PCOD 1 year; joint replacement 3 years)."
-p23:co_pay_condition,p23,co_pay_condition,both,none,No co-payment stated.
-p23:co_pay_percent,p23,co_pay_percent,both,0,No co-payment clause on pages.
-p23:ped_waiting_months,p23,ped_waiting_months,not_stated,,Excl01 p23: 'until the expiry of months as specified in the Policy Schedule / Product Benefit Table'.
-p23:proportionate_exempt_heads,p23,proportionate_exempt_heads,other,"pharmacy, consumables, implants, medical devices, diagnostics, ICU charges","Def. 52 p4: AME 'does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics'; p6 (iii) 'Proportionate deductions are not applicable for ICU charges'."
-p24:ayush_covered,p24,ayush_covered,both,true,p10: AYUSH Treatment benefit.
-p24:cataract_sub_limit,p24,cataract_sub_limit,a,none,No cataract sub-limit in this policy; 'Benefit 2: Cataract Treatment' p15 refers to the sub-limit of another active base policy.
-p24:co_pay_condition,p24,co_pay_condition,both,none,No co-payment stated.
-p24:co_pay_percent,p24,co_pay_percent,both,0,No co-payment on pages.
-p24:day_care_covered,p24,day_care_covered,both,true,p9: 'all Day Care Treatments' covered.
-p24:initial_waiting_days,p24,initial_waiting_days,both,30,Excl03: 30 days (p16/17).
-p24:maternity_waiting_months,p24,maternity_waiting_months,both,not covered,Excl18 maternity excluded (p18).
-p24:ped_waiting_months,p24,ped_waiting_months,both,36,Excl01: 36 months (p16).
-p24:post_hospitalisation_days,p24,post_hospitalisation_days,both,90,p9: 90 days after.
-p24:pre_hospitalisation_days,p24,pre_hospitalisation_days,both,60,p9: 60 days prior.
-p24:proportionate_deduction,p24,proportionate_deduction,both,true,Room 'Single Private AC room' p10; 'shall bear the ratable proportion of the total Associate Medical Expenses'.
-p24:proportionate_exempt_heads,p24,proportionate_exempt_heads,a,"pharmacy, consumables, implants, medical devices, diagnostics",Def. 2.2.2 p6: not part of AME 'Cost of pharmacy and consumables; Cost of implants and medical devices; Cost of diagnostics'.
-p24:specific_disease_waiting_months,p24,specific_disease_waiting_months,both,24,Excl02: 24 months (p16).
-p25:cataract_sub_limit,p25,cataract_sub_limit,both,none,No cataract sub-limit; benefit tables p70/p74 show none.
-p25:co_pay_condition,p25,co_pay_condition,both,zone,Zone-wise co-payment 6.2.11 p57.
-p25:co_pay_percent,p25,co_pay_percent,b,20,"6.2.11 p57: 'If You select Zone 2, then 20% Co-payment will apply for treatment in Mumbai ...'."
-p25:proportionate_exempt_heads,p25,proportionate_exempt_heads,other,"pharmacy, consumables, implants, diagnostics, ICU charges","3.1 cond. b p11: AME 'shall include Room Rent, nursing charges, Medical Practitioners' fees and operation theatre charges' only; medicines, consumables, implants, diagnostics, ICU not pro-rated."
-p25:room_rent_limit,p25,room_rent_limit,b,"Rs 3,000 per day or Shared Room","Lowest SI is Family First Silver (1 Lac) p74: 'Option 1: Rs 3,000 per day or Shared Room; whichever is lower'."
+p01:co_pay_percent,p01,co_pay_percent,not_stated,,p12 Sec C.A: co-pay for entry age 61+ is 'as specified in Product Benefit Table/Policy Schedule' (not in PDF); no co-pay on all claims stated
+p01:co_pay_condition,p01,co_pay_condition,other,age above 60 (entry age 61 or above),p12 Sec C.A: applies if Age at entry of insured/eldest is 61 years or above; 'age above 61' would exclude age 61
+p01:ped_waiting_months,p01,ped_waiting_months,not_stated,,p13 C.B.iii: PED wait is 'the time period specified in the Policy Schedule / Product Benefit Table'; 48 months is only the PED definition look-back (p23 def 47)
+p01:maternity_waiting_months,p01,maternity_waiting_months,both,not covered,"p14 permanent exclusion 26: pregnancy, maternity, birth incl. caesarean excluded (ectopic only)"
+p01:ayush_covered,p01,ayush_covered,both,true,p3: AYUSH in-patient treatment covered on reimbursement up to limits
+p01:cataract_sub_limit,p01,cataract_sub_limit,b,none,No cataract-specific sub-limit in wording; cataract appears only in the specific-disease waiting list (p12) and day-care list
+p05:co_pay_percent,p05,co_pay_percent,both,0,"No co-payment stated anywhere (the 'no coinsurance arrangement' line on p2 is about risk-sharing between insurers, not co-pay)"
+p05:co_pay_condition,p05,co_pay_condition,both,none,No co-payment stated anywhere
+p05:proportionate_deduction,p05,proportionate_deduction,not_stated,,"PM-JAY group policy: benefits are the 1350 packages 'as detailed in MoU' and limits 'mentioned in the MoU' (p1), which is not in the PDF; claims paid at package rates; no room-rent proportion clause"
+p05:maternity_waiting_months,p05,maternity_waiting_months,not_stated,,"PM-JAY group policy: benefits are the 1350 packages 'as detailed in MoU' and limits 'mentioned in the MoU' (p1), which is not in the PDF; B's quote is the sex-change/HRT exclusion (p3), not maternity"
+p05:day_care_covered,p05,day_care_covered,not_stated,,"Exclusion 1 (p2) mentions 'day care procedures (as applicable)'; which procedures apply is in the MoU. PM-JAY group policy: benefits are the 1350 packages 'as detailed in MoU' and limits 'mentioned in the MoU' (p1), which is not in the PDF"
+p05:ayush_covered,p05,ayush_covered,not_stated,,"AYUSH not mentioned; PM-JAY group policy: benefits are the 1350 packages 'as detailed in MoU' and limits 'mentioned in the MoU' (p1), which is not in the PDF"
+p05:cataract_sub_limit,p05,cataract_sub_limit,not_stated,,"Package limits are in the MoU; PM-JAY group policy: benefits are the 1350 packages 'as detailed in MoU' and limits 'mentioned in the MoU' (p1), which is not in the PDF"
+p06:co_pay_condition,p06,co_pay_condition,a,always,p8 note 3-4: Coinsurance borne on each claim; all covered benefits subject to Coinsurance unless otherwise specified; Annexure IV (p52): coinsurance applies to in-patient/day-care. Percentage is in the schedule
+p06:proportionate_deduction,p06,proportionate_deduction,both,true,"p9 In-patient Care, Room Charges: insured bears ratable proportion of total Associate Medical Expenses if room exceeds eligible category (single private room)"
+p06:proportionate_exempt_heads,p06,proportionate_exempt_heads,a,none,p9: proportion applies to 'total Associate Medical Expenses (including applicable surcharge and taxes)'; no heads exempted
+p06:ped_waiting_months,p06,ped_waiting_months,a,0,4.2 A (p32): 'No waiting period shall be applicable for Pre-Existing Condition' if declared and incorporated in schedule
+p06:maternity_waiting_months,p06,maternity_waiting_months,other,0,"2.1.3 Maternity Benefits (p12) are a base benefit; no waiting period stated, only 'Conception must occur after the Policy Period Start Date'; B's 'not covered' is wrong"
+p06:post_hospitalisation_days,p06,post_hospitalisation_days,not_stated,,No general post-hospitalisation benefit in the wording; the 90 days (p12) is post-natal care under the maternity benefit
+p06:cataract_sub_limit,p06,cataract_sub_limit,b,none,No cataract sub-limit anywhere in the wording
+p07:proportionate_deduction,p07,proportionate_deduction,both,true,p5 (associated medical expenses) and p9: expenses considered in proportion to the room rent limit in the schedule
+p07:ayush_covered,p07,ayush_covered,both,true,p7 Benefit F: AYUSH treatment in govt/recognised institute up to 25% of sum insured
+p07:cataract_sub_limit,p07,cataract_sub_limit,not_stated,,p9: 'company's liability for specified ailment / surgical procedure is up to the limits mentioned in the schedule' - schedule not in PDF; cataract otherwise appears only in the specific-disease waiting list (p10)
+p09:co_pay_percent,p09,co_pay_percent,both,0,Only the co-payment definition (p1 def 7); no co-pay clause in the base product
+p09:co_pay_condition,p09,co_pay_condition,both,none,No co-pay clause in the base product
+p09:icu_limit,p09,icu_limit,b,no limit,p5 In-patient: '2) ICU Charges' listed with no limit (room rent alone is 'up to the limits in the Schedule'); proportionate deduction not applied to ICU
+p09:proportionate_exempt_heads,p09,proportionate_exempt_heads,a,"pharmacy, consumables, implants, medical devices, diagnostics, ICU charges","p5: Associated Medical Expenses exclude pharmacy and consumables, implants and medical devices, diagnostics; and 'Proportionate deductions are not applicable for ICU charges' - A lists all of these, B omits medical devices and ICU"
+p10:co_pay_percent,p10,co_pay_percent,both,0,Only the co-payment definition 2.1.8 (p2); no co-pay clause
+p10:co_pay_condition,p10,co_pay_condition,both,none,No co-pay clause
+p10:proportionate_exempt_heads,p10,proportionate_exempt_heads,a,none,"Operative clause 3.3(a) (p4): insured bears ratable proportion of 'the Medical Expenses (including surcharge or taxes)' - no heads exempted. (Definition 2.2.27 lists Associate Medical Expenses, but the operative clause uses all Medical Expenses)"
+p10:maternity_waiting_months,p10,maternity_waiting_months,both,not covered,"Excl18 Maternity (p5): childbirth, miscarriage, MTP excluded"
+p10:cataract_sub_limit,p10,cataract_sub_limit,b,none,Cataract appears only in the 24-month specific-disease list (p4 f.IV); no cataract sub-limit
+p11:co_pay_percent,p11,co_pay_percent,b,20,"p5: Variant 2023 has a 20% co-payment, applying when a room category above Shared Room is taken (conditional co-pay, condition recorded in co_pay_condition). Judgement: percent recorded as 20 rather than 0"
+p11:co_pay_condition,p11,co_pay_condition,other,higher room category than shared room (Variant 2023 only),"p5: 'For Variant 2023 ... room type capping up to Shared Room. 20% co-payment will apply in case of higher room category'. This is not a voluntary co-pay, and 'none' ignores it"
+p11:post_hospitalisation_days,p11,post_hospitalisation_days,both,180,p5: 180 days after date of discharge
+p11:cataract_sub_limit,p11,cataract_sub_limit,b,none,Cataract appears only in the specific-disease waiting list (p9 f.ii); no cataract sub-limit
+p12:co_pay_percent,p12,co_pay_percent,both,0,No co-pay clause in the health section (only a contribution mention on p~40)
+p12:co_pay_condition,p12,co_pay_condition,both,none,No co-pay clause
+p12:room_rent_limit,p12,room_rent_limit,both,1% of deductible amount,"p25 table I(i): Room, Boarding and Nursing 1% of the Deductible Amount (in schedule) per day"
+p12:proportionate_exempt_heads,p12,proportionate_exempt_heads,both,"pharmacy, implants","p25 note a: other expenses payable per entitled room rent, 'However, medicines / pharmaceuticals and body implants would be payable on actual basis'"
+p12:specific_disease_waiting_months,p12,specific_disease_waiting_months,other,24 (12 for benign ENT disorders and PCOD),"4.2 table (p31-32): benign ENT disorders and polycystic ovarian disease 12 months; all other listed conditions (hernia, cataract, calculus etc.) 24 months"
+p12:pre_hospitalisation_days,p12,pre_hospitalisation_days,both,30,p25 I(vii): 30 days prior
+p12:post_hospitalisation_days,p12,post_hospitalisation_days,both,60,p25 I(vii): up to 60 days post
+p12:cataract_sub_limit,p12,cataract_sub_limit,b,none,Cataract only in the 24-month waiting list (p31) and day-care list; no sub-limit
+p13:co_pay_percent,p13,co_pay_percent,both,0,No co-pay clause in the wording
+p13:co_pay_condition,p13,co_pay_condition,both,none,No co-pay clause
+p13:room_rent_limit,p13,room_rent_limit,both,Rs 2000,"C.A table (p5): SI Rs 2,00,000 (lowest) up to Rs 2,000 per day (Rs 5,000 for 3-4L; single standard AC for 5L+)"
+p13:icu_limit,p13,icu_limit,b,no limit,No ICU limit anywhere in Section C (p5-6); only room/boarding/nursing is capped
+p13:initial_waiting_days,p13,initial_waiting_days,both,30,Excl 03 (p9): 30 days from first policy commencement except accidents
+p13:maternity_waiting_months,p13,maternity_waiting_months,both,not covered,"Excl 18 Maternity (p10): childbirth, miscarriage, MTP excluded"
+p13:ayush_covered,p13,ayush_covered,both,true,"C.F (p5): AYUSH covered, SI up to 4L limit Rs 10,000 per policy period"
+p13:cataract_sub_limit,p13,cataract_sub_limit,both,"Rs 12,000 per eye","C.J (p6): SI Rs 2,00,000 up to Rs 12,000 per eye, per policy period"
+p14:co_pay_percent,p14,co_pay_percent,both,0,No co-pay clause (Corona Kavach)
+p14:co_pay_condition,p14,co_pay_condition,both,none,No co-pay clause
+p14:room_rent_limit,p14,room_rent_limit,a,no limit,"Base Cover 1 (p3): room rent, boarding, nursing indemnified 'up to the Sum Insured'; no per-day room limit"
+p14:icu_limit,p14,icu_limit,a,no limit,Base Cover 1.II (p3): ICU/ICCU expenses up to the Sum Insured; no per-day limit
+p14:proportionate_deduction,p14,proportionate_deduction,b,false,No proportionate-deduction clause anywhere; room rent is not capped
+p14:maternity_waiting_months,p14,maternity_waiting_months,b,not covered,COVID-only policy: covers only COVID hospitalisation (p3); no maternity benefit
+p14:pre_hospitalisation_days,p14,pre_hospitalisation_days,both,15,p4: fixed 15 days prior
+p14:post_hospitalisation_days,p14,post_hospitalisation_days,both,30,p4: fixed 30 days from discharge
+p14:ayush_covered,p14,ayush_covered,both,true,p4: AYUSH in-patient treatment for COVID up to sum insured
+p14:cataract_sub_limit,p14,cataract_sub_limit,b,none,COVID-only policy; no cataract sub-limit
+p15:co_pay_percent,p15,co_pay_percent,both,0,"Base product has no co-pay; co-payment only if the Co-payment optional benefit (or Smart Select 20%) is opted (p8 note 4, p12-14)"
+p15:co_pay_condition,p15,co_pay_condition,b,none,"Base product only: co-pay exists only as an opted Optional Benefit (Co-payment / Smart Select), so base condition is none; 'voluntary' describes the optional cover"
+p15:room_rent_limit,p15,room_rent_limit,both,no limit,Base Hospitalization conditions (p11): eligible Room Rent/Category is 'No limit'
+p15:icu_limit,p15,icu_limit,both,no limit,p11: eligible ICU Charges 'No limit'
+p15:proportionate_deduction,p15,proportionate_deduction,a,false,"Base product has no room limit (p11), so no proportionate deduction; the ratable-proportion clause (p13) belongs to the Room Rent Modification optional benefit"
+p15:proportionate_exempt_heads,p15,proportionate_exempt_heads,b,"Cost of pharmacy and consumables, Cost of implants and medical devices, Cost of diagnostics","Definition 2.2.2 note 1 (p6): pharmacy and consumables, implants and medical devices, diagnostics are not associate medical expenses (relevant only if the optional room limit applies)"
+p15:initial_waiting_days,p15,initial_waiting_days,both,30,Excl03 (p17-18): 30 days except accidents
+p15:specific_disease_waiting_months,p15,specific_disease_waiting_months,both,24,4.1(a)(ii) (p17): listed conditions excluded until 24 months of continuous coverage
+p15:cataract_sub_limit,p15,cataract_sub_limit,b,none,Cataract only in the named-ailment waiting list; no sub-limit
+p16:co_pay_percent,p16,co_pay_percent,not_stated,,"4.1 (p6): co-payment is chosen by the insured and 'once chosen can not be changed'; the percentage is in the schedule, not in the PDF. A's 0 is wrong (co-pay applies to all claims except ambulance/health check-up)"
+p16:proportionate_deduction,p16,proportionate_deduction,b,false,No proportionate-deduction clause; instead 4.1(b) (p6) adds a 10% co-payment if a higher room category than eligible is taken
+p16:initial_waiting_days,p16,initial_waiting_days,both,30,p7: 30 days from first policy commencement except accidents
+p16:ped_waiting_months,p16,ped_waiting_months,both,24,p7: PED excluded until 24 months of continuous coverage
+p16:specific_disease_waiting_months,p16,specific_disease_waiting_months,both,24,p7: listed conditions excluded until 24 months
+p16:cataract_sub_limit,p16,cataract_sub_limit,b,none,Cataract only in the specific-disease list (p7); no sub-limit
+p17:co_pay_percent,p17,co_pay_percent,a,0,Only a Voluntary Co-payment if the Group Administrator opts for it (p22); none on all claims in the base product
+p17:proportionate_deduction,p17,proportionate_deduction,not_stated,,"Proportion clause sits in Section III In-patient Hospitalization (p9), an optional cover; Star Group OPD Care: Section I Base Cover is tele-consultation only (p8); Sections II-X (OPD, in-patient hospitalisation, etc.) are optional covers"
+p17:day_care_covered,p17,day_care_covered,a,false,"'All day care treatments are covered' is Section III(g) (p10), an optional cover; Star Group OPD Care: Section I Base Cover is tele-consultation only (p8); Sections II-X (OPD, in-patient hospitalisation, etc.) are optional covers"
+p17:ayush_covered,p17,ayush_covered,a,false,"AYUSH appears only in optional Section II(a) OPD consultation (p8); Star Group OPD Care: Section I Base Cover is tele-consultation only (p8); Sections II-X (OPD, in-patient hospitalisation, etc.) are optional covers"
+p17:cataract_sub_limit,p17,cataract_sub_limit,not_stated,,"No hospitalisation in the base cover; cataract appears only in a waiting-period list (p23). Star Group OPD Care: Section I Base Cover is tele-consultation only (p8); Sections II-X (OPD, in-patient hospitalisation, etc.) are optional covers"
+p18:co_pay_percent,p18,co_pay_percent,not_stated,,C.I(21) Mandatory Co-payment (p20) 'as specified in the Policy Schedule' applies to all claims - percentage not in PDF. B's 10% is only the zone co-pay for a Zone II payer treated in Zone I (p67; 15%/25% for Zone III)
+p18:co_pay_condition,p18,co_pay_condition,a,always,C.I(21) (p20): mandatory co-payment applies to all payable claims (unless waiver opted). A separate zone co-pay (C.I(20)) also exists for treatment in a higher zone
+p18:ped_waiting_months,p18,ped_waiting_months,not_stated,,Excl01 (p54): PED excluded for 'the number of months ... as specified in the Policy Schedule / Certificate of Insurance / Product Benefit Table' - not in PDF
+p18:specific_disease_waiting_months,p18,specific_disease_waiting_months,both,24,Excl02 (p54): 24 months
+p18:maternity_waiting_months,p18,maternity_waiting_months,a,not covered,"Maternity Expenses is an Optional Cover C.V(39) (p~49, 48-month wait); base product excludes maternity under Excl18 (p57)"
+p18:cataract_sub_limit,p18,cataract_sub_limit,other,"Rs 40,000 per eye in Zone I (Rs 30,000 Zone II, Rs 20,000 Zone III); Platinum-Essential plan only","C.I(1) Sub-limits (p12): only 'For Platinum - Essential Plan', cataract incl. lens per eye Zone I Rs 40,000 / Zone II Rs 30,000 / Zone III Rs 20,000; other plans have no cataract sub-limit"
+p19:co_pay_percent,p19,co_pay_percent,both,0,Co-payment only under Optional Benefit 3.2.7 Voluntary Co-payment (p13); none in the base product
+p19:room_rent_limit,p19,room_rent_limit,both,1% of sum insured,3.1.1 room conditions (p9): schedule states eligibility; Room Rent & ICU Modification table (p12) shows base 'From Eligibility' for SI < Rs 5L = up to 1% of SI per day (Single Private AC for SI >= 5L)
+p19:proportionate_exempt_heads,p19,proportionate_exempt_heads,a,"pharmacy, consumables, implants, medical devices, diagnostics",Definition 2.2.3 note 1 (p5): pharmacy and consumables; implants and medical devices; diagnostics are not associate medical expenses - B omits medical devices and diagnostics
+p19:initial_waiting_days,p19,initial_waiting_days,both,30,Excl03 (p18): 30 days except accidents
+p19:specific_disease_waiting_months,p19,specific_disease_waiting_months,both,24,Excl02 (p18): 24 months
+p19:post_hospitalisation_days,p19,post_hospitalisation_days,both,90,3.1.1(vi)(II) (p9): 90 days after discharge
+p19:cataract_sub_limit,p19,cataract_sub_limit,a,none,Cataract sub-limit exists only if Optional Benefit 3.2.6 Sub-Limit on Specified Diseases is opted (p12); base product has none
+p20:co_pay_percent,p20,co_pay_percent,b,20,VIII.11 Mandatory Co-pay (p15): compulsory 20% on all claims for insured persons aged 65+ (age-gated; voluntary 10/20% and out-of-zone co-pay are separate options)
+p20:icu_limit,p20,icu_limit,b,no limit,II.1(b) (p6): ICU charges covered with no per-day limit
+p20:maternity_waiting_months,p20,maternity_waiting_months,a,not covered,CIS table (p2): Maternity Expenses 'Not Available' for the Protect plan (lowest SI 2.5L); 48-month wait applies only to Plus and above
+p20:cataract_sub_limit,p20,cataract_sub_limit,b,none,Cataract appears only in waiting-period lists and day-care list; no sub-limit
+p21:co_pay_percent,p21,co_pay_percent,other,20,"5.1 (p15): co-payment only if a co-payment option is chosen in the proposal (no % in PDF). 10.x zones (p24): Zone 2 policies bear 20% for treatment in Mumbai/Navi Mumbai/Thane, Delhi NCR, Kolkata, Gujarat (not for platinum). B's 10% is not in the wording"
+p21:co_pay_condition,p21,co_pay_condition,b,zone,p24: the only co-pay fixed in the wording is the zone-wise 20% co-pay for Zone 2 policies treated in listed cities; 5.1 co-pay is an opted cost-sharing option
+p21:proportionate_exempt_heads,p21,proportionate_exempt_heads,a,"pharmacy, consumables, implants","3.1 condition b (p1) and def 11.4: Associated Medical Expenses = room, nursing, practitioner fees, investigations/diagnostics, OT, ICU; medicines/drugs, consumables and implants are outside it"
+p21:ayush_covered,p21,ayush_covered,both,true,p2: in-patient AYUSH treatment covered
+p21:cataract_sub_limit,p21,cataract_sub_limit,both,none,Cataract only in specific waiting list (p~15); no sub-limit
+p22:co_pay_percent,p22,co_pay_percent,b,10,"Benefit table xxxvi (p18): Premium plan (lowest SI) 10% co-payment for treatment in non-network hospitals (Elite 5%, Royal n/a). Conditional co-pay; fixed-amount co-pay 3.2.2 (p33) is optional. Judgement: percent recorded as 10 rather than 0"
+p22:room_rent_limit,p22,room_rent_limit,both,1% of sum insured,Benefit table ii (p10): Premium plan 1% of SI per day
+p22:icu_limit,p22,icu_limit,both,2% of sum insured,Benefit table iii (p10): Premium plan 2% of SI per day
+p22:specific_disease_waiting_months,p22,specific_disease_waiting_months,other,24 (12 for benign ENT and PCOD; 36 for joint replacement and age-related osteoarthritis/osteoporosis),"4.2 table (p37): 1 year for benign ENT and PCOD, 3 years for joint replacement/osteoarthritis, 90 days hypertension/diabetes, 2 years for the rest"
+p22:post_hospitalisation_days,p22,post_hospitalisation_days,both,60,"p7/p15: 60 days for Premium plan (90 Elite, 180 Royal)"
+p23:co_pay_percent,p23,co_pay_percent,both,0,No co-payment anywhere in the wording
+p23:co_pay_condition,p23,co_pay_condition,both,none,No co-payment anywhere in the wording
+p23:proportionate_exempt_heads,p23,proportionate_exempt_heads,other,"pharmacy, consumables, implants, medical devices, diagnostics, ICU charges","Def 52 (p4): Associated Medical Expenses exclude pharmacy and consumables, implants and medical devices, diagnostics; In-patient condition (iii) (p6): proportionate deductions not applicable for ICU charges. A omits ICU, B lists only ICU"
+p23:ped_waiting_months,p23,ped_waiting_months,not_stated,,Excl01 (p23): PED excluded for 'months as specified in the Policy Schedule / Product Benefit Table' - not in PDF; 36 months is only the PED definition look-back (def 35)
+p24:co_pay_percent,p24,co_pay_percent,both,0,Only the co-payment definition 2.1.9; no co-pay clause in base
+p24:co_pay_condition,p24,co_pay_condition,both,none,No co-pay clause
+p24:proportionate_deduction,p24,proportionate_deduction,both,true,3.1.1 room conditions iv (p9-10): insured bears ratable proportion of total Associate Medical Expenses
+p24:proportionate_exempt_heads,p24,proportionate_exempt_heads,a,"pharmacy, consumables, implants, medical devices, diagnostics",Def 2.2.2 note 1 (p6): pharmacy and consumables; implants and medical devices; diagnostics are not associate medical expenses; B drops medical devices
+p24:initial_waiting_days,p24,initial_waiting_days,both,30,Excl03 (p16-17): 30 days except accidents
+p24:ped_waiting_months,p24,ped_waiting_months,both,36,Excl01 (p15-16): 36 months
+p24:specific_disease_waiting_months,p24,specific_disease_waiting_months,both,24,Excl02 (p16): 24 months
+p24:maternity_waiting_months,p24,maternity_waiting_months,both,not covered,Excl18 Maternity (p17-18)
+p24:pre_hospitalisation_days,p24,pre_hospitalisation_days,both,60,p8-9: 60 days before admission
+p24:post_hospitalisation_days,p24,post_hospitalisation_days,both,90,p8-9: 90 days after discharge
+p24:day_care_covered,p24,day_care_covered,both,true,p8-9: all Day Care Treatments covered up to SI
+p24:ayush_covered,p24,ayush_covered,both,true,3.1.1(viii) (p9-10): AYUSH up to SI
+p24:cataract_sub_limit,p24,cataract_sub_limit,a,none,No cataract sub-limit in this product; cataract appears only in named-ailment waiting list and in the Enhance Plus Plan B example referring to the separate base policy's limit (p~45)
+p25:co_pay_percent,p25,co_pay_percent,b,20,"p57: if Zone 2 selected, 20% co-payment for treatment in Mumbai/Navi Mumbai/Thane, Delhi NCR, Kolkata, Gujarat (zone-gated; condition recorded separately). Judgement: percent recorded as 20 rather than 0"
+p25:co_pay_condition,p25,co_pay_condition,both,zone,p57: zone-wise co-payment
+p25:room_rent_limit,p25,room_rent_limit,b,"Rs 3,000 per day or Shared Room","Annexure II (p74): lowest SI is Family First Silver (Rs 1 lac): Room rent Option 1 'Rs 3,000 per day or Shared Room; whichever is lower' (Option 2 Rs 5,000/single). Individual/Floater Silver (5L+) is SI except suite (p70)"
+p25:proportionate_exempt_heads,p25,proportionate_exempt_heads,a,"pharmacy, consumables, implants, diagnostics","3.1 condition b (p11) / def 2.40: Associated Medical Expenses = room rent, nursing, practitioners' fees, OT charges only; pharmacy, consumables, implants, diagnostics (and ICU) are outside the pro-rating, so 'none' is wrong"
+p25:cataract_sub_limit,p25,cataract_sub_limit,both,none,Cataract only in specific-disease waiting list (p45); no sub-limit
+p02:co_pay_percent,p02,co_pay_percent,both,0,No co-payment anywhere in the wording (PA fixed-benefit policy)
+p02:co_pay_condition,p02,co_pay_condition,both,none,No co-payment anywhere in the wording
+p02:room_rent_limit,p02,room_rent_limit,not_stated,,"Group Secure is a personal-accident policy; base benefits are A1 Accidental Death, A2 PTD, A3 PPD (p5). Hospitalisation is only in Optional Extensions (p15-16), so this field is not stated for the base product"
+p02:icu_limit,p02,icu_limit,not_stated,,"Group Secure is a personal-accident policy; base benefits are A1 Accidental Death, A2 PTD, A3 PPD (p5). Hospitalisation is only in Optional Extensions (p15-16), so this field is not stated for the base product"
+p02:proportionate_deduction,p02,proportionate_deduction,not_stated,,"Group Secure is a personal-accident policy; base benefits are A1 Accidental Death, A2 PTD, A3 PPD (p5). Hospitalisation is only in Optional Extensions (p15-16), so this field is not stated for the base product"
+p02:maternity_waiting_months,p02,maternity_waiting_months,b,not covered,p7 exclusion (q) 'Resulting from pregnancy or childbirth'; no maternity benefit
+p02:day_care_covered,p02,day_care_covered,other,False,Base benefits are A1-A3 PA benefits (p5); hospitalisation only in Optional Extensions; Day Care Treatment is only defined (1.15). Not covered by the base product
+p02:ayush_covered,p02,ayush_covered,b,false,No AYUSH cover in base PA benefits A1-A3 (p5); hospitalisation only under optional extensions
+p02:cataract_sub_limit,p02,cataract_sub_limit,not_stated,,"Group Secure is a personal-accident policy; base benefits are A1 Accidental Death, A2 PTD, A3 PPD (p5). Hospitalisation is only in Optional Extensions (p15-16), so this field is not stated for the base product"
+p03:co_pay_percent,p03,co_pay_percent,both,0,No co-payment anywhere in the wording
+p03:co_pay_condition,p03,co_pay_condition,both,none,No co-payment anywhere in the wording
+p03:proportionate_deduction,p03,proportionate_deduction,not_stated,,"Saral Suraksha Bima is a personal-accident policy; base covers 3.1(a)-(c) are death/PTD/PPD. Hospitalisation (incl. day care, AYUSH) exists only under optional cover 3.2(b) (p6), so not stated for the base product"
+p03:maternity_waiting_months,p03,maternity_waiting_months,b,not covered,PA policy with no maternity benefit (no mention of pregnancy/maternity anywhere); not covered
+p03:day_care_covered,p03,day_care_covered,other,False,'All the day care treatments' only under optional cover 3.2(b) (p6); base covers 3.1(a)-(c) are PA benefits
+p03:ayush_covered,p03,ayush_covered,other,False,AYUSH only under optional cover 3.2(b)(vi) (p6); not in base PA covers
+p03:cataract_sub_limit,p03,cataract_sub_limit,not_stated,,"Saral Suraksha Bima is a personal-accident policy; base covers 3.1(a)-(c) are death/PTD/PPD. Hospitalisation (incl. day care, AYUSH) exists only under optional cover 3.2(b) (p6), so not stated for the base product"
+p04:co_pay_percent,p04,co_pay_percent,a,0,"No co-payment in the policy. B's 5% is the drone-hull deductible (5% of section SI, min Rs 25,000, Section 1/2 exclusions p7), not a co-pay"
+p04:co_pay_condition,p04,co_pay_condition,a,none,No co-payment; the 5% figure is a per-event hull deductible
+p04:proportionate_deduction,p04,proportionate_deduction,not_stated,,"UAV UDAN drone insurance policy: Sections 1-3 cover drone hull/payload and liability; health items appear only in add-on covers (PA, accidental medical expenses), so not stated for the base product"
+p04:maternity_waiting_months,p04,maternity_waiting_months,b,not covered,Drone policy: no maternity cover; pregnancy excluded in PA/accidental medical add-ons (p27-29)
+p04:day_care_covered,p04,day_care_covered,b,false,Drone insurance policy; no day-care/health cover in base sections
+p04:ayush_covered,p04,ayush_covered,b,false,Drone insurance policy; no AYUSH/health cover in base sections
+p04:cataract_sub_limit,p04,cataract_sub_limit,not_stated,,"UAV UDAN drone insurance policy: Sections 1-3 cover drone hull/payload and liability; health items appear only in add-on covers (PA, accidental medical expenses), so not stated for the base product"
+p08:co_pay_percent,p08,co_pay_percent,a,0,No co-payment in the wording (only the definition 1.14)
+p08:co_pay_condition,p08,co_pay_condition,a,none,No co-payment in the wording
+p08:proportionate_deduction,p08,proportionate_deduction,not_stated,,"Care Secure is a personal-accident policy: Benefits 1-14 are PA benefits; hospitalisation only under Optional Covers 1, 4, 6 (p11-14), so not stated for the base product"
+p08:maternity_waiting_months,p08,maternity_waiting_months,both,not covered,"General exclusion (a)(xxiii) p31: pregnancy, childbirth, maternity excluded (ectopic excepted)"
+p08:day_care_covered,p08,day_care_covered,other,False,Base Benefits 1-14 are PA benefits (p11-14); Day Care only defined (1.17); hospitalisation only under Optional Covers 1/4/6
+p08:ayush_covered,p08,ayush_covered,b,false,No AYUSH in base PA benefits; 'Alternative Treatment' also excluded for the optional hospitalisation covers (b)(viii) p32
+p08:cataract_sub_limit,p08,cataract_sub_limit,not_stated,,"Care Secure is a personal-accident policy: Benefits 1-14 are PA benefits; hospitalisation only under Optional Covers 1, 4, 6 (p11-14), so not stated for the base product"
