@@ -42,7 +42,8 @@ REPORT = ROOT / "reports" / "A5_live_letters.md"
 C7 = ROOT / "results" / "c7_letter_review.json"
 MODELS = a5.MODELS
 ARG_KINDS = ("copay_unexplained", "engine_as_insurer", "engine_named")
-#: Stop rule (pre-registration): never let this script take A4A5_claims past this.
+#: Stop rule (pre-registration): this run spends at most this much (over the cap's
+#: committed spend when the run starts).
 SPEND_STOP_USD = 8.0
 
 #: Pre-registered thresholds (reports/A5_live_prereg.md section 3).
@@ -121,8 +122,8 @@ def _run(jobs, path: Path, workers: int) -> None:
 
     def work(job):
         s, model, sample, make, letter = job
-        if _spent(ledger) > SPEND_STOP_USD:
-            raise SystemExit(f"stop rule: {a5.TASK} committed above ${SPEND_STOP_USD}")
+        if _spent(ledger) - start > SPEND_STOP_USD:
+            raise SystemExit(f"stop rule: this run committed more than ${SPEND_STOP_USD}")
         return _row(s, model, sample, make(ledger), letter)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:

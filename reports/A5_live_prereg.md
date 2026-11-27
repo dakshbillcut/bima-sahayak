@@ -60,4 +60,7 @@ product stays template-only and the report says so.
 
 From the 450-letter run's cost per letter x 1.1: re-check ~$1.02; selection
 Haiku ~$0.08, Sonnet ~$1.62, Opus ~$3.33; worst case ~$6.05, under the
-$9.82 left. The script stops if `A4A5_claims` committed spend passes $8.00.
+$9.82 left. The script stops if this run's spend (the cap's committed spend
+above where it started) passes $8.00. (Corrected before any call: the first
+wording compared the cap's whole committed spend, $15.18, with $8 and stopped
+at once; no call was made.)
