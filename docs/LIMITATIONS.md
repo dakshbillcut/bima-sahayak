@@ -15,8 +15,13 @@ only when a test shows it is gone.
    real figure. Every response says so.
 2. **The policy rules come from a wording parsed by rules, not read by a
    person.** Field precision on a sample of 50 was 0.92 [0.81, 0.97]
-   (`reports/V1_step1_parse.md`). A misread rule gives a wrong estimate with a
-   real clause cited next to it.
+   (`reports/V1_step1_parse.md`; *superseded for the current parser:* 0.90
+   [0.79, 0.96] after the 16 Nov fixes, HEADLINE V1-3b, agent-judged). Against
+   the owner-reviewed silver of 25 wordings (C1) the parser's F1 is 0.607
+   (precision 0.741, recall 0.514; HEADLINE N-R6-8b, N-R6-10): it misses about
+   half the values a reader finds, so "not stated" often means "not read". On
+   insurers it was not developed on precision falls to 0.78 (N-B4-P). A misread
+   rule gives a wrong estimate with a real clause cited next to it.
 3. **Parts of real wordings are not in the parsed form at all**, and the
    estimate does not apply what it cannot read. It says so with a flag where
    it can tell:
@@ -76,9 +81,14 @@ only when a test shows it is gone.
    not found) kept diagnostics out. The audit states the rupees at stake; the
    default itself is unchanged. Checked 27 Nov 2026 (owner decision L9): the
    question is not settled by the documents held (the 2020 standard product
-   spares only medicines; the 2020 product-filing guideline was not supplied
-   and is itself superseded), so the range stays
-   (`docs/REGULATORY_FINDINGS.md` section 5).
+   spares only medicines), so the range stays
+   (`docs/REGULATORY_FINDINGS.md` section 5). *Updated 28 Nov:* the 2020
+   Consolidated Guidelines on Product Filing (IRDAI/HLT/REG/CIR/194/07/2020,
+   123 pages) are now supplied (`data/manual/irdai/regulations/`,
+   `PFG_2020_NOTE.md`); a full-text search finds no "proportionate" and no list
+   of exempt heads, and the guideline is itself superseded (Health MC 2024,
+   Annexure-6, item 2), so it does not settle L9 either. The earlier line that
+   the 2020 guideline "was not supplied" is superseded.
 6. ~~**ICU charges are paid as billed.** ICU days are not checked against the
    ICU limit, and a bill with room lines at more than one rate uses the
    highest for every room day.~~ *Superseded 27 Nov (lead/product):* the ICU
@@ -209,7 +219,10 @@ only when a test shows it is gone.
    life awards (W5). The "premium unaffordable" phrase family matches any
    mention of income or salary.
 8. **LifeSpec fields are read by rules** (43/50 = 0.86 [0.74, 0.93] field
-   precision, judged by an agent, not a person), and a free-look period under
+   precision on the pre-fix specs, *superseded for the current parser by*
+   precision 0.918, recall 0.713, **F1 0.803** [0.771, 0.834] over every field
+   of 49 documents, HEADLINE N-B4-L2; surrender value after lock-in is found in
+   only 3 of 30 documents that state it; judged by an agent, not a person), and a free-look period under
    30 days is not raised, because the sale date that decides which rule
    applied is not asked.
 9. **The synthetic demo's charge levels are invented** and its yearly fund
@@ -221,7 +234,8 @@ only when a test shows it is gone.
    reader plus patterns for premium, frequency, floater, UIN and the life
    fields. On its own three synthetic layouts it reads every field; on a
    wording its patterns were not written for it reads 22% (health) and 30%
-   (life) of the fields, none wrongly (`results/a6_reader_eval.json`). What is
+   (life) of the fields, none wrongly (F1 0.36 and 0.46, precision 1.00;
+   HEADLINE N-A6-2, `results/a6_reader_eval.json`). What is
    not read, the user types.
 2. **Several policies on one member give a range, not a figure.** The health
    master circular (para 18(a)) says the insurers settle the balance "as per
@@ -276,8 +290,9 @@ only when a test shows it is gone.
    period served unless a planned date is given. Expected cost a year uses NSS
    75 (2017-18) admission rates, which exclude childbirth.
 4. **Premiums are almost always "not available".** The printed premium tables
-   on file (B5, 17,304 cells) are for 11 HDFC ERGO products, none of them among
-   the 110 candidates; only a quote the user types is used. The "lowest
+   on file (B5, 19,105 cells for 20 products since 28 Nov, HEADLINE N-B5-2;
+   earlier 17,304 cells for 11 HDFC ERGO products) match none of the 110
+   candidates by UIN (checked 28 Nov); only a quote the user types is used. The "lowest
    premium" order therefore lists only quoted policies in order and the rest
    unordered.
 5. **Many policies tie.** At CGHS rates many policies pay a basket in full;
@@ -327,6 +342,19 @@ only when a test shows it is gone.
 12. **The step-5 sets are synthetic and written by the agent that ran them**
    (one writer's phrasing, no users), and the profiles are the advisor's own
    generator.
+13. **Voice is tested on 30 real clips only** (15 English, 15 Hindi, read from a
+   script by several speakers, not the owner; about 2 minutes of audio).
+   Sarvam `saaras:v4` leads to the script's answer on 28 of 30 [0.79, 0.98]
+   after the number-word fix (HEADLINE N-A1-15, the official re-score); the
+   two misses are acoustic ("डिस्कशन" for "डिडक्शन"; "from a bill" for "from
+   my bill"). The speech goes to Sarvam's servers. Adapting Whisper on
+   synthetic speech of common questions helps whisper-medium (script WER
+   0.191 → 0.058, 24 → 27 of 30 right, the gain all on Hindi; N-V-2, N-V-3)
+   but does not beat Sarvam plus the normaliser (28 of 30, WER 0.029; N-V-1,
+   N-V-4), which stays the product path. The training speech is synthetic
+   (Sarvam `bulbul`) from template questions; the test is the same 30 clips,
+   so one or two clips move any rate (24 → 27 is McNemar p = 0.25, not
+   significant).
 
 ---
 
@@ -337,13 +365,20 @@ names the file where the evidence is.
 
 ### Data
 
-1. **No human labels anywhere in the corpus results.** Outcome, denial
-   grounds, A3 entailment labels, B1 relevance, V1 detector precision and
-   W5's filter check all come from rules or from Claude agents. The human
-   kits now exist (`tools/b8_*`, `tools/term_review`, `tools/handcalc`,
-   `tools/r6`) but have not been filled in. On 18 Nov the owner kept five
-   checks (C1 R6 review, C2, C3 hand calculation, C4 term labels, C7 letter
-   review) and dropped three (items 21 to 23).
+1. **No human labels in the corpus results.** Outcome, denial grounds, A3
+   entailment labels, B1 relevance, V1 detector precision and W5's filter
+   check all come from rules or from Claude agents. *The 26 Nov line "the
+   human kits ... have not been filled in" is superseded:* on 18 Nov the owner
+   kept five checks and dropped three (items 21 to 23), and the five are done,
+   **made by hand by the two authors** (owner's statement, L2; record page,
+   L3; item 26): C1 (R6 review of 161 items, Daksh; HEADLINE N-R6-6b to
+   N-R6-10), C2 (A2 hand check, 30 / 30, Daksh; N-C2-1), C3 (hand calculation
+   of 40 claims, Daksh and Amey, each 40 / 40; N-C3-1b), C4 (300 clause labels,
+   Daksh and Amey; N-C4-1 to N-C4-5) and C7 (30 letters read, Daksh; N-C7-1 to
+   N-C7-3). They check product outputs and the B6 and R6 references, not the
+   corpus-level labels above. R6's annotators A (Claude) and B (Gemini) are
+   models, not people. Minutes were not recorded. The C3/C4 disagreement list
+   (30 C4 clauses, 5 C3 judgement notes) is still to be settled by the two.
 2. **Grounds are mentions, not reasons.** A denial ground is any regex match
    in the award, including the complainant's and insurer's submissions
    (`src/bima/parsing/award_parser.py`).
@@ -358,8 +393,8 @@ names the file where the evidence is.
    change. B2's 0.82 grouped-fold accuracy does not survive a time split
    (`results/b8_b2_time_split.json`).
 6. **Personal data, two rules.** (a) The research corpus names complainants
-   and states medical conditions, and is to be published **unredacted** as a
-   dataset on the owner's decision (N3); see `docs/PERMISSIONS.md` §0 and the
+   and states medical conditions, and was published **without name redaction**
+   as a dataset on the owner's decision (N3); see `docs/PERMISSIONS.md` §0 and the
    datasheet. It is **public** on Hugging Face since 28 Nov 2026
    (`dakshchpra12/bima-sahayak-ombudsman-awards`, "No licence granted; research
    use only"), with phone numbers (2,386 records by pattern), addresses and
@@ -447,8 +482,10 @@ names the file where the evidence is.
     were lost.
 18. **Silver labels for B6** come from two LLM families that agree only
     moderately (kappa 0.07 to 0.68 by flag). "Conflicting" has 13 agreed
-    positives, too few to learn; the classifier's real accuracy waits for
-    the human gold set.
+    positives, too few to learn. *The line "the classifier's real accuracy
+    waits for the human gold set" is superseded:* it is measured on two
+    annotators' labels (item 27; HEADLINE N-B6-8 to N-B6-12), and silver-dev
+    agreement (0.83–0.84) overstates it more than twofold.
 19. **Several result files were written from dirty working trees** before
     November (R2 dataset, W5, V1 precision, model ladder M1), so their exact
     code is not recoverable.
@@ -534,6 +571,10 @@ kits stay in the repository as future work.
     fails for 10 of A's and 34 of B's real quotes (tables, and B's page
     numbers one page off). The parser is regex-based (no LLM), so there is no
     model-family overlap with either annotator. Rule: `docs/R6_SCORING.md`.
+    The review's audit found 2 of the 20 agreed cells wrong (0.10 [0.03,
+    0.30], N-R6-6b), so agreed cells carry an error rate of that order. F1
+    against the reviewed silver, hosp21: parser 0.607, annotator A (Claude, a
+    model) 0.888, annotator B (Gemini, a model) 0.831 (N-R6-10).
 25. **Not every parsed "health" spec is a hospitalisation product.** Of the
     130 specs, 8 are not hospitalisation cover at all (4 personal accident,
     3 out-patient only, 1 drone policy), 8 are add-ons to a base policy, 3
