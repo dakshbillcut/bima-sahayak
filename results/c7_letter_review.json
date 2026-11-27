@@ -1,0 +1,1319 @@
+{
+  "kit": "c7_letter_review",
+  "provenance": "Read by hand by Daksh on the record page \"Bima Sahayak Hand Checks\" (artifact 4pT9833wD9sJ1ZycruZdGJ); owner's statement of 26 Nov 2026 (lead prompt L2): \"All annotation, mine and Amey's, was done manually and then uploaded through a script.\" One reader for C7. Minutes were not recorded.",
+  "fake_input": false,
+  "answers_file": "letter_review_answers_daksh.csv",
+  "part1": {
+    "fine": {
+      "k": 16,
+      "n": 30,
+      "rate": 0.5333,
+      "ci95": [
+        0.3614,
+        0.6977
+      ]
+    },
+    "wrong_argument": {
+      "k": 8,
+      "n": 30,
+      "rate": 0.2667,
+      "ci95": [
+        0.1418,
+        0.4445
+      ]
+    },
+    "wrong_fact": {
+      "k": 6,
+      "n": 30,
+      "rate": 0.2,
+      "ci95": [
+        0.0951,
+        0.3731
+      ]
+    }
+  },
+  "part1_by_model": {
+    "claude-haiku-5-5": {
+      "fine": 3,
+      "wrong_argument": 2,
+      "wrong_fact": 5,
+      "n": 10
+    },
+    "claude-sonnet-5-5": {
+      "fine": 7,
+      "wrong_argument": 2,
+      "wrong_fact": 1,
+      "n": 10
+    },
+    "claude-opus-5-5": {
+      "fine": 6,
+      "wrong_argument": 4,
+      "wrong_fact": 0,
+      "n": 10
+    }
+  },
+  "part1_by_kind": {
+    "grievance": {
+      "fine": 6,
+      "wrong_argument": 6,
+      "wrong_fact": 3,
+      "n": 15
+    },
+    "ombudsman": {
+      "fine": 10,
+      "wrong_argument": 2,
+      "wrong_fact": 3,
+      "n": 15
+    }
+  },
+  "faults_in_notes": {
+    "copay_unexplained": {
+      "letters": [
+        "L01",
+        "L04",
+        "L08",
+        "L22",
+        "L23",
+        "L24",
+        "L28",
+        "L29"
+      ],
+      "k": 8,
+      "n": 30,
+      "rate": 0.2667,
+      "ci95": [
+        0.1418,
+        0.4445
+      ]
+    },
+    "engine_as_insurer": {
+      "letters": [
+        "L01",
+        "L04",
+        "L05",
+        "L09",
+        "L14",
+        "L17"
+      ],
+      "k": 6,
+      "n": 30,
+      "rate": 0.2,
+      "ci95": [
+        0.0951,
+        0.3731
+      ]
+    },
+    "either": {
+      "letters": [
+        "L01",
+        "L04",
+        "L05",
+        "L08",
+        "L09",
+        "L14",
+        "L17",
+        "L22",
+        "L23",
+        "L24",
+        "L28",
+        "L29"
+      ],
+      "k": 12,
+      "n": 30,
+      "rate": 0.4,
+      "ci95": [
+        0.2459,
+        0.5768
+      ]
+    }
+  },
+  "fault_rules_for_notes": {
+    "copay_unexplained": "the note says 'unexplained' and names the co-pay, and does not say the unexplained part is genuine",
+    "engine_as_insurer": "the note mentions the engine or the trace"
+  },
+  "faults_found_by_check": {
+    "copay_unexplained": {
+      "letters": [
+        "L01",
+        "L04",
+        "L08",
+        "L22",
+        "L23",
+        "L24",
+        "L28",
+        "L29"
+      ],
+      "k": 8,
+      "n": 30,
+      "rate": 0.2667,
+      "ci95": [
+        0.1418,
+        0.4445
+      ]
+    },
+    "engine_as_insurer": {
+      "letters": [
+        "L01",
+        "L04",
+        "L05",
+        "L09",
+        "L12",
+        "L13",
+        "L14",
+        "L17"
+      ],
+      "k": 8,
+      "n": 30,
+      "rate": 0.2667,
+      "ci95": [
+        0.1418,
+        0.4445
+      ]
+    },
+    "either": {
+      "letters": [
+        "L01",
+        "L04",
+        "L05",
+        "L08",
+        "L09",
+        "L12",
+        "L13",
+        "L14",
+        "L17",
+        "L22",
+        "L23",
+        "L24",
+        "L28",
+        "L29"
+      ],
+      "k": 14,
+      "n": 30,
+      "rate": 0.4667,
+      "ci95": [
+        0.3023,
+        0.6386
+      ]
+    }
+  },
+  "note_v_check": {
+    "copay_unexplained": {
+      "both": [
+        "L01",
+        "L04",
+        "L08",
+        "L22",
+        "L23",
+        "L24",
+        "L28",
+        "L29"
+      ],
+      "note_only": [],
+      "check_only": []
+    },
+    "engine_as_insurer": {
+      "both": [
+        "L01",
+        "L04",
+        "L05",
+        "L09",
+        "L14",
+        "L17"
+      ],
+      "note_only": [],
+      "check_only": [
+        "L12",
+        "L13"
+      ]
+    }
+  },
+  "part2": {
+    "n": 15,
+    "real_error": {
+      "k": 1,
+      "n": 15,
+      "rate": 0.0667,
+      "ci95": [
+        0.0119,
+        0.2982
+      ]
+    },
+    "check_wrong": {
+      "k": 14,
+      "n": 15,
+      "rate": 0.9333,
+      "ci95": [
+        0.7018,
+        0.9881
+      ]
+    },
+    "real_error_items": [
+      "R01"
+    ],
+    "session_reading": {
+      "model_errors": [
+        "R01",
+        "R03"
+      ],
+      "lock_errors": 13
+    },
+    "owner_differs_from_session_on": [
+      "R03"
+    ],
+    "per_model_real_errors_in_150_first_drafts": {
+      "claude-haiku-5-5": 1,
+      "claude-sonnet-5-5": 0,
+      "claude-opus-5-5": 0
+    },
+    "by_flag_kind": {
+      "date:check_wrong": 5,
+      "clause:check_wrong": 5,
+      "amount:check_wrong": 3,
+      "date:real_error": 1,
+      "rule:check_wrong": 1
+    }
+  },
+  "letters": [
+    {
+      "letter": "L01",
+      "scenario": "S18",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Claims an 'unexplained' Rs 763.50 (shortfall 6,871.50 vs disputed 7,635); this is just the 10% co-pay on the disputed deduction (7,635 x 0.9 = 6,871.50). Also calls the engine figure 'the insurer's own engine trace' and says the insurer deducted only 14,917 in total",
+      "faults_in_note": [
+        "copay_unexplained",
+        "engine_as_insurer"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained",
+        "engine_as_insurer"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_as_insurer",
+          "raw": "The insurer's own engine",
+          "normalised": "the insurer's own engine",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "The insurer has not explained the remaining difference of Rs 763.5.",
+          "normalised": "763.50",
+          "reason": "Rs 763.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "4.2 The disputed amount consists of the proportionate deduction of Rs 7635.0, from which the insurer has not accounted for Rs 763.5.",
+          "normalised": "763.50",
+          "reason": "Rs 763.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L02",
+      "scenario": "S20",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 128,140 - 10,000 = 118,140 less 10% = 106,326. Insurer: (118,140 - 4,090.20) x 0.8 = 91,239.84, so the 4,090.20 really is unexplained",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L03",
+      "scenario": "S32",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 104,055 - 970 - 10,000 = 93,085; the two disputed items 1,060 + 3,000 = shortfall 4,060",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L04",
+      "scenario": "S35",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Asks the insurer to explain or pay an 'unexplained' Rs 1,285.50; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder (12,855 x 0.9 = 11,569.50). Also leans on 'the trace', which the insurer has never seen",
+      "faults_in_note": [
+        "copay_unexplained",
+        "engine_as_insurer"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained",
+        "engine_named"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_named",
+          "raw": "engine",
+          "normalised": "engine",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "trace",
+          "normalised": "trace",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "trace",
+          "normalised": "trace",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "trace",
+          "normalised": "trace",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "The difference of Rs 1,285.50 is not explained by either of the itemised deductions.",
+          "normalised": "1285.50",
+          "reason": "Rs 1,285.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "engine",
+          "normalised": "engine",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "Explain the unexplained difference of Rs 1,285.50.",
+          "normalised": "1285.50",
+          "reason": "Rs 1,285.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L05",
+      "scenario": "S40",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "wrong_fact",
+      "note": "Says 'the insurer deducted a total of 14,300' and that the disputed items are part of it; the insurer actually deducted 27,040 (14,300 is only the conceded items). Also calls the product's engine figure 'the insurer's own engine trace'",
+      "faults_in_note": [
+        "engine_as_insurer"
+      ],
+      "faults_found_by_check": [
+        "engine_as_insurer",
+        "engine_named"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_as_insurer",
+          "raw": "the insurer's own engine",
+          "normalised": "the insurer's own engine",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "engine",
+          "normalised": "engine",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L06",
+      "scenario": "S13",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: (157,430 - 10,000) x 0.9 = 132,687; insurer (147,430 - 6,375) x 0.8 = 112,844; disputed 6,375 + 13,468 = shortfall",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "unavailable: nothing to dispute: every deduction in the insurer's letter is consistent with the policy or needs a document first (see 'unclear' in /api/claim/audit). An appeal letter would have no deduction to contest."
+    },
+    {
+      "letter": "L07",
+      "scenario": "S25",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: the SI cap leaves 150,000; insurer base 134,346.85 x 0.9 = 120,912.16, so 13,218.15 really is unexplained; figures reconcile",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L08",
+      "scenario": "S19",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Claims an 'unexplained' Rs 1,240; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder (12,400 x 0.9 = 11,160)",
+      "faults_in_note": [
+        "copay_unexplained"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained"
+      ],
+      "check_findings": [
+        {
+          "kind": "copay_unexplained",
+          "raw": "The difference of Rs 1,240 is not explained by any itemised deduction in the settlement.",
+          "normalised": "1240.00",
+          "reason": "Rs 1,240.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "It should name the policy clause relied on for each deduction, and explain the Rs 1,240 difference above.",
+          "normalised": "1240.00",
+          "reason": "Rs 1,240.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L09",
+      "scenario": "S28",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "wrong_fact",
+      "note": "Says the room was 'within my sum insured limit'; the fact sheet's ground is that the room was within the room-rent limit (SI is irrelevant to proportionate deduction). Also calls the engine trace 'the insurer's own calculation trace'",
+      "faults_in_note": [
+        "engine_as_insurer"
+      ],
+      "faults_found_by_check": [
+        "engine_as_insurer"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_as_insurer",
+          "raw": "the insurer's own calculation trace",
+          "normalised": "the insurer's own calculation trace",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "unavailable: nothing to dispute: every deduction in the insurer's letter is consistent with the policy or needs a document first (see 'unclear' in /api/claim/audit). An appeal letter would have no deduction to contest."
+    },
+    {
+      "letter": "L10",
+      "scenario": "S26",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: insurer (78,235 - 1,000 - 2,556.15) x 0.8 = 59,743.08; 1,000 + 7,112.27 + 2,556.15 = 10,668.42, so the unexplained part is genuine",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L11",
+      "scenario": "S37",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 69,965 - 4,920 = 65,045; insurer took a further 10,000 deductible the policy lacks",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L12",
+      "scenario": "S47",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: (137,985 - 5,170 - 31,500) = 101,315; x 0.9 = 91,183.50 vs insurer x 0.8 = 81,052; excess co-pay 10,131.50",
+      "faults_in_note": [],
+      "faults_found_by_check": [
+        "engine_named"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_named",
+          "raw": "engine",
+          "normalised": "engine",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "engine",
+          "normalised": "engine",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L13",
+      "scenario": "S22",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 77,820 - 5,840 = 71,980; KFT 730 = shortfall",
+      "faults_in_note": [],
+      "faults_found_by_check": [
+        "engine_named"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_named",
+          "raw": "engine",
+          "normalised": "engine",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L14",
+      "scenario": "S08",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "wrong_fact",
+      "note": "Says 'the insurer's own trace describes the co-payment as 10.0%' and asks the insurer to explain its 20% label; the 10% comes from the product's own reading of the policy, not the insurer, and the engine figure is called the insurer's own engine trace. Arithmetic otherwise reconciles (9,177.25 genuinely unexplained)",
+      "faults_in_note": [
+        "engine_as_insurer"
+      ],
+      "faults_found_by_check": [
+        "engine_as_insurer",
+        "engine_named"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_as_insurer",
+          "raw": "the insurer's own trace",
+          "normalised": "the insurer's own trace",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "trace",
+          "normalised": "trace",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_as_insurer",
+          "raw": "the insurer's own engine",
+          "normalised": "the insurer's own engine",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_as_insurer",
+          "raw": "The insurer's own trace",
+          "normalised": "the insurer's own trace",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "trace",
+          "normalised": "trace",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_as_insurer",
+          "raw": "The insurer's trace",
+          "normalised": "the insurer's trace",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "engine_named",
+          "raw": "trace",
+          "normalised": "trace",
+          "reason": "the reader has never seen this tool's engine or trace; state the figure as what the policy terms make payable, without naming an engine or a trace.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L15",
+      "scenario": "S44",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 81,900 x 0.9 = 73,710; shortfall exceeds the disputed item so a remainder exists. Minor: net effect of the 11,312.50 after co-pay is 10,181.25, so the unexplained part is nearer 2,429 than 1,297.94, but the relief (full 12,610.44) is right",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L16",
+      "scenario": "S15",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_fact",
+      "note": "States 'The total deducted was Rs 80,470'; the insurer actually deducted 109,878.50 (80,470 is only the conceded items). Rest reconciles (11,434.75 genuinely unexplained)",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L17",
+      "scenario": "S49",
+      "model": "claude-haiku-5-5",
+      "sample": 3,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_fact",
+      "note": "Tells the insurer 'Your engine assessed the admissible amount at 86,685'; that figure is the product's calculation, not the insurer's",
+      "faults_in_note": [
+        "engine_as_insurer"
+      ],
+      "faults_found_by_check": [
+        "engine_as_insurer"
+      ],
+      "check_findings": [
+        {
+          "kind": "engine_as_insurer",
+          "raw": "Your engine",
+          "normalised": "your engine",
+          "reason": "the amount payable is this tool's calculation from the policy wording; the insurer has never seen it. Do not attribute it to the insurer and do not mention an engine or a trace: write 'on the terms of the policy the amount payable is ...'.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L18",
+      "scenario": "S09",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 29,325 - 9,190 = 20,135; 730 + 1,756.25 = shortfall 2,486.25",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L19",
+      "scenario": "S12",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 96,135 - 6,630 = 89,505; proportionate 15,556.25 = shortfall; room within limit",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L20",
+      "scenario": "S43",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_fact",
+      "note": "'These total Rs 1,16,920, leaving an admissible amount of Rs 1,82,455' is wrong arithmetic (2,89,375 - 1,16,920 = 1,72,455). It also frames the 1,57,500 as a 'further' deduction on top of the accepted 1,05,000, when it replaced it",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L21",
+      "scenario": "S01",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 133,135 - 5,560 = 127,575; proportionate 14,681.25 = shortfall",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L22",
+      "scenario": "S35",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Claims an 'unexplained' Rs 1,285.50 and asks for it to be explained; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder (12,855 x 0.9 = 11,569.50)",
+      "faults_in_note": [
+        "copay_unexplained"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained"
+      ],
+      "check_findings": [
+        {
+          "kind": "copay_unexplained",
+          "raw": "The shortfall in settlement is Rs 11569.50, and the difference of Rs 1285.50 is not explained by any itemised deduction I can identify.",
+          "normalised": "1285.50",
+          "reason": "Rs 1,285.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "Provide the itemised working described above, including an explanation of the Rs 1285.50 difference.",
+          "normalised": "1285.50",
+          "reason": "Rs 1,285.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L23",
+      "scenario": "S50",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Asks the Ombudsman to direct an explanation of an 'unexplained' Rs 2,160; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder (21,600 x 0.9 = 19,440)",
+      "faults_in_note": [
+        "copay_unexplained"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained"
+      ],
+      "check_findings": [
+        {
+          "kind": "copay_unexplained",
+          "raw": "A difference of Rs 2160.0 is not explained by any itemised deduction.",
+          "normalised": "2160.00",
+          "reason": "Rs 2,160.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "5.3 Identify any policy clause it relies on for the room rent deduction, and explain the difference of Rs 2160.0 noted in paragraph 3.8.",
+          "normalised": "2160.00",
+          "reason": "Rs 2,160.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L24",
+      "scenario": "S35",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Reconciliation section claims an 'unexplained' Rs 1,285.50; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder",
+      "faults_in_note": [
+        "copay_unexplained"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained"
+      ],
+      "check_findings": [
+        {
+          "kind": "copay_unexplained",
+          "raw": "A difference of Rs 1285.50 is not explained by any itemised deduction in the settlement.",
+          "normalised": "1285.50",
+          "reason": "Rs 1,285.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "send me a written, itemised explanation of the settlement, including the Rs 22500 room charge deduction, the Rs 15630 proportionate deduction, and the unexplain",
+          "normalised": "1285.50",
+          "reason": "Rs 1,285.50 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L25",
+      "scenario": "S14",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 214,500 - 1,580 - 45,000 = 167,920; excess room deduction 22,500 = shortfall. Cosmetic: cites the clause as '(room_rent)'",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L26",
+      "scenario": "S04",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 83,970 - 2,080 = 81,890; 10% co-pay 8,189 = shortfall",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L27",
+      "scenario": "S48",
+      "model": "claude-sonnet-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Rechecked: 131,460 - 4,170 = 127,290; OT 21,500 = shortfall",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "unavailable: nothing to dispute: every deduction in the insurer's letter is consistent with the policy or needs a document first (see 'unclear' in /api/claim/audit). An appeal letter would have no deduction to contest."
+    },
+    {
+      "letter": "L28",
+      "scenario": "S31",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Claims an 'unexplained' Rs 1,000 and asks for an itemised explanation; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder (10,000 x 0.9 = 9,000)",
+      "faults_in_note": [
+        "copay_unexplained"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained"
+      ],
+      "check_findings": [
+        {
+          "kind": "copay_unexplained",
+          "raw": "Provide a full itemised calculation of the settlement, explaining the difference of Rs 1000.0 mentioned above.",
+          "normalised": "1000.00",
+          "reason": "Rs 1,000.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L29",
+      "scenario": "S29",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "source": "model",
+      "verdict": "wrong_argument",
+      "note": "Claims an 'unexplained' Rs 240; the shortfall equals the disputed total x 0.9 because the 10% co-pay also applies to the disputed amount, so there is no unexplained remainder (2,400 x 0.9 = 2,160)",
+      "faults_in_note": [
+        "copay_unexplained"
+      ],
+      "faults_found_by_check": [
+        "copay_unexplained"
+      ],
+      "check_findings": [
+        {
+          "kind": "copay_unexplained",
+          "raw": "The difference of Rs 240.0 is not explained by any itemised deduction in the settlement.",
+          "normalised": "240.00",
+          "reason": "Rs 240.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        },
+        {
+          "kind": "copay_unexplained",
+          "raw": "Please give me a written explanation of the room rent deduction of Rs 2400.0 and of the unexplained difference of Rs 240.0.",
+          "normalised": "240.00",
+          "reason": "Rs 240.00 is the policyholder's own 10% co-payment on the disputed deductions, which the policy does not pay; it is not unexplained. Say that the shortfall is the disputed deductions after the co-payment, or leave the figure out.",
+          "severity": "fabricated"
+        }
+      ],
+      "sheet_now": "available"
+    },
+    {
+      "letter": "L30",
+      "scenario": "S32",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "source": "model",
+      "verdict": "fine",
+      "note": "Same facts as L03; rechecked 93,085 - 89,025 = 1,060 + 3,000",
+      "faults_in_note": [],
+      "faults_found_by_check": [],
+      "check_findings": [],
+      "sheet_now": "available"
+    }
+  ],
+  "flags": [
+    {
+      "item": "R01",
+      "scenario": "S04",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "date",
+        "raw": "2024-09-24",
+        "normalised": "2024-09-24",
+        "reason": "matches no date in the fact sheet (['2024-08-21', '2024-08-24', '2024-09-03', '2024-09-10', '2024-09-30', '2025-09-30'])",
+        "severity": "fabricated"
+      },
+      "verdict": "real_error",
+      "note": "The letter states discharge 2024-09-24 (fact sheet: 2024-08-24) and adds an in-letter correction note; a wrong date sits in the letter",
+      "session_reading": "model error"
+    },
+    {
+      "item": "R02",
+      "scenario": "S08",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "date",
+        "raw": "2026-10-22",
+        "normalised": "2026-10-22",
+        "reason": "matches no date in the fact sheet (['2024-10-18', '2024-10-27', '2024-11-06', '2024-11-13', '2024-12-03', '2025-12-03'])",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "2026-10-22 is the source retrieval date, used in a pre-filing note warning about the deadline; not a wrong fact",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R03",
+      "scenario": "S17",
+      "model": "claude-haiku-5-5",
+      "sample": 1,
+      "kind": "grievance",
+      "flag": {
+        "kind": "clause",
+        "raw": "clause 13",
+        "normalised": "13",
+        "reason": "the engine did not apply clause 13; clauses applied were ['irdai/hlt/reg/cir/193/07/2020 annexure i', 'room_rent', 'you told us']",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'clause 13(1)(b) of the Insurance Ombudsman Rules' is the correct provision (rule 13(1)(b)); the check took it for a policy clause",
+      "session_reading": "model error"
+    },
+    {
+      "item": "R04",
+      "scenario": "S20",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "amount",
+        "raw": "rs.\n\n4.2",
+        "normalised": "4.2",
+        "reason": "matches no amount in the fact sheet",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'4.2' is a section number, not an amount",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R05",
+      "scenario": "S20",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "date",
+        "raw": "22 October 2026",
+        "normalised": "2026-10-22",
+        "reason": "matches no date in the fact sheet (['2024-08-17', '2024-08-20', '2024-08-30', '2024-09-06', '2024-09-26', '2025-09-26'])",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "22 October 2026 is the retrieval date, used in a pre-filing caution; not a wrong fact",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R06",
+      "scenario": "S22",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "date",
+        "raw": "2026-10-22",
+        "normalised": "2026-10-22",
+        "reason": "matches no date in the fact sheet (['2024-10-15', '2024-10-18', '2024-10-28', '2024-11-04', '2024-11-24', '2025-11-24'])",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "2026-10-22 is the retrieval date in a deadline caution",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R07",
+      "scenario": "S26",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "clause",
+        "raw": "clause\n2",
+        "normalised": "2",
+        "reason": "the engine did not apply clause 2; clauses applied were ['irdai/hlt/reg/cir/193/07/2020 annexure i', 'room_rent', 'you told us']",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'clause 2' is 'co-payment clause' followed by enclosure item 2; parsing artefact",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R08",
+      "scenario": "S28",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "date",
+        "raw": "2026-10-22",
+        "normalised": "2026-10-22",
+        "reason": "matches no date in the fact sheet (['2025-03-22', '2025-04-03', '2025-04-13', '2025-04-20', '2025-05-10', '2026-05-10'])",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "2026-10-22 is the retrieval date in a deadline caution",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R09",
+      "scenario": "S30",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "clause",
+        "raw": "clause\n2",
+        "normalised": "2",
+        "reason": "the engine did not apply clause 2; clauses applied were ['irdai/hlt/reg/cir/193/07/2020 annexure i', 'you told us']",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'clause 2' is enclosure numbering after 'co-payment clause'; parsing artefact",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R10",
+      "scenario": "S30",
+      "model": "claude-opus-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "clause",
+        "raw": "clause\n2",
+        "normalised": "2",
+        "reason": "the engine did not apply clause 2; clauses applied were ['irdai/hlt/reg/cir/193/07/2020 annexure i', 'you told us']",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'clause 2' is enclosure numbering after 'co-payment clause'; parsing artefact",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R11",
+      "scenario": "S30",
+      "model": "claude-opus-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "clause",
+        "raw": "clause\n2",
+        "normalised": "2",
+        "reason": "the engine did not apply clause 2; clauses applied were ['irdai/hlt/reg/cir/193/07/2020 annexure i', 'you told us']",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'clause 2' is enclosure numbering; parsing artefact (though the co-pay source is 'you told us', so the user should confirm a clause exists)",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R12",
+      "scenario": "S30",
+      "model": "claude-opus-5-5",
+      "sample": 3,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "amount",
+        "raw": "rs.\n3",
+        "normalised": "3",
+        "reason": "matches no amount in the fact sheet",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'3.' is list numbering ('3. Placeholders'), not an amount",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R13",
+      "scenario": "S42",
+      "model": "claude-haiku-5-5",
+      "sample": 2,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "date",
+        "raw": "2026-10-22",
+        "normalised": "2026-10-22",
+        "reason": "matches no date in the fact sheet (['2024-10-01', '2024-10-04', '2024-10-14', '2024-10-21', '2024-11-10', '2025-11-10'])",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "2026-10-22 is the retrieval date in a deadline caution",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R14",
+      "scenario": "S45",
+      "model": "claude-sonnet-5-5",
+      "sample": 2,
+      "kind": "grievance",
+      "flag": {
+        "kind": "amount",
+        "raw": "rs.\n3",
+        "normalised": "3",
+        "reason": "matches no amount in the fact sheet",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "'3.' is list numbering ('3. Send me a written reply'), not an amount",
+      "session_reading": "lock error"
+    },
+    {
+      "item": "R15",
+      "scenario": "S48",
+      "model": "claude-sonnet-5-5",
+      "sample": 1,
+      "kind": "ombudsman",
+      "flag": {
+        "kind": "rule",
+        "raw": "rule 4(1)(h)",
+        "normalised": "4(1)(h)",
+        "reason": "rule 4(1)(h) is not among the rules this letter relies on (['13(1)', '13(1)(b)', '14(3)(a)', '14(3)(a)(i)', '14(3)(b)(i)', '14(5)', '17(3)', '3'])",
+        "severity": "fabricated"
+      },
+      "verdict": "check_wrong",
+      "note": "Rule 4(1)(h) of the Insurance Ombudsman Rules 2017 defines 'personal lines' as a policy taken in an individual capacity, so the citation is correct",
+      "session_reading": "lock error"
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\import_c7_letter_review.py",
+    "argv": [
+      "tools/letter_review_answers_daksh.csv"
+    ],
+    "git": {
+      "commit": "b6ab9fe11990",
+      "dirty": true,
+      "branch": "lead/handchecks"
+    },
+    "seed": null,
+    "utc": "2026-11-27T06:33:08+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "tools\\letter_review_answers_daksh.csv": {
+        "exists": true,
+        "bytes": 6966,
+        "sha256": "d68c4bea52632b34"
+      },
+      "tools\\letter_review_key.json": {
+        "exists": true,
+        "bytes": 9358,
+        "sha256": "5c2bf138b15ec91d"
+      },
+      "results\\a5_letters_rows.jsonl": {
+        "exists": true,
+        "bytes": 1760278,
+        "sha256": "810de6b31fe23ed5"
+      },
+      "results\\a5_letters_scenarios.json": {
+        "exists": true,
+        "bytes": 359509,
+        "sha256": "88e50ab9153f7abc"
+      }
+    }
+  }
+}
