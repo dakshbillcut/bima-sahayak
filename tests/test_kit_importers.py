@@ -124,6 +124,43 @@ def test_handcalc_agreement_with_the_engine(tmp_path):
     assert (tmp_path / "out" / "B3_handcalc.md").exists()
 
 
+def test_handcalc_two_readers_list_person_v_person_and_minutes_not_recorded(tmp_path):
+    """C3 with two people (lead prompt L2): each v. the engine, the two v. each
+    other, every disagreement listed, and blank minutes reported as not
+    recorded, never filled in from the kit's printed estimates."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    ids = kit["claim_ids"]
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    a = _write(tmp_path / "results_alice.csv", header,
+               [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids])
+    # Bob is off by Rs 300 on the first two claims and by 40 paise on the third.
+    bump = {0: 300, 1: 300, 2: 0.40}
+    b = _write(tmp_path / "results_bob.csv", header,
+               [[i, f"{float(test[i]['payable']) + bump.get(k, 0):.2f}", "", "no", FAKE_MARK]
+                for k, i in enumerate(ids)])
+    r = _run("import_handcalc.py", a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    assert set(res["checkers"]) == {"alice", "bob"}       # "results_" prefix dropped
+    assert res["checkers"]["alice"]["agree_with_engine"] == len(ids)
+    assert res["checkers"]["bob"]["agree_with_engine"] == len(ids) - 2
+    assert res["checkers"]["bob"]["ci"] is not None
+    assert res["checker_agreement"]["n"] == len(ids)
+    assert res["checker_agreement"]["agree"] == len(ids) - 2
+    assert res["checker_agreement"]["ci"] is not None
+    pvp = res["person_v_person"]
+    assert [d["claim_id"] for d in pvp] == ids[:2]
+    assert {"alice", "bob", "engine", "stages"} <= set(pvp[0])
+    assert [d["claim_id"] for d in res["disagreements"]] == ids[:2]
+    for c in res["checkers"].values():
+        assert c["minutes"] == "not recorded" and c["median_minutes"] is None
+    raw = (tmp_path / "out" / "B3_handcalc.md").read_bytes().decode("utf-8")
+    assert "not recorded" in raw and "alice" in raw.lower() and "bob" in raw.lower()
+    assert "\r\n" not in raw
+
+
 @pytest.mark.skipif(not (ROOT / "runs" / "b6" / "full" / "claude.jsonl").exists(),
                     reason="B6 pre-labels (runs/, gitignored) not in this checkout")
 def test_term_review_kappa_and_open_disagreements(tmp_path):
@@ -170,3 +207,48 @@ def test_r6_review_audit_rate_and_owner_answers_override(tmp_path):
     assert res["coverage"]["answered"] == len(items)
     # every reviewed disagreement is now "not stated"; nothing is left undecided
     assert res["silver_after_review"].get("undecided", 0) == 0
+
+
+def test_r6_review_writes_per_field_silver_and_report(tmp_path):
+    """C1: the reviewed silver value of every cell, a per-field summary and a
+    report next to the JSON (fakes go to the scratch folder, never reports/)."""
+    comp = json.loads((ROOT / "results" / "r6_compare.json").read_text(encoding="utf-8"))
+    items = [c for c in comp["cells"] if c.get("review")]
+    rows = [[c["id"], c["policy"], c["field"], "both" if c["review"] == "audit" else "not_stated",
+             c["a"]["raw"] if c["review"] == "audit" else "", FAKE_MARK] for c in items]
+    f = _write(tmp_path / "r6_review_fake.csv", ["item_id", "policy", "field", "answer", "value", "note"], rows)
+    r = _run("import_r6_review.py", f, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "r6_review.json").read_text(encoding="utf-8"))
+    pf = res["per_field_silver"]
+    assert sum(sum(v.values()) for v in pf["all25"].values()) == len(comp["cells"])
+    with (tmp_path / "out" / "r6_silver_reviewed.csv").open(encoding="utf-8", newline="") as fh:
+        silver = list(csv.DictReader(fh))
+    assert len(silver) == len(comp["cells"])
+    assert {"policy", "field", "silver", "value", "source"} <= set(silver[0])
+    assert (tmp_path / "out" / "R6_review.md").exists()
+
+
+def test_handcalc_flags_the_four_ambulance_rule_claims(tmp_path):
+    """Owner, 27 Nov: four claims would get a different engine payable under the
+    ambulance rule (L8b); they are flagged, not re-keyed. Agreement is reported
+    on all 40 against the frozen key and on the 36 without them."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    ids = kit["claim_ids"]
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    a = _write(tmp_path / "results_alice.csv", header,
+               [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids])
+    r = _run("import_handcalc.py", a, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    flagged = {d["claim_id"] for d in res["ambulance_rule_ambiguity"]}
+    assert flagged == {"B3-20261111-00093", "B3-20261111-00199",
+                       "B3-20261111-00214", "B3-20261111-00626"}
+    assert all(d["label"] == "ambulance-rule ambiguity" for d in res["ambulance_rule_ambiguity"])
+    assert all("ambulance_line" in d and "alice" in d["treatment"] for d in res["ambulance_rule_ambiguity"])
+    c = res["checkers"]["alice"]
+    assert c["agree_with_engine"] == 40 and c["without_flagged"]["n"] == 36
+    assert c["without_flagged"]["agree"] == 36
+    assert "ambulance-rule ambiguity" in (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")

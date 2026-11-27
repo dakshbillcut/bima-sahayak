@@ -30,6 +30,10 @@ from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 
 TOL = Decimal("1.00")
+PROVENANCE = ("Checked by hand by Daksh on the record page \"Bima Sahayak Hand Checks\" (artifact "
+              "4pT9833wD9sJ1ZycruZdGJ), export `tools/handcheck_a2/results_daksh.csv`; owner's "
+              "statement of 26 Nov 2026 (lead prompt L2): \"All annotation, mine and Amey's, was "
+              "done manually and then uploaded through a script.\" One reader for C2.")
 KIT = ROOT / "tools" / "handcheck_a2" / "kit.json"
 
 
@@ -80,17 +84,32 @@ def main(path: str) -> None:
     k = sum(r["agree_product"] for r in rows)
     ci = wilson(k, len(rows))
     lo, hi = ci.lo, ci.hi
+    diffs = [r for r in rows if r["product"] is not None and r["hand"] != r["product"]]
+    minutes = [v["minutes"] for v in form.values() if v["minutes"]]
     summary = {"answers": len(rows), "agree_with_product": k,
                "interval": [lo, hi],
-               "agree_with_calculator": sum(r["agree_calculator"] for r in rows)}
+               "agree_with_calculator": sum(r["agree_calculator"] for r in rows),
+               "nonzero_differences": len(diffs),
+               "largest_difference_rupees": round(max(
+                   (abs(r["hand"] - r["product"]) for r in diffs), default=0.0), 2),
+               "minutes": f"{len(minutes)} recorded" if minutes else "not recorded",
+               "provenance": PROVENANCE}
     write_json(ROOT / "results" / "a2_handcheck.json",
                {"summary": summary, "rows": rows},
                script=__file__, seed=a2.SEED, inputs=[path])
     lines = ["# A2 hand check (C2)", "",
              f"{k} of {len(rows)} hand answers agree with the product within Rs 1 "
              f"(Wilson 95% [{lo:.2f}, {hi:.2f}]); "
-             f"{summary['agree_with_calculator']} agree with the independent calculator.",
-             "", "## Disagreements", ""]
+             f"{summary['agree_with_calculator']} agree with the independent calculator. "
+             "Synthetic users; real policy wordings.", "", PROVENANCE, "",
+             f"Minutes: {summary['minutes']}.", "",
+             "## Differences under Rs 1 (counted as agreement)", ""]
+    lines += [f"- {r['user']} at Rs {r['rate']:,.0f} a day: hand {r['hand']:,.2f}, product "
+              f"{r['product']:,.2f} (hand minus product Rs {r['hand'] - r['product']:+.2f})"
+              for r in diffs if r["agree_product"]] or ["None."]
+    lines += ["", "## Disagreements", ""]
+    if all(r["agree_product"] for r in rows):
+        lines.append("None.")
     for r in rows:
         if r["agree_product"]:
             continue
@@ -99,7 +118,7 @@ def main(path: str) -> None:
                   f"calculator {r['calculator']:,.2f}. Notes: {r['notes'] or 'none'}",
                   "", "Calculator working: " + "; ".join(r["calculator_working"]),
                   "", "Product steps: " + "; ".join(r["product_steps"] or ["none"]), ""]
-    (ROOT / "reports" / "A2_handcheck.md").write_text("\n".join(lines) + "\n", "utf-8")
+    (ROOT / "reports" / "A2_handcheck.md").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     print(json.dumps(summary, indent=1))
 
 

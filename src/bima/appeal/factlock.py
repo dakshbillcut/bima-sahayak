@@ -146,6 +146,11 @@ CLAUSE_REF = re.compile(
     re.IGNORECASE)
 RULE_REF = re.compile(
     r"\brule\s+(?P<id>\d+(?:\([0-9a-z]+\))*)", re.IGNORECASE)
+#: "clause 13(1)(b) of the Insurance Ombudsman Rules" is rule 13(1)(b), not a
+#: policy clause; the owner marked the lock wrong there (C7 Part 2, R03).
+RULES_CLAUSE_REF = re.compile(
+    r"\bclause\s+(?P<id>\d+(?:\([0-9a-z]+\))*)"
+    r"(?=,?\s+of\s+the\s+(?:insurance\s+)?ombudsman\s+rules)", re.IGNORECASE)
 CASE_REF = re.compile(
     r"\b(?:case|complaint|award)\s*(?:no\.?|number)\s*:?\s*"
     r"(?P<id>[A-Za-z0-9][A-Za-z0-9./-]{4,})", re.IGNORECASE)
@@ -268,6 +273,8 @@ def extract(text: str) -> list[Mention]:
     # Labelled references.
     for m in CASE_REF.finditer(text):
         take("case_no", m.group("id"), m.group("id").strip(" .,;"), *m.span())
+    for m in RULES_CLAUSE_REF.finditer(text):
+        take("rule", m.group(0), m.group("id"), *m.span())
     for m in RULE_REF.finditer(text):
         take("rule", m.group(0), m.group("id"), *m.span())
     for m in CLAUSE_REF.finditer(text):

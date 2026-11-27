@@ -34,7 +34,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
-from . import factlock, rules
+from . import argument, factlock, rules
 from .eligibility import Eligibility
 from .factsheet import FactSheet, with_dates
 
@@ -330,6 +330,19 @@ SYSTEM = (
     "[your name]. Never invent a value to fill a gap.\n"
     "- Plain, firm, courteous English. No threats, no legal conclusions "
     "beyond the rules named in the fact sheet.\n"
+    # The two faults the owner's reading of 30 letters found (C7, 27 Nov
+    # 2026); `argument.check` enforces both.
+    "- `engine_payable` is the amount payable on the terms of the policy, as "
+    "this tool calculated it from the policy wording for the policyholder. "
+    "The insurer has never seen that calculation. Present it as the amount "
+    "payable on the terms of the policy. Never attribute it to the insurer "
+    "(not \"your calculation\", not \"the insurer's own trace\"), and never "
+    "mention an engine, a trace or this tool.\n"
+    "- If the policy has a co-payment, it applies to the disputed deductions "
+    "too: the policyholder bears that co-payment on them anyway. Never call "
+    "the co-payment share of a disputed amount unexplained, and never ask "
+    "the insurer to explain or pay it. Call part of the shortfall "
+    "unexplained only where the fact sheet's notes say so.\n"
 )
 
 
@@ -364,8 +377,8 @@ def _retry_prompt(previous: str, violations: list, sheet: FactSheet,
         f"Fact sheet:\n{json.dumps(sheet.as_dict(), indent=2)}\n\n"
         f"Eligibility assessment:\n{json.dumps(elig.as_dict(), indent=2)}\n\n"
         f"The draft below was rejected by an automatic check against the fact "
-        f"sheet above. Each item listed is a value in your text that the fact "
-        f"sheet does not support:\n\n{listed}\n\n"
+        f"sheet above. Each item listed is a value or a statement in your "
+        f"text that the fact sheet does not support:\n\n{listed}\n\n"
         f"Rewrite the letter. Remove or correct every item above using only "
         f"the fact sheet. Change nothing else. End the letter with this line "
         f"exactly: {DISCLAIMER}\n\n"
@@ -472,7 +485,8 @@ def draft(sheet: FactSheet, elig: Eligibility, kind: str = "grievance", *,
                          model=model or getattr(response, "model", ""),
                          notes=(f"model call failed: {response.error}",))
         text = response.text
-        found = factlock.verify(text, checked, extra_rules=extra)
+        found = (factlock.verify(text, checked, extra_rules=extra)
+                 + argument.check(text, sheet))
         if allow_approximations:
             found = [v for v in found if v.severity != "approximation"]
         if attempt == 1:

@@ -378,7 +378,15 @@ def _model_client() -> tuple[object | None, str]:
 
     Kept separate so the endpoint stays readable and so a missing key is a
     template fallback rather than a 500: the letter still gets written.
+
+    With an Anthropic key, the live letter client (L8(a), `bima.appeal.live`:
+    the pre-registered cheapest passing model, ledgered under A4A5_claims and
+    cached). Without one, a provider that can complete, if any; else none.
     """
+    if SETTINGS.online and SETTINGS.anthropic_key:
+        from bima.appeal.live import LetterClient
+        client = LetterClient(api_key=SETTINGS.anthropic_key)
+        return client, client.model
     provider = PROVIDER
     model = getattr(provider, "model", "") or ""
     if hasattr(provider, "complete"):

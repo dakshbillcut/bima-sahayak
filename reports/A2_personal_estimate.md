@@ -132,7 +132,8 @@ calculator in the script.
 1. **"Expected" is a second calculator, not a hand check.** It reads the raw
    policy JSON and the true values, and imports nothing from the engine or the
    personal module (a test enforces that). The plan asks for hand-checked
-   outputs; that needs a person. Three cases are worked by hand in section 5,
+   outputs; that needs a person (done for 10 users on 27 Nov, section 5a).
+   Three cases are worked by hand in section 5,
    and every user's documents and workings are in the results file for the
    owner to check.
 2. **One author wrote the schedule layouts and the reader.** 157 of 157 says
@@ -194,6 +195,22 @@ used). Sum insured ₹10,00,000: cap ₹20,000 a day. Room at ₹28,000 for 7 da
 before admission. The 1-month initial waiting period has 0 months served:
 **repudiated, policy pays 0** at every room. Product: the same, citing Excl03.
 
+## 5a. The hand check (C2, 27 Nov 2026)
+
+Ten of the 30 users (`tools/handcheck_a2/kit.json`), at their three room
+rates, were checked by hand by Daksh on the record page "Bima Sahayak Hand
+Checks" (artifact `4pT9833wD9sJ1ZycruZdGJ`; owner's statement of 26 Nov,
+lead prompt L2: "All annotation, mine and Amey's, was done manually and then
+uploaded through a script"). One reader; minutes not recorded.
+
+**30 of 30 hand answers agree with the product within Rs 1** (Wilson 95%
+[0.886, 1.0]), and 30 of 30 with the independent calculator. Four differ by
+4 to 5 paise (U12 and U24 at the 2x and 4x rooms; where the paise arise
+was not investigated). No disagreement. The product figures are
+from the current specs (after the Excl02 switch, `1bce868`). Details:
+`reports/A2_handcheck.md`, `results/a2_handcheck.json`; reproduce with
+`python scripts/import_c2_handcheck.py tools/handcheck_a2/results_daksh.csv`.
+
 ## 6. Hand-offs
 
 - **Pre-authorisation pack (W2):** `/api/mypolicy/preauth` builds the same
@@ -207,7 +224,7 @@ before admission. The 1-month initial waiting period has 0 months served:
 
 | | |
 |---|---|
-| Hand check of all 30 users by a person | Needs the owner. Workings are in `results/a2_personal_eval.json` |
+| Hand check of all 30 users by a person | 10 of the 30 checked by hand (C2, section 5a): 30/30 within Rs 1. The other 20 are not hand-checked; workings in `results/a2_personal_eval.json` |
 | Schedule reader on real schedules | No real schedules exist in the project |
 | PDF upload in the laptop demo | Works where `pdfplumber` (schedule) or `pymupdf` (wording) is installed; the demo's `requirements-demo.txt` has neither, so the demo takes pasted text and says why. Not added: each is one more install to fail offline |
 | Procedure picker from the 2,814-procedure list on this screen | The screen takes the hospital's estimate or one typed cost. The search endpoint exists (`/api/procedures`, used by "Before admission"); wiring it in is a small frontend change |

@@ -240,14 +240,24 @@ kits stay in the repository as future work.
     classifier counts keywords and let them through. Coverage scores and any
     "133 / 123 policies" figure include products a hospitalisation claim
     basket does not apply to, until the owner decides how to restate them.
-26. **One person does every hand check (owner's statement, 25 Nov).** The owner
-    enters all answers himself, without a model; on 26 Nov he stated that the
-    answers were worked out by hand and loaded into the page together with a
-    script, so the page did not observe them being entered item by item. C3 (hand calculation) and C4
-    (clause labels) were planned with two people; with one, there is no
-    between-person agreement (kappa), so their error rates rest on a single
-    reader and cannot separate his slips from real disagreements with the
-    engine or the labels.
+26. **Hand checks: two people for C3 and C4, one for C1, C2 and C7 (owner's
+    statement, 26 Nov 2026, lead prompt L2; replaces the 25 Nov line that the
+    owner did every check alone).** "Amey (co-author) did his C3 and C4
+    annotations himself, while logged in to my (Daksh's) claude.ai account.
+    There is no issue with this. All annotation, mine and Amey's, was done
+    manually and then uploaded through a script." The page therefore did not
+    observe answers being entered item by item. C3 now has between-person
+    agreement (40 / 40, and each person 40 / 40 with the engine), but both
+    people read the same sheet, so a rule the sheet states ambiguously
+    (gallstones as "calculus", the ICU limit as the eligible rate; five claims
+    carry such a note) could be read the same wrong way by both. C3's key is
+    frozen: four claims would get a different engine payable under the
+    ambulance rule (L8b) and are flagged, not re-keyed (owner, 27 Nov);
+    agreement is given on all 40 and on the 36 without them. C1, C2 and C7
+    rest on one reader. Minutes were not recorded, so no hand-check timing is
+    reported (the hub import's median minutes were the kit's printed
+    estimates and are withdrawn). The regenerated C7 letters (after the two
+    fault fixes) have been checked only deterministically, not re-read.
 27. **The B6 classifier does not hold up on human labels.** Scored on the 198
     human-labelled test clauses it reaches macro-F1 0.37 (0.82 on the
     models' silver-dev), below Claude's zero-shot pre-labels (0.40), and no
