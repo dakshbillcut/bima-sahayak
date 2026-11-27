@@ -52,7 +52,7 @@ def text_of(fragment: str) -> str:
 
 
 def write(name: str, payload: dict) -> None:
-    (OUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=0), encoding="utf-8")
+    (OUT / name).write_text(json.dumps(payload, ensure_ascii=False, indent=0), encoding="utf-8", newline="\n")
 
 
 def c2() -> dict:
@@ -82,6 +82,12 @@ def c3() -> dict:
     return {"items": items, "minutes_estimate": kit["minutes_estimate"]}
 
 
+def hub_guideline(md: str) -> str:
+    """The hub's copy of docs/TERM_LABELS.md: the whole file, Changes included, minus the opening
+    note on who labelled when (it names human annotators). tests/test_kits.py checks c4.json."""
+    return re.sub(r"\nWritten 11 November.*?\n\n", "\n", md, count=1, flags=re.S)
+
+
 def c4() -> dict:
     page = (TOOLS / "term_review" / "index.html").read_text(encoding="utf-8")
     items = json.loads(re.search(r"const ITEMS = (\[.*?\]);?\s*\n", page, re.S).group(1))
@@ -92,9 +98,7 @@ def c4() -> dict:
     flags = ["ambiguous", "discretionary", "undefined_term", "conflicting", "hidden_limitation", "not_a_clause"]
     assert set(flags) == set(help_)
     return {"flags": flags, "help": help_,
-            # the hub's copy drops the opening note on who labelled when (it names human annotators)
-            "guideline_md": re.sub(r"\nWritten 11 November.*?\n\n", "\n",
-                                   (ROOT / "docs" / "TERM_LABELS.md").read_text(encoding="utf-8"), count=1, flags=re.S),
+            "guideline_md": hub_guideline((ROOT / "docs" / "TERM_LABELS.md").read_text(encoding="utf-8")),
             "items": [{"id": i["id"], "src": i["src"], "text": i["text"]} for i in items]}
 
 
