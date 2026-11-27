@@ -87,6 +87,45 @@ only when a test shows it is gone.
    sentence from the 2024 Policyholders' Interests Master Circular, read from
    the OCR layer of a scan; amendments after January 2025 were not checked.
 
+### ULIP and endowment true cost (A7)
+
+1. **It has never read a real benefit illustration.** None of the 2,525 held
+   life PDFs carries a filled-in one, and of five insurer pages tried, three
+   blocked us and two had their sample only as an image. The parser, the demo
+   and every A7 evaluation use synthetic illustrations in IRDAI's prescribed
+   layouts; a real insurer's PDF may lay its table out differently. The user
+   checks every row before anything is computed, and the API refuses an
+   unconfirmed parsed table.
+2. **Only two layouts are parsed**: Annexure 1 Part A (linked life) and
+   Annexure 6 (non-linked non-par life). Part B, pension annexures and
+   Annexure 4 (participating plans) go to the typed-in form.
+3. **The IRR is only as good as the illustration's figures**, which are the
+   insurer's projections at assumed 4% and 8% gross returns, not forecasts.
+   Premiums are taken at the start of each year and benefits at the end;
+   monthly or half-yearly payment shifts the IRR slightly. Taxes are not
+   modelled on either side.
+4. **The term-plus-index-fund comparison has no sourced prices.** There is no
+   term premium table and no expense ratio from a source: the term premium is
+   the user's own quote (without one only the break-even premium is shown),
+   and the 1% expense ratio is a stated, editable assumption.
+5. **The regulatory minimum life cover is not checked.** It is set in
+   Schedule I, clause 3 of the IRDAI (Insurance Products) Regulations, 2024,
+   which the project does not hold; the flag says "not checked" and shows the
+   cover multiple only.
+6. **The judgement thresholds are nobody's rule** (age 60 at maturity,
+   retirement at 60, premium above 10% of income, IRR more than 1 point below
+   the alternative). They are labelled and editable.
+7. **The award evidence is mentions, not findings**: how often a phrase
+   appears in Ombudsman life awards registered as mis-selling against other
+   life awards (W5). The "premium unaffordable" phrase family matches any
+   mention of income or salary.
+8. **LifeSpec fields are read by rules** (43/50 = 0.86 [0.74, 0.93] field
+   precision, judged by an agent, not a person), and a free-look period under
+   30 days is not raised, because the sale date that decides which rule
+   applied is not asked.
+9. **The synthetic demo's charge levels are invented** and its yearly fund
+   model is not IRDAI's monthly Annexure 9 calculation.
+
 ### To be added with A1 (the advisor)
 
 A public launch of a feature that helps choose a policy needs legal review or
