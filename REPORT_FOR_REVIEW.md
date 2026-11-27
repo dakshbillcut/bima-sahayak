@@ -1,6 +1,268 @@
 # Report for review
 
-Each track writes only under its own heading. Items follow BUILD_PLAN §8.
+Each track writes only under its own heading; from 27 Nov the lead writes under "Lead". Items follow BUILD_PLAN §8.
+
+---
+
+## Lead (one agent from 27 Nov 2026)
+
+### Report L1: 28 November 2026 (A5, A3 and A1 entries, and the combined report)
+
+Written on `lead/records`, rebased on `lead/integ` at `42643c8`: every stream is merged except `lead/a1-evals`
+(A1 step 5) and `lead/a8` (FEATURES, DEMO_SCRIPT, LAPTOP_SETUP, API contract generator). Every number is a row of
+`reports/HEADLINE_NUMBERS.md` (cited by id) or names its result file. Bills, letters, users, households and
+illustrations are synthetic unless a row says otherwise. Placeholders the lead fills after the merge:
+`[PENDING lead/a1-evals]`.
+
+#### A5: the appeal writer (Track A, tag `v0.6-appeal`; then lead/handchecks and lead/appeal-ui)
+
+* **What the user gets.** From a bill and a settlement letter, a letter to the insurer or to the Ombudsman with the
+  disputed deductions, the policy's clauses and the rules, as text and as a PDF that prints ₹ and Devanagari
+  (embedded Noto fonts). The claim number is read from the settlement letter and confirmed by the user. Precedents are
+  offered (BM25 over the redacted awards), not inserted; the win chance and the entailment model's reading of each
+  offered award are shown beside the letter as model estimates.
+* **Measured.**
+  * 450 model letters (50 scenarios × Haiku 5.5, Sonnet 5.5, Opus 5.5 × 3): delivered letters with a violation 0 / 450;
+    12,163 / 12,163 figures traced to the fact sheet; $14.92 (N-A5-1).
+  * The owner's reading (C7): 16 of 30 fine, 8 wrong argument, 6 wrong fact (N-C7-1). Two faults recurred (co-pay share
+    "unexplained" 8 / 30; engine figure called the insurer's 6 / 30; N-C7-2). Both were fixed, and the 27 letters that
+    still have an appeal were regenerated with 0 of either fault (N-C7-4, deterministic check, not re-read by a person).
+  * Lock rejections in the first drafts: 1 real error, 14 the lock's own mistakes (N-C7-3).
+  * The fact lock as a detector: F1 0.997 (N-A5-FL). Claim number from the letter: F1 1.000 on 347 synthetic letters
+    (N-A5-CN).
+* **Decisions.** The product default is the template (offline, correct by construction). The live model is Haiku 5.5
+  (L8(a); it passed the pre-registered P1–P6 on 46 letters at $0.0016 a letter, N-A5L-1). BM25 is kept for precedents
+  (`reports/A5_appeal.md` 6.4).
+* **Limits.** The lock checks figures, not arguments. 338 of the 458 precedents read by the entailment model are in
+  its own training split (N-A5-ENT). The win chance is a demo value (N-A5-WIN). Reports: `reports/A5_appeal.md`,
+  `A5_letter_review.md`, `A5_live_letters.md`.
+
+#### A3: Terms to watch (Track A, 16 Nov; thresholds from lead/b6, 27 Nov)
+
+* **Market comparison** (deterministic, rule fixed before computing, `docs/TERM_FLAGS.md` §1): 18 of 123 in-patient
+  policies carry a market flag, 27 flags in all; recomputed on `7afcaec`, unchanged (N-A3T-1). The population is
+  still the 123, not the 110 of L6 (open).
+* **Dicey wording** (B6 classifier, retrained): on the human test set, per-flag F1 is 0.13–0.57 (N-B6-9). No flag
+  reaches the 0.80 precision target under grouped CV (N-B6-12), so **no clause is shown as a flag**. Clauses at
+  probability >= 0.50 are shown as "possible" and provisional: ambiguous 3,236, discretionary 1,035, undefined term
+  6,320, hidden limitation 960 clause occurrences (N-A3T-2). Until 27 Nov the screen used silver-dev thresholds; on
+  human labels those give owner macro 0.341 (N-B6-13).
+* **Dispute evidence:** per ground, from the Ombudsman awards, with redacted excerpts (N-B6-3; caveats on screen).
+* **Owner's question:** none. The display rule follows the evidence.
+
+#### A1: advisor, explainer and voice (Track A step 1; lead/a1-advisor steps 2–3; lead/voice; step 5 running)
+
+* **Built.**
+  * The explainer (step 1, `e3ce3a8`): the IRDAI standard definitions, a clause store and BM25 per policy, and the fact
+    lock.
+  * The advisor (steps 2–3, `d169e41`): a needs profile with the source of every value; filtering on the 110; a
+    personal basket at CGHS 2020 Delhi/NCR prices × the user's price level; simulation by the engine; printed premiums
+    where they exist; the fit report ordered by the user's criterion, with terms, scorecard, porting, trade-offs and the
+    not-a-licensed-adviser notice.
+  * The conversation: deterministic slot filling (English, Hindi, Hinglish), an optional model tool loop, and the fact
+    lock with advice and language checks, regenerated once and then the template.
+  * Number words normalised before routing, clause search and the lock.
+  * The "Find a policy" screen with Speak and Listen.
+* **Measured.**
+  * Eligibility: 94 of 100 committed synthetic profiles have exactly one policy that meets every condition; the rest
+    are "listed, unconfirmed" because most wordings do not state entry ages or sum-insured options (N-A1-P1).
+  * Premiums are available for 0 of the 110 candidates.
+  * Development pilot: 18 / 18 model replies passed the lock first time after two fixes (N-A1-P2).
+  * Voice on 30 real clips: Sarvam `saaras:v4` with the number-word normaliser gets 28 / 30 right, WER 0.029 (N-V-1).
+    Domain adaptation on synthetic speech of common insurance questions helps whisper-medium (WER 0.191 → 0.058,
+    24 → 27 / 30, the gain all on Hindi; N-V-2, N-V-3) but does not beat Sarvam, which stays the product path (N-V-4).
+    $4.77 of $20.
+* **Step 5 evaluations:** `[PENDING lead/a1-evals]` (HEADLINE N-A1-S5). These are the 100 profiles against an
+  independent script, 50 dialogues (slot accuracy, intent-routing P/R/F1), 350 explainer questions × 3, the lock's
+  violation rate before the lock per fault type (P/R/F1), and two orchestrators (cheapest that passes).
+* **Limits:** `docs/LIMITATIONS.md`, "The advisor" (eligibility mostly not stated, premiums missing, ties at CGHS
+  prices, a stated basket model, candidates are documents).
+
+---
+
+### Combined report: the whole project, 28 November 2026
+
+#### 1. Merges and branches (report-back 1)
+
+* **Merged to the integration branch since 27 Nov:** `d42b0ce`, `9575ea6`, `f8eb195`, `5b7252b`, `b4dfee0`,
+  `cc664ff`, `a9b0649`, `331960f`, `d169e41`, `0878ce6`, `ab016a4`, `52a362b`, `eb2d9a2`, `e1c10da`, `5f1a0f6`,
+  `c1ae786`, `b708d0e`. `PROGRESS.md` (Lead, 28 Nov) lists what each brought.
+* **Worktrees still open:** `bima-lead-a1-evals`, `bima-lead-a8`, `bima-lead-b6` (merged), `bima-lead-voice`
+  (merged), `bima-lead-integ`, `bima-lead-records` (this one). So `git worktree list` does **not** yet show only
+  the lead's checkout. Copy `bima-lead-b6/runs/b6_model_v2/` and `bima-lead-voice/models/voice_adapt/` before
+  removing them.
+* **`main`** is at `2869933`. Pushing is the lead's job after the merge.
+* **This branch:** {{GREEN}}.
+
+#### 2. Hand checks: final numbers (report-back 2)
+
+Made by hand by the two authors (owner's statement, L2). C3 and C4 were done by Daksh and Amey; C1, C2 and C7 by
+Daksh. The source is the record page (L3). Minutes were not recorded.
+
+| Check | Result | Row |
+|---|---|---|
+| C1, policy reading (R6 silver reviewed by the owner) | Audit: 2 of 20 agreed values not confirmed. Silver: 265 values, 110 "not stated". F1 against the silver (hosp21): parser **0.607**, annotator A (Claude, a model) **0.888**, annotator B (Gemini, a model) **0.831** | N-R6-6b, N-R6-7b, N-R6-10 |
+| C2, A2 "My policy" | **30 / 30** within ₹1; four differences of 4–5 paise | N-C2-1 |
+| C3, engine against hand calculation | **Daksh 40 / 40, Amey 40 / 40**, and 40 / 40 with each other. 5 judgement notes to confirm. 4 claims flagged as ambulance-ambiguous; without them, 36 / 36 each | N-C3-1b |
+| C4, dicey terms (300 clauses) | **Kappa:** ambiguous 0.888, discretionary 0.774, undefined term 0.748, hidden limitation 0.488, not a clause 0.893. **Positive agreement (F1):** 0.895, 0.783, 0.772, 0.500, 0.902. 30 clauses disagree (the adjudication list) | N-C4-1, N-C4-2, N-C4-5 |
+| C4, model per flag | See item 3 and the F1 table | N-B6-8, N-B6-9 |
+| C7, letters | **16 fine, 8 wrong argument, 6 wrong fact** of 30. Part 2: 1 real error, 14 lock mistakes. Both faults fixed (N-C7-4) | N-C7-1..4 |
+
+The adjudicated C4 gold does not exist yet; every C4 and B6 figure uses the pre-registered interim gold.
+
+#### 3. B6 per-flag table and the thresholds applied (report-back 3)
+
+The model is the retrained classifier (silver v2, after the guideline fix), mean of 5 seeds, cut at 0.50. It is
+scored on the human test set: 183 clauses, interim gold (`results/b6_gold_scores.json` → `item1.primary/test`).
+
+| Flag | Positives | TP / FP / FN | P | R | F1 [95% clause bootstrap] |
+|---|---|---|---|---|---|
+| ambiguous | 6 | 4 / 24 / 2 | 0.14 | 0.67 | **0.24** [0.06, 0.43] |
+| discretionary | 5 | 4 / 5 / 1 | 0.44 | 0.80 | **0.57** [0.18, 0.83] |
+| undefined term | 13 | 12 / 64 / 1 | 0.16 | 0.92 | **0.27** [0.15, 0.39] |
+| hidden limitation (< 5 positives, outside the macro) | 3 | 1 / 11 / 2 | 0.08 | 0.33 | 0.13 [0.00, 0.40] |
+| conflicting (no positives) | 0 | 0 / 0 / 0 | – | – | – |
+
+* **Averages** (flags with >= 5 positives): owner macro **0.359** [0.211, 0.475], weighted 0.324, micro 0.292.
+  The pre-registered macro over the 4 flags with positives is 0.302. The old macro, 0.368, used other labels and is
+  not comparable (N-B6-8).
+* **Baselines:** first training 0.362 (N-B6-10). Sonnet 5.5 zero-shot 0.397, Claude pre-labels 0.354, Gemini
+  pre-labels 0.318, rule detectors 0.00–0.33 (N-B6-11). No arm is distinguishable from another.
+* **Thresholds applied: none.** Under 5-fold CV grouped by document, no flag reaches 0.80 precision with >= 10 clauses
+  above the threshold (N-B6-12). `configs/term_flags.json` is `human_cv` with no supported flag, and A3 shows every
+  flag as "possible", provisional (N-A3T-2).
+
+#### 4. A1 status (report-back 4)
+
+Steps 1–3 are merged and the voice adaptation is merged (above). The step-5 evaluations are running in
+`lead/a1-evals`: `[PENDING lead/a1-evals]`. Spend on `A1_advisor` so far is in item 7.
+
+#### 5. Voice adaptation (report-back 5)
+
+* whisper-medium + LoRA: script WER 0.191 → 0.058 (paired −0.133 [−0.207, −0.067]); right answers 24 → 27 / 30
+  (McNemar p = 0.25). The gain is all on Hindi (N-V-2, N-V-3). A decoder-only LoRA does as well (N-V-5).
+* Sarvam + the product normaliser: 28 / 30, WER 0.029. **It stays the product path** (N-V-1, N-V-4).
+* Spend $4.77 of $20 (`reports/A1_voice_adapt.md`; card `docs/MODEL_CARD_voice_adapt.md`).
+
+#### 6. B9 dataset URL (report-back 6)
+
+<https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards>. It is public, revision `8f55e58`, with
+15,305 rows. The licence is "No licence granted; research use only". Aadhaar-shaped strings are masked (37) and
+PAN-shaped strings (8) (N-B9-2).
+
+#### 7. Spend against every cap (report-back 7)
+
+The figures come from `PYTHONPATH=src python -m bima.llm.budget`, read 27 Nov 21:34 UTC (28 Nov 03:04 IST), with
+no reservation open. **No cap is exceeded.** The A1 step-5 runs are still spending on `A1_advisor`.
+
+| Cap | Cap $ | Spent $ | Left $ | Calls |
+|---|---:|---:|---:|---:|
+| R5 | 13.95 | 13.9477 | 0.0000 | 4,605 |
+| reserve | 1.53 | 1.5271 | 0.0000 | 1,569 |
+| claude_direct | 84.34 | 84.3396 | 0.0000 | 83 |
+| oct22_trackA_untracked (estimate from tokens) | 30.00 | 30.0000 | 0.0000 | 1 |
+| B3_ladder | 70.60 | 67.8205 | 2.7795 | 4,784 |
+| B6_termrisk | 4.40 | 3.1991 | 1.2009 | 11,490 |
+| B7_readers | 6.00 | 2.9178 | 3.0822 | 1,290 |
+| B8_counterfactual | 4.00 | 0.8056 | 3.1944 | 394 |
+| B4B5_docs | 10.00 | 0.0000 | 10.0000 | 0 |
+| B5_r6_annotator | 5.00 | 0.3753 | 4.6247 | 25 |
+| A1_advisor | 40.00 | **17.1343** | 22.8657 | 5,137 |
+| A4A5_claims | 25.00 | 16.1593 | 8.8407 | 547 |
+| demo_nov | 5.00 | 0.0000 | 5.0000 | 0 |
+| reserve_nov | 30.00 | 26.9909 | 3.0091 | 2 |
+| B2_frontier_arms (L10) | 40.00 | 27.2738 | 12.7262 | 4 |
+| A1_voice_adapt (L11) | 20.00 | 4.7745 | 15.2255 | 33 |
+| V2V3, demo, claude_direct_A | 0.00 | 0.0000 | 0.0000 | 0 |
+| **Ledger total** | **389.81** | **297.2654** | 92.5489 | |
+
+**All-time spend.**
+* The reconciled figure is **$298.39**, at 27 Nov 18:30 UTC (S4). It is $18.00 before the ledger (S1), plus $250.39
+  billed in the ledger, plus the $30.00 estimate.
+* Since then the ledger has grown by $16.88, almost all of it `A1_advisor` (the step-5 evaluations).
+* On this reading the all-time total is $18.00 + $297.27 = **$315.27**. That is the ledger reading, not yet
+  reconciled: re-run `python scripts/spend_reconciliation.py` after the `lead/a1-evals` merge `[PENDING lead/a1-evals]`.
+* There is no Anthropic console figure to check it against (owner item 6).
+
+#### 8. What needs the owner, with the time each takes (report-back 8)
+
+1. **C3/C4 adjudication with Amey:** 30 clauses that differ on at least one flag (`tools/term_review/adjudication_queue.csv`, N-C4-2), **45–60 min**. Then C3: confirm the 5 judgement notes (gallstones as "calculus", ICU limit as the eligible rate; N-C3-1b), **10 min**. This is the only required item.
+2. Optional: read the 27 regenerated letters (N-C7-4; only deterministic checks so far), **about 80 min**.
+3. Optional: hand downloads for the scorecard (Care, Star and the others listed in `reports/W1_scorecard.md`), **about 20 min**.
+4. Optional: real benefit illustrations for A7 (none obtained; N-A7-2), **about 30 min**.
+5. The IRDAI Insurance Products Regulations 2024 PDF, for A7's minimum-cover check (now "not checked"), **5 min**.
+6. The Anthropic console total, for the spend check (no provider-side Anthropic figure exists; S4), **5 min**.
+7. Optional: CGHS 2025 city-tier lists (the basket uses CGHS 2020 Delhi/NCR × a price level), **10 min**.
+8. Delete the stray `C:\Users\dc163\AppData\Local\Programs\Git\tmp_pkg.py`, **1 min**.
+9. Optional: recompute any A7 IRR in a spreadsheet from `tests/data/ulip_irr_excel.json`, so the IRRs count as checked by hand and not only by Excel (`reports/A7_ulip.md`), **about 10 min**.
+
+The required time is about 55–70 min (item 1). With every optional item it is about 3 h 30 min.
+
+#### Where the lead prompt and the repository differ (the repository wins)
+
+* **Section 5, item 1.** The expected C1 F1 was "about 0.91 / 0.83 / 0.62". From the counts it is 0.888 / 0.831 /
+  0.607 (N-R6-10); the expectation came from the superseded hub P/R.
+* **Section 5, item 3.** 122 / 123 is the 11 Nov run. After the Excl02 re-run it is 116 / 117; F1 is 0.996 either
+  way (E5-F1).
+* **Section 5, item 2.** LifeSpec recall on the same sample gives P 0.918, R 0.713, F1 0.803 on the current parser.
+  The 43 / 50 = 0.86 figure was measured on the specs before `117f2fd` (N-B4-L2).
+* **L6.** It asks for every coverage figure on the 110. The A3 market comparison still uses the 123 in-patient specs
+  (N-A3T-1).
+* **L9.** The 2020 guideline is supplied, but `docs/REGULATORY_FINDINGS.md` §5 still says only the 2016 edition is on
+  disk. `PFG_2020_NOTE.md` finds no rule, so the decision (range kept) is unchanged.
+* **HEADLINE G6 and G8.** They read 9 of 9 relations and 20 / 20 bugs. The repository has 13 relations (10 with a
+  mutant test) and 23 reverts (G6b, G8b).
+* **B6 thresholds.** The prompt expected per-flag thresholds to hand to `configs/term_flags.json`. None is supported,
+  so nothing drops "provisional" (N-B6-12).
+
+#### F1 table: every F1 in one place
+
+Method, from `reports/F1_TABLE.md`:
+* F1 = 2TP / (2TP + FP + FN), computed from counts (`bima.eval.f1`, tested on a hand-made example).
+* Intervals are 95% percentile bootstrap, 1,000 resamples, over the unit named in each row.
+* Micro pools the counts. Macro is the mean over classes with >= 5 positives; the others are listed and not averaged.
+* "Agent-judged" means a Claude agent judged the truth, not a person.
+
+| # | Result | Who / what | Averaging | TP / FP / FN | P | R | **F1 [95% CI]** | Unit (n) | Truth | Row / file |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | C1 / R6 policy reading, hosp21 | parser | micro, 15 fields | 126 / 44 / 119 | 0.741 | 0.514 | **0.607** [0.542, 0.670]; macro 0.563 | policy (21) | owner-reviewed silver | N-R6-10 |
+| 1 | same | annotator A (Claude, a model) | micro | 207 / 14 / 38 | 0.937 | 0.845 | **0.888** [0.860, 0.915]; macro 0.874 | policy (21) | same | N-R6-10 |
+| 1 | same | annotator B (Gemini, a model) | micro | 189 / 21 / 56 | 0.900 | 0.771 | **0.831** [0.761, 0.886]; macro 0.825 | policy (21) | same | N-R6-10 |
+| 1 | C1 / R6, all25; hosp19 | parser / A / B | micro | in file | | | 0.597 / 0.873 / 0.798; 0.632 / 0.887 / 0.848 | policy (25; 19) | same | `results/r6_review.json` |
+| 2 | LifeSpec, all fields of 49 documents | LifeSpec parser (`117f2fd`) | micro, 14 fields | 315 / 28 / 127 | 0.918 | 0.713 | **0.803** [0.771, 0.834]; macro 0.781 | document (49) | agent-judged | N-B4-L2 |
+| 3 | A4 wrongful deductions, text, test, after Excl02 | product audit | micro | 116 / 0 / 1 | 1.000 | 0.991 | **0.996** [0.986, 1.000]; macro 0.996 over 5 categories (non-payable 0.980) | letter (123) | injected faults, synthetic | E5-F1 |
+| 4 | B7 line items, strict, current heads | OCR+rules | micro | 14,515 / 912 / 941 | 0.941 | 0.939 | **0.940** [0.935, 0.945] | bill (200) | generator, synthetic | N-B7-5 |
+| 4 | same | OCR+Haiku 5.5 / OCR+Flash-Lite / Haiku 5.5 vision | micro | in file | | | 0.946 / 0.946 / 0.936 | bill (200) | same | N-B7-5 |
+| 4 | same | **Flash-Lite vision (default)** | micro | 14,554 / 877 / 902 | 0.943 | 0.942 | **0.942** [0.935, 0.949] | bill (200) | same | N-B7-5 |
+| 4 | same | Sonnet 5.5 vision (poor only); true-line ceiling | micro | 4,900 / 252 / 252 | 0.951 | 0.951 | 0.951; ceiling 0.956 | bill (200) | same | N-B7-5 |
+| 4 | B7 wrongful deductions, end to end (letters v2), stored | OCR+rules / **Flash-Lite vision** | micro | 104 / 37 / 103; 128 / 21 / 77 | | | 0.598 [0.496, 0.694]; **0.723** [0.635, 0.801] | bill (200) | same | N-B7-6 (letters v2 need re-pricing) |
+| 5 | C4 positive agreement, Amey against Daksh, all 300 | two people | per flag | ambiguous 17/0/4; discretionary 9/3/2; undefined 22/5/8; hidden limitation 4/1/7; not a clause 23/4/1 | | | 0.895; 0.783; 0.772; 0.500; 0.902 | clause (300) | each other | N-C4-5 |
+| 5 | B6 model against Daksh (test, 187) | retrained classifier | per flag; owner macro / micro | ambiguous 6/25/3; discretionary 5/5/1; undefined 18/66/2; hidden limitation 3/11/5 | | | 0.30; 0.62; 0.35; 0.27; **0.386 / 0.352** | clause | Daksh | `reports/B6_dicey_terms.md` R2 |
+| 5 | B6 model against Amey (test, 183) | same | same | ambiguous 4/26/2; discretionary 4/6/2; undefined 14/70/1; hidden limitation 1/12/3 | | | 0.22; 0.50; 0.28; 0.12; **0.335 / 0.291** | clause | Amey | same |
+| 5 | B6 model against adjudicated gold | same | | | | | `[PENDING C3/C4 adjudication]` | | | — |
+| 6 | B6 on human labels (interim gold), test | retrained classifier | per flag; owner macro / weighted / micro | item 3 above | | | 0.24 / 0.57 / 0.27 (hidden limitation 0.13 listed); **0.359** / 0.324 / 0.292 | clause (183) | interim gold | N-B6-8, N-B6-9 |
+| 6 | same, all 300 | same | owner macro / weighted / micro | | | | 0.445 / 0.392 / 0.352 | clause (272) | same | `reports/B6_dicey_terms.md` R2 |
+| 6 | B6 on silver-dev | retrained / first training | owner macro / micro | | | | 0.840 / 0.859; 0.830 / 0.854 | clause (1,311) | **two models' agreement**, not people | N-B6-13 |
+| 6 | B6 baselines, test | Sonnet 5.5 zero-shot / Claude pre-labels / Gemini pre-labels | owner macro / micro | | | | 0.397 / 0.326; 0.354 / 0.286; 0.318 / 0.233 | clause (183) | interim gold | N-B6-11 |
+| 6 | B6 rule detectors, own flag | D1 / D2 / D3 / D4 | per flag | 9/79/4; 1/0/4; 0/21/0; 0/6/3 | | | 0.18; 0.33; 0 (no positives); 0.00 | clause (183) | same | N-B6-11 |
+| 7 | A3 Terms to watch, dicey wording (= the B6 classifier); thresholds from human-label CV, none supported, so all "possible" | retrained classifier at 0.50 | per flag, micro | as row 6 | | | as row 6. With the silver-dev thresholds used until 27 Nov: owner macro **0.341**, micro 0.284 on the human test set | clause (183) | interim gold | N-B6-13, N-A3T-2 |
+| 7 | A3 entailment (v3 health test), best prompted / best encoder | 3-shot Opus 5.5 / ModernBERT-large | macro over 3 classes | | | | **0.793** [0.754, 0.830] (ENT 0.769, CON 0.688, NM 0.923) / 0.727 [0.690, 0.761] (0.606 / 0.637 / 0.937) | example (794; award-clustered) | award texts | N-A3-8, N-A3-1; `reports/B2_A3_v3_results.md` §2 |
+| 8 | A5 fact lock as a detector | lock | micro over 9 fault types; macro | 895 / 0 / 6 | 1.000 | 0.993 | **0.997** [0.994, 0.999]; macro 0.997 | letter (107 + 214 clean) | injected faults | N-A5-FL |
+| 8 | A5 claim number from the settlement letter | reader | micro, one class | 174 / 0 / 0 | 1.000 | 1.000 | **1.000** [1.000, 1.000] | letter (347) | generator + 3 hand-written, synthetic | N-A5-CN |
+| 8 | A6 upload reader, own layouts | health / life | micro | 116 / 0 / 0; 231 / 0 / 0 | 1.00 | 1.00 | **1.00**; **1.00** | schedule (30; 30) | synthetic | N-A6-2 |
+| 8 | A6 upload reader, unseen wording | health / life | micro | 8 / 0 / 29; 22 / 0 / 52 | 1.00 | 0.22; 0.30 | **0.36** [0.26, 0.43]; **0.46** [0.40, 0.50] | schedule (10; 10) | synthetic | N-A6-2 |
+| 8 | A1 lock violations caught (per fault type), eligibility filter, intent routing | advisor | micro / macro | | | | `[PENDING lead/a1-evals]` | profile / dialogue | | N-A1-S5 |
+
+**Not averaged** (fewer than 5 positives): A4 kind `W_prop_exempt_heads` (2 positives, both found); B7 head
+`procedure` (no true line); B6 `hidden_limitation` (3 test positives) and `conflicting` (0).
+
+**Caveats.**
+* The C1 silver is one person's review of the model annotators' disagreements.
+* LifeSpec is agent-judged.
+* A4 has no false positive, so its interval is too narrow, and its test set has been scored more than once.
+* B7's "current" heads are post hoc, and letters v2 need re-pricing.
+* B6 uses the interim gold until adjudication.
+* The C4 positive agreement is symmetric.
 
 ---
 

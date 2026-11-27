@@ -61,7 +61,9 @@ every field had at least 5 positives.
   the published ones only on the `8a87c21` tree; today's engine gives more
   false flags on letters v2, which need re-pricing.
 
-Items 5 to 8 (to be added by the lead): C4 per-flag positive agreement and
-the model's per-flag F1; B6 per-flag, macro, micro and weighted F1 on silver
-dev and on the human labels; A3 per-flag and micro F1 with the silver-threshold
-caveat; A1 advisor, explainer and fact-lock detections.
+*Superseded 28 Nov (lead/records, B10): "Items 5 to 8 (to be added by the
+lead)".* The complete table, items 1 to 8 (C4 positive agreement and the
+model's per-flag F1 against each person; B6 on silver-dev and on the human
+labels; A3 terms to watch and A3 entailment; the A5 fact lock, the claim
+number, the A6 reader; A1 marked `[PENDING lead/a1-evals]`), is the "F1 table"
+section of the combined report in `REPORT_FOR_REVIEW.md` (Lead, Report L1).

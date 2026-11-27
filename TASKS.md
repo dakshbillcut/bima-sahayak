@@ -6,6 +6,47 @@ are checked at the start of every work block.
 
 ---
 
+## Lead (one agent from 27 Nov 2026, `AGENT_LEAD_PROMPT.md`)
+
+The lead prompt's queue, closed or open as of 28 Nov (B10 records refresh on `lead/records`, rebased on
+`lead/integ` `42643c8`). Numbers are HEADLINE rows. The Track A and Track B sections below are history; where
+they still say IN PROGRESS, this table is the current state.
+
+### Done
+
+| Item | Where | Result |
+|---|---|---|
+| 2.1 Git and consolidation | `0b2dc0f`, `d42b0ce`, lead/a7, `.gitignore` | record-page CSVs committed; slice/A1-advisor merged; A7 finished; the bima-A7 and bima-trackB worktrees removed from git (`bima-trackB/models/b6`, the first-training B6 weights, stays on disk); caps `B2_frontier_arms`, `A1_voice_adapt` added. `HANDOVER_TRACKB.md` written by the lead (`e5aaf53`) |
+| 2.2 Hand checks, final numbers | lead/handchecks, lead/b6 | C1 audit 2/20, F1 parser 0.607, A 0.888, B 0.831 (N-R6-6b..10); C2 30/30 (N-C2-1); C3 40/40 each person, 40/40 with each other (N-C3-1b); C4 kappa per flag (N-C4-1), positive agreement (N-C4-5); C7 16/8/6, part 2 1 v. 14 (N-C7-1..3); both letter faults fixed and the 27 letters re-checked (N-C7-4) |
+| 2.3 Engine and data fixes | lead/engine, lead/claims, lead/library, lead/product | A2 and A4 re-run after Excl02 (E5, E6); Flash-Lite default reader (N-A4-IMG); OCR word-join fixes (N-B7-4); L6 (V1-1c..V1-9b, W4-1b); L8(a)–(e); L9 not settled, range kept; mixed ward+ICU a limitation, ICU-only bills checked; eligibility facts (V1-10, V1-10b); Care Heart co-pay; oxygen mask (generator v2); ICU stays confirmed |
+| 2.4 B6 reporting | lead/b6 | per-flag F1 with counts (N-B6-9); thresholds by grouped CV, none supported (N-B6-12); guideline fix and one retrain (N-C4-4, N-B6-14); baselines (N-B6-11); `configs/term_flags.json` human_cv |
+| 2.5 A1 steps 2–3 | lead/a1-advisor (`d169e41`) | advisor tools on the 110, fit report, `/api/advisor/fit`, `/api/assistant/turn`, lock checks, number words, Find a policy screen with Speak and Listen (N-A1-P1, N-A1-P2) |
+| 2.6 A6, A7 | lead/a6, lead/a7 | A6 100/100 households (N-A6-1), reader F1 (N-A6-2); A7 IRR v. Excel 14/14, parser 126/126 synthetic (N-A7-1..3) |
+| 2.6 along the way | lead/product, lead/appeal-ui | pre-auth on the personal policy; A5 PDF with ₹ and Devanagari; claim number from the letter (N-A5-CN); win chance and entailment beside the letter (N-A5-WIN, N-A5-ENT); BM25 kept for precedents (decision); procedure picker; voice spend in the shared ledger; smoke-test hang fixed |
+| 2.7 B4, B5, B2, B9 | lead/data, lead/research | coverage 87/691 health, 294/971 life (N-B4-C1b, C2b); new specs and fresh precision (N-B4-S, N-B4-P); L7 scorecard (W1-1b, W1-2b); premiums 20 products (N-B5-2); B2 report and L10 arms (N-A3-8..10); B9 public (N-B9-2) |
+| 2.7 B10 | lead/paper, lead/records | model cards for every trained model; `docs/prompts/`; figure CSVs; HEADLINE, PAPER_FACTS, LIMITATIONS, PERMISSIONS and the working paper refreshed (28 Nov) |
+| 2.7 spend | lead/paper | reconciled to one total, $298.39 at 27 Nov 18:30 UTC (S4) |
+| 2.7 parked items | lead/paper, lead/records | every `PARKING_LOT.md` item has a status; item 6 fixed in B10 |
+| Section 3 voice | lead/voice (`b708d0e`) | pre-registered; adaptation helps whisper-medium (WER 0.191 → 0.058, 24 → 27/30, Hindi) but Sarvam + normaliser (28/30, WER 0.029) stays the product path (N-V-1..6); $4.77 of $20 |
+| Section 5 F1 items 1–7 | lead/f1, lead/b6, lead/appeal-ui | every F1 in REPORT_FOR_REVIEW, combined report, "F1 table" |
+
+### Open
+
+| Item | Owner of the work | Note |
+|---|---|---|
+| 2.5 A1 step 5 (100 profiles, 50 dialogues, 350 × 3 explainer questions, lock violations before the lock, two orchestrators) and section 5 item 8 | `lead/a1-evals` (running) | fill every `[PENDING lead/a1-evals]` after the merge; re-run `scripts/spend_reconciliation.py`; rebuild the paper |
+| 2.6 A8 final pass (FEATURES, DEMO_SCRIPT, LAPTOP_SETUP, API contract generator, zip clean-unpack, final tag) | `lead/a8` (running) | — |
+| 2.8 FEATURES.md refresh | `lead/a8` | A8 owns FEATURES.md |
+| C3/C4 adjudication | owner and Amey | 30 clauses, 45–60 min; 5 C3 judgement notes, 10 min; then re-run `scripts/run_b6_human_eval.py` on the adjudicated gold |
+| A3 market flags on the 110 (L6) | lead | population is still the 123 in-patient specs (N-A3T-1) |
+| L9 text | lead | `docs/REGULATORY_FINDINGS.md` §5 and `reports/A0b_engine_rules.md` still say only the 2016 guideline is held; the 2020 one is supplied (`PFG_2020_NOTE.md`: no rule); decision unchanged |
+| Copy run records before removing worktrees | lead | `bima-lead-b6/runs/b6_model_v2/`; `bima-lead-voice/models/voice_adapt/` |
+| B7 letters v2 re-pricing | lead, before any new end-to-end B7 score | N-B7-6 |
+| A7 minimum-cover check | owner supplies the IRDAI Insurance Products Regulations 2024 PDF (5 min) | red flag "Cover v. regulatory minimum" stays "not checked" until then |
+| Owner's optional items | owner | REPORT_FOR_REVIEW, combined report, item 8 |
+
+---
+
 ## Track A
 
 ### T0 — protect the work — **DONE**
@@ -14,7 +55,7 @@ See `PROGRESS.md` for what was done, the decisions taken and the two open
 questions. 11 commits on `main`, tree clean, 537 tests passing, 20/20 bug
 reverts caught, ruff clean.
 
-### T2 — the laptop demo — **IN PROGRESS**
+### T2 — the laptop demo — **built; final pass in A8** (28 Nov: `lead/a8`; see Lead above. Was: IN PROGRESS)
 
 **User-visible outcome.** The owner unzips one file on their own laptop
 (Windows or Mac, 8 GB RAM, no GPU), installs Python, runs one command, and the
@@ -209,7 +250,7 @@ by line, which insurer deductions hold, and gets the claim form and checklist.
 the fact sheet's disputed items, and link the appeal screen from "My claim"
 where `offer_appeal` is true.
 
-### A1 — advisor chatbot, policy explainer, voice — **IN PROGRESS** (`slice/A1-advisor`; step 1 on `main` at `e3ce3a8`)
+### A1 — advisor chatbot, policy explainer, voice — **steps 1–3 DONE, step 5 open** (28 Nov: steps 2–3 merged `d169e41`, voice adaptation `b708d0e`; step 5 in `lead/a1-evals`; see Lead above. Was: IN PROGRESS, `slice/A1-advisor`; step 1 on `main` at `e3ce3a8`)
 
 **User-visible outcome.** One assistant, in English or Hindi, typed or spoken,
 that (a) builds a household's needs profile and shows a fit report of eligible
