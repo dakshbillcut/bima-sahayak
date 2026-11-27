@@ -1,0 +1,912 @@
+{
+  "health": {
+    "per_class": {
+      "floater": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium_before_tax": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium_frequency": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "uin": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      }
+    },
+    "micro": {
+      "tp": 116,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+        1.0,
+        1.0
+      ],
+      "recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "units": 30,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 1.0,
+    "macro_over": [
+      "floater",
+      "premium",
+      "premium_before_tax",
+      "premium_frequency",
+      "uin"
+    ],
+    "left_out_of_macro": []
+  },
+  "life": {
+    "per_class": {
+      "end": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "life_assured": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "next_due": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium_frequency": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "product_name": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "start": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "sum_assured": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "uin": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 30,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      }
+    },
+    "micro": {
+      "tp": 231,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+        1.0,
+        1.0
+      ],
+      "recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "units": 30,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 1.0,
+    "macro_over": [
+      "end",
+      "life_assured",
+      "next_due",
+      "premium",
+      "premium_frequency",
+      "product_name",
+      "start",
+      "sum_assured",
+      "uin"
+    ],
+    "left_out_of_macro": []
+  },
+  "unseen_health": {
+    "per_class": {
+      "floater": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium_before_tax": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium_frequency": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "uin": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      }
+    },
+    "micro": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 29,
+      "precision": 1.0,
+      "recall": 0.21621621621621623,
+      "f1": 0.35555555555555557,
+      "precision_ci95": [
+        1.0,
+        1.0
+      ],
+      "recall_ci95": [
+        0.14634146341463414,
+        0.2702702702702703
+      ],
+      "f1_ci95": [
+        0.2553191489361702,
+        0.425531914893617
+      ],
+      "units": 10,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 0.2,
+    "macro_over": [
+      "floater",
+      "premium",
+      "premium_before_tax",
+      "premium_frequency",
+      "uin"
+    ],
+    "left_out_of_macro": []
+  },
+  "unseen_life": {
+    "per_class": {
+      "end": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "life_assured": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "next_due": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "premium_frequency": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "product_name": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "start": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "sum_assured": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "precision_ci95": null,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "uin": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci95": [
+          1.0,
+          1.0
+        ],
+        "recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "units": 10,
+        "n_boot": 1000,
+        "seed": 0,
+        "method": "percentile bootstrap over units; F1 from pooled counts"
+      }
+    },
+    "micro": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 52,
+      "precision": 1.0,
+      "recall": 0.2972972972972973,
+      "f1": 0.4583333333333333,
+      "precision_ci95": [
+        1.0,
+        1.0
+      ],
+      "recall_ci95": [
+        0.25333333333333335,
+        0.3333333333333333
+      ],
+      "f1_ci95": [
+        0.40425531914893614,
+        0.5
+      ],
+      "units": 10,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 0.25,
+    "macro_over": [
+      "end",
+      "life_assured",
+      "next_due",
+      "premium",
+      "premium_frequency",
+      "product_name",
+      "start",
+      "sum_assured"
+    ],
+    "left_out_of_macro": [
+      "uin"
+    ]
+  },
+  "errors_unseen": [
+    "health unseen 0: premium_frequency: want 'half_yearly' read None",
+    "health unseen 0: floater: want False read None",
+    "life unseen 0: life_assured: want 'Rohan Mehta' read None",
+    "life unseen 0: product_name: want 'Example Term Protect' read None",
+    "life unseen 0: start: want datetime.date(2015, 7, 13) read None",
+    "life unseen 0: end: want datetime.date(2025, 7, 13) read None",
+    "life unseen 0: sum_assured: want Decimal('2500000') read None",
+    "life unseen 0: next_due: want datetime.date(2026, 12, 25) read None",
+    "health unseen 1: premium: want Decimal('9800') read None",
+    "health unseen 1: premium_before_tax: want Decimal('8305') read None",
+    "health unseen 1: premium_frequency: want 'annual' read None",
+    "life unseen 1: life_assured: want 'Joseph Dsouza' read None",
+    "life unseen 1: product_name: want 'Example Savings Plan' read None",
+    "life unseen 1: start: want datetime.date(2019, 1, 24) read None",
+    "life unseen 1: end: want datetime.date(2039, 1, 24) read None",
+    "life unseen 1: sum_assured: want Decimal('2500000') read None",
+    "health unseen 2: premium: want Decimal('26700') read None",
+    "health unseen 2: premium_before_tax: want Decimal('22627') read None",
+    "health unseen 2: premium_frequency: want 'half_yearly' read None",
+    "life unseen 2: life_assured: want 'Meera Nair' read None",
+    "life unseen 2: product_name: want 'Example Term Protect' read None",
+    "life unseen 2: start: want datetime.date(2015, 2, 26) read None",
+    "life unseen 2: sum_assured: want Decimal('10000000') read None",
+    "life unseen 2: next_due: want datetime.date(2027, 8, 15) read None",
+    "health unseen 3: premium: want Decimal('9300') read None",
+    "health unseen 3: premium_before_tax: want Decimal('7881') read None",
+    "health unseen 3: premium_frequency: want 'quarterly' read None",
+    "health unseen 3: floater: want True read None",
+    "life unseen 3: life_assured: want 'Joseph Dsouza' read None",
+    "life unseen 3: product_name: want 'Example Savings Plan' read None",
+    "life unseen 3: start: want datetime.date(2019, 11, 7) read None",
+    "life unseen 3: sum_assured: want Decimal('10000000') read None",
+    "life unseen 3: next_due: want datetime.date(2027, 1, 11) read None",
+    "health unseen 4: premium: want Decimal('39700') read None",
+    "health unseen 4: premium_before_tax: want Decimal('33644') read None",
+    "health unseen 4: floater: want False read None",
+    "life unseen 4: product_name: want 'Example Term Protect' read None",
+    "life unseen 4: start: want datetime.date(2019, 1, 1) read None",
+    "life unseen 4: sum_assured: want Decimal('2500000') read None",
+    "life unseen 4: next_due: want datetime.date(2027, 1, 26) read None",
+    "health unseen 5: premium: want Decimal('10000') read None",
+    "health unseen 5: floater: want False read None",
+    "life unseen 5: product_name: want 'Example Endowment Plan' read None",
+    "life unseen 5: start: want datetime.date(2016, 11, 27) read None",
+    "life unseen 5: end: want datetime.date(2036, 11, 27) read None",
+    "life unseen 5: sum_assured: want Decimal('10000000') read None",
+    "life unseen 5: next_due: want datetime.date(2027, 5, 1) read None",
+    "health unseen 6: premium: want Decimal('50000') read None",
+    "health unseen 6: premium_frequency: want 'quarterly' read None",
+    "life unseen 6: life_assured: want 'Suresh Iyer' read None",
+    "life unseen 6: product_name: want 'Example Endowment Plan' read None",
+    "life unseen 6: start: want datetime.date(2021, 12, 25) read None",
+    "life unseen 6: end: want datetime.date(2041, 12, 25) read None",
+    "life unseen 6: sum_assured: want Decimal('500000') read None",
+    "life unseen 6: next_due: want datetime.date(2027, 7, 3) read None",
+    "health unseen 7: premium: want Decimal('48700') read None",
+    "health unseen 7: premium_frequency: want 'monthly' read None",
+    "health unseen 7: floater: want True read None",
+    "life unseen 7: life_assured: want 'Joseph Dsouza' read None",
+    "life unseen 7: product_name: want 'Example Term Protect' read None",
+    "life unseen 7: start: want datetime.date(2015, 8, 30) read None",
+    "life unseen 7: end: want datetime.date(2035, 8, 30) read None",
+    "life unseen 7: sum_assured: want Decimal('10000000') read None",
+    "life unseen 7: next_due: want datetime.date(2027, 2, 24) read None",
+    "health unseen 8: premium: want Decimal('49100') read None",
+    "health unseen 8: premium_frequency: want 'monthly' read None",
+    "health unseen 8: floater: want True read None",
+    "life unseen 8: life_assured: want 'Suresh Iyer' read None",
+    "life unseen 8: product_name: want 'Example Term Protect' read None",
+    "life unseen 8: start: want datetime.date(2018, 8, 4) read None",
+    "life unseen 8: sum_assured: want Decimal('500000') read None",
+    "life unseen 8: next_due: want datetime.date(2027, 6, 3) read None",
+    "health unseen 9: premium: want Decimal('38300') read None",
+    "health unseen 9: premium_before_tax: want Decimal('32458') read None",
+    "health unseen 9: premium_frequency: want 'half_yearly' read None",
+    "health unseen 9: floater: want True read None",
+    "life unseen 9: product_name: want 'Example Endowment Plan' read None",
+    "life unseen 9: start: want datetime.date(2023, 11, 15) read None",
+    "life unseen 9: end: want datetime.date(2033, 11, 15) read None",
+    "life unseen 9: sum_assured: want Decimal('500000') read None",
+    "life unseen 9: next_due: want datetime.date(2027, 1, 18) read None"
+  ],
+  "unit": "schedule",
+  "averaging": "micro (pooled counts) and macro (fields with >= 5 positives)",
+  "errors": [],
+  "note": "Synthetic schedules in three layouts each, written by the author of the patterns. Not a measurement on real schedules.",
+  "_provenance": {
+    "script": "scripts\\eval_a6_reader.py",
+    "argv": [],
+    "git": {
+      "commit": "ac38b138764a",
+      "dirty": true,
+      "branch": "lead/a6"
+    },
+    "seed": 20261128,
+    "utc": "2026-11-27T19:11:17+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
