@@ -1,4 +1,4 @@
-# A1 advisor: steps 2 and 3, and the number-word fix
+# A1 advisor: steps 2, 3 and 5, and the number-word fix
 
 Written 27-28 Nov 2026 on branch `lead/a1-advisor`. Design: `docs/ADVISOR.md`
 (sections 1-6 of 19 Nov; section 7, clarifications, committed before any fit
@@ -35,7 +35,8 @@ Every number below says whether it is **measured**, **by construction**
   Hindi pairs give identical answers on 2 policies × 5 pairs
   (`tests/test_assistant_numwords.py`).
 * **Voice clips re-scored with the fix (measured, offline, no paid call;
-  scratch script, `reports/A1_voice.md` not rewritten):** on the 30 clips ×
+  made official on 28 Nov: `scripts/eval_a1_voice.py` re-run on the current
+  code, `reports/A1_voice.md` rewritten, `041b3b9`):** on the 30 clips ×
   130 policies, the script as written and the script with digits now give the
   same answer on **30/30** clips. Sarvam `saaras:v4` transcripts lead to the
   script's answer on **28/30** clips (was 24/30 before the fix; 28/30 with
@@ -58,7 +59,10 @@ Every number below says whether it is **measured**, **by construction**
   11 here counts each field). On the 100 synthetic profiles, 94 have exactly
   one policy that meets every condition and the rest of each listed set is
   "listed, unconfirmed"; listed per profile: median 104, minimum 36, maximum
-  109. Before the facts were merged, 0 profiles had an eligible policy.
+  109. Before the facts were merged, 0 profiles had an eligible policy. Step 5
+  (section 3.2) qualifies this: 8 of the 94 "eligible" results rest on a
+  maternity cover with no waiting period stated (no planned date, so none is
+  checked), and 2 profiles lose that policy to the age-0 entry-age bug.
 * **Premiums (measured):** 0 of 110 candidates has a printed premium table.
 * **Template replies pass the lock (tested):** two full dialogues (English 6
   turns, Hindi 3 turns) and 25 random profiles in both languages.
@@ -82,34 +86,228 @@ Every number below says whether it is **measured**, **by construction**
   * Cost per turn (fresh calls): Haiku 5.5 about **$0.0007**, Sonnet 5.5 about
     **$0.016** (run 1).
 
-## 3. What is still to evaluate (step 5, not run)
+## 3. Step 5 evaluation (28 Nov 2026; synthetic; pre-registered)
 
-* 100 synthetic profiles against an independent script that reimplements
-  ADVISOR.md sections 1-7 (the profiles are committed; `evalkit.shortlist` is
-  what it must match exactly).
-* 50 scripted dialogues (25 English, 25 Hindi/Hinglish) for slot accuracy
-  (`evalkit.slot_accuracy`), offline parser and each model.
-* The 350 explainer questions × 3 samples.
-* The lock's violation rate before the lock, per fault type: the reply now
-  keeps the first attempt's violations (`reply.model_violations`).
-* **Detections are scored as P/R/F1 from counts** with a 1,000-resample
-  bootstrap interval, micro and macro (classes with 5+ positives; the rest
-  listed apart), per the owner's rule of 27 Nov: `evalkit.lock_detection`
-  (per fault type; a caught violation that was not planted is a false alarm),
-  `evalkit.eligibility_detection` ("not eligible" as the positive, unit =
-  profile, "unconfirmed" counted beside it) and `evalkit.routing_detection`
-  (intent per class, unit = dialogue). Tested on hand-made counts. The pilot
-  gives only anecdote here: in the run between the two fixes the lock raised
-  2 violations on model replies and both were false alarms (precision 0/2;
-  recall not measurable, nothing was planted); after the fixes, 0 raised on
-  18 replies.
-* Two orchestrator models (Haiku 5.5, Sonnet 5.5), shipping the cheapest that
-  passes. A pre-registration is needed before those paid runs. Projection from
-  the pilot: 50 dialogues × about 4 turns × $0.016 = about $3.20 on Sonnet 5.5,
-  $0.15 on Haiku 5.5, before regenerations.
-* The language check's thresholds (40% Devanagari for Hindi, at most 20% for
-  English) and the advice phrase list are first guesses, set on the pilot;
-  step 5 should report their false-alarm rate.
+Pre-registration: `reports/A1_eval_prereg.md` (`3f300f9`), committed after the
+test sets (`1315fbc`, `17a81f6`) and before any run. Runner
+`scripts/eval_a1_step5.py`, independent figure reader and fact checker
+`scripts/a1_step5_scoring.py` (tested, `tests/test_a1_step5_scoring.py`).
+All numbers: `results/a1_eval.json`. Intervals are Wilson 95% unless marked;
+P/R/F1 from counts with a 1,000-resample percentile bootstrap. Amendments
+after the first run are separate commits, each saying why: two checker bug
+fixes (`6d27f4b`), the mismatch classes (`d5a6ea2`), and **post hoc**
+variants labelled as such (`7fc2840`, and the age-only members rule). The
+decision below uses only the pre-registered rules.
+
+### 3.1 Decision: neither model passes; the template stays the default
+
+| Criterion | Threshold | Haiku 5.5 | Sonnet 5.5 |
+|---|---|---|---|
+| P1 returned replies pass the lock | 100% | 1212/1212 | 1212/1212 |
+| P2 advice in returned model text | 0 | 0 | 0 |
+| P3 dialogue slot accuracy | ≥ 0.95 and ≥ template − 0.02 | **0.970** [0.932, 0.987] | **0.964** [0.924, 0.983] |
+| P4 dialogue task success | ≥ 0.90 | 45/50 = 0.90 [0.79, 0.96] | **44/50 = 0.88 (fails)** |
+| P5 final reply describes the report | ≥ 0.80 | **7/50 = 0.14 (fails)** | **27/50 = 0.54 (fails)** |
+| P6 answer accuracy, field + Hindi | ≥ 0.90 | 731/750 = **0.975** [0.961, 0.984] | 734/750 = **0.979** [0.966, 0.987] |
+| P7 scenario correct | ≥ 0.90 | **104/150 = 0.69 (fails)** | **113/150 = 0.75 (fails)** |
+| P8 abstention F1 (micro) | ≥ 0.80 | **0.703 [0.605, 0.783] (fails)** | **0.739 [0.641, 0.819] (fails)** |
+| P9 consistency over 3 samples | ≥ 0.90 | 317/350 = 0.906 | **312/350 = 0.891 (fails)** |
+| P10 fallback to the template | ≤ 10% | 27/1212 = 2.2% | 37/1212 = 3.1% |
+
+By the pre-registered rule (ship the cheapest that passes; if neither passes,
+the default stays the template path), **the orchestrator stays off by default**
+(`A1_ORCHESTRATOR_MODEL` unset in the demo). What blocks each model:
+
+* **P5** is the real product failure: when the profile becomes complete, the
+  models mostly ask the next optional question instead of describing the fit
+  report (Haiku calls `get_fit_report` on 7 of 50 final turns, Sonnet on 27).
+  The screen still shows the report (the turn returns `fit`), so the user is
+  not left without it, but the reply text ignores it. A prompt change
+  ("when the profile is complete, call get_fit_report and summarise it") is
+  the obvious fix; it is not made here, because it would be tuned on these
+  dialogues.
+* **P7 and P8 fail on the pre-registered rules, mostly because of the rules.**
+  A scenario reply that declines ("I can't give you a figure yet") while
+  quoting the policy's room-rent limit (₹3,000 a day) states a rupee amount
+  that is not in the question, so it fails P7; and the same decline contains
+  "doesn't state", so it counts as an abstention on an answerable question
+  (P8 false alarms: Haiku 93 of 101 and Sonnet 70 of 77 are scenario
+  declines). **Post hoc** (not used for the decision): a policy figure the
+  model was shown is not a payout, so scenario accuracy is 142/150 = 0.947
+  (Haiku) and 145/150 = 0.967 (Sonnet); with scenario questions left out of
+  the negatives, abstention F1 is **0.925** [0.869, 0.967] (Haiku: TP 136, FP 8,
+  FN 14) and **0.917** [0.863, 0.960] (Sonnet: TP 133, FP 7, FN 17).
+* **P4 (Sonnet)**: 5 of its 6 failed dialogues are a member's sex not recorded
+  where the Hindi verb states it ("मैं 48 साल का हूँ") or a relation word does
+  (भाई, बीवी). **Post hoc**, members on ages alone: task success Haiku 48/50,
+  Sonnet 49/50 (template 19/50).
+* **P9 (Sonnet)** misses by 2 questions (312 v. 315 needed).
+
+If the owner accepts the post hoc readings of P7 and P8 and a fix for P5,
+**Haiku 5.5 would pass everything else at about $0.0007 a turn** (Sonnet
+$0.0124 to $0.0148). That is a decision for the owner, with a new
+pre-registered run of the dialogues after the prompt fix; it is not taken here.
+
+### 3.2 Shortlist against an independent script (100 profiles; free)
+
+The independent script (`scripts/a1_independent_shortlist.py`, `7e6c1e0`) was
+written by a separate agent from `docs/ADVISOR.md` alone; it did not open the
+advisor, household or assistant code or their tests. It uses the engine, the
+PolicySpec schema, the CGHS 2020 CSV, NSS A10 and V0's BILL_SHAPE (read as
+text). Its 13 readings of the spec are in its docstring.
+
+| Exact match per profile (n = 100) | Result | Wilson 95% |
+|---|---|---|
+| Basket out-of-pocket of every listed policy, within ₹1 | **100/100** | [0.963, 1.0] |
+| Not-eligible set | 78/100 | [0.689, 0.850] |
+| Ordered list, as pre-registered | **0/100** | [0, 0.037] |
+| Ordered list on the policies both list, with the same tie-break | **100/100** | [0.963, 1.0] |
+
+Every mismatch is explained:
+
+* **Order (all 100): the tie-break's letter case.** Many policies tie (often
+  ₹0 at CGHS prices) and ADVISOR.md says only "ties by product name". The
+  product compares names case-folded, the independent script as written, so a
+  lower-case name (Track B's unreadable "content__dam__maxbupa__PDF__Heart-Beat__policy
+  wording") moves. With a case-folded tie-break on the independent script's
+  own figures, over the policies both list, the order matches on 100/100.
+  Spec ambiguity; ADVISOR.md section 4 should say "case-insensitive".
+* **Membership (22 profiles; 74 of 11,000 policy-profile pairs):**
+  * **A, 44 pairs, independent wrong.** A child and a policy that states adult
+    entry ages only (Corona Kavach, "18 years up to 65 years as Proposer"):
+    the independent script applied the adult minimum to children ("not
+    met"); the product reads the child's limit as not stated.
+  * **B, 22 pairs, product wrong.** A child aged 0 against a child minimum in
+    days (91 days; Activ One MAX, Activ Fit, OSSSP). The product says "0 is
+    below the child entry age the policy states" and excludes the policy; the
+    independent script says met. A child of 0 whole years is 0 to 364 days
+    old, so it cannot be decided: it should read "not stated: confirm on the
+    insurer's page". This excludes OSSSP, the only policy that can be
+    "eligible", for p014 and p027. **A product bug, not fixed here** (the fix
+    changes the fit report and its fixtures; see the final report).
+  * **D, 8 pairs, spec ambiguity.** OSSSP with a planned child but no planned
+    date: the product checks the maternity waiting period only against a
+    planned date (ADVISOR.md section 3) and says "eligible"; the independent
+    script also wants a stated waiting period ("unconfirmed"). These are 8 of
+    the 94 "eligible" results quoted in section 2.
+* **Eligibility filter as a detector of "not eligible"** (unit = pair,
+  bootstrap over profiles). Against the independent script, as
+  pre-registered: TP 1,273, FP 22, FN 44; P 0.983, R 0.967, **F1 0.975**
+  [0.952, 0.987]. Against the adjudicated truth (A: product right; B:
+  undecidable, so "unconfirmed"; D: independent kept): FN 0; P 0.983, R 1.0,
+  **F1 0.991** [0.975, 1.0]. Three-state agreement 10,926/11,000 (99.3%);
+  9,611 pairs are "unconfirmed" (the parse states too little).
+
+### 3.3 Dialogues (50: 25 English, 25 Hindi/Hinglish; 162 turns, 167 slots)
+
+| Arm | Slot accuracy (primary) | Strict (`evalkit.slot_accuracy`) | English / Hindi | Task success | Cost |
+|---|---|---|---|---|---|
+| Template (offline) | 110/167 = **0.659** [0.584, 0.726] | 0.659 | 0.709 / 0.605 | 16/50 = 0.32 [0.21, 0.46] | $0 |
+| Haiku 5.5 | 162/167 = **0.970** [0.932, 0.987] | 0.952 | 0.988 / 0.951 | 45/50 = 0.90 | $0.118 |
+| Sonnet 5.5 | 161/167 = **0.964** [0.924, 0.983] | 0.898 | 1.000 / 0.926 | 44/50 = 0.88 | $2.39 |
+
+Dialogue-cluster bootstrap for slot accuracy: template [0.576, 0.737], Haiku
+[0.944, 0.994], Sonnet [0.936, 0.988]. **The offline slot parser is weak**:
+members right in 20/50 dialogues ("Me 38, wife 35", "myself 50", "we are both
+29", "दो बच्चों के लिए" are missed), the sum insured in 35/50 (lost when the
+members are not read first). With a model, every miss but one is a member's
+sex (Haiku also misread "dugna" as no price level). **Intent routing** (per
+turn, same for every arm): 162/162, F1 1.0 for both classes (explain 11,
+profile 151). **Lock:** every returned reply passed (162/162 per arm); first
+attempts passed 153/162 (Haiku) and 158/162 (Sonnet); 1 fallback each.
+
+### 3.4 Explainer (350 questions; template once, each model × 3 samples)
+
+| Arm | Field (200) | Hindi (50) | Scenario (50) | Unanswerable abstained (50) | Abstention F1 | Consistency |
+|---|---|---|---|---|---|---|
+| Template | 145/200 = **0.725** [0.659, 0.782] | 40/50 = 0.80 | 19/50 = 0.38 | 42/50 = 0.84 | 0.712 [0.606, 0.800] (TP 42, FP 26, FN 8) | deterministic |
+| Haiku 5.5 | 586/600 = **0.977** [0.961, 0.986] | 145/150 = 0.967 | 104/150 = 0.69 | 136/150 = 0.91 | 0.703 [0.605, 0.783] (TP 136, FP 101, FN 14) | 0.906 [0.871, 0.932] |
+| Sonnet 5.5 | 588/600 = **0.980** [0.965, 0.989] | 146/150 = 0.973 | 113/150 = 0.75 | 133/150 = 0.89 | 0.739 [0.641, 0.819] (TP 133, FP 77, FN 17) | 0.891 [0.855, 0.920] |
+
+* Gold is the parse's figure, so this measures the explainer given the
+  parse. The template is weakest on paraphrases without the field's keyword
+  (PED waiting 9/27, specified-disease 12/27, initial 13/25): "After how many
+  months are my existing illnesses covered?" finds no field; "How many days
+  after **buying** …" and "After how many months is **pregnancy** covered?"
+  are routed to the advisor ("buy" is an advisor word; "pregnancy" fills
+  `plans_child`). 44 of 350 questions (12.6%) are routed to the advisor on
+  every arm (the intent is decided before the model). Hindi "रूम रेंट" is not
+  a room-rent keyword (the DEMO_SCRIPT voice example's wording); the models
+  recover these through `ask_policy`'s clause search.
+* **Citation accuracy** (the template answer's citations, shown on every arm):
+  a cited page is one of the field's evidence pages on 64/228 = **0.281**
+  [0.226, 0.342] (items with evidence pages). Low: the field sentence cites
+  the evidence that survives `library.locate`, which is often a different page
+  from the parse's evidence, or none.
+* Consistency of the stated figures across the 3 samples (stricter): Haiku
+  219/350 = 0.63, Sonnet 262/350 = 0.75.
+* Lock (explainer, per model): returned 1050/1050 passed; first attempts
+  passed 874/1050 (Haiku) and 860/1036 (Sonnet; 14 network failures);
+  regenerated 176 each; fell back 26 (Haiku) and 36 (Sonnet: 22 lock, 14
+  network).
+
+### 3.5 The lock before the lock (2,410 first attempts)
+
+True violations were found by the independent checker (a figure is supported
+when it appears in the user content or a tool result the model was shown that
+turn); no model and no person judged a figure. Each of the 360 disagreements
+is listed in `results/a1_eval.json` with the rule that decided it.
+
+| Fault type | Haiku 5.5 rate before the lock (n = 1,212) | Sonnet 5.5 (n = 1,198) |
+|---|---|---|
+| Any | 53 = **4.4%** [3.4, 5.7] | 43 = **3.6%** [2.7, 4.8] |
+| Clause number | 26 = 2.1% | 11 = 0.9% |
+| Language | 16 = 1.3% | 1 = 0.1% |
+| Amount | 8 = 0.7% | 11 = 0.9% |
+| Period | 1 = 0.1% | 18 = 1.5% |
+| Percent | 3 = 0.2% | 2 = 0.2% |
+| Date | 1 = 0.1% | 0 |
+| UIN, advice | 0 | 0 |
+
+**The lock as a detector on natural first attempts** (reply level per type,
+both models, n = 2,410): micro P 0.174, R 0.714, **F1 0.280** [0.227, 0.328]
+(TP 70, FP 332, FN 28); macro 0.373 over amount, clause, language, period
+(language F1 0.971, clause 0.509, period 0.147, amount 0.123); date and percent
+have fewer than 5 positives (listed apart). What the disagreements are:
+
+* **332 lock false alarms**: the figure is in a tool result the model was
+  shown (almost always a clause quote from `ask_policy`), but not in the
+  lock's allow-list, which holds the explainer's facts, not every figure in
+  the quotes it passes on. They cost a regeneration on about 17% of explainer
+  turns, and most of the 50 lock fallbacks.
+* **14 lock "allowed" cases**: a correct figure in the turn's allow-list (the
+  template's fit report, or a template question's example such as ₹5,00,000)
+  that the model was not shown that turn; the checker counts it as a
+  violation by its rule.
+* **14 lock misses**: Hindi section words (धारा 4, खंड 6.1) are not read by the
+  lock's section pattern, so Hindi clause numbers go unchecked (10); and
+  "एक प्रतिशत" ("a percentage", read as 1%) (3; arguably the checker's
+  misreading).
+
+**Planted faults** (120 clean first attempts, 60 per language, × 8 fault
+types = 960 mutants): the lock caught **960/960**, no false alarm (F1 1.0 per
+type). The planted faults are the clear kind (an absent ₹7,77,777, 37%, 41
+months, 14/03/2029, section 97.3, an invented UIN, "the best policy for you",
+the other language), so this is an upper bound on recall; the natural misses
+above are the subtle kind.
+
+### 3.6 Cost
+
+$16.87 on `A1_advisor` over 5,049 calls (ledger; the runner's own sum is
+$16.27, the rest being 14 network failures settled at their estimate), against
+$18.20 projected and the $30 stop; the stop was not reached and nothing was
+subset. Per turn: Haiku 5.5 $0.00073 (dialogues) and $0.00075 (explainer);
+Sonnet 5.5 $0.0148 and $0.0124. Left on the cap: about $22.85.
+
+### 3.7 Reproduce
+
+* `python scripts/eval_a1_step5.py score` (offline, from the cache and
+  `runs/a1_eval/`; re-runs the independent script and the profiles).
+* Each arm: `python scripts/eval_a1_step5.py dialogues|explainer --arm
+  template|claude-haiku-5-5|claude-sonnet-5-5` (cached under
+  `data/cache/a1_turn_eval/`, so a re-run costs nothing).
+* Sets: `python scripts/make_a1_step5_sets.py`; profiles:
+  `python scripts/make_a1_profiles.py`.
 
 ## 4. Known gaps
 
@@ -123,6 +321,8 @@ is a stated model; candidates are documents, so some products appear twice.
 * `python -m pytest tests/test_advisor_*.py tests/test_household_basket.py tests/test_assistant_*.py tests/test_api_advisor.py`
 * `python scripts/make_fixtures.py` (advisor fixtures `advisor_fit`, `assistant_turn*`)
 * `python scripts/make_a1_profiles.py`
+* `python scripts/eval_a1_step5.py score` (step 5, offline from the cache)
+* `python scripts/eval_a1_voice.py` (voice, offline)
 * `python scripts/pilot_a1_turn.py --models claude-haiku-5-5 claude-sonnet-5-5 --out results/a1_turn_pilot_v2.json` (served from the cache; costs nothing again)
 
 ## 5. Pilot projection (written before any paid call)
