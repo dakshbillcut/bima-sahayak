@@ -1,6 +1,6 @@
 {
   "reply": {
-    "text": "29 of the 110 policies are listed, ordered by lowest out-of-pocket on your basket of claims. 81 are left out because a condition you asked about is not met. Your basket of 4 likely claims comes to bills of \u20b91,28,305 (1x CGHS rates, room \u20b95,000 a day). 1. Activ Fit (Young Adult Product): you would pay \u20b90 (tied with the next; ties are in name order). 2. Activ Health: you would pay \u20b90 (tied with the next; ties are in name order). 3. Arogya Sanjeevani: you would pay \u20b90 (tied with the next; ties are in name order). None is confirmed eligible: some conditions, such as entry age, are not stated in the policies as we parsed them, so confirm them on the insurer's page. The order changes under the other assumptions; see the report. This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages. What does a room cost per day at the hospital you would use? If you do not know, say skip and a stated assumption is used.",
+    "text": "45 of the 110 policies are listed, ordered by lowest out-of-pocket on your basket of claims. 65 are left out because a condition you asked about is not met. Your basket of 4 likely claims comes to bills of \u20b91,28,305 (1x CGHS rates, room \u20b95,000 a day). 1. Activ Fit (Young Adult Product): you would pay \u20b90 (tied with the next; ties are in name order). 2. Activ Health: you would pay \u20b90 (tied with the next; ties are in name order). 3. Arogya Sanjeevani: you would pay \u20b90 (tied with the next; ties are in name order). 1 of them meets every condition you asked about; for the rest some conditions, such as entry age, are not stated in the policies as we parsed them, so confirm them on the insurer's page. The order changes under the other assumptions; see the report. This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages. What does a room cost per day at the hospital you would use? If you do not know, say skip and a stated assumption is used.",
     "lang": "en",
     "source": "template",
     "model": null,
@@ -243,10 +243,10 @@
     "criterion_label": "lowest out-of-pocket on your basket of claims",
     "counts": {
       "candidates": 110,
-      "listed": 29,
-      "eligible": 0,
-      "unconfirmed": 29,
-      "not_eligible": 81
+      "listed": 45,
+      "eligible": 1,
+      "unconfirmed": 44,
+      "not_eligible": 65
     },
     "basket": {
       "claims": 4,
@@ -333,38 +333,6 @@
         "not_stated": [
           "entry age, member 1 (self 38)",
           "entry age, member 2 (spouse 36)",
-          "sum insured offered",
-          "maternity cover"
-        ],
-        "terms_to_watch": [],
-        "tied_with_next": true,
-        "tradeoff": {
-          "next_doc_id": "b091f2c5cae5b178",
-          "next_product": "Care Advantage",
-          "tied_on_criterion": true,
-          "difference_you_pay": 0.0,
-          "difference_premium": null,
-          "driven_by": null
-        }
-      },
-      {
-        "position": 4,
-        "doc_id": "b091f2c5cae5b178",
-        "product": "Care Advantage",
-        "insurer": "care_health",
-        "uin": "CHIHLIP27062V052627",
-        "total_you_pay": 0.0,
-        "expected_you_pay_per_year": 0.0,
-        "premium": {
-          "known": false,
-          "amount": null,
-          "source": "premium not available"
-        },
-        "eligibility": "unconfirmed",
-        "not_stated": [
-          "entry age, member 1 (self 38)",
-          "entry age, member 2 (spouse 36)",
-          "sum insured offered",
           "maternity cover"
         ],
         "terms_to_watch": [],
@@ -379,7 +347,7 @@
         }
       },
       {
-        "position": 5,
+        "position": 4,
         "doc_id": "e694b13914542855",
         "product": "Care Classic",
         "insurer": "care_health",
@@ -407,6 +375,36 @@
           "difference_premium": null,
           "driven_by": null
         }
+      },
+      {
+        "position": 5,
+        "doc_id": "02d3b6d0f32c5088",
+        "product": "Care Freedom",
+        "insurer": "care_health",
+        "uin": "CHIHLIP26052V032526",
+        "total_you_pay": 0.0,
+        "expected_you_pay_per_year": 0.0,
+        "premium": {
+          "known": false,
+          "amount": null,
+          "source": "premium not available"
+        },
+        "eligibility": "unconfirmed",
+        "not_stated": [
+          "entry age, member 1 (self 38)",
+          "entry age, member 2 (spouse 36)",
+          "maternity cover"
+        ],
+        "terms_to_watch": [],
+        "tied_with_next": true,
+        "tradeoff": {
+          "next_doc_id": "0fea69c1f8cb142a",
+          "next_product": "Care Heart",
+          "tied_on_criterion": true,
+          "difference_you_pay": 0.0,
+          "difference_premium": null,
+          "driven_by": null
+        }
       }
     ],
     "assumptions": [
@@ -425,17 +423,17 @@
       {
         "price_level": 3.0,
         "room_rate_per_day": 5000.0,
-        "positions_changed": 0
+        "positions_changed": 4
       },
       {
         "price_level": 1.0,
         "room_rate_per_day": 3000.0,
-        "positions_changed": 15
+        "positions_changed": 27
       },
       {
         "price_level": 1.0,
         "room_rate_per_day": 8000.0,
-        "positions_changed": 21
+        "positions_changed": 25
       }
     ],
     "notice": "This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages."

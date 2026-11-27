@@ -254,6 +254,14 @@ def _fit_text(s: dict, lang: str) -> str:
                      "None is confirmed eligible: some conditions, such as entry age, are not "
                      "stated in the policies as we parsed them, so confirm them on the "
                      "insurer's page.")
+    elif c["eligible"] < c["listed"]:
+        parts.append(f"इनमें से {c['eligible']} आपकी हर शर्त पूरी करती हैं; बाकी में प्रवेश आयु जैसी "
+                     "कुछ बातें हमारे पढ़े गए दस्तावेज़ में नहीं हैं, बीमा कंपनी के पेज पर जाँच लें।"
+                     if hi else
+                     f"{c['eligible']} of them {'meets' if c['eligible'] == 1 else 'meet'} "
+                     "every condition you asked about; for the "
+                     "rest some conditions, such as entry age, are not stated in the policies "
+                     "as we parsed them, so confirm them on the insurer's page.")
     moved = [v for v in s["sensitivity"] if v["positions_changed"]]
     if moved:
         parts.append("दूसरी मान्यताओं पर क्रम बदलता है; नीचे देखें।" if hi else

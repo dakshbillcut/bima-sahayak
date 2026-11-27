@@ -183,7 +183,8 @@ def test_step_a1_advisor_reply_is_what_the_script_reads(server):
                    "prices about 2x, room 6000 a day", "today": "2026-11-27"})
     text = r["reply"]["text"]
     assert r["reply"]["source"] == "template" and r["reply"]["lock"]["passed"]
-    for figure in ("29 of the 110", "81 are left out", "4 likely claims", "₹2,04,614"):
+    for figure in ("45 of the 110", "65 are left out", "4 likely claims", "₹2,04,614",
+                   "1 of them meets every condition"):
         assert figure in text, figure
     assert "not a recommendation by a licensed adviser" in text
 
