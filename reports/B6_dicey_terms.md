@@ -254,3 +254,13 @@ The 11 phrase clauses (8 dev, 3 test); none is excluded from the gold for `ambig
   output; it is not used for the supported / possible decision.
 * **27 Nov, retrain restarted.** The item 3 retraining died at seed 0, epoch 2, when the lead's session
   ended (no record or weights were saved); it was restarted from the beginning, unchanged, at 22:54.
+* **27 Nov, the owner's "F1 everywhere" rule (lead prompt §5), added before the retrained model was
+  scored.** Every F1 is computed from counts and shown with TP / FP / FN. Beside the pre-registered
+  document-cluster intervals (10,000), every F1 also gets the owner's interval: 95% bootstrap, 1,000
+  resamples, the **clause** as the unit. Beside the pre-registered macro (flags with >= 1 positive,
+  `conflicting` out under 5), the owner's averages: **macro** (mean F1), **weighted** (F1 weighted by
+  positives) and **micro** (pooled counts) over the flags with **at least 5 positives**; the others are
+  listed separately. Added: C4 positive agreement per flag (F1 of Amey against Daksh) beside kappa;
+  each model on its own silver-dev set at 0.50 and at the A3 silver-dev thresholds; and the A3
+  silver-dev thresholds applied to the human test set. Where the two macros differ, both are shown and
+  labelled.
