@@ -62,6 +62,48 @@ def assistant_requests() -> dict[str, tuple[str, dict]]:
     }
 
 
+#: A1 advisor: the demo household (DEMO_SCRIPT.md, "Find a policy"). A fixed
+#: date, so the waiting-period dates in the fixtures do not move.
+ADVISOR_TODAY = "2026-11-27"
+ADVISOR_PROFILE = {
+    "members": [{"age": 38, "sex": "male", "relation": "self"},
+                {"age": 36, "sex": "female", "relation": "spouse"}],
+    "sum_insured": 500000, "plans_child": True,
+    "current_policy": {"doc_id": "c7129fd19a356f30", "continuous_months": 30,
+                       "sum_insured": 300000, "renewal_date": "2027-03-01"}}
+#: The fixture keeps this many listed and excluded policies (the full report
+#: lists all 110; the UI needs the shape, not the volume).
+ADVISOR_FIXTURE_ROWS = 8
+
+
+def advisor_requests() -> dict[str, tuple[str, dict]]:
+    """A1 step 2 and 3: the fit report and four conversation turns, offline."""
+    turn = "/api/assistant/turn"
+    return {
+        "advisor_fit": ("/api/advisor/fit", {"profile": ADVISOR_PROFILE,
+                                             "today": ADVISOR_TODAY}),
+        "assistant_turn": (turn, {"message": "Which health policy should we look at? "
+                                             "I am 34 and my wife is 32.",
+                                  "today": ADVISOR_TODAY}),
+        "assistant_turn_fit": (turn, {"message": "show me the policies",
+                                      "profile": ADVISOR_PROFILE, "today": ADVISOR_TODAY}),
+        "assistant_turn_hi": (turn, {"message": "मेरे पापा की उम्र चौंसठ साल है, पाँच लाख का "
+                                                "कवर चाहिए", "today": ADVISOR_TODAY}),
+        "assistant_turn_explain": (turn, {"message": "What is the room rent limit?",
+                                          "policy": ASSISTANT_POLICY,
+                                          "today": ADVISOR_TODAY}),
+    }
+
+
+def trim_advisor(body: dict) -> dict:
+    """The fit report with its policy lists cut to ADVISOR_FIXTURE_ROWS."""
+    if body.get("policies"):
+        body["policies"] = body["policies"][:ADVISOR_FIXTURE_ROWS]
+    if body.get("not_eligible"):
+        body["not_eligible"] = body["not_eligible"][:ADVISOR_FIXTURE_ROWS]
+    return body
+
+
 MYPOLICY_DEMO = ROOT / "prototype" / "mypolicy_demo.json"
 
 
@@ -280,6 +322,14 @@ def main() -> None:
         assert status == 200, body
         assert body["answer"]["lock"]["passed"], body["answer"]["lock"]
         write(name, body)
+
+    # A1: the advisor's fit report and conversation turns, offline.
+    for name, (path, request) in advisor_requests().items():
+        status, body = dispatch("POST", path, request)
+        assert status == 200, body
+        if "reply" in body:
+            assert body["reply"]["lock"]["passed"], body["reply"]["lock"]
+        write(name, trim_advisor(body) if name == "advisor_fit" else body)
 
     # V1: the policy scores.
     status, psum = dispatch("GET", "/api/policies/summary")

@@ -1,0 +1,447 @@
+{
+  "reply": {
+    "text": "Room rent is covered up to 1% of the sum insured per day. Room category: Single Private Room.",
+    "lang": "en",
+    "source": "template",
+    "model": null,
+    "cached": null,
+    "attempts": 0,
+    "fell_back": false,
+    "fallback_reason": null,
+    "model_violations": [],
+    "cost_usd": 0.0,
+    "lock": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  "intent": "explain",
+  "understood": [],
+  "profile": {
+    "members": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "sum_insured": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "sector": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "city": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "price_level": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "room_rate": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "plans_child": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "planned_delivery": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "requires_restoration": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "criterion": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "start_date": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "premiums": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "current_policy": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "pre_existing": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    }
+  },
+  "profile_table": [
+    {
+      "slot": "members",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": true
+    },
+    {
+      "slot": "sum_insured",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": true
+    },
+    {
+      "slot": "sector",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "city",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "price_level",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "room_rate",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "plans_child",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "planned_delivery",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "requires_restoration",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "criterion",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "start_date",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "premiums",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "current_policy",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "pre_existing",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    }
+  ],
+  "missing": [
+    "members",
+    "sum_insured"
+  ],
+  "next_question": "members",
+  "fit": null,
+  "answer": {
+    "question": "What is the room rent limit?",
+    "lang": "en",
+    "route": "fields",
+    "text": "Room rent is covered up to 1% of the sum insured per day. Room category: Single Private Room.",
+    "citations": [
+      {
+        "doc_id": "c7129fd19a356f30",
+        "product_name": "Care Heart",
+        "clause_id": "c7129fd19a35:c6.p4",
+        "section": "10",
+        "page": 10,
+        "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+      }
+    ],
+    "clauses": [],
+    "facts": {
+      "amounts": [],
+      "percents": [
+        "1"
+      ],
+      "periods": [],
+      "dates": [],
+      "sections": [
+        "10"
+      ],
+      "uins": [
+        "CHIHLIP26053V032526"
+      ]
+    },
+    "tool_calls": [
+      {
+        "tool": "define",
+        "args": {
+          "term": "room rent limit"
+        },
+        "ok": true,
+        "data": {
+          "found": false,
+          "note": "not one of the 46 terms IRDAI standardises; the policy's own definitions section may define it"
+        },
+        "facts": {
+          "amounts": [],
+          "percents": [],
+          "periods": [],
+          "dates": [],
+          "sections": [],
+          "uins": []
+        },
+        "citations": []
+      },
+      {
+        "tool": "get_field",
+        "args": {
+          "key": "room_rent"
+        },
+        "ok": true,
+        "data": {
+          "key": "room_rent",
+          "label": "Room rent limit",
+          "label_hi": "\u0915\u092e\u0930\u0947 \u0915\u0947 \u0915\u093f\u0930\u093e\u092f\u0947 \u0915\u0940 \u0938\u0940\u092e\u093e",
+          "read": true,
+          "en": "Room rent is covered up to 1% of the sum insured per day. Room category: Single Private Room.",
+          "hi": "\u0915\u092e\u0930\u0947 \u0915\u093e \u0915\u093f\u0930\u093e\u092f\u093e \u092c\u0940\u092e\u093e \u0930\u093e\u0936\u093f \u0915\u093e 1% \u092a\u094d\u0930\u0924\u093f \u0926\u093f\u0928 \u0924\u0915 \u0915\u0935\u0930 \u0939\u0948\u0964 \u0915\u092e\u0930\u0947 \u0915\u0940 \u0936\u094d\u0930\u0947\u0923\u0940: Single Private Room\u0964",
+          "value": {
+            "basis": "pct_sum_insured",
+            "amount": null,
+            "percent": "1",
+            "per": "day"
+          },
+          "facts": {
+            "amounts": [],
+            "percents": [
+              "1"
+            ],
+            "periods": [],
+            "dates": [],
+            "sections": [
+              "10"
+            ],
+            "uins": [
+              "CHIHLIP26053V032526"
+            ]
+          },
+          "citations": [
+            {
+              "doc_id": "c7129fd19a356f30",
+              "product_name": "Care Heart",
+              "clause_id": "c7129fd19a35:c6.p4",
+              "section": "10",
+              "page": 10,
+              "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+            }
+          ],
+          "unverified_evidence": 1,
+          "search": "room rent room charges limit per day single private room category proportionate",
+          "note": null
+        },
+        "facts": {
+          "amounts": [],
+          "percents": [
+            "1"
+          ],
+          "periods": [],
+          "dates": [],
+          "sections": [
+            "10"
+          ],
+          "uins": [
+            "CHIHLIP26053V032526"
+          ]
+        },
+        "citations": [
+          {
+            "doc_id": "c7129fd19a356f30",
+            "product_name": "Care Heart",
+            "clause_id": "c7129fd19a35:c6.p4",
+            "section": "10",
+            "page": 10,
+            "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+          }
+        ]
+      }
+    ],
+    "abstained": false,
+    "needs": [],
+    "source": "template",
+    "lock": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  "tool_calls": [
+    {
+      "tool": "define",
+      "args": {
+        "term": "room rent limit"
+      },
+      "ok": true,
+      "data": {
+        "found": false,
+        "note": "not one of the 46 terms IRDAI standardises; the policy's own definitions section may define it"
+      },
+      "facts": {
+        "amounts": [],
+        "percents": [],
+        "periods": [],
+        "dates": [],
+        "sections": [],
+        "uins": []
+      },
+      "citations": []
+    },
+    {
+      "tool": "get_field",
+      "args": {
+        "key": "room_rent"
+      },
+      "ok": true,
+      "data": {
+        "key": "room_rent",
+        "label": "Room rent limit",
+        "label_hi": "\u0915\u092e\u0930\u0947 \u0915\u0947 \u0915\u093f\u0930\u093e\u092f\u0947 \u0915\u0940 \u0938\u0940\u092e\u093e",
+        "read": true,
+        "en": "Room rent is covered up to 1% of the sum insured per day. Room category: Single Private Room.",
+        "hi": "\u0915\u092e\u0930\u0947 \u0915\u093e \u0915\u093f\u0930\u093e\u092f\u093e \u092c\u0940\u092e\u093e \u0930\u093e\u0936\u093f \u0915\u093e 1% \u092a\u094d\u0930\u0924\u093f \u0926\u093f\u0928 \u0924\u0915 \u0915\u0935\u0930 \u0939\u0948\u0964 \u0915\u092e\u0930\u0947 \u0915\u0940 \u0936\u094d\u0930\u0947\u0923\u0940: Single Private Room\u0964",
+        "value": {
+          "basis": "pct_sum_insured",
+          "amount": null,
+          "percent": "1",
+          "per": "day"
+        },
+        "facts": {
+          "amounts": [],
+          "percents": [
+            "1"
+          ],
+          "periods": [],
+          "dates": [],
+          "sections": [
+            "10"
+          ],
+          "uins": [
+            "CHIHLIP26053V032526"
+          ]
+        },
+        "citations": [
+          {
+            "doc_id": "c7129fd19a356f30",
+            "product_name": "Care Heart",
+            "clause_id": "c7129fd19a35:c6.p4",
+            "section": "10",
+            "page": 10,
+            "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+          }
+        ],
+        "unverified_evidence": 1,
+        "search": "room rent room charges limit per day single private room category proportionate",
+        "note": null
+      },
+      "facts": {
+        "amounts": [],
+        "percents": [
+          "1"
+        ],
+        "periods": [],
+        "dates": [],
+        "sections": [
+          "10"
+        ],
+        "uins": [
+          "CHIHLIP26053V032526"
+        ]
+      },
+      "citations": [
+        {
+          "doc_id": "c7129fd19a356f30",
+          "product_name": "Care Heart",
+          "clause_id": "c7129fd19a35:c6.p4",
+          "section": "10",
+          "page": 10,
+          "quote": "e states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization. Any amount accrued as No Claims"
+        }
+      ]
+    }
+  ],
+  "candidates": 110,
+  "notice": "This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages.",
+  "notice_hi": "\u092f\u0939 \u0906\u092a\u0915\u0947 \u091c\u0935\u093e\u092c\u094b\u0902 \u0915\u0947 \u0906\u0927\u093e\u0930 \u092a\u0930 \u092a\u0949\u0932\u093f\u0938\u093f\u092f\u094b\u0902 \u0915\u0940 \u0924\u0941\u0932\u0928\u093e \u0939\u0948\u0964 \u092f\u0939 \u0915\u093f\u0938\u0940 \u0932\u093e\u0907\u0938\u0947\u0902\u0938\u0927\u093e\u0930\u0940 \u0938\u0932\u093e\u0939\u0915\u093e\u0930 \u0915\u0940 \u0938\u0932\u093e\u0939 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0939\u092e \u0915\u094b\u0908 \u0915\u092e\u0940\u0936\u0928 \u0928\u0939\u0940\u0902 \u0932\u0947\u0924\u0947 \u0914\u0930 \u0915\u0947\u0935\u0932 \u092c\u0940\u092e\u093e \u0915\u0902\u092a\u0928\u093f\u092f\u094b\u0902 \u0915\u0947 \u0905\u092a\u0928\u0947 \u092a\u0947\u091c \u0938\u0947 \u0932\u093f\u0902\u0915 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902\u0964",
+  "policy": {
+    "doc_id": "c7129fd19a356f30",
+    "insurer": "care_health",
+    "product_name": "Care Heart",
+    "uin": "CHIHLIP26053V032526"
+  }
+}

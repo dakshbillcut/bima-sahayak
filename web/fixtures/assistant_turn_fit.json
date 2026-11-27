@@ -1,0 +1,457 @@
+{
+  "reply": {
+    "text": "29 of the 110 policies are listed, ordered by lowest out-of-pocket on your basket of claims. 81 are left out because a condition you asked about is not met. Your basket of 4 likely claims comes to bills of \u20b91,28,305 (1x CGHS rates, room \u20b95,000 a day). 1. Activ Fit (Young Adult Product): you would pay \u20b90 (tied with the next; ties are in name order). 2. Activ Health: you would pay \u20b90 (tied with the next; ties are in name order). 3. Arogya Sanjeevani: you would pay \u20b90 (tied with the next; ties are in name order). None is confirmed eligible: some conditions, such as entry age, are not stated in the policies as we parsed them, so confirm them on the insurer's page. The order changes under the other assumptions; see the report. This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages. What does a room cost per day at the hospital you would use? If you do not know, say skip and a stated assumption is used.",
+    "lang": "en",
+    "source": "template",
+    "model": null,
+    "cached": null,
+    "attempts": 0,
+    "fell_back": false,
+    "fallback_reason": null,
+    "model_violations": [],
+    "cost_usd": 0.0,
+    "lock": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  "intent": "profile",
+  "understood": [],
+  "profile": {
+    "members": {
+      "value": [
+        {
+          "age": 38,
+          "sex": "male",
+          "relation": "self"
+        },
+        {
+          "age": 36,
+          "sex": "female",
+          "relation": "spouse"
+        }
+      ],
+      "source": "user",
+      "note": null
+    },
+    "sum_insured": {
+      "value": 500000.0,
+      "source": "user",
+      "note": null
+    },
+    "sector": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "city": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "price_level": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "room_rate": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "plans_child": {
+      "value": true,
+      "source": "user",
+      "note": null
+    },
+    "planned_delivery": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "requires_restoration": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "criterion": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "start_date": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "premiums": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    },
+    "current_policy": {
+      "value": {
+        "doc_id": "c7129fd19a356f30",
+        "continuous_months": 30,
+        "sum_insured": 300000.0,
+        "renewal_date": "2027-03-01"
+      },
+      "source": "user",
+      "note": null
+    },
+    "pre_existing": {
+      "value": null,
+      "source": "not_provided",
+      "note": null
+    }
+  },
+  "profile_table": [
+    {
+      "slot": "members",
+      "value": [
+        {
+          "age": 38,
+          "sex": "male",
+          "relation": "self"
+        },
+        {
+          "age": 36,
+          "sex": "female",
+          "relation": "spouse"
+        }
+      ],
+      "source": "user",
+      "source_label": "you told us",
+      "note": null,
+      "required": true
+    },
+    {
+      "slot": "sum_insured",
+      "value": 500000.0,
+      "source": "user",
+      "source_label": "you told us",
+      "note": null,
+      "required": true
+    },
+    {
+      "slot": "sector",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "city",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "price_level",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "room_rate",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "plans_child",
+      "value": true,
+      "source": "user",
+      "source_label": "you told us",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "planned_delivery",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "requires_restoration",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "criterion",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "start_date",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "premiums",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "current_policy",
+      "value": {
+        "doc_id": "c7129fd19a356f30",
+        "continuous_months": 30,
+        "sum_insured": 300000.0,
+        "renewal_date": "2027-03-01"
+      },
+      "source": "user",
+      "source_label": "you told us",
+      "note": null,
+      "required": false
+    },
+    {
+      "slot": "pre_existing",
+      "value": null,
+      "source": "not_provided",
+      "source_label": "not provided",
+      "note": null,
+      "required": false
+    }
+  ],
+  "missing": [],
+  "next_question": "room_rate",
+  "fit": {
+    "ready": true,
+    "criterion": "lowest_out_of_pocket",
+    "criterion_label": "lowest out-of-pocket on your basket of claims",
+    "counts": {
+      "candidates": 110,
+      "listed": 29,
+      "eligible": 0,
+      "unconfirmed": 29,
+      "not_eligible": 81
+    },
+    "basket": {
+      "claims": 4,
+      "total_bill": 128305.0,
+      "price_level": 1.0,
+      "room_rate_per_day": 5000.0,
+      "notes": []
+    },
+    "top": [
+      {
+        "position": 1,
+        "doc_id": "39e454dea561b744",
+        "product": "Activ Fit (Young Adult Product)",
+        "insurer": "aditya_birla_health",
+        "uin": "ADIHLIP22008V012223",
+        "total_you_pay": 0.0,
+        "expected_you_pay_per_year": 0.0,
+        "premium": {
+          "known": false,
+          "amount": null,
+          "source": "premium not available"
+        },
+        "eligibility": "unconfirmed",
+        "not_stated": [
+          "entry age, member 1 (self 38)",
+          "entry age, member 2 (spouse 36)",
+          "sum insured offered"
+        ],
+        "terms_to_watch": [],
+        "tied_with_next": true,
+        "tradeoff": {
+          "next_doc_id": "c9baf8e38cb5b530",
+          "next_product": "Activ Health",
+          "tied_on_criterion": true,
+          "difference_you_pay": 0.0,
+          "difference_premium": null,
+          "driven_by": null
+        }
+      },
+      {
+        "position": 2,
+        "doc_id": "c9baf8e38cb5b530",
+        "product": "Activ Health",
+        "insurer": "aditya_birla_health",
+        "uin": "ADIHLIP24102V052324",
+        "total_you_pay": 0.0,
+        "expected_you_pay_per_year": 0.0,
+        "premium": {
+          "known": false,
+          "amount": null,
+          "source": "premium not available"
+        },
+        "eligibility": "unconfirmed",
+        "not_stated": [
+          "entry age, member 1 (self 38)",
+          "entry age, member 2 (spouse 36)",
+          "sum insured offered"
+        ],
+        "terms_to_watch": [],
+        "tied_with_next": true,
+        "tradeoff": {
+          "next_doc_id": "a284044647d63264",
+          "next_product": "Arogya Sanjeevani",
+          "tied_on_criterion": true,
+          "difference_you_pay": 0.0,
+          "difference_premium": null,
+          "driven_by": null
+        }
+      },
+      {
+        "position": 3,
+        "doc_id": "a284044647d63264",
+        "product": "Arogya Sanjeevani",
+        "insurer": "care_health",
+        "uin": "RHIHLIP20154V011920",
+        "total_you_pay": 0.0,
+        "expected_you_pay_per_year": 0.0,
+        "premium": {
+          "known": false,
+          "amount": null,
+          "source": "premium not available"
+        },
+        "eligibility": "unconfirmed",
+        "not_stated": [
+          "entry age, member 1 (self 38)",
+          "entry age, member 2 (spouse 36)",
+          "sum insured offered",
+          "maternity cover"
+        ],
+        "terms_to_watch": [],
+        "tied_with_next": true,
+        "tradeoff": {
+          "next_doc_id": "b091f2c5cae5b178",
+          "next_product": "Care Advantage",
+          "tied_on_criterion": true,
+          "difference_you_pay": 0.0,
+          "difference_premium": null,
+          "driven_by": null
+        }
+      },
+      {
+        "position": 4,
+        "doc_id": "b091f2c5cae5b178",
+        "product": "Care Advantage",
+        "insurer": "care_health",
+        "uin": "CHIHLIP27062V052627",
+        "total_you_pay": 0.0,
+        "expected_you_pay_per_year": 0.0,
+        "premium": {
+          "known": false,
+          "amount": null,
+          "source": "premium not available"
+        },
+        "eligibility": "unconfirmed",
+        "not_stated": [
+          "entry age, member 1 (self 38)",
+          "entry age, member 2 (spouse 36)",
+          "sum insured offered",
+          "maternity cover"
+        ],
+        "terms_to_watch": [],
+        "tied_with_next": true,
+        "tradeoff": {
+          "next_doc_id": "e694b13914542855",
+          "next_product": "Care Classic",
+          "tied_on_criterion": true,
+          "difference_you_pay": 0.0,
+          "difference_premium": null,
+          "driven_by": null
+        }
+      },
+      {
+        "position": 5,
+        "doc_id": "e694b13914542855",
+        "product": "Care Classic",
+        "insurer": "care_health",
+        "uin": "CHIHLIP26048V022526",
+        "total_you_pay": 0.0,
+        "expected_you_pay_per_year": 0.0,
+        "premium": {
+          "known": false,
+          "amount": null,
+          "source": "premium not available"
+        },
+        "eligibility": "unconfirmed",
+        "not_stated": [
+          "entry age, member 1 (self 38)",
+          "entry age, member 2 (spouse 36)",
+          "sum insured offered"
+        ],
+        "terms_to_watch": [],
+        "tied_with_next": true,
+        "tradeoff": {
+          "next_doc_id": "02d3b6d0f32c5088",
+          "next_product": "Care Freedom",
+          "tied_on_criterion": true,
+          "difference_you_pay": 0.0,
+          "difference_premium": null,
+          "driven_by": null
+        }
+      }
+    ],
+    "assumptions": [
+      "Price level not given: figures are at 1x the CGHS rate; the order at 2x and 3x is shown below.",
+      "Room rate not given: Rs 5,000 a day is assumed; the order at Rs 3,000 and Rs 8,000 is shown below.",
+      "Admission rates are NSS 75 urban rates (you did not say rural).",
+      "The new policy is taken to start on 2026-11-27, the day this was computed.",
+      "Each claim is priced in the policy's fifth year, with every waiting period served, unless a planned date is given."
+    ],
+    "sensitivity": [
+      {
+        "price_level": 2.0,
+        "room_rate_per_day": 5000.0,
+        "positions_changed": 0
+      },
+      {
+        "price_level": 3.0,
+        "room_rate_per_day": 5000.0,
+        "positions_changed": 0
+      },
+      {
+        "price_level": 1.0,
+        "room_rate_per_day": 3000.0,
+        "positions_changed": 15
+      },
+      {
+        "price_level": 1.0,
+        "room_rate_per_day": 8000.0,
+        "positions_changed": 21
+      }
+    ],
+    "notice": "This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages."
+  },
+  "answer": null,
+  "tool_calls": [
+    {
+      "tool": "fit_report",
+      "args": {
+        "criterion": "lowest_out_of_pocket"
+      },
+      "ok": true
+    }
+  ],
+  "candidates": 110,
+  "notice": "This compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages.",
+  "notice_hi": "\u092f\u0939 \u0906\u092a\u0915\u0947 \u091c\u0935\u093e\u092c\u094b\u0902 \u0915\u0947 \u0906\u0927\u093e\u0930 \u092a\u0930 \u092a\u0949\u0932\u093f\u0938\u093f\u092f\u094b\u0902 \u0915\u0940 \u0924\u0941\u0932\u0928\u093e \u0939\u0948\u0964 \u092f\u0939 \u0915\u093f\u0938\u0940 \u0932\u093e\u0907\u0938\u0947\u0902\u0938\u0927\u093e\u0930\u0940 \u0938\u0932\u093e\u0939\u0915\u093e\u0930 \u0915\u0940 \u0938\u0932\u093e\u0939 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0939\u092e \u0915\u094b\u0908 \u0915\u092e\u0940\u0936\u0928 \u0928\u0939\u0940\u0902 \u0932\u0947\u0924\u0947 \u0914\u0930 \u0915\u0947\u0935\u0932 \u092c\u0940\u092e\u093e \u0915\u0902\u092a\u0928\u093f\u092f\u094b\u0902 \u0915\u0947 \u0905\u092a\u0928\u0947 \u092a\u0947\u091c \u0938\u0947 \u0932\u093f\u0902\u0915 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902\u0964",
+  "policy": null
+}

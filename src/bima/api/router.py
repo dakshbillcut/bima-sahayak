@@ -16,6 +16,7 @@ import traceback
 from collections.abc import Callable
 from pathlib import Path
 
+from . import advisor as advisor_api
 from . import assistant as assistant_api
 from . import claim as claim_api
 from . import mypolicy
@@ -208,6 +209,16 @@ def assistant_scenario(payload: dict) -> tuple[int, dict]:
     return 200, assistant_api.scenario(payload)
 
 
+def assistant_turn(payload: dict) -> tuple[int, dict]:
+    """A1: one advisor conversation turn: slots, tools, a fact-locked reply."""
+    return 200, advisor_api.turn(payload)
+
+
+def advisor_fit(payload: dict) -> tuple[int, dict]:
+    """A1: the fit report for a needs profile, ordered by the user's criterion."""
+    return 200, advisor_api.fit(payload)
+
+
 def terms_route(payload: dict) -> tuple[int, dict]:
     """A3: terms to watch: market comparison, dicey wording, dispute evidence."""
     return 200, terms_of(payload)
@@ -286,6 +297,8 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/terms"): terms_route,
     ("POST", "/api/assistant/ask"): assistant_ask,
     ("POST", "/api/assistant/scenario"): assistant_scenario,
+    ("POST", "/api/assistant/turn"): assistant_turn,
+    ("POST", "/api/advisor/fit"): advisor_fit,
     # Track B's screens (W1, W4). Registered here because the router is
     # Track A-owned; the handlers are entirely Track B's.
     ("POST", "/api/scorecard"): scorecard,
