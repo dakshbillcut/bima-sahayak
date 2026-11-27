@@ -7,6 +7,10 @@ Outputs ``results/b3_analysis.json`` and ``results/figures/b3_ladder.csv``:
   (Wilson), catastrophic errors, mean absolute rupee error, visible and
   hidden tokens, cost; on all cases and excluding answer-key-flagged cases
   (``results/b3_answer_key_audit.json``, calculus and accident flags, post hoc);
+  and, by the owner's decision of 27 Nov 2026, also excluding the cases whose
+  frozen key the ambulance rule (lead prompt L8(b)) would change
+  (``results/engine_rule_impact.json``, ``ambulance_rule_ambiguous``), alone
+  and together with the audit flags (``*_excl_ambulance``, ``*_excl_both``);
 * pass^3 on the hard stratum for models with runs 0-2;
 * the hard stress set, per model x method;
 * paired McNemar between models for each method (test, run 0), with
@@ -66,11 +70,20 @@ def main() -> None:
         for part in ("test", "hard"):
             flagged |= {cid for cid, fl in a[part]["claims"].items()
                         if {"calculus", "accident_carve_out"} & set(fl)}
+    ambulance = set()
+    impact = ROOT / "results" / "engine_rule_impact.json"
+    if impact.exists():
+        amb = json.loads(impact.read_text(encoding="utf-8"))["ambulance_rule_ambiguous"]
+        ambulance = set(amb["b3_test"]) | set(amb["b3_hard"])
+    both = flagged | ambulance
     test_labels = [k for k in runs if k != "stress"]
     test = [r for k in test_labels for r in runs[k]]
     base = [r for r in test if r["run"] == 0 and r["effort"] == "default"]
     out: dict = {"labels": list(runs), "excluded_flagged": len(flagged), "test": {}, "test_excl": {},
-                 "pass3_hard": {}, "stress": {}, "stress_excl": {}, "mcnemar": [], "m2": {}, "m3": {}}
+                 "pass3_hard": {}, "stress": {}, "stress_excl": {}, "mcnemar": [], "m2": {}, "m3": {},
+                 "excluded_ambulance": len(ambulance), "excluded_both": len(both),
+                 "test_excl_ambulance": {}, "test_excl_both": {},
+                 "stress_excl_ambulance": {}, "stress_excl_both": {}}
     by = defaultdict(list)
     for r in base:
         by[(r["model"], r["method"])].append(r)
@@ -80,11 +93,16 @@ def main() -> None:
         out["test"][key] = {s: cell([r for r in rs if s == "all" or r["stratum"] == s]) for s in STRATA}
         out["test_excl"][key] = {s: cell([r for r in rs if (s == "all" or r["stratum"] == s)
                                           and r["claim_id"] not in flagged]) for s in STRATA}
+        for name, drop in (("test_excl_ambulance", ambulance), ("test_excl_both", both)):
+            out[name][key] = {s: cell([r for r in rs if (s == "all" or r["stratum"] == s)
+                                       and r["claim_id"] not in drop]) for s in STRATA}
         for s in STRATA:
             c = out["test"][key][s]
             fig.append({"model": model, "method": method, "stratum": s, "n": c["n"],
                         "exact_rate": c["rate"], "ci_lo": c["ci"][0], "ci_hi": c["ci"][1],
-                        "exact_rate_excl_flagged": out["test_excl"][key][s].get("rate")})
+                        "exact_rate_excl_flagged": out["test_excl"][key][s].get("rate"),
+                        "exact_rate_excl_ambulance": out["test_excl_ambulance"][key][s].get("rate"),
+                        "exact_rate_excl_both": out["test_excl_both"][key][s].get("rate")})
     hard = [r for r in test if r["stratum"] == "hard" and r["effort"] == "default"]
     hb = defaultdict(lambda: defaultdict(dict))
     for r in hard:
@@ -95,11 +113,19 @@ def main() -> None:
             k = sum(all(v.values()) for v in full.values())
             iv = wilson(k, len(full))
             ex = {c: v for c, v in full.items() if c not in flagged}
+            exa = {c: v for c, v in full.items() if c not in ambulance}
+            exb = {c: v for c, v in full.items() if c not in both}
             out["pass3_hard"][f"{model}|{method}"] = {
                 "claims": len(full), "right_all_3": k, "pass3": round(k / len(full), 4),
                 "ci": [round(iv.lo, 4), round(iv.hi, 4)],
                 "pass3_excl_flagged": round(sum(all(v.values()) for v in ex.values()) / len(ex), 4)
                 if ex else None,
+                "pass3_excl_ambulance": round(sum(all(v.values()) for v in exa.values()) / len(exa), 4)
+                if exa else None,
+                "claims_excl_ambulance": len(exa),
+                "pass3_excl_both": round(sum(all(v.values()) for v in exb.values()) / len(exb), 4)
+                if exb else None,
+                "claims_excl_both": len(exb),
                 "any_run_right": sum(any(v.values()) for v in full.values()),
                 "run_to_run_disagreements": sum(len(set(v.values())) > 1 for v in full.values())}
     if "stress" in runs:
@@ -109,6 +135,10 @@ def main() -> None:
         for (model, method), rs in sorted(sb.items()):
             out["stress"][f"{model}|{method}"] = cell(rs)
             out["stress_excl"][f"{model}|{method}"] = cell([r for r in rs if r["claim_id"] not in flagged])
+            out["stress_excl_ambulance"][f"{model}|{method}"] = cell(
+                [r for r in rs if r["claim_id"] not in ambulance])
+            out["stress_excl_both"][f"{model}|{method}"] = cell(
+                [r for r in rs if r["claim_id"] not in both])
     labels, pvals, info = [], [], []
     methods = sorted({m for _, m in by})
     models = sorted({m for m, _ in by})
@@ -136,7 +166,9 @@ def main() -> None:
         c = cell(rs)
         entry = {"rate": c["rate"], "ci": c["ci"], "n": c["n"], "thinking": c["thinking"],
                  "visible_out": c["visible_out"], "cost_usd": c["cost_usd"],
-                 "hard_rate": cell([r for r in rs if r["stratum"] == "hard"]).get("rate")}
+                 "hard_rate": cell([r for r in rs if r["stratum"] == "hard"]).get("rate"),
+                 "rate_excl_ambulance": cell([r for r in rs if r["claim_id"] not in ambulance]).get("rate"),
+                 "rate_excl_both": cell([r for r in rs if r["claim_id"] not in both]).get("rate")}
         out["m2" if effort in ("default", "low") else "m3"].setdefault(model, {})[effort] = entry
         if effort in ("default", "low"):
             out["m3"].setdefault(model, {})[effort] = entry
@@ -147,7 +179,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(fig)
     write_json(ROOT / "results" / "b3_analysis.json", out, script=__file__,
-               inputs=[ROOT / "data" / "benchmarks" / "b3" / "test.json"])
+               inputs=[ROOT / "data" / "benchmarks" / "b3" / "test.json", impact])
     for key, v in out["test"].items():
         print(f"{key:38} " + "  ".join(f"{s} {v[s]['rate']}" for s in STRATA if v[s]))
     for key, v in out["pass3_hard"].items():

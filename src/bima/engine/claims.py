@@ -13,7 +13,9 @@ is stated once, here, and tested.
     1.  admissibility gates      waiting periods and exclusions; may repudiate
                                  (exclusions: see ``engine.exclusions``)
     2.  non-payable items        IRDAI 145-item list, and lines the policy's
-                                 own exclusions remove (Excl14)
+                                 own exclusions remove (Excl14); ambulance
+                                 (List I item 67) beyond the policy's own
+                                 ambulance benefit (see ``engine.ambulance``)
     3.  room rent cap            excess room charge itself
     4.  proportionate deduction  scale associated heads by eligible/charged
     5.  sub-limits               per-procedure caps
@@ -36,13 +38,42 @@ from ..schemas.claim import (
     Outcome,
 )
 from ..schemas.policy_spec import LimitBasis, PolicySpec
+from .ambulance import ruling as ambulance_ruling
 from .exclusions import clause_of, find_exclusions, line_exclusion_code
 
 TWO_DP = Decimal("0.01")
 
 #: Non-payable items are disallowed on the regulator's authority rather than
 #: on any clause of the policy, so the audit trail cites the circular.
-NON_PAYABLE_AUTHORITY = "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I"
+#:
+#: Which circular (owner decision L8(d), checked 27 Nov 2026 against the
+#: owner's downloads of 15 Nov 2026, ``data/manual/irdai/regulations/``):
+#: the list is Annexure I (Lists I to IV, pp. 26-30 of 155) of Section 1 of
+#: the Master Circular on Standardization of Health Insurance Products,
+#: IRDAI/HLT/REG/CIR/193/07/2020 (22 July 2020). The 2024 Master Circular on
+#: Health Insurance Business, IRDAI/HLT/CIR/PRO/84/5/2024 (29 May 2024), lists
+#: that circular as superseded (Annexure-6, item 1, p. 43 of the annexure
+#: volume) and carries no list of its own: its six annexures are the CIS
+#: format, the product-filing forms, the withdrawal form and the list of
+#: superseded circulars. No later document on disk carries the list, so the
+#: 2020 citation stays, marked as such. Details: ``NON_PAYABLE_SOURCE`` and
+#: ``docs/REGULATORY_FINDINGS.md``.
+NON_PAYABLE_AUTHORITY = ("IRDAI/HLT/REG/CIR/193/07/2020 Annexure I "
+                         "(2020; superseded 2024, no list in the 2024 circular)")
+
+NON_PAYABLE_SOURCE = {
+    "document": "Master Circular on Standardization of Health Insurance Products",
+    "reference": "IRDAI/HLT/REG/CIR/193/07/2020",
+    "dated": "2020-07-22",
+    "where": "Section 1, Annexure I, Lists I-IV, pages 26-30 of 155",
+    "status": ("Listed as superseded in Annexure-6 (item 1) of the Master Circular "
+               "on Health Insurance Business, IRDAI/HLT/CIR/PRO/84/5/2024 "
+               "(29 May 2024), which carries no list of non-payable items"),
+    "retrieved": "2026-11-15",
+    "url": ("https://irdai.gov.in/documents/37343/366029/Master+Circular+on+"
+            "Standardization+of+Health+Insurance+Products.pdf/"
+            "40548736-71a8-1b76-e28d-0df899407e1e"),
+}
 
 
 def r2(value: Decimal) -> Decimal:
@@ -227,7 +258,19 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
             clause_id=NON_PAYABLE_AUTHORITY,
         )
 
+    # Road ambulance: List I item 67, paid only as the policy's own capped
+    # benefit. The allowed part stays on the bill and goes through every later
+    # step like any other payable line.
+    amb = ambulance_ruling(spec, claim)
+    warnings.extend(amb.warnings)
+    if amb.cut_by_line:
+        trail.deduct(amb.rule_id, amb.label, amb.cut, amb.explanation,
+                     amb.clause_id, amb.page)
+
     payable_lines = [ln for ln in claim.lines if not ln.is_non_payable]
+    #: What each payable line contributes after step 2. Only ambulance lines
+    #: can differ from their billed amount.
+    allowed_amount = {id(claim.lines[i]): amt for i, amt in amb.allowed.items()}
 
     # ---- 3. room rent cap -------------------------------------------------
     eligible_rate = _eligible_room_rate(spec, claim)
@@ -285,8 +328,9 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
         scalable = [
             ln for ln in payable_lines
             if ln.head not in exempt and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)
+            and allowed_amount.get(id(ln), ln.amount) > 0
         ]
-        base = sum((ln.amount for ln in scalable), Decimal(0))
+        base = sum((allowed_amount.get(id(ln), ln.amount) for ln in scalable), Decimal(0))
         prop_cut = base * (Decimal(1) - room_ratio)
         p_clause, p_page = _first_evidence(prop)
         trail.deduct(

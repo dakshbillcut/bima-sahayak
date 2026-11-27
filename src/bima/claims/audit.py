@@ -36,6 +36,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
+from ..engine.ambulance import ruling as ambulance_ruling
 from ..engine.claims import NON_PAYABLE_AUTHORITY, adjudicate
 from ..eval.gate import gate
 from ..personal import estimate as pe
@@ -55,6 +56,8 @@ MEDICAL_HEADS = frozenset({"doctor", "ot", "investigation", "procedure", "implan
 
 #: Engine step -> comparison category.
 STEP_CATEGORY = {"non_payable_items": "non_payable", "room_rent_cap": "room",
+                 # road ambulance beyond the policy's own benefit (List I item 67)
+                 "ambulance_list_i": "non_payable", "ambulance_benefit_cap": "non_payable",
                  "room_rent_proportionate": "proportionate",
                  "sum_insured_cap": "sum_insured", "deductible": "deductible",
                  "co_pay": "co_pay"}
@@ -234,6 +237,13 @@ def line_view(spec: PolicySpec, claim: ClaimInput, adj: Adjudication) -> tuple[l
     attributed |= {k for k in steps if k == "non_payable_items"
                    or k.startswith("policy_exclusion:")}
 
+    amb = ambulance_ruling(spec, claim)
+    if amb.cut_by_line and amb.rule_id in steps:
+        st = steps[amb.rule_id]
+        for i, cut in amb.cut_by_line.items():
+            take(i, r2(cut), st.label, st.clause_id, st.page)
+        attributed.add(amb.rule_id)
+
     room = steps.get("room_rent_cap")
     if room is not None:
         idx = [i for i, ln in enumerate(claim.lines)
@@ -255,15 +265,18 @@ def line_view(spec: PolicySpec, claim: ClaimInput, adj: Adjudication) -> tuple[l
             exempt = ChargeHead.default_proportionate_exempt()
         else:
             exempt = {HEADS[h] for h in (exempt_field.value or []) if h in HEADS}
+        # An ambulance line is scaled on what the policy allows of it, as in
+        # the engine; every other line on its billed amount.
+        amount = {i: amb.allowed.get(i, ln.amount) for i, ln in enumerate(claim.lines)}
         idx = [i for i, ln in enumerate(claim.lines)
                if not ln.is_non_payable and ln.head not in exempt
-               and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)]
-        base = sum((claim.lines[i].amount for i in idx), Decimal(0))
+               and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU) and amount[i] > 0]
+        base = sum((amount[i] for i in idx), Decimal(0))
         if idx and base > 0:
             left = prop.amount
             for n, i in enumerate(idx):
                 share = left if n == len(idx) - 1 else r2(
-                    prop.amount * claim.lines[i].amount / base)
+                    prop.amount * amount[i] / base)
                 left -= share
                 take(i, share, prop.label, prop.clause_id, prop.page)
             attributed.add("room_rent_proportionate")
@@ -353,6 +366,24 @@ def _why_nothing(category: str, spec: PolicySpec, claim: ClaimInput) -> str:
     return "the engine makes no deduction of this kind on this claim"
 
 
+def _ambulance_row(row, d: InsurerDeduction, i: int, ln: ClaimLine, amb) -> dict:
+    """An insurer's cut on a road-ambulance line, against List I item 67."""
+    cut = amb.cut_by_line.get(i, Decimal(0))
+    rule = ("your policy as parsed states no ambulance benefit"
+            if amb.rule_id == "ambulance_list_i"
+            else "your policy pays road ambulance only up to its own ambulance benefit")
+    if cut > 0 and d.amount <= cut + TOL:
+        return row(d, "consistent", d.amount,
+                   f"'{ln.description}' is road ambulance, item 67 of List I of "
+                   f"the IRDAI non-payable list, and {rule}; Rs {pe.inr(cut)} of "
+                   f"this line is not payable", amb.clause_id, amb.page, line=i)
+    return row(d, "not_supported", cut,
+               f"'{ln.description}' is road ambulance, and your policy's "
+               f"ambulance benefit covers Rs {pe.inr(amb.allowed.get(i, Decimal(0)))} "
+               f"of it; Rs {pe.inr(cut)} is not payable, not Rs {pe.inr(d.amount)}",
+               amb.clause_id, amb.page, line=i)
+
+
 def compare(spec: PolicySpec, claim: ClaimInput, adj: Adjudication,
             settlement: Settlement) -> dict:
     """Each insurer deduction: consistent, not_supported or unclear."""
@@ -374,6 +405,7 @@ def compare(spec: PolicySpec, claim: ClaimInput, adj: Adjudication,
                 "bill_line": claim.lines[line].description if line is not None else None}
 
     # ---- item-level: non-payable deductions that name a bill line --------
+    amb = ambulance_ruling(spec, claim)
     pending: dict[str, list[InsurerDeduction]] = {}
     for d in settlement.deductions:
         if d.category == "non_payable":
@@ -387,6 +419,8 @@ def compare(spec: PolicySpec, claim: ClaimInput, adj: Adjudication,
                         f"'{ln.description}' is on the IRDAI list of non-payable "
                         f"items ({ln.non_payable_reason})",
                         NON_PAYABLE_AUTHORITY, None, line=i))
+                elif i in amb.allowed:
+                    items.append(_ambulance_row(row, d, i, ln, amb))
                 elif ln.head.value in MEDICAL_HEADS:
                     items.append(row(
                         d, "not_supported", Decimal(0),

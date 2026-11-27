@@ -20,6 +20,16 @@ circular, not from memory or from an insurer's reprint:
               Modification+of+existing+format+for+%E2%80%9CRequest+for+Cashless
               +Hospitalization+f.pdf
 
+**Status (checked 27 Nov 2026, lead prompt L8(e)).** That 2019 circular is
+superseded by the TPA Master Circular IRDAI/TPA/REG/CIR/130/06/2020 (3 June
+2020), clause 5.3 (page 4 of 97), which carries the same Part C and Part D in
+its Annexure 30 (revised Part C on pages 89-94, Part D on pages 95-97; page
+88 reproduces the 2019 circular's text) and requires their use in clauses 4.3
+and 4.4 (page 4). No 2024 document the
+project holds supersedes the TPA Master Circular; see
+``docs/REGULATORY_FINDINGS.md``. The field list is unchanged; ``SOURCE``
+below still names the 2019 circular, where the revised Part C first appeared.
+
 The circular also introduces **Part D**, the authorisation letter the insurer
 must send the network provider *and copy to the policyholder*, carrying the
 authorised amount and the agreed package rates. Most policyholders do not know

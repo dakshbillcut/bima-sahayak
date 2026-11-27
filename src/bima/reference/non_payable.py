@@ -1,10 +1,20 @@
 """IRDAI list of non-payable / optional items.
 
-Source: Master Circular on Standardization in Health Insurance,
-IRDAI/HLT/REG/CIR/193/07/2020, Annexure I. The annexure is split into four
-lists totalling 145 items:
+Source: Master Circular on Standardization of Health Insurance Products,
+IRDAI/HLT/REG/CIR/193/07/2020 (22 July 2020), Section 1, Annexure I, pp. 26-30
+of 155. That circular is listed as superseded in Annexure-6 (item 1) of the
+Master Circular on Health Insurance Business, IRDAI/HLT/CIR/PRO/84/5/2024,
+which carries no list of its own (checked 27 Nov 2026; see
+``docs/REGULATORY_FINDINGS.md``). The annexure is split into four lists
+totalling 145 items here:
 
-    List I    67  items not payable at all ("optional items")
+    List I    67  items not payable at all ("optional items"). The circular
+                  has 68: item 67, "AMBULANCE", is applied by the engine
+                  (``bima.engine.ambulance``) on the ambulance billing head,
+                  together with the policy's own ambulance benefit, and is
+                  deliberately not added here, because the synthetic bill
+                  generator samples from this table and every generated bill
+                  would change.
     List II   37  items that are part of the room charge and so not billable
                   separately
     List III  23  items that are part of the procedure/operation charge

@@ -32,6 +32,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+from ..engine.ambulance import ruling as ambulance_ruling
 from ..engine.claims import check_admissibility
 from ..schemas.claim import ChargeHead, ClaimInput
 from ..schemas.policy_spec import LimitBasis, PolicySpec
@@ -173,6 +174,11 @@ def deduction_interval(spec: PolicySpec, claim: ClaimInput
     gross = claim.gross_amount
     non_payable = sum((ln.amount for ln in claim.lines if ln.is_non_payable),
                       Decimal(0))
+    # Ambulance beyond the policy's own benefit (List I item 67) is fixed by
+    # the contract, like a non-payable item, so it belongs in both bounds.
+    amb = ambulance_ruling(spec, claim)
+    non_payable += amb.cut
+    allowed = {id(claim.lines[i]): a for i, a in amb.allowed.items()}
     excess, ratio = _room_excess(spec, claim)
     deductible = _deductible(spec)
     available = _si_available(spec, claim)
@@ -207,7 +213,7 @@ def deduction_interval(spec: PolicySpec, claim: ClaimInput
             if ex_field is not None and not ex_field.is_missing:
                 exempt = {str(h).lower() for h in ex_field.value}
             associated = sum(
-                (ln.amount for ln in claim.lines
+                (allowed.get(id(ln), ln.amount) for ln in claim.lines
                  if not ln.is_non_payable
                  and ln.head is not ChargeHead.ROOM
                  and ln.head.value.lower() not in exempt),
@@ -241,8 +247,10 @@ def deduction_interval(spec: PolicySpec, claim: ClaimInput
 
 def _has_live_covered_head(spec: PolicySpec, claim: ClaimInput) -> bool:
     """Is there a covered head with money on it that no sub-limit zeroes?"""
+    allowed = {id(claim.lines[i]): a
+               for i, a in ambulance_ruling(spec, claim).allowed.items()}
     payable_lines = [ln for ln in claim.lines
-                     if not ln.is_non_payable and ln.amount > 0]
+                     if not ln.is_non_payable and allowed.get(id(ln), ln.amount) > 0]
     if not payable_lines:
         return False
     if spec.sub_limits is not None and not spec.sub_limits.is_missing:
@@ -386,4 +394,9 @@ def _head_caps(spec: PolicySpec, claim: ClaimInput) -> dict[str, Decimal]:
         billed[ln.head.value] = billed.get(ln.head.value, Decimal(0)) + ln.amount
     for key, amount in billed.items():
         caps[key] = min(caps[key], amount) if key in caps else amount
+    # Ambulance: no more than the policy's own benefit allows (List I item 67).
+    amb = ambulance_ruling(spec, claim)
+    if amb.allowed:
+        key = ChargeHead.AMBULANCE.value
+        caps[key] = min(caps.get(key, Decimal(0)), sum(amb.allowed.values(), Decimal(0)))
     return caps

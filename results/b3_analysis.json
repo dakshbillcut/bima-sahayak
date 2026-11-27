@@ -2929,6 +2929,10 @@
         0.7273
       ],
       "pass3_excl_flagged": 0.6531,
+      "pass3_excl_ambulance": 0.6703,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.6778,
+      "claims_excl_both": 90,
       "any_run_right": 80,
       "run_to_run_disagreements": 16
     },
@@ -2941,6 +2945,10 @@
         0.1118
       ],
       "pass3_excl_flagged": 0.051,
+      "pass3_excl_ambulance": 0.0549,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.0556,
+      "claims_excl_both": 90,
       "any_run_right": 5,
       "run_to_run_disagreements": 0
     },
@@ -2953,6 +2961,10 @@
         0.1248
       ],
       "pass3_excl_flagged": 0.0612,
+      "pass3_excl_ambulance": 0.0659,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.0667,
+      "claims_excl_both": 90,
       "any_run_right": 10,
       "run_to_run_disagreements": 4
     },
@@ -2965,6 +2977,10 @@
         0.7364
       ],
       "pass3_excl_flagged": 0.6531,
+      "pass3_excl_ambulance": 0.6703,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.6667,
+      "claims_excl_both": 90,
       "any_run_right": 91,
       "run_to_run_disagreements": 26
     },
@@ -2977,6 +2993,10 @@
         0.9945
       ],
       "pass3_excl_flagged": 0.9898,
+      "pass3_excl_ambulance": 0.989,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 1.0,
+      "claims_excl_both": 90,
       "any_run_right": 98,
       "run_to_run_disagreements": 0
     },
@@ -2989,6 +3009,10 @@
         0.9785
       ],
       "pass3_excl_flagged": 0.9592,
+      "pass3_excl_ambulance": 0.967,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.9778,
+      "claims_excl_both": 90,
       "any_run_right": 98,
       "run_to_run_disagreements": 3
     },
@@ -3001,6 +3025,10 @@
         0.9897
       ],
       "pass3_excl_flagged": 0.9796,
+      "pass3_excl_ambulance": 0.989,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 1.0,
+      "claims_excl_both": 90,
       "any_run_right": 100,
       "run_to_run_disagreements": 3
     },
@@ -3013,6 +3041,10 @@
         0.9982
       ],
       "pass3_excl_flagged": 1.0,
+      "pass3_excl_ambulance": 0.989,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 1.0,
+      "claims_excl_both": 90,
       "any_run_right": 99,
       "run_to_run_disagreements": 0
     },
@@ -3025,6 +3057,10 @@
         0.9897
       ],
       "pass3_excl_flagged": 0.9898,
+      "pass3_excl_ambulance": 0.978,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.9889,
+      "claims_excl_both": 90,
       "any_run_right": 99,
       "run_to_run_disagreements": 2
     },
@@ -3037,6 +3073,10 @@
         0.9589
       ],
       "pass3_excl_flagged": 0.9388,
+      "pass3_excl_ambulance": 0.9341,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.9444,
+      "claims_excl_both": 90,
       "any_run_right": 99,
       "run_to_run_disagreements": 7
     },
@@ -3049,6 +3089,10 @@
         0.9897
       ],
       "pass3_excl_flagged": 0.9796,
+      "pass3_excl_ambulance": 0.967,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.9778,
+      "claims_excl_both": 90,
       "any_run_right": 99,
       "run_to_run_disagreements": 2
     },
@@ -3061,6 +3105,10 @@
         0.9519
       ],
       "pass3_excl_flagged": 0.9286,
+      "pass3_excl_ambulance": 0.9341,
+      "claims_excl_ambulance": 91,
+      "pass3_excl_both": 0.9444,
+      "claims_excl_both": 90,
       "any_run_right": 98,
       "run_to_run_disagreements": 7
     }
@@ -4117,7 +4165,9 @@
         "thinking": 110503,
         "visible_out": 1406,
         "cost_usd": 4.073,
-        "hard_rate": 0.99
+        "hard_rate": 0.99,
+        "rate_excl_ambulance": 0.9962,
+        "rate_excl_both": 1.0
       }
     },
     "claude-haiku-4-5": {
@@ -4131,7 +4181,9 @@
         "thinking": 0,
         "visible_out": 2851,
         "cost_usd": 0.1764,
-        "hard_rate": 0.05
+        "hard_rate": 0.05,
+        "rate_excl_ambulance": 0.0909,
+        "rate_excl_both": 0.0927
       }
     },
     "claude-haiku-5-5": {
@@ -4145,7 +4197,9 @@
         "thinking": 341672,
         "visible_out": 1261,
         "cost_usd": 0.1087,
-        "hard_rate": 0.69
+        "hard_rate": 0.69,
+        "rate_excl_ambulance": 0.6629,
+        "rate_excl_both": 0.6718
       },
       "low": {
         "rate": 0.5967,
@@ -4157,7 +4211,9 @@
         "thinking": 285505,
         "visible_out": 1268,
         "cost_usd": 0.0946,
-        "hard_rate": 0.68
+        "hard_rate": 0.68,
+        "rate_excl_ambulance": 0.6174,
+        "rate_excl_both": 0.6216
       }
     },
     "claude-opus-5-5": {
@@ -4171,7 +4227,9 @@
         "thinking": 90389,
         "visible_out": 6934,
         "cost_usd": 1.8906,
-        "hard_rate": 0.97
+        "hard_rate": 0.97,
+        "rate_excl_ambulance": 0.9735,
+        "rate_excl_both": 0.9807
       },
       "low": {
         "rate": 0.97,
@@ -4183,7 +4241,9 @@
         "thinking": 65777,
         "visible_out": 4741,
         "cost_usd": 1.6226,
-        "hard_rate": 0.97
+        "hard_rate": 0.97,
+        "rate_excl_ambulance": 0.9886,
+        "rate_excl_both": 0.9923
       }
     },
     "claude-sonnet-4-6": {
@@ -4197,7 +4257,9 @@
         "thinking": 0,
         "visible_out": 161378,
         "cost_usd": 1.7185,
-        "hard_rate": 0.84
+        "hard_rate": 0.84,
+        "rate_excl_ambulance": 0.8182,
+        "rate_excl_both": 0.8301
       }
     },
     "claude-sonnet-5-5": {
@@ -4211,7 +4273,9 @@
         "thinking": 171382,
         "visible_out": 1335,
         "cost_usd": 1.3223,
-        "hard_rate": 0.99
+        "hard_rate": 0.99,
+        "rate_excl_ambulance": 0.9773,
+        "rate_excl_both": 0.9846
       },
       "low": {
         "rate": 0.7833,
@@ -4223,7 +4287,9 @@
         "thinking": 0,
         "visible_out": 153768,
         "cost_usd": 1.2275,
-        "hard_rate": 0.81
+        "hard_rate": 0.81,
+        "rate_excl_ambulance": 0.8182,
+        "rate_excl_both": 0.8185
       }
     }
   },
@@ -4239,7 +4305,9 @@
         "thinking": 110503,
         "visible_out": 1406,
         "cost_usd": 4.073,
-        "hard_rate": 0.99
+        "hard_rate": 0.99,
+        "rate_excl_ambulance": 0.9962,
+        "rate_excl_both": 1.0
       }
     },
     "claude-haiku-4-5": {
@@ -4253,7 +4321,9 @@
         "thinking": 0,
         "visible_out": 2851,
         "cost_usd": 0.1764,
-        "hard_rate": 0.05
+        "hard_rate": 0.05,
+        "rate_excl_ambulance": 0.0909,
+        "rate_excl_both": 0.0927
       }
     },
     "claude-haiku-5-5": {
@@ -4267,7 +4337,9 @@
         "thinking": 341672,
         "visible_out": 1261,
         "cost_usd": 0.1087,
-        "hard_rate": 0.69
+        "hard_rate": 0.69,
+        "rate_excl_ambulance": 0.6629,
+        "rate_excl_both": 0.6718
       },
       "low": {
         "rate": 0.5967,
@@ -4279,7 +4351,9 @@
         "thinking": 285505,
         "visible_out": 1268,
         "cost_usd": 0.0946,
-        "hard_rate": 0.68
+        "hard_rate": 0.68,
+        "rate_excl_ambulance": 0.6174,
+        "rate_excl_both": 0.6216
       }
     },
     "claude-opus-5-5": {
@@ -4293,7 +4367,9 @@
         "thinking": 90389,
         "visible_out": 6934,
         "cost_usd": 1.8906,
-        "hard_rate": 0.97
+        "hard_rate": 0.97,
+        "rate_excl_ambulance": 0.9735,
+        "rate_excl_both": 0.9807
       },
       "high": {
         "rate": 0.9667,
@@ -4305,7 +4381,9 @@
         "thinking": 100404,
         "visible_out": 6230,
         "cost_usd": 1.9838,
-        "hard_rate": 0.97
+        "hard_rate": 0.97,
+        "rate_excl_ambulance": 0.9848,
+        "rate_excl_both": 0.9884
       },
       "low": {
         "rate": 0.97,
@@ -4317,7 +4395,9 @@
         "thinking": 65777,
         "visible_out": 4741,
         "cost_usd": 1.6226,
-        "hard_rate": 0.97
+        "hard_rate": 0.97,
+        "rate_excl_ambulance": 0.9886,
+        "rate_excl_both": 0.9923
       }
     },
     "claude-sonnet-4-6": {
@@ -4331,7 +4411,9 @@
         "thinking": 0,
         "visible_out": 161378,
         "cost_usd": 1.7185,
-        "hard_rate": 0.84
+        "hard_rate": 0.84,
+        "rate_excl_ambulance": 0.8182,
+        "rate_excl_both": 0.8301
       }
     },
     "claude-sonnet-5-5": {
@@ -4345,7 +4427,9 @@
         "thinking": 171382,
         "visible_out": 1335,
         "cost_usd": 1.3223,
-        "hard_rate": 0.99
+        "hard_rate": 0.99,
+        "rate_excl_ambulance": 0.9773,
+        "rate_excl_both": 0.9846
       },
       "low": {
         "rate": 0.7833,
@@ -4357,7 +4441,9 @@
         "thinking": 0,
         "visible_out": 153768,
         "cost_usd": 1.2275,
-        "hard_rate": 0.81
+        "hard_rate": 0.81,
+        "rate_excl_ambulance": 0.8182,
+        "rate_excl_both": 0.8185
       },
       "medium": {
         "rate": 0.7333,
@@ -4369,20 +4455,3320 @@
         "thinking": 0,
         "visible_out": 157317,
         "cost_usd": 1.2453,
-        "hard_rate": 0.83
+        "hard_rate": 0.83,
+        "rate_excl_ambulance": 0.7614,
+        "rate_excl_both": 0.7645
       }
+    }
+  },
+  "excluded_ambulance": 48,
+  "excluded_both": 57,
+  "test_excl_ambulance": {
+    "claude-fable-5-2|llm_direct": {
+      "all": {
+        "n": 264,
+        "exact": 263,
+        "rate": 0.9962,
+        "ci": [
+          0.9789,
+          0.9993
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 509.45,
+        "visible_out": 1108,
+        "thinking": 94056,
+        "cost_usd": 3.5095
+      },
+      "easy": {
+        "n": 85,
+        "exact": 85,
+        "rate": 1.0,
+        "ci": [
+          0.9568,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 330,
+        "thinking": 26955,
+        "cost_usd": 1.0515
+      },
+      "medium": {
+        "n": 88,
+        "exact": 88,
+        "rate": 1.0,
+        "ci": [
+          0.9582,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 395,
+        "thinking": 33052,
+        "cost_usd": 1.2056
+      },
+      "hard": {
+        "n": 91,
+        "exact": 90,
+        "rate": 0.989,
+        "ci": [
+          0.9404,
+          0.9981
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1477.95,
+        "visible_out": 383,
+        "thinking": 34049,
+        "cost_usd": 1.2524
+      }
+    },
+    "claude-fable-5-2|pal": {
+      "all": {
+        "n": 264,
+        "exact": 263,
+        "rate": 0.9962,
+        "ci": [
+          0.9789,
+          0.9993
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 509.45,
+        "visible_out": 341550,
+        "thinking": 93406,
+        "cost_usd": 10.3359
+      },
+      "easy": {
+        "n": 85,
+        "exact": 85,
+        "rate": 1.0,
+        "ci": [
+          0.9568,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 114474,
+        "thinking": 28116,
+        "cost_usd": 3.3675
+      },
+      "medium": {
+        "n": 88,
+        "exact": 88,
+        "rate": 1.0,
+        "ci": [
+          0.9582,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 113579,
+        "thinking": 33121,
+        "cost_usd": 3.4808
+      },
+      "hard": {
+        "n": 91,
+        "exact": 90,
+        "rate": 0.989,
+        "ci": [
+          0.9404,
+          0.9981
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1477.95,
+        "visible_out": 113497,
+        "thinking": 32169,
+        "cost_usd": 3.4876
+      }
+    },
+    "claude-haiku-4-5|llm_cot": {
+      "all": {
+        "n": 264,
+        "exact": 186,
+        "rate": 0.7045,
+        "ci": [
+          0.6469,
+          0.7563
+        ],
+        "catastrophic": 42,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 10661.39,
+        "visible_out": 205760,
+        "thinking": 0,
+        "cost_usd": 0.6642
+      },
+      "easy": {
+        "n": 85,
+        "exact": 62,
+        "rate": 0.7294,
+        "ci": [
+          0.6266,
+          0.8124
+        ],
+        "catastrophic": 18,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 22257.19,
+        "visible_out": 60475,
+        "thinking": 0,
+        "cost_usd": 0.1984
+      },
+      "medium": {
+        "n": 88,
+        "exact": 59,
+        "rate": 0.6705,
+        "ci": [
+          0.5669,
+          0.7597
+        ],
+        "catastrophic": 10,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 4664.54,
+        "visible_out": 69393,
+        "thinking": 0,
+        "cost_usd": 0.2235
+      },
+      "hard": {
+        "n": 91,
+        "exact": 65,
+        "rate": 0.7143,
+        "ci": [
+          0.6143,
+          0.7969
+        ],
+        "catastrophic": 14,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5629.3,
+        "visible_out": 75892,
+        "thinking": 0,
+        "cost_usd": 0.2422
+      }
+    },
+    "claude-haiku-4-5|llm_direct": {
+      "all": {
+        "n": 264,
+        "exact": 24,
+        "rate": 0.0909,
+        "ci": [
+          0.0619,
+          0.1317
+        ],
+        "catastrophic": 181,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 63188.81,
+        "visible_out": 2012,
+        "thinking": 0,
+        "cost_usd": 0.1532
+      },
+      "easy": {
+        "n": 85,
+        "exact": 13,
+        "rate": 0.1529,
+        "ci": [
+          0.0916,
+          0.2443
+        ],
+        "catastrophic": 43,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 48460.52,
+        "visible_out": 894,
+        "thinking": 0,
+        "cost_usd": 0.0489
+      },
+      "medium": {
+        "n": 88,
+        "exact": 6,
+        "rate": 0.0682,
+        "ci": [
+          0.0316,
+          0.1409
+        ],
+        "catastrophic": 64,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 62473.9,
+        "visible_out": 554,
+        "thinking": 0,
+        "cost_usd": 0.0509
+      },
+      "hard": {
+        "n": 91,
+        "exact": 5,
+        "rate": 0.0549,
+        "ci": [
+          0.0237,
+          0.1222
+        ],
+        "catastrophic": 74,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 77637.34,
+        "visible_out": 564,
+        "thinking": 0,
+        "cost_usd": 0.0534
+      }
+    },
+    "claude-haiku-4-5|llm_structured": {
+      "all": {
+        "n": 264,
+        "exact": 40,
+        "rate": 0.1515,
+        "ci": [
+          0.1133,
+          0.1997
+        ],
+        "catastrophic": 166,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 46112.28,
+        "visible_out": 227241,
+        "thinking": 0,
+        "cost_usd": 0.7308
+      },
+      "easy": {
+        "n": 85,
+        "exact": 25,
+        "rate": 0.2941,
+        "ci": [
+          0.2079,
+          0.3982
+        ],
+        "catastrophic": 45,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 47616.25,
+        "visible_out": 61722,
+        "thinking": 0,
+        "cost_usd": 0.2057
+      },
+      "medium": {
+        "n": 88,
+        "exact": 7,
+        "rate": 0.0795,
+        "ci": [
+          0.0391,
+          0.1552
+        ],
+        "catastrophic": 63,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 44793.2,
+        "visible_out": 79591,
+        "thinking": 0,
+        "cost_usd": 0.2533
+      },
+      "hard": {
+        "n": 91,
+        "exact": 8,
+        "rate": 0.0879,
+        "ci": [
+          0.0452,
+          0.164
+        ],
+        "catastrophic": 58,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 45983.06,
+        "visible_out": 85928,
+        "thinking": 0,
+        "cost_usd": 0.2718
+      }
+    },
+    "claude-haiku-4-5|pal": {
+      "all": {
+        "n": 264,
+        "exact": 193,
+        "rate": 0.7311,
+        "ci": [
+          0.6745,
+          0.781
+        ],
+        "catastrophic": 38,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 13336.48,
+        "visible_out": 315446,
+        "thinking": 0,
+        "cost_usd": 0.94
+      },
+      "easy": {
+        "n": 85,
+        "exact": 52,
+        "rate": 0.6118,
+        "ci": [
+          0.5055,
+          0.7084
+        ],
+        "catastrophic": 22,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 32857.51,
+        "visible_out": 102030,
+        "thinking": 0,
+        "cost_usd": 0.3028
+      },
+      "medium": {
+        "n": 88,
+        "exact": 64,
+        "rate": 0.7273,
+        "ci": [
+          0.6262,
+          0.8093
+        ],
+        "catastrophic": 11,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6596.45,
+        "visible_out": 110984,
+        "thinking": 0,
+        "cost_usd": 0.328
+      },
+      "hard": {
+        "n": 91,
+        "exact": 77,
+        "rate": 0.8462,
+        "ci": [
+          0.7582,
+          0.9061
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1834.91,
+        "visible_out": 102432,
+        "thinking": 0,
+        "cost_usd": 0.3091
+      }
+    },
+    "claude-haiku-5-5|llm_cot": {
+      "all": {
+        "n": 264,
+        "exact": 160,
+        "rate": 0.6061,
+        "ci": [
+          0.546,
+          0.6631
+        ],
+        "catastrophic": 41,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 8998.57,
+        "visible_out": 259485,
+        "thinking": 407586,
+        "cost_usd": 0.1871
+      },
+      "easy": {
+        "n": 85,
+        "exact": 46,
+        "rate": 0.5412,
+        "ci": [
+          0.4358,
+          0.643
+        ],
+        "catastrophic": 16,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 16909.06,
+        "visible_out": 79630,
+        "thinking": 124381,
+        "cost_usd": 0.0574
+      },
+      "medium": {
+        "n": 88,
+        "exact": 51,
+        "rate": 0.5795,
+        "ci": [
+          0.4752,
+          0.6772
+        ],
+        "catastrophic": 14,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6580.73,
+        "visible_out": 88487,
+        "thinking": 136743,
+        "cost_usd": 0.0631
+      },
+      "hard": {
+        "n": 91,
+        "exact": 63,
+        "rate": 0.6923,
+        "ci": [
+          0.5913,
+          0.7777
+        ],
+        "catastrophic": 11,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3947.78,
+        "visible_out": 91368,
+        "thinking": 146462,
+        "cost_usd": 0.0666
+      }
+    },
+    "claude-haiku-5-5|llm_direct": {
+      "all": {
+        "n": 264,
+        "exact": 175,
+        "rate": 0.6629,
+        "ci": [
+          0.6039,
+          0.7172
+        ],
+        "catastrophic": 34,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6411.3,
+        "visible_out": 1095,
+        "thinking": 297286,
+        "cost_usd": 0.0947
+      },
+      "easy": {
+        "n": 85,
+        "exact": 55,
+        "rate": 0.6471,
+        "ci": [
+          0.5411,
+          0.7403
+        ],
+        "catastrophic": 10,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 8721.98,
+        "visible_out": 331,
+        "thinking": 85331,
+        "cost_usd": 0.0277
+      },
+      "medium": {
+        "n": 88,
+        "exact": 56,
+        "rate": 0.6364,
+        "ci": [
+          0.5321,
+          0.7292
+        ],
+        "catastrophic": 12,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6150.25,
+        "visible_out": 384,
+        "thinking": 104246,
+        "cost_usd": 0.0329
+      },
+      "hard": {
+        "n": 91,
+        "exact": 64,
+        "rate": 0.7033,
+        "ci": [
+          0.6028,
+          0.7874
+        ],
+        "catastrophic": 12,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 4505.42,
+        "visible_out": 380,
+        "thinking": 107709,
+        "cost_usd": 0.0341
+      }
+    },
+    "claude-haiku-5-5|llm_structured": {
+      "all": {
+        "n": 264,
+        "exact": 204,
+        "rate": 0.7727,
+        "ci": [
+          0.7185,
+          0.8192
+        ],
+        "catastrophic": 33,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 9921.01,
+        "visible_out": 174324,
+        "thinking": 402101,
+        "cost_usd": 0.1659
+      },
+      "easy": {
+        "n": 85,
+        "exact": 56,
+        "rate": 0.6588,
+        "ci": [
+          0.5531,
+          0.7508
+        ],
+        "catastrophic": 20,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 27239.13,
+        "visible_out": 53356,
+        "thinking": 120265,
+        "cost_usd": 0.0503
+      },
+      "medium": {
+        "n": 88,
+        "exact": 67,
+        "rate": 0.7614,
+        "ci": [
+          0.6626,
+          0.8383
+        ],
+        "catastrophic": 8,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1596.14,
+        "visible_out": 59322,
+        "thinking": 138447,
+        "cost_usd": 0.0567
+      },
+      "hard": {
+        "n": 91,
+        "exact": 81,
+        "rate": 0.8901,
+        "ci": [
+          0.8094,
+          0.9392
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1795.16,
+        "visible_out": 61646,
+        "thinking": 143389,
+        "cost_usd": 0.0589
+      }
+    },
+    "claude-haiku-5-5|pal": {
+      "all": {
+        "n": 264,
+        "exact": 166,
+        "rate": 0.6288,
+        "ci": [
+          0.5691,
+          0.6848
+        ],
+        "catastrophic": 44,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 9533.74,
+        "visible_out": 348235,
+        "thinking": 381052,
+        "cost_usd": 0.2028
+      },
+      "easy": {
+        "n": 85,
+        "exact": 55,
+        "rate": 0.6471,
+        "ci": [
+          0.5411,
+          0.7403
+        ],
+        "catastrophic": 14,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 11701.99,
+        "visible_out": 108818,
+        "thinking": 111140,
+        "cost_usd": 0.0614
+      },
+      "medium": {
+        "n": 88,
+        "exact": 49,
+        "rate": 0.5568,
+        "ci": [
+          0.4528,
+          0.6561
+        ],
+        "catastrophic": 15,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 7389.44,
+        "visible_out": 118754,
+        "thinking": 129660,
+        "cost_usd": 0.0689
+      },
+      "hard": {
+        "n": 91,
+        "exact": 62,
+        "rate": 0.6813,
+        "ci": [
+          0.5799,
+          0.768
+        ],
+        "catastrophic": 15,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 9605.88,
+        "visible_out": 120663,
+        "thinking": 140252,
+        "cost_usd": 0.0724
+      }
+    },
+    "claude-opus-5-5|llm_cot": {
+      "all": {
+        "n": 264,
+        "exact": 262,
+        "rate": 0.9924,
+        "ci": [
+          0.9728,
+          0.9979
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 814.36,
+        "visible_out": 268226,
+        "thinking": 105872,
+        "cost_usd": 4.5525
+      },
+      "easy": {
+        "n": 85,
+        "exact": 84,
+        "rate": 0.9882,
+        "ci": [
+          0.9363,
+          0.9979
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 947.0,
+        "visible_out": 80171,
+        "thinking": 29298,
+        "cost_usd": 1.3503
+      },
+      "medium": {
+        "n": 88,
+        "exact": 88,
+        "rate": 1.0,
+        "ci": [
+          0.9582,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 92193,
+        "thinking": 36539,
+        "cost_usd": 1.5585
+      },
+      "hard": {
+        "n": 91,
+        "exact": 90,
+        "rate": 0.989,
+        "ci": [
+          0.9404,
+          0.9981
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1477.95,
+        "visible_out": 95862,
+        "thinking": 40035,
+        "cost_usd": 1.6437
+      }
+    },
+    "claude-opus-5-5|llm_direct": {
+      "all": {
+        "n": 264,
+        "exact": 257,
+        "rate": 0.9735,
+        "ci": [
+          0.9463,
+          0.9871
+        ],
+        "catastrophic": 6,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3208.71,
+        "visible_out": 5109,
+        "thinking": 76435,
+        "cost_usd": 1.6185
+      },
+      "easy": {
+        "n": 85,
+        "exact": 84,
+        "rate": 0.9882,
+        "ci": [
+          0.9363,
+          0.9979
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 947.0,
+        "visible_out": 545,
+        "thinking": 21138,
+        "cost_usd": 0.4698
+      },
+      "medium": {
+        "n": 88,
+        "exact": 84,
+        "rate": 0.9545,
+        "ci": [
+          0.8889,
+          0.9822
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6166.09,
+        "visible_out": 1509,
+        "thinking": 26476,
+        "cost_usd": 0.5482
+      },
+      "hard": {
+        "n": 91,
+        "exact": 89,
+        "rate": 0.978,
+        "ci": [
+          0.9234,
+          0.994
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2461.41,
+        "visible_out": 3055,
+        "thinking": 28821,
+        "cost_usd": 0.6006
+      }
+    },
+    "claude-opus-5-5|llm_structured": {
+      "all": {
+        "n": 264,
+        "exact": 262,
+        "rate": 0.9924,
+        "ci": [
+          0.9728,
+          0.9979
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 567.64,
+        "visible_out": 200072,
+        "thinking": 103086,
+        "cost_usd": 3.9038
+      },
+      "easy": {
+        "n": 85,
+        "exact": 83,
+        "rate": 0.9765,
+        "ci": [
+          0.9182,
+          0.9935
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1763.0,
+        "visible_out": 60654,
+        "thinking": 30906,
+        "cost_usd": 1.1908
+      },
+      "medium": {
+        "n": 88,
+        "exact": 88,
+        "rate": 1.0,
+        "ci": [
+          0.9582,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 68180,
+        "thinking": 34173,
+        "cost_usd": 1.3149
+      },
+      "hard": {
+        "n": 91,
+        "exact": 91,
+        "rate": 1.0,
+        "ci": [
+          0.9595,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 71238,
+        "thinking": 38007,
+        "cost_usd": 1.3982
+      }
+    },
+    "claude-opus-5-5|pal": {
+      "all": {
+        "n": 264,
+        "exact": 263,
+        "rate": 0.9962,
+        "ci": [
+          0.9789,
+          0.9993
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 509.45,
+        "visible_out": 237329,
+        "thinking": 80184,
+        "cost_usd": 3.9935
+      },
+      "easy": {
+        "n": 85,
+        "exact": 85,
+        "rate": 1.0,
+        "ci": [
+          0.9568,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 76071,
+        "thinking": 21898,
+        "cost_usd": 1.2375
+      },
+      "medium": {
+        "n": 88,
+        "exact": 88,
+        "rate": 1.0,
+        "ci": [
+          0.9582,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 80074,
+        "thinking": 27954,
+        "cost_usd": 1.3537
+      },
+      "hard": {
+        "n": 91,
+        "exact": 90,
+        "rate": 0.989,
+        "ci": [
+          0.9404,
+          0.9981
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1477.95,
+        "visible_out": 81184,
+        "thinking": 30332,
+        "cost_usd": 1.4023
+      }
+    },
+    "claude-sonnet-4-6|llm_cot": {
+      "all": {
+        "n": 264,
+        "exact": 206,
+        "rate": 0.7803,
+        "ci": [
+          0.7265,
+          0.826
+        ],
+        "catastrophic": 25,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 7657.88,
+        "visible_out": 346885,
+        "thinking": 0,
+        "cost_usd": 3.0513
+      },
+      "easy": {
+        "n": 85,
+        "exact": 65,
+        "rate": 0.7647,
+        "ci": [
+          0.6643,
+          0.8422
+        ],
+        "catastrophic": 10,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 16236.38,
+        "visible_out": 86108,
+        "thinking": 0,
+        "cost_usd": 0.7876
+      },
+      "medium": {
+        "n": 88,
+        "exact": 65,
+        "rate": 0.7386,
+        "ci": [
+          0.6382,
+          0.8191
+        ],
+        "catastrophic": 9,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3837.29,
+        "visible_out": 126265,
+        "thinking": 0,
+        "cost_usd": 1.0973
+      },
+      "hard": {
+        "n": 91,
+        "exact": 76,
+        "rate": 0.8352,
+        "ci": [
+          0.7457,
+          0.8975
+        ],
+        "catastrophic": 6,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3339.63,
+        "visible_out": 134512,
+        "thinking": 0,
+        "cost_usd": 1.1665
+      }
+    },
+    "claude-sonnet-4-6|llm_direct": {
+      "all": {
+        "n": 264,
+        "exact": 216,
+        "rate": 0.8182,
+        "ci": [
+          0.7672,
+          0.86
+        ],
+        "catastrophic": 22,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5001.14,
+        "visible_out": 140876,
+        "thinking": 0,
+        "cost_usd": 1.5015
+      },
+      "easy": {
+        "n": 85,
+        "exact": 73,
+        "rate": 0.8588,
+        "ci": [
+          0.7693,
+          0.9174
+        ],
+        "catastrophic": 7,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5701.69,
+        "visible_out": 36622,
+        "thinking": 0,
+        "cost_usd": 0.4149
+      },
+      "medium": {
+        "n": 88,
+        "exact": 64,
+        "rate": 0.7273,
+        "ci": [
+          0.6262,
+          0.8093
+        ],
+        "catastrophic": 9,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5770.17,
+        "visible_out": 50408,
+        "thinking": 0,
+        "cost_usd": 0.5268
+      },
+      "hard": {
+        "n": 91,
+        "exact": 79,
+        "rate": 0.8681,
+        "ci": [
+          0.7835,
+          0.9229
+        ],
+        "catastrophic": 6,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3603.1,
+        "visible_out": 53846,
+        "thinking": 0,
+        "cost_usd": 0.5598
+      }
+    },
+    "claude-sonnet-4-6|llm_structured": {
+      "all": {
+        "n": 264,
+        "exact": 229,
+        "rate": 0.8674,
+        "ci": [
+          0.8212,
+          0.9031
+        ],
+        "catastrophic": 13,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 8279.89,
+        "visible_out": 211441,
+        "thinking": 0,
+        "cost_usd": 2.0743
+      },
+      "easy": {
+        "n": 85,
+        "exact": 70,
+        "rate": 0.8235,
+        "ci": [
+          0.729,
+          0.89
+        ],
+        "catastrophic": 8,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 22317.79,
+        "visible_out": 60307,
+        "thinking": 0,
+        "cost_usd": 0.6066
+      },
+      "medium": {
+        "n": 88,
+        "exact": 77,
+        "rate": 0.875,
+        "ci": [
+          0.7899,
+          0.9287
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 302.34,
+        "visible_out": 72697,
+        "thinking": 0,
+        "cost_usd": 0.7085
+      },
+      "hard": {
+        "n": 91,
+        "exact": 82,
+        "rate": 0.9011,
+        "ci": [
+          0.8226,
+          0.9471
+        ],
+        "catastrophic": 4,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2882.12,
+        "visible_out": 78437,
+        "thinking": 0,
+        "cost_usd": 0.7593
+      }
+    },
+    "claude-sonnet-4-6|pal": {
+      "all": {
+        "n": 264,
+        "exact": 202,
+        "rate": 0.7652,
+        "ci": [
+          0.7104,
+          0.8123
+        ],
+        "catastrophic": 40,
+        "unparsed": 23,
+        "errors_api": 0,
+        "mae_rupees": 5750.23,
+        "visible_out": 348670,
+        "thinking": 0,
+        "cost_usd": 3.0695
+      },
+      "easy": {
+        "n": 85,
+        "exact": 70,
+        "rate": 0.8235,
+        "ci": [
+          0.729,
+          0.89
+        ],
+        "catastrophic": 12,
+        "unparsed": 5,
+        "errors_api": 0,
+        "mae_rupees": 8143.19,
+        "visible_out": 102193,
+        "thinking": 0,
+        "cost_usd": 0.9097
+      },
+      "medium": {
+        "n": 88,
+        "exact": 65,
+        "rate": 0.7386,
+        "ci": [
+          0.6382,
+          0.8191
+        ],
+        "catastrophic": 10,
+        "unparsed": 6,
+        "errors_api": 0,
+        "mae_rupees": 5122.1,
+        "visible_out": 116836,
+        "thinking": 0,
+        "cost_usd": 1.0282
+      },
+      "hard": {
+        "n": 91,
+        "exact": 67,
+        "rate": 0.7363,
+        "ci": [
+          0.6375,
+          0.8159
+        ],
+        "catastrophic": 18,
+        "unparsed": 12,
+        "errors_api": 0,
+        "mae_rupees": 3978.97,
+        "visible_out": 129641,
+        "thinking": 0,
+        "cost_usd": 1.1316
+      }
+    },
+    "claude-sonnet-5-5|llm_cot": {
+      "all": {
+        "n": 264,
+        "exact": 258,
+        "rate": 0.9773,
+        "ci": [
+          0.9513,
+          0.9895
+        ],
+        "catastrophic": 4,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1102.31,
+        "visible_out": 203697,
+        "thinking": 193713,
+        "cost_usd": 2.3928
+      },
+      "easy": {
+        "n": 85,
+        "exact": 83,
+        "rate": 0.9765,
+        "ci": [
+          0.9182,
+          0.9935
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1451.36,
+        "visible_out": 61682,
+        "thinking": 52574,
+        "cost_usd": 0.6991
+      },
+      "medium": {
+        "n": 88,
+        "exact": 86,
+        "rate": 0.9773,
+        "ci": [
+          0.9209,
+          0.9937
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 376.6,
+        "visible_out": 70510,
+        "thinking": 69183,
+        "cost_usd": 0.834
+      },
+      "hard": {
+        "n": 91,
+        "exact": 89,
+        "rate": 0.978,
+        "ci": [
+          0.9234,
+          0.994
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1478.05,
+        "visible_out": 71505,
+        "thinking": 71956,
+        "cost_usd": 0.8597
+      }
+    },
+    "claude-sonnet-5-5|llm_direct": {
+      "all": {
+        "n": 264,
+        "exact": 258,
+        "rate": 0.9773,
+        "ci": [
+          0.9513,
+          0.9895
+        ],
+        "catastrophic": 4,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 983.28,
+        "visible_out": 1171,
+        "thinking": 147338,
+        "cost_usd": 1.1441
+      },
+      "easy": {
+        "n": 85,
+        "exact": 83,
+        "rate": 0.9765,
+        "ci": [
+          0.9182,
+          0.9935
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 978.06,
+        "visible_out": 393,
+        "thinking": 37782,
+        "cost_usd": 0.3173
+      },
+      "medium": {
+        "n": 88,
+        "exact": 85,
+        "rate": 0.9659,
+        "ci": [
+          0.9045,
+          0.9883
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 476.8,
+        "visible_out": 395,
+        "thinking": 54012,
+        "cost_usd": 0.4062
+      },
+      "hard": {
+        "n": 91,
+        "exact": 90,
+        "rate": 0.989,
+        "ci": [
+          0.9404,
+          0.9981
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1477.95,
+        "visible_out": 383,
+        "thinking": 55544,
+        "cost_usd": 0.4206
+      }
+    },
+    "claude-sonnet-5-5|llm_structured": {
+      "all": {
+        "n": 264,
+        "exact": 259,
+        "rate": 0.9811,
+        "ci": [
+          0.9564,
+          0.9919
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2413.64,
+        "visible_out": 161893,
+        "thinking": 177252,
+        "cost_usd": 2.1319
+      },
+      "easy": {
+        "n": 85,
+        "exact": 82,
+        "rate": 0.9647,
+        "ci": [
+          0.9013,
+          0.9879
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5832.84,
+        "visible_out": 44992,
+        "thinking": 49961,
+        "cost_usd": 0.6124
+      },
+      "medium": {
+        "n": 88,
+        "exact": 87,
+        "rate": 0.9886,
+        "ci": [
+          0.9384,
+          0.998
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 78.59,
+        "visible_out": 57375,
+        "thinking": 60966,
+        "cost_usd": 0.7374
+      },
+      "hard": {
+        "n": 91,
+        "exact": 90,
+        "rate": 0.989,
+        "ci": [
+          0.9404,
+          0.9981
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1477.95,
+        "visible_out": 59526,
+        "thinking": 66325,
+        "cost_usd": 0.7821
+      }
+    },
+    "claude-sonnet-5-5|pal": {
+      "all": {
+        "n": 264,
+        "exact": 245,
+        "rate": 0.928,
+        "ci": [
+          0.8903,
+          0.9534
+        ],
+        "catastrophic": 10,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1733.57,
+        "visible_out": 110577,
+        "thinking": 156638,
+        "cost_usd": 1.7453
+      },
+      "easy": {
+        "n": 85,
+        "exact": 78,
+        "rate": 0.9176,
+        "ci": [
+          0.8396,
+          0.9595
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2643.73,
+        "visible_out": 32954,
+        "thinking": 42274,
+        "cost_usd": 0.5051
+      },
+      "medium": {
+        "n": 88,
+        "exact": 81,
+        "rate": 0.9205,
+        "ci": [
+          0.8448,
+          0.9609
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 881.03,
+        "visible_out": 38260,
+        "thinking": 55762,
+        "cost_usd": 0.6068
+      },
+      "hard": {
+        "n": 91,
+        "exact": 86,
+        "rate": 0.9451,
+        "ci": [
+          0.8778,
+          0.9763
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1707.86,
+        "visible_out": 39363,
+        "thinking": 58602,
+        "cost_usd": 0.6334
+      }
+    }
+  },
+  "test_excl_both": {
+    "claude-fable-5-2|llm_direct": {
+      "all": {
+        "n": 259,
+        "exact": 259,
+        "rate": 1.0,
+        "ci": [
+          0.9854,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 1087,
+        "thinking": 91318,
+        "cost_usd": 3.4225
+      },
+      "easy": {
+        "n": 83,
+        "exact": 83,
+        "rate": 1.0,
+        "ci": [
+          0.9558,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 322,
+        "thinking": 26058,
+        "cost_usd": 1.0214
+      },
+      "medium": {
+        "n": 86,
+        "exact": 86,
+        "rate": 1.0,
+        "ci": [
+          0.9572,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 385,
+        "thinking": 32035,
+        "cost_usd": 1.1719
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 380,
+        "thinking": 33225,
+        "cost_usd": 1.2292
+      }
+    },
+    "claude-fable-5-2|pal": {
+      "all": {
+        "n": 259,
+        "exact": 259,
+        "rate": 1.0,
+        "ci": [
+          0.9854,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 333726,
+        "thinking": 91044,
+        "cost_usd": 10.0998
+      },
+      "easy": {
+        "n": 83,
+        "exact": 83,
+        "rate": 1.0,
+        "ci": [
+          0.9558,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 111404,
+        "thinking": 27460,
+        "cost_usd": 3.2807
+      },
+      "medium": {
+        "n": 86,
+        "exact": 86,
+        "rate": 1.0,
+        "ci": [
+          0.9572,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 110347,
+        "thinking": 31973,
+        "cost_usd": 3.3799
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 111975,
+        "thinking": 31611,
+        "cost_usd": 3.4392
+      }
+    },
+    "claude-haiku-4-5|llm_cot": {
+      "all": {
+        "n": 259,
+        "exact": 184,
+        "rate": 0.7104,
+        "ci": [
+          0.6524,
+          0.7623
+        ],
+        "catastrophic": 40,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 10392.38,
+        "visible_out": 201737,
+        "thinking": 0,
+        "cost_usd": 0.6512
+      },
+      "easy": {
+        "n": 83,
+        "exact": 61,
+        "rate": 0.7349,
+        "ci": [
+          0.6311,
+          0.818
+        ],
+        "catastrophic": 17,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 21823.69,
+        "visible_out": 59321,
+        "thinking": 0,
+        "cost_usd": 0.1944
+      },
+      "medium": {
+        "n": 86,
+        "exact": 58,
+        "rate": 0.6744,
+        "ci": [
+          0.5698,
+          0.7641
+        ],
+        "catastrophic": 9,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 4279.0,
+        "visible_out": 67481,
+        "thinking": 0,
+        "cost_usd": 0.2176
+      },
+      "hard": {
+        "n": 90,
+        "exact": 65,
+        "rate": 0.7222,
+        "ci": [
+          0.622,
+          0.8042
+        ],
+        "catastrophic": 14,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5691.84,
+        "visible_out": 74935,
+        "thinking": 0,
+        "cost_usd": 0.2392
+      }
+    },
+    "claude-haiku-4-5|llm_direct": {
+      "all": {
+        "n": 259,
+        "exact": 24,
+        "rate": 0.0927,
+        "ci": [
+          0.0631,
+          0.1342
+        ],
+        "catastrophic": 178,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 63425.53,
+        "visible_out": 1980,
+        "thinking": 0,
+        "cost_usd": 0.1502
+      },
+      "easy": {
+        "n": 83,
+        "exact": 13,
+        "rate": 0.1566,
+        "ci": [
+          0.0939,
+          0.2498
+        ],
+        "catastrophic": 42,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 49239.51,
+        "visible_out": 882,
+        "thinking": 0,
+        "cost_usd": 0.0478
+      },
+      "medium": {
+        "n": 86,
+        "exact": 6,
+        "rate": 0.0698,
+        "ci": [
+          0.0324,
+          0.144
+        ],
+        "catastrophic": 63,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 62305.43,
+        "visible_out": 540,
+        "thinking": 0,
+        "cost_usd": 0.0497
+      },
+      "hard": {
+        "n": 90,
+        "exact": 5,
+        "rate": 0.0556,
+        "ci": [
+          0.024,
+          0.1235
+        ],
+        "catastrophic": 73,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 77578.51,
+        "visible_out": 558,
+        "thinking": 0,
+        "cost_usd": 0.0527
+      }
+    },
+    "claude-haiku-4-5|llm_structured": {
+      "all": {
+        "n": 259,
+        "exact": 37,
+        "rate": 0.1429,
+        "ci": [
+          0.1055,
+          0.1907
+        ],
+        "catastrophic": 165,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 46863.86,
+        "visible_out": 222371,
+        "thinking": 0,
+        "cost_usd": 0.7154
+      },
+      "easy": {
+        "n": 83,
+        "exact": 23,
+        "rate": 0.2771,
+        "ci": [
+          0.1923,
+          0.3816
+        ],
+        "catastrophic": 45,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 48763.63,
+        "visible_out": 60266,
+        "thinking": 0,
+        "cost_usd": 0.2008
+      },
+      "medium": {
+        "n": 86,
+        "exact": 6,
+        "rate": 0.0698,
+        "ci": [
+          0.0324,
+          0.144
+        ],
+        "catastrophic": 62,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 45470.29,
+        "visible_out": 77320,
+        "thinking": 0,
+        "cost_usd": 0.2464
+      },
+      "hard": {
+        "n": 90,
+        "exact": 8,
+        "rate": 0.0889,
+        "ci": [
+          0.0457,
+          0.1657
+        ],
+        "catastrophic": 58,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 46443.47,
+        "visible_out": 84785,
+        "thinking": 0,
+        "cost_usd": 0.2683
+      }
+    },
+    "claude-haiku-4-5|pal": {
+      "all": {
+        "n": 259,
+        "exact": 191,
+        "rate": 0.7375,
+        "ci": [
+          0.6807,
+          0.7873
+        ],
+        "catastrophic": 36,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 13081.49,
+        "visible_out": 309231,
+        "thinking": 0,
+        "cost_usd": 0.9214
+      },
+      "easy": {
+        "n": 83,
+        "exact": 52,
+        "rate": 0.6265,
+        "ci": [
+          0.519,
+          0.7228
+        ],
+        "catastrophic": 21,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 32561.54,
+        "visible_out": 99656,
+        "thinking": 0,
+        "cost_usd": 0.2957
+      },
+      "medium": {
+        "n": 86,
+        "exact": 63,
+        "rate": 0.7326,
+        "ci": [
+          0.6305,
+          0.8147
+        ],
+        "catastrophic": 10,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6255.84,
+        "visible_out": 108114,
+        "thinking": 0,
+        "cost_usd": 0.3196
+      },
+      "hard": {
+        "n": 90,
+        "exact": 76,
+        "rate": 0.8444,
+        "ci": [
+          0.7557,
+          0.905
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1855.3,
+        "visible_out": 101461,
+        "thinking": 0,
+        "cost_usd": 0.3061
+      }
+    },
+    "claude-haiku-5-5|llm_cot": {
+      "all": {
+        "n": 259,
+        "exact": 159,
+        "rate": 0.6139,
+        "ci": [
+          0.5534,
+          0.6711
+        ],
+        "catastrophic": 38,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 7342.25,
+        "visible_out": 254263,
+        "thinking": 397519,
+        "cost_usd": 0.1828
+      },
+      "easy": {
+        "n": 83,
+        "exact": 46,
+        "rate": 0.5542,
+        "ci": [
+          0.4473,
+          0.6564
+        ],
+        "catastrophic": 15,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 17077.59,
+        "visible_out": 77530,
+        "thinking": 121290,
+        "cost_usd": 0.0559
+      },
+      "medium": {
+        "n": 86,
+        "exact": 50,
+        "rate": 0.5814,
+        "ci": [
+          0.4758,
+          0.68
+        ],
+        "catastrophic": 13,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3016.84,
+        "visible_out": 86379,
+        "thinking": 132715,
+        "cost_usd": 0.0614
+      },
+      "hard": {
+        "n": 90,
+        "exact": 63,
+        "rate": 0.7,
+        "ci": [
+          0.5987,
+          0.7849
+        ],
+        "catastrophic": 10,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2497.28,
+        "visible_out": 90354,
+        "thinking": 143514,
+        "cost_usd": 0.0655
+      }
+    },
+    "claude-haiku-5-5|llm_direct": {
+      "all": {
+        "n": 259,
+        "exact": 174,
+        "rate": 0.6718,
+        "ci": [
+          0.6125,
+          0.7261
+        ],
+        "catastrophic": 31,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 4434.17,
+        "visible_out": 1076,
+        "thinking": 291771,
+        "cost_usd": 0.0929
+      },
+      "easy": {
+        "n": 83,
+        "exact": 55,
+        "rate": 0.6627,
+        "ci": [
+          0.5558,
+          0.7552
+        ],
+        "catastrophic": 9,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 7848.0,
+        "visible_out": 324,
+        "thinking": 84064,
+        "cost_usd": 0.0273
+      },
+      "medium": {
+        "n": 86,
+        "exact": 55,
+        "rate": 0.6395,
+        "ci": [
+          0.5341,
+          0.733
+        ],
+        "catastrophic": 11,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2576.35,
+        "visible_out": 375,
+        "thinking": 101476,
+        "cost_usd": 0.032
+      },
+      "hard": {
+        "n": 90,
+        "exact": 64,
+        "rate": 0.7111,
+        "ci": [
+          0.6104,
+          0.7946
+        ],
+        "catastrophic": 11,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3061.11,
+        "visible_out": 377,
+        "thinking": 106231,
+        "cost_usd": 0.0336
+      }
+    },
+    "claude-haiku-5-5|llm_structured": {
+      "all": {
+        "n": 259,
+        "exact": 200,
+        "rate": 0.7722,
+        "ci": [
+          0.7174,
+          0.8191
+        ],
+        "catastrophic": 32,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 9801.74,
+        "visible_out": 171449,
+        "thinking": 392809,
+        "cost_usd": 0.1624
+      },
+      "easy": {
+        "n": 83,
+        "exact": 55,
+        "rate": 0.6627,
+        "ci": [
+          0.5558,
+          0.7552
+        ],
+        "catastrophic": 19,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 26925.68,
+        "visible_out": 52159,
+        "thinking": 116705,
+        "cost_usd": 0.0489
+      },
+      "medium": {
+        "n": 86,
+        "exact": 65,
+        "rate": 0.7558,
+        "ci": [
+          0.6554,
+          0.8344
+        ],
+        "catastrophic": 8,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1633.26,
+        "visible_out": 58544,
+        "thinking": 134356,
+        "cost_usd": 0.0553
+      },
+      "hard": {
+        "n": 90,
+        "exact": 80,
+        "rate": 0.8889,
+        "ci": [
+          0.8074,
+          0.9385
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1815.11,
+        "visible_out": 60746,
+        "thinking": 141748,
+        "cost_usd": 0.0582
+      }
+    },
+    "claude-haiku-5-5|pal": {
+      "all": {
+        "n": 259,
+        "exact": 165,
+        "rate": 0.6371,
+        "ci": [
+          0.5769,
+          0.6932
+        ],
+        "catastrophic": 41,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 7609.45,
+        "visible_out": 340289,
+        "thinking": 372182,
+        "cost_usd": 0.1982
+      },
+      "easy": {
+        "n": 83,
+        "exact": 55,
+        "rate": 0.6627,
+        "ci": [
+          0.5558,
+          0.7552
+        ],
+        "catastrophic": 13,
+        "unparsed": 1,
+        "errors_api": 0,
+        "mae_rupees": 10890.02,
+        "visible_out": 105858,
+        "thinking": 107693,
+        "cost_usd": 0.0597
+      },
+      "medium": {
+        "n": 86,
+        "exact": 48,
+        "rate": 0.5581,
+        "ci": [
+          0.4529,
+          0.6584
+        ],
+        "catastrophic": 14,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3844.35,
+        "visible_out": 115419,
+        "thinking": 126294,
+        "cost_usd": 0.0671
+      },
+      "hard": {
+        "n": 90,
+        "exact": 62,
+        "rate": 0.6889,
+        "ci": [
+          0.5872,
+          0.7751
+        ],
+        "catastrophic": 14,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 8218.25,
+        "visible_out": 119012,
+        "thinking": 138195,
+        "cost_usd": 0.0714
+      }
+    },
+    "claude-opus-5-5|llm_cot": {
+      "all": {
+        "n": 259,
+        "exact": 259,
+        "rate": 1.0,
+        "ci": [
+          0.9854,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 263098,
+        "thinking": 103054,
+        "cost_usd": 4.457
+      },
+      "easy": {
+        "n": 83,
+        "exact": 83,
+        "rate": 1.0,
+        "ci": [
+          0.9558,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 78189,
+        "thinking": 28288,
+        "cost_usd": 1.3143
+      },
+      "medium": {
+        "n": 86,
+        "exact": 86,
+        "rate": 1.0,
+        "ci": [
+          0.9572,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 89981,
+        "thinking": 35352,
+        "cost_usd": 1.5178
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 94928,
+        "thinking": 39414,
+        "cost_usd": 1.6248
+      }
+    },
+    "claude-opus-5-5|llm_direct": {
+      "all": {
+        "n": 259,
+        "exact": 254,
+        "rate": 0.9807,
+        "ci": [
+          0.9556,
+          0.9917
+        ],
+        "catastrophic": 4,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2440.58,
+        "visible_out": 5089,
+        "thinking": 73966,
+        "cost_usd": 1.5777
+      },
+      "easy": {
+        "n": 83,
+        "exact": 83,
+        "rate": 1.0,
+        "ci": [
+          0.9558,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 538,
+        "thinking": 20036,
+        "cost_usd": 0.4526
+      },
+      "medium": {
+        "n": 86,
+        "exact": 82,
+        "rate": 0.9535,
+        "ci": [
+          0.8864,
+          0.9818
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6309.48,
+        "visible_out": 1499,
+        "thinking": 25655,
+        "cost_usd": 0.5333
+      },
+      "hard": {
+        "n": 90,
+        "exact": 89,
+        "rate": 0.9889,
+        "ci": [
+          0.9397,
+          0.998
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 994.39,
+        "visible_out": 3052,
+        "thinking": 28275,
+        "cost_usd": 0.5918
+      }
+    },
+    "claude-opus-5-5|llm_structured": {
+      "all": {
+        "n": 259,
+        "exact": 258,
+        "rate": 0.9961,
+        "ci": [
+          0.9785,
+          0.9993
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 267.81,
+        "visible_out": 196260,
+        "thinking": 99634,
+        "cost_usd": 3.814
+      },
+      "easy": {
+        "n": 83,
+        "exact": 82,
+        "rate": 0.988,
+        "ci": [
+          0.9349,
+          0.9979
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 835.66,
+        "visible_out": 59398,
+        "thinking": 29905,
+        "cost_usd": 1.1617
+      },
+      "medium": {
+        "n": 86,
+        "exact": 86,
+        "rate": 1.0,
+        "ci": [
+          0.9572,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 66499,
+        "thinking": 32894,
+        "cost_usd": 1.2782
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 70363,
+        "thinking": 36835,
+        "cost_usd": 1.3741
+      }
+    },
+    "claude-opus-5-5|pal": {
+      "all": {
+        "n": 259,
+        "exact": 259,
+        "rate": 1.0,
+        "ci": [
+          0.9854,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 231787,
+        "thinking": 77816,
+        "cost_usd": 3.8982
+      },
+      "easy": {
+        "n": 83,
+        "exact": 83,
+        "rate": 1.0,
+        "ci": [
+          0.9558,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.0,
+        "visible_out": 73994,
+        "thinking": 21036,
+        "cost_usd": 1.202
+      },
+      "medium": {
+        "n": 86,
+        "exact": 86,
+        "rate": 1.0,
+        "ci": [
+          0.9572,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 77451,
+        "thinking": 27051,
+        "cost_usd": 1.3118
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 80342,
+        "thinking": 29729,
+        "cost_usd": 1.3845
+      }
+    },
+    "claude-sonnet-4-6|llm_cot": {
+      "all": {
+        "n": 259,
+        "exact": 204,
+        "rate": 0.7876,
+        "ci": [
+          0.7338,
+          0.8331
+        ],
+        "catastrophic": 22,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 6811.61,
+        "visible_out": 341907,
+        "thinking": 0,
+        "cost_usd": 3.0051
+      },
+      "easy": {
+        "n": 83,
+        "exact": 64,
+        "rate": 0.7711,
+        "ci": [
+          0.6699,
+          0.8483
+        ],
+        "catastrophic": 9,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 15657.8,
+        "visible_out": 84780,
+        "thinking": 0,
+        "cost_usd": 0.7742
+      },
+      "medium": {
+        "n": 86,
+        "exact": 64,
+        "rate": 0.7442,
+        "ci": [
+          0.6429,
+          0.8246
+        ],
+        "catastrophic": 8,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 3432.52,
+        "visible_out": 122921,
+        "thinking": 0,
+        "cost_usd": 1.0686
+      },
+      "hard": {
+        "n": 90,
+        "exact": 76,
+        "rate": 0.8444,
+        "ci": [
+          0.7557,
+          0.905
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1882.37,
+        "visible_out": 134206,
+        "thinking": 0,
+        "cost_usd": 1.1623
+      }
+    },
+    "claude-sonnet-4-6|llm_direct": {
+      "all": {
+        "n": 259,
+        "exact": 215,
+        "rate": 0.8301,
+        "ci": [
+          0.7796,
+          0.8709
+        ],
+        "catastrophic": 18,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2869.39,
+        "visible_out": 138523,
+        "thinking": 0,
+        "cost_usd": 1.4751
+      },
+      "easy": {
+        "n": 83,
+        "exact": 72,
+        "rate": 0.8675,
+        "ci": [
+          0.7781,
+          0.9244
+        ],
+        "catastrophic": 6,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 4869.26,
+        "visible_out": 36079,
+        "thinking": 0,
+        "cost_usd": 0.4075
+      },
+      "medium": {
+        "n": 86,
+        "exact": 64,
+        "rate": 0.7442,
+        "ci": [
+          0.6429,
+          0.8246
+        ],
+        "catastrophic": 7,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1693.42,
+        "visible_out": 49319,
+        "thinking": 0,
+        "cost_usd": 0.515
+      },
+      "hard": {
+        "n": 90,
+        "exact": 79,
+        "rate": 0.8778,
+        "ci": [
+          0.7943,
+          0.9304
+        ],
+        "catastrophic": 5,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 2148.77,
+        "visible_out": 53125,
+        "thinking": 0,
+        "cost_usd": 0.5526
+      }
+    },
+    "claude-sonnet-4-6|llm_structured": {
+      "all": {
+        "n": 259,
+        "exact": 226,
+        "rate": 0.8726,
+        "ci": [
+          0.8265,
+          0.9078
+        ],
+        "catastrophic": 12,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 7905.01,
+        "visible_out": 206996,
+        "thinking": 0,
+        "cost_usd": 2.0314
+      },
+      "easy": {
+        "n": 83,
+        "exact": 68,
+        "rate": 0.8193,
+        "ci": [
+          0.723,
+          0.8873
+        ],
+        "catastrophic": 8,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 22855.57,
+        "visible_out": 58968,
+        "thinking": 0,
+        "cost_usd": 0.5928
+      },
+      "medium": {
+        "n": 86,
+        "exact": 76,
+        "rate": 0.8837,
+        "ci": [
+          0.799,
+          0.9356
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 262.86,
+        "visible_out": 70706,
+        "thinking": 0,
+        "cost_usd": 0.6896
+      },
+      "hard": {
+        "n": 90,
+        "exact": 82,
+        "rate": 0.9111,
+        "ci": [
+          0.8343,
+          0.9543
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1419.78,
+        "visible_out": 77322,
+        "thinking": 0,
+        "cost_usd": 0.7489
+      }
+    },
+    "claude-sonnet-4-6|pal": {
+      "all": {
+        "n": 259,
+        "exact": 201,
+        "rate": 0.7761,
+        "ci": [
+          0.7215,
+          0.8226
+        ],
+        "catastrophic": 36,
+        "unparsed": 22,
+        "errors_api": 0,
+        "mae_rupees": 3591.4,
+        "visible_out": 343055,
+        "thinking": 0,
+        "cost_usd": 3.0184
+      },
+      "easy": {
+        "n": 83,
+        "exact": 69,
+        "rate": 0.8313,
+        "ci": [
+          0.7366,
+          0.8968
+        ],
+        "catastrophic": 11,
+        "unparsed": 5,
+        "errors_api": 0,
+        "mae_rupees": 7320.0,
+        "visible_out": 100276,
+        "thinking": 0,
+        "cost_usd": 0.8919
+      },
+      "medium": {
+        "n": 86,
+        "exact": 65,
+        "rate": 0.7558,
+        "ci": [
+          0.6554,
+          0.8344
+        ],
+        "catastrophic": 8,
+        "unparsed": 5,
+        "errors_api": 0,
+        "mae_rupees": 1238.96,
+        "visible_out": 113843,
+        "thinking": 0,
+        "cost_usd": 1.002
+      },
+      "hard": {
+        "n": 90,
+        "exact": 67,
+        "rate": 0.7444,
+        "ci": [
+          0.6456,
+          0.8233
+        ],
+        "catastrophic": 17,
+        "unparsed": 12,
+        "errors_api": 0,
+        "mae_rupees": 2305.71,
+        "visible_out": 128936,
+        "thinking": 0,
+        "cost_usd": 1.1244
+      }
+    },
+    "claude-sonnet-5-5|llm_cot": {
+      "all": {
+        "n": 259,
+        "exact": 255,
+        "rate": 0.9846,
+        "ci": [
+          0.961,
+          0.994
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 293.52,
+        "visible_out": 200016,
+        "thinking": 189804,
+        "cost_usd": 2.3468
+      },
+      "easy": {
+        "n": 83,
+        "exact": 82,
+        "rate": 0.988,
+        "ci": [
+          0.9349,
+          0.9979
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 516.51,
+        "visible_out": 60297,
+        "thinking": 51419,
+        "cost_usd": 0.6834
+      },
+      "medium": {
+        "n": 86,
+        "exact": 84,
+        "rate": 0.9767,
+        "ci": [
+          0.9191,
+          0.9936
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 385.36,
+        "visible_out": 68778,
+        "thinking": 66880,
+        "cost_usd": 0.8105
+      },
+      "hard": {
+        "n": 90,
+        "exact": 89,
+        "rate": 0.9889,
+        "ci": [
+          0.9397,
+          0.998
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.11,
+        "visible_out": 70941,
+        "thinking": 71505,
+        "cost_usd": 0.8529
+      }
+    },
+    "claude-sonnet-5-5|llm_direct": {
+      "all": {
+        "n": 259,
+        "exact": 255,
+        "rate": 0.9846,
+        "ci": [
+          0.961,
+          0.994
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 172.2,
+        "visible_out": 1151,
+        "thinking": 144571,
+        "cost_usd": 1.1222
+      },
+      "easy": {
+        "n": 83,
+        "exact": 82,
+        "rate": 0.988,
+        "ci": [
+          0.9349,
+          0.9979
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 31.81,
+        "visible_out": 386,
+        "thinking": 36668,
+        "cost_usd": 0.3087
+      },
+      "medium": {
+        "n": 86,
+        "exact": 83,
+        "rate": 0.9651,
+        "ci": [
+          0.9024,
+          0.9881
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 487.88,
+        "visible_out": 385,
+        "thinking": 52801,
+        "cost_usd": 0.3968
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 380,
+        "thinking": 55102,
+        "cost_usd": 0.4167
+      }
+    },
+    "claude-sonnet-5-5|llm_structured": {
+      "all": {
+        "n": 259,
+        "exact": 256,
+        "rate": 0.9884,
+        "ci": [
+          0.9665,
+          0.9961
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1630.16,
+        "visible_out": 159239,
+        "thinking": 173646,
+        "cost_usd": 2.0919
+      },
+      "easy": {
+        "n": 83,
+        "exact": 81,
+        "rate": 0.9759,
+        "ci": [
+          0.9163,
+          0.9934
+        ],
+        "catastrophic": 2,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 5003.57,
+        "visible_out": 44016,
+        "thinking": 48950,
+        "cost_usd": 0.5992
+      },
+      "medium": {
+        "n": 86,
+        "exact": 85,
+        "rate": 0.9884,
+        "ci": [
+          0.937,
+          0.9979
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 80.42,
+        "visible_out": 56072,
+        "thinking": 59418,
+        "cost_usd": 0.7196
+      },
+      "hard": {
+        "n": 90,
+        "exact": 90,
+        "rate": 1.0,
+        "ci": [
+          0.9591,
+          1.0
+        ],
+        "catastrophic": 0,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 0.01,
+        "visible_out": 59151,
+        "thinking": 65278,
+        "cost_usd": 0.7732
+      }
+    },
+    "claude-sonnet-5-5|pal": {
+      "all": {
+        "n": 259,
+        "exact": 243,
+        "rate": 0.9382,
+        "ci": [
+          0.902,
+          0.9616
+        ],
+        "catastrophic": 8,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 922.02,
+        "visible_out": 108871,
+        "thinking": 153722,
+        "cost_usd": 1.7141
+      },
+      "easy": {
+        "n": 83,
+        "exact": 77,
+        "rate": 0.9277,
+        "ci": [
+          0.8511,
+          0.9664
+        ],
+        "catastrophic": 4,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 1737.62,
+        "visible_out": 32486,
+        "thinking": 41260,
+        "cost_usd": 0.4946
+      },
+      "medium": {
+        "n": 86,
+        "exact": 80,
+        "rate": 0.9302,
+        "ci": [
+          0.856,
+          0.9676
+        ],
+        "catastrophic": 3,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 856.5,
+        "visible_out": 37208,
+        "thinking": 54249,
+        "cost_usd": 0.5907
+      },
+      "hard": {
+        "n": 90,
+        "exact": 86,
+        "rate": 0.9556,
+        "ci": [
+          0.8912,
+          0.9826
+        ],
+        "catastrophic": 1,
+        "unparsed": 0,
+        "errors_api": 0,
+        "mae_rupees": 232.47,
+        "visible_out": 39177,
+        "thinking": 58213,
+        "cost_usd": 0.6288
+      }
+    }
+  },
+  "stress_excl_ambulance": {
+    "claude-haiku-4-5|llm_cot": {
+      "n": 88,
+      "exact": 65,
+      "rate": 0.7386,
+      "ci": [
+        0.6382,
+        0.8191
+      ],
+      "catastrophic": 13,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 3814.59,
+      "visible_out": 80523,
+      "thinking": 0,
+      "cost_usd": 0.2537
+    },
+    "claude-haiku-4-5|llm_direct": {
+      "n": 88,
+      "exact": 3,
+      "rate": 0.0341,
+      "ci": [
+        0.0117,
+        0.0955
+      ],
+      "catastrophic": 79,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 125293.25,
+      "visible_out": 553,
+      "thinking": 0,
+      "cost_usd": 0.0532
+    },
+    "claude-haiku-4-5|llm_structured": {
+      "n": 88,
+      "exact": 5,
+      "rate": 0.0568,
+      "ci": [
+        0.0245,
+        0.1262
+      ],
+      "catastrophic": 70,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 81236.68,
+      "visible_out": 86106,
+      "thinking": 0,
+      "cost_usd": 0.272
+    },
+    "claude-haiku-4-5|pal": {
+      "n": 88,
+      "exact": 64,
+      "rate": 0.7273,
+      "ci": [
+        0.6262,
+        0.8093
+      ],
+      "catastrophic": 20,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 11331.0,
+      "visible_out": 106957,
+      "thinking": 0,
+      "cost_usd": 0.3203
+    },
+    "claude-opus-5-5|llm_cot": {
+      "n": 88,
+      "exact": 86,
+      "rate": 0.9773,
+      "ci": [
+        0.9209,
+        0.9937
+      ],
+      "catastrophic": 2,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 972.25,
+      "visible_out": 94342,
+      "thinking": 40858,
+      "cost_usd": 1.6363
+    },
+    "claude-opus-5-5|llm_direct": {
+      "n": 88,
+      "exact": 86,
+      "rate": 0.9773,
+      "ci": [
+        0.9209,
+        0.9937
+      ],
+      "catastrophic": 2,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 2193.77,
+      "visible_out": 1824,
+      "thinking": 29673,
+      "cost_usd": 0.5964
+    },
+    "claude-opus-5-5|llm_structured": {
+      "n": 88,
+      "exact": 87,
+      "rate": 0.9886,
+      "ci": [
+        0.9384,
+        0.998
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 369.35,
+      "visible_out": 71253,
+      "thinking": 39088,
+      "cost_usd": 1.4079
+    },
+    "claude-opus-5-5|pal": {
+      "n": 88,
+      "exact": 86,
+      "rate": 0.9773,
+      "ci": [
+        0.9209,
+        0.9937
+      ],
+      "catastrophic": 2,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 972.25,
+      "visible_out": 76490,
+      "thinking": 31595,
+      "cost_usd": 1.3674
+    },
+    "claude-sonnet-5-5|llm_cot": {
+      "n": 88,
+      "exact": 87,
+      "rate": 0.9886,
+      "ci": [
+        0.9384,
+        0.998
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 602.9,
+      "visible_out": 71914,
+      "thinking": 75599,
+      "cost_usd": 0.8797
+    },
+    "claude-sonnet-5-5|llm_direct": {
+      "n": 88,
+      "exact": 84,
+      "rate": 0.9545,
+      "ci": [
+        0.8889,
+        0.9822
+      ],
+      "catastrophic": 3,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 1205.38,
+      "visible_out": 374,
+      "thinking": 56814,
+      "cost_usd": 0.4267
+    },
+    "claude-sonnet-5-5|llm_structured": {
+      "n": 88,
+      "exact": 87,
+      "rate": 0.9886,
+      "ci": [
+        0.9384,
+        0.998
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 81.57,
+      "visible_out": 58689,
+      "thinking": 68759,
+      "cost_usd": 0.7895
+    },
+    "claude-sonnet-5-5|pal": {
+      "n": 88,
+      "exact": 86,
+      "rate": 0.9773,
+      "ci": [
+        0.9209,
+        0.9937
+      ],
+      "catastrophic": 2,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 450.91,
+      "visible_out": 40933,
+      "thinking": 59898,
+      "cost_usd": 0.6474
+    }
+  },
+  "stress_excl_both": {
+    "claude-haiku-4-5|llm_cot": {
+      "n": 84,
+      "exact": 63,
+      "rate": 0.75,
+      "ci": [
+        0.6479,
+        0.8303
+      ],
+      "catastrophic": 12,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 3395.22,
+      "visible_out": 77056,
+      "thinking": 0,
+      "cost_usd": 0.2427
+    },
+    "claude-haiku-4-5|llm_direct": {
+      "n": 84,
+      "exact": 3,
+      "rate": 0.0357,
+      "ci": [
+        0.0122,
+        0.0998
+      ],
+      "catastrophic": 75,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 125926.83,
+      "visible_out": 525,
+      "thinking": 0,
+      "cost_usd": 0.0509
+    },
+    "claude-haiku-4-5|llm_structured": {
+      "n": 84,
+      "exact": 5,
+      "rate": 0.0595,
+      "ci": [
+        0.0257,
+        0.1319
+      ],
+      "catastrophic": 67,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 83088.98,
+      "visible_out": 82711,
+      "thinking": 0,
+      "cost_usd": 0.261
+    },
+    "claude-haiku-4-5|pal": {
+      "n": 84,
+      "exact": 62,
+      "rate": 0.7381,
+      "ci": [
+        0.6352,
+        0.8202
+      ],
+      "catastrophic": 18,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 9632.66,
+      "visible_out": 101716,
+      "thinking": 0,
+      "cost_usd": 0.3049
+    },
+    "claude-opus-5-5|llm_cot": {
+      "n": 84,
+      "exact": 84,
+      "rate": 1.0,
+      "ci": [
+        0.9563,
+        1.0
+      ],
+      "catastrophic": 0,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 0.0,
+      "visible_out": 90330,
+      "thinking": 38387,
+      "cost_usd": 1.5588
+    },
+    "claude-opus-5-5|llm_direct": {
+      "n": 84,
+      "exact": 83,
+      "rate": 0.9881,
+      "ci": [
+        0.9356,
+        0.9979
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 1666.62,
+      "visible_out": 1275,
+      "thinking": 27773,
+      "cost_usd": 0.5594
+    },
+    "claude-opus-5-5|llm_structured": {
+      "n": 84,
+      "exact": 84,
+      "rate": 1.0,
+      "ci": [
+        0.9563,
+        1.0
+      ],
+      "catastrophic": 0,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 0.0,
+      "visible_out": 68410,
+      "thinking": 37056,
+      "cost_usd": 1.3456
+    },
+    "claude-opus-5-5|pal": {
+      "n": 84,
+      "exact": 84,
+      "rate": 1.0,
+      "ci": [
+        0.9563,
+        1.0
+      ],
+      "catastrophic": 0,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 0.0,
+      "visible_out": 73708,
+      "thinking": 30135,
+      "cost_usd": 1.3123
+    },
+    "claude-sonnet-5-5|llm_cot": {
+      "n": 84,
+      "exact": 84,
+      "rate": 1.0,
+      "ci": [
+        0.9563,
+        1.0
+      ],
+      "catastrophic": 0,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 0.0,
+      "visible_out": 68801,
+      "thinking": 70155,
+      "cost_usd": 0.8306
+    },
+    "claude-sonnet-5-5|llm_direct": {
+      "n": 84,
+      "exact": 82,
+      "rate": 0.9762,
+      "ci": [
+        0.9173,
+        0.9934
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 244.23,
+      "visible_out": 360,
+      "thinking": 54166,
+      "cost_usd": 0.4071
+    },
+    "claude-sonnet-5-5|llm_structured": {
+      "n": 84,
+      "exact": 83,
+      "rate": 0.9881,
+      "ci": [
+        0.9356,
+        0.9979
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 85.45,
+      "visible_out": 55964,
+      "thinking": 64914,
+      "cost_usd": 0.7499
+    },
+    "claude-sonnet-5-5|pal": {
+      "n": 84,
+      "exact": 83,
+      "rate": 0.9881,
+      "ci": [
+        0.9356,
+        0.9979
+      ],
+      "catastrophic": 1,
+      "unparsed": 0,
+      "errors_api": 0,
+      "mae_rupees": 85.45,
+      "visible_out": 39116,
+      "thinking": 57237,
+      "cost_usd": 0.6187
     }
   },
   "_provenance": {
     "script": "scripts\\analyse_b3.py",
     "argv": [],
     "git": {
-      "commit": "12cc5fcc2112",
+      "commit": "ca87c2d021d6",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/engine"
     },
     "seed": null,
-    "utc": "2026-11-11T19:40:02+00:00",
+    "utc": "2026-11-27T17:59:53+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -4400,6 +7786,11 @@
         "exists": true,
         "bytes": 4604965,
         "sha256": "9208db34f26c436e"
+      },
+      "results\\engine_rule_impact.json": {
+        "exists": true,
+        "bytes": 32667,
+        "sha256": "a11c2721bbd84017"
       }
     }
   }

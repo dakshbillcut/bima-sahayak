@@ -1,0 +1,2244 @@
+{
+  "synthetic": true,
+  "letters": "v2",
+  "semantics": "frozen keys (ambulance as before L8(b))",
+  "excluded": [
+    "B7-20261120-00006",
+    "B7-20261120-00011",
+    "B7-20261120-00020",
+    "B7-20261120-00023",
+    "B7-20261120-00030",
+    "B7-20261120-00036",
+    "B7-20261120-00049",
+    "B7-20261120-00052",
+    "B7-20261120-00053",
+    "B7-20261120-00059",
+    "B7-20261120-00072",
+    "B7-20261120-00074",
+    "B7-20261120-00111",
+    "B7-20261120-00120",
+    "B7-20261120-00125",
+    "B7-20261120-00130",
+    "B7-20261120-00142",
+    "B7-20261120-00178",
+    "B7-20261120-00184",
+    "B7-20261120-00200",
+    "B7-20261120-00207",
+    "B7-20261120-00212",
+    "B7-20261120-00213",
+    "B7-20261120-00226",
+    "B7-20261120-00228",
+    "B7-20261120-00250",
+    "B7-20261120-00254"
+  ],
+  "n_excluded": 27,
+  "letters_consistent_with_engine": {
+    "all": 200,
+    "excl_ambulance": 173
+  },
+  "all_200": {
+    "truth": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 200,
+          "n": 200,
+          "wilson95": [
+            0.9812,
+            1.0
+          ]
+        },
+        "payable_exact": {
+          "k": 200,
+          "n": 200,
+          "wilson95": [
+            0.9812,
+            1.0
+          ]
+        },
+        "reconciled": {
+          "k": 200,
+          "n": 200,
+          "wilson95": [
+            0.9812,
+            1.0
+          ]
+        },
+        "owed_exact": {
+          "k": 200,
+          "n": 200,
+          "wilson95": [
+            0.9812,
+            1.0
+          ]
+        }
+      },
+      "precision": 1.0,
+      "recall": 0.6522,
+      "line_recall": 1.0,
+      "by_quality": {
+        "text": {
+          "bills_all_lines_found": {
+            "k": 200,
+            "n": 200,
+            "wilson95": [
+              0.9812,
+              1.0
+            ]
+          },
+          "payable_exact": {
+            "k": 200,
+            "n": 200,
+            "wilson95": [
+              0.9812,
+              1.0
+            ]
+          },
+          "reconciled": {
+            "k": 200,
+            "n": 200,
+            "wilson95": [
+              0.9812,
+              1.0
+            ]
+          },
+          "owed_exact": {
+            "k": 200,
+            "n": 200,
+            "wilson95": [
+              0.9812,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "truth_classified": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 200,
+          "n": 200,
+          "wilson95": [
+            0.9812,
+            1.0
+          ]
+        },
+        "payable_exact": {
+          "k": 194,
+          "n": 200,
+          "wilson95": [
+            0.9361,
+            0.9862
+          ]
+        },
+        "reconciled": {
+          "k": 200,
+          "n": 200,
+          "wilson95": [
+            0.9812,
+            1.0
+          ]
+        },
+        "owed_exact": {
+          "k": 196,
+          "n": 200,
+          "wilson95": [
+            0.9497,
+            0.9922
+          ]
+        }
+      },
+      "precision": 0.9375,
+      "recall": 0.6522,
+      "line_recall": 1.0,
+      "by_quality": {
+        "text": {
+          "bills_all_lines_found": {
+            "k": 200,
+            "n": 200,
+            "wilson95": [
+              0.9812,
+              1.0
+            ]
+          },
+          "payable_exact": {
+            "k": 194,
+            "n": 200,
+            "wilson95": [
+              0.9361,
+              0.9862
+            ]
+          },
+          "reconciled": {
+            "k": 200,
+            "n": 200,
+            "wilson95": [
+              0.9812,
+              1.0
+            ]
+          },
+          "owed_exact": {
+            "k": 196,
+            "n": 200,
+            "wilson95": [
+              0.9497,
+              0.9922
+            ]
+          }
+        }
+      }
+    },
+    "ocr_rules": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 466,
+          "n": 600,
+          "wilson95": [
+            0.7416,
+            0.8082
+          ]
+        },
+        "payable_exact": {
+          "k": 204,
+          "n": 600,
+          "wilson95": [
+            0.3032,
+            0.3788
+          ]
+        },
+        "reconciled": {
+          "k": 194,
+          "n": 600,
+          "wilson95": [
+            0.2871,
+            0.3618
+          ]
+        },
+        "owed_exact": {
+          "k": 224,
+          "n": 600,
+          "wilson95": [
+            0.3356,
+            0.4127
+          ]
+        }
+      },
+      "precision": 0.7376,
+      "recall": 0.5024,
+      "line_recall": 0.9871,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 177,
+            "n": 200,
+            "wilson95": [
+              0.8334,
+              0.9221
+            ]
+          },
+          "payable_exact": {
+            "k": 71,
+            "n": 200,
+            "wilson95": [
+              0.292,
+              0.4235
+            ]
+          },
+          "reconciled": {
+            "k": 53,
+            "n": 200,
+            "wilson95": [
+              0.2087,
+              0.3302
+            ]
+          },
+          "owed_exact": {
+            "k": 74,
+            "n": 200,
+            "wilson95": [
+              0.3061,
+              0.4388
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 129,
+            "n": 200,
+            "wilson95": [
+              0.5765,
+              0.708
+            ]
+          },
+          "payable_exact": {
+            "k": 81,
+            "n": 200,
+            "wilson95": [
+              0.3394,
+              0.4742
+            ]
+          },
+          "reconciled": {
+            "k": 91,
+            "n": 200,
+            "wilson95": [
+              0.3875,
+              0.5242
+            ]
+          },
+          "owed_exact": {
+            "k": 96,
+            "n": 200,
+            "wilson95": [
+              0.4118,
+              0.549
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 160,
+            "n": 200,
+            "wilson95": [
+              0.7391,
+              0.8495
+            ]
+          },
+          "payable_exact": {
+            "k": 52,
+            "n": 200,
+            "wilson95": [
+              0.2041,
+              0.3249
+            ]
+          },
+          "reconciled": {
+            "k": 50,
+            "n": 200,
+            "wilson95": [
+              0.1951,
+              0.3143
+            ]
+          },
+          "owed_exact": {
+            "k": 54,
+            "n": 200,
+            "wilson95": [
+              0.2132,
+              0.3354
+            ]
+          }
+        }
+      }
+    },
+    "ocr_llm_haiku55": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 513,
+          "n": 600,
+          "wilson95": [
+            0.8246,
+            0.8809
+          ]
+        },
+        "payable_exact": {
+          "k": 350,
+          "n": 600,
+          "wilson95": [
+            0.5435,
+            0.6221
+          ]
+        },
+        "reconciled": {
+          "k": 579,
+          "n": 600,
+          "wilson95": [
+            0.9471,
+            0.977
+          ]
+        },
+        "owed_exact": {
+          "k": 364,
+          "n": 600,
+          "wilson95": [
+            0.567,
+            0.645
+          ]
+        }
+      },
+      "precision": 0.7847,
+      "recall": 0.5459,
+      "line_recall": 0.9936,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 183,
+            "n": 200,
+            "wilson95": [
+              0.8681,
+              0.9463
+            ]
+          },
+          "payable_exact": {
+            "k": 159,
+            "n": 200,
+            "wilson95": [
+              0.7337,
+              0.8451
+            ]
+          },
+          "reconciled": {
+            "k": 196,
+            "n": 200,
+            "wilson95": [
+              0.9497,
+              0.9922
+            ]
+          },
+          "owed_exact": {
+            "k": 162,
+            "n": 200,
+            "wilson95": [
+              0.75,
+              0.8583
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 162,
+            "n": 200,
+            "wilson95": [
+              0.75,
+              0.8583
+            ]
+          },
+          "payable_exact": {
+            "k": 117,
+            "n": 200,
+            "wilson95": [
+              0.5157,
+              0.6511
+            ]
+          },
+          "reconciled": {
+            "k": 188,
+            "n": 200,
+            "wilson95": [
+              0.8981,
+              0.9653
+            ]
+          },
+          "owed_exact": {
+            "k": 123,
+            "n": 200,
+            "wilson95": [
+              0.546,
+              0.6797
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 168,
+            "n": 200,
+            "wilson95": [
+              0.7829,
+              0.8843
+            ]
+          },
+          "payable_exact": {
+            "k": 74,
+            "n": 200,
+            "wilson95": [
+              0.3061,
+              0.4388
+            ]
+          },
+          "reconciled": {
+            "k": 195,
+            "n": 200,
+            "wilson95": [
+              0.9428,
+              0.9893
+            ]
+          },
+          "owed_exact": {
+            "k": 79,
+            "n": 200,
+            "wilson95": [
+              0.3298,
+              0.4641
+            ]
+          }
+        }
+      }
+    },
+    "ocr_llm_flashlite": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 492,
+          "n": 600,
+          "wilson95": [
+            0.7873,
+            0.8487
+          ]
+        },
+        "payable_exact": {
+          "k": 345,
+          "n": 600,
+          "wilson95": [
+            0.5351,
+            0.614
+          ]
+        },
+        "reconciled": {
+          "k": 567,
+          "n": 600,
+          "wilson95": [
+            0.9238,
+            0.9606
+          ]
+        },
+        "owed_exact": {
+          "k": 360,
+          "n": 600,
+          "wilson95": [
+            0.5603,
+            0.6384
+          ]
+        }
+      },
+      "precision": 0.774,
+      "recall": 0.5459,
+      "line_recall": 0.991,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 173,
+            "n": 200,
+            "wilson95": [
+              0.8107,
+              0.9055
+            ]
+          },
+          "payable_exact": {
+            "k": 155,
+            "n": 200,
+            "wilson95": [
+              0.7123,
+              0.8274
+            ]
+          },
+          "reconciled": {
+            "k": 189,
+            "n": 200,
+            "wilson95": [
+              0.9042,
+              0.969
+            ]
+          },
+          "owed_exact": {
+            "k": 159,
+            "n": 200,
+            "wilson95": [
+              0.7337,
+              0.8451
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 155,
+            "n": 200,
+            "wilson95": [
+              0.7123,
+              0.8274
+            ]
+          },
+          "payable_exact": {
+            "k": 118,
+            "n": 200,
+            "wilson95": [
+              0.5208,
+              0.6558
+            ]
+          },
+          "reconciled": {
+            "k": 187,
+            "n": 200,
+            "wilson95": [
+              0.892,
+              0.9616
+            ]
+          },
+          "owed_exact": {
+            "k": 123,
+            "n": 200,
+            "wilson95": [
+              0.546,
+              0.6797
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 164,
+            "n": 200,
+            "wilson95": [
+              0.7609,
+              0.8671
+            ]
+          },
+          "payable_exact": {
+            "k": 72,
+            "n": 200,
+            "wilson95": [
+              0.2967,
+              0.4286
+            ]
+          },
+          "reconciled": {
+            "k": 191,
+            "n": 200,
+            "wilson95": [
+              0.9167,
+              0.9761
+            ]
+          },
+          "owed_exact": {
+            "k": 78,
+            "n": 200,
+            "wilson95": [
+              0.3251,
+              0.4591
+            ]
+          }
+        }
+      }
+    },
+    "vision_haiku55": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 523,
+          "n": 600,
+          "wilson95": [
+            0.8425,
+            0.8961
+          ]
+        },
+        "payable_exact": {
+          "k": 462,
+          "n": 600,
+          "wilson95": [
+            0.7347,
+            0.8019
+          ]
+        },
+        "reconciled": {
+          "k": 559,
+          "n": 600,
+          "wilson95": [
+            0.9086,
+            0.9492
+          ]
+        },
+        "owed_exact": {
+          "k": 481,
+          "n": 600,
+          "wilson95": [
+            0.7679,
+            0.8316
+          ]
+        }
+      },
+      "precision": 0.805,
+      "recall": 0.6184,
+      "line_recall": 0.949,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 188,
+            "n": 200,
+            "wilson95": [
+              0.8981,
+              0.9653
+            ]
+          },
+          "payable_exact": {
+            "k": 162,
+            "n": 200,
+            "wilson95": [
+              0.75,
+              0.8583
+            ]
+          },
+          "reconciled": {
+            "k": 198,
+            "n": 200,
+            "wilson95": [
+              0.9643,
+              0.9973
+            ]
+          },
+          "owed_exact": {
+            "k": 165,
+            "n": 200,
+            "wilson95": [
+              0.7664,
+              0.8714
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 147,
+            "n": 200,
+            "wilson95": [
+              0.6698,
+              0.7913
+            ]
+          },
+          "payable_exact": {
+            "k": 137,
+            "n": 200,
+            "wilson95": [
+              0.6177,
+              0.7454
+            ]
+          },
+          "reconciled": {
+            "k": 163,
+            "n": 200,
+            "wilson95": [
+              0.7554,
+              0.8627
+            ]
+          },
+          "owed_exact": {
+            "k": 150,
+            "n": 200,
+            "wilson95": [
+              0.6857,
+              0.8049
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 188,
+            "n": 200,
+            "wilson95": [
+              0.8981,
+              0.9653
+            ]
+          },
+          "payable_exact": {
+            "k": 163,
+            "n": 200,
+            "wilson95": [
+              0.7554,
+              0.8627
+            ]
+          },
+          "reconciled": {
+            "k": 198,
+            "n": 200,
+            "wilson95": [
+              0.9643,
+              0.9973
+            ]
+          },
+          "owed_exact": {
+            "k": 166,
+            "n": 200,
+            "wilson95": [
+              0.7718,
+              0.8757
+            ]
+          }
+        }
+      }
+    },
+    "vision_flashlite": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 519,
+          "n": 600,
+          "wilson95": [
+            0.8353,
+            0.89
+          ]
+        },
+        "payable_exact": {
+          "k": 471,
+          "n": 600,
+          "wilson95": [
+            0.7504,
+            0.816
+          ]
+        },
+        "reconciled": {
+          "k": 568,
+          "n": 600,
+          "wilson95": [
+            0.9257,
+            0.962
+          ]
+        },
+        "owed_exact": {
+          "k": 482,
+          "n": 599,
+          "wilson95": [
+            0.771,
+            0.8344
+          ]
+        }
+      },
+      "precision": 0.8591,
+      "recall": 0.6244,
+      "line_recall": 0.951,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 171,
+            "n": 200,
+            "wilson95": [
+              0.7995,
+              0.8971
+            ]
+          },
+          "payable_exact": {
+            "k": 163,
+            "n": 200,
+            "wilson95": [
+              0.7554,
+              0.8627
+            ]
+          },
+          "reconciled": {
+            "k": 196,
+            "n": 200,
+            "wilson95": [
+              0.9497,
+              0.9922
+            ]
+          },
+          "owed_exact": {
+            "k": 165,
+            "n": 199,
+            "wilson95": [
+              0.7707,
+              0.8751
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 166,
+            "n": 200,
+            "wilson95": [
+              0.7718,
+              0.8757
+            ]
+          },
+          "payable_exact": {
+            "k": 146,
+            "n": 200,
+            "wilson95": [
+              0.6646,
+              0.7868
+            ]
+          },
+          "reconciled": {
+            "k": 176,
+            "n": 200,
+            "wilson95": [
+              0.8277,
+              0.918
+            ]
+          },
+          "owed_exact": {
+            "k": 151,
+            "n": 200,
+            "wilson95": [
+              0.691,
+              0.8094
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 182,
+            "n": 200,
+            "wilson95": [
+              0.8622,
+              0.9423
+            ]
+          },
+          "payable_exact": {
+            "k": 162,
+            "n": 200,
+            "wilson95": [
+              0.75,
+              0.8583
+            ]
+          },
+          "reconciled": {
+            "k": 196,
+            "n": 200,
+            "wilson95": [
+              0.9497,
+              0.9922
+            ]
+          },
+          "owed_exact": {
+            "k": 166,
+            "n": 200,
+            "wilson95": [
+              0.7718,
+              0.8757
+            ]
+          }
+        }
+      }
+    },
+    "vision_sonnet55": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 189,
+          "n": 200,
+          "wilson95": [
+            0.9042,
+            0.969
+          ]
+        },
+        "payable_exact": {
+          "k": 161,
+          "n": 200,
+          "wilson95": [
+            0.7446,
+            0.8539
+          ]
+        },
+        "reconciled": {
+          "k": 199,
+          "n": 200,
+          "wilson95": [
+            0.9722,
+            0.9991
+          ]
+        },
+        "owed_exact": {
+          "k": 163,
+          "n": 200,
+          "wilson95": [
+            0.7554,
+            0.8627
+          ]
+        }
+      },
+      "precision": 0.9362,
+      "recall": 0.6377,
+      "line_recall": 0.995,
+      "by_quality": {
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 189,
+            "n": 200,
+            "wilson95": [
+              0.9042,
+              0.969
+            ]
+          },
+          "payable_exact": {
+            "k": 161,
+            "n": 200,
+            "wilson95": [
+              0.7446,
+              0.8539
+            ]
+          },
+          "reconciled": {
+            "k": 199,
+            "n": 200,
+            "wilson95": [
+              0.9722,
+              0.9991
+            ]
+          },
+          "owed_exact": {
+            "k": 163,
+            "n": 200,
+            "wilson95": [
+              0.7554,
+              0.8627
+            ]
+          }
+        }
+      }
+    }
+  },
+  "excl_ambulance": {
+    "truth": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 173,
+          "n": 173,
+          "wilson95": [
+            0.9783,
+            1.0
+          ]
+        },
+        "payable_exact": {
+          "k": 173,
+          "n": 173,
+          "wilson95": [
+            0.9783,
+            1.0
+          ]
+        },
+        "reconciled": {
+          "k": 173,
+          "n": 173,
+          "wilson95": [
+            0.9783,
+            1.0
+          ]
+        },
+        "owed_exact": {
+          "k": 173,
+          "n": 173,
+          "wilson95": [
+            0.9783,
+            1.0
+          ]
+        }
+      },
+      "precision": 1.0,
+      "recall": 0.6667,
+      "line_recall": 1.0,
+      "by_quality": {
+        "text": {
+          "bills_all_lines_found": {
+            "k": 173,
+            "n": 173,
+            "wilson95": [
+              0.9783,
+              1.0
+            ]
+          },
+          "payable_exact": {
+            "k": 173,
+            "n": 173,
+            "wilson95": [
+              0.9783,
+              1.0
+            ]
+          },
+          "reconciled": {
+            "k": 173,
+            "n": 173,
+            "wilson95": [
+              0.9783,
+              1.0
+            ]
+          },
+          "owed_exact": {
+            "k": 173,
+            "n": 173,
+            "wilson95": [
+              0.9783,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "truth_classified": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 173,
+          "n": 173,
+          "wilson95": [
+            0.9783,
+            1.0
+          ]
+        },
+        "payable_exact": {
+          "k": 167,
+          "n": 173,
+          "wilson95": [
+            0.9264,
+            0.984
+          ]
+        },
+        "reconciled": {
+          "k": 173,
+          "n": 173,
+          "wilson95": [
+            0.9783,
+            1.0
+          ]
+        },
+        "owed_exact": {
+          "k": 169,
+          "n": 173,
+          "wilson95": [
+            0.9421,
+            0.991
+          ]
+        }
+      },
+      "precision": 0.9302,
+      "recall": 0.6667,
+      "line_recall": 1.0,
+      "by_quality": {
+        "text": {
+          "bills_all_lines_found": {
+            "k": 173,
+            "n": 173,
+            "wilson95": [
+              0.9783,
+              1.0
+            ]
+          },
+          "payable_exact": {
+            "k": 167,
+            "n": 173,
+            "wilson95": [
+              0.9264,
+              0.984
+            ]
+          },
+          "reconciled": {
+            "k": 173,
+            "n": 173,
+            "wilson95": [
+              0.9783,
+              1.0
+            ]
+          },
+          "owed_exact": {
+            "k": 169,
+            "n": 173,
+            "wilson95": [
+              0.9421,
+              0.991
+            ]
+          }
+        }
+      }
+    },
+    "ocr_rules": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 401,
+          "n": 519,
+          "wilson95": [
+            0.7347,
+            0.8066
+          ]
+        },
+        "payable_exact": {
+          "k": 190,
+          "n": 519,
+          "wilson95": [
+            0.3258,
+            0.4084
+          ]
+        },
+        "reconciled": {
+          "k": 175,
+          "n": 519,
+          "wilson95": [
+            0.2978,
+            0.3789
+          ]
+        },
+        "owed_exact": {
+          "k": 206,
+          "n": 519,
+          "wilson95": [
+            0.3557,
+            0.4396
+          ]
+        }
+      },
+      "precision": 0.7266,
+      "recall": 0.5167,
+      "line_recall": 0.9868,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 151,
+            "n": 173,
+            "wilson95": [
+              0.815,
+              0.9145
+            ]
+          },
+          "payable_exact": {
+            "k": 67,
+            "n": 173,
+            "wilson95": [
+              0.3179,
+              0.4616
+            ]
+          },
+          "reconciled": {
+            "k": 48,
+            "n": 173,
+            "wilson95": [
+              0.2161,
+              0.3485
+            ]
+          },
+          "owed_exact": {
+            "k": 70,
+            "n": 173,
+            "wilson95": [
+              0.3343,
+              0.4791
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 112,
+            "n": 173,
+            "wilson95": [
+              0.5737,
+              0.7147
+            ]
+          },
+          "payable_exact": {
+            "k": 73,
+            "n": 173,
+            "wilson95": [
+              0.3509,
+              0.4965
+            ]
+          },
+          "reconciled": {
+            "k": 79,
+            "n": 173,
+            "wilson95": [
+              0.3842,
+              0.531
+            ]
+          },
+          "owed_exact": {
+            "k": 84,
+            "n": 173,
+            "wilson95": [
+              0.4122,
+              0.5595
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 138,
+            "n": 173,
+            "wilson95": [
+              0.7317,
+              0.8508
+            ]
+          },
+          "payable_exact": {
+            "k": 50,
+            "n": 173,
+            "wilson95": [
+              0.2266,
+              0.3606
+            ]
+          },
+          "reconciled": {
+            "k": 48,
+            "n": 173,
+            "wilson95": [
+              0.2161,
+              0.3485
+            ]
+          },
+          "owed_exact": {
+            "k": 52,
+            "n": 173,
+            "wilson95": [
+              0.2372,
+              0.3726
+            ]
+          }
+        }
+      }
+    },
+    "ocr_llm_haiku55": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 439,
+          "n": 519,
+          "wilson95": [
+            0.8123,
+            0.8744
+          ]
+        },
+        "payable_exact": {
+          "k": 311,
+          "n": 519,
+          "wilson95": [
+            0.5565,
+            0.6405
+          ]
+        },
+        "reconciled": {
+          "k": 499,
+          "n": 519,
+          "wilson95": [
+            0.9412,
+            0.9749
+          ]
+        },
+        "owed_exact": {
+          "k": 323,
+          "n": 519,
+          "wilson95": [
+            0.5799,
+            0.663
+          ]
+        }
+      },
+      "precision": 0.7786,
+      "recall": 0.5667,
+      "line_recall": 0.9931,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 157,
+            "n": 173,
+            "wilson95": [
+              0.8551,
+              0.9423
+            ]
+          },
+          "payable_exact": {
+            "k": 138,
+            "n": 173,
+            "wilson95": [
+              0.7317,
+              0.8508
+            ]
+          },
+          "reconciled": {
+            "k": 169,
+            "n": 173,
+            "wilson95": [
+              0.9421,
+              0.991
+            ]
+          },
+          "owed_exact": {
+            "k": 141,
+            "n": 173,
+            "wilson95": [
+              0.7506,
+              0.8658
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 138,
+            "n": 173,
+            "wilson95": [
+              0.7317,
+              0.8508
+            ]
+          },
+          "payable_exact": {
+            "k": 103,
+            "n": 173,
+            "wilson95": [
+              0.5209,
+              0.6657
+            ]
+          },
+          "reconciled": {
+            "k": 162,
+            "n": 173,
+            "wilson95": [
+              0.8897,
+              0.9641
+            ]
+          },
+          "owed_exact": {
+            "k": 108,
+            "n": 173,
+            "wilson95": [
+              0.5501,
+              0.693
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 144,
+            "n": 173,
+            "wilson95": [
+              0.7696,
+              0.8807
+            ]
+          },
+          "payable_exact": {
+            "k": 70,
+            "n": 173,
+            "wilson95": [
+              0.3343,
+              0.4791
+            ]
+          },
+          "reconciled": {
+            "k": 168,
+            "n": 173,
+            "wilson95": [
+              0.9341,
+              0.9876
+            ]
+          },
+          "owed_exact": {
+            "k": 74,
+            "n": 173,
+            "wilson95": [
+              0.3564,
+              0.5023
+            ]
+          }
+        }
+      }
+    },
+    "ocr_llm_flashlite": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 420,
+          "n": 519,
+          "wilson95": [
+            0.7732,
+            0.8407
+          ]
+        },
+        "payable_exact": {
+          "k": 306,
+          "n": 519,
+          "wilson95": [
+            0.5468,
+            0.6311
+          ]
+        },
+        "reconciled": {
+          "k": 487,
+          "n": 519,
+          "wilson95": [
+            0.9143,
+            0.956
+          ]
+        },
+        "owed_exact": {
+          "k": 319,
+          "n": 519,
+          "wilson95": [
+            0.5721,
+            0.6555
+          ]
+        }
+      },
+      "precision": 0.7669,
+      "recall": 0.5667,
+      "line_recall": 0.9903,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 148,
+            "n": 173,
+            "wilson95": [
+              0.7954,
+              0.9002
+            ]
+          },
+          "payable_exact": {
+            "k": 134,
+            "n": 173,
+            "wilson95": [
+              0.7067,
+              0.8305
+            ]
+          },
+          "reconciled": {
+            "k": 162,
+            "n": 173,
+            "wilson95": [
+              0.8897,
+              0.9641
+            ]
+          },
+          "owed_exact": {
+            "k": 138,
+            "n": 173,
+            "wilson95": [
+              0.7317,
+              0.8508
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 132,
+            "n": 173,
+            "wilson95": [
+              0.6944,
+              0.8202
+            ]
+          },
+          "payable_exact": {
+            "k": 104,
+            "n": 173,
+            "wilson95": [
+              0.5268,
+              0.6712
+            ]
+          },
+          "reconciled": {
+            "k": 161,
+            "n": 173,
+            "wilson95": [
+              0.8827,
+              0.9599
+            ]
+          },
+          "owed_exact": {
+            "k": 108,
+            "n": 173,
+            "wilson95": [
+              0.5501,
+              0.693
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 140,
+            "n": 173,
+            "wilson95": [
+              0.7442,
+              0.8608
+            ]
+          },
+          "payable_exact": {
+            "k": 68,
+            "n": 173,
+            "wilson95": [
+              0.3234,
+              0.4674
+            ]
+          },
+          "reconciled": {
+            "k": 164,
+            "n": 173,
+            "wilson95": [
+              0.9041,
+              0.9724
+            ]
+          },
+          "owed_exact": {
+            "k": 73,
+            "n": 173,
+            "wilson95": [
+              0.3509,
+              0.4965
+            ]
+          }
+        }
+      }
+    },
+    "vision_haiku55": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 455,
+          "n": 519,
+          "wilson95": [
+            0.8456,
+            0.9022
+          ]
+        },
+        "payable_exact": {
+          "k": 402,
+          "n": 519,
+          "wilson95": [
+            0.7367,
+            0.8084
+          ]
+        },
+        "reconciled": {
+          "k": 486,
+          "n": 519,
+          "wilson95": [
+            0.912,
+            0.9544
+          ]
+        },
+        "owed_exact": {
+          "k": 418,
+          "n": 519,
+          "wilson95": [
+            0.7691,
+            0.8372
+          ]
+        }
+      },
+      "precision": 0.7972,
+      "recall": 0.6333,
+      "line_recall": 0.9519,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 163,
+            "n": 173,
+            "wilson95": [
+              0.8969,
+              0.9683
+            ]
+          },
+          "payable_exact": {
+            "k": 140,
+            "n": 173,
+            "wilson95": [
+              0.7442,
+              0.8608
+            ]
+          },
+          "reconciled": {
+            "k": 172,
+            "n": 173,
+            "wilson95": [
+              0.968,
+              0.999
+            ]
+          },
+          "owed_exact": {
+            "k": 143,
+            "n": 173,
+            "wilson95": [
+              0.7632,
+              0.8757
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 129,
+            "n": 173,
+            "wilson95": [
+              0.6759,
+              0.8047
+            ]
+          },
+          "payable_exact": {
+            "k": 121,
+            "n": 173,
+            "wilson95": [
+              0.6274,
+              0.7628
+            ]
+          },
+          "reconciled": {
+            "k": 142,
+            "n": 173,
+            "wilson95": [
+              0.7569,
+              0.8708
+            ]
+          },
+          "owed_exact": {
+            "k": 131,
+            "n": 173,
+            "wilson95": [
+              0.6882,
+              0.8151
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 163,
+            "n": 173,
+            "wilson95": [
+              0.8969,
+              0.9683
+            ]
+          },
+          "payable_exact": {
+            "k": 141,
+            "n": 173,
+            "wilson95": [
+              0.7506,
+              0.8658
+            ]
+          },
+          "reconciled": {
+            "k": 172,
+            "n": 173,
+            "wilson95": [
+              0.968,
+              0.999
+            ]
+          },
+          "owed_exact": {
+            "k": 144,
+            "n": 173,
+            "wilson95": [
+              0.7696,
+              0.8807
+            ]
+          }
+        }
+      }
+    },
+    "vision_flashlite": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 447,
+          "n": 519,
+          "wilson95": [
+            0.8289,
+            0.8884
+          ]
+        },
+        "payable_exact": {
+          "k": 408,
+          "n": 519,
+          "wilson95": [
+            0.7488,
+            0.8192
+          ]
+        },
+        "reconciled": {
+          "k": 493,
+          "n": 519,
+          "wilson95": [
+            0.9276,
+            0.9656
+          ]
+        },
+        "owed_exact": {
+          "k": 419,
+          "n": 518,
+          "wilson95": [
+            0.7728,
+            0.8404
+          ]
+        }
+      },
+      "precision": 0.8433,
+      "recall": 0.6348,
+      "line_recall": 0.9504,
+      "by_quality": {
+        "clean": {
+          "bills_all_lines_found": {
+            "k": 146,
+            "n": 173,
+            "wilson95": [
+              0.7825,
+              0.8905
+            ]
+          },
+          "payable_exact": {
+            "k": 140,
+            "n": 173,
+            "wilson95": [
+              0.7442,
+              0.8608
+            ]
+          },
+          "reconciled": {
+            "k": 169,
+            "n": 173,
+            "wilson95": [
+              0.9421,
+              0.991
+            ]
+          },
+          "owed_exact": {
+            "k": 142,
+            "n": 172,
+            "wilson95": [
+              0.7619,
+              0.875
+            ]
+          }
+        },
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 145,
+            "n": 173,
+            "wilson95": [
+              0.776,
+              0.8856
+            ]
+          },
+          "payable_exact": {
+            "k": 129,
+            "n": 173,
+            "wilson95": [
+              0.6759,
+              0.8047
+            ]
+          },
+          "reconciled": {
+            "k": 155,
+            "n": 173,
+            "wilson95": [
+              0.8415,
+              0.9332
+            ]
+          },
+          "owed_exact": {
+            "k": 134,
+            "n": 173,
+            "wilson95": [
+              0.7067,
+              0.8305
+            ]
+          }
+        },
+        "scan": {
+          "bills_all_lines_found": {
+            "k": 156,
+            "n": 173,
+            "wilson95": [
+              0.8483,
+              0.9377
+            ]
+          },
+          "payable_exact": {
+            "k": 139,
+            "n": 173,
+            "wilson95": [
+              0.7379,
+              0.8558
+            ]
+          },
+          "reconciled": {
+            "k": 169,
+            "n": 173,
+            "wilson95": [
+              0.9421,
+              0.991
+            ]
+          },
+          "owed_exact": {
+            "k": 143,
+            "n": 173,
+            "wilson95": [
+              0.7632,
+              0.8757
+            ]
+          }
+        }
+      }
+    },
+    "vision_sonnet55": {
+      "all": {
+        "bills_all_lines_found": {
+          "k": 163,
+          "n": 173,
+          "wilson95": [
+            0.8969,
+            0.9683
+          ]
+        },
+        "payable_exact": {
+          "k": 139,
+          "n": 173,
+          "wilson95": [
+            0.7379,
+            0.8558
+          ]
+        },
+        "reconciled": {
+          "k": 172,
+          "n": 173,
+          "wilson95": [
+            0.968,
+            0.999
+          ]
+        },
+        "owed_exact": {
+          "k": 141,
+          "n": 173,
+          "wilson95": [
+            0.7506,
+            0.8658
+          ]
+        }
+      },
+      "precision": 0.9286,
+      "recall": 0.65,
+      "line_recall": 0.9943,
+      "by_quality": {
+        "poor": {
+          "bills_all_lines_found": {
+            "k": 163,
+            "n": 173,
+            "wilson95": [
+              0.8969,
+              0.9683
+            ]
+          },
+          "payable_exact": {
+            "k": 139,
+            "n": 173,
+            "wilson95": [
+              0.7379,
+              0.8558
+            ]
+          },
+          "reconciled": {
+            "k": 172,
+            "n": 173,
+            "wilson95": [
+              0.968,
+              0.999
+            ]
+          },
+          "owed_exact": {
+            "k": 141,
+            "n": 173,
+            "wilson95": [
+              0.7506,
+              0.8658
+            ]
+          }
+        }
+      }
+    }
+  },
+  "primary_all_200": {
+    "test": "McNemar, poor images, paired by case; BH across LLM arms (primary: all lines found; secondary: payable exact)",
+    "arms": {
+      "ocr_llm_haiku55": {
+        "n_cases": 200,
+        "all_lines_found": {
+          "ocr_rules": 129,
+          "ocr_llm_haiku55": 162,
+          "ocr_rules_only": 2,
+          "ocr_llm_haiku55_only": 35,
+          "p": 1.4345526239753827e-07,
+          "p_bh": 3.59e-07,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 81,
+          "ocr_llm_haiku55": 117,
+          "ocr_rules_only": 0,
+          "ocr_llm_haiku55_only": 36,
+          "p": 5.433087474176228e-09,
+          "p_bh": 5.43e-09,
+          "significant_bh": true
+        }
+      },
+      "ocr_llm_flashlite": {
+        "n_cases": 200,
+        "all_lines_found": {
+          "ocr_rules": 129,
+          "ocr_llm_flashlite": 155,
+          "ocr_rules_only": 11,
+          "ocr_llm_flashlite_only": 37,
+          "p": 0.0003080447056277463,
+          "p_bh": 0.000385,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 81,
+          "ocr_llm_flashlite": 118,
+          "ocr_rules_only": 0,
+          "ocr_llm_flashlite_only": 37,
+          "p": 3.251606172649688e-09,
+          "p_bh": 4.06e-09,
+          "significant_bh": true
+        }
+      },
+      "vision_haiku55": {
+        "n_cases": 200,
+        "all_lines_found": {
+          "ocr_rules": 129,
+          "vision_haiku55": 147,
+          "ocr_rules_only": 27,
+          "vision_haiku55_only": 45,
+          "p": 0.04512694888867612,
+          "p_bh": 0.0451,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 81,
+          "vision_haiku55": 137,
+          "ocr_rules_only": 6,
+          "vision_haiku55_only": 62,
+          "p": 2.5627500363823797e-11,
+          "p_bh": 4.27e-11,
+          "significant_bh": true
+        }
+      },
+      "vision_flashlite": {
+        "n_cases": 200,
+        "all_lines_found": {
+          "ocr_rules": 129,
+          "vision_flashlite": 166,
+          "ocr_rules_only": 15,
+          "vision_flashlite_only": 52,
+          "p": 1.0920266601102626e-05,
+          "p_bh": 1.82e-05,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 81,
+          "vision_flashlite": 146,
+          "ocr_rules_only": 6,
+          "vision_flashlite_only": 71,
+          "p": 3.0205654368653615e-13,
+          "p_bh": 7.55e-13,
+          "significant_bh": true
+        }
+      },
+      "vision_sonnet55": {
+        "n_cases": 200,
+        "all_lines_found": {
+          "ocr_rules": 129,
+          "vision_sonnet55": 189,
+          "ocr_rules_only": 0,
+          "vision_sonnet55_only": 60,
+          "p": 2.5990639233411844e-14,
+          "p_bh": 1.3e-13,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 81,
+          "vision_sonnet55": 161,
+          "ocr_rules_only": 1,
+          "vision_sonnet55_only": 81,
+          "p": 2.683283089440016e-18,
+          "p_bh": 1.34e-17,
+          "significant_bh": true
+        }
+      }
+    }
+  },
+  "primary_excl_ambulance": {
+    "test": "McNemar, poor images, paired by case; BH across LLM arms (primary: all lines found; secondary: payable exact)",
+    "arms": {
+      "ocr_llm_haiku55": {
+        "n_cases": 173,
+        "all_lines_found": {
+          "ocr_rules": 112,
+          "ocr_llm_haiku55": 138,
+          "ocr_rules_only": 2,
+          "ocr_llm_haiku55_only": 28,
+          "p": 5.010331956390454e-06,
+          "p_bh": 1.25e-05,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 73,
+          "ocr_llm_haiku55": 103,
+          "ocr_rules_only": 0,
+          "ocr_llm_haiku55_only": 30,
+          "p": 1.1924366854416816e-07,
+          "p_bh": 1.19e-07,
+          "significant_bh": true
+        }
+      },
+      "ocr_llm_flashlite": {
+        "n_cases": 173,
+        "all_lines_found": {
+          "ocr_rules": 112,
+          "ocr_llm_flashlite": 132,
+          "ocr_rules_only": 10,
+          "ocr_llm_flashlite_only": 30,
+          "p": 0.0026631192591385537,
+          "p_bh": 0.00333,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 73,
+          "ocr_llm_flashlite": 104,
+          "ocr_rules_only": 0,
+          "ocr_llm_flashlite_only": 31,
+          "p": 7.118304164714048e-08,
+          "p_bh": 8.9e-08,
+          "significant_bh": true
+        }
+      },
+      "vision_haiku55": {
+        "n_cases": 173,
+        "all_lines_found": {
+          "ocr_rules": 112,
+          "vision_haiku55": 129,
+          "ocr_rules_only": 21,
+          "vision_haiku55_only": 38,
+          "p": 0.03724916580683403,
+          "p_bh": 0.0372,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 73,
+          "vision_haiku55": 121,
+          "ocr_rules_only": 4,
+          "vision_haiku55_only": 52,
+          "p": 3.3718385906510113e-10,
+          "p_bh": 5.62e-10,
+          "significant_bh": true
+        }
+      },
+      "vision_flashlite": {
+        "n_cases": 173,
+        "all_lines_found": {
+          "ocr_rules": 112,
+          "vision_flashlite": 145,
+          "ocr_rules_only": 11,
+          "vision_flashlite_only": 44,
+          "p": 1.5969025980790492e-05,
+          "p_bh": 2.66e-05,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 73,
+          "vision_flashlite": 129,
+          "ocr_rules_only": 4,
+          "vision_flashlite_only": 60,
+          "p": 6.19898590351442e-12,
+          "p_bh": 1.55e-11,
+          "significant_bh": true
+        }
+      },
+      "vision_sonnet55": {
+        "n_cases": 173,
+        "all_lines_found": {
+          "ocr_rules": 112,
+          "vision_sonnet55": 163,
+          "ocr_rules_only": 0,
+          "vision_sonnet55_only": 51,
+          "p": 2.534165198030975e-12,
+          "p_bh": 1.27e-11,
+          "significant_bh": true
+        },
+        "payable_exact": {
+          "ocr_rules": 73,
+          "vision_sonnet55": 139,
+          "ocr_rules_only": 0,
+          "vision_sonnet55_only": 66,
+          "p": 1.2346601367334903e-15,
+          "p_bh": 6.17e-15,
+          "significant_bh": true
+        }
+      }
+    }
+  },
+  "matches_published_all_200": {
+    "truth": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "truth_classified": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "ocr_rules": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "ocr_llm_haiku55": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "ocr_llm_flashlite": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "vision_haiku55": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "vision_flashlite": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    },
+    "vision_sonnet55": {
+      "bills_all_lines_found": true,
+      "payable_exact": true,
+      "reconciled": true,
+      "owed_exact": true,
+      "wrongful_deductions": true,
+      "line_recall": true
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\rescore_b7_excluding.py",
+    "argv": [],
+    "git": {
+      "commit": "e5b9685909f5",
+      "dirty": true,
+      "branch": "lead/engine"
+    },
+    "seed": null,
+    "utc": "2026-11-27T18:03:29+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\engine_rule_impact.json": {
+        "exists": true,
+        "bytes": 32667,
+        "sha256": "a11c2721bbd84017"
+      },
+      "results\\b7_readers_v2.json": {
+        "exists": true,
+        "bytes": 45933,
+        "sha256": "0e8b9e562a5db89a"
+      }
+    }
+  }
+}

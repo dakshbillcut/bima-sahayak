@@ -22,10 +22,26 @@ docstring to learn them:
    reduced resolution, not character by character. Section G's first two
    labels are faint on the form face and are taken from the circular's own
    guidance table. Check the printed form your insurer gives you.
-2. **In-force status was not confirmed.** The 2024 Master Circular on Health
-   Insurance Business does not list the 2020 TPA Master Circular as
-   superseded; whether anything after 2020 amended Annexure 30 was not
-   checked. An insurer may also use its own layout of the same form.
+2. **In-force status (checked 27 Nov 2026, lead prompt L8(e)).** Clause 4 of
+   the TPA Master Circular (page 4 of 97) says insurers, TPAs and network
+   providers "shall use the following forms specified at Annexure - 30";
+   Part A is clause 4.1; Annexure 30 opens on page 83 and Part A with its
+   guidance is on pages 84-85. No document the
+   project holds supersedes or amends it: the 2024 Master Circular on Health
+   Insurance Business (IRDAI/HLT/CIR/PRO/84/5/2024) lists 55 superseded
+   circulars in its Annexure-6 (annexure volume pp. 43-46) and no TPA
+   circular is among them; the 2024 Master Circular on Protection of
+   Policyholders' Interests (IRDAI/PP&GR/CIR/MISC/117/9/2024) lists 30 in
+   Chapter IX, clause 31.1 (pp. 150-151), none of them a TPA circular; and
+   the 2024 Policyholders' Interests Regulations repeal eight regulations in
+   regulation 58(1) (p. 32), not the TPA Regulations 2016 under which
+   Annexure 30 is made. Neither 2024 master circular prescribes a claim form;
+   both say insurers and TPAs "shall collect the required documents from the
+   Hospitals" (health MC para 17(c), p. 9; PPI MC Chapter V, 3(iii)(3),
+   p. 121). Not held, so not checked: the IRDAI (Insurance Products)
+   Regulations 2024, any TPA master circular after 2020, and circulars after
+   January 2025. Insurers reprint the form with their own additions (three
+   compared field by field in ``docs/REGULATORY_FINDINGS.md``).
 3. Part B is filled by the hospital and is not produced here.
 
 **The rule this module keeps:** every field is filled from something the user
@@ -62,7 +78,11 @@ SOURCES = {
         "cautions": [
             "Field labels were transcribed from scanned pages; check them "
             "against the printed form your insurer gives you.",
-            "Whether a circular after 2020 amended this form was not checked.",
+            "No document after 2020 that this project holds supersedes or "
+            "amends this form (the 2024 master circulars on health insurance "
+            "business and on policyholders' interests, and the 2024 "
+            "policyholders' interests regulations, were checked on 27 Nov "
+            "2026); a later circular the project does not hold could.",
             "Part B is filled in by the hospital and is not produced here.",
         ],
     },

@@ -46,6 +46,45 @@ All five are better than the free reader after correction. On payable exact
 recall (0.974 against 0.995) but 0.40 behind on payable exact (0.41 against
 0.81), so the rule does not apply.
 
+## With and without the ambulance-rule-ambiguous cases (owner decision, 27 Nov 2026)
+
+The engine now applies IRDAI List I item 67 (road ambulance payable only as the policy's own capped
+benefit; lead prompt L8(b), `reports/A0b_engine_rules.md`). Today's engine would pay **27 of the 200**
+B7 cases differently from the reference the letters were built on. The keys stay frozen; those 27
+cases are flagged as an "ambulance-rule ambiguity" (`results/engine_rule_impact.json`,
+`ambulance_rule_ambiguous`). Offline re-scoring of the stored readings, no call made:
+`python scripts/rescore_b7_excluding.py` → `results/b7_readers_v2_excl_ambulance.json`. It scores with
+the earlier engine's ambulance behaviour (each synthetic policy given an unlimited ambulance benefit),
+and its all-200 figures **reproduce the table above exactly** for every arm (checked field by field in
+the output). Excluding the 27 leaves 173 bills (519 readings an arm).
+
+| Arm | All lines found, clean / scan / poor: all 200 → excl. (n 173) | Payable exact, clean / scan / poor: all 200 → excl. | Wrongful deductions P / R: all → excl. |
+|---|---|---|---|
+| Ceiling: true lines | 200 → 173 | 200 → 173 | 1.00 / 0.65 → 1.00 / 0.67 |
+| Ceiling: true lines, heads from the classifier | 200 → 173 | 194 → 167 | 0.94 / 0.65 → 0.93 / 0.67 |
+| `ocr_rules` | 177 / 160 / 129 → 151 / 138 / 112 | 71 / 52 / 81 → 67 / 50 / 73 | 0.74 / 0.50 → 0.73 / 0.52 |
+| `ocr_llm_haiku55` | 183 / 168 / 162 → 157 / 144 / 138 | 159 / 74 / 117 → 138 / 70 / 103 | 0.78 / 0.55 → 0.78 / 0.57 |
+| `ocr_llm_flashlite` | 173 / 164 / 155 → 148 / 140 / 132 | 155 / 72 / 118 → 134 / 68 / 104 | 0.77 / 0.55 → 0.77 / 0.57 |
+| `vision_haiku55` | 188 / 188 / 147 → 163 / 163 / 129 | 162 / 163 / 137 → 140 / 141 / 121 | 0.81 / 0.62 → 0.80 / 0.63 |
+| `vision_flashlite` | 171 / 182 / 166 → 146 / 156 / 145 | 163 / 162 / 146 → 140 / 139 / 129 | 0.86 / 0.62 → 0.84 / 0.63 |
+| `vision_sonnet55` | 189 → 163 | 161 → 139 | 0.94 / 0.64 → 0.93 / 0.65 |
+
+Primary test without the 27 (poor images, McNemar paired by bill, BH across the five arms):
+
+| Arm | `ocr_rules` / arm (of 173) | Only `ocr_rules` / only arm | p (BH) | Payable exact p (BH) |
+|---|---|---|---|---|
+| `ocr_llm_haiku55` | 112 / 138 | 2 / 28 | 1.3e-05 | 1.2e-07 |
+| `ocr_llm_flashlite` | 112 / 132 | 10 / 30 | 0.0033 | 8.9e-08 |
+| `vision_haiku55` | 112 / 129 | 21 / 38 | 0.037 | 5.6e-10 |
+| `vision_flashlite` | 112 / 145 | 11 / 44 | 2.7e-05 | 1.6e-11 |
+| `vision_sonnet55` | 112 / 163 | 0 / 51 | 1.3e-11 | 6.2e-15 |
+
+Every conclusion above stands without the 27: all five arms still beat `ocr_rules` after correction
+on both tests, `vision_flashlite` keeps the best payable exact of the full arms (408 of 519) and
+precision falls by at most 0.02 for any arm. Caution: running `--summarise` on today's engine
+without the frozen-key setting would change the reference for these 27 cases and move the table
+above; re-score with `scripts/rescore_b7_excluding.py` until the keys are re-made.
+
 ## Why the OCR arms lose money on scans
 
 On scanned images every OCR-based arm finds nearly all lines (160–168 of 200)

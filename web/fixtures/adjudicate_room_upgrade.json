@@ -10,7 +10,7 @@
       "label": "Non-payable items",
       "amount": 4500.0,
       "running_total": 256500.0,
-      "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I",
+      "clause_id": "IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)",
       "rule": "non_payable_items",
       "because": "Items disallowed under the IRDAI non-payable list or the policy wording (Gloves (sterile): 1,800.00; Admission charges: 500.00; Telephone charges: 300.00; Attendant charges: 1,200.00; Documentation charges: 700.00). Grounds: IRDAI Annexure I List I: not payable, IRDAI Annexure I List II: already included in the room charge, IRDAI Annexure I List IV: already included in the treatment cost"
     },
@@ -162,7 +162,7 @@
       "reason": "IRDAI Annexure I List II: already included in the room charge"
     }
   ],
-  "explain": "Claim DEMO-0001: partially_payable\n  Gross billed                261,000.00\n  Non-payable items            -4,500.00   ->   256,500.00 [IRDAI/HLT/REG/CIR/193/07/2020 Annexure I]\n  Room rent excess            -20,000.00   ->   236,500.00 [CIS.5]\n  Proportionate deduction      -71,750.00   ->   164,750.00 [4.3]\n  Co-pay (10%)                -16,475.00   ->   148,275.00 [CIS.6]\n  Payable                     148,275.00",
+  "explain": "Claim DEMO-0001: partially_payable\n  Gross billed                261,000.00\n  Non-payable items            -4,500.00   ->   256,500.00 [IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)]\n  Room rent excess            -20,000.00   ->   236,500.00 [CIS.5]\n  Proportionate deduction      -71,750.00   ->   164,750.00 [4.3]\n  Co-pay (10%)                -16,475.00   ->   148,275.00 [CIS.6]\n  Payable                     148,275.00",
   "eligible_room_per_day": 5000.0,
   "room_charged_per_day": 10000.0,
   "length_of_stay_days": 4,

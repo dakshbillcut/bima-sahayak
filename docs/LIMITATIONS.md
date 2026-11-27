@@ -32,7 +32,10 @@ only when a test shows it is gone.
    page and line for every value so the user can check, and a value read two
    different ways is not used until the user chooses.
 5. **A stay with both ward and ICU days is priced as all ICU.** See
-   `PARKING_LOT.md`, Track A, item 1.
+   `PARKING_LOT.md`, Track A, item 1. No primary-source rule for combining
+   the ward and ICU ratios was found in the IRDAI documents held (checked
+   27 Nov 2026, `docs/REGULATORY_FINDINGS.md` section 6), so the behaviour
+   stays as it is.
 6. **Exclusions are matched by narrow phrase lists**, never scored on real
    claim diagnoses (the project has none). A missed exclusion over-states the
    payout.
@@ -71,7 +74,11 @@ only when a test shows it is gone.
    charges** when the wording does not list exempt heads. IRDAI's 2020 norm
    (IRDAI/HLT/REG/CIR/151/06/2020, listed as superseded in 2024, replacement
    not found) kept diagnostics out. The audit states the rupees at stake; the
-   default itself is unchanged pending the owner's decision.
+   default itself is unchanged. Checked 27 Nov 2026 (owner decision L9): the
+   question is not settled by the documents held (the 2020 standard product
+   spares only medicines; the 2020 product-filing guideline was not supplied
+   and is itself superseded), so the range stays
+   (`docs/REGULATORY_FINDINGS.md` section 5).
 6. **ICU charges are paid as billed.** ICU days are not checked against the
    ICU limit, and a bill with room lines at more than one rate uses the
    highest for every room day.
@@ -80,12 +87,23 @@ only when a test shows it is gone.
    lines. Which OCR reader is best is Track B's B7; RapidOCR is used
    meanwhile.
 8. **The claim form's field labels were transcribed from scanned pages** of
-   IRDAI's circular, and whether a circular after 2020 amended the form was
-   not checked. Part B (the hospital's part) is not produced. The cautions
-   are shown with the form.
+   IRDAI's circular. No document after 2020 that the project holds
+   supersedes or amends the form (checked 27 Nov 2026; documents not held,
+   such as the Insurance Products Regulations 2024, were not checked).
+   Insurers reprint it with additions; three are compared in
+   `docs/REGULATORY_FINDINGS.md` section 4. Part B (the hospital's part) is
+   not produced. The cautions are shown with the form.
 9. **The cover letter is a fixed template.** It quotes the 15-day settlement
    sentence from the 2024 Policyholders' Interests Master Circular, read from
    the OCR layer of a scan; amendments after January 2025 were not checked.
+10. **Road ambulance is paid only as the policy's own benefit** (IRDAI List I
+    item 67, owner decision L8(b)). Where the parser found no ambulance
+    benefit (98 of 130 wordings), an ambulance line is not payable, even if
+    the policy does cover it in words the parser missed; the trail says so.
+    A cap stated per policy year is applied as if no ambulance had been
+    claimed earlier in that year.
+11. **The non-payable list cited is the 2020 one**, marked as superseded: the
+    2024 Master Circular on Health Insurance Business carries no list.
 
 ### To be added with A1 (the advisor)
 

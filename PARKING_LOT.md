@@ -14,6 +14,12 @@ its own heading; the owning track decides.
    for which ratio scales the associated charges on a mixed stay, from the
    primary source (IRDAI's standardisation guidelines on proportionate
    deduction), with URL and date. A4 needs this: real bills mix ward and ICU.
+   **Looked for, 27 Nov 2026 (lead/engine): no primary-source rule found.**
+   The 2020 standard product scales by the ratio of "Room Rent/ICU/ICCU"
+   without saying how two ratios combine (193/07/2020 Section 3, Annexure 1,
+   clause 4.1 Note 2, p. 121); the June 2020 norm barring proportionate
+   deduction on ICU is superseded. Kept as a limitation, behaviour unchanged
+   (`docs/REGULATORY_FINDINGS.md` section 6).
 2. **V1 coverage score ignores exclusions** because `api/adjudication.build_policy`
    passes an empty list. Applying them moves 24 of 35 scores by 4.00 to 8.33
    points (all through the maternity claim). Waiting for the owner's answer
@@ -30,11 +36,20 @@ its own heading; the owning track decides.
    waiting for the owner (`REPORT_FOR_REVIEW.md`, Track A, question 5). The
    circular is listed as superseded in the 2024 Master Circular's Annexure-6
    and no replacement text was found, so its present force is unverified.
+   **Checked 27 Nov 2026 (lead/engine, L9): not settled; default unchanged,
+   the audit keeps stating the range.** The file supplied as the 2020
+   product-filing guideline is the 2016 one (IRDA/HLT/REG/CIR/150/07/2016);
+   the 2020 one (194/07/2020) is itself superseded (2024 MC Annexure-6 item
+   2); the 2020 standard product spares only medicines (193/07/2020 p. 121).
+   `docs/REGULATORY_FINDINGS.md` section 5.
 7. **`NON_PAYABLE_AUTHORITY` cites IRDAI/HLT/REG/CIR/193/07/2020**, which the
    2024 Master Circular on Health Insurance Business supersedes (its
    Annexure-6, item 1, per the retrieval of 11 Nov 2026). Find where the
    non-payable lists now live and update the citation every deduction trail
-   prints.
+   prints. **Done 27 Nov 2026 (lead/engine, L8(d)):** the 2024 Master Circular
+   carries no list, so the trail cites the 2020 Annexure I marked "(2020;
+   superseded 2024, no list in the 2024 circular)"; details in
+   `bima.engine.claims.NON_PAYABLE_SOURCE`.
 9. **The settlement reader splits a deduction from its reason at the first
    " - "**, which cuts a bill line's own name when that name has a dash
    ("Dengue - conservative management - surgeon fees - non medical
@@ -58,6 +73,25 @@ its own heading; the owning track decides.
    each kill one in `tests/test_metamorphic.py`. A relation never shown to fail
    could be vacuous. Add one mutant each (found by another session's read of
    the tests, 18 Nov 2026).
+10. **The A2 and A4 evals redraw their cases whenever the library changes.**
+    `scripts/eval_a2_personal.py` and `scripts/eval_a4_claims.py` pick each
+    case's policy with a seeded `random.choice` over the live library, so
+    removing three travel specs (a91c075) redrew 6 of 30 A2 users and 56 of
+    200 A4 cases, and `random.choice`'s rejection sampling also shifted the
+    personal values of A4's C022 to C037. A re-run then mixes data changes
+    with rule changes. Pin the drawn `doc_id`s (and personal values) in a
+    committed case file and re-draw only on purpose (found by lead/engine,
+    27 Nov 2026; `reports/A0b_engine_rules.md` section 1).
+11. **The gate's non-zero floor ignores the deductible.** `gate()` step 4
+    flags a payable of 0 on an admissible claim that still has a covered
+    head, but a deductible larger than the balance legitimately takes the
+    payable to 0. On the frozen benchmark cases this is a false alarm on the
+    engine's own answer in **40 of 660** (B3 dev, test, hard and B7; e.g.
+    B3-20261112-00017: Excl14 2,500, non-payables 4,350, deductible 66,660,
+    payable 0). The count is the same before and after the ambulance rule;
+    the synthetic soundness sweep never hits it, so G3 stands. `_has_live_covered_head`
+    should return False when the deductible can absorb the whole admissible
+    balance (lead/engine, 27 Nov 2026).
 
 ---
 
