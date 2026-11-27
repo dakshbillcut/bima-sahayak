@@ -259,7 +259,10 @@ def test_update_profile_fills_the_sex(tmp_path, message, relation, sex):
     script = Script(_tool("update_profile", {"members": [{"age": 30, "relation": relation}]}),
                     _text("What sum insured should we compare at?"))
     client = ModelClient("claude-haiku-5-5", live=False, transport=script, cache_dir=tmp_path)
-    r = conv.turn({"message": message, "use_model": True}, today=TODAY, client=client)
+    # The scripted reply is English, so the reply language is fixed to English
+    # (a Hindi turn would regenerate a reply in the wrong language).
+    r = conv.turn({"message": message, "use_model": True, "lang": "en"}, today=TODAY,
+                  client=client)
     m = r["profile"]["members"]
     assert m["source"] == "chat" and m["value"][0]["sex"] == sex
     assert m["note"] and sex in m["note"]
