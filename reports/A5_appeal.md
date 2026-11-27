@@ -111,6 +111,13 @@ re-scored with no new call. The 15, verbatim context, are in Part 2 of
 `tools/letter_review.html` for the owner to confirm (C7); this classification
 is the session's own reading until then.
 
+**Owner's reading (C7, 27 Nov 2026; supersedes the session's): 1 real error,
+14 the lock's mistakes.** The owner differs on row 2 (R03): "clause 13(1)(b)
+of the Insurance Ombudsman Rules" is the correct provision, so it is a lock
+error; the lock now reads that phrase as rule 13(1)(b) (`6763206`). Real
+first-draft errors: Haiku 1/150 (the wrong discharge date), Sonnet 0/150,
+Opus 0/150. Details: `reports/A5_letter_review.md`.
+
 | # | Model | Flagged | Context (abridged) | Verdict |
 |---|---|---|---|---|
 | 1 | Haiku | date `2024-09-24` | "discharged on 2024-09-24. [Correction: the fact sheet gives discharge as 2024-08-24 ...]" | **model error** (wrong date) |
@@ -155,11 +162,15 @@ to 40 times cheaper than Sonnet or Opus. Its drafts carry fewer figures (3,571
 against 4,221 to 4,371): shorter letters, not missing facts (0/75 Ombudsman
 letters miss a required item).
 
-**Not wired, and an open choice for the owner:** `use_model` in the API looks
-for a `complete` method on the trained-model provider, which has none (Part 3
-answer 3), so the product cannot yet call a model. A small ledgered client
-(Haiku 5.5, `A4A5_claims`, track A, template on any refusal) is ready to add;
-the session stopped before adding it because the owner declined that step.
+**Wired (L8(a), 27 Nov 2026):** `bima.appeal.live.LetterClient`, used when the
+request sets `use_model`, the server runs online and an Anthropic key is set;
+ledgered (`A4A5_claims`, track A), cached, template on any failure. Offline
+and by default the template is served. The model was chosen by a
+pre-registered check (`reports/A5_live_prereg.md`) after the C7 fixes:
+**Haiku 5.5 passes** on 46 letters (46/46 delivered as its own, 0 fabricated
+first drafts, 0 C7 faults, $0.0016 a letter); `reports/A5_live_letters.md`.
+(Superseded: "Not wired, and an open choice for the owner"; the owner's
+decision L8(a) settled it.)
 The drafter's `max_tokens` was raised to the evaluated 16,000 (`b0ec564`); at
 the old 2,000 a model letter would have been cut off.
 
@@ -169,12 +180,24 @@ Right numbers with the wrong argument. 30 delivered letters (5 per model ×
 kind, spread over the wrongful-deduction kinds) are in
 `tools/letter_review.html` Part 1 for the owner to read (about 90 minutes),
 with model identities in `tools/letter_review_key.json`, not on the page.
-Not done yet.
+
+**Read by the owner (C7, 27 Nov 2026): 16 of 30 fine, 8 wrong argument, 6
+wrong fact** (Haiku 3/2/5, Sonnet 7/2/1, Opus 6/4/0 fine/argument/fact). Two
+faults recur: the 10% co-pay share of a disputed amount called "unexplained"
+(8), and the product's engine figure called the insurer's (6). Both are fixed
+(fact sheet, prompt, and a deterministic check, `bima.appeal.argument`); 27
+of the 30 regenerated (3 scenarios are now repudiated on Excl02) show neither
+fault in first drafts or delivered letters, by the deterministic check only.
+`reports/A5_letter_review.md`, `reports/A5_live_letters.md`.
 
 ## 5. Not done, and why
 
-* The owner's reading of the 30 letters and the 15 rejections (C7).
-* A live model client in the product (section 4.3).
+* ~~The owner's reading of the 30 letters and the 15 rejections (C7).~~ Done 27 Nov.
+* ~~A live model client in the product (section 4.3).~~ Done 27 Nov (L8(a)).
+* A person's reading of the 27 regenerated letters (checked deterministically only).
+* Two wrong facts the fixes do not target (L16 "total deducted"; L20 an
+  arithmetic slip) are not covered by a deterministic check beyond the
+  relabelled "total deducted".
 * Real disputes: every scenario is synthetic.
 * The insurer's claim number is not read from the settlement letter; the
   letter leaves "[claim number]" for the user.

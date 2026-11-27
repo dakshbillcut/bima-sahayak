@@ -344,17 +344,23 @@ review (C1)**; the final rows come from `python scripts/import_r6_review.py tool
 | N-R6-5 | C1 review page: 161 items (141 undecided cells, 30 of them optional; 20 agreed cells for the audit) | — | `tools/r6/review.html` |
 | N-SPEC-1 | Of 130 parsed specs, **110** are standalone hospitalisation products; 8 not hospitalisation (4 PA, 3 out-patient, 1 drone), 8 add-ons, 3 narrow in-patient (2 surrogacy, PM-JAY), 1 home-and-health package. Agent-judged. **Pending the owner:** V1-1 ("133 parsed, 123 in-patient indemnity") is not restated | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
 
-### Hand checks C1, C3, C4 (26 Nov)
+### Hand checks C1, C2, C3, C4, C7 (record page; re-imported 27 Nov)
 
-Provenance for every row: one set of answers per check, entered under the owner's account; the owner's statement (26 Nov): every answer was worked out by hand and loaded into the page together with a script. One reader, so no between-person agreement. C3 minutes are the kit's estimates, not measured.
+Provenance for every row (owner's statement, 26 Nov 2026, lead prompt L2): "Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script." Source: the record page "Bima Sahayak Hand Checks" (artifact `4pT9833wD9sJ1ZycruZdGJ`), exports in `tools/` (`0b2dc0f`, `tools/AMEY_EXPORT_NOTE.md`). C3 and C4: two people (Daksh, Amey); C1, C2, C7: one (Daksh). **Minutes were not recorded** (no row reports a time). The hub-based import of `387f786` is superseded (rows in the table below; its files are in git at `387f786`).
 
 | ID | Number | n / interval | File |
 |---|---|---|---|
-| N-R6-6 | C1 audit: agreed annotator values not confirmed by the review **1 / 20 = 0.05** | Wilson [0.009, 0.236] | `results/r6_review.json` → `audit` |
-| N-R6-7 | Silver after review: 254 values, 119 "not stated", 2 undecided ("can't tell") | 375 cells | same |
-| N-R6-8 | **Parser v. silver after review, hosp21: precision 0.752 [0.665, 0.829] (n 169), recall 0.529 [0.452, 0.603] (n 240)**; all25 P 0.738, R 0.532; hosp19 P 0.775, R 0.554. Weakest: ICU recall 1/13, exempt heads 0/12, proportionate deduction 4/19, room limit P 3/13 | policy-cluster bootstrap | same → `sets` |
-| N-R6-9 | Annotators v. silver after review, hosp21: A (Claude) P 0.950, R 0.871; B (Gemini) P 0.885, R 0.771 | same | same |
-| N-C3-1 | **Engine v. hand calculation: 40 / 40 within Rs 1** | Wilson [0.912, 1.0] | `results/b3_handcalc.json`; `reports/B3_handcalc.md` |
+| N-R6-6b | C1 audit: agreed annotator values not confirmed by the review **2 / 20 = 0.10** (`p01:co_pay_condition`, `p17:proportionate_deduction`) | Wilson [0.028, 0.301] | `results/r6_review.json` → `audit`; `reports/R6_review.md` |
+| N-R6-7b | Silver after review: **265 values, 110 "not stated", 0 undecided**; every cell in `results/r6_silver_reviewed.csv` | 375 cells | same |
+| N-R6-8b | **Parser v. silver after review, hosp21: precision 0.741 [0.656, 0.818] (n 170), recall 0.514 [0.441, 0.585] (n 245)**; all25 P 0.728 [0.646, 0.800], R 0.506 [0.435, 0.572]; hosp19 P 0.764 [0.689, 0.831], R 0.539 [0.477, 0.606]. Weakest (hosp21): ICU recall 1/13, exempt heads 0/14, proportionate deduction recall 4/19, room limit P 3/13 | policy-cluster bootstrap; per field Wilson | same → `sets`; `python scripts/import_r6_review.py tools/r6/r6_review_Daksh.csv` |
+| N-R6-9b | Annotators (models) v. silver after review, hosp21: A (Claude) P 0.937, R 0.845; B (Gemini) P 0.900, R 0.771 | same | same |
+| N-C3-1b | **Engine v. hand calculation, two people: Daksh 40 / 40, Amey 40 / 40 within Rs 1**; the two agree with each other on 40 / 40 (repudiated or not: 40 / 40). No disagreement to settle; 5 claims carry a judgement note (gallstones as "calculus", ICU limit as the eligible rate), listed for the two to confirm | each Wilson [0.912, 1.0] | `results/b3_handcalc.json`; `reports/B3_handcalc.md`; `python scripts/import_handcalc.py tools/handcalc/results_daksh.csv tools/handcalc/results_amey.csv` |
+| N-C2-1 | **A2 "My policy" v. hand check: 30 / 30 within Rs 1** (10 users x 3 room rates), 30 / 30 with the independent calculator; four differences of 4-5 paise (U12, U24) | Wilson [0.886, 1.0] | `results/a2_handcheck.json`; `reports/A2_handcheck.md`; `python scripts/import_c2_handcheck.py tools/handcheck_a2/results_daksh.csv` |
+| N-C7-1 | **A5: 30 delivered model letters read: 16 fine, 8 wrong argument, 6 wrong fact** (all passed the fact lock). Haiku 3/2/5, Sonnet 7/2/1, Opus 6/4/0 | fine 16/30 [0.361, 0.698] | `results/c7_letter_review.json`; `reports/A5_letter_review.md` |
+| N-C7-2 | Recurring faults (owner's notes): 10% co-pay share called "unexplained" **8 / 30**; product's engine figure called the insurer's **6 / 30** | 30 | same |
+| N-C7-3 | **Lock rejections in the 450 first drafts: 1 real error, 14 the lock's mistakes** (session's own reading had been 2 v. 13; the owner differs on R03, "clause 13(1)(b) of the Insurance Ombudsman Rules", now read as a rule). Real first-draft errors: Haiku 1/150, Sonnet 0/150, Opus 0/150 | 15 | same → `part2` |
+| N-C7-4 | After the fixes, the 27 C7 letters that still have an appeal regenerated: **both faults 0 in delivered letters and 0 in first drafts** (before, same 27: co-pay 8, engine to insurer 5 by the notes); 0 lock violations; 27/27 model-delivered. Deterministic checks only; not read by a person | 27 | `results/a5_live_letters.json`; `reports/A5_live_letters.md` |
+| N-A5L-1 | **Live letter model (L8(a)): Haiku 5.5 passes the pre-registered P1-P6** on 46 letters: 46/46 model-delivered, 0 fabricated first drafts [0, 0.077], 0 C7 faults, 0/22 Ombudsman letters missing a rule 14(2) item, **$0.0016 a letter** | 46 | same; `reports/A5_live_prereg.md` |
 | N-B6-5 | Human labels (300 clauses; 102 dev, 198 test): prevalence undefined term 16%, ambiguous 6%, not a clause 4.7%, discretionary 4%, hidden limitation 2.7%, conflicting 0 | 300 | `results/b6_gold.json`; `data/benchmarks/b6/gold.json` |
 | N-B6-6 | **B6 classifier on the human test set (mean of 5 seeds, 0.50): macro-F1 0.368** over the 4 flags with test positives; Claude pre-labels 0.399, Gemini 0.280. Per flag F1: discretionary 0.71, undefined term 0.47, hidden limitation 0.18, ambiguous 0.11 | 198 test clauses | `results/b6_gold_scores.json`; `python scripts/score_b6_on_gold.py` |
 | N-B6-7 | **No flag reaches 0.80 precision on the human dev set** (with >= 10 predictions): no display threshold; per docs/TERM_FLAGS.md flags show only as "possible" | 102 dev | same |
@@ -363,6 +369,13 @@ Provenance for every row: one set of answers per check, entered under the owner'
 
 | Old | New | Reason |
 |---|---|---|
+| N-R6-6 C1 audit 1/20 (hub, `387f786`) | N-R6-6b 2/20 | superseded: the owner chose the record page (L3); the hub answer set is not the record |
+| N-R6-7 silver 254 / 119 / 2 (hub) | N-R6-7b 265 / 110 / 0 | same |
+| N-R6-8 parser hosp21 P 0.752, R 0.529 (hub) | N-R6-8b P 0.741, R 0.514 | same |
+| N-R6-9 annotators A 0.950/0.871, B 0.885/0.771 (hub) | N-R6-9b A 0.937/0.845, B 0.900/0.771 | same |
+| N-C3-1 engine 40/40, one reader, "minutes are the kit's estimates" (hub) | N-C3-1b two people, each 40/40, 40/40 with each other; minutes not recorded | same; and the hub converter had filled blank minutes with the kit's printed estimates (withdrawn, `abf55a9`) |
+| A5 lock rejections "2 model errors, 13 lock errors" (session's reading, `reports/A5_appeal.md` 4.1) | N-C7-3 1 v. 14 | the owner's reading (C7 Part 2) |
+| A5 re-scored first drafts Haiku 2/150 = 1.3% | 1/150 real errors (owner); the fixed lock now passes R03 | R03 was the lock's mistake |
 | N-R6-4 parser v. pre-review silver (P 0.79/0.82, R 0.52/0.58) | N-R6-8 (P 0.752, R 0.529, hosp21) | provisional until the C1 review; now scored against the reviewed silver |
 | N-B6-4 classifier macro-F1 0.821 on silver-dev | N-B6-6 0.368 on the human test set | silver-dev is two models' agreement; on human labels the classifier does not beat the Claude pre-labels |
 | V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); the human re-check (C6) was dropped by the owner on 18 Nov, so they stay withdrawn; D1 and D2 are builder-checked only |

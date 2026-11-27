@@ -820,17 +820,23 @@ set), and A1 paraphrases v1–v4 (written after the n = 12 run). Whether the
 honest framing: the LLM experiments have no held-out tuning set, and their
 debug claims are the first claims of every test set.
 
-### 22. Hand checks imported (26 Nov 2026, Track B)
+### 22. Hand checks (imported 26 Nov from the hub, superseded; re-imported 27 Nov from the record page)
 
-**Provenance:** one set of answers per check, entered under the owner's account; the owner's statement (26 Nov): every answer was worked out by hand and loaded into the page together with a script. Checks C1, C2, C3, C4 and C7 have one reader; C5, C6 and C8 were dropped (section 18).
+**Provenance (owner's statement, 26 Nov 2026, lead prompt L2):** "Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script." In the paper: hand-check labels were made by hand by the two authors; R6 annotators A (Claude) and B (Gemini) are model annotators. Record: the page "Bima Sahayak Hand Checks" (artifact `4pT9833wD9sJ1ZycruZdGJ`), exports in `tools/` (L3). C3 and C4 have two annotators (Daksh, Amey); C1, C2 and C7 one (Daksh). Minutes were not recorded. C5, C6 and C8 were dropped (section 18). The hub-based import of `387f786` is superseded (rows kept below, marked).
 
 | Item | What | n / interval | File |
 |---|---|---|---|
-| C1 (R6 review) | 161 items reviewed (131 required, 30 optional); audit of 20 agreed cells: 1 not confirmed (0.05 [0.009, 0.236]); silver 254 values, 119 "not stated", 2 undecided | 375 cells | `results/r6_review.json`, `tools/r6/r6_review_Daksh.csv` |
-| C1 parser score | v. silver after review, hosp21: P 0.752 [0.665, 0.829], R 0.529 [0.452, 0.603]; annotator A P 0.950 / R 0.871, B P 0.885 / R 0.771 | policy-cluster bootstrap | same |
-| C3 | engine agrees with the hand calculation on 40 / 40 claims (within Rs 1), Wilson [0.912, 1.0]; minutes are the kit's estimates | 40 claims | `results/b3_handcalc.json`, `reports/B3_handcalc.md`, `tools/handcalc/results_daksh.csv` |
+| C1 (R6 review), record page | 161 items reviewed (131 required); audit of 20 agreed cells: **2 not confirmed (0.10 [0.028, 0.301])**; silver after review 265 values, 110 "not stated", 0 undecided; every cell's value in `results/r6_silver_reviewed.csv` | 375 cells | `results/r6_review.json`, `reports/R6_review.md`, `tools/r6/r6_review_Daksh.csv` |
+| C1 parser score, record page | v. silver after review, hosp21: **P 0.741 [0.656, 0.818], R 0.514 [0.441, 0.585]**; all25 P 0.728 / R 0.506; hosp19 P 0.764 / R 0.539; per field in `reports/R6_review.md`; annotator A (Claude) P 0.937 / R 0.845, B (Gemini) P 0.900 / R 0.771 | policy-cluster bootstrap | same |
+| C3, record page | **Daksh 40 / 40 and Amey 40 / 40 agree with the engine within Rs 1** (each Wilson [0.912, 1.0]); the two agree with each other on 40 / 40; no disagreement to settle; 5 claims carry a judgement note for the two to confirm together | 40 claims x 2 | `results/b3_handcalc.json`, `reports/B3_handcalc.md`, `tools/handcalc/results_{daksh,amey}.csv` |
+| C2 | A2 "My policy" v. the hand check: **30 / 30 within Rs 1** (Wilson [0.886, 1.0]); 30 / 30 with the independent calculator; four differences of 4-5 paise | 10 users x 3 rooms | `results/a2_handcheck.json`, `reports/A2_handcheck.md` |
+| C7 Part 1 | 30 delivered model letters: **16 fine, 8 wrong argument, 6 wrong fact**; faults: co-pay share called "unexplained" 8, engine figure given to the insurer 6 | 30 | `results/c7_letter_review.json`, `reports/A5_letter_review.md` |
+| C7 Part 2 | the lock's 15 first-draft rejections: **1 real error, 14 the lock's mistakes** (session's earlier reading 2 v. 13; differs on R03) | 15 | same |
+| C7 after fixes | 27 letters regenerated (3 scenarios now repudiated on Excl02): both faults 0 in first drafts and delivered letters, 0 lock violations; deterministic checks, not re-read by a person. Live model Haiku 5.5 passes the pre-registered criteria on 46 letters at $0.0016 a letter | 27; 46 | `results/a5_live_letters.json`, `reports/A5_live_letters.md`, `reports/A5_live_prereg.md` |
+| ~~C1 (hub)~~ superseded | audit 1/20; silver 254/119/2; parser hosp21 P 0.752, R 0.529; A 0.950/0.871, B 0.885/0.771 | — | `387f786`: not the record (L3) |
+| ~~C3 (hub)~~ superseded | 40/40, one reader, "minutes are the kit's estimates" | — | `387f786`: not the record (L3); minutes were estimates filled in by the converter, not measured |
 | C4 labels | 300 clauses (102 dev, 198 test), one labeller; prevalence: undefined term 16%, ambiguous 6%, not a clause 4.7%, discretionary 4%, hidden limitation 2.7%, conflicting 0 | 300 | `data/benchmarks/b6/gold.json`, `results/b6_gold.json` |
 | C4 classifier | B6 ModernBERT-large (mean of 5 seeds) on the human test set: macro-F1 0.368 (4 flags with positives); Claude pre-labels 0.399; Gemini 0.280. No flag reaches 0.80 precision on human dev with >= 10 predictions, so no display threshold | 198 test / 102 dev | `results/b6_gold_scores.json`, `scripts/score_b6_on_gold.py` |
-| C2, C7 | answers converted for Track A's importers (A2 estimate, A5 letters) | 10 users, 45 items | `tools/handcheck_a2/results_daksh.csv`, `tools/letter_review_answers_daksh.csv` |
+| ~~C2, C7 (hub)~~ superseded | answers converted for Track A's importers | — | replaced by the record-page exports and the rows above |
 | Not done | LLM zero-shot baseline for B6 (planned within the $1.46 left in `B6_termrisk`); rule-detector baseline | — | — |
 
