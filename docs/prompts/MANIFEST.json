@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/extract_prompts.py",
-  "head": "331960faa8d7",
+  "head": "52a362b5bdb7",
   "entries": [
     {
       "id": "a1_settlement_methods",
@@ -309,17 +309,22 @@
         "results/b3_main.json: run at 3c730646c9a7 (commit found in bima-trackB): identical",
         "results/a3_v3.json: run at e416966f0a28 (dirty tree): identical"
       ]
-    }
-  ],
-  "pending": [
+    },
     {
       "id": "a1_advisor_orchestrator",
       "title": "A1 advisor and explainer: the model's system prompt and tools",
+      "file": "a1_advisor_orchestrator.prompt.txt",
       "source": "src/bima/assistant/orchestrator.py",
-      "symbols": [
-        "SYSTEM"
+      "source_last_commit": "359ce0e 2026-11-27",
+      "symbols": {
+        "SYSTEM": "L26-47"
+      },
+      "body_sha256": "04edeb90038b8741587b4f760407829ffd44f52745d8de7b8f4b7abd47d2be91",
+      "runs": [
+        "A1 advisor pilot runs 1 and 2 (A1_advisor, 52 calls)"
       ],
-      "why": "lead/a1-advisor (not merged into this branch when the script was written)"
+      "run_checks": []
     }
-  ]
+  ],
+  "pending": []
 }
