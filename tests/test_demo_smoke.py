@@ -20,6 +20,7 @@ already present and does the one thing needed here.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -318,3 +319,47 @@ def test_the_ulip_screen_renders_from_its_deep_link(server, tmp_path):
     assert "ULIP / endowment true cost" in dom
     assert "It is not financial advice." in dom
     assert "Paste the illustration" in dom
+
+
+def test_the_my_policies_screen_renders_from_its_deep_link(server, tmp_path):
+    """A6: the screen is registered and renders its notice and its upload
+    promise. Its figures need clicks; tests/test_demo_portfolio.py pins them at
+    the API, through the same server-less router."""
+    if not (ROOT / "web" / "dist" / "index.html").exists():
+        pytest.skip("web/dist is not built: run `cd web && npm run build`.")
+    chrome = _chrome()
+    if not chrome:
+        pytest.skip("no Chrome available to render the page")
+    # Output to a file, not a pipe, and no crash reporter: Chrome's crashpad
+    # child can hold a pipe open after Chrome exits, and a pipe read then
+    # never ends (the smoke-test hang on this machine).
+    out = tmp_path / "dom.html"
+    # Chrome can print the DOM and then fail to exit: read what it wrote.
+    with out.open("wb") as fh, contextlib.suppress(subprocess.TimeoutExpired):
+        subprocess.run(
+            [chrome, "--headless=new", "--disable-gpu", "--disable-breakpad",
+             "--disable-crash-reporter", "--dump-dom",
+             f"--user-data-dir={tmp_path / 'chrome-profile'}",
+             "--virtual-time-budget=8000", f"{server}/#portfolio"],
+            stdout=fh, stderr=subprocess.DEVNULL, timeout=60)
+    dom = out.read_bytes().decode("utf-8", errors="ignore")
+    if not dom.strip():
+        pytest.skip("headless Chrome wrote no DOM within 60 s")
+    if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
+        pytest.skip("page did not hydrate in headless Chrome")
+    assert "My policies" in dom
+    assert "not a recommendation by a" in dom
+    assert "nothing is fetched from any" in dom
+    assert "Load the synthetic example household" in dom
+
+
+def test_step_a6_my_policies_figures_through_the_server(server):
+    """A6 (DEMO_SCRIPT.md): the demo household's figures from the running server."""
+    ex = _post(f"{server}/api/portfolio/example", {})
+    body = _post(f"{server}/api/portfolio/check", ex["request"], timeout=60)
+    t = body["underinsurance"]["totals"]
+    assert (t["basket_bill"], t["basket_you_pay_low"], t["basket_you_pay_high"]) == (
+        430645, 187373, 226373)
+    assert [g["kind"] for g in body["gaps"]] == ["no_health_cover", "waiting_period",
+                                                  "waiting_period"]
+    assert body["stored"] is False
