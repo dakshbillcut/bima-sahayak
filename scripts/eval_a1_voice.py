@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bima.assistant import explain  # noqa: E402
+from bima.eval.stats import wilson  # noqa: E402
+from bima.runprov import stamp  # noqa: E402
 from bima.schemas.policy_spec import PolicySpec  # noqa: E402
 
 VOICE = ROOT / "data" / "voice"
@@ -120,7 +122,7 @@ def main() -> None:
 
     OUT_CSV.parent.mkdir(exist_ok=True)
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -130,6 +132,10 @@ def main() -> None:
         pol = sum(r["policies_same_answer"] for r in sel)
         tot = sum(r["policies"] for r in sel)
         return f"{k}/{n}", f"{pol}/{tot} ({pol / tot:.1%})"
+
+    def ci(k: int, n: int) -> str:
+        w = wilson(k, n)
+        return f"{k}/{n} [{w.lo:.2f}, {w.hi:.2f}]"
 
     lines = [
         "# A1 voice evaluation: does the transcript lead to the right answer?",
@@ -144,12 +150,16 @@ def main() -> None:
         "question, not a verbatim transcript, and about 5% of clips were paraphrased "
         "by their speaker.",
         "",
-        "| System | Clips right on every policy | Clip x policy pairs right | English | Hindi | In explainer scope |",
+        "Intervals: Wilson 95% over clips (the clip is the unit; the 130 policies of one "
+        "clip are not independent, so the pair counts carry no interval).",
+        "",
+        "| System | Clips right on every policy [Wilson 95%] | Clip x policy pairs right | English | Hindi | In explainer scope |",
         "|---|---|---|---|---|---|",
     ]
     for name in hyps:
         sel = [r for r in rows if r["system"] == name]
         a, b = tally(sel)
+        a = ci(sum(r["right_on_all"] for r in sel), len(sel))
         en = tally([r for r in sel if r["language"] == "en"])[0]
         hi = tally([r for r in sel if r["language"] == "hi"])[0]
         sc = tally([r for r in sel if r["in_explainer_scope"]])[0]
@@ -159,13 +169,14 @@ def main() -> None:
               "numbers out for reading aloud and both systems write digits. That is the same "
               "question, but the explainer's clause search answers \"64\" and \"sixty four\" "
               "differently, so the first score counts it against speech-to-text.", "",
-              "| System | Clips right on every policy | Clip x policy pairs right |", "|---|---|---|"]
+              "| System | Clips right on every policy [Wilson 95%] | Clip x policy pairs right |",
+              "|---|---|---|"]
     for name in hyps:
         sel = [r for r in rows if r["system"] == name]
         k = sum(r["right_on_all_digits"] for r in sel)
         pol = sum(r["policies_same_answer_digits"] for r in sel)
         tot = sum(r["policies"] for r in sel)
-        lines.append(f"| {name} | {k}/{len(sel)} | {pol}/{tot} ({pol / tot:.1%}) |")
+        lines.append(f"| {name} | {ci(k, len(sel))} | {pol}/{tot} ({pol / tot:.1%}) |")
     lines += ["", "Sarvam cost: $0.0147 for 138 s of audio (A1_advisor ledger). "
               "Whisper ran locally on the lab GPU and is a comparison, not the product's path.",
               "", "## Clips not right on every policy", "",
@@ -181,7 +192,13 @@ def main() -> None:
               + ", ".join(f"{k} ({v})" for k, v in OUT_OF_EXPLAINER_SCOPE.items())
               + ". For these, agreement still shows the transcript reached the same "
               "clauses, but the answer itself is not the feature's.", ""]
-    OUT_MD.write_text("\n".join(lines), encoding="utf-8")
+    prov = stamp(script=__file__, seed=None, inputs=[VOICE / "references.csv",
+                                                     *(p for p, _ in SYSTEMS.values())])
+    git = prov["git"] or {}
+    lines += [f"Provenance: `python {prov['script']}` at git `{git.get('commit')}`"
+              f"{' (uncommitted changes)' if git.get('dirty') else ''}, {prov['utc']}, "
+              "offline, no paid call.", ""]
+    OUT_MD.write_bytes("\n".join(lines).encode("utf-8"))
     print("\n".join(lines))
 
 
