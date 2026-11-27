@@ -539,6 +539,10 @@ def score_explainer(arm: str) -> dict | None:
             sum(len({json.dumps(g["figures"]) for g in gs.values()}) == 1 for gs in full),
             len(full))
     rows_all = [r for rows in samples.values() for r in rows.values()]
+    # Every explainer question is an explainer turn; a turn routed to the
+    # advisor ("buy", "compare", a slot read from the question) is a miss.
+    out["routed_to_explainer"] = _w(sum(r["intent"] == "explain" for r in rows_all),
+                                    len(rows_all))
     out["lock"] = _lock_summary(rows_all, arm)
     out["cost_usd"] = round(sum(r.get("cost_usd", 0) for r in rows_all), 6)
     out["misses"] = sorted({iid for iid, gs in graded.items()
