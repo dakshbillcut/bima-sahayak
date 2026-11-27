@@ -277,7 +277,7 @@ bootstrap, 10,000 resamples, seed 20261014).
 
 ## Pending from the build plan (filled as each lands)
 
-V2 fact-lock violation rate and V3 answer accuracy (Track A). A3 v2 is A3v2-0 to A3v2-3. V1 steps 2–4 are rows V1-6 to V1-9; R2 is L-R2a to L-R2c; R3 is C6b and
+V2 fact-lock violation rate and V3 answer accuracy (Track A); the A1 explainer, advisor and lock are N-A1-1 to N-A1-15 (28 Nov). A3 v2 is A3v2-0 to A3v2-3. V1 steps 2–4 are rows V1-6 to V1-9; R2 is L-R2a to L-R2c; R3 is C6b and
 C6c; R5 is A1-11 to A1-13 and C3b; R4, R8, W1, W4, W5 research and R7 are in the
 Track B add-ons section.
 
@@ -375,6 +375,28 @@ review (C1)**; the final rows come from `python scripts/import_r6_review.py tool
 | N-R6-5 | C1 review page: 161 items (141 undecided cells, 30 of them optional; 20 agreed cells for the audit) | — | `tools/r6/review.html` |
 | N-SPEC-1 | Of 130 parsed specs, **110** are standalone hospitalisation products; 8 not hospitalisation (4 PA, 3 out-patient, 1 drone), 8 add-ons, 3 narrow in-patient (2 surrogacy, PM-JAY), 1 home-and-health package. Agent-judged. Owner decision L6 (27 Nov): V1 restated on the 110 (V1-1b, V1-5b, V1-7c to V1-9b, W4-1b); the 8 not hospitalisation leave the demo library; add-ons shown as riders | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
 
+### A1 advisor, explainer and voice (step 5, 28 Nov; synthetic; `results/a1_eval.json`, `python scripts/eval_a1_step5.py score`)
+
+Pre-registered in `reports/A1_eval_prereg.md` (`3f300f9`) after the sets were committed (`1315fbc`, `17a81f6`). Report: `reports/A1_advisor.md` section 3. Post hoc rows say so.
+
+| ID | Number | n / interval | Notes |
+|---|---|---|---|
+| N-A1-1 | **Orchestrator decision: neither Haiku 5.5 nor Sonnet 5.5 passes P1-P10; the template path stays the default.** Haiku fails P5 (final reply describes the report 7/50), P7 (scenario 104/150), P8 (abstention F1 0.703); Sonnet fails P4 (task success 44/50), P5 (27/50), P7 (113/150), P8 (0.739), P9 (consistency 312/350) | 50 dialogues; 350 × 3 | P7/P8 fail mostly on declines that quote a policy figure (see N-A1-7) |
+| N-A1-2 | **Shortlist v. independent script (100 profiles):** basket out-of-pocket within ₹1 **100/100**; not-eligible set 78/100; ordered list 0/100 as pre-registered, **100/100** on the common set with a case-folded name tie-break | Wilson [0.963, 1.0] / [0.689, 0.850] / [0, 0.037] | all 74 differing pairs explained: 44 independent wrong (adult ages applied to children), 22 product wrong (age 0 v. a 91-day minimum excluded), 8 spec ambiguity (maternity wait, no planned date) |
+| N-A1-3 | **Eligibility filter as a "not eligible" detector:** P 0.983, R 0.967, **F1 0.975** (TP 1,273, FP 22, FN 44) v. the independent script; **F1 0.991** [0.975, 1.0] (FN 0) v. the adjudicated truth | 11,000 pairs, bootstrap over 100 profiles; F1 [0.952, 0.987] | three-state agreement 10,926/11,000 |
+| N-A1-4 | **Dialogue slot accuracy:** template **0.659** (110/167), Haiku 5.5 **0.970** (162/167), Sonnet 5.5 **0.964** (161/167); task success 16/50, 45/50, 44/50 | Wilson [0.584, 0.726], [0.932, 0.987], [0.924, 0.983] | 25 English, 25 Hindi/Hinglish; post hoc, members on ages only: task success 19/50, 48/50, 49/50 |
+| N-A1-5 | **Intent routing** in dialogues: micro **F1 1.0** (explain 11/11, profile 151/151); explainer questions routed to the advisor **44/350 (12.6%)** ("buy", "pregnancy") | 162 turns / 350 | same on every arm (decided before the model) |
+| N-A1-6 | **Explainer answer accuracy, field + Hindi:** template **0.740** (185/250), Haiku 5.5 **0.975** (731/750), Sonnet 5.5 **0.979** (734/750) | [0.682, 0.790], [0.961, 0.984], [0.966, 0.987] | gold = the parse's figure (measures the explainer given the parse) |
+| N-A1-7 | **Abstention F1** (positive = abstain; 50 unanswerable × samples v. 300 others): template 0.712, Haiku 0.703 (TP 136, FP 101, FN 14), Sonnet 0.739 (TP 133, FP 77, FN 17). **Post hoc**, scenario questions out of the negatives: Haiku **0.925** [0.869, 0.967], Sonnet **0.917** [0.863, 0.960] | bootstrap over questions | 93 of Haiku's 101 false alarms are scenario declines |
+| N-A1-8 | **Scenario questions** (expected: ask for inputs, no payout figure): template 19/50, Haiku 104/150, Sonnet 113/150; post hoc (a policy figure quoted while declining is not a payout) 142/150 and 145/150 | Wilson in file | |
+| N-A1-9 | **Consistency over 3 samples** (correctness): Haiku **0.906** (317/350), Sonnet 0.891 (312/350); same figures stated 0.626 / 0.749 | [0.871, 0.932] / [0.855, 0.920] | |
+| N-A1-10 | **Citation accuracy** (template answer, shown on every arm): **0.281** (64/228) | [0.226, 0.342] | a cited page is one of the field's evidence pages |
+| N-A1-11 | **Violation rate before the lock** (independent checker, no LLM): any type Haiku **4.4%** (53/1,212), Sonnet **3.6%** (43/1,198); largest: Haiku clause 2.1%, language 1.3%; Sonnet period 1.5%, amount 0.9%, clause 0.9%; UIN and advice 0 | [3.4, 5.7]% / [2.7, 4.8]% | first attempts, dialogues + explainer |
+| N-A1-12 | **The lock as a detector, natural first attempts:** micro P 0.174, R 0.714, **F1 0.280** [0.227, 0.328] (TP 70, FP 332, FN 28); macro 0.373 (amount, clause, language, period). 332 false alarms are figures in clause quotes the model was shown; 10 misses are Hindi section words (धारा, खंड) the lock does not read | 2,410 replies | regeneration on 17% of explainer turns; returned replies 2,424/2,424 pass |
+| N-A1-13 | **The lock on planted faults:** **960/960** caught, 0 false alarms (F1 1.0 for each of 8 types) | 120 clean replies × 8 | clear faults only: an upper bound on recall |
+| N-A1-14 | **Cost per turn:** Haiku 5.5 **$0.0007**, Sonnet 5.5 **$0.012-0.015**; step 5 spent **$16.87** (5,049 calls) of `A1_advisor` | ledger | projection $18.20 |
+| N-A1-15 | **Voice, official re-score (28 Nov, current code, offline):** transcript leads to the script's answer on all 130 policies: Sarvam saaras:v4 **28/30** (English 14/15, Hindi 14/15), Whisper large-v3 24/30 | Wilson [0.79, 0.98] / [0.63, 0.90] | `reports/A1_voice.md`; `python scripts/eval_a1_voice.py`; supersedes 24/30 and 20/30 (26 Nov, before number words were read as digits) |
+
 ### Hand checks C1, C2, C3, C4, C7 (record page; re-imported 27 Nov)
 
 Provenance for every row (owner's statement, 26 Nov 2026, lead prompt L2): "Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script." Source: the record page "Bima Sahayak Hand Checks" (artifact `4pT9833wD9sJ1ZycruZdGJ`), exports in `tools/` (`0b2dc0f`, `tools/AMEY_EXPORT_NOTE.md`). C3 and C4: two people (Daksh, Amey); C1, C2, C7: one (Daksh). **Minutes were not recorded** (no row reports a time). The hub-based import of `387f786` is superseded (rows in the table below; its files are in git at `387f786`).
@@ -466,6 +488,7 @@ transcript. Script WER: the reference is the read script, not a verbatim transcr
 | N-B6-5, N-B6-6 (macro-F1 0.368), N-B6-7 | N-C4-3, N-B6-8 (owner macro 0.359; pre-registered 0.302), N-B6-12 | the hub export of one reader is replaced by the record-page exports of two annotators (L3); interim gold until adjudication; retrained model (item 3); thresholds by CV over all 300, not the dev split |
 | V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); the human re-check (C6) was dropped by the owner on 18 Nov, so they stay withdrawn; D1 and D2 are builder-checked only |
 | GPU hours 4.78 | 15.49 + | omitted A3 v2 and R2; now includes B2 v3 |
+| A1 voice, Sarvam 24/30 as written (28/30 with digits), Whisper 20/30 (26 Nov, `reports/A1_voice.md`, TASKS A1 step 4) | N-A1-15: 28/30 and 24/30 | the explainer now reads number words as digits (`numwords.py`); same clips and transcripts, official re-run 28 Nov |
 | K4 67.8% outcome-known | 69.7% | pre-dedup figure |
 | "health has no duplicates" / "167 health duplicates" | 384 | by text, not id |
 | A3 health v2 encoders 0.81–0.84, "fine-tuning beats prompting" | v3 0.69–0.73 | 2-book test; see N-A3-* |
