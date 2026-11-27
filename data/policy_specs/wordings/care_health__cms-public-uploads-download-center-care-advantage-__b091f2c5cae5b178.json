@@ -195,6 +195,76 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "2500000",
+    "5000000",
+    "7500000",
+    "10000000",
+    "20000000",
+    "30000000",
+    "60000000"
+   ],
+   "min_amount": "2500000",
+   "max_amount": "60000000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "b091f2c5cae5b178",
+    "page": 2,
+    "clause_id": "sum_insured_options",
+    "quote": "Sum Insured : 25 L/50 L/ 75 L/100 L/ 200 L/ 300 L/ 600 L",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

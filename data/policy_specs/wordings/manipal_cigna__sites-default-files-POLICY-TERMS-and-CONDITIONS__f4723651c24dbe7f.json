@@ -218,6 +218,70 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "optional",
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "maternity_cover",
+    "quote": "in an Out Patient Department ) Covered up to ` 500 II.10 Maternity Expenses Not Available Covered upto ` 15,000 for normal delivery and ` 25,000 for C- S",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": 48,
+  "evidence": [
+   {
+    "doc_id": "f4723651c24dbe7f",
+    "page": 2,
+    "clause_id": "maternity_waiting_months",
+    "quote": "for normal delivery and ` 25,000 for C- Section per event, after a Waiting Period of 48 months Covered upto 50,00",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

@@ -48,22 +48,10 @@
   "extractor": "not stated in document"
  },
  "co_pay": {
-  "value": {
-   "percent": "10",
-   "applies_when": "always",
-   "age_threshold": null
-  },
-  "evidence": [
-   {
-    "doc_id": "c7129fd19a356f30",
-    "page": 10,
-    "clause_id": "co_pay",
-    "quote": "f the balance amount subject to the available Sum Insured. 2. The applicable Co-payment will increase by 10% per Claim in the Policy Year following the Insured Person (or eldest Insured Person in the case of a Floater cover) attaining Age 71. If an Insured Person (or eldest Insured Person in the case of a Floater cover) attains age 71 years during the Policy Period",
-    "bbox": null
-   }
-  ],
+  "value": null,
+  "evidence": [],
   "confidence": 1.0,
-  "extractor": "wording-regex"
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim; the rate itself is on the policy schedule"
  },
  "room_rent": {
   "normal_room": {
@@ -506,6 +494,62 @@
   ],
   "confidence": 1.0,
   "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "c7129fd19a356f30",
+    "page": 21,
+    "clause_id": "maternity_cover",
+    "quote": "ZIFT, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization 15. Maternity: (Code Excl18) a. Medical treatment expenses traceable to childbirth (including complicated",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
  },
  "claims_procedure": {
   "cashless_preauth_hours": {

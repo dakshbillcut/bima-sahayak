@@ -48,22 +48,10 @@
   "extractor": "not stated in document"
  },
  "co_pay": {
-  "value": {
-   "percent": "10",
-   "applies_when": "always",
-   "age_threshold": null
-  },
-  "evidence": [
-   {
-    "doc_id": "e33a168ae932ad5b",
-    "page": 44,
-    "clause_id": "co_pay",
-    "quote": "o intimate within 7 days from date of hospitalization, an additional cumulative co-payment of 10% will be levied on your final admissible amount. This duration will be relaxed to a maximum of 9 days only for road traffic accidents.",
-    "bbox": null
-   }
-  ],
+  "value": null,
+  "evidence": [],
   "confidence": 1.0,
-  "extractor": "wording-regex"
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
  },
  "room_rent": {
   "normal_room": {
@@ -484,6 +472,62 @@
   ],
   "confidence": 1.0,
   "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "e33a168ae932ad5b",
+    "page": 33,
+    "clause_id": "maternity_cover",
+    "quote": "ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization 5.1.16. Maternity Expenses (Code-Excl18) a. Medical treatment expenses traceable to childbirth (including complicated d",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
  },
  "claims_procedure": {
   "cashless_preauth_hours": {

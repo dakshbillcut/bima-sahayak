@@ -513,6 +513,62 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "5cc0527f00713c97",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "sing due to accident subject to waiting period. II(23) 20. \u0007Delivery Expenses: Expenses for Delivery including Delivery by Caesarean section (including pre-natal and post-natal expenses) is covered up to specified limits subject to waiting periods. II(24) 2",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

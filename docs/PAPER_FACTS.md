@@ -626,8 +626,13 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
     of disagreements and 20 agreed cells), not gold (`docs/LIMITATIONS.md`
     Track B 24).
 16. **20 of the 130 parsed "health" specs are not standalone hospitalisation
-    products** (agent-judged; `docs/LIMITATIONS.md` Track B 25); headline
-    counts are unchanged pending the owner's decision.
+    products** (agent-judged; `docs/LIMITATIONS.md` Track B 25). ~~Headline
+    counts are unchanged pending the owner's decision.~~ Superseded 27 Nov
+    2026 by owner decision L6: V1 scores and coverage figures are now stated
+    on the **110** (HEADLINE V1-1b, V1-5b, V1-7c, V1-8b, V1-9b, W4-1b;
+    `reports/L6_library_restated.md`); 130 remain "parsed". On the 110:
+    clarity mean 69.09; a room-rent rule stated in **32 of 110 (29.1%)**,
+    coverage mean 59.66; no findable definitions section 78 of 110 (70.9%).
 
 ### 19. Things worth knowing that no task covers
 
@@ -698,7 +703,9 @@ round-robin over insurers (`tools/r6/selection.json`). 15 fields
 | Parser v. each family alone, hosp21, N | v. annotator A (Claude): P 0.744 [0.673, 0.810], R 0.552 [0.478, 0.625]; v. annotator B (Gemini): P 0.782 [0.722, 0.841], R 0.562 [0.486, 0.638] | — | same |
 | Parser weak spots (hosp21, N) | room limit P 1/9 (5 of the misses are a room category the parser filled where neither annotator found a room limit stated); ICU R 0/7; exempt heads R 0/5; proportionate deduction R 5/16 | Wilson in file | same |
 | C1 review page | 161 items: 141 undecided cells (one-sided, disagree or unanchored in either view; 30 of them on the four non-hospitalisation policies, optional) + 20 agreed cells at seed 20261118; about one minute each | — | `tools/r6/review.html`; importer `scripts/import_r6_review.py` |
-| Specs that are not hospitalisation products | of 130: 110 standalone hospitalisation; 8 not hospitalisation (4 personal accident, 3 out-patient, 1 drone); 8 add-ons; 3 narrow (2 surrogacy, PM-JAY); 1 home-and-health package. UIN codes: HLIP 98, HLGP 15, HLIA 7, PAIP 2, PAGP 1, none 7. Agent-judged; V1-1 not restated (owner asked first) | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
+| Specs that are not hospitalisation products | of 130: 110 standalone hospitalisation; 8 not hospitalisation (4 personal accident, 3 out-patient, 1 drone); 8 add-ons; 3 narrow (2 surrogacy, PM-JAY); 1 home-and-health package. UIN codes: HLIP 98, HLGP 15, HLIA 7, PAIP 2, PAGP 1, none 7. Agent-judged. ~~V1-1 not restated (owner asked first)~~ superseded 27 Nov: restated on the 110 (owner decision L6) | 130 specs | `results/spec_product_lines.json`; `python scripts/check_spec_product_lines.py` |
+| V1 on the 110 standalone hospitalisation products (L6, 27 Nov) | clarity 110/110, mean 69.09 (28.0–97.0); coverage 32/110 (29.1% state a room-rent rule), mean 59.66 (37.4–80.0), 11 distinct, tau-b v. basket B +0.921; no definitions section 78 (70.9%), dangling reference 49, discretionary 42, standard exclusion without code 33; portability clause 68/110. Was, on 133: 133/133, 69.07; 35/133 (26.3%), 60.63; 93 (69.9%); 69/133 | 110 | `results/v1_scores.json`; `reports/L6_library_restated.md` |
+| Eligibility facts in the wordings (27 Nov) | of the 110: any entry age 13 (11.8%), sum-insured options 11 (10.0%), maternity cover determined 90 (81.8%: 60 excluded, 19 base, 11 optional), maternity wait 7, maternity sub-limit 3. Precision 46/47 (0.979 [0.889, 0.996]) on a fixed-seed sample after fixes; 40/49 before. Agent-judged | 110; 47 | `results/eligibility_facts.json` |
 
 ---
 

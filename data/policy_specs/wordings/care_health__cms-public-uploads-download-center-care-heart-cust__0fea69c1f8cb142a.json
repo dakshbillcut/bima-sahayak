@@ -51,7 +51,7 @@
   "value": null,
   "evidence": [],
   "confidence": 1.0,
-  "extractor": "co-payment applies only in a stated circumstance (not representable): 'ICU charges : up to 2% of SI per day (SI 2-4 L) and No Limit (SI 5-10 L) Specified Co-payment percentage applicable on e'"
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
  },
  "room_rent": {
   "normal_room": {
@@ -186,6 +186,75 @@
   ],
   "confidence": 1.0,
   "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "200000",
+    "300000",
+    "400000",
+    "500000",
+    "700000",
+    "1000000"
+   ],
+   "min_amount": "200000",
+   "max_amount": "1000000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "0fea69c1f8cb142a",
+    "page": 2,
+    "clause_id": "sum_insured_options",
+    "quote": "Sum Insured : 2L/3L/4L/5L/7L/10L",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
  },
  "claims_procedure": {
   "cashless_preauth_hours": {

@@ -277,6 +277,179 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": {
+   "value": null,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 49,
+    "clause_id": "entry_age_min",
+    "quote": "pto ₹500lakhs 5.31 ENTRY AGE: There is no Minimum or Maximum entry age for new policyholders. The premium wil",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_max": {
+  "value": {
+   "value": null,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 49,
+    "clause_id": "entry_age_max",
+    "quote": "pto ₹500lakhs 5.31 ENTRY AGE: There is no Minimum or Maximum entry age for new policyholders. The premium wil",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_min": {
+  "value": {
+   "value": 1,
+   "unit": "days"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 3,
+    "clause_id": "child_entry_age_min",
+    "quote": "d below: A. Legally wedded spouse. B. Dependent Children (i.e. natural or legally adopted) between the ages of day one to 18 years. If the child above 18 years is financi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_max": {
+  "value": {
+   "value": 18,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 3,
+    "clause_id": "child_entry_age_max",
+    "quote": "d below: A. Legally wedded spouse. B. Dependent Children (i.e. natural or legally adopted) between the ages of day one to 18 years. If the child above 18 years is financi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "200000",
+    "300000",
+    "400000",
+    "500000",
+    "600000",
+    "700000",
+    "800000",
+    "900000",
+    "1000000",
+    "1200000",
+    "1500000",
+    "1800000",
+    "2000000",
+    "2500000",
+    "3000000",
+    "4000000",
+    "5000000",
+    "7500000",
+    "10000000",
+    "15000000",
+    "20000000",
+    "25000000",
+    "50000000"
+   ],
+   "min_amount": "200000",
+   "max_amount": "50000000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 2, 3, 4, 5, 6, 7, 8, 9 and 10 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 3,4,5,6,7,8,9 and 10 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 3, 5, 7, 10, 12, 15, 18,20, 25,30,40 and 50 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 5,7,10,12,15,18, 20,25,30,40 and 50 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 7, 10, 15, 20, 25, 50, 75, 100, 150, 200, 250, and 500 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 10, 15, 20, 25, 50, 75, 100, 150, 200, 250, and 500 lakhs",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": "optional",
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 21,
+    "clause_id": "maternity_cover",
+    "quote": "ENSES AND NEWBORN BABY COVER UNDER ELITE AND ROYAL PLAN A. MATERNITY EXPENSES: The Company shall pay the Medical Expenses incurred as an In-patient for deliver",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

@@ -220,6 +220,87 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "300000",
+    "500000"
+   ],
+   "min_amount": "300000",
+   "max_amount": "500000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "3094729709966717",
+    "page": 2,
+    "clause_id": "sum_insured_options",
+    "quote": "Sum Insured : 3 Lac / 5 Lac",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "3094729709966717",
+    "page": 2,
+    "clause_id": "maternity_cover",
+    "quote": "ider , in an emergency situation covered up to Rs.1000. 4. Maternity Cover (including Pre-natal & Post natal Expenses) - Maternity expenses including Pre-natal & Post-natal Expenses w.r.t Hospitalization of Insured Person for the Child's delivery , covered up to amount specified in the Policy Schedule. Applicable f",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": 9,
+  "evidence": [
+   {
+    "doc_id": "3094729709966717",
+    "page": 6,
+    "clause_id": "maternity_waiting_months",
+    "quote": "ed after 36 months Maternity wait period : 9 months (Joy Today) and 2 y",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

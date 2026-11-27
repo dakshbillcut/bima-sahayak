@@ -1,10 +1,10 @@
 {
   "available": true,
   "summary": {
-    "n_specs": 133,
-    "n_clarity_scored": 133,
-    "n_coverage_scored": 35,
-    "n_no_room_rule": 98,
+    "n_specs": 110,
+    "n_clarity_scored": 110,
+    "n_coverage_scored": 32,
+    "n_no_room_rule": 78,
     "n_no_text": 0,
     "eligible_detectors": [
       "D1",
@@ -14,21 +14,84 @@
     ],
     "excluded_detectors": [],
     "basket_size": 12,
-    "kendall_tau_b_vs_basket_b": 0.9297,
-    "tau_paired_on": 35,
-    "distinct_coverage_scores": 12,
+    "kendall_tau_b_vs_basket_b": 0.9205,
+    "tau_paired_on": 32,
+    "distinct_coverage_scores": 11,
     "distinct_coverage_scores_basket_b": 8,
     "clarity_tau_b_under_weight_perturbation": {
       "draws": 20,
-      "min": 0.8346,
-      "median": 0.9164,
-      "max": 0.9809
+      "min": 0.8394,
+      "median": 0.9186,
+      "max": 0.9822
     },
-    "clarity_mean": 69.07,
-    "coverage_mean": 60.63,
-    "mean_defaults_used": 3.54
+    "clarity_mean": 69.09,
+    "clarity_range": [
+      28.0,
+      97.0
+    ],
+    "coverage_mean": 59.66,
+    "coverage_range": [
+      37.4,
+      80.0
+    ],
+    "mean_defaults_used": 3.59,
+    "findings_policies": {
+      "no definitions section": 78,
+      "dangling cross-reference": 49,
+      "discretionary language": 42,
+      "standard exclusion without its code": 33,
+      "reference chains of depth >= 3": 35,
+      "undefined terms used more than once": 32
+    },
+    "by_insurer": {
+      "aditya_birla_health": {
+        "policies": 15,
+        "clarity_mean": 67.5,
+        "coverage_scored": 0,
+        "coverage_mean": null
+      },
+      "care_health": {
+        "policies": 30,
+        "clarity_mean": 67.0,
+        "coverage_scored": 13,
+        "coverage_mean": 63.9
+      },
+      "manipal_cigna": {
+        "policies": 1,
+        "clarity_mean": 54.0,
+        "coverage_scored": 0,
+        "coverage_mean": null
+      },
+      "niva_bupa": {
+        "policies": 31,
+        "clarity_mean": 62.6,
+        "coverage_scored": 7,
+        "coverage_mean": 39.1
+      },
+      "oriental": {
+        "policies": 1,
+        "clarity_mean": 57.6,
+        "coverage_scored": 1,
+        "coverage_mean": 80.0
+      },
+      "star_health": {
+        "policies": 32,
+        "clarity_mean": 79.0,
+        "coverage_scored": 11,
+        "coverage_mean": 65.9
+      }
+    },
+    "population": "110 standalone hospitalisation products (owner decision L6)",
+    "n_parsed": 130,
+    "product_lines": {
+      "add_on": 8,
+      "hospitalisation": 110,
+      "narrow_hospitalisation": 3,
+      "not_hospitalisation": 8,
+      "package_optional_health": 1
+    }
   },
   "on_screen": "These scores describe the wording and the money paid on a standard set of claims. They are not a recommendation to buy or not buy a policy.",
-  "computed_at": "2026-11-15T21:43:43+00:00",
+  "computed_at": "2026-11-27T17:33:08+00:00",
   "script": "scripts\\run_policy_scores.py"
 }

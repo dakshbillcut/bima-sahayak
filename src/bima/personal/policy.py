@@ -32,6 +32,7 @@ from typing import Generic, Literal, TypeVar
 
 from pydantic import BaseModel, Field
 
+from .. import library
 from ..schemas.policy_spec import CoPay, Limit, LimitBasis, Money, PolicySpec
 from ..schemas.provenance import Evidence, Sourced
 
@@ -222,31 +223,47 @@ def _index() -> list[dict]:
             continue
         rows.append({"doc_id": d.get("doc_id"), "uin": d.get("uin"),
                      "insurer": d.get("insurer"),
-                     "product_name": d.get("product_name"), "path": str(path)})
+                     "product_name": d.get("product_name"), "path": str(path),
+                     "shown": library.in_demo_library(d.get("doc_id")),
+                     **library.describe(d.get("doc_id"))})
     return rows
 
 
 def search_library(query: str, limit: int = 20) -> list[dict]:
-    """Find parsed policies by UIN, insurer or product name (substring)."""
+    """Find parsed policies by UIN, insurer or product name (substring).
+
+    The 8 specs that are not hospitalisation products (personal accident,
+    out-patient only, a drone policy) are not in the demo library (owner
+    decision L6); riders come back with ``rider: true``. See ``bima.library``.
+    """
     q = " ".join(query.lower().split())
     if len(q) < 2:
         return []
     words = q.replace("-", " ").replace("_", " ").split()
     hits = []
     for row in _index():
+        if not row["shown"]:
+            continue
         # The file name is searched too: it carries the insurer's URL words
         # ("active-one", a variant), which people also type (Track B, 16 Nov).
         hay = " ".join([*(str(row[k] or "") for k in ("uin", "insurer", "product_name")),
                         Path(row["path"]).stem])
         hay = hay.lower().replace("-", " ").replace("_", " ")
         if all(w in hay for w in words):
-            hits.append({k: row[k] for k in ("doc_id", "uin", "insurer", "product_name")})
+            hits.append({k: row[k] for k in ("doc_id", "uin", "insurer", "product_name",
+                                             "product_line", "rider", "product_line_label")})
     hits.sort(key=lambda r: (r["insurer"] or "", r["product_name"] or ""))
     return hits[:limit]
 
 
 def load_spec(doc_id: str) -> PolicySpec | None:
-    """One parsed policy from the library, by doc_id or exact UIN."""
+    """One parsed policy from the library, by doc_id or exact UIN.
+
+    Every parsed spec loads by its exact id, including the 8 left out of the
+    demo library (L6): they are not listed or searchable, but a caller that
+    already holds the id (the A2 evaluation, the term-flag library, an older
+    fixture) still gets the spec. The search is where L6 applies.
+    """
     key = doc_id.strip()
     for row in _index():
         if key in (row["doc_id"], row["uin"]):

@@ -128,7 +128,7 @@ def main() -> None:
         found = result.fields_found
         informative = sorted(f for f in found if f in ENGINE_FIELDS)
         out_name = f"{insurer}__{_slug(path.stem)}__{spec.doc_id}.json"
-        (OUT_SPECS / out_name).write_text(spec.model_dump_json(indent=1), encoding="utf-8")
+        (OUT_SPECS / out_name).write_bytes(spec.model_dump_json(indent=1).encode("utf-8"))
         how, name_page, name_quote = result.product_name_source
         entry.update(status="parsed", spec=f"data/policy_specs/wordings/{out_name}",
                      uin=spec.uin, product_name=spec.product_name,

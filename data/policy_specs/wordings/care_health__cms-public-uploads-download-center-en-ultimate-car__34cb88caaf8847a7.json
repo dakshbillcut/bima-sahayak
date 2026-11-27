@@ -59,7 +59,7 @@
   "value": null,
   "evidence": [],
   "confidence": 1.0,
-  "extractor": "co-payment applies only in a stated circumstance (not representable): 're any benefits are payable by the Company and is on aggregate basis for all claims in a policy year 3.2.1 8 19. Co-Paym'"
+  "extractor": "co-payment 20% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
  },
  "room_rent": {
   "normal_room": {
@@ -228,6 +228,54 @@
   ],
   "confidence": 1.0,
   "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
  },
  "claims_procedure": {
   "cashless_preauth_hours": {

@@ -473,6 +473,92 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": {
+   "value": 3,
+   "unit": "months"
+  },
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 5,
+    "clause_id": "child_entry_age_min",
+    "quote": "g as they continue to be married iii. Dependent Children (upto 3) (i.e. natural or legally adopted) between the age 3 months to 25 years. Product Name: Activ Health, Product UI",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_max": {
+  "value": {
+   "value": 25,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 5,
+    "clause_id": "child_entry_age_max",
+    "quote": "g as they continue to be married iii. Dependent Children (upto 3) (i.e. natural or legally adopted) between the age 3 months to 25 years. Product Name: Activ Health, Product UI",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "optional",
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 50,
+    "clause_id": "maternity_cover",
+    "quote": "ule / Product Beneﬁt Table. (39) Maternity Expenses i. Maternity Expenses: What is covered Where Maternity Expenses is opted as an Optional Cover un",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": 48,
+  "evidence": [
+   {
+    "doc_id": "c9baf8e38cb5b530",
+    "page": 50,
+    "clause_id": "maternity_waiting_months",
+    "quote": "to the Maternity Sum Insured speciﬁed in the Policy Schedule after a waiting period of 48 months from the inception",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

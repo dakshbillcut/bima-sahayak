@@ -45,6 +45,7 @@ from ..schemas.policy_spec import (
 )
 from ..schemas.provenance import Evidence, Sourced
 from .cis_parser import UIN
+from .eligibility import entry_ages, maternity, sum_insured_options
 from .wording_parser import (
     HEAD_SYNONYMS,
     PROPORTIONATE,
@@ -460,6 +461,17 @@ OPTIONAL = re.compile(
 CO_PAY_CONDITION = re.compile(
     r"(?i)instead\s+of\s+cashless|reimbursement|consultation|\bif\b|\bwhere\b|in\s+case"
     r"|\bopted\b|\bselect")
+#: A percentage that is added to a co-payment set elsewhere: "the applicable
+#: Co-payment will increase by 10%" (Care Heart, after age 71), "an additional
+#: cumulative co-payment of 10%" (ReAssure 3.0, on late intimation). It is not
+#: the rate on every claim. Read in the co-pay span and just before it.
+CO_PAY_INCREMENT = re.compile(
+    r"(?i)\bincreas(?:e[sd]?|ing)\b|\badditional\b|\bover\s*(?:&|and)\s*above\b")
+#: "a Co-payment per Claim (as specified in the Policy Schedule)": the rate is
+#: printed on the schedule, which is not published.
+CO_PAY_ON_SCHEDULE = re.compile(
+    r"(?is)co[\s-]*pay(?:ment)?\b[^.]{0,80}?(?:as\s+)?(?:specified|mentioned|stated|shown)\s+"
+    r"(?:in|on)\s+(?:the\s+|your\s+)?(?:policy\s+)?schedule")
 
 
 def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
@@ -476,6 +488,12 @@ def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
     percent = Decimal(m.group(1))
     if not 0 < percent <= 50:
         return None, f"co-pay clause with an implausible {percent}%: {quote[:80]!r}"
+    lo, _ = doc.page_span(m.start())
+    if CO_PAY_INCREMENT.search(doc.full[max(m.start() - 40, lo): m.start()] + m.group(0)):
+        on_schedule = CO_PAY_ON_SCHEDULE.search(doc.full, max(lo, m.start() - 600), m.start())
+        return None, (f"co-payment {percent}% is an increase or additional co-payment on top "
+                      "of a rate set elsewhere, not the rate on every claim"
+                      + ("; the rate itself is on the policy schedule" if on_schedule else ""))
     if OPTIONAL.search(quote):
         return None, "co-payment is optional (buyer's choice); not a product term"
     if ZONE.search(quote):
@@ -1039,6 +1057,29 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
     if excl:
         found.append("exclusions")
 
+    # Eligibility facts (A1's filter_eligible), from parsing/eligibility.py.
+    ages = entry_ages(doc)
+    si_opts = sum_insured_options(doc)
+    mat, mat_note = maternity(doc, any(e.code == "Excl18" for e, _ in excl))
+    if mat_note:
+        notes.append(mat_note)
+
+    def elig(hit: Hit | None, clause: str, reason: str = "not stated in document"):
+        if hit is None:
+            return absent(reason)
+        found.append(clause)
+        return _src(doc, hit, clause)
+
+    if si_opts:
+        found.append("sum_insured_options")
+        si_field = Sourced(value=si_opts[0],
+                           evidence=[Evidence(doc_id=doc.doc_id, page=h.page,
+                                              clause_id="sum_insured_options", quote=h.quote)
+                                     for h in si_opts[1]],
+                           confidence=1.0, extractor=EXTRACTOR)
+    else:
+        si_field = absent("not stated in document (usually on the prospectus or schedule)")
+
     uin = UIN.search(doc.full.upper())
     exempt_field = (opt(exempt, "proportionate_exempt_heads") if exempt
                     else absent("wording does not name heads exempt from "
@@ -1072,6 +1113,15 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         ambulance_benefit=opt(amb, "ambulance"),
         waiting_periods=wait_field,
         exclusions=excl_field,
+        entry_age_min=elig(ages.get("min"), "entry_age_min"),
+        entry_age_max=elig(ages.get("max"), "entry_age_max"),
+        child_entry_age_min=elig(ages.get("child_min"), "child_entry_age_min"),
+        child_entry_age_max=elig(ages.get("child_max"), "child_entry_age_max"),
+        sum_insured_options=si_field,
+        maternity_cover=elig(mat.get("cover"), "maternity_cover",
+                             mat_note or "not stated in document"),
+        maternity_waiting_months=elig(mat.get("waiting_months"), "maternity_waiting_months"),
+        maternity_sub_limit=elig(mat.get("sub_limit"), "maternity_sub_limit"),
         claims_procedure=ClaimsProcedure(
             cashless_preauth_hours=absent(), emergency_intimation_hours=absent(),
             planned_intimation_hours=absent(), document_submission_days=absent()),

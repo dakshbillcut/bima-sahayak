@@ -1,9 +1,9 @@
 {
   "summary": {
-    "n_specs": 133,
-    "n_clarity_scored": 133,
-    "n_coverage_scored": 35,
-    "n_no_room_rule": 98,
+    "n_specs": 110,
+    "n_clarity_scored": 110,
+    "n_coverage_scored": 32,
+    "n_no_room_rule": 78,
     "n_no_text": 0,
     "eligible_detectors": [
       "D1",
@@ -13,19 +13,165 @@
     ],
     "excluded_detectors": [],
     "basket_size": 12,
-    "kendall_tau_b_vs_basket_b": 0.9297,
+    "kendall_tau_b_vs_basket_b": 0.9205,
+    "tau_paired_on": 32,
+    "distinct_coverage_scores": 11,
+    "distinct_coverage_scores_basket_b": 8,
+    "clarity_tau_b_under_weight_perturbation": {
+      "draws": 20,
+      "min": 0.8394,
+      "median": 0.9186,
+      "max": 0.9822
+    },
+    "clarity_mean": 69.09,
+    "clarity_range": [
+      28.0,
+      97.0
+    ],
+    "coverage_mean": 59.66,
+    "coverage_range": [
+      37.4,
+      80.0
+    ],
+    "mean_defaults_used": 3.59,
+    "findings_policies": {
+      "no definitions section": 78,
+      "dangling cross-reference": 49,
+      "discretionary language": 42,
+      "standard exclusion without its code": 33,
+      "reference chains of depth >= 3": 35,
+      "undefined terms used more than once": 32
+    },
+    "by_insurer": {
+      "aditya_birla_health": {
+        "policies": 15,
+        "clarity_mean": 67.5,
+        "coverage_scored": 0,
+        "coverage_mean": null
+      },
+      "care_health": {
+        "policies": 30,
+        "clarity_mean": 67.0,
+        "coverage_scored": 13,
+        "coverage_mean": 63.9
+      },
+      "manipal_cigna": {
+        "policies": 1,
+        "clarity_mean": 54.0,
+        "coverage_scored": 0,
+        "coverage_mean": null
+      },
+      "niva_bupa": {
+        "policies": 31,
+        "clarity_mean": 62.6,
+        "coverage_scored": 7,
+        "coverage_mean": 39.1
+      },
+      "oriental": {
+        "policies": 1,
+        "clarity_mean": 57.6,
+        "coverage_scored": 1,
+        "coverage_mean": 80.0
+      },
+      "star_health": {
+        "policies": 32,
+        "clarity_mean": 79.0,
+        "coverage_scored": 11,
+        "coverage_mean": 65.9
+      }
+    },
+    "population": "110 standalone hospitalisation products (owner decision L6)",
+    "n_parsed": 130,
+    "product_lines": {
+      "add_on": 8,
+      "hospitalisation": 110,
+      "narrow_hospitalisation": 3,
+      "not_hospitalisation": 8,
+      "package_optional_health": 1
+    }
+  },
+  "summary_all_parsed": {
+    "n_specs": 130,
+    "n_clarity_scored": 130,
+    "n_coverage_scored": 35,
+    "n_no_room_rule": 95,
+    "n_no_text": 0,
+    "eligible_detectors": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "excluded_detectors": [],
+    "basket_size": 12,
+    "kendall_tau_b_vs_basket_b": 0.9269,
     "tau_paired_on": 35,
     "distinct_coverage_scores": 12,
     "distinct_coverage_scores_basket_b": 8,
     "clarity_tau_b_under_weight_perturbation": {
       "draws": 20,
-      "min": 0.8346,
-      "median": 0.9164,
-      "max": 0.9809
+      "min": 0.8288,
+      "median": 0.9163,
+      "max": 0.9814
     },
-    "clarity_mean": 69.07,
-    "coverage_mean": 60.63,
-    "mean_defaults_used": 3.54
+    "clarity_mean": 69.24,
+    "clarity_range": [
+      28.0,
+      97.0
+    ],
+    "coverage_mean": 60.83,
+    "coverage_range": [
+      37.4,
+      84.1
+    ],
+    "mean_defaults_used": 3.57,
+    "findings_policies": {
+      "no definitions section": 91,
+      "dangling cross-reference": 56,
+      "discretionary language": 48,
+      "standard exclusion without its code": 45,
+      "reference chains of depth >= 3": 39,
+      "undefined terms used more than once": 39
+    },
+    "by_insurer": {
+      "aditya_birla_health": {
+        "policies": 15,
+        "clarity_mean": 67.5,
+        "coverage_scored": 0,
+        "coverage_mean": null
+      },
+      "care_health": {
+        "policies": 38,
+        "clarity_mean": 67.7,
+        "coverage_scored": 14,
+        "coverage_mean": 63.0
+      },
+      "manipal_cigna": {
+        "policies": 1,
+        "clarity_mean": 54.0,
+        "coverage_scored": 0,
+        "coverage_mean": null
+      },
+      "niva_bupa": {
+        "policies": 32,
+        "clarity_mean": 62.9,
+        "coverage_scored": 7,
+        "coverage_mean": 39.1
+      },
+      "oriental": {
+        "policies": 4,
+        "clarity_mean": 53.0,
+        "coverage_scored": 2,
+        "coverage_mean": 82.0
+      },
+      "star_health": {
+        "policies": 40,
+        "clarity_mean": 78.4,
+        "coverage_scored": 12,
+        "coverage_mean": 67.4
+      }
+    },
+    "population": "every parsed spec"
   },
   "policies": [
     {
@@ -33,6 +179,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One MAX",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 68.0,
         "penalties": {
@@ -69,6 +218,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One MAX",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -107,6 +259,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One NXT",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 68.0,
         "penalties": {
@@ -143,6 +298,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One NXT",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -181,6 +339,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One VIP Plus",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 68.0,
         "penalties": {
@@ -217,6 +378,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One VIP Plus",
       "uin": "ADIHLIP24097V012324",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -253,6 +417,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One VYTL",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 68.0,
         "penalties": {
@@ -289,6 +456,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One VYTL",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -327,6 +497,9 @@
       "insurer": "aditya_birla_health",
       "product": "Corona Kavach Policy",
       "uin": "ADIHLIP21080V012021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -366,6 +539,9 @@
       "insurer": "aditya_birla_health",
       "product": "Group Activ Health",
       "uin": "ADIHLGP22190V032122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 62.0,
         "penalties": {
@@ -406,6 +582,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ Fit (Young Adult Product)",
       "uin": "ADIHLIP22008V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 72.0,
         "penalties": {
@@ -444,6 +623,9 @@
       "insurer": "aditya_birla_health",
       "product": "Super Health Plus Top up",
       "uin": "ADIHLIP21061V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 64.0,
         "penalties": {
@@ -483,6 +665,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ Health",
       "uin": "ADIHLIP24102V052324",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 64.0,
         "penalties": {
@@ -522,6 +707,9 @@
       "insurer": "aditya_birla_health",
       "product": "Diamond",
       "uin": "ADIHLIP18077V011718",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 54.0,
         "penalties": {
@@ -566,6 +754,9 @@
       "insurer": "aditya_birla_health",
       "product": "Activ One VIP",
       "uin": "ADIHLIP27048V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 68.0,
         "penalties": {
@@ -602,6 +793,9 @@
       "insurer": "care_health",
       "product": "Arogya Sanjeevani",
       "uin": "RHIHLIP20154V011920",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -645,6 +839,9 @@
       "insurer": "care_health",
       "product": "Care Advanced",
       "uin": "CHIHLIA27059V022627",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -836,6 +1033,9 @@
       "insurer": "care_health",
       "product": "Care Advantage",
       "uin": "CHIHLIP27062V052627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -879,6 +1079,9 @@
       "insurer": "care_health",
       "product": "Care Classic",
       "uin": "CHIHLIP26048V022526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -922,6 +1125,9 @@
       "insurer": "care_health",
       "product": "Care",
       "uin": "CHIHLIP26055V092526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 52.0,
         "penalties": {
@@ -960,6 +1166,9 @@
       "insurer": "care_health",
       "product": "Care Freedom",
       "uin": "CHIHLIP26052V032526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -1003,6 +1212,9 @@
       "insurer": "care_health",
       "product": "Care Heart",
       "uin": "CHIHLIP26053V032526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -1046,6 +1258,9 @@
       "insurer": "care_health",
       "product": "Care Heart",
       "uin": "CHIHLIP26053V032526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 79.0,
         "penalties": {
@@ -1079,24 +1294,25 @@
         }
       },
       "coverage": {
-        "score": 64.5,
+        "score": 71.6,
         "reason": "",
         "defaults_used": [
+          "co-pay not stated; assumed none",
           "deductible not stated; assumed none",
           "proportionate deduction not stated; assumed it applies",
           "exempt heads not stated; assumed none exempt"
         ],
-        "n_defaults": 3,
+        "n_defaults": 4,
         "claims": [
           {
             "key": "planned_private",
             "name": "Planned surgery, private room",
             "tests": "the base case",
             "bill": 332500.0,
-            "policy_pays": 299250.0,
-            "you_pay": 33250.0,
-            "share_paid": 0.9,
-            "outcome": "partially_payable",
+            "policy_pays": 332500.0,
+            "you_pay": 0.0,
+            "share_paid": 1.0,
+            "outcome": "payable",
             "repudiated": false,
             "grounds": []
           },
@@ -1105,9 +1321,9 @@
             "name": "Same surgery, room one category above",
             "tests": "proportionate deduction",
             "bill": 352500.0,
-            "policy_pays": 158625.0,
-            "you_pay": 193875.0,
-            "share_paid": 0.45,
+            "policy_pays": 176250.0,
+            "you_pay": 176250.0,
+            "share_paid": 0.5,
             "outcome": "partially_payable",
             "repudiated": false,
             "grounds": []
@@ -1117,9 +1333,9 @@
             "name": "ICU, seven days",
             "tests": "ICU sub-limit, if any",
             "bill": 632500.0,
-            "policy_pays": 450000.0,
-            "you_pay": 182500.0,
-            "share_paid": 0.7115,
+            "policy_pays": 500000.0,
+            "you_pay": 132500.0,
+            "share_paid": 0.7905,
             "outcome": "partially_payable",
             "repudiated": false,
             "grounds": []
@@ -1129,10 +1345,10 @@
             "name": "Cataract, day care",
             "tests": "day-care cover and sub-limits",
             "bill": 61251.0,
-            "policy_pays": 55125.9,
-            "you_pay": 6125.1,
-            "share_paid": 0.9,
-            "outcome": "partially_payable",
+            "policy_pays": 61251.0,
+            "you_pay": 0.0,
+            "share_paid": 1.0,
+            "outcome": "payable",
             "repudiated": false,
             "grounds": []
           },
@@ -1169,10 +1385,10 @@
             "name": "Pre-existing condition, 48 months in",
             "tests": "the same claim past the waiting period",
             "bill": 165000.0,
-            "policy_pays": 148500.0,
-            "you_pay": 16500.0,
-            "share_paid": 0.9,
-            "outcome": "partially_payable",
+            "policy_pays": 165000.0,
+            "you_pay": 0.0,
+            "share_paid": 1.0,
+            "outcome": "payable",
             "repudiated": false,
             "grounds": []
           },
@@ -1181,9 +1397,9 @@
             "name": "High value, near the sum insured",
             "tests": "the sum-insured cap",
             "bill": 630000.0,
-            "policy_pays": 450000.0,
-            "you_pay": 180000.0,
-            "share_paid": 0.7143,
+            "policy_pays": 500000.0,
+            "you_pay": 130000.0,
+            "share_paid": 0.7937,
             "outcome": "partially_payable",
             "repudiated": false,
             "grounds": []
@@ -1193,9 +1409,9 @@
             "name": "High value, above the sum insured",
             "tests": "what happens past the cap",
             "bill": 977500.0,
-            "policy_pays": 450000.0,
-            "you_pay": 527500.0,
-            "share_paid": 0.4604,
+            "policy_pays": 500000.0,
+            "you_pay": 477500.0,
+            "share_paid": 0.5115,
             "outcome": "partially_payable",
             "repudiated": false,
             "grounds": []
@@ -1205,10 +1421,10 @@
             "name": "Accident, emergency admission",
             "tests": "accident cover, initial waiting-period waiver",
             "bill": 245000.0,
-            "policy_pays": 220500.0,
-            "you_pay": 24500.0,
-            "share_paid": 0.9,
-            "outcome": "partially_payable",
+            "policy_pays": 245000.0,
+            "you_pay": 0.0,
+            "share_paid": 1.0,
+            "outcome": "payable",
             "repudiated": false,
             "grounds": []
           },
@@ -1217,10 +1433,10 @@
             "name": "Knee replacement, implant-heavy",
             "tests": "implant sub-limits and proportionate exemption",
             "bill": 425000.0,
-            "policy_pays": 382500.0,
-            "you_pay": 42500.0,
-            "share_paid": 0.9,
-            "outcome": "partially_payable",
+            "policy_pays": 425000.0,
+            "you_pay": 0.0,
+            "share_paid": 1.0,
+            "outcome": "payable",
             "repudiated": false,
             "grounds": []
           },
@@ -1229,10 +1445,10 @@
             "name": "Short admission, investigation-heavy",
             "tests": "the 24-hour rule and non-payables",
             "bill": 73749.0,
-            "policy_pays": 66374.1,
-            "you_pay": 7374.9,
-            "share_paid": 0.9,
-            "outcome": "partially_payable",
+            "policy_pays": 73749.0,
+            "you_pay": 0.0,
+            "share_paid": 1.0,
+            "outcome": "payable",
             "repudiated": false,
             "grounds": []
           }
@@ -1244,6 +1460,9 @@
       "insurer": "care_health",
       "product": "Care Opd",
       "uin": "CHIHLIA23060V012223",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -1280,6 +1499,9 @@
       "insurer": "care_health",
       "product": "Care Plus",
       "uin": "CHIHLIP22047V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -1323,6 +1545,9 @@
       "insurer": "care_health",
       "product": "Care Plus",
       "uin": "CHIHLIP22047V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.8,
         "penalties": {
@@ -1522,6 +1747,9 @@
       "insurer": "care_health",
       "product": "Care Saksham",
       "uin": "CHIHLIP23186V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -1717,6 +1945,9 @@
       "insurer": "care_health",
       "product": "Care Supreme",
       "uin": "CHIHLIP27061V032627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -1760,6 +1991,9 @@
       "insurer": "care_health",
       "product": "Care Supreme",
       "uin": "CHIHLIP23128V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.0,
         "penalties": {
@@ -1805,6 +2039,9 @@
       "insurer": "care_health",
       "product": "Domestic Staff Insurance Add On",
       "uin": "RHIHLIP21407V022021",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -1848,6 +2085,9 @@
       "insurer": "care_health",
       "product": "Ultimate Care",
       "uin": "CHIHLIP27063V012627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -2043,6 +2283,9 @@
       "insurer": "care_health",
       "product": "Ultimate Care",
       "uin": "CHIHLIP27063V012627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 77.1,
         "penalties": {
@@ -2242,6 +2485,9 @@
       "insurer": "care_health",
       "product": "Enhance",
       "uin": "RHIHLIP21372V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 54.0,
         "penalties": {
@@ -2280,6 +2526,9 @@
       "insurer": "care_health",
       "product": "Extra Care",
       "uin": "CHIHLIA24167V012324",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 89.6,
         "penalties": {
@@ -2323,6 +2572,9 @@
       "insurer": "care_health",
       "product": "Group Care 360\u02da",
       "uin": "CHIHLGP26057V032526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 43.4,
         "penalties": {
@@ -2371,6 +2623,9 @@
       "insurer": "care_health",
       "product": "Group Care",
       "uin": "CHIHLGP25041V032425",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 51.4,
         "penalties": {
@@ -2418,6 +2673,9 @@
       "insurer": "care_health",
       "product": "Group Global Care",
       "uin": "CHIHLGP25040V042425",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 45.3,
         "penalties": {
@@ -2466,6 +2724,9 @@
       "insurer": "care_health",
       "product": "Group Secure",
       "uin": "CHIPAGP25037V022425",
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 50.9,
         "penalties": {
@@ -2515,6 +2776,9 @@
       "insurer": "care_health",
       "product": "Joy",
       "uin": "RHIHLIP21373V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -2558,6 +2822,9 @@
       "insurer": "care_health",
       "product": "Protect Plus",
       "uin": "CHIHLIA25045V022425",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -2596,6 +2863,9 @@
       "insurer": "care_health",
       "product": "Secure",
       "uin": "CHIPAIP25046V042425",
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 65.0,
         "penalties": {
@@ -2646,6 +2916,9 @@
       "insurer": "care_health",
       "product": "Senior Health Advantage",
       "uin": "CHIHLIP22223V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 78.9,
         "penalties": {
@@ -2845,6 +3118,9 @@
       "insurer": "care_health",
       "product": "Senior Health Advantage",
       "uin": "CHIHLIP22223V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -2888,6 +3164,9 @@
       "insurer": "care_health",
       "product": "Senior Health Advantage",
       "uin": "CHIHLIP22223V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.7,
         "penalties": {
@@ -3083,98 +3362,13 @@
       }
     },
     {
-      "doc_id": "2c5c967dc1843b7b",
-      "insurer": "care_health",
-      "product": "Student Explore Health Unlimited",
-      "uin": "CHITIOP24111V012324",
-      "clarity": {
-        "score": 55.1,
-        "penalties": {
-          "D2 discretionary language": 24.0,
-          "D4 standard exclusion without its code": 10.0,
-          "D1 undefined terms": 8.92,
-          "D3 dangling references": 0.0,
-          "D3 deep reference chains": 2.0,
-          "no definitions section": 0.0
-        },
-        "excluded_detectors": [],
-        "findings": {
-          "discretion_by_kind": {
-            "to_satisfaction": 3,
-            "in_the_opinion": 1,
-            "deemed_by_company": 1
-          },
-          "undefined_terms": 101,
-          "undefined_examples": [
-            "student explore health unlimited",
-            "policy deductible",
-            "benefit deductible",
-            "the insured person",
-            "emergency medical evacuation",
-            "home country"
-          ],
-          "dangling_references": 0,
-          "deep_chains": 1,
-          "standard_codes_cited": 13,
-          "duplicated_standard": [
-            "Excl01: Pre-Existing Diseases",
-            "Excl18: Maternity"
-          ],
-          "has_definitions_section": true,
-          "chars": 198749
-        }
-      },
-      "coverage": {
-        "score": null,
-        "reason": "coverage not available \u2014 the document does not state a room rent rule, which is the largest single driver of an Indian health settlement",
-        "defaults_used": [],
-        "n_defaults": 0,
-        "claims": []
-      }
-    },
-    {
-      "doc_id": "f7dd3b37a0f9b6d8",
-      "insurer": "care_health",
-      "product": "Student Explore Health Unlimited",
-      "uin": "CHITIOP24111V012324",
-      "clarity": {
-        "score": 66.0,
-        "penalties": {
-          "D2 discretionary language": 0.0,
-          "D4 standard exclusion without its code": 10.0,
-          "D1 undefined terms": 0.0,
-          "D3 dangling references": 4.0,
-          "D3 deep reference chains": 0.0,
-          "no definitions section": 20.0
-        },
-        "excluded_detectors": [],
-        "findings": {
-          "discretion_by_kind": {},
-          "undefined_terms": 0,
-          "undefined_examples": [],
-          "dangling_references": 1,
-          "deep_chains": 0,
-          "standard_codes_cited": 13,
-          "duplicated_standard": [
-            "Excl18: Maternity"
-          ],
-          "has_definitions_section": false,
-          "chars": 34124
-        }
-      },
-      "coverage": {
-        "score": null,
-        "reason": "coverage not available \u2014 the document does not state a room rent rule, which is the largest single driver of an Indian health settlement",
-        "defaults_used": [],
-        "n_defaults": 0,
-        "claims": []
-      }
-    },
-    {
       "doc_id": "a52f33cc10034bfe",
       "insurer": "care_health",
       "product": "Super Mediclaim",
       "uin": "RHIHLIP21374V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.2,
         "penalties": {
@@ -3374,6 +3568,9 @@
       "insurer": "care_health",
       "product": "Super Mediclaim",
       "uin": "RHIHLIP21374V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -3417,6 +3614,9 @@
       "insurer": "care_health",
       "product": "Supreme Enhance",
       "uin": "CHIHLIP25036V012425",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -3460,6 +3660,9 @@
       "insurer": "care_health",
       "product": "Supreme Enhance",
       "uin": "CHIHLIP25036V012425",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 75.0,
         "penalties": {
@@ -3659,6 +3862,9 @@
       "insurer": "care_health",
       "product": "Surrogacy Oocyte Care",
       "uin": "CHIHLIP24136V012324",
+      "product_line": "narrow_hospitalisation",
+      "rider": false,
+      "product_line_label": "narrow in-patient cover (one event or a government scheme)",
       "clarity": {
         "score": 76.0,
         "penalties": {
@@ -3695,6 +3901,9 @@
       "insurer": "care_health",
       "product": "Ultimate Care",
       "uin": "CHIHLIP26058V022526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -3890,6 +4099,9 @@
       "insurer": "care_health",
       "product": "Ultimate Joy",
       "uin": "CHIHLIP27060V012627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 66.0,
         "penalties": {
@@ -4085,6 +4297,9 @@
       "insurer": "care_health",
       "product": "Ultimate Joy",
       "uin": "CHIHLIP27060V012627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 77.5,
         "penalties": {
@@ -4284,6 +4499,9 @@
       "insurer": "care_health",
       "product": "Ultimate Care",
       "uin": "CHIHLIP25044V012425",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.9,
         "penalties": {
@@ -4484,6 +4702,9 @@
       "insurer": "manipal_cigna",
       "product": "sites__default__files__POLICY_TERMS_and_CONDITIONS",
       "uin": null,
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 54.0,
         "penalties": {
@@ -4528,6 +4749,9 @@
       "insurer": "niva_bupa",
       "product": "Health Premia",
       "uin": "MAXHLIP20056V011920",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 28.0,
         "penalties": {
@@ -4724,6 +4948,9 @@
       "insurer": "niva_bupa",
       "product": "Heartbeat",
       "uin": "MAXHLIP20065V051920",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 36.0,
         "penalties": {
@@ -4919,6 +5146,9 @@
       "insurer": "niva_bupa",
       "product": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
       "uin": null,
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 60.0,
         "penalties": {
@@ -4960,6 +5190,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure",
       "uin": "MAXHLIP21060V012021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 62.0,
         "penalties": {
@@ -4998,6 +5231,9 @@
       "insurer": "niva_bupa",
       "product": "Senior First",
       "uin": "MAXHLIP21575V012021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.1,
         "penalties": {
@@ -5043,6 +5279,9 @@
       "insurer": "niva_bupa",
       "product": "Aspire",
       "uin": "NBHHLIP24129V012324",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 74.4,
         "penalties": {
@@ -5090,6 +5329,9 @@
       "insurer": "niva_bupa",
       "product": "Corona Kavach Policy",
       "uin": "NBHHLIP22152V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 77.0,
         "penalties": {
@@ -5138,6 +5380,9 @@
       "insurer": "niva_bupa",
       "product": "GoActive",
       "uin": "MAXHLIP21173V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 54.0,
         "penalties": {
@@ -5177,6 +5422,9 @@
       "insurer": "niva_bupa",
       "product": "Health Companion",
       "uin": "MAXHLIP21509V042021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 52.0,
         "penalties": {
@@ -5215,6 +5463,9 @@
       "insurer": "niva_bupa",
       "product": "Health Companion",
       "uin": "MAXHLIP21509V042021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 52.0,
         "penalties": {
@@ -5253,6 +5504,9 @@
       "insurer": "niva_bupa",
       "product": "Health Premia",
       "uin": "MAXHLIP21176V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 38.6,
         "penalties": {
@@ -5453,6 +5707,9 @@
       "insurer": "niva_bupa",
       "product": "Health Premia",
       "uin": "MAXHLIP21176V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 47.5,
         "penalties": {
@@ -5652,6 +5909,9 @@
       "insurer": "niva_bupa",
       "product": "Health Premia",
       "uin": "MAXHLIP21176V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 30.0,
         "penalties": {
@@ -5692,6 +5952,9 @@
       "insurer": "niva_bupa",
       "product": "Health Recharge",
       "uin": "NBHHLIP22156V032122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 67.4,
         "penalties": {
@@ -5735,6 +5998,9 @@
       "insurer": "niva_bupa",
       "product": "Heartbeat",
       "uin": "MAXHLIP21175V062021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 46.2,
         "penalties": {
@@ -5934,6 +6200,9 @@
       "insurer": "niva_bupa",
       "product": "Heart Beat",
       "uin": "NBHHLIP23113V072223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 46.1,
         "penalties": {
@@ -6133,6 +6402,9 @@
       "insurer": "niva_bupa",
       "product": "Heartbeat",
       "uin": "MAXHLIP21175V062021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 38.0,
         "penalties": {
@@ -6323,6 +6595,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure 2.0",
       "uin": "NBHHLIP23169V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 72.0,
         "penalties": {
@@ -6361,6 +6636,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure 2.0",
       "uin": "NBHHLIP23169V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 72.0,
         "penalties": {
@@ -6399,6 +6677,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure",
       "uin": "NBHHLIP23107V022223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 62.0,
         "penalties": {
@@ -6437,6 +6718,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure",
       "uin": "MAXHLIP21060V012021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 62.0,
         "penalties": {
@@ -6475,6 +6759,9 @@
       "insurer": "niva_bupa",
       "product": "Senior First",
       "uin": "MAXHLIP21575V012021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.0,
         "penalties": {
@@ -6520,6 +6807,9 @@
       "insurer": "niva_bupa",
       "product": "Senior First",
       "uin": "NBHHLIP27053V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 97.0,
         "penalties": {
@@ -6563,6 +6853,9 @@
       "insurer": "niva_bupa",
       "product": "Saral Suraksha Bima",
       "uin": "NBHPAIP22153V012122",
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 74.1,
         "penalties": {
@@ -6612,6 +6905,9 @@
       "insurer": "niva_bupa",
       "product": "Health Companion",
       "uin": "MAXHLIP21509V042021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 52.0,
         "penalties": {
@@ -6650,6 +6946,9 @@
       "insurer": "niva_bupa",
       "product": "GoActive",
       "uin": "MAXHLIP21173V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 54.0,
         "penalties": {
@@ -6689,6 +6988,9 @@
       "insurer": "niva_bupa",
       "product": "Aspire",
       "uin": "NBHHLIP26049V022526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 82.4,
         "penalties": {
@@ -6734,6 +7036,9 @@
       "insurer": "niva_bupa",
       "product": "Health Companion",
       "uin": "NBHHLIP26051V092526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 91.0,
         "penalties": {
@@ -6777,6 +7082,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure 2.0",
       "uin": "NBHHLIP27054V032627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 92.5,
         "penalties": {
@@ -6820,6 +7128,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure",
       "uin": "NBHHLIP26050V042526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -6856,6 +7167,9 @@
       "insurer": "niva_bupa",
       "product": "ReAssure 3.0",
       "uin": "NBHHLIP26047V012526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 87.0,
         "penalties": {
@@ -6899,6 +7213,9 @@
       "insurer": "niva_bupa",
       "product": "RISE",
       "uin": "NBHHLIP25041V012425",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 84.2,
         "penalties": {
@@ -6942,6 +7259,9 @@
       "insurer": "oriental",
       "product": "OSSSP",
       "uin": "OICHLIP26035V012526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 57.6,
         "penalties": {
@@ -7148,6 +7468,9 @@
       "insurer": "oriental",
       "product": "Oriental Protection Plus Policy",
       "uin": null,
+      "product_line": "package_optional_health",
+      "rider": false,
+      "product_line_label": "package policy with optional health sections",
       "clarity": {
         "score": 32.0,
         "penalties": {
@@ -7194,6 +7517,9 @@
       "insurer": "oriental",
       "product": "Oriental ART & Surrogacy Policy",
       "uin": "OICHLIP24174V012324",
+      "product_line": "narrow_hospitalisation",
+      "rider": false,
+      "product_line_label": "narrow in-patient cover (one event or a government scheme)",
       "clarity": {
         "score": 70.5,
         "penalties": {
@@ -7397,6 +7723,9 @@
       "insurer": "oriental",
       "product": "Policy_Wordings_9748ec0ecc",
       "uin": null,
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 51.8,
         "penalties": {
@@ -7447,6 +7776,9 @@
       "insurer": "star_health",
       "product": "Accident Trauma Care Insurance Individual",
       "uin": null,
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -7637,6 +7969,9 @@
       "insurer": "star_health",
       "product": "Arogya Sanjeevani Insurance",
       "uin": "SHAHLIP26045V042526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -7673,6 +8008,9 @@
       "insurer": "star_health",
       "product": "Diabetes Safe Insurance",
       "uin": "SHAHLIP23081V082223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 72.0,
         "penalties": {
@@ -7709,6 +8047,9 @@
       "insurer": "star_health",
       "product": "Family Health Optima Insurance Plan",
       "uin": "SHAHLIP26046V092526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -7745,6 +8086,9 @@
       "insurer": "star_health",
       "product": "FHO Accident Care",
       "uin": "SHAHLIP23170V062223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -7781,6 +8125,9 @@
       "insurer": "star_health",
       "product": "Medi Classic Insurance Individual",
       "uin": "SHAHLIP26047V092526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -7970,6 +8317,9 @@
       "insurer": "star_health",
       "product": "Senior Citizens Red Carpet",
       "uin": "SHAHLIP26041V082526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 78.0,
         "penalties": {
@@ -8159,6 +8509,9 @@
       "insurer": "star_health",
       "product": "Smart Health Pro",
       "uin": "SHAHLIP23172V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8195,6 +8548,9 @@
       "insurer": "star_health",
       "product": "Special Care Gold",
       "uin": "SHAHLIP23182V012223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8385,6 +8741,9 @@
       "insurer": "star_health",
       "product": "Star Cancer Care Platinum Insurance",
       "uin": "SHAHLIP22031V022122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8421,6 +8780,9 @@
       "insurer": "star_health",
       "product": "Star Cardiac Care Insurance Platinum",
       "uin": "SHAHLIP22033V022122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8457,6 +8819,9 @@
       "insurer": "star_health",
       "product": "Star Cardiac Care Insurance",
       "uin": "SHAHLIP22032V052122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 72.0,
         "penalties": {
@@ -8493,6 +8858,9 @@
       "insurer": "star_health",
       "product": "Star Comprehensive Insurance",
       "uin": "SHAHLIP26044V092526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8529,6 +8897,9 @@
       "insurer": "star_health",
       "product": "Star Extra Protect Add On Cover",
       "uin": "SHAHLIA23061V012223",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8565,6 +8936,9 @@
       "insurer": "star_health",
       "product": "Star Flexi",
       "uin": "SHAHLIA27050V022627",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -8606,6 +8980,9 @@
       "insurer": "star_health",
       "product": "Star Health Assure Insurance",
       "uin": "SHAHLIP26048V032526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8795,6 +9172,9 @@
       "insurer": "star_health",
       "product": "Star Health Gain Insurance",
       "uin": "SHAHLIP21262V032021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -8984,6 +9364,9 @@
       "insurer": "star_health",
       "product": "Star Health Premier Insurance",
       "uin": "SHAHLIP22226V012122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9020,6 +9403,9 @@
       "insurer": "star_health",
       "product": "Star Micro Rural and Farmers Care",
       "uin": null,
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.0,
         "penalties": {
@@ -9209,6 +9595,9 @@
       "insurer": "star_health",
       "product": "Star Out Patient Care Insurance",
       "uin": "SHAHLIP22231V012122",
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9245,6 +9634,9 @@
       "insurer": "star_health",
       "product": "Star Special Care Platinum",
       "uin": "SHAHLIP26042V012526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 68.0,
         "penalties": {
@@ -9281,6 +9673,9 @@
       "insurer": "star_health",
       "product": "Star Special Care",
       "uin": "SHAHLIP21243V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 72.0,
         "penalties": {
@@ -9317,6 +9712,9 @@
       "insurer": "star_health",
       "product": "Star Super Surplus Floater",
       "uin": "SHAHLIP22034V062122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9353,6 +9751,9 @@
       "insurer": "star_health",
       "product": "Star Women Care Insurance",
       "uin": "SHAHLIP23132V022223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.0,
         "penalties": {
@@ -9543,6 +9944,9 @@
       "insurer": "star_health",
       "product": "Super Star",
       "uin": "SHAHLIP27049V022627",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9579,6 +9983,9 @@
       "insurer": "star_health",
       "product": "Super Surplus Insurance",
       "uin": "SHAHLIP22035V062122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9769,6 +10176,9 @@
       "insurer": "star_health",
       "product": "Young Star Extra Protect Add On Cover V2",
       "uin": "SHAHLIA23171V012223",
+      "product_line": "add_on",
+      "rider": true,
+      "product_line_label": "rider (add-on to a base policy)",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9805,6 +10215,9 @@
       "insurer": "star_health",
       "product": "Young Star Insurance",
       "uin": "SHAHLIP26043V062526",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -9841,6 +10254,9 @@
       "insurer": "star_health",
       "product": "Classic Group Health Insurance",
       "uin": "SHAHLGP21239V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 76.0,
         "penalties": {
@@ -10031,6 +10447,9 @@
       "insurer": "star_health",
       "product": "Gorup Top Up",
       "uin": "SHAHLGP21567V012021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -10067,6 +10486,9 @@
       "insurer": "star_health",
       "product": "Group Arogya Sanjeevani",
       "uin": "SHAHLGP22041V022122",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -10099,49 +10521,13 @@
       }
     },
     {
-      "doc_id": "64a9d7c211eba7ee",
-      "insurer": "star_health",
-      "product": "Star Group Domestic Travel Insurance",
-      "uin": null,
-      "clarity": {
-        "score": 64.0,
-        "penalties": {
-          "D2 discretionary language": 0.0,
-          "D4 standard exclusion without its code": 10.0,
-          "D1 undefined terms": 0.0,
-          "D3 dangling references": 0.0,
-          "D3 deep reference chains": 6.0,
-          "no definitions section": 20.0
-        },
-        "excluded_detectors": [],
-        "findings": {
-          "discretion_by_kind": {},
-          "undefined_terms": 0,
-          "undefined_examples": [],
-          "dangling_references": 0,
-          "deep_chains": 3,
-          "standard_codes_cited": 0,
-          "duplicated_standard": [
-            "Excl01: Pre-Existing Diseases",
-            "Excl03: 30-day waiting period"
-          ],
-          "has_definitions_section": false,
-          "chars": 15812
-        }
-      },
-      "coverage": {
-        "score": null,
-        "reason": "coverage not available \u2014 the document does not state a room rent rule, which is the largest single driver of an Indian health settlement",
-        "defaults_used": [],
-        "n_defaults": 0,
-        "claims": []
-      }
-    },
-    {
       "doc_id": "82236849f8cd171b",
       "insurer": "star_health",
       "product": "Ayushman Bharat",
       "uin": null,
+      "product_line": "narrow_hospitalisation",
+      "rider": false,
+      "product_line_label": "narrow in-patient cover (one event or a government scheme)",
       "clarity": {
         "score": 70.0,
         "penalties": {
@@ -10180,6 +10566,9 @@
       "insurer": "star_health",
       "product": "Star Net Plus",
       "uin": "SHAHLGP21267V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 86.7,
         "penalties": {
@@ -10376,6 +10765,9 @@
       "insurer": "star_health",
       "product": "SGHI For Bank Customers",
       "uin": "SHAHLGP21290V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -10412,6 +10804,9 @@
       "insurer": "star_health",
       "product": "SGHI For Bank Customers",
       "uin": "SHAHLGP21290V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 85.8,
         "penalties": {
@@ -10455,6 +10850,9 @@
       "insurer": "star_health",
       "product": "SGHI Gold For Bank Customers",
       "uin": "SHAHLGP21058V022021",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -10645,6 +11043,9 @@
       "insurer": "star_health",
       "product": "Star Group Health Insurance",
       "uin": "SHAHLGP23021V032223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -10681,6 +11082,9 @@
       "insurer": "star_health",
       "product": "Star Group Health Insurance",
       "uin": "SHAHLGP23021V032223",
+      "product_line": "hospitalisation",
+      "rider": false,
+      "product_line_label": "hospitalisation policy",
       "clarity": {
         "score": 84.5,
         "penalties": {
@@ -10724,6 +11128,9 @@
       "insurer": "star_health",
       "product": "Star Group OPD Care",
       "uin": "SHAHLGP24144V012324",
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 80.0,
         "penalties": {
@@ -10760,6 +11167,9 @@
       "insurer": "star_health",
       "product": "Star Group OPD Care",
       "uin": "SHAHLGP24144V012324",
+      "product_line": "not_hospitalisation",
+      "rider": false,
+      "product_line_label": "not_hospitalisation",
       "clarity": {
         "score": 79.6,
         "penalties": {
@@ -10804,12 +11214,12 @@
     "script": "scripts\\run_policy_scores.py",
     "argv": [],
     "git": {
-      "commit": "1ad92e9c21bd",
+      "commit": "22c926061fc5",
       "dirty": true,
-      "branch": "main"
+      "branch": "lead/library"
     },
     "seed": null,
-    "utc": "2026-11-15T21:43:43+00:00",
+    "utc": "2026-11-27T17:33:08+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -10825,8 +11235,13 @@
     "inputs": {
       "results\\v1_step1_parse.json": {
         "exists": true,
-        "bytes": 237776,
-        "sha256": "e2a38ea84a6edf13"
+        "bytes": 249854,
+        "sha256": "594512aa37f4db6f"
+      },
+      "results\\spec_product_lines.json": {
+        "exists": true,
+        "bytes": 54903,
+        "sha256": "57b585e85b804b4b"
       }
     }
   }

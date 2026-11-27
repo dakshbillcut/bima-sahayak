@@ -25,6 +25,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
+from .. import library
 from ..porting.checklist import checklist
 from ..porting.credit import porting_window, waiting_credit
 from ..schemas.policy_spec import PolicySpec
@@ -105,10 +106,14 @@ def policies(_: dict) -> tuple[int, dict]:
     for path, d in sorted(_ledger().items(), key=lambda kv: (kv[1]["insurer"], kv[0])):
         if any(tag.lower() in path.lower() for tag in NOT_INPATIENT):
             continue
+        # Owner decision L6: the 8 non-hospitalisation specs leave the demo library.
+        if not library.in_demo_library(d.get("sha256", "")[:16]):
+            continue
         t = _terms().get(path, {})
         rows.append({"spec": path, "insurer": d["insurer"], "uin": d.get("uin"),
                      "document": d["file"], "source_url": d.get("url"),
                      "portability_clause_found": bool(t.get("found")),
+                     **library.describe(d.get("sha256", "")[:16]),
                      "scores": _score_row(path)})
     return 200, {"policies": rows, "order": "by insurer, then document (no ranking)",
                  "disclaimer": DISCLAIMER, "scores_note": _scores().get("_on_screen")}

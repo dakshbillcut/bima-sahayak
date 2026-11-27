@@ -1,0 +1,1074 @@
+{
+  "fill_rate_all_130": {
+    "entry_age_min": {
+      "n": 11,
+      "of": 130,
+      "rate": 0.085
+    },
+    "entry_age_max": {
+      "n": 12,
+      "of": 130,
+      "rate": 0.092
+    },
+    "child_entry_age_min": {
+      "n": 12,
+      "of": 130,
+      "rate": 0.092
+    },
+    "child_entry_age_max": {
+      "n": 12,
+      "of": 130,
+      "rate": 0.092
+    },
+    "sum_insured_options": {
+      "n": 12,
+      "of": 130,
+      "rate": 0.092
+    },
+    "maternity_cover": {
+      "n": 97,
+      "of": 130,
+      "rate": 0.746
+    },
+    "maternity_waiting_months": {
+      "n": 9,
+      "of": 130,
+      "rate": 0.069
+    },
+    "maternity_sub_limit": {
+      "n": 4,
+      "of": 130,
+      "rate": 0.031
+    },
+    "any_entry_age": {
+      "n": 15,
+      "of": 130,
+      "rate": 0.115
+    }
+  },
+  "fill_rate_110_hospitalisation": {
+    "entry_age_min": {
+      "n": 11,
+      "of": 110,
+      "rate": 0.1
+    },
+    "entry_age_max": {
+      "n": 11,
+      "of": 110,
+      "rate": 0.1
+    },
+    "child_entry_age_min": {
+      "n": 10,
+      "of": 110,
+      "rate": 0.091
+    },
+    "child_entry_age_max": {
+      "n": 10,
+      "of": 110,
+      "rate": 0.091
+    },
+    "sum_insured_options": {
+      "n": 11,
+      "of": 110,
+      "rate": 0.1
+    },
+    "maternity_cover": {
+      "n": 90,
+      "of": 110,
+      "rate": 0.818
+    },
+    "maternity_waiting_months": {
+      "n": 7,
+      "of": 110,
+      "rate": 0.064
+    },
+    "maternity_sub_limit": {
+      "n": 3,
+      "of": 110,
+      "rate": 0.027
+    },
+    "any_entry_age": {
+      "n": 13,
+      "of": 110,
+      "rate": 0.118
+    }
+  },
+  "maternity_cover_values_110": {
+    "excluded": 60,
+    "base": 19,
+    "not stated": 20,
+    "optional": 11
+  },
+  "precision_sample": {
+    "seed": 20261128,
+    "per_group": {
+      "entry_ages": 12,
+      "sum_insured_options": 10,
+      "maternity_cover": 15,
+      "maternity_waiting_months": 6,
+      "maternity_sub_limit": 6
+    },
+    "method": "fixed-seed sample of filled values, stratified by field group; each judged by the agent against the quoted span and its page in the PDF text (for maternity 'excluded', the whole document was searched for maternity, delivery and pregnancy cover). Not checked by a person.",
+    "by_group": {
+      "entry_ages": {
+        "correct": 12,
+        "labelled": 12,
+        "precision": 1.0,
+        "wilson95": [
+          0.758,
+          1.0
+        ]
+      },
+      "sum_insured_options": {
+        "correct": 10,
+        "labelled": 10,
+        "precision": 1.0,
+        "wilson95": [
+          0.722,
+          1.0
+        ]
+      },
+      "maternity_cover": {
+        "correct": 15,
+        "labelled": 15,
+        "precision": 1.0,
+        "wilson95": [
+          0.796,
+          1.0
+        ]
+      },
+      "maternity_waiting_months": {
+        "correct": 5,
+        "labelled": 6,
+        "precision": 0.833,
+        "wilson95": [
+          0.436,
+          0.97
+        ]
+      },
+      "maternity_sub_limit": {
+        "correct": 4,
+        "labelled": 4,
+        "precision": 1.0,
+        "wilson95": [
+          0.51,
+          1.0
+        ]
+      }
+    },
+    "overall": {
+      "correct": 46,
+      "labelled": 47,
+      "sampled": 47,
+      "precision": 0.979,
+      "wilson95": [
+        0.889,
+        0.996
+      ]
+    },
+    "items": [
+      {
+        "id": "83bc85d8b8c0b095:entry_age_max",
+        "product": "Activ One NXT",
+        "field": "entry_age_max",
+        "value": {
+          "value": null,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "T Annexure III - Product Bene\ufb01t Table Minimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Indivi",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Maximum - No capping' in the entry-age rows"
+      },
+      {
+        "id": "233881d6a4361174:entry_age_min",
+        "product": "Activ One VIP Plus",
+        "field": "entry_age_min",
+        "value": {
+          "value": 18,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "VIP+ Minimum - 18 years Maximum - No capping Dependent Child (Floater/Multi individu",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Minimum - 18 years'"
+      },
+      {
+        "id": "233881d6a4361174:entry_age_max",
+        "product": "Activ One VIP Plus",
+        "field": "entry_age_max",
+        "value": {
+          "value": null,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "VIP+ Minimum - 18 years Maximum - No capping Dependent Child (Floater/Multi individu",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Maximum - No capping'"
+      },
+      {
+        "id": "0d5808eb960a557b:child_entry_age_max",
+        "product": "Activ One VIP",
+        "field": "child_entry_age_max",
+        "value": {
+          "value": 25,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "Minimum - 18 years Maximum - No capping Dependent Child (Floater/Multi individual) - 91 days to 25 years Individual \u2013 minimum age of entry - 5 y",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Dependent Child ... - 91 days to 25 years'"
+      },
+      {
+        "id": "d0eeff62adc29d61:entry_age_min",
+        "product": "Group Activ Health",
+        "field": "entry_age_min",
+        "value": {
+          "value": 1,
+          "unit": "days"
+        },
+        "pages": [
+          35
+        ],
+        "quote": "as agreed with the Policyholder. Minimum Entry Age Maximum Entry Age 1 day No Limit Product Name: Group Activ Health, Produ",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Minimum Entry Age Maximum Entry Age 1 day No Limit'"
+      },
+      {
+        "id": "73ff738922e11968:entry_age_max",
+        "product": "Activ One MAX",
+        "field": "entry_age_max",
+        "value": {
+          "value": null,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "- Product Bene\ufb01t Table In-built Covers Minimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Indivi",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Maximum - No capping'"
+      },
+      {
+        "id": "73ff738922e11968:child_entry_age_min",
+        "product": "Activ One MAX",
+        "field": "child_entry_age_min",
+        "value": {
+          "value": 91,
+          "unit": "days"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "inimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Individual) - 91 Days to 25 Years Individual \u2013 minimum age of entry - 5 Y",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'91 Days to 25 Years'"
+      },
+      {
+        "id": "73ff738922e11968:child_entry_age_max",
+        "product": "Activ One MAX",
+        "field": "child_entry_age_max",
+        "value": {
+          "value": 25,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "inimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Individual) - 91 Days to 25 Years Individual \u2013 minimum age of entry - 5 Y",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'91 Days to 25 Years'"
+      },
+      {
+        "id": "9dcb37dbebc9e6d6:entry_age_max",
+        "product": "OSSSP",
+        "field": "entry_age_max",
+        "value": {
+          "value": null,
+          "unit": "years"
+        },
+        "pages": [
+          49
+        ],
+        "quote": "pto \u20b9500lakhs 5.31 ENTRY AGE: There is no Minimum or Maximum entry age for new policyholders. The premium wil",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'There is no Minimum or Maximum entry age'"
+      },
+      {
+        "id": "0d5808eb960a557b:entry_age_min",
+        "product": "Activ One VIP",
+        "field": "entry_age_min",
+        "value": {
+          "value": 18,
+          "unit": "years"
+        },
+        "pages": [
+          46
+        ],
+        "quote": "VIP Minimum - 18 years Maximum - No capping Dependent Child (Floater/Multi individu",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Minimum - 18 years'"
+      },
+      {
+        "id": "536230f4b66c7bbb:child_entry_age_max",
+        "product": "Oriental Protection Plus Policy",
+        "field": "child_entry_age_max",
+        "value": {
+          "value": 18,
+          "unit": "years"
+        },
+        "pages": [
+          7
+        ],
+        "quote": "wedded spouse and dependent children. Dependent Children- natural or legally adopted, between the ages of 91days to 18 years. However male child can be covered upt",
+        "category": "package_optional_health",
+        "correct": true,
+        "reason": "'between the ages of 91days to 18 years'"
+      },
+      {
+        "id": "60e1958726019987:child_entry_age_min",
+        "product": "Saral Suraksha Bima",
+        "field": "child_entry_age_min",
+        "value": {
+          "value": 3,
+          "unit": "months"
+        },
+        "pages": [
+          3
+        ],
+        "quote": "(ii) Parents and Parents-in-law. (iii) dependent Children (i.e. natural or legally adopted) between the age 3 months to 25 years. If the child above 18 years of age is",
+        "category": "not_hospitalisation",
+        "correct": true,
+        "reason": "'between the age 3 months to 25 years'"
+      },
+      {
+        "id": "0fea69c1f8cb142a:sum_insured_options",
+        "product": "Care Heart",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "700000",
+            "1000000"
+          ],
+          "min_amount": "200000",
+          "max_amount": "1000000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          2
+        ],
+        "quote": "Sum Insured : 2L/3L/4L/5L/7L/10L",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Sum Insured : 2L/3L/4L/5L/7L/10L'"
+      },
+      {
+        "id": "c753cf63930f44a7:sum_insured_options",
+        "product": "Super Mediclaim",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "100000",
+            "200000",
+            "300000",
+            "500000",
+            "700000",
+            "1000000",
+            "2000000",
+            "2500000",
+            "5000000",
+            "10000000",
+            "20000000",
+            "30000000",
+            "60000000"
+          ],
+          "min_amount": "100000",
+          "max_amount": "60000000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          2
+        ],
+        "quote": "Sum Insured : 1L,2L,3L,5L,7L,10L,20L,25L,50L,100L,200L,300L,600L",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Sum Insured : 1L,...,600L'"
+      },
+      {
+        "id": "a284044647d63264:sum_insured_options",
+        "product": "Arogya Sanjeevani",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "50000",
+            "1000000"
+          ],
+          "min_amount": "50000",
+          "max_amount": "1000000",
+          "is_range": true,
+          "step": "50000"
+        },
+        "pages": [
+          2
+        ],
+        "quote": "Sum Insured : 50k to 10L (in multiple of 50k",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Sum Insured : 50k to 10L (in multiple of 50k)'"
+      },
+      {
+        "id": "3094729709966717:sum_insured_options",
+        "product": "Joy",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "300000",
+            "500000"
+          ],
+          "min_amount": "300000",
+          "max_amount": "500000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          2
+        ],
+        "quote": "Sum Insured : 3 Lac / 5 Lac",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Sum Insured : 3 Lac / 5 Lac'"
+      },
+      {
+        "id": "b54af2ed017bbeda:sum_insured_options",
+        "product": "Heart Beat",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "100000",
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "1000000",
+            "1500000"
+          ],
+          "min_amount": "100000",
+          "max_amount": "1500000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          52,
+          53,
+          54
+        ],
+        "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs & 5Lacs",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "union of the plans' Base Sum Insured lists"
+      },
+      {
+        "id": "10c99ba09f666f6d:sum_insured_options",
+        "product": "Heartbeat",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "100000",
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "1000000",
+            "1500000"
+          ],
+          "min_amount": "100000",
+          "max_amount": "1500000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          54,
+          55,
+          56
+        ],
+        "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs & 5Lacs",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "union of the plans' Base Sum Insured lists"
+      },
+      {
+        "id": "9dcb37dbebc9e6d6:sum_insured_options",
+        "product": "OSSSP",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "600000",
+            "700000",
+            "800000",
+            "900000",
+            "1000000",
+            "1200000",
+            "1500000",
+            "1800000",
+            "2000000",
+            "2500000",
+            "3000000",
+            "4000000",
+            "5000000",
+            "7500000",
+            "10000000",
+            "15000000",
+            "20000000",
+            "25000000",
+            "50000000"
+          ],
+          "min_amount": "200000",
+          "max_amount": "50000000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "quote": "Coverage options of \u20b9 2, 3, 4, 5, 6, 7, 8, 9 and 10 lakhs",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "union of the plans' 'Coverage options of' lists, p. 9"
+      },
+      {
+        "id": "32629c317b812672:sum_insured_options",
+        "product": "Heartbeat",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "100000",
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "1000000",
+            "1500000"
+          ],
+          "min_amount": "100000",
+          "max_amount": "1500000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          52,
+          53,
+          54
+        ],
+        "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs & 5Lacs",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "union of the plans' Base Sum Insured lists"
+      },
+      {
+        "id": "02d3b6d0f32c5088:sum_insured_options",
+        "product": "Care Freedom",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "700000",
+            "1000000"
+          ],
+          "min_amount": "200000",
+          "max_amount": "1000000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          2
+        ],
+        "quote": "Sum Insured : 2L / 3L/ 4L/ 5L/ 7L/ 10L",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Sum Insured : 2L / 3L/ 4L/ 5L/ 7L/ 10L'"
+      },
+      {
+        "id": "65fa88838c14c193:sum_insured_options",
+        "product": "Heartbeat",
+        "field": "sum_insured_options",
+        "value": {
+          "amounts": [
+            "100000",
+            "200000",
+            "300000",
+            "400000",
+            "500000",
+            "1000000",
+            "1500000"
+          ],
+          "min_amount": "100000",
+          "max_amount": "1500000",
+          "is_range": false,
+          "step": null
+        },
+        "pages": [
+          38,
+          39,
+          40,
+          41
+        ],
+        "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs & 5Lacs",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "union of the plans' Base Sum Insured lists"
+      },
+      {
+        "id": "2c21db03e0bae8e8:maternity_cover",
+        "product": "Protect Plus",
+        "field": "maternity_cover",
+        "value": "optional",
+        "pages": [
+          3
+        ],
+        "quote": "red for the applicability of the benefit Optional Benefits Maternity Expenses Indemnifies the amount for the Medical Expenses associated with Hospi",
+        "category": "add_on",
+        "correct": true,
+        "reason": "listed under 'Optional Benefits'"
+      },
+      {
+        "id": "4cac748cb130ac53:maternity_cover",
+        "product": "Health Premia",
+        "field": "maternity_cover",
+        "value": "base",
+        "pages": [
+          14
+        ],
+        "quote": "nd representations made by the Medical Practitioner. 3.10 Maternity Benefit What is covered: We will indemnify the Maternity Expenses incurred during t",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "3.10 Maternity Benefit in every plan, with plan-specific limits"
+      },
+      {
+        "id": "ea422d346f408aef:maternity_cover",
+        "product": "ReAssure 2.0",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          11
+        ],
+        "quote": "ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization 5.1.16. Maternity Expenses (Code-Excl18) a. Medical treatment expenses traceable to childbirth (including complicated d",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; no other maternity cover"
+      },
+      {
+        "id": "a273ce33a0dd1cc5:maternity_cover",
+        "product": "Ultimate Care",
+        "field": "maternity_cover",
+        "value": "optional",
+        "pages": [
+          35
+        ],
+        "quote": "Days iv. Health related content access 3.2.15 Maternity Cover The Company shall indemnify the Medical Expenses associated with Hospitalization",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "3.2.15 under Optional Benefits"
+      },
+      {
+        "id": "a52f33cc10034bfe:maternity_cover",
+        "product": "Super Mediclaim",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          20
+        ],
+        "quote": "T, GIFT, ICSI (iii) Gestational Surrogacy (iv) Reversal of sterilization 15. Maternity: (Code Excl18) a. Medical treatment expenses traceable to childbirth (including complicated",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; other mentions are hospital names and mid-term inclusion on childbirth"
+      },
+      {
+        "id": "e15000a42b5605d9:maternity_cover",
+        "product": "ReAssure",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          14
+        ],
+        "quote": "ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization 6.18. Maternity Expenses (Code-Excl18) a. Medical treatment expenses traceable to childbirth (including complicated",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; no other maternity cover"
+      },
+      {
+        "id": "74b557a07bafce4b:maternity_cover",
+        "product": "Star Group Health Insurance",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          3
+        ],
+        "quote": "Page 3 of 15 Sterility and Infertility Excl 17 Maternity Excl 18 Specific Exclusion Circumcision unless necessary for treatment of a disease n",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl 18; no other maternity or delivery cover in the CIS"
+      },
+      {
+        "id": "351b69e0dcafbdce:maternity_cover",
+        "product": "Activ One VYTL",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          13
+        ],
+        "quote": "D.1.18. Maternity Expenses (Code-Excl18): a) Medical treatment expenses traceable to childbirth (including complicate",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; other mentions are infertility definitions"
+      },
+      {
+        "id": "20177e7a868fca96:maternity_cover",
+        "product": "Senior First",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          4
+        ],
+        "quote": "GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization 4.15 Maternity Expenses (Code-Excl18) a. Medical treatment expenses traceable to childbirth (including complicat",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; no other maternity cover"
+      },
+      {
+        "id": "ee9fb17e9ff7051b:maternity_cover",
+        "product": "SGHI Gold For Bank Customers",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          4
+        ],
+        "quote": "21 Page 4 of 12 Maternity Excl 18 Specific Exclusion Circumcision unless necessary for treatment of a disease n",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl 18; no other maternity or delivery cover in the CIS"
+      },
+      {
+        "id": "73ff738922e11968:maternity_cover",
+        "product": "Activ One MAX",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          13
+        ],
+        "quote": "D.1.18. Maternity Expenses (Code-Excl18): a) Medical treatment expenses traceable to childbirth (including complicate",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; other mentions are infertility definitions"
+      },
+      {
+        "id": "e23b442094d63eb5:maternity_cover",
+        "product": "Star Group OPD Care",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          7
+        ],
+        "quote": "or Excl 15 Unproven Treatments Excl 16 Sterility and Infertility Excl 17 Maternity Excl 18 Specific Exclusions",
+        "category": "not_hospitalisation",
+        "correct": true,
+        "reason": "Excl 18; an out-patient product"
+      },
+      {
+        "id": "4bce1a10ebf35729:maternity_cover",
+        "product": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
+        "field": "maternity_cover",
+        "value": "base",
+        "pages": [
+          2
+        ],
+        "quote": "on satisfies Us that a Hospital bed was unavailable. 2.7 Maternity Benefit We will indemnify the Maternity Expenses incurred during the Policy Period p",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "2.7 Maternity Benefit, 'We will indemnify'"
+      },
+      {
+        "id": "370410981cd3f512:maternity_cover",
+        "product": "Star Cardiac Care Insurance Platinum",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          3
+        ],
+        "quote": "13. \u0007Unproven Treatments Excl 16 14. \u0007Sterility and Infertility Excl 17 15. \u0007Maternity Excl 18",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl 18; no other maternity cover"
+      },
+      {
+        "id": "a86704a75bcddc54:maternity_cover",
+        "product": "Senior First",
+        "field": "maternity_cover",
+        "value": "excluded",
+        "pages": [
+          9
+        ],
+        "quote": "VF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization XIX. Maternity Expenses (Code-Excl18) a. Medical treatment expenses traceable to childbirth (including complicated d",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "Excl18; no other maternity cover"
+      },
+      {
+        "id": "203610da16d1069e:maternity_waiting_months",
+        "product": "Care Plus",
+        "field": "maternity_waiting_months",
+        "value": 24,
+        "pages": [
+          7
+        ],
+        "quote": "red after 36 months Maternity & New Born Cover : 24 months (if Opted) In case",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'Maternity & New Born Cover : 24 months (if Opted)'"
+      },
+      {
+        "id": "3094729709966717:maternity_waiting_months",
+        "product": "Joy",
+        "field": "maternity_waiting_months",
+        "value": 9,
+        "pages": [
+          6
+        ],
+        "quote": "ed after 36 months Maternity wait period : 9 months (Joy Today) and 2 y",
+        "category": "hospitalisation",
+        "correct": false,
+        "reason": "9 months is Joy Today only; Joy Tomorrow is 2 years (same sentence)"
+      },
+      {
+        "id": "2c21db03e0bae8e8:maternity_waiting_months",
+        "product": "Protect Plus",
+        "field": "maternity_waiting_months",
+        "value": 9,
+        "pages": [
+          3
+        ],
+        "quote": "d Person, for the delivery of the child during the Policy Year. Note : - Waiting period : 9 months - Eligibility: Fema",
+        "category": "add_on",
+        "correct": true,
+        "reason": "'Waiting period : 9 months'"
+      },
+      {
+        "id": "39e454dea561b744:maternity_waiting_months",
+        "product": "Activ Fit (Young Adult Product)",
+        "field": "maternity_waiting_months",
+        "value": 36,
+        "pages": [
+          9
+        ],
+        "quote": "the Policy Schedule / Product Bene\ufb01t Table of this Policy after a waiting period of 36 months from the inception",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'after a waiting period of 36 months'"
+      },
+      {
+        "id": "c9baf8e38cb5b530:maternity_waiting_months",
+        "product": "Activ Health",
+        "field": "maternity_waiting_months",
+        "value": 48,
+        "pages": [
+          50
+        ],
+        "quote": "to the Maternity Sum Insured speci\ufb01ed in the Policy Schedule after a waiting period of 48 months from the inception",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'after a waiting period of 48 months'"
+      },
+      {
+        "id": "f4723651c24dbe7f:maternity_waiting_months",
+        "product": "sites__default__files__POLICY_TERMS_and_CONDITIONS",
+        "field": "maternity_waiting_months",
+        "value": 48,
+        "pages": [
+          2
+        ],
+        "quote": "for normal delivery and ` 25,000 for C- Section per event, after a Waiting Period of 48 months Covered upto 50,00",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "plan table: 'after a Waiting Period of 48 months'"
+      },
+      {
+        "id": "dee7ad7164961f85:maternity_sub_limit",
+        "product": "Star Super Surplus Floater",
+        "field": "maternity_sub_limit",
+        "value": {
+          "basis": "absolute",
+          "amount": "50000",
+          "percent": null,
+          "per": "policy_year"
+        },
+        "pages": [
+          2
+        ],
+        "quote": "spital III(G) 11. \u0007Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section up to Rs.50,000/- per policy period III(H) 12. \u0007Organ D",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'up to Rs.50,000/- per policy period'"
+      },
+      {
+        "id": "f61f51ba13fe8a0e:maternity_sub_limit",
+        "product": "Young Star Insurance",
+        "field": "maternity_sub_limit",
+        "value": {
+          "basis": "absolute",
+          "amount": "30000",
+          "percent": null,
+          "per": "event"
+        },
+        "pages": [
+          3
+        ],
+        "quote": "under Gold Plan 16. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section (including pre-natal and post natal expenses) up to Rs.30,000/- per delivery is payable III (1)",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'up to Rs.30,000/- per delivery'"
+      },
+      {
+        "id": "536230f4b66c7bbb:maternity_sub_limit",
+        "product": "Oriental Protection Plus Policy",
+        "field": "maternity_sub_limit",
+        "value": {
+          "basis": "pct_sum_insured",
+          "amount": null,
+          "percent": "10",
+          "per": "event"
+        },
+        "pages": [
+          26
+        ],
+        "quote": "f the Policy. 3. Maternity Expenses: The policy provides automatic maternity cover upto 10% of the Sum Insured. The Company shall",
+        "category": "package_optional_health",
+        "correct": true,
+        "reason": "'automatic maternity cover upto 10% of the Sum Insured'"
+      },
+      {
+        "id": "9b577e1226bbfde5:maternity_sub_limit",
+        "product": "Star Health Assure Insurance",
+        "field": "maternity_sub_limit",
+        "value": {
+          "basis": "pct_sum_insured",
+          "amount": null,
+          "percent": "10",
+          "per": "event"
+        },
+        "pages": [
+          4
+        ],
+        "quote": "Period. B(14) 15. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section (including pre-natal and postnatal expenses) up to 10% of the Sum Insured is payable. B(15)",
+        "category": "hospitalisation",
+        "correct": true,
+        "reason": "'up to 10% of the Sum Insured is payable'"
+      }
+    ]
+  },
+  "sample_1_as_measured": {
+    "seed": 20261127,
+    "parser_commit": "57a94a9",
+    "correct": 40,
+    "labelled": 49,
+    "precision": 0.816,
+    "wilson95": [
+      0.686,
+      0.9
+    ],
+    "by_group": {
+      "entry_ages": "12/12",
+      "sum_insured_options": "8/10",
+      "maternity_cover": "12/15",
+      "maternity_waiting_months": "5/6",
+      "maternity_sub_limit": "3/6"
+    },
+    "errors_fixed_after": [
+      "Activ One sum-insured lists were a feature's applicable sums insured (2)",
+      "maternity read 'base' where it is an optional benefit (Care Classic, Ultimate Care)",
+      "Star Flexi maternity 'base' (an add-on; not fixed in the parser, labelled rider in the library)",
+      "Heartbeat maternity wait 48 was HIV / AIDS's",
+      "maternity limit varying by plan column; % cap with rupee maximum; per policy period read as per event"
+    ]
+  },
+  "sample_2_overlap_with_sample_1": [
+    "02d3b6d0f32c5088:sum_insured_options",
+    "0fea69c1f8cb142a:sum_insured_options",
+    "10c99ba09f666f6d:sum_insured_options",
+    "203610da16d1069e:maternity_waiting_months",
+    "3094729709966717:sum_insured_options",
+    "39e454dea561b744:maternity_waiting_months",
+    "536230f4b66c7bbb:maternity_sub_limit",
+    "73ff738922e11968:entry_age_max",
+    "b54af2ed017bbeda:sum_insured_options",
+    "c753cf63930f44a7:sum_insured_options",
+    "c9baf8e38cb5b530:maternity_waiting_months",
+    "dee7ad7164961f85:maternity_sub_limit",
+    "f4723651c24dbe7f:maternity_waiting_months",
+    "f61f51ba13fe8a0e:maternity_sub_limit"
+  ],
+  "_provenance": {
+    "script": "scripts\\sample_eligibility_facts.py",
+    "argv": [],
+    "git": {
+      "commit": "57a94a9af850",
+      "dirty": true,
+      "branch": "lead/library"
+    },
+    "seed": 20261128,
+    "utc": "2026-11-27T17:29:14+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\spec_product_lines.json": {
+        "exists": true,
+        "bytes": 54903,
+        "sha256": "57b585e85b804b4b"
+      }
+    }
+  }
+}
