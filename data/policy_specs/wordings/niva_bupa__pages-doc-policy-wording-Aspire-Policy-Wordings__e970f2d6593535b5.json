@@ -48,22 +48,10 @@
   "extractor": "not stated in document"
  },
  "co_pay": {
-  "value": {
-   "percent": "10",
-   "applies_when": "always",
-   "age_threshold": null
-  },
-  "evidence": [
-   {
-    "doc_id": "e970f2d6593535b5",
-    "page": 14,
-    "clause_id": "co_pay",
-    "quote": "eligible room category Category Available in the Base Plan Category Claimed for Co-Payment Percentage Shared Room Standard Single Room 10% Shared Room Deluxe/Suite Room 25% Standard Single Room Deluxe/Suite Room 15% 4.1.19. Personal Accident 4.1.19.1. Accidental Death (AD) In event of unfortunate demise of the insured within 365 days from the date of the Accident, within the Policy Period, we",
-    "bbox": null
-   }
-  ],
+  "value": null,
+  "evidence": [],
   "confidence": 1.0,
-  "extractor": "wording-regex"
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
  },
  "room_rent": {
   "normal_room": {

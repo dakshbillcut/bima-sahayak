@@ -500,3 +500,58 @@ def test_a_flat_co_pay_on_every_claim_is_still_read():
               "applicable to claim amount admissible and payable. ")
     cp = r.spec.co_pay.value
     assert cp.percent == Decimal(5) and cp.applies_when == "always"
+
+
+# The three co-pay misreads the L6 library pass left open (lead/product,
+# 27 Nov). Each quote is the wording's own text, on the page named.
+
+CARE_SUPREME_P6 = (
+    "19. Medical Practitioners: The Company offers independent Medical Practitioners "
+    "empaneled within the Company's network. If the Insured Person takes medical "
+    "treatment, without first consulting the independent Medical Practitioners "
+    "empanelled by the Company ( other than due to Emergency), then the Insured Person "
+    "will have to pay a co-payment of 10% on each and every hospitalization claim. "
+    "20. Health Management Program: Designed for Insured diagnosed/ suffering from "
+    "specified diseases. ")
+
+ASPIRE_P11 = (
+    "You can choose between a Standard Single Room and a Shared Room up to Sum Insured. "
+    "Irrespective of the Room type you choose, ICU admission will always be paid up to "
+    "Sum Insured. Note: You will have to bear additional co-payment IF treatment is "
+    "taken in a higher room category than the eligible room category Category "
+    "Available in the Base Plan Category Claimed for Co-Payment Percentage Shared Room "
+    "Standard Single Room 10% Shared Room Deluxe/Suite Room 25% Standard Single Room "
+    "Deluxe/Suite Room 15% 4.1.19. Personal Accident ")
+
+SENIOR_FIRST_P9 = (
+    "4.1. Co-payment Co-payment once chosen CAN NOT be changed. It's the percentage of "
+    "admissible claim amount You would have to bear, Rest we will pay. The default "
+    "co-payment in the product is 50% which You can modify to 40% or 30% or 20% at "
+    "inception of the first policy. Note: a. Co-payment will NOT apply to Ambulance and "
+    "Health Check-up benefits. ")
+
+
+def test_a_co_pay_whose_if_is_beyond_the_old_window_is_conditional():
+    # Care Supreme (0ee0258712855b18), p. 6: the "If" opens the sentence,
+    # about 200 characters before "co-payment".
+    r = _spec(CARE_SUPREME_P6)
+    assert r.spec.co_pay.is_missing
+    assert any("circumstance" in n for n in r.notes)
+
+
+def test_a_room_category_co_pay_table_is_an_additional_co_pay():
+    # Aspire (ecb9091c62ef48f5 p. 11, e970f2d6593535b5 p. 14): 10/15/25% only
+    # when a higher room category is taken; "additional" is in the sentence
+    # that leads into the table, not within 40 characters of it.
+    r = _spec(ASPIRE_P11)
+    assert r.spec.co_pay.is_missing
+    assert any("additional" in n or "circumstance" in n for n in r.notes)
+
+
+def test_the_product_default_co_pay_is_still_read():
+    # Senior First (cb42f5537482f39d), p. 9: 50% is the product's default on
+    # every claim; the buyer may lower it at inception, and the schedule then
+    # states it. Read as the default, not dropped.
+    r = _spec(SENIOR_FIRST_P9)
+    cp = r.spec.co_pay.value
+    assert cp.percent == Decimal(50) and cp.applies_when == "always"

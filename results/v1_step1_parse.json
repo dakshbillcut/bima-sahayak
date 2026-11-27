@@ -18,12 +18,12 @@
     },
     "parsed": 130,
     "executable": 130,
-    "informative": 107,
+    "informative": 106,
     "engine_fields_found_distribution": {
-      "1": 54,
-      "2": 36,
+      "1": 55,
+      "2": 34,
       "3": 15,
-      "0": 23,
+      "0": 24,
       "4": 2
     },
     "field_fill_rate": {
@@ -38,7 +38,7 @@
       "cumulative_bonus_rate_pct": 0.346,
       "room_rent": 0.269,
       "ambulance": 0.246,
-      "co_pay": 0.231,
+      "co_pay": 0.208,
       "restoration": 0.131,
       "icu": 0.131,
       "sum_insured_options": 0.092,
@@ -64,7 +64,7 @@
       "care_health": {
         "parsed": 38,
         "executable": 38,
-        "informative": 27,
+        "informative": 26,
         "not_health": 16,
         "no_text": 1,
         "duplicate": 2
@@ -1760,18 +1760,16 @@
       },
       "fields_found": [
         "ayush",
-        "co_pay",
         "cumulative_bonus_rate_pct",
         "day_care",
         "pre_hospitalisation_days",
         "room_category"
       ],
-      "engine_fields_found": [
-        "co_pay"
-      ],
+      "engine_fields_found": [],
       "executable": true,
       "engine_problems": [],
       "notes": [
+        "co-payment applies only in a stated circumstance (not representable): 'If the Insured Person takes medical treatment, without first consulting the independent Medical Practitioners empanelled by the Company ( other than due to Emergency), then the Insured Person will have to pay a co-payment of 10%'",
         "no Excl01/02/03 waiting-period sentence found"
       ]
     },
@@ -3114,7 +3112,6 @@
       },
       "fields_found": [
         "ayush",
-        "co_pay",
         "day_care",
         "exclusions",
         "post_hospitalisation_days",
@@ -3122,12 +3119,12 @@
         "waiting_periods"
       ],
       "engine_fields_found": [
-        "co_pay",
         "waiting_periods"
       ],
       "executable": true,
       "engine_problems": [],
       "notes": [
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim",
         "maternity is mentioned outside its exclusion and definition (p. 8) but no benefit clause was read; cover not determined"
       ]
     },
@@ -4717,7 +4714,6 @@
       },
       "fields_found": [
         "ayush",
-        "co_pay",
         "day_care",
         "exclusions",
         "post_hospitalisation_days",
@@ -4725,12 +4721,12 @@
         "waiting_periods"
       ],
       "engine_fields_found": [
-        "co_pay",
         "waiting_periods"
       ],
       "executable": true,
       "engine_problems": [],
       "notes": [
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim",
         "maternity is mentioned outside its exclusion and definition (p. 11) but no benefit clause was read; cover not determined"
       ]
     },
@@ -5738,12 +5734,12 @@
     "script": "scripts\\parse_health_wordings.py",
     "argv": [],
     "git": {
-      "commit": "57a94a9af850",
+      "commit": "4aca1abff762",
       "dirty": true,
-      "branch": "lead/library"
+      "branch": "lead/product"
     },
     "seed": null,
-    "utc": "2026-11-27T17:28:06+00:00",
+    "utc": "2026-11-27T18:16:36+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

@@ -56,22 +56,10 @@
   "extractor": "not stated in document"
  },
  "co_pay": {
-  "value": {
-   "percent": "10",
-   "applies_when": "always",
-   "age_threshold": null
-  },
-  "evidence": [
-   {
-    "doc_id": "0ee0258712855b18",
-    "page": 6,
-    "clause_id": "co_pay",
-    "quote": "any ( other than due to Emergency), then the Insured Person will have to pay a co-payment of 10% on each and every hospitalization claim. 20. Health Management Program: Designed for Insured diagnosed/ suffering from specified diseases and conditions such as Diabetes Mellitus, Hypertension, Hyperlipidemia, hypothyroidism etc. (as available). Following hea",
-    "bbox": null
-   }
-  ],
+  "value": null,
+  "evidence": [],
   "confidence": 1.0,
-  "extractor": "wording-regex"
+  "extractor": "co-payment applies only in a stated circumstance (not representable): 'If the Insured Person takes medical treatment, without first consulting the independent Medical Practitioners empanelled by the Company ( other than due to Emergency), then the Insured Person will have to pay a co-payment of 10%'"
  },
  "room_rent": {
   "normal_room": {

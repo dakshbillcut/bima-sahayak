@@ -1,0 +1,63 @@
+{
+  "basket": "generate_corpus(200, seed=11)",
+  "pairs": 26000,
+  "counts": {
+    "specs": 130,
+    "specs_changed": 3,
+    "specs_changed_by_bonus": 0,
+    "specs_changed_by_list": 0,
+    "claims_any": 600,
+    "claims_bonus": 0,
+    "claims_disease_list": 0,
+    "claims_repudiated_now": 0
+  },
+  "per_spec": {
+    "care_health__cms-public-uploads-download-center-care-supreme-cu__0ee0258712855b18.json": {
+      "any": 200,
+      "bonus": 0,
+      "disease_list": 0,
+      "repudiated_now": 0
+    },
+    "niva_bupa__content-dam-nivabupa-PDF-aspire-Aspire-Policy-Word__ecb9091c62ef48f5.json": {
+      "any": 200,
+      "bonus": 0,
+      "disease_list": 0,
+      "repudiated_now": 0
+    },
+    "niva_bupa__pages-doc-policy-wording-Aspire-Policy-Wordings__e970f2d6593535b5.json": {
+      "any": 200,
+      "bonus": 0,
+      "disease_list": 0,
+      "repudiated_now": 0
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\measure_spec_change.py",
+    "argv": [
+      "C:/Users/dc163/AppData/Local/Temp/claude/a2fc0177b28dc437/2a1b20f6-6734-4adf-affc-5ec6fa5192dc/scratchpad/specs_before",
+      "data/policy_specs/wordings",
+      "--out",
+      "results/spec_change_copay_27nov.json"
+    ],
+    "git": {
+      "commit": "4aca1abff762",
+      "dirty": true,
+      "branch": "lead/product"
+    },
+    "seed": null,
+    "utc": "2026-11-27T18:18:04+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
