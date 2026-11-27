@@ -111,7 +111,7 @@ Source: `results/b7_readers_v2.json`.
 The two figures in `docs/paper/build_paper.py` are drawn from hand-typed arrays. Compared with the CSVs:
 
 - Figure 1 (`B3` in build_paper.py): 22 of 22 points match
-- Figure 2 (`A3` in build_paper.py): differs: v3 by book prompted: figure 0.745, CSV 0.7932 (3_shot@claude-opus-5-5)
+- Figure 2 (`A3` in build_paper.py): all 8 points match
 
 ## Elsewhere
 
