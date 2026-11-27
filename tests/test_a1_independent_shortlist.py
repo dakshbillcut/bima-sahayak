@@ -58,13 +58,16 @@ def test_basket_membership_and_age_at_claim():
 
 
 def test_one_claim_out_of_pocket_is_the_co_pay():
-    # Care Supreme (0ee0258712855b18): 10% co-pay always, no room cap, no
+    # Senior First (cb42f5537482f39d): 50% co-pay always (its wording, p. 9:
+    # "The default co-payment in the product is 50%"), no room cap, no
     # deductible, no sub-limit. Hernia at 1x, Rs 5,000 room, SI 5,00,000,
-    # fifth year: gross 33,974, the policy pays 90%, the user pays 3,397.40.
-    spec = ind.user_spec(_spec("0ee0258712855b18"), Decimal("500000"))
+    # fifth year: gross 33,974, the policy pays 50%, the user pays 16,987.00.
+    # (Until 28 Nov this used Care Supreme, whose "10% always" was the parser
+    # misread that lead/product fixed; its spec now has no unconditional co-pay.)
+    spec = ind.user_spec(_spec("cb42f5537482f39d"), Decimal("500000"))
     claim = ind.claim_input("hernia", ind.TODAY, ind.add_months(ind.TODAY, 48), 40,
                             Decimal("1"), Decimal("5000"))
-    assert ind.out_of_pocket(spec, claim) == Decimal("3397.40")
+    assert ind.out_of_pocket(spec, claim) == Decimal("16987.00")
 
 
 def test_three_state_eligibility():
