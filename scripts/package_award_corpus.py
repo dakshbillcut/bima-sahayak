@@ -8,6 +8,8 @@ Writes ``dist/award_corpus/`` (gitignored):
 * ``award_duplicates.jsonl``: every id dropped by deduplication and why;
 * ``award_sources.csv``: every source PDF with URL, archive URL and sha256;
 * ``DATASHEET.md``, ``rebuild_award_corpus.py``;
+* ``README.md``: the Hugging Face dataset card, the datasheet under a short
+  YAML header (no licence field: the licence is still the owner's to decide);
 * ``MANIFEST.json``: sha256 and size of every file, row counts, git commit.
 
 Publishing is the owner's decision (destination, licence, takedown contact);
@@ -30,6 +32,24 @@ from bima.runprov import write_json  # noqa: E402
 
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed"
 OUT = ROOT / "dist" / "award_corpus"
+CARD_HEADER = """---
+pretty_name: Indian Insurance Ombudsman awards (Bima Sahayak)
+language:
+- en
+size_categories:
+- 10K<n<100K
+tags:
+- legal
+- insurance
+- india
+---
+
+"""
+
+
+def card(datasheet: str) -> str:
+    """The dataset card: YAML header, then the datasheet unchanged."""
+    return CARD_HEADER + datasheet
 
 
 def main() -> None:
@@ -55,6 +75,8 @@ def main() -> None:
     shutil.copy(DATA / "award_duplicates.jsonl", OUT / "award_duplicates.jsonl")
     shutil.copy(ROOT / "data" / "manifests" / "award_sources.csv", OUT / "award_sources.csv")
     shutil.copy(ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md", OUT / "DATASHEET.md")
+    sheet = (ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md").read_text(encoding="utf-8")
+    (OUT / "README.md").write_bytes(card(sheet).encode("utf-8"))
     shutil.copy(ROOT / "scripts" / "rebuild_award_corpus.py", OUT / "rebuild_award_corpus.py")
     files = {}
     for f in sorted(OUT.iterdir()):
