@@ -293,15 +293,15 @@ decided after seeing results.
 
 | ID | Number | n / interval | Notes |
 |---|---|---|---|
-| N-B3-1 | Fable 5.2 PAL **0.990**, direct 0.987 | 300 claims; [0.971, 0.997] | 1.000 excluding 11 flagged claims (post hoc) |
-| N-B3-2 | Opus 5.5 PAL **0.983**; pass^3 on hard **0.99** | 300 / 100 claims | pass^3 1.000 (98/98) excluding flagged |
-| N-B3-3 | Sonnet 5.5 structured **0.980**, direct 0.973, CoT 0.967, PAL 0.923 | 300 claims | |
-| N-B3-4 | Haiku 4.5: direct **0.08**, structured 0.17, CoT 0.70, PAL 0.72 | 300 claims | method still decisive for older models |
-| N-B3-5 | Haiku 5.5: 0.58 (CoT) to 0.77 (structured) | 300 claims | below Haiku 4.5 PAL |
-| N-B3-6 | Sonnet 4.6 (temp 0): 0.73 (PAL) to 0.85 (structured) | 300 claims | |
-| N-B3-7 | Stress set (≥ 4 rules), best: Sonnet 5.5 CoT / structured 0.99 | 100 claims | no model 100% |
-| N-B3-8 | Sonnet 5.5 direct by effort: high 0.973, medium **0.733**, low **0.783**; 0 thinking tokens at low/medium | 300 claims | effort switched thinking off |
-| N-B3-9 | Opus 5.5 direct by effort: low 0.970, medium 0.953, high 0.967 | 300 claims | flat |
+| N-B3-1 | Fable 5.2 PAL **0.990**, direct 0.987 | 300 claims; [0.971, 0.997] | 1.000 excluding 11 flagged claims (post hoc); Excluding the 36 ambulance-ambiguous claims (n 264): PAL 0.996 [0.979, 0.999], direct 0.996; excluding both lists (n 259): 1.000 / 1.000 (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-2 | Opus 5.5 PAL **0.983**; pass^3 on hard **0.99** | 300 / 100 claims | pass^3 1.000 (98/98) excluding flagged; Excluding ambulance-ambiguous: PAL 0.996 [0.979, 0.999] (n 264); pass^3 0.989 (n 91); excluding both: 1.000 / 1.000 (n 259 / 90) (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-3 | Sonnet 5.5 structured **0.980**, direct 0.973, CoT 0.967, PAL 0.923 | 300 claims | Excluding ambulance-ambiguous (n 264): structured 0.981, direct 0.977, CoT 0.977, PAL 0.928 (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-4 | Haiku 4.5: direct **0.08**, structured 0.17, CoT 0.70, PAL 0.72 | 300 claims | method still decisive for older models; Excluding ambulance-ambiguous (n 264): direct 0.09, structured 0.15, CoT 0.70, PAL 0.73 (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-5 | Haiku 5.5: 0.58 (CoT) to 0.77 (structured) | 300 claims | below Haiku 4.5 PAL; Excluding ambulance-ambiguous (n 264): 0.61 (CoT) to 0.77 (structured) (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-6 | Sonnet 4.6 (temp 0): 0.73 (PAL) to 0.85 (structured) | 300 claims | Excluding ambulance-ambiguous (n 264): 0.77 (PAL) to 0.87 (structured) (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-7 | Stress set (≥ 4 rules), best: Sonnet 5.5 CoT / structured 0.99 | 100 claims | no model 100%; Excluding the 12 ambulance-ambiguous (n 88): best Opus 5.5 structured and Sonnet 5.5 CoT / structured 0.989; still no model 100% (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-8 | Sonnet 5.5 direct by effort: high 0.973, medium **0.733**, low **0.783**; 0 thinking tokens at low/medium | 300 claims | effort switched thinking off; Excluding ambulance-ambiguous (n 264): high (default) 0.977, medium 0.761, low 0.818 (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
+| N-B3-9 | Opus 5.5 direct by effort: low 0.970, medium 0.953, high 0.967 | 300 claims | flat; Excluding ambulance-ambiguous (n 264): low 0.989, medium (default) 0.974, high 0.985 (owner decision 27 Nov; `results/b3_analysis.json` `*_excl_ambulance`) |
 | N-B3-10 | Answer-key audit: 11/300 test, 4/100 stress claims flagged | — | post hoc; `results/b3_answer_key_audit.json` |
 
 ### B6 dicey terms
@@ -323,7 +323,7 @@ decided after seeing results.
 | N-C-4 | 384 health duplicates removed by the 14 Oct dedup (supersedes "none" and "167") | `data/processed/award_duplicates.jsonl` |
 | N-B4-1 | Held: 3,434 documents (health 307, life 2,523, general 604); Arogya Sanjeevani found for 6/20 insurer-line groups, Saral Jeevan Bima 14/21 | `results/b4_held.json` |
 | N-B7-1 | Claim-understander benchmark: 200 synthetic cases, 600 images, 87 letters with injected wrongful deductions | `results/b7_benchmark.json` |
-| N-B7-2 | Bill readers, payable exact of 600 (clean/scan/poor): OCR+rules 204 (71/52/81); OCR+Haiku 5.5 350; OCR+Flash-Lite 345; Haiku 5.5 vision 462; **Flash-Lite vision 471** (163/162/146); Sonnet 5.5 vision, poor only, 161/200. Primary (poor, all lines found, McNemar, BH): every LLM arm beats OCR+rules (p_BH 1.3e-13 to 0.045). $2.90 | `results/b7_readers_v2.json`; `reports/B7_readers.md` |
+| N-B7-2 | Bill readers, payable exact of 600 (clean/scan/poor): OCR+rules 204 (71/52/81); OCR+Haiku 5.5 350; OCR+Flash-Lite 345; Haiku 5.5 vision 462; **Flash-Lite vision 471** (163/162/146); Sonnet 5.5 vision, poor only, 161/200. Primary (poor, all lines found, McNemar, BH): every LLM arm beats OCR+rules (p_BH 1.3e-13 to 0.045). $2.90 Excluding the 27 ambulance-ambiguous cases (owner decision 27 Nov; 519 readings an arm): OCR+rules 190 (67/50/73); OCR+Haiku 5.5 311; OCR+Flash-Lite 306; Haiku 5.5 vision 402; **Flash-Lite vision 408** (140/139/129); Sonnet 5.5 vision 139/173; primary still significant for every arm (p_BH 1.3e-11 to 0.037) | `results/b7_readers_v2.json`; `results/b7_readers_v2_excl_ambulance.json`; `reports/B7_readers.md` |
 | N-B7-3 | OCR joins words on scans ("CBCwithESR"), so the head classifier files 454 found lines as "other": OCR arms' head accuracy 0.98 clean v. 0.87-0.90 scan; vision arms 0.99 | `reports/B7_readers.md` |
 | N-B4-L | LifeSpec field precision, 50 fixed-seed fields: **43/50 = 0.86 [0.74, 0.93]** as measured (4 Section 45 clauses read as revival periods, 1 bracketed free-look figure, 1 "Not Applicable" loan, 1 monthly-only grace); fixed after, not re-measured independently. Agent-judged | `results/life_field_sample.json` |
 | N-B8-4 | Counterfactual contamination (pre-registered): published − rewritten accuracy, Haiku 5.5 +0.007 [−0.007, +0.022], Haiku 4.5 +0.015 [−0.010, +0.043], Gemini 2.5 Flash-Lite +0.015 [−0.027, +0.058]; none significant after BH. Fewer discordant pairs than planned (2–10%), so power was low | 196 pairs, 124 awards; $0.81 | `results/b8_counterfactual.json`; `reports/B8_counterfactual.md` |
