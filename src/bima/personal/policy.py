@@ -256,16 +256,16 @@ def search_library(query: str, limit: int = 20) -> list[dict]:
     return hits[:limit]
 
 
-def load_spec(doc_id: str, *, include_hidden: bool = False) -> PolicySpec | None:
+def load_spec(doc_id: str) -> PolicySpec | None:
     """One parsed policy from the library, by doc_id or exact UIN.
 
-    A spec left out of the demo library (L6) is not found unless
-    ``include_hidden``; evaluation scripts that need all 130 pass it.
+    Every parsed spec loads by its exact id, including the 8 left out of the
+    demo library (L6): they are not listed or searchable, but a caller that
+    already holds the id (the A2 evaluation, the term-flag library, an older
+    fixture) still gets the spec. The search is where L6 applies.
     """
     key = doc_id.strip()
     for row in _index():
-        if not (row["shown"] or include_hidden):
-            continue
         if key in (row["doc_id"], row["uin"]):
             return PolicySpec.model_validate_json(
                 Path(row["path"]).read_text(encoding="utf-8"))

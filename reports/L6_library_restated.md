@@ -36,8 +36,12 @@ home-and-health package. Nothing in that file was changed.
 The demo library is what the app shows: My-policy search and load
 (`bima.personal.policy`), the V1 policy table and detail (`/api/policies`,
 `/api/policy`), and the porting list (`/api/porting/policies`). The rule lives
-in one place, `src/bima/library.py`. All 130 specs stay on disk;
-`load_spec(..., include_hidden=True)` still reaches the 8 for evaluation.
+in one place, `src/bima/library.py`. All 130 specs stay on disk.
+The 8 are not listed or searchable anywhere, but a request that already holds
+one of their exact doc_ids still loads it (`load_spec`, `/api/mypolicy/*`,
+`/api/terms`): the A2 evaluation's 30 users and the term-flag library include
+some of them, and hiding them there would have moved A2's numbers, which belong
+to another subagent.
 
 ## 2. V1 scores, old v. new
 

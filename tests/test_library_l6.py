@@ -45,9 +45,11 @@ def test_search_does_not_return_a_hidden_spec(query):
     assert not {h["doc_id"] for h in policy.search_library(query, 50)} & NOT_HOSPITALISATION
 
 
-def test_a_hidden_spec_loads_only_on_request():
-    assert policy.load_spec("a4735bee7caea6dc") is None
-    assert policy.load_spec("a4735bee7caea6dc", include_hidden=True) is not None
+def test_a_hidden_spec_is_not_searchable_but_still_loads_by_its_exact_id():
+    # Listed nowhere, but the A2 evaluation and the term-flag library hold
+    # these ids and must keep working.
+    assert not any(h["doc_id"] == "a4735bee7caea6dc" for h in policy.search_library("care", 200))
+    assert policy.load_spec("a4735bee7caea6dc") is not None
 
 
 def test_add_ons_are_labelled_riders_in_search():
