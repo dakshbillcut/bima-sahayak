@@ -169,3 +169,67 @@ image stays the default: it needs no OCR engine (the laptop demo has none),
 takes 2.6 s against about 15 s of CPU OCR plus a call, and has the best
 precision on wrongful deductions. No arm was re-run, and none of this is a
 fresh test.
+
+## Addendum, 28 Nov 2026: line-item and wrongful-deduction F1 (branch `lead/f1`)
+
+From the stored readings only (`runs/b7/`, every file matching
+`runs/b7/SHA256SUMS`); no reading repeated, $0. Every bill is synthetic.
+F1 is computed from counts (`bima.eval.f1`), with a 95% bootstrap over bills
+(1,000 resamples; the three qualities of one bill resample together).
+
+**Line items.** A read line matches a true line when the head is the same and
+the amounts differ by at most Rs 1, one to one (the largest such matching per
+bill). TP = matched lines, FP = read lines left over, FN = true lines left
+over; micro over all lines of the 600 readings (200 for Sonnet).
+"Strict" applies the owner's rule to every line. Under it even the true lines
+score 0.956 (`truth_classified`: the generator files most non-payable items
+as "other" where the classifier names a head), so the table also gives the
+rule with heads compared on payable lines only, as B7's head accuracy is.
+"Stored" uses the heads B7 recorded, "current" today's word-join code (post hoc).
+
+| Arm | Payable exact, stored / current | Line F1 strict, stored | Line F1 strict, current | Line F1 payable heads, current (P, R) |
+|---|---|---|---|---|
+| `truth_classified` (ceiling) | 194/200 | 0.956 [0.951, 0.961] | same | 1.000 |
+| `ocr_rules` | 204 / 444 | 0.887 [0.878, 0.896] | 0.940 [0.935, 0.945] | 0.979 [0.976, 0.983] (0.980, 0.979) |
+| `ocr_llm_haiku55` | 350 / 476 | 0.919 [0.913, 0.925] | 0.946 [0.941, 0.951] | 0.986 [0.983, 0.989] (0.987, 0.985) |
+| `ocr_llm_flashlite` | 345 / 472 | 0.918 [0.912, 0.924] | 0.946 [0.941, 0.951] | 0.985 [0.983, 0.988] (0.986, 0.984) |
+| `vision_haiku55` | 462 / 462 | 0.936 [0.928, 0.943] | same | 0.978 [0.973, 0.983] (0.979, 0.977) |
+| `vision_flashlite` | 471 / 471 | 0.942 [0.935, 0.949] | same | 0.984 [0.980, 0.989] (0.985, 0.984) |
+| `vision_sonnet55` (poor only) | 161/200 / 161/200 | 0.951 [0.945, 0.957] | same | 0.992 [0.989, 0.995] (0.992, 0.992) |
+
+Counts (TP, FP, FN), strict, current: `ocr_rules` 14,515 / 912 / 941;
+`vision_flashlite` 14,554 / 877 / 902. On payable heads, current:
+`ocr_rules` 15,123 / 304 / 333; `vision_flashlite` 15,202 / 229 / 254. Per
+quality, payable heads, current: `ocr_rules` clean 0.987, scan 0.985, poor
+0.966; `vision_flashlite` 0.991 / 0.992 / 0.970. Macro over the 11 heads with
+positives (strict, current): `ocr_rules` 0.936, `vision_flashlite` 0.927; the
+`procedure` head has no true line and stays out. Line F1 and payable exact do
+not rank the arms the same way: one wrong line can move the payout, and a
+missed non-payable line moves nothing.
+
+**Wrongful deductions, end to end** (letters v2; TP = a wrongful deduction
+called "not supported"):
+
+| Arm | Stored: TP / FP / FN, F1 | Current: TP / FP / FN, F1 |
+|---|---|---|
+| `ocr_rules` | 104 / 37 / 103, 0.598 [0.496, 0.694] | 114 / 59 / 93, 0.600 [0.510, 0.693] |
+| `ocr_llm_haiku55` | 113 / 31 / 94, 0.644 [0.557, 0.726] | 114 / 25 / 93, 0.659 [0.571, 0.740] |
+| `ocr_llm_flashlite` | 113 / 33 / 94, 0.640 [0.552, 0.724] | 114 / 27 / 93, 0.655 [0.566, 0.741] |
+| `vision_haiku55` | 128 / 31 / 79, 0.700 [0.616, 0.772] | same |
+| `vision_flashlite` | 128 / 21 / 77, **0.723 [0.635, 0.801]** | same |
+| `vision_sonnet55` (poor only) | 44 / 3 / 25, 0.759 [0.681, 0.826] | same |
+
+These counts equal `results/b7_readers_v2.json` (stored) and
+`results/b7_rescore_after_wordjoin_all.json` (current) for every arm, but only
+on the code they were made with: they were re-run on the tree of `8a87c21`.
+**On today's code the same readings give the same TP and FN but more false
+flags** (for example `vision_flashlite` FP 78, not 21; even the true lines
+give 20 false flags, mostly co-pay), because letters v2 were priced by the
+16 Nov engine and the engine has changed since (L8(b) ambulance and later;
+HEADLINE E4 lists 27 B7 keys the ambulance rule changes). That run is kept
+apart in `results/b7_wrongful_f1_today.json` and is not a result. Letters v2
+need re-pricing before any new end-to-end B7 score.
+
+Files: `results/b7_line_f1.json`, `results/b7_wrongful_f1.json`;
+`python scripts/score_f1.py b7` and `b7wrongful` (procedure for the `8a87c21`
+tree in the script).
