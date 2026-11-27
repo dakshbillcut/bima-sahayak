@@ -55,7 +55,8 @@ def test_pan_shaped_strings_are_masked():
 def test_complaint_and_award_numbers_are_left_alone():
     for ref in ("Complaint No: PUN-L-0123-2021-0456", "AWARD NO: BHU-L-0029-2021-0301",
                 "AWARD NO:IO/KOL/A/LI/2021-2022-0123", "AWARD NO: BHU-L- 0021-2021-0284",
-                "AWARD NO: BHU-L�0021-2021-0285"):
+                "AWARD NO: BHU-L\ufffd0021-2021-0285", "AWARD NO: BHU-L\u20140021-2021-0286",
+                "AWARD NO: BHU-L\u20130021-2021-0287"):
         text, n = pkg.mask_ids(ref)
         assert text == ref, ref
         assert n["aadhaar_shaped"] == 0

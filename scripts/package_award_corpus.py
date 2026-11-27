@@ -56,9 +56,10 @@ tags:
 
 AADHAAR_TOKEN = "[AADHAAR-SHAPED NUMBER REMOVED]"
 PAN_TOKEN = "[PAN-SHAPED STRING REMOVED]"
-#: A 4-4-4 group right after "-", "/", "X- " or an undecodable character is the tail of a
-#: complaint or award number (BHU-L-0029-2021-0301, IO/KOL/A/LI/2021-2022-0123): kept.
-_REFERENCE_TAIL = re.compile(r"(?:[-/�]|[A-Za-z]-\s)$")
+#: A 4-4-4 group right after a hyphen or dash, "/", "X- " or an undecodable character is
+#: the tail of a complaint or award number (BHU-L-0029-2021-0301, BHU-L<em dash>0021-2021-0284,
+#: IO/KOL/A/LI/2021-2022-0123): kept.
+_REFERENCE_TAIL = re.compile("(?:[-/\ufffd\u2013\u2014]|[A-Za-z]-\\s)$")
 
 
 def mask_ids(text: str) -> tuple[str, dict[str, int]]:
