@@ -227,4 +227,14 @@ rows in `docs/PAPER_FACTS.md` and `reports/HEADLINE_NUMBERS.md`.
 
 ## Addenda
 
-(none yet)
+**A1, 27 Nov 2026, before the first paid call: the text and the estimate.**
+`scripts/voice_adapt_text.py` produced 2,550 candidates, 2,158 after exact
+duplicates, of which 49 were excluded as too close to a test script (en 37,
+hi 2, Hinglish 10; `data/voice/adapt/excluded.csv`). All 2,109 left were kept
+(the group quotas in the script, 1,050 / 775 / 775, were not reached): en 905,
+hi 619, Hinglish 585; dev 210, train 1,899; 375 templates over 30 topics.
+sha256 `d31d1274…5101` (`data/manifests/voice_adapt_sentences.sha256`).
+The synthesis plan (`data/voice/adapt/tts_plan.csv`, seed 0) has 3,079 requests
+(2,869 train, 210 dev) and 190,919 characters: **estimate $4.77** (Rs 381.84 at
+Rs 2 per 1,000 characters and Rs 80 per USD), under the $15 stop. A pilot of
+one request per voice (42 requests) runs first to check every speaker name.
