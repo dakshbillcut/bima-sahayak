@@ -384,6 +384,34 @@ A3. Terms to watch for one policy: `{"policy": {"doc_id"}}` (or `uin`, or a whol
 
 ---
 
+## `POST /api/ulip/analyse`
+
+A7. The true-cost check: `{illustration, confirmed, assumptions}`. A parsed illustration (`source.kind == "parsed"`) needs `confirmed: true`; a typed-in one (`manual`) does not. `assumptions`: `term_premium` (the user's quote; none is assumed), `term_cover`, `term_years`, `expense_ratio_pct` (assumed 1), `income`, the judgement thresholds, and `told_guaranteed`, `told_deposit`, `sold_at_bank` (null = not answered).
+
+Returns `scenarios[]` (one per 4%, 8% or guaranteed: `irr_pct`, `maturity_value`, `printed_net_yield_pct`, `net_yield_gap_pp`, `surrender[]`, `charges`, `alternatives[]` with `break_even_term_premium` and, with a term premium, `final_value`, `difference`, `alternative_irr_pct`, `death_benefits[]`), `flags[]` (each with `status` raised / clear / not_checked, `basis[]`, `rules[]` quoted with page, `w5` award evidence, `threshold` labelled judgement), `assumptions[]` (value, default, kind, basis), `product` (UIN, IRDAI list, LifeSpec) and `disclaimer`, which must stay on screen. Money is numeric.
+
+---
+
+## `POST /api/ulip/example`
+
+A7. The demo's synthetic illustrations (`ulip_text`, `endowment`, `endowment_text`) with `synthetic_note`. Not real policies.
+
+---
+
+## `POST /api/ulip/parse`
+
+A7. Read a benefit illustration: `{text}` or `{pdf_base64}` (a PDF with a text layer; needs PyMuPDF). Reads IRDAI's Annexure 1 Part A (linked) and Annexure 6 (non-linked non-par); anything else goes to the form.
+
+Returns `{layout, illustration, unread[], warnings[], confirmed: false, stored: false, privacy, next}`. `illustration` is null when nothing could be read; each row keeps `line` and `page`. `illustration.source.synthetic` is true for the demo's synthetic text: show that it is not a real policy. `400` for no text or bad base64.
+
+---
+
+## `POST /api/ulip/products`
+
+A7. `{query, limit?}`: savings, pension and linked products whose policy document LifeSpec read, with IRDAI's status. Not a ranking.
+
+---
+
 ## `POST /api/voice`
 
 A1. Speech to text through Sarvam (`saaras:v4`, `mode=transcribe`). Send `{audio_base64, language?, mime?}`: `language` is a code from `/api/languages` (default `unknown`, Sarvam detects it); `mime` is the recorder's type (`audio/webm`, `audio/ogg`, `audio/mp4`, ...). Keep clips under 30 s and 10 MB.

@@ -1,0 +1,167 @@
+{
+ "excel_irr": {
+  "n": 14,
+  "within_1e-7": 14,
+  "max_abs_diff": 5.688782778179302e-13,
+  "method": "Excel 16.0 IRR() over COM (checked by code, not by hand)",
+  "cases": [
+   {
+    "id": "single_double_10y",
+    "excel": 0.07177346253628447,
+    "bima": 0.07177346253624818,
+    "abs_diff": 3.6290415117434804e-14
+   },
+   {
+    "id": "two_premiums_quadratic",
+    "excel": 0.03297097167558882,
+    "bima": 0.03297097167555876,
+    "abs_diff": 3.0059288391726113e-14
+   },
+   {
+    "id": "annuity_due_6pct_10y",
+    "excel": 0.05999996650886419,
+    "bima": 0.05999996650884894,
+    "abs_diff": 1.5251688800788088e-14
+   },
+   {
+    "id": "ulip_like_10pay_15term",
+    "excel": 0.0757376139657473,
+    "bima": 0.0757376139657481,
+    "abs_diff": 8.049116928532385e-16
+   },
+   {
+    "id": "endowment_like_20y",
+    "excel": 0.03718885875771849,
+    "bima": 0.03718885875773596,
+    "abs_diff": 1.74721348500384e-14
+   },
+   {
+    "id": "money_back_survival",
+    "excel": 0.06604858098609001,
+    "bima": 0.06604858098612566,
+    "abs_diff": 3.565203687827534e-14
+   },
+   {
+    "id": "loss_maker",
+    "excel": -0.05756527370025388,
+    "bima": -0.05756527370026561,
+    "abs_diff": 1.1726730697603216e-14
+   },
+   {
+    "id": "five_pay_10term_8pct_like",
+    "excel": 0.06275560751556064,
+    "bima": 0.06275560751560076,
+    "abs_diff": 4.0120684552391594e-14
+   },
+   {
+    "id": "near_zero",
+    "excel": 1.6666648150476249e-06,
+    "bima": 1.6666648207319666e-06,
+    "abs_diff": 5.6843417590258594e-15
+   },
+   {
+    "id": "high_return",
+    "excel": 0.7099759466761095,
+    "bima": 0.7099759466766784,
+    "abs_diff": 5.688782778179302e-13
+   },
+   {
+    "id": "demo_ulip_8pct",
+    "excel": 0.05696664239390592,
+    "bima": 0.05696664239389976,
+    "abs_diff": 6.161737786669619e-15
+   },
+   {
+    "id": "demo_ulip_4pct",
+    "excel": 0.01766315700073018,
+    "bima": 0.01766315700074302,
+    "abs_diff": 1.2840423169180326e-14
+   },
+   {
+    "id": "demo_endowment",
+    "excel": 0.0508218680699537,
+    "bima": 0.05082186806998834,
+    "abs_diff": 3.4638958368304884e-14
+   },
+   {
+    "id": "demo_surrender_year5_8pct",
+    "excel": 0.03479016169242488,
+    "bima": 0.0347901616924446,
+    "abs_diff": 1.9720336474904343e-14
+   }
+  ]
+ },
+ "parser_round_trip": {
+  "illustrations": 126,
+  "linked": 108,
+  "non_linked": 18,
+  "exact_illustrations": 126,
+  "exact_wilson95": [
+   0.9704142355178014,
+   1.0
+  ],
+  "rows": 4050,
+  "exact_rows": 4050,
+  "same_irr_after_parsing": 126,
+  "net_yield_at_or_above_irr": 108,
+  "linked_n": 108,
+  "net_yield_gap_pp": {
+   "min": 0.01,
+   "max": 4.53,
+   "median": 0.19
+  },
+  "note": "Round trip on the project's own synthetic renderer: shows the parser reads the prescribed layout it was written for, not that it reads real insurers' PDFs."
+ },
+ "lifespec": {
+  "documents": 821,
+  "uins": 550,
+  "uins_on_irdai_list": 528,
+  "linked_documents": 506,
+  "linked_with_fmc_stated": 185,
+  "with_free_look": 721,
+  "free_look_under_30": 389
+ },
+ "real_illustrations": {
+  "held_pdfs_scanned": 2525,
+  "filled_in_illustrations_found": 0,
+  "insurer_pages_tried": 5,
+  "blocked": 3,
+  "fetched_without_a_text_sample": 2,
+  "log": "data/ulip/fetch_log.csv"
+ },
+ "_provenance": {
+  "script": "scripts\\eval_a7_ulip.py",
+  "argv": [],
+  "git": {
+   "commit": "0db7ab5e4e1c",
+   "dirty": true,
+   "branch": "lead/a7"
+  },
+  "seed": null,
+  "utc": "2026-11-27T17:39:27+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {
+   "tests\\data\\ulip_irr_excel.json": {
+    "exists": true,
+    "bytes": 4153,
+    "sha256": "6fe2a8a2b5aa55ae"
+   },
+   "data\\ulip\\lifespec.json": {
+    "exists": true,
+    "bytes": 1190181,
+    "sha256": "cc5e624d2513ed46"
+   }
+  }
+ }
+}

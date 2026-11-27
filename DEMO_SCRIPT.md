@@ -354,6 +354,52 @@ With voice off, both buttons explain why and the text box works as before.
 
 ---
 
+## A7 · ULIP and endowment true cost (2 minutes)
+
+Open **ULIP / endowment true cost**. Click **Load the synthetic example**, then
+**Read it**. Say first:
+
+> This illustration is synthetic: we built it in IRDAI's prescribed layout,
+> because no real filled-in illustration was available to us. The screen says
+> so in a yellow band.
+
+Tick **I have checked these figures**. Type **800000** as yearly income and
+answer **yes** to "Were you told the returns were guaranteed?". Click **Work
+out the true cost**.
+
+| At 8% gross | |
+|---|---|
+| Paid in | **₹10,00,000** |
+| Back at maturity (fund, year 15) | **₹18,11,875** |
+| Your real return (IRR) | **5.70%** |
+| Net yield printed on the illustration | 5.82% |
+
+> IRDAI requires the net yield only at 8%, and by its own definition it leaves
+> out mortality charges. Over the money actually paid and received, the return
+> is 5.70%. At 4% it is 1.77%.
+
+Point at **Term cover plus an index fund**:
+
+> With no term quote typed in, it does not invent one. It says a term plan for
+> ₹10,00,000 of cover would have to cost more than **₹9,729** a year for this
+> policy to come out ahead at 8%, with a 1% fund expense ratio we state as an
+> assumption.
+
+Then the **Red flags**: **premium is 12.5% of income** (raised against a 10%
+threshold labelled as judgement, with the IRDAI affordability clauses quoted
+by page), and **told returns were guaranteed** (raised: the illustration shows
+4% and 8% assumed rates; Schedule B clause 5 and the mis-selling definition
+are quoted, and the award evidence is shown: the phrase appears 2.48 times as
+often in mis-selling complaints as in other life complaints). **Life cover
+against the regulatory minimum** says "not checked": the regulation that sets
+it is not among the documents we hold.
+
+Optional: type **10000** as the term premium and click again. The alternative
+ends at **₹18,04,596**, ₹7,279 short of the policy (a typed example, not a
+quote).
+
+---
+
 ## If something goes wrong
 
 | | |

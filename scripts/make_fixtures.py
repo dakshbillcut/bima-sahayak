@@ -62,6 +62,33 @@ def assistant_requests() -> dict[str, tuple[str, dict]]:
     }
 
 
+#: A7's demo answers (DEMO_SCRIPT.md, A7). The illustration is synthetic; the
+#: income and the term premium are example inputs a user would type, not
+#: anyone's data and not a quote.
+ULIP_DEMO_ASSUMPTIONS = {"income": 800000, "told_guaranteed": True, "told_deposit": False}
+
+
+def ulip_requests() -> dict[str, tuple[str, dict]]:
+    """{fixture name: (path, request)} for A7. The analyse requests are built
+    from the parse response, as the screen does it."""
+    status, ex = dispatch("POST", "/api/ulip/example", {})
+    assert status == 200, ex
+    status, parsed = dispatch("POST", "/api/ulip/parse", {"text": ex["ulip_text"]})
+    assert status == 200, parsed
+    ill = parsed["illustration"]
+    return {
+        "ulip_example": ("/api/ulip/example", {}),
+        "ulip_parse": ("/api/ulip/parse", {"text": ex["ulip_text"]}),
+        "ulip_analyse": ("/api/ulip/analyse", {"illustration": ill, "confirmed": True,
+                                                "assumptions": ULIP_DEMO_ASSUMPTIONS}),
+        "ulip_analyse_term": ("/api/ulip/analyse", {
+            "illustration": ill, "confirmed": True,
+            "assumptions": {**ULIP_DEMO_ASSUMPTIONS, "term_premium": 10000}}),
+        "ulip_analyse_endowment": ("/api/ulip/analyse", {"illustration": ex["endowment"]}),
+        "ulip_products": ("/api/ulip/products", {"query": "wealth", "limit": 5}),
+    }
+
+
 MYPOLICY_DEMO = ROOT / "prototype" / "mypolicy_demo.json"
 
 
@@ -279,6 +306,12 @@ def main() -> None:
         status, body = dispatch("POST", path, request)
         assert status == 200, body
         assert body["answer"]["lock"]["passed"], body["answer"]["lock"]
+        write(name, body)
+
+    # A7: ULIP and endowment true cost (synthetic illustrations).
+    for name, (path, request) in ulip_requests().items():
+        status, body = dispatch("POST", path, request)
+        assert status == 200, (name, body)
         write(name, body)
 
     # V1: the policy scores.

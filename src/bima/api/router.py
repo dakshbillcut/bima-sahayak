@@ -36,6 +36,10 @@ from .preauth import build_pack
 from .scorecard import scorecard
 from .settings import SETTINGS
 from .terms import terms as terms_of
+from .ulip import analyse_route as ulip_analyse
+from .ulip import example as ulip_example
+from .ulip import parse as ulip_parse
+from .ulip import products_route as ulip_products
 from .voice import LANGUAGES, speak, transcribe
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -286,6 +290,10 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/terms"): terms_route,
     ("POST", "/api/assistant/ask"): assistant_ask,
     ("POST", "/api/assistant/scenario"): assistant_scenario,
+    ("POST", "/api/ulip/parse"): ulip_parse,
+    ("POST", "/api/ulip/analyse"): ulip_analyse,
+    ("POST", "/api/ulip/products"): ulip_products,
+    ("POST", "/api/ulip/example"): ulip_example,
     # Track B's screens (W1, W4). Registered here because the router is
     # Track A-owned; the handlers are entirely Track B's.
     ("POST", "/api/scorecard"): scorecard,

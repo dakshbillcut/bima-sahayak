@@ -283,3 +283,25 @@ def test_the_figures_reach_the_rendered_page(server, tmp_path):
         assert figure in dom, f"{figure} is not on the rendered page"
     assert re.search(r"4\.3", dom), "the clause id is not rendered"
     assert "Offline" in dom or "offline" in dom, "offline mode is not indicated"
+
+
+def test_the_ulip_screen_renders_from_its_deep_link(server, tmp_path):
+    """A7: the screen is registered and renders its disclaimer. Its figures
+    need clicks, which --dump-dom cannot make; tests/test_demo_ulip.py pins
+    them at the API."""
+    if not (ROOT / "web" / "dist" / "index.html").exists():
+        pytest.skip("web/dist is not built: run `cd web && npm run build`.")
+    chrome = _chrome()
+    if not chrome:
+        pytest.skip("no Chrome available to render the page")
+    proc = subprocess.run(
+        [chrome, "--headless=new", "--disable-gpu", "--dump-dom",
+         f"--user-data-dir={tmp_path / 'chrome-profile'}",
+         "--virtual-time-budget=8000", f"{server}/#ulip"],
+        capture_output=True, timeout=120)
+    dom = proc.stdout.decode("utf-8", errors="ignore")
+    if "<div id=\"root\"></div>" in dom and "Bima Sahayak" not in dom:
+        pytest.skip("page did not hydrate in headless Chrome")
+    assert "ULIP / endowment true cost" in dom
+    assert "It is not financial advice." in dom
+    assert "Paste the illustration" in dom
