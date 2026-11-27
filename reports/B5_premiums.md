@@ -59,3 +59,42 @@ printed cells with their source, page, the table's heading and its tax basis;
 in rupees a year, with "excluding GST" only where the page says so. The table
 heading must be shown beside the figure, because it carries the plan, city
 tier, deductible and number of adults.
+
+# B5 city-tier prices for the advisor's basket (27 Nov 2026)
+
+**Question.** The basket (`docs/ADVISOR.md` §2) prices each claim at the CGHS
+2020 NABH rate times a private-hospital price level the user sets (1×, 2×, 3×
+if skipped). Could city-tier prices replace the single national rate?
+
+**On disk (no network):**
+
+| File | What | City tier? |
+|---|---|---|
+| `data/reference/cghs__New_CGHS_rate_list_2020.csv` | CGHS 2020 list, NABH and non-NABH columns, 1,791 rows | no: one national list (used by the basket) |
+| `data/reference/cghs__Rate_List_Delhi_NCR.csv`, `cghs__Rate_list_Delhi_NCR_2014.csv` | CGHS 2014, Delhi NCR (the two are byte-identical) | one city |
+| `data/reference/cghs__Bhopal_CGHS_Rate_List_2014.csv` | CGHS 2014, Bhopal | one city (consultation 135 v. Delhi's 150) |
+| `data/reference/pmjay__HBP-2.0-Package-master.csv`, `pmjay__National-Master-for-Website_0.csv` | PM-JAY HBP 2.0 national package rates | no: national base rates |
+| `data/reference/nss75_cost_per_case.csv` | NSS 75th round (2017-18) Table A16, rupees per hospitalisation case by ailment, rural/urban × public/private | sector only, not city tier |
+
+**Fetch attempt (primary government source, not irdai.gov.in).**
+`scripts/b5_fetch_cghs.py discover` read cghs.mohfw.gov.in (Ministry of Health
+and Family Welfare): robots.txt answered 404 (no rules), the home page
+(124 KB) carries no link to a rate file, and the guessed `faces/rate-list`
+page is 404 (3 requests, `data/census/crawl_log_cghs.csv`,
+`results/b5_cghs_fetch.json`). Web search shows that the October 2025 revision
+(office memorandum dated 03.10.2025, in force from 13.10.2025, separate X, Y
+and Z city lists) is published on that site through a rate-list portal that
+opens on a login page, and individual city lists are served by a download
+handler whose file names are not linked from any page we can read. Logging in
+or guessing handler file names is outside the crawl rules, so **nothing was
+downloaded**. Copies of the 2025 X/Y/Z lists exist on third-party sites; they
+are not primary and were not used.
+
+**Decision recorded.** The advisor keeps the existing approach: CGHS 2020 NABH
+× the user's price level. Neither CGHS 2020, PM-JAY HBP 2.0 nor NSS 75 on disk
+has a city-tier dimension, so the user's price level is the only place a city
+difference enters, and the report's 1×/2×/3× sensitivity covers it. If the
+owner downloads the 2025 X/Y/Z lists by hand from the CGHS rate-list portal
+(about 10 minutes, into `data/manual/cghs_2025/`), a city-tier column can be
+added; the third-party copies' tier rule (Y 10% and Z 20% below X) must then be
+checked against the memorandum itself before use.
