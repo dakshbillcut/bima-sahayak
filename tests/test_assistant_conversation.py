@@ -190,7 +190,7 @@ def test_two_failures_fall_back_to_the_template(tmp_path):
                   today=TODAY, client=_client(tmp_path, script))
     assert r["reply"]["source"] == "template" and r["reply"]["fell_back"]
     assert r["reply"]["lock"]["passed"]
-    assert r["reply"]["model_violations"][0]["kind"] == "advice"
+    assert [v["kind"] for v in r["reply"]["model_violations"]] == ["amount", "advice"]
 
 
 def test_model_can_fill_the_profile(tmp_path):
