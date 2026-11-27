@@ -1,0 +1,81 @@
+{
+  "repo": "dakshchpra12/bima-sahayak-ombudsman-awards",
+  "url": "https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards",
+  "private": true,
+  "revision": "a30e564e950e18d99bff7013663911f12c9c6a35",
+  "files": {
+    ".gitattributes": {
+      "bytes": 2603,
+      "sha256": null,
+      "matches_b9_package": null
+    },
+    "DATASHEET.md": {
+      "bytes": 9038,
+      "sha256": "646a6d05dc14c26cf4794148aa2b420fabe4f1eee47e2fde1510cff166a56a71",
+      "matches_b9_package": true
+    },
+    "MANIFEST.json": {
+      "bytes": 2210,
+      "sha256": "b361bc5054dfb6e7eeaaf42fba81d0a71217a24d60d40f068b85775f869e83f7",
+      "matches_b9_package": null
+    },
+    "README.md": {
+      "bytes": 9188,
+      "sha256": "bd946c5d7916babbc038b9816e9c0bfbc0c063351e55b5c275a37563cdad2d8c",
+      "matches_b9_package": true
+    },
+    "award_duplicates.jsonl": {
+      "bytes": 625627,
+      "sha256": "1fc3fb8767db771ffdf045c3cecf0812a8ee636ba9f4fbc32f1463f041ef5c0a",
+      "matches_b9_package": true
+    },
+    "award_sources.csv": {
+      "bytes": 131694,
+      "sha256": "6a51635e45380654a8cc5da5a42a2bea607ad2ffbf091c38b65400a27bc5f4f4",
+      "matches_b9_package": true
+    },
+    "awards.duckdb": {
+      "bytes": 117977088,
+      "sha256": "2e36a3ee53b83a58c6a923674f64e485e2a791b3a6903f9793815f4a44f5be11",
+      "matches_b9_package": true
+    },
+    "awards.jsonl": {
+      "bytes": 124239505,
+      "sha256": "9021239b6915bf6cdfdf339a201f5d61120da2a785c0230c0a8ab3c6fa75dabf",
+      "matches_b9_package": true
+    },
+    "rebuild_award_corpus.py": {
+      "bytes": 3867,
+      "sha256": "a065b2eaca2d196fd4aeee332bddd70c4509b3ea22325a88491625b672f4538e",
+      "matches_b9_package": true
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\publish_award_corpus_hf.py",
+    "argv": [
+      "--repo",
+      "dakshchpra12/bima-sahayak-ombudsman-awards",
+      "--record"
+    ],
+    "git": {
+      "commit": "4798c2474f3a",
+      "dirty": false,
+      "branch": "lead/research"
+    },
+    "seed": null,
+    "utc": "2026-11-27T06:28:11+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

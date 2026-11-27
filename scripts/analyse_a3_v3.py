@@ -10,6 +10,11 @@ prompted arm; InLegalBERT+CNLI minus InLegalBERT) with bootstrap intervals and
 two-sided bootstrap p-values, Benjamini-Hochberg over that family. Old v. new:
 v2's macro-F1 per arm from results/a3_v2.json.
 
+L10 (amendment 2 of reports/B2_design.md, 27 Nov): pass^k for prompted arms
+with k >= 2 runs; a secondary BH family, each Sonnet 5.5 / Opus 5.5 arm minus
+3-shot Haiku 5.5; and, when the best prompted arm is no longer 3-shot Haiku
+5.5, the earlier primary family against it, kept for continuity.
+
     BIMA_DATA_ROOT=<data checkout> python scripts/analyse_a3_v3.py
 """
 from __future__ import annotations
@@ -36,6 +41,17 @@ V2_NAME = {"bert-base": "bert-base-uncased", "legal-bert": "legal-bert-base-unca
            "zero_shot@claude-haiku-4-5": "zero_shot@anthropic", "3_shot@claude-haiku-4-5": "3_shot@anthropic",
            "zero_shot@google/gemini-2.5-flash-lite": "zero_shot@google",
            "3_shot@google/gemini-2.5-flash-lite": "3_shot@google"}
+
+
+HAIKU55_REF = "3_shot@claude-haiku-5-5"
+FRONTIER = ("claude-sonnet-5-5", "claude-opus-5-5")
+
+
+def pass_k(gold, runs):
+    """Share of items right on every run (unparsed = wrong); None for one run."""
+    if len(runs) < 2:
+        return None
+    return float(np.mean(np.all([r == gold for r in runs], axis=0)))
 
 
 def per_class(gold, pred):
@@ -95,6 +111,10 @@ def main() -> None:
     v2f = ROOT / "results" / "a3_v2.json"
     if v2f.exists():
         v2 = json.loads(v2f.read_text(encoding="utf-8"))["arms"]
+    v2c = ROOT / "results" / "a3_v2_claude_models.json"   # the 5.5-generation arms on v2 (351 ex.)
+    if v2c.exists():
+        for r in json.loads(v2c.read_text(encoding="utf-8"))["arms"]:
+            v2.setdefault(r["arm"], {"macro_f1": round(r["macro_f1"], 4)})
     out = {"test": {"examples": len(test), "awards": len(clusters), "books": sorted(set(book))},
            "arms": {}, "comparisons": []}
     for a, rs in arms.items():
@@ -112,30 +132,43 @@ def main() -> None:
             "v2_macro_f1": prior["macro_f1"] if prior else None}
     prompted = [a for a in arms if kinds[a] == "prompted"]
     best = max(prompted, key=lambda a: out["arms"][a]["macro_f1"]) if prompted else None
-    pairs = []
-    if best:
-        pairs += [(a, best) for a in arms if kinds[a] == "fine-tuned"]
-    if "InLegalBERT+CNLI" in arms and "InLegalBERT" in arms:
-        pairs.append(("InLegalBERT+CNLI", "InLegalBERT"))
-    labels, ps, rows = [], [], []
-    for a, b in pairs:
-        d = boot[a] - boot[b]
-        point = out["arms"][a]["macro_f1"] - out["arms"][b]["macro_f1"]
-        p = float(min(1.0, 2 * min(np.mean(d <= 0), np.mean(d >= 0))))
-        labels.append(f"{a} - {b}")
-        ps.append(p)
-        rows.append({"a": a, "b": b, "diff": round(point, 4), "ci": ci(d), "p_boot": round(p, 5)})
-    for r, c in zip(rows, benjamini_hochberg(ps, labels), strict=True):
-        out["comparisons"].append({**r, "p_bh": round(c.p_adj, 5), "significant_bh": c.significant,
-                                   "family_size": len(ps)})
+
+    def family(pairs):
+        labels, ps, rows = [], [], []
+        for a, b in pairs:
+            d = boot[a] - boot[b]
+            point = out["arms"][a]["macro_f1"] - out["arms"][b]["macro_f1"]
+            p = float(min(1.0, 2 * min(np.mean(d <= 0), np.mean(d >= 0))))
+            labels.append(f"{a} - {b}")
+            ps.append(p)
+            rows.append({"a": a, "b": b, "diff": round(point, 4), "ci": ci(d), "p_boot": round(p, 5)})
+        return [{**r, "p_bh": round(c.p_adj, 5), "significant_bh": c.significant, "family_size": len(ps)}
+                for r, c in zip(rows, benjamini_hochberg(ps, labels), strict=True)] if ps else []
+
+    def primary(ref):
+        pairs = [(a, ref) for a in arms if kinds[a] == "fine-tuned"] if ref else []
+        if "InLegalBERT+CNLI" in arms and "InLegalBERT" in arms:
+            pairs.append(("InLegalBERT+CNLI", "InLegalBERT"))
+        return family(pairs)
+
+    out["comparisons"] = primary(best)
+    if HAIKU55_REF in arms:
+        if best != HAIKU55_REF:
+            out["comparisons_vs_haiku55_3shot"] = primary(HAIKU55_REF)
+        frontier = [a for a in prompted if a.split("@", 1)[1] in FRONTIER]
+        if frontier:
+            out["comparisons_frontier_vs_haiku55"] = family([(a, HAIKU55_REF) for a in sorted(frontier)])
+    for a in prompted:
+        out["arms"][a]["pass_k"] = (None if (pk := pass_k(gold, arms[a])) is None else round(pk, 4))
     out["best_prompted"] = best
     out["method"] = ("seed-mean macro-F1; award-clustered percentile bootstrap, 10,000 resamples, "
                      f"seed {SEED}; seeds averaged within each resample; unparsed answers wrong")
     write_json(ROOT / "results" / "a3_v3.json", out, script=__file__, inputs=[DATA / "test.jsonl"])
     for a, v in sorted(out["arms"].items(), key=lambda kv: -kv[1]["macro_f1"]):
         print(f"{a:34} {v['macro_f1']:.4f} {v['ci']} runs={v['runs']} seed_sd={v['seed_sd']} v2={v['v2_macro_f1']}")
-    for c in out["comparisons"]:
-        print(c)
+    for key in ("comparisons", "comparisons_vs_haiku55_3shot", "comparisons_frontier_vs_haiku55"):
+        for c in out.get(key, []):
+            print(key, c)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ files; see "Track B answers for the record" (Q3, Q10) in `REPORT_FOR_REVIEW.md`.
   * whether models can read policy clauses against award reasoning.
 
   It underpins the Bima Sahayak research prototype (claim audit, appeal letters, a policy-terms risk model).
-* **Who made it.** The Bima Sahayak project (student research, Shiv Nadar University). Parsing and curation were done by the project's code and agents. Owner: the project owner; academic supervisor: the professor named in `docs/PERMISSIONS.md`.
+* **Who made it.** The Bima Sahayak project (student research, Shiv Nadar University). Parsing and curation were done by the project's code and agents. Owner: the project owner; academic supervisor: a Shiv Nadar University professor, whose permission to release the corpus the owner confirmed on 26 Nov 2026 (the project's `docs/PERMISSIONS.md`).
 * **Funding.** None external.
 
 ## Composition
@@ -83,6 +83,12 @@ The map of every dropped id is released as `award_duplicates.jsonl`.
 
 **Personal data. The corpus contains it, unredacted, by the owner's decision (N3).**
 * Complainant names appear in 12,791 records; an honorific plus a name in about 12,300; policy numbers in 5,472.
+* Other contact and identity data, counted on the release file on 27 Nov 2026 as records with at least one match of the project redactor's own patterns (`bima.privacy.redact`; pattern matches, not checked by hand, and they over-match):
+  * phone numbers 2,386;
+  * an address block 5,838;
+  * email addresses 392;
+  * 12-digit groups written 4-4-4, the shape of an Aadhaar number, 110 (unverified; some may be policy or claim numbers);
+  * PAN-shaped strings 7.
 * Many awards state a medical condition, which is sensitive personal data under India's Digital Personal Data Protection Act, 2023.
 * The awards were published by the Council for Insurance Ombudsmen itself.
 
@@ -128,14 +134,14 @@ See "Uses" and `docs/PERMISSIONS.md`.
 
 ## Distribution
 
-* **Release:** to the destination the owner chooses (a public Hugging Face dataset or a public GitHub release). Files over 50 MB go as release assets, never into git history.
+* **Release:** Hugging Face dataset **`dakshchpra12/bima-sahayak-ombudsman-awards`**, <https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards> (owner's decision L5, 26 Nov 2026). Files over 50 MB are stored there with Git LFS, never in the project's git history.
 * **Files:**
   * `awards.jsonl` (combined, with `corpus`), `awards.duckdb`;
   * `award_duplicates.jsonl`, `award_sources.csv`;
   * `MANIFEST.json` (sha256 of each file);
-  * this datasheet, and `rebuild_award_corpus.py`.
+  * this datasheet (`DATASHEET.md`, and again as the dataset card `README.md`), and `rebuild_award_corpus.py`.
 * **Licence:** **to be decided by the owner** (`docs/PERMISSIONS.md`). The Council publishes no reuse licence for the award texts.
-* **Takedown:** a contact address **to be supplied by the owner** before release. Requests from named individuals will be handled by removing their records in the next version, with a changelog entry.
+* **Takedown:** write to **dc163@snu.edu.in**. Requests from named individuals will be handled by removing their records in the next version, with a changelog entry.
 
 ## Maintenance
 

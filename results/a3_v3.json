@@ -191,7 +191,8 @@
         "gic__mediclaim__mediclaim-book6.pdf": 0.8086,
         "gic__mediclaim__mediclaim-book9.pdf": 0.6275
       },
-      "v2_macro_f1": 0.828
+      "v2_macro_f1": 0.828,
+      "pass_k": null
     },
     "3_shot@claude-haiku-5-5": {
       "kind": "prompted",
@@ -220,7 +221,66 @@
         "gic__mediclaim__mediclaim-book6.pdf": 0.7917,
         "gic__mediclaim__mediclaim-book9.pdf": 0.5929
       },
-      "v2_macro_f1": null
+      "v2_macro_f1": 0.77,
+      "pass_k": 0.7771
+    },
+    "3_shot@claude-opus-5-5": {
+      "kind": "prompted",
+      "runs": 2,
+      "macro_f1": 0.7932,
+      "ci": [
+        0.7539,
+        0.8304
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.7689,
+        "CONTRADICTED": 0.6882,
+        "NOT_MENTIONED": 0.9225
+      },
+      "per_run": [
+        0.7959,
+        0.7906
+      ],
+      "seed_sd": 0.0037,
+      "item_sd": 0.0196,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.8323,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.4342,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.5907,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.8392,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.7057
+      },
+      "v2_macro_f1": 0.8088,
+      "pass_k": 0.8312
+    },
+    "3_shot@claude-sonnet-5-5": {
+      "kind": "prompted",
+      "runs": 2,
+      "macro_f1": 0.7897,
+      "ci": [
+        0.752,
+        0.8254
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.7369,
+        "CONTRADICTED": 0.7075,
+        "NOT_MENTIONED": 0.9248
+      },
+      "per_run": [
+        0.7856,
+        0.7939
+      ],
+      "seed_sd": 0.0059,
+      "item_sd": 0.0188,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.8293,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.4572,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.5298,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.8263,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.7356
+      },
+      "v2_macro_f1": 0.8043,
+      "pass_k": 0.8287
     },
     "3_shot@google/gemini-2.5-flash-lite": {
       "kind": "prompted",
@@ -249,7 +309,8 @@
         "gic__mediclaim__mediclaim-book6.pdf": 0.5473,
         "gic__mediclaim__mediclaim-book9.pdf": 0.517
       },
-      "v2_macro_f1": 0.6932
+      "v2_macro_f1": 0.6932,
+      "pass_k": 0.7116
     },
     "zero_shot@claude-haiku-4-5": {
       "kind": "prompted",
@@ -276,7 +337,8 @@
         "gic__mediclaim__mediclaim-book6.pdf": 0.6756,
         "gic__mediclaim__mediclaim-book9.pdf": 0.638
       },
-      "v2_macro_f1": 0.7022
+      "v2_macro_f1": 0.7022,
+      "pass_k": null
     },
     "zero_shot@claude-haiku-5-5": {
       "kind": "prompted",
@@ -305,7 +367,66 @@
         "gic__mediclaim__mediclaim-book6.pdf": 0.7718,
         "gic__mediclaim__mediclaim-book9.pdf": 0.6107
       },
-      "v2_macro_f1": null
+      "v2_macro_f1": 0.7336,
+      "pass_k": 0.7506
+    },
+    "zero_shot@claude-opus-5-5": {
+      "kind": "prompted",
+      "runs": 2,
+      "macro_f1": 0.7892,
+      "ci": [
+        0.7504,
+        0.8258
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.7643,
+        "CONTRADICTED": 0.6873,
+        "NOT_MENTIONED": 0.9161
+      },
+      "per_run": [
+        0.7925,
+        0.786
+      ],
+      "seed_sd": 0.0046,
+      "item_sd": 0.0192,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.8474,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.4604,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.6855,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.7895,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.702
+      },
+      "v2_macro_f1": 0.7799,
+      "pass_k": 0.8212
+    },
+    "zero_shot@claude-sonnet-5-5": {
+      "kind": "prompted",
+      "runs": 2,
+      "macro_f1": 0.7778,
+      "ci": [
+        0.738,
+        0.8159
+      ],
+      "per_class_f1": {
+        "ENTAILED": 0.7463,
+        "CONTRADICTED": 0.681,
+        "NOT_MENTIONED": 0.906
+      },
+      "per_run": [
+        0.7777,
+        0.7779
+      ],
+      "seed_sd": 0.0001,
+      "item_sd": 0.0198,
+      "by_book": {
+        "gic__mediclaim__mediclaim-book13.pdf": 0.8358,
+        "gic__mediclaim__mediclaim-book15.pdf": 0.4175,
+        "gic__mediclaim__mediclaim-book5.pdf": 0.6176,
+        "gic__mediclaim__mediclaim-book6.pdf": 0.7991,
+        "gic__mediclaim__mediclaim-book9.pdf": 0.7055
+      },
+      "v2_macro_f1": 0.7817,
+      "pass_k": 0.8174
     },
     "zero_shot@google/gemini-2.5-flash-lite": {
       "kind": "prompted",
@@ -334,10 +455,91 @@
         "gic__mediclaim__mediclaim-book6.pdf": 0.746,
         "gic__mediclaim__mediclaim-book9.pdf": 0.6353
       },
-      "v2_macro_f1": 0.7629
+      "v2_macro_f1": 0.7629,
+      "pass_k": 0.7557
     }
   },
   "comparisons": [
+    {
+      "a": "bert-base",
+      "b": "3_shot@claude-opus-5-5",
+      "diff": -0.0941,
+      "ci": [
+        -0.1441,
+        -0.0459
+      ],
+      "p_boot": 0.0,
+      "p_bh": 0.0,
+      "significant_bh": true,
+      "family_size": 6
+    },
+    {
+      "a": "InLegalBERT+CNLI",
+      "b": "3_shot@claude-opus-5-5",
+      "diff": -0.108,
+      "ci": [
+        -0.1559,
+        -0.0597
+      ],
+      "p_boot": 0.0,
+      "p_bh": 0.0,
+      "significant_bh": true,
+      "family_size": 6
+    },
+    {
+      "a": "InLegalBERT",
+      "b": "3_shot@claude-opus-5-5",
+      "diff": -0.097,
+      "ci": [
+        -0.1458,
+        -0.0486
+      ],
+      "p_boot": 0.0,
+      "p_bh": 0.0,
+      "significant_bh": true,
+      "family_size": 6
+    },
+    {
+      "a": "legal-bert",
+      "b": "3_shot@claude-opus-5-5",
+      "diff": -0.098,
+      "ci": [
+        -0.1486,
+        -0.0486
+      ],
+      "p_boot": 0.0,
+      "p_bh": 0.0,
+      "significant_bh": true,
+      "family_size": 6
+    },
+    {
+      "a": "ModernBERT-large",
+      "b": "3_shot@claude-opus-5-5",
+      "diff": -0.0666,
+      "ci": [
+        -0.1151,
+        -0.0194
+      ],
+      "p_boot": 0.0054,
+      "p_bh": 0.00648,
+      "significant_bh": true,
+      "family_size": 6
+    },
+    {
+      "a": "InLegalBERT+CNLI",
+      "b": "InLegalBERT",
+      "diff": -0.011,
+      "ci": [
+        -0.029,
+        0.0074
+      ],
+      "p_boot": 0.2384,
+      "p_bh": 0.2384,
+      "significant_bh": false,
+      "family_size": 6
+    }
+  ],
+  "comparisons_vs_haiku55_3shot": [
     {
       "a": "bert-base",
       "b": "3_shot@claude-haiku-5-5",
@@ -417,18 +619,72 @@
       "family_size": 6
     }
   ],
-  "best_prompted": "3_shot@claude-haiku-5-5",
+  "comparisons_frontier_vs_haiku55": [
+    {
+      "a": "3_shot@claude-opus-5-5",
+      "b": "3_shot@claude-haiku-5-5",
+      "diff": 0.0485,
+      "ci": [
+        0.0171,
+        0.0805
+      ],
+      "p_boot": 0.0024,
+      "p_bh": 0.0056,
+      "significant_bh": true,
+      "family_size": 4
+    },
+    {
+      "a": "3_shot@claude-sonnet-5-5",
+      "b": "3_shot@claude-haiku-5-5",
+      "diff": 0.045,
+      "ci": [
+        0.0159,
+        0.0755
+      ],
+      "p_boot": 0.0028,
+      "p_bh": 0.0056,
+      "significant_bh": true,
+      "family_size": 4
+    },
+    {
+      "a": "zero_shot@claude-opus-5-5",
+      "b": "3_shot@claude-haiku-5-5",
+      "diff": 0.0445,
+      "ci": [
+        0.0142,
+        0.0762
+      ],
+      "p_boot": 0.0054,
+      "p_bh": 0.0072,
+      "significant_bh": true,
+      "family_size": 4
+    },
+    {
+      "a": "zero_shot@claude-sonnet-5-5",
+      "b": "3_shot@claude-haiku-5-5",
+      "diff": 0.0331,
+      "ci": [
+        -0.0001,
+        0.0673
+      ],
+      "p_boot": 0.0502,
+      "p_bh": 0.0502,
+      "significant_bh": false,
+      "family_size": 4
+    }
+  ],
+  "best_prompted": "3_shot@claude-opus-5-5",
   "method": "seed-mean macro-F1; award-clustered percentile bootstrap, 10,000 resamples, seed 20261111; seeds averaged within each resample; unparsed answers wrong",
   "_provenance": {
     "script": "scripts\\analyse_a3_v3.py",
     "argv": [],
     "git": {
-      "commit": "4292752cb67d",
+      "commit": "e416966f0a28",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/research"
     },
     "seed": null,
-    "utc": "2026-11-15T21:58:45+00:00",
+    "utc": "2026-11-27T17:26:02+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -442,7 +698,7 @@
       "lightgbm": "4.7.0"
     },
     "inputs": {
-      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\a3_entailment_v3\\test.jsonl": {
+      "data\\processed\\a3_entailment_v3\\test.jsonl": {
         "exists": true,
         "bytes": 2397757,
         "sha256": "c0012f1f33a19dc4"

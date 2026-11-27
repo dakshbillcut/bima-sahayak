@@ -9,14 +9,21 @@ choice, since the plan gives B2 no cap). Rows to ``runs/a3_v3_prompted/rows.json
 as they arrive; a re-run skips what exists.
 
     BIMA_DATA_ROOT=<data> python scripts/run_a3_v3_prompted.py --models claude-haiku-5-5,gemini --runs 3
+
+L10 (27 Nov, reports/B2_design.md amendment 2): ``--split dev --limit 30
+--out runs/a3_v3_frontier_pilot`` is the cost and parse pilot on dev (never
+test); ``--per-call`` sets the reservation per request from the pilot; the
+test run uses ``--task B2_frontier_arms``.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import random
 import sys
 import time
+import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,9 +43,19 @@ from bima.models.llm import LlmResponse  # noqa: E402
 
 DATA = Path(os.environ.get("BIMA_DATA_ROOT", ROOT)) / "data" / "processed" / "a3_entailment_v3"
 OUT = ROOT / "runs" / "a3_v3_prompted"
+SPLIT = "test"
 GEMINI = "google/gemini-2.5-flash-lite"
 #: Measured on v2 (results/a3_v2_claude_models.json, a3_v2 ledger): dollars per call, batch.
 PER_CALL = {"claude-haiku-5-5": 0.00017, "claude-haiku-4-5": 0.0017}
+PILOT_SEED = 20261127
+
+
+def pilot_sample(rows: list[dict], n: int, seed: int = PILOT_SEED) -> list[dict]:
+    """``n`` rows drawn at random with a fixed seed, in file order (the L10 dev pilot)."""
+    if n >= len(rows):
+        return list(rows)
+    keep = set(random.Random(seed).sample(range(len(rows)), n))
+    return [r for i, r in enumerate(rows) if i in keep]
 
 
 def prompts(test, shots):
@@ -69,7 +86,7 @@ def row(model, arm, run, r, resp: LlmResponse) -> dict:
             "in": resp.prompt_tokens, "out": resp.completion_tokens, "cost": resp.cost_usd}
 
 
-def run_claude(model, test, shots, runs, task, ledger):
+def run_claude(model, test, shots, runs, task, ledger, per_call=None):
     state_f = OUT / f"state_{model}.json"
     state = json.loads(state_f.read_text(encoding="utf-8")) if state_f.exists() else {}
     done = have()
@@ -79,10 +96,17 @@ def run_claude(model, test, shots, runs, task, ledger):
     if "id" not in state:
         reqs = [(f"{arm}--r{k}--{r['example_id']}", ad.params_for(model, p, SYSTEM))
                 for arm, r, p in prompts(test, shots) for k in range(runs)]
-        est = len(reqs) * PER_CALL.get(model, 0.01) * 1.5
+        est = len(reqs) * (per_call or PER_CALL.get(model, 0.01)) * 1.5
         rid = ledger.reserve(task, est, model=model, track="B",
-                             purpose=f"B2 A3 v3 prompted, {len(reqs)} requests")
-        state = {"id": ad.submit_batch(reqs), "reservation": rid, "estimate": est}
+                             purpose=f"B2 A3 v3 prompted ({SPLIT}), {len(reqs)} requests")
+        try:
+            bid = ad.submit_batch(reqs)
+        except (RuntimeError, urllib.error.HTTPError):
+            # no key, or the API answered with an error status: no batch exists.
+            # A timeout is not caught: the batch may exist, so the reservation stays.
+            ledger.cancel(rid, note="batch not created (no key or HTTP error)")
+            raise
+        state = {"id": bid, "reservation": rid, "estimate": est}
         OUT.mkdir(parents=True, exist_ok=True)
         state_f.write_text(json.dumps(state), encoding="utf-8")
         print(f"{model}: submitted {state['id']} ({len(reqs)}, est ${est:.2f})", flush=True)
@@ -127,8 +151,20 @@ def main() -> None:
     ap.add_argument("--models", required=True)
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--task", default="B3_ladder")
+    ap.add_argument("--split", choices=["test", "dev"], default="test")
+    ap.add_argument("--limit", type=int, default=0, help="seeded sample of this many rows (pilot)")
+    ap.add_argument("--out", default=None, help="rows directory (default runs/a3_v3_prompted)")
+    ap.add_argument("--per-call", type=float, default=None, help="reservation $ per request")
     a = ap.parse_args()
-    test = [json.loads(x) for x in (DATA / "test.jsonl").open(encoding="utf-8")]
+    global OUT, SPLIT
+    SPLIT = a.split
+    if a.out:
+        OUT = (ROOT / a.out).resolve()
+    if a.split != "test" and OUT == (ROOT / "runs" / "a3_v3_prompted"):
+        raise SystemExit("a non-test split must not write into the test rows; pass --out")
+    test = [json.loads(x) for x in (DATA / f"{a.split}.jsonl").open(encoding="utf-8")]
+    if a.limit:
+        test = pilot_sample(test, a.limit)
     train = [json.loads(x) for x in (DATA / "train.jsonl").open(encoding="utf-8")]
     shots = build_shots(train, 3)
     ledger = Ledger()
@@ -136,7 +172,7 @@ def main() -> None:
         if m == "gemini":
             run_gemini(test, shots, a.runs, a.task)
         else:
-            run_claude(m, test, shots, a.runs, a.task, ledger)
+            run_claude(m, test, shots, a.runs, a.task, ledger, a.per_call)
 
 
 if __name__ == "__main__":
