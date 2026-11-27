@@ -256,6 +256,39 @@ of `personal/policy.py`, superseded by the one on `main`.
 * **Next:** A1 step 2 (advisor tools and fit report, on the 110 standalone
   hospitalisation products), then the model path, voice, evaluations.
 
+#### 26 November: A1 voice evaluation run (owner asked the data-checkout session)
+
+* **Clips:** 30 (15 en, 15 hi), from several speakers, not the owner, in
+  `data/voice/daksh/` and committed at the owner's request. The script they
+  read is in `data/voice/references.csv`; the owner says about 95% follow it.
+* **Sarvam:** `saaras:v4`, `mode=transcribe`, checked against docs.sarvam.ai
+  on 26 Nov. Cost $0.0147 for 138 s, through the `A1_advisor` ledger.
+  `SARVAM_API_KEY` is in `.env` (gitignored).
+* **Result** (`reports/A1_voice.md`): the transcript gives the same answer as
+  the script on all 130 policies for **24/30** clips (17/18 in explainer
+  scope). With the script's number words written as digits ("64" for "sixty
+  four"), **28/30**. The remaining two are `hi_10`, heard as "डिस्कशन" for
+  "डिडक्शन" (Whisper hears the same), and `en_08`, "from a bill" for "from
+  my bill" (Whisper too, so probably the speaker). Local Whisper large-v3 as
+  a comparison: 20/30, and 23/30 with digits.
+* **Found:** the explainer's clause search answers "64" and "sixty four"
+  differently. Speech-to-text writes digits, so this costs voice users.
+* **A1 step 4 (voice) done, same day** (`24b31e4`, `6b4964a`): `voice.py`
+  now sends `saaras:v4` with `mode=transcribe` (the retired `saarika:v2` is
+  gone), records the Sarvam facts with the date, and passes on the browser's
+  audio type. Text to speech is new: `POST /api/voice/speak` (`bulbul:v4-flash`,
+  2,500 characters max, cut at a sentence end). The Ask screen has **Speak**
+  and **Listen**, both off with the server's reason when voice is
+  unavailable. `tests/test_api_voice.py` (27 tests, fake Sarvam, no network);
+  suite 1,979 passed, 3 skipped. Live check through the routes: m4a and
+  WebM/Opus (auto-detected Hindi) transcribed right; read-aloud in English and
+  Hindi transcribes back to the exact sentence.
+* **No voice model is trained.** Decision D2 is "voice input through a
+  Sarvam API key; no voice model running on the laptop". The 30 clips are the
+  test set.
+* **Cost per minute (prompt T2):** speech to text Rs 0.49 a minute of audio;
+  read-aloud Rs 2 per 1,000 characters (`docs/LAPTOP_SETUP.md` §7).
+
 #### Decisions made on my own (November)
 
 | Decision | Reason |

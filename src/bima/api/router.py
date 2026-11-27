@@ -36,7 +36,7 @@ from .preauth import build_pack
 from .scorecard import scorecard
 from .settings import SETTINGS
 from .terms import terms as terms_of
-from .voice import LANGUAGES, transcribe
+from .voice import LANGUAGES, speak, transcribe
 
 ROOT = Path(__file__).resolve().parents[3]
 SCENARIOS = ROOT / "prototype" / "scenarios.json"
@@ -238,7 +238,16 @@ def voice(payload: dict) -> tuple[int, dict]:
         audio = base64.b64decode(raw, validate=True)
     except (binascii.Error, ValueError) as exc:
         raise BadRequest("audio_base64: not valid base64") from exc
-    return 200, transcribe(audio, str(payload.get("language") or "en-IN")).as_dict()
+    return 200, transcribe(audio, str(payload.get("language") or "unknown"),
+                           str(payload.get("mime") or "audio/webm")).as_dict()
+
+
+def voice_speak(payload: dict) -> tuple[int, dict]:
+    """Answer text in, WAV out. Degrades to a reason, never an error."""
+    text = payload.get("text")
+    if not isinstance(text, str) or not text.strip():
+        raise BadRequest("text: no text to read aloud was sent")
+    return 200, speak(text, str(payload.get("language") or "en")).as_dict()
 
 
 def languages(_: dict) -> tuple[int, dict]:
@@ -283,6 +292,7 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("POST", "/api/porting"): porting,
     ("POST", "/api/porting/policies"): porting_policies,
     ("POST", "/api/voice"): voice,
+    ("POST", "/api/voice/speak"): voice_speak,
 }
 
 
