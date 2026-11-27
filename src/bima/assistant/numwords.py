@@ -138,7 +138,8 @@ def normalise(text: str, *, mark_amounts: bool = False) -> str:
     language) is followed by "rupees", so the fact lock reads "दस लाख" as the
     amount it is. Used only for checking, never for display or search."""
     text = text.translate(_DEVANAGARI_DIGITS)
-    text = _GROUPED.sub(lambda m: m.group(0).replace(",", ""), text)
+    if not mark_amounts:              # the lock reads "42,000" itself and quotes it as written
+        text = _GROUPED.sub(lambda m: m.group(0).replace(",", ""), text)
     text = _HYPHEN.sub(r"\1 \2", text)
     tokens = list(_TOKEN.finditer(text))
     out: list[str] = []

@@ -256,3 +256,12 @@ def test_amounts_in_number_words_are_checked():
     bad = conv.lock("आपको बयालीस हज़ार देने होंगे", facts)
     assert not bad["passed"] and bad["violations"][0]["kind"] == "amount"
     assert not conv.lock("you would pay forty two thousand rupees", facts)["passed"]
+
+
+def test_amount_with_a_multiplier_after_the_digits_and_ages_are_not_false_alarms():
+    """Two false alarms seen in the development pilot (27 Nov)."""
+    p = conv.from_payload({"members": [{"age": 64}], "sum_insured": 1000000})
+    facts = conv.profile_facts(p)
+    assert conv.lock("पापा (64 वर्ष) के लिए ₹10 लाख का कवर दर्ज है।", facts)["passed"]
+    assert not conv.lock("₹12 लाख का कवर", facts)["passed"]
+    assert not conv.lock("a 65 year waiting period", facts)["passed"]

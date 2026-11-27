@@ -128,6 +128,10 @@ def profile_facts(profile: NeedsProfile) -> Facts:
             f.amounts |= {Decimal(s.value), Decimal(s.value).quantize(Decimal(1))}
     if profile.premiums.value:
         f.amounts |= {Decimal(v) for v in profile.premiums.value.values()}
+    # Ages are the user's own figures: "64 वर्ष" / "64 years old" is not a
+    # waiting period a tool must have produced.
+    for m in profile.members.value or []:
+        f.periods.add((Decimal(m.age), "year"))
     for name in ("planned_delivery", "start_date"):
         s = getattr(profile, name)
         if s.value is not None:
@@ -363,14 +367,10 @@ def text_facts(text: str) -> Facts:
 
 
 def _lock(text: str, facts: Facts) -> dict:
-    """The fact lock on the text as written and with its number words as
-    digits ("दस लाख" is checked as an amount)."""
-    violations = [v.as_dict() for v in verify(text, facts)]
-    seen = {(v["kind"], v["normalised"]) for v in violations}
-    for v in verify(normalise(text, mark_amounts=True), facts):
-        if (v.kind, v.normalised) not in seen:
-            seen.add((v.kind, v.normalised))
-            violations.append(v.as_dict())
+    """The fact lock on the text with its number words as digits, so "दस लाख"
+    and "₹10 लाख" are both checked as ₹10,00,000 (the normalised text holds
+    every figure the original does)."""
+    violations = [v.as_dict() for v in verify(normalise(text, mark_amounts=True), facts)]
     for m in ADVICE.finditer(text):
         violations.append({"kind": "advice", "raw": m.group(0), "normalised": m.group(0),
                            "reason": "the advisor does not recommend or judge a policy"})
