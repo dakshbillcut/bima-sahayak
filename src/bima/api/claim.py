@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import re
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
@@ -26,7 +27,13 @@ from ..bills.lines import BillLine, BillParse, parse_bill_text
 from ..bills.reader import read_document
 from ..claims import audit as claim_audit
 from ..claims import writer as claim_writer
-from ..claims.settlement import InsurerDeduction, Settlement, categorise, parse_settlement_text
+from ..claims.settlement import (
+    ClaimNumber,
+    InsurerDeduction,
+    Settlement,
+    categorise,
+    parse_settlement_text,
+)
 from .adjudication import BadRequest
 from .mypolicy import MAX_UPLOAD_BYTES, NOT_STORED, build_personal
 
@@ -135,6 +142,25 @@ def build_bill(b: dict) -> claim_audit.Bill:
         exclusion_exceptions=tuple(str(x) for x in b.get("exclusion_exceptions") or ()))
 
 
+#: What a claim number may contain once the user has confirmed or typed it.
+_CLAIM_NO_OK = re.compile(r"^[A-Za-z0-9][A-Za-z0-9/\-_. ]{0,39}$")
+
+
+def _claim_number(raw) -> ClaimNumber:
+    """The confirmed claim number: the reader's dict sent back, or a string
+    the user typed. Absent or blank is "not found", and the letter leaves a
+    blank for it; nothing is ever made up."""
+    value = raw.get("value") if isinstance(raw, dict) else raw
+    if value in (None, ""):
+        return ClaimNumber("not_found")
+    value = str(value).strip()
+    if not _CLAIM_NO_OK.match(value):
+        raise BadRequest(
+            "settlement.claim_number: up to 40 letters, digits, spaces and "
+            f"/ - _ . (as printed on the letter), got {value!r}")
+    return ClaimNumber("given", value, None, (value,))
+
+
 def build_settlement(s: dict | None) -> Settlement | None:
     if not s:
         return None
@@ -152,7 +178,8 @@ def build_settlement(s: dict | None) -> Settlement | None:
         total_deducted=_decimal(s["total_deducted"], "settlement.total_deducted")
         if s.get("total_deducted") not in (None, "") else None,
         repudiated=bool(s.get("repudiated")),
-        repudiation_text=str(s.get("repudiation_text") or ""))
+        repudiation_text=str(s.get("repudiation_text") or ""),
+        claim_number=_claim_number(s.get("claim_number")))
     for i, d in enumerate(s.get("deductions") or []):
         if not isinstance(d, dict):
             raise BadRequest(f"settlement.deductions[{i}]: expected an object")
