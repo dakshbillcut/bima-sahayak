@@ -194,7 +194,8 @@ L7_FILES = {
     "hdfc_ergo/latesttochec__documents_NL-37-CLAIMSDATA-778585677281.pdf": (Q2_27, ["NL-37"]),
     "hdfc_ergo/latesttochec__documents_NL-39-AGEINGOFCLAIMS-621488864472.pdf": (Q2_27, ["NL-39"]),
     "tata_aig/FY202425Q4to__s3_NL_37_ad5b0fc01a.pdf": (Q4_25, ["NL-37"]),
-    "tata_aig/latesttochec__s3_NL_37_b48893062d.pdf": (Q2_27, ["NL-37", "NL-39"]),
+    "tata_aig/latesttochec__s3_NL_37_b48893062d.pdf": (Q2_27, ["NL-37"]),
+    "tata_aig/latesttochec__s3_NL_39_4f6e7a838e.pdf": (Q2_27, ["NL-39"]),
     "kshema/FY202425Q4__uploads_images_public-disclosures_pdf_2024-25_quarter4_NL-37-Claims-Data.pdf":
         (Q4_25, ["NL-37"]),
     "kshema/FY202425Q4__uploads_images_public-disclosures_pdf_2024-25_quarter4_NL-39-Ageing-of-Claims.pdf":

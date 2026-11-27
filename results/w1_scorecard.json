@@ -36,7 +36,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "listing page www.acko.com/gi/public-disclosure/ read; the forms are on acko-cms.ackoassets.com, whose robots.txt answered HTTP 403, so nothing was fetched",
+      "collection_note": "listing page www.acko.com/gi/public-disclosure/ read; the forms are on acko-cms.ackoassets.com, whose robots.txt answered HTTP 403, so nothing was fetched",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -71,7 +72,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -313,7 +315,8 @@
           "with_a_held_document": 58
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -393,7 +396,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -483,7 +487,8 @@
           "with_a_held_document": 5
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "no current disclosures: merged into HDFC ERGO (2020) (name map; not verified)",
+      "collection_note": "no current disclosures: merged into HDFC ERGO (2020) (name map; not verified)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -562,7 +567,8 @@
           "with_a_held_document": 54
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -667,8 +673,38 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.994,
+          "k": 2893396,
+          "n": 2910885,
+          "ci95": [
+            0.9939,
+            0.9941
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "99.4% (28,93,396 of 29,10,885)",
+          "file": "data/raw/disclosures/bajaj_general/FY202425Q4__download-documents_financialinformation_general_2024-25q4_NL-39.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 2,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.bajajgeneralinsurance.com/download-documents/financialinformation_general/2024-25q4/NL-39.pdf"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "Bajaj Allianz General Insurance Co. Ltd",
@@ -680,7 +716,7 @@
           "with_a_held_document": 3
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "collection_note": "NL-37 read, but the health 'Claims Repudiated' row was read as blank, so only the NL-39 figure is shown",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -779,7 +815,8 @@
           "with_a_held_document": 56
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -853,7 +890,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "no current disclosures: merged into ICICI Lombard (2021) (name map; not verified)",
+      "collection_note": "no current disclosures: merged into ICICI Lombard (2021) (name map; not verified)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -933,7 +971,8 @@
           "with_a_held_document": 50
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1013,7 +1052,8 @@
           "with_a_held_document": 79
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1120,6 +1160,7 @@
           "with_a_held_document": 18
         }
       },
+      "collection_note": "www.careinsurance.com answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block); the October NL figures stay held back",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1187,8 +1228,77 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.1643,
+          "k": 25139,
+          "n": 153008,
+          "ci95": [
+            0.1625,
+            0.1662
+          ],
+          "settled": 127869,
+          "repudiated": 25139,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "16.4% (25,139 of 1,53,008)",
+          "file": "data/raw/disclosures/chola_ms/FY202425Q4__documents_20121_o_Public_Disclosures_for_Q4_FY_2024-25.pdf_229a6908-e442-a042-6b3b-8ba7c0ac3bb8.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 88,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "not checkable"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.cholainsurance.com/documents/20121/o/Public Disclosures for Q4 FY 2024-25.pdf/229a6908-e442-a042-6b3b-8ba7c0ac3bb8"
+        },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.9704,
+          "k": 124088,
+          "n": 127869,
+          "ci95": [
+            0.9695,
+            0.9713
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "97.0% (1,24,088 of 1,27,869)",
+          "file": "data/raw/disclosures/chola_ms/FY202425Q4__documents_20121_o_Public_Disclosures_for_Q4_FY_2024-25.pdf_229a6908-e442-a042-6b3b-8ba7c0ac3bb8.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 93,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.cholainsurance.com/documents/20121/o/Public Disclosures for Q4 FY 2024-25.pdf/229a6908-e442-a042-6b3b-8ba7c0ac3bb8"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "Chola MS General Insurance Co ltd",
@@ -1200,7 +1310,6 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1235,7 +1344,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1270,7 +1380,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "no current disclosures: renamed Navi General (2021) (name map; not verified)",
+      "collection_note": "no current disclosures: renamed Navi General (2021) (name map; not verified)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1305,7 +1416,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "Zuno's listing page www.hizuno.com/public-disclosure read (it lists only the latest quarter); the forms are on cms.hizuno.com, whose robots.txt answered HTTP 403, so nothing was fetched",
+      "collection_note": "Zuno's listing page www.hizuno.com/public-disclosure read (it lists only the latest quarter); the forms are on cms.hizuno.com, whose robots.txt answered HTTP 403, so nothing was fetched",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1385,7 +1497,8 @@
           "with_a_held_document": 10
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1465,7 +1578,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1575,7 +1689,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "general.futuregenerali.in answers robots.txt with an HTML page (treated as blocked); the new site www.generalicentralinsurance.com links no public-disclosure page from its home page; not found",
+      "collection_note": "general.futuregenerali.in answers robots.txt with an HTML page (treated as blocked); the new site www.generalicentralinsurance.com links no public-disclosure page from its home page; not found",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1654,7 +1769,8 @@
           "with_a_held_document": 46
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1706,6 +1822,13 @@
       },
       "published": [],
       "clarity": null,
+      "held_back": [
+        {
+          "figure": "repudiated_share",
+          "form": "NL-37",
+          "reason": "FY2024-25 Q4 health block: the 'reported', 'settled' and 'O/S at end' totals are printed blank, and the roll-forward from the printed rows is off by 11,520 claims"
+        }
+      ],
       "census": {
         "listed_as": [
           "Go Digit General Insurance Ltd."
@@ -1715,7 +1838,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "NL-39 and NL-45 are on the insurer's CloudFront host, whose robots.txt answered HTTP 403, so they were not fetched",
+      "collection_note": "NL-39 and NL-45 are on the insurer's CloudFront host, whose robots.txt answered HTTP 403, so they were not fetched",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1750,7 +1874,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1848,8 +1973,77 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0184,
+          "k": 8617,
+          "n": 469480,
+          "ci95": [
+            0.018,
+            0.0187
+          ],
+          "settled": 460863,
+          "repudiated": 8617,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "1.8% (8,617 of 4,69,480)",
+          "file": "data/raw/disclosures/hdfc_ergo/latesttochec__documents_NL-37-CLAIMSDATA-778585677281.pdf",
+          "form": "NL-37",
+          "period": "FY2026-27 Q2 (as at 30 Sep 2026)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "pass"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://customer-portal-assets.hdfcergo.com//documents/NL-37-CLAIMSDATA-778585677281.pdf"
+        },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.9583,
+          "k": 441630,
+          "n": 460863,
+          "ci95": [
+            0.9577,
+            0.9588
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "95.8% (4,41,630 of 4,60,863)",
+          "file": "data/raw/disclosures/hdfc_ergo/latesttochec__documents_NL-39-AGEINGOFCLAIMS-621488864472.pdf",
+          "form": "NL-39",
+          "period": "FY2026-27 Q2 (as at 30 Sep 2026)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://customer-portal-assets.hdfcergo.com//documents/NL-39-AGEINGOFCLAIMS-621488864472.pdf"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "HDFC ERGO General Insurance Co.Ltd.",
@@ -1860,7 +2054,6 @@
           "with_a_held_document": 17
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -1940,7 +2133,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2037,7 +2231,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "www.icicilombard.com answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block); it did the same on 16 Nov",
+      "collection_note": "www.icicilombard.com answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block); it did the same on 16 Nov",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2145,7 +2340,8 @@
           "with_a_held_document": 53
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2220,7 +2416,8 @@
           "with_a_held_document": 3
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2274,8 +2471,38 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.5663,
+          "k": 18674,
+          "n": 32976,
+          "ci95": [
+            0.5609,
+            0.5716
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "56.6% (18,674 of 32,976)",
+          "file": "data/raw/disclosures/iffco_tokio/FY202425Q4__content_dam_iffcotokio_iffco-pdf_public-disclosure-march-2025.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "quarter",
+          "page": 78,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.iffcotokio.co.in/content/dam/iffcotokio/iffco-pdf/public-disclosure-march-2025.pdf"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "IFFCO TOKIO General Insurance Co. Ltd.",
@@ -2287,7 +2514,7 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "collection_note": "NL-37 read, but no health 'Claims Repudiated' row was found, so only the NL-39 figure is shown; its NL-39 block is the quarter, not the year to date",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2357,6 +2584,8 @@
       },
       "published": [],
       "clarity": null,
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2436,7 +2665,8 @@
           "with_a_held_document": 2
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2472,7 +2702,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "www.zurichkotak.com answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block)",
+      "collection_note": "www.zurichkotak.com answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2557,7 +2788,8 @@
           "with_a_held_document": 56
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2592,7 +2824,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "no current disclosures: merged into HDFC ERGO (2016) (name map; not verified)",
+      "collection_note": "no current disclosures: merged into HDFC ERGO (2016) (name map; not verified)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2692,7 +2925,8 @@
           "with_a_held_document": 20
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2758,7 +2992,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "www.libertyinsurance.in answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block)",
+      "collection_note": "www.libertyinsurance.in answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -2782,8 +3017,80 @@
       "successor_note": "",
       "successor_verified": "",
       "ombudsman_awards": {},
-      "published": [],
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.0889,
+          "k": 9342,
+          "n": 105033,
+          "ci95": [
+            0.0872,
+            0.0907
+          ],
+          "settled": 95691,
+          "repudiated": 9342,
+          "other_closures": {
+            "count": 2359,
+            "label_as_printed": "Other Adjustment i) Claim closed without payment"
+          },
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "8.9% (9,342 of 1,05,033)",
+          "file": "data/raw/disclosures/magma/FY202425Q4__documents_d_magmainsurance_NL_Q4FY_24-25_v1.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 50,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "pass"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass after printed adjustment row (minus Other Adjustment i) Claim closed without payment)"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.magmainsurance.com/documents/d/magmainsurance/NL_Q4FY+24-25_v1"
+        },
+        {
+          "figure": "paid_within_1_month",
+          "value": 1.0,
+          "k": 95691,
+          "n": 95691,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "100.0% (95,691 of 95,691)",
+          "file": "data/raw/disclosures/magma/FY202425Q4__documents_d_magmainsurance_NL_Q4FY_24-25_v1.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 57,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.magmainsurance.com/documents/d/magmainsurance/NL_Q4FY+24-25_v1"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "Magma HDI General Insurance Co. Ltd",
@@ -2794,7 +3101,6 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -3082,7 +3388,8 @@
           "with_a_held_document": 58
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -3339,7 +3646,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "no public-disclosure page found from navi.com/insurance on 27 Nov 2026; not found",
+      "collection_note": "no public-disclosure page found from navi.com/insurance on 27 Nov 2026; not found",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -3916,6 +4224,7 @@
           "with_a_held_document": 0
         }
       },
+      "collection_note": "not obtained: the disclosure list is rendered from an API that needs a token, and the file host's robots.txt disallows all agents (October 2026; the 27 Nov listing page lists no form links)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -3995,7 +4304,8 @@
           "with_a_held_document": 24
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4075,7 +4385,8 @@
           "with_a_held_document": 87
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4101,6 +4412,13 @@
       "ombudsman_awards": {},
       "published": [],
       "clarity": null,
+      "held_back": [
+        {
+          "figure": "repudiated_share",
+          "form": "NL-37",
+          "reason": "FY2024-25 Q4 health block: 'Claims reported during the period' is printed as 0 beside 5,322 booked and 41 reopened; the roll-forward fails"
+        }
+      ],
       "census": {
         "listed_as": [
           "Raheja QBE General Insurance Co. Ltd."
@@ -4110,7 +4428,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "NL-37 read but held back (its 'Claims reported' is printed as 0); the NL-39 page has two blocks with the same period label, so neither is used",
+      "collection_note": "NL-37 read but held back (its 'Claims reported' is printed as 0); the NL-39 page has two blocks with the same period label, so neither is used",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4179,8 +4498,80 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.1255,
+          "k": 74630,
+          "n": 594652,
+          "ci95": [
+            0.1247,
+            0.1263
+          ],
+          "settled": 520022,
+          "repudiated": 74630,
+          "other_closures": {
+            "count": 32253,
+            "label_as_printed": "Other Adjustment (i) Claim closed without payment"
+          },
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "12.6% (74,630 of 5,94,652)",
+          "file": "data/raw/disclosures/reliance_general/FY202425Q4__downloads_pd-q4-24-25.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 42,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "not checkable"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass after printed adjustment row (minus Other Adjustment (i) Claim closed without payment)"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.indusindinsurance.com/downloads/pd-q4-24-25"
+        },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.9539,
+          "k": 496024,
+          "n": 520022,
+          "ci95": [
+            0.9533,
+            0.9544
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "95.4% (4,96,024 of 5,20,022)",
+          "file": "data/raw/disclosures/reliance_general/FY202425Q4__downloads_pd-q4-24-25.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 47,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.indusindinsurance.com/downloads/pd-q4-24-25"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "Reliance General Insurance Co. Ltd",
@@ -4191,7 +4582,6 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4226,7 +4616,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "no current disclosures: portfolio transferred to Reliance General (2021) (name map; not verified)",
+      "collection_note": "no current disclosures: portfolio transferred to Reliance General (2021) (name map; not verified)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4325,7 +4716,8 @@
           "with_a_held_document": 86
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4406,7 +4798,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "www.royalsundaram.in answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block)",
+      "collection_note": "www.royalsundaram.in answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block)",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4463,7 +4856,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "www.sbigeneral.in/robots.txt disallows its public-disclosure page, so nothing was fetched",
+      "collection_note": "www.sbigeneral.in/robots.txt disallows its public-disclosure page, so nothing was fetched",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4543,7 +4937,8 @@
           "with_a_held_document": 37
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4578,7 +4973,8 @@
           "with_a_held_document": 4
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4615,7 +5011,8 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "www.shriramgi.com/download/disclosure read, but its HTML lists no NL-form links (they are rendered by script); not found",
+      "collection_note": "www.shriramgi.com/download/disclosure read, but its HTML lists no NL-form links (they are rendered by script); not found",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4694,7 +5091,8 @@
           "with_a_held_document": 28
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4852,6 +5250,7 @@
           "with_a_held_document": 41
         }
       },
+      "collection_note": "www.starhealth.in answered robots.txt with HTTP 403 on 27 Nov 2026, so nothing was fetched (crawl rule: stop on a block); the October NL figures stay held back",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -4925,7 +5324,8 @@
           "with_a_held_document": 25
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -5005,7 +5405,8 @@
           "with_a_held_document": 45
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
+      "collection_note": "life insurer: life insurers publish L-forms, not NL forms, so the health-line figures do not apply; life claims forms were not collected",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -5081,6 +5482,13 @@
       },
       "published": [],
       "clarity": null,
+      "held_back": [
+        {
+          "figure": "repudiated_share",
+          "form": "NL-37",
+          "reason": "health block: 'Claims Settled' equals paid + repudiated (5,27,918 = 4,96,862 + 31,056 at Q2 FY2026-27), so the form's own roll-forward fails and the share's denominator would count repudiations twice"
+        }
+      ],
       "census": {
         "listed_as": [
           "Tata AIG General Insurance Co. Ltd.",
@@ -5091,7 +5499,8 @@
           "with_a_held_document": 5
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
+      "published_status": "NL-37 read but held back (its 'Claims Settled' includes repudiations); the NL-39 file was read but its table layout gave no values, so no figure is shown",
+      "collection_note": "NL-37 read but held back (its 'Claims Settled' includes repudiations); the NL-39 file was read but its table layout gave no values, so no figure is shown",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -5379,8 +5788,77 @@
           ]
         }
       },
-      "published": [],
+      "published": [
+        {
+          "figure": "repudiated_share",
+          "value": 0.08,
+          "k": 9304,
+          "n": 116283,
+          "ci95": [
+            0.0785,
+            0.0816
+          ],
+          "settled": 106979,
+          "repudiated": 9304,
+          "other_closures": null,
+          "definition": "claims repudiated / (claims settled + repudiated)",
+          "display": "8.0% (9,304 of 1,16,283)",
+          "file": "data/raw/disclosures/universal_sompo/FY202425Q4__assets_file_public-disclosure_FY-2024-2025_Q4_NL-37-CLAIMS-DATA.pdf",
+          "form": "NL-37",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 0,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "reported = booked + reopened",
+              "result": "pass"
+            },
+            {
+              "check": "O/S at end = sum of ageing buckets",
+              "result": "pass"
+            },
+            {
+              "check": "roll-forward: opening + reported - settled - repudiated = O/S at end",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.universalsompo.com/assets/file/public-disclosure/FY-2024-2025/Q4/NL-37-CLAIMS-DATA.pdf"
+        },
+        {
+          "figure": "paid_within_1_month",
+          "value": 0.7809,
+          "k": 83537,
+          "n": 106979,
+          "ci95": [
+            0.7784,
+            0.7833
+          ],
+          "definition": "claims paid within 1 month / claims paid",
+          "display": "78.1% (83,537 of 1,06,979)",
+          "file": "data/raw/disclosures/universal_sompo/FY202425Q4__assets_file_public-disclosure_FY-2024-2025_Q4_NL-39-AGEING-OF-CLAIMS.pdf",
+          "form": "NL-39",
+          "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+          "period_basis": "year-to-date",
+          "page": 1,
+          "block": 1,
+          "line": "Health",
+          "unit": "count",
+          "checks": [
+            {
+              "check": "sum of count buckets = Total No. of claims paid",
+              "result": "pass"
+            }
+          ],
+          "check_status": "all total checks pass",
+          "source_url": "https://www.universalsompo.com/assets/file/public-disclosure/FY-2024-2025/Q4/NL-39-AGEING-OF-CLAIMS.pdf"
+        }
+      ],
       "clarity": null,
+      "held_back": [],
       "census": {
         "listed_as": [
           "Universal Sompo General Insurance Co. Ltd.",
@@ -5391,7 +5869,6 @@
           "with_a_held_document": 0
         }
       },
-      "published_status": "not collected: public disclosures (NL-37/39/45) were read for the insurers collected in Oct 2026; the 16 Nov collection covers wordings, CIS and brochures only",
       "not_published": {
         "claim_rejection_reasons": {
           "status": "not collected insurer-wise by IRDAI",
@@ -5415,12 +5892,12 @@
     "script": "scripts\\build_scorecard.py",
     "argv": [],
     "git": {
-      "commit": "9d040c799eec",
+      "commit": "610331490868",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/data"
     },
     "seed": null,
-    "utc": "2026-11-16T01:00:14+00:00",
+    "utc": "2026-11-27T17:44:30+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -5434,25 +5911,25 @@
       "lightgbm": "4.7.0"
     },
     "inputs": {
-      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards.jsonl": {
+      "data\\processed\\awards.jsonl": {
         "exists": true,
         "bytes": 39929672,
         "sha256": "ec1a909cc828aad9"
       },
-      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\data\\processed\\awards_recent.jsonl": {
+      "data\\processed\\awards_recent.jsonl": {
         "exists": true,
         "bytes": 83942513,
         "sha256": "a305f9ac4b954fda"
       },
       "results\\w1_disclosures.json": {
         "exists": true,
-        "bytes": 3275713,
-        "sha256": "90bbf036d6b59ac3"
+        "bytes": 4864660,
+        "sha256": "0fc36a91a390b95b"
       },
       "data\\census\\products.csv": {
         "exists": true,
-        "bytes": 2624607,
-        "sha256": "4cf81c90685e5465"
+        "bytes": 2615590,
+        "sha256": "50706f15f56f6daf"
       }
     }
   }
