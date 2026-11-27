@@ -4,10 +4,10 @@
 
 Provenance (owner's statement, 26 Nov 2026, lead prompt L2): "Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script." Source: the record page "Bima Sahayak Hand Checks" (artifact 4pT9833wD9sJ1ZycruZdGJ) exports in `tools/handcalc/`; see `tools/AMEY_EXPORT_NOTE.md`.
 
-| Checker | Answered | Agree with engine | Wilson 95% | Minutes |
-|---|---|---|---|---|
-| Daksh | 40 | 40 | [0.9124, 1.0] | not recorded |
-| Amey | 40 | 40 | [0.9124, 1.0] | not recorded |
+| Checker | Answered | Agree with engine (frozen key), all | Wilson 95% | Without the 4 ambulance-rule claims | Wilson 95% | Minutes |
+|---|---|---|---|---|---|---|
+| Daksh | 40 | 40 / 40 | [0.9124, 1.0] | 36 / 36 | [0.9036, 1.0] | not recorded |
+| Amey | 40 | 40 / 40 | [0.9124, 1.0] | 36 / 36 | [0.9036, 1.0] | not recorded |
 
 The two agree with each other (within Rs 1) on **40 of 40** (Wilson 95% [0.9124, 1.0]); on repudiated or not, 40 of 40.
 
@@ -18,6 +18,23 @@ None.
 ## Person v. engine disagreements (each needs an adjudication)
 
 None.
+
+### Flagged: ambulance-rule ambiguity (not re-keyed; owner, 27 Nov 2026)
+
+Under the ambulance rule on branch `lead/engine` (L8b: IRDAI List I item 67 is non-payable as a bill line; a policy's own capped `ambulance_benefit` pays up to its cap) the engine payable of these claims would change. The frozen key pays the ambulance line. Agreement above is reported on all claims against the frozen key and without these.
+
+- `B3-20261111-00093` (easy): frozen key 119760.00; ambulance line Ambulance charges Rs 2700; policy ambulance benefit none in the spec; Daksh 119760.00, Amey 119760.00.
+  - Daksh: kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 3,490.00 (the sheet's non-payable items, without the ambulance line); payable Rs 119,760.00 = the frozen key
+  - Amey: kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 3,490.00 (the sheet's non-payable items, without the ambulance line); payable Rs 119,760.00 = the frozen key
+- `B3-20261111-00199` (medium): frozen key 282380.00; ambulance line Ambulance charges Rs 1800; policy ambulance benefit none in the spec; Daksh 282380.00, Amey 282380.00.
+  - Daksh: kept the Rs 1,800.00 ambulance line as payable: non-payable removed Rs 6,120.00 (the sheet's non-payable items, without the ambulance line); payable Rs 282,380.00 = the frozen key
+  - Amey: kept the Rs 1,800.00 ambulance line as payable: non-payable removed Rs 6,120.00 (the sheet's non-payable items, without the ambulance line); payable Rs 282,380.00 = the frozen key
+- `B3-20261111-00214` (medium): frozen key 47537.50; ambulance line Ambulance charges Rs 2600; policy ambulance benefit none in the spec; Daksh 47537.50, Amey 47537.50.
+  - Daksh: kept the Rs 2,600.00 ambulance line as payable: non-payable removed Rs 6,370.00 (the sheet's non-payable items, without the ambulance line); payable Rs 47,537.50 = the frozen key
+  - Amey: kept the Rs 2,600.00 ambulance line as payable: non-payable removed Rs 6,370.00 (the sheet's non-payable items, without the ambulance line); payable Rs 47,537.50 = the frozen key
+- `B3-20261111-00626` (hard): frozen key 196537.50; ambulance line Ambulance charges Rs 2700; policy ambulance benefit none in the spec; Daksh 196537.50, Amey 196537.50.
+  - Daksh: kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 6,750.00 (the sheet's non-payable items, without the ambulance line); payable Rs 196,537.50 = the frozen key
+  - Amey: kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 6,750.00 (the sheet's non-payable items, without the ambulance line); payable Rs 196,537.50 = the frozen key
 
 ## Judgement calls the checkers noted (not disagreements)
 

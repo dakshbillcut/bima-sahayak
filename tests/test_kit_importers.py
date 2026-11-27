@@ -227,3 +227,28 @@ def test_r6_review_writes_per_field_silver_and_report(tmp_path):
     assert len(silver) == len(comp["cells"])
     assert {"policy", "field", "silver", "value", "source"} <= set(silver[0])
     assert (tmp_path / "out" / "R6_review.md").exists()
+
+
+def test_handcalc_flags_the_four_ambulance_rule_claims(tmp_path):
+    """Owner, 27 Nov: four claims would get a different engine payable under the
+    ambulance rule (L8b); they are flagged, not re-keyed. Agreement is reported
+    on all 40 against the frozen key and on the 36 without them."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    ids = kit["claim_ids"]
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    a = _write(tmp_path / "results_alice.csv", header,
+               [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids])
+    r = _run("import_handcalc.py", a, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    flagged = {d["claim_id"] for d in res["ambulance_rule_ambiguity"]}
+    assert flagged == {"B3-20261111-00093", "B3-20261111-00199",
+                       "B3-20261111-00214", "B3-20261111-00626"}
+    assert all(d["label"] == "ambulance-rule ambiguity" for d in res["ambulance_rule_ambiguity"])
+    assert all("ambulance_line" in d and "alice" in d["treatment"] for d in res["ambulance_rule_ambiguity"])
+    c = res["checkers"]["alice"]
+    assert c["agree_with_engine"] == 40 and c["without_flagged"]["n"] == 36
+    assert c["without_flagged"]["agree"] == 36
+    assert "ambulance-rule ambiguity" in (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")

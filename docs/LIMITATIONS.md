@@ -250,7 +250,10 @@ kits stay in the repository as future work.
     agreement (40 / 40, and each person 40 / 40 with the engine), but both
     people read the same sheet, so a rule the sheet states ambiguously
     (gallstones as "calculus", the ICU limit as the eligible rate; five claims
-    carry such a note) could be read the same wrong way by both. C1, C2 and C7
+    carry such a note) could be read the same wrong way by both. C3's key is
+    frozen: four claims would get a different engine payable under the
+    ambulance rule (L8b) and are flagged, not re-keyed (owner, 27 Nov);
+    agreement is given on all 40 and on the 36 without them. C1, C2 and C7
     rest on one reader. Minutes were not recorded, so no hand-check timing is
     reported (the hub import's median minutes were the kit's printed
     estimates and are withdrawn). The regenerated C7 letters (after the two

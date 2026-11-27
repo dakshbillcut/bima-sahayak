@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -30,6 +31,15 @@ from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 
 TOL = Decimal("1.00")
+#: Claims whose engine payable would change under the ambulance rule of branch
+#: `lead/engine` (L8b: IRDAI List I item 67, ambulance, is non-payable as a bill
+#: line; a policy's own capped `ambulance_benefit` pays up to its cap). The
+#: owner decided on 27 Nov 2026 to flag these, not re-key them: agreement is
+#: reported against the frozen key on all 40 and on the claims without them.
+AMBULANCE_AMBIGUITY = ("B3-20261111-00093", "B3-20261111-00199",
+                       "B3-20261111-00214", "B3-20261111-00626")
+AMBIGUITY_LABEL = "ambulance-rule ambiguity"
+_NONPAY = re.compile(r"non-payable\s+(?:removed\s+)?(?:rs\.?\s*)?([\d,]+(?:\.\d+)?)", re.IGNORECASE)
 PROVENANCE = (
     "Provenance (owner's statement, 26 Nov 2026, lead prompt L2): \"Amey (co-author) did his C3 "
     "and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no "
@@ -64,6 +74,50 @@ def read(path: Path) -> dict[str, dict]:
     return out
 
 
+def ambulance_entry(claim_id: str, claim: dict, answers: dict[str, dict]) -> dict:
+    """One flagged claim: the ambulance line, and how each person treated it.
+
+    Treatment is read from the figures, not guessed: the sheet's non-payable
+    items exclude the ambulance line, so a person whose stated non-payable
+    total equals that sum, and whose payable equals the frozen key (which pays
+    the line), kept the ambulance line as payable."""
+    lines = claim["claim"]["lines"]
+    amb = [ln for ln in lines if ln["head"] == "ambulance" or "ambulance" in ln["description"].lower()]
+    amb_amount = sum((Decimal(str(ln["amount"])) for ln in amb), Decimal(0))
+    nonpay = sum((Decimal(str(ln["amount"])) for ln in lines if ln["is_non_payable"]), Decimal(0))
+    engine = Decimal(claim["payable"])
+    benefit = (claim.get("spec") or {}).get("ambulance_benefit")
+    treatment = {}
+    for name, a in answers.items():
+        value, note = a.get("value"), a.get("notes", "")
+        m = _NONPAY.search(note)
+        stated = Decimal(m.group(1).replace(",", "")) if m else None
+        if value is None:
+            treatment[name] = "no answer"
+        elif stated is not None and abs(stated - nonpay) <= TOL and abs(value - engine) <= TOL:
+            treatment[name] = (f"kept the Rs {amb_amount:,.2f} ambulance line as payable: non-payable "
+                               f"removed Rs {stated:,.2f} (the sheet's non-payable items, without the "
+                               f"ambulance line); payable Rs {value:,.2f} = the frozen key")
+        elif stated is not None and abs(stated - nonpay - amb_amount) <= TOL:
+            treatment[name] = (f"removed the Rs {amb_amount:,.2f} ambulance line as non-payable "
+                               f"(non-payable removed Rs {stated:,.2f}); payable Rs {value:,.2f}")
+        elif abs(value - engine) <= TOL:
+            treatment[name] = (f"payable Rs {value:,.2f} = the frozen key, which pays the Rs "
+                               f"{amb_amount:,.2f} ambulance line; the note does not state the "
+                               f"non-payable total")
+        else:
+            treatment[name] = f"payable Rs {value:,.2f}; ambulance treatment not determinable from the note"
+    return {"claim_id": claim_id, "label": AMBIGUITY_LABEL, "stratum": claim["stratum"],
+            "engine_frozen_key": claim["payable"], "stages": claim["stages"],
+            "ambulance_line": [{"description": ln["description"], "amount": ln["amount"],
+                                "non_payable_in_key": ln["is_non_payable"]} for ln in amb],
+            "policy_ambulance_benefit": benefit,
+            **{n: (str(a.get("value")) if a.get("value") is not None else None)
+               for n, a in answers.items()},
+            "treatment": treatment,
+            "decision": "flagged, not re-keyed (owner, 27 Nov 2026)"}
+
+
 def ci(k: int, n: int) -> list[float] | None:
     if not n:
         return None
@@ -95,11 +149,16 @@ def main() -> None:
             if m is not None:
                 mins.setdefault(test[i]["stratum"], []).append(m)
         recorded = sum(len(v) for v in mins.values())
+        clean = [i for i in answered if i not in AMBULANCE_AMBIGUITY]
+        clean_agree = [i for i in clean if i in agree]
         res["checkers"][name] = {
             "file": next(str(f.relative_to(ROOT)) if f.is_relative_to(ROOT) else f.name
                          for f in files if name_of(f) == name),
             "answered": len(answered), "agree_with_engine": len(agree),
             "ci": ci(len(agree), len(answered)),
+            "without_flagged": {"n": len(clean), "agree": len(clean_agree),
+                                "ci": ci(len(clean_agree), len(clean)),
+                                "excluded": [i for i in AMBULANCE_AMBIGUITY if i in ids]},
             "minutes_recorded": recorded,
             "minutes": "recorded" if recorded else "not recorded",
             "median_minutes": ({s: sorted(v)[len(v) // 2] for s, v in mins.items()}
@@ -136,6 +195,9 @@ def main() -> None:
                                                 for n, v in vals.items()},
                 "notes": {n: forms[n].get(i, {}).get("notes", "") for n in names},
                 "adjudication": "TO DO: engine right / checker right / ambiguous rule"})
+    res["ambulance_rule_ambiguity"] = [
+        ambulance_entry(i, test[i], {n: forms[n].get(i, {}) for n in names})
+        for i in AMBULANCE_AMBIGUITY if i in ids]
     # Not disagreements: claims where a checker's note records a judgement
     # call or an alternative reading, listed so the two can look at them together.
     res["judgement_notes"] = [
@@ -151,15 +213,17 @@ def main() -> None:
     lines = [f"# B3 / C3: engine v. {title} working by hand", "",
              f"{len(ids)} synthetic test claims (kit seed {kit['seed']}). "
              "Agreement = within Rs 1 of the engine. Synthetic bills only.", "", PROVENANCE, "",
-             "| Checker | Answered | Agree with engine | Wilson 95% | Minutes |",
-             "|---|---|---|---|---|"]
+             "| Checker | Answered | Agree with engine (frozen key), all | Wilson 95% | "
+             f"Without the {len(res['ambulance_rule_ambiguity'])} ambulance-rule claims | Wilson 95% | Minutes |",
+             "|---|---|---|---|---|---|---|"]
     for n, c in res["checkers"].items():
         m = c["median_minutes"]
         mtxt = ("not recorded" if m is None else
                 f"median {m.get('easy')}/{m.get('medium')}/{m.get('hard')} (easy/medium/hard), "
                 f"{c['minutes_recorded']} recorded")
-        lines.append(f"| {n.capitalize()} | {c['answered']} | {c['agree_with_engine']} | "
-                     f"{c['ci']} | {mtxt} |")
+        w = c["without_flagged"]
+        lines.append(f"| {n.capitalize()} | {c['answered']} | {c['agree_with_engine']} / {c['answered']} | "
+                     f"{c['ci']} | {w['agree']} / {w['n']} | {w['ci']} | {mtxt} |")
     ca = res["checker_agreement"]
     if ca:
         lines += ["", f"The two agree with each other (within Rs 1) on **{ca['agree']} of {ca['n']}** "
@@ -176,6 +240,22 @@ def main() -> None:
     lines += [f"- `{d['claim_id']}` ({d['stratum']}): engine {d['engine']}, "
               + ", ".join(f"{n.capitalize()} {d[n]}" for n in names) + f"; stages {d['stages']}"
               for d in res["disagreements"]] or ["None."]
+    lines += ["", f"### Flagged: {AMBIGUITY_LABEL} (not re-keyed; owner, 27 Nov 2026)", "",
+              "Under the ambulance rule on branch `lead/engine` (L8b: IRDAI List I item 67 is "
+              "non-payable as a bill line; a policy's own capped `ambulance_benefit` pays up to its "
+              "cap) the engine payable of these claims would change. The frozen key pays the "
+              "ambulance line. Agreement above is reported on all claims against the frozen key "
+              "and without these.", ""]
+    for d in res["ambulance_rule_ambiguity"]:
+        amb = "; ".join(f"{x['description']} Rs {x['amount']}" for x in d["ambulance_line"])
+        lines.append(f"- `{d['claim_id']}` ({d['stratum']}): frozen key {d['engine_frozen_key']}; "
+                     f"ambulance line {amb}; policy ambulance benefit "
+                     f"{d['policy_ambulance_benefit'] or 'none in the spec'}; "
+                     + ", ".join(f"{n.capitalize()} {d[n]}" for n in names) + ".")
+        for n in names:
+            lines.append(f"  - {n.capitalize()}: {d['treatment'][n]}")
+    if not res["ambulance_rule_ambiguity"]:
+        lines.append("None in this kit.")
     lines += ["", "## Judgement calls the checkers noted (not disagreements)", "",
               "Both figures agree with the engine on these; a note records a reading the sheet "
               "left to judgement. Listed for the two people to confirm together.", ""]

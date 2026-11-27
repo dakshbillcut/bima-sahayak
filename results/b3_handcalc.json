@@ -9,6 +9,20 @@
         0.9124,
         1.0
       ],
+      "without_flagged": {
+        "n": 36,
+        "agree": 36,
+        "ci": [
+          0.9036,
+          1.0
+        ],
+        "excluded": [
+          "B3-20261111-00093",
+          "B3-20261111-00199",
+          "B3-20261111-00214",
+          "B3-20261111-00626"
+        ]
+      },
       "minutes_recorded": 0,
       "minutes": "not recorded",
       "median_minutes": null
@@ -21,6 +35,20 @@
         0.9124,
         1.0
       ],
+      "without_flagged": {
+        "n": 36,
+        "agree": 36,
+        "ci": [
+          0.9036,
+          1.0
+        ],
+        "excluded": [
+          "B3-20261111-00093",
+          "B3-20261111-00199",
+          "B3-20261111-00214",
+          "B3-20261111-00626"
+        ]
+      },
       "minutes_recorded": 0,
       "minutes": "not recorded",
       "median_minutes": null
@@ -38,6 +66,113 @@
     "repudiation_n": 40,
     "repudiation_agree": 40
   },
+  "ambulance_rule_ambiguity": [
+    {
+      "claim_id": "B3-20261111-00093",
+      "label": "ambulance-rule ambiguity",
+      "stratum": "easy",
+      "engine_frozen_key": "119760.00",
+      "stages": [
+        "deductible",
+        "non_payable_items"
+      ],
+      "ambulance_line": [
+        {
+          "description": "Ambulance charges",
+          "amount": "2700",
+          "non_payable_in_key": false
+        }
+      ],
+      "policy_ambulance_benefit": null,
+      "daksh": "119760.00",
+      "amey": "119760.00",
+      "treatment": {
+        "daksh": "kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 3,490.00 (the sheet's non-payable items, without the ambulance line); payable Rs 119,760.00 = the frozen key",
+        "amey": "kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 3,490.00 (the sheet's non-payable items, without the ambulance line); payable Rs 119,760.00 = the frozen key"
+      },
+      "decision": "flagged, not re-keyed (owner, 27 Nov 2026)"
+    },
+    {
+      "claim_id": "B3-20261111-00199",
+      "label": "ambulance-rule ambiguity",
+      "stratum": "medium",
+      "engine_frozen_key": "282380.00",
+      "stages": [
+        "deductible",
+        "non_payable_items",
+        "policy_exclusion"
+      ],
+      "ambulance_line": [
+        {
+          "description": "Ambulance charges",
+          "amount": "1800",
+          "non_payable_in_key": false
+        }
+      ],
+      "policy_ambulance_benefit": null,
+      "daksh": "282380.00",
+      "amey": "282380.00",
+      "treatment": {
+        "daksh": "kept the Rs 1,800.00 ambulance line as payable: non-payable removed Rs 6,120.00 (the sheet's non-payable items, without the ambulance line); payable Rs 282,380.00 = the frozen key",
+        "amey": "kept the Rs 1,800.00 ambulance line as payable: non-payable removed Rs 6,120.00 (the sheet's non-payable items, without the ambulance line); payable Rs 282,380.00 = the frozen key"
+      },
+      "decision": "flagged, not re-keyed (owner, 27 Nov 2026)"
+    },
+    {
+      "claim_id": "B3-20261111-00214",
+      "label": "ambulance-rule ambiguity",
+      "stratum": "medium",
+      "engine_frozen_key": "47537.50",
+      "stages": [
+        "non_payable_items",
+        "policy_exclusion",
+        "room_rent_cap",
+        "room_rent_proportionate"
+      ],
+      "ambulance_line": [
+        {
+          "description": "Ambulance charges",
+          "amount": "2600",
+          "non_payable_in_key": false
+        }
+      ],
+      "policy_ambulance_benefit": null,
+      "daksh": "47537.50",
+      "amey": "47537.50",
+      "treatment": {
+        "daksh": "kept the Rs 2,600.00 ambulance line as payable: non-payable removed Rs 6,370.00 (the sheet's non-payable items, without the ambulance line); payable Rs 47,537.50 = the frozen key",
+        "amey": "kept the Rs 2,600.00 ambulance line as payable: non-payable removed Rs 6,370.00 (the sheet's non-payable items, without the ambulance line); payable Rs 47,537.50 = the frozen key"
+      },
+      "decision": "flagged, not re-keyed (owner, 27 Nov 2026)"
+    },
+    {
+      "claim_id": "B3-20261111-00626",
+      "label": "ambulance-rule ambiguity",
+      "stratum": "hard",
+      "engine_frozen_key": "196537.50",
+      "stages": [
+        "co_pay",
+        "non_payable_items",
+        "policy_exclusion",
+        "room_rent_cap"
+      ],
+      "ambulance_line": [
+        {
+          "description": "Ambulance charges",
+          "amount": "2700",
+          "non_payable_in_key": false
+        }
+      ],
+      "policy_ambulance_benefit": null,
+      "daksh": "196537.50",
+      "amey": "196537.50",
+      "treatment": {
+        "daksh": "kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 6,750.00 (the sheet's non-payable items, without the ambulance line); payable Rs 196,537.50 = the frozen key",
+        "amey": "kept the Rs 2,700.00 ambulance line as payable: non-payable removed Rs 6,750.00 (the sheet's non-payable items, without the ambulance line); payable Rs 196,537.50 = the frozen key"
+      },
+      "decision": "flagged, not re-keyed (owner, 27 Nov 2026)"
+    }
+  ],
   "judgement_notes": [
     {
       "claim_id": "B3-20261111-00003",
@@ -95,12 +230,12 @@
       "tools/handcalc/results_amey.csv"
     ],
     "git": {
-      "commit": "097e9aa66e7c",
+      "commit": "fd407471fb5c",
       "dirty": true,
       "branch": "lead/handchecks"
     },
     "seed": null,
-    "utc": "2026-11-27T06:18:50+00:00",
+    "utc": "2026-11-27T17:59:04+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
