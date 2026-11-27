@@ -183,7 +183,40 @@ of item 2), a stratum-weighted estimate is required as well (weights N_stratum /
 
 ## Results
 
-(added after each method's commit)
+### R1. C4 agreement and the interim gold (27 Nov 2026)
+
+`python scripts/import_term_review.py tools/term_review/term_labels_Daksh.csv tools/term_review/term_labels_Amey.csv`
+→ `results/b6_gold.json`, `data/benchmarks/b6/gold.json`, `tools/term_review/adjudication_queue.csv`.
+300 clauses, 87 documents, both annotators labelled all 300. Intervals: document-cluster bootstrap.
+
+| Flag | Daksh + | Amey + | Both + | Raw agreement | Kappa, all 300 | Kappa dev (102) | Kappa test (198) |
+|---|---|---|---|---|---|---|---|
+| ambiguous | 21 | 17 | 17 | 0.987 | **0.888** [0.763, 0.977] | 0.951 [0.848, 1.0] | 0.793 [0.483, 1.0] |
+| discretionary | 11 | 12 | 9 | 0.983 | **0.774** [0.500, 0.944] | 0.712 [0.265, 1.0] | 0.828 [0.490, 1.0] |
+| undefined_term | 30 | 27 | 22 | 0.957 | **0.748** [0.593, 0.872] | 0.796 [0.557, 0.957] | 0.719 [0.533, 0.877] |
+| conflicting | 0 | 1 | 0 | 0.997 | 0.0 (one positive, Amey's) | undefined (no positives) | 0.0 |
+| hidden_limitation | 11 | 5 | 4 | 0.973 | **0.488** [0.148, 0.743] | 0.493 [0.0, 1.0] | 0.486 [-0.008, 0.768] |
+| not_a_clause | 24 | 27 | 23 | 0.983 | **0.893** [0.764, 0.976] | 0.954 [0.821, 1.0] | 0.836 [0.647, 0.965] |
+
+* **Disagreements:** 30 clauses differ on at least one flag (undefined_term 13, hidden_limitation 8,
+  discretionary 5, not_a_clause 5, ambiguous 4, conflicting 1). They are listed, with both people's
+  values, spans and notes, in `tools/term_review/adjudication_queue.csv` for Daksh and Amey to settle
+  together (owner item; about 1.5 to 2 minutes a clause, so **45 to 60 minutes** for the two together).
+* **Interim primary gold** (§1.1): 28 clauses out because either person marked them not a clause
+  (13 dev, 15 test). Per flag, labelled clauses / positives / excluded for a disagreement:
+
+| Flag | All 300 | Dev | Test |
+|---|---|---|---|
+| ambiguous | 268 / 17 / 4 | 88 / 11 / 1 | 180 / 6 / 3 |
+| discretionary | 268 / 9 / 4 | 87 / 4 / 2 | 181 / 5 / 2 |
+| undefined_term | 259 / 22 / 13 | 85 / 9 / 4 | 174 / 13 / 9 |
+| conflicting | 271 / 0 / 1 | 89 / 0 / 0 | 182 / 0 / 1 |
+| hidden_limitation | 266 / 4 / 6 | 87 / 1 / 2 | 179 / 3 / 4 |
+
+* For comparison, the two pre-label families agreed with each other far less on the same flags
+  (N-B6-2: ambiguous 0.21, undefined 0.38, discretionary 0.50, hidden limitation 0.07; 10,951 texts).
+* Positives are few: on the test set 13 undefined_term, 6 ambiguous, 5 discretionary, 3
+  hidden_limitation, 0 conflicting. Every per-flag number below carries that.
 
 ## Amendments
 
