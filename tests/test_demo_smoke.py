@@ -27,6 +27,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -82,16 +83,24 @@ def server():
                 "SARVAM_API_KEY"):
         env.pop(key, None)
 
+    # The server's output goes to a file, not a pipe. Nothing reads a pipe
+    # while the tests run, so once its buffer filled (one log line per request)
+    # the server blocked on its next write and the headless-Chrome checks at the
+    # end of the module hung until their timeout.
+    log = tempfile.NamedTemporaryFile(  # noqa: SIM115 - open while the server runs
+        prefix="bima-smoke-server-", suffix=".log",
+        delete=False)
     proc = subprocess.Popen(
         [sys.executable, str(ROOT / "prototype" / "app.py"), str(port),
          "--no-browser"],
-        cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
 
     base = f"http://127.0.0.1:{port}"
     deadline = time.time() + 30
     while time.time() < deadline:
         if proc.poll() is not None:
-            out = proc.stdout.read().decode(errors="ignore") if proc.stdout else ""
+            log.flush()
+            out = Path(log.name).read_text(encoding="utf-8", errors="ignore")
             pytest.fail(f"server exited early:\n{out}")
         try:
             _get(f"{base}/api/health", timeout=1.0)
@@ -109,6 +118,8 @@ def server():
         proc.wait(timeout=10)
     except subprocess.TimeoutExpired:
         proc.kill()
+    log.close()
+    Path(log.name).unlink(missing_ok=True)
 
 
 @pytest.fixture(scope="module")
