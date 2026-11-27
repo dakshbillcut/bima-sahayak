@@ -254,12 +254,16 @@ def main() -> None:
             arms[f"rule_{det}"] = ({t: {flag: v[det]} for t, v in rb["predictions"].items()}, [flag])
         rule_meta = {"mapping": rb["mapping"], "file": str(RULES.relative_to(ROOT))}
 
-    res: dict = {"gold": "interim primary (reports/B6_dicey_terms.md §1.1) and each annotator alone",
+    summary = ROOT / "results" / "b6_gold.json"
+    adjudicated = summary.exists() and json.loads(summary.read_text(encoding="utf-8")).get("adjudicated_file")
+    primary_name = ("adjudicated primary (tools/term_review/adjudicated.csv; a cell left blank stays excluded)"
+                    if adjudicated else "interim primary (reports/B6_dicey_terms.md §1.1)")
+    res: dict = {"gold": f"{primary_name} and each annotator alone",
                  "annotators": names, "cut": CUT, "old_macro_f1_superseded": OLD_MACRO,
                  "models": {k: {kk: vv for kk, vv in v.items() if kk != "probs"} for k, v in models.items()},
                  "zeroshot": zs_meta, "rule_baselines": rule_meta, "item1": {}, "item2": {}}
     for variant in golds:
-        for split in ("test", "all"):
+        for split in ("test", "dev", "all"):     # dev: descriptive, added 28 Nov (report, Amendments)
             rows = rows_for(variant, split)
             positives = {f: sum(1 for r in rows if golds[variant](r).get(f) == 1) for f in FLAGS}
             mflags = macro_flag_set(positives)

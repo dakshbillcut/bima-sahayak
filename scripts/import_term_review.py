@@ -36,6 +36,7 @@ from bima.eval.b6_human import (  # noqa: E402
     NAC,
     bootstrap_f1,
     cohen_kappa,
+    f1_of,
     interim_gold,
     kappa_interval,
     positive_agreement,
@@ -161,8 +162,11 @@ def main() -> None:
             tp = sum(x and y for x, y in pairs)
             fp = sum((not x) and y for x, y in pairs)
             fn = sum(x and not y for x, y in pairs)
+            f1 = f1_of(tp, fp, fn)
             acc[f] = {"precision": round(tp / (tp + fp), 4) if tp + fp else None,
-                      "recall": round(tp / (tp + fn), 4) if tp + fn else None, "n": len(pairs)}
+                      "recall": round(tp / (tp + fn), 4) if tp + fn else None,
+                      "f1": None if f1 is None else round(f1, 4),
+                      "tp": tp, "fp": fp, "fn": fn, "n": len(pairs)}
         res[f"prelabel_vs_gold_{fam}"] = acc
 
     res.update(kit="term_review", replaces=REPLACES["term_review"], fake_input=fake)
