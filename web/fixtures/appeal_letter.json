@@ -169,5 +169,66 @@
     },
     "principal_published": "Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i), 27 April 2017"
   },
-  "offline": true
+  "offline": true,
+  "model_estimates": {
+    "kind": "model estimates, not a decision",
+    "notice": "Model estimates from past Ombudsman awards. They are not a decision and not legal advice, they do not change any figure in your letter, and the letter does not use them.",
+    "facts_used": "The insurer paid less than the policy provides (short settlement of a health claim).",
+    "grounds_read": [],
+    "past_awards": {
+      "available": true,
+      "by_ground": [],
+      "all_health": {
+        "decided": 2344,
+        "share_for_policyholder": 0.4889
+      },
+      "what": "Observed, not a model: health complaints to the Ombudsman mentioning the ground, and the share decided for the policyholder (Wilson 95% interval).",
+      "caveats": [
+        "grounds are regex mentions over the whole award, not the ground relied on",
+        "outcomes are rule-derived, no human labels",
+        "an award can mention several grounds; rows overlap",
+        "ground -> term-flag mapping is a proposal, not a measurement"
+      ],
+      "source": "data/term_flags/library.json (B6 dispute evidence, HEADLINE N-B6-3)"
+    },
+    "win_chance": {
+      "available": true,
+      "what": "Model estimate of how often the Ombudsman allowed health complaints that look like this one in past awards. Not a forecast of your case.",
+      "measured": [
+        "Accuracy 0.80 (calibrated) and 0.82 (raw) in grouped 5-fold cross-validation on 2,170 health awards from 19 award books (models/build_records/outcome.json; HEADLINE B2-dup).",
+        "Calibration error (ECE) 0.092 after calibration; Brier score 0.152 (same file).",
+        "The awards cluster by book: the effective sample is about 111, not 2,170 (HEADLINE B2-5); the published model's 95% interval on accuracy is 0.739 to 0.899 (HEADLINE B2-2)."
+      ],
+      "caveats": [
+        "Trained on awards dated 2004 to 2014. When later years were held out, the share decided for the policyholder fell from 63% to 15% and the raw model did no better than always guessing the majority (HEADLINE N-B8-1). Your complaint is outside the years it learnt from, so the year is given to it as unknown, as undated awards were in training.",
+        "It reads only the grounds found in the words of your disputed deductions, the insurer (if it is one of the 16 it knows), and the length of the description. It does not read your policy, your bill or the insurer's letter, and it moves with things that have nothing to do with the merits: 'sensitivity' shows the same model's answer with one such input changed.",
+        "Before calibration its confident predictions were badly overconfident: in the 0.8-0.9 band it was right half the time (HEADLINE B2-7).",
+        "Outcomes in the training data were read from award text by rules, with no human-checked sample."
+      ],
+      "model": "B2 outcome model: LightGBM on award metadata + isotonic calibration (models/outcome)",
+      "p_allowed": 0.476,
+      "sensitivity": [
+        {
+          "change": "the year given as the filing year, 2026 (outside its 2004-2014 awards)",
+          "p_allowed": 0.318
+        },
+        {
+          "change": "the sum insured not given",
+          "p_allowed": 0.318
+        },
+        {
+          "change": "the same description written out eight times (only longer)",
+          "p_allowed": 0.616
+        }
+      ],
+      "inputs": {
+        "grounds_read": [],
+        "insurer": "not one of the insurers the model knows",
+        "year": "unknown (the model learnt from 2004-2014 awards)",
+        "centre": "not given",
+        "sum_insured": 500000.0,
+        "description_characters": 84
+      }
+    }
+  }
 }
