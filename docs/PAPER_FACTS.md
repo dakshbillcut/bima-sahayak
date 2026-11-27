@@ -579,6 +579,22 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 (Track A, T2, `docs/LAPTOP_SETUP.md`). Offline model artefacts built 14 Oct,
 421.7 MB in total (`models/MANIFEST.json`).
 
+**A5 additions (27-28 Nov, `reports/A5_appeal.md` section 6).** The letter
+PDF embeds Noto Sans and Noto Sans Devanagari (SIL OFL 1.1, subset to 27.8 KB
+and 161.0 KB, notofonts commit `92d2ea74`) and shapes Hindi with HarfBuzz
+(`uharfbuzz` 0.57.0, Apache-2.0). The claim number is read deterministically
+from the settlement letter: 174/174 read, 0 false reads in 173 letters
+without one (synthetic, one format; F1 1.000, Wilson P and R [0.978, 1.000]).
+The Appeal screen shows the B2 outcome model's estimate and the A3 entailment
+model's reading of each offered precedent as **model estimates, never a
+decision**; they are computed after the letter and change nothing in it.
+The win chance is fragile to non-merits inputs (worked example 0.318; 0.263
+with the year 2026; 0.476 with the text eight times longer). 338 of the 460
+offerable precedents were in the entailment model's training split.
+Precedents stay BM25 (dense BGE-M3 not wired; reasons in the report). Fact
+lock detection F1 (letters, from counts): micro 0.997 [0.994, 0.999], TP 895,
+FP 0, FN 6.
+
 ### 18. Limitations and threats to validity
 
 1. **Synthetic claims, one policy.** Every LLM and gate result uses claims

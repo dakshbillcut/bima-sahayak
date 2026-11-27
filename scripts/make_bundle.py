@@ -97,6 +97,10 @@ def build_laptop() -> Path:
         n += add_tree(zf, "prototype")
         n += add_tree(zf, "web/dist")          # the BUILT frontend
         n += add_tree(zf, "web/fixtures")
+        # Committed data the screens read at run time (A5 model estimates
+        # and the A3 award evidence): no award text, labels and counts only.
+        n += add_tree(zf, "data/precedents")
+        n += add_tree(zf, "data/term_flags")
         n += add_files(zf, ["web/UI_BRIEF.md", "web/API_CONTRACT.md",
                             "docs/LAPTOP_SETUP.md"])
         for s in ("doctor.py", "make_fixtures.py"):

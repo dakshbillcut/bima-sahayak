@@ -114,6 +114,40 @@ only when a test shows it is gone.
 11. **The non-payable list cited is the 2020 one**, marked as superseded: the
     2024 Master Circular on Health Insurance Business carries no list.
 
+### The appeal writer (A5)
+
+1. **The win chance is a weak model, shown as one.** The B2 outcome model
+   reads only regex grounds, insurer, centre, year, sum insured and the
+   length of the text, from awards dated 2004 to 2014; on a held-out later
+   period it did no better than the majority (HEADLINE N-B8-1). On the
+   worked example its estimate is 0.318 and moves to 0.263 if told the year
+   is 2026 and to 0.476 if the same description is written out eight times
+   (`win_chance.sensitivity`, shown on screen). It is labelled a model
+   estimate, never a decision, and nothing in the letter uses it.
+2. **The precedent readings are mostly not tests of the model.** 338 of the
+   460 awards the screen can offer were in the entailment model's training
+   split, so for them the reading is what it learnt; each is marked. Its
+   labels are rule-made from award outcomes (C5 dropped), and on unseen text
+   its macro-F1 is 0.68 (HEADLINE A3-d). The readings are precomputed
+   (`data/precedents/entailment.json`) because the laptop carries no award
+   text.
+3. **Precedents are still found by BM25**, whose relevance on this corpus is
+   weak (nDCG@10 0.35, against a regex proxy no person checked). The dense
+   retriever scored higher on that proxy but is not wired (decision and
+   evidence in `reports/A5_appeal.md` section 6.4). Awards are offered, never
+   cited unless the user ticks them.
+4. **The claim number is read only from a labelled line.** Measured on
+   synthetic letters of one format (174 of 174 read, 0 false reads in 173
+   letters without one; `results/a5_claim_number_eval.json`); a real letter
+   that prints the number in a table header or under an unusual label gives
+   "not found" and the user types it.
+5. **The PDF prints Latin and Devanagari only.** Other Indian scripts
+   (Tamil, Bengali, and so on) are listed as unsupported and print as a
+   replacement mark; the Word file carries them. Copying Hindi out of the
+   PDF is exact in MuPDF; pypdf and pdfminer add spaces at some cluster
+   edges (the characters and their order are right). The templates write in
+   English; Hindi appears only where the user edits the letter.
+
 ### ULIP and endowment true cost (A7)
 
 1. **It has never read a real benefit illustration.** None of the 2,525 held
