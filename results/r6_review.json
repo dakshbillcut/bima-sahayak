@@ -284,6 +284,282 @@
               0.9341
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 25,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 25 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 134,
+            "fp": 50,
+            "fn": 131,
+            "positives": 265,
+            "precision": 0.7283,
+            "recall": 0.5057,
+            "f1": 0.5969,
+            "f1_ci": [
+              0.5295,
+              0.6586
+            ],
+            "precision_ci": [
+              0.6457,
+              0.8021
+            ],
+            "recall_ci": [
+              0.4365,
+              0.5663
+            ]
+          },
+          "macro": {
+            "f1": 0.5493,
+            "f1_ci": [
+              0.4821,
+              0.6028
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.5717,
+            "f1_ci": [
+              0.5026,
+              0.6268
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 15,
+              "fp": 9,
+              "fn": 5,
+              "positives": 20,
+              "precision": 0.625,
+              "recall": 0.75,
+              "f1": 0.6818,
+              "f1_ci": [
+                0.4997,
+                0.8444
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 17,
+              "fp": 6,
+              "fn": 8,
+              "positives": 25,
+              "precision": 0.7391,
+              "recall": 0.68,
+              "f1": 0.7083,
+              "f1_ci": [
+                0.5217,
+                0.875
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 3,
+              "fp": 10,
+              "fn": 9,
+              "positives": 12,
+              "precision": 0.2308,
+              "recall": 0.25,
+              "f1": 0.24,
+              "f1_ci": [
+                0.0,
+                0.4615
+              ]
+            },
+            "icu_limit": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 12,
+              "positives": 13,
+              "precision": 0.5,
+              "recall": 0.0769,
+              "f1": 0.1333,
+              "f1_ci": [
+                0.0,
+                0.3636
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 15,
+              "positives": 19,
+              "precision": 0.8,
+              "recall": 0.2105,
+              "f1": 0.3333,
+              "f1_ci": [
+                0.0909,
+                0.5455
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 14,
+              "positives": 14,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "f1_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 9,
+              "positives": 19,
+              "precision": 0.9091,
+              "recall": 0.5263,
+              "f1": 0.6667,
+              "f1_ci": [
+                0.4286,
+                0.8571
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 6,
+              "positives": 16,
+              "precision": 0.9091,
+              "recall": 0.625,
+              "f1": 0.7407,
+              "f1_ci": [
+                0.5,
+                0.9143
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 6,
+              "positives": 17,
+              "precision": 1.0,
+              "recall": 0.6471,
+              "f1": 0.7857,
+              "f1_ci": [
+                0.5833,
+                0.9286
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 11,
+              "fp": 3,
+              "fn": 13,
+              "positives": 24,
+              "precision": 0.7857,
+              "recall": 0.4583,
+              "f1": 0.5789,
+              "f1_ci": [
+                0.375,
+                0.7619
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 5,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.5455,
+              "f1": 0.7059,
+              "f1_ci": [
+                0.3994,
+                0.9168
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 7,
+              "fp": 2,
+              "fn": 4,
+              "positives": 11,
+              "precision": 0.7778,
+              "recall": 0.6364,
+              "f1": 0.7,
+              "f1_ci": [
+                0.4,
+                0.9412
+              ]
+            },
+            "day_care_covered": {
+              "tp": 12,
+              "fp": 3,
+              "fn": 12,
+              "positives": 24,
+              "precision": 0.8,
+              "recall": 0.5,
+              "f1": 0.6154,
+              "f1_ci": [
+                0.4211,
+                0.7907
+              ]
+            },
+            "ayush_covered": {
+              "tp": 14,
+              "fp": 2,
+              "fn": 10,
+              "positives": 24,
+              "precision": 0.875,
+              "recall": 0.5833,
+              "f1": 0.7,
+              "f1_ci": [
+                0.5125,
+                0.8446
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 13,
+              "fp": 11,
+              "fn": 3,
+              "positives": 16,
+              "precision": 0.5417,
+              "recall": 0.8125,
+              "f1": 0.65,
+              "f1_ci": [
+                0.4441,
+                0.8095
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       },
       "annotator_a": {
@@ -533,6 +809,282 @@
               0.556
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 25,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 25 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 216,
+            "fp": 14,
+            "fn": 49,
+            "positives": 265,
+            "precision": 0.9391,
+            "recall": 0.8151,
+            "f1": 0.8727,
+            "f1_ci": [
+              0.8426,
+              0.9036
+            ],
+            "precision_ci": [
+              0.91,
+              0.9664
+            ],
+            "recall_ci": [
+              0.7719,
+              0.8593
+            ]
+          },
+          "macro": {
+            "f1": 0.8646,
+            "f1_ci": [
+              0.8284,
+              0.8963
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.8641,
+            "f1_ci": [
+              0.8279,
+              0.8964
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 15,
+              "fp": 7,
+              "fn": 5,
+              "positives": 20,
+              "precision": 0.6818,
+              "recall": 0.75,
+              "f1": 0.7143,
+              "f1_ci": [
+                0.5263,
+                0.8837
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 21,
+              "fp": 4,
+              "fn": 4,
+              "positives": 25,
+              "precision": 0.84,
+              "recall": 0.84,
+              "f1": 0.84,
+              "f1_ci": [
+                0.68,
+                0.96
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 7,
+              "fp": 1,
+              "fn": 5,
+              "positives": 12,
+              "precision": 0.875,
+              "recall": 0.5833,
+              "f1": 0.7,
+              "f1_ci": [
+                0.4,
+                0.9
+              ]
+            },
+            "icu_limit": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 4,
+              "positives": 13,
+              "precision": 1.0,
+              "recall": 0.6923,
+              "f1": 0.8182,
+              "f1_ci": [
+                0.6,
+                0.9565
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 2,
+              "positives": 19,
+              "precision": 0.9444,
+              "recall": 0.8947,
+              "f1": 0.9189,
+              "f1_ci": [
+                0.8125,
+                1.0
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 12,
+              "fp": 1,
+              "fn": 2,
+              "positives": 14,
+              "precision": 0.9231,
+              "recall": 0.8571,
+              "f1": 0.8889,
+              "f1_ci": [
+                0.7096,
+                1.0
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "positives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "positives": 16,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 2,
+              "positives": 17,
+              "precision": 1.0,
+              "recall": 0.8824,
+              "f1": 0.9375,
+              "f1_ci": [
+                0.8276,
+                1.0
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 6,
+              "positives": 24,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571,
+              "f1_ci": [
+                0.7368,
+                0.9565
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "day_care_covered": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 4,
+              "positives": 24,
+              "precision": 1.0,
+              "recall": 0.8333,
+              "f1": 0.9091,
+              "f1_ci": [
+                0.8095,
+                0.9796
+              ]
+            },
+            "ayush_covered": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 4,
+              "positives": 24,
+              "precision": 1.0,
+              "recall": 0.8333,
+              "f1": 0.9091,
+              "f1_ci": [
+                0.8095,
+                0.9796
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 11,
+              "positives": 16,
+              "precision": 1.0,
+              "recall": 0.3125,
+              "f1": 0.4762,
+              "f1_ci": [
+                0.1905,
+                0.7202
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       },
       "annotator_b": {
@@ -782,6 +1334,282 @@
               0.8982
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 25,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 25 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 196,
+            "fp": 30,
+            "fn": 69,
+            "positives": 265,
+            "precision": 0.8673,
+            "recall": 0.7396,
+            "f1": 0.7984,
+            "f1_ci": [
+              0.7216,
+              0.8592
+            ],
+            "precision_ci": [
+              0.801,
+              0.9197
+            ],
+            "recall_ci": [
+              0.6414,
+              0.8216
+            ]
+          },
+          "macro": {
+            "f1": 0.7988,
+            "f1_ci": [
+              0.7213,
+              0.8575
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.7984,
+            "f1_ci": [
+              0.7223,
+              0.856
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 15,
+              "fp": 2,
+              "fn": 5,
+              "positives": 20,
+              "precision": 0.8824,
+              "recall": 0.75,
+              "f1": 0.8108,
+              "f1_ci": [
+                0.647,
+                0.9303
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 19,
+              "fp": 3,
+              "fn": 6,
+              "positives": 25,
+              "precision": 0.8636,
+              "recall": 0.76,
+              "f1": 0.8085,
+              "f1_ci": [
+                0.6382,
+                0.9388
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 3,
+              "positives": 12,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571,
+              "f1_ci": [
+                0.6399,
+                1.0
+              ]
+            },
+            "icu_limit": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 4,
+              "positives": 13,
+              "precision": 1.0,
+              "recall": 0.6923,
+              "f1": 0.8182,
+              "f1_ci": [
+                0.5878,
+                0.9655
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 16,
+              "fp": 2,
+              "fn": 3,
+              "positives": 19,
+              "precision": 0.8889,
+              "recall": 0.8421,
+              "f1": 0.8649,
+              "f1_ci": [
+                0.7177,
+                0.9744
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 5,
+              "fp": 5,
+              "fn": 9,
+              "positives": 14,
+              "precision": 0.5,
+              "recall": 0.3571,
+              "f1": 0.4167,
+              "f1_ci": [
+                0.16,
+                0.6876
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 4,
+              "positives": 19,
+              "precision": 1.0,
+              "recall": 0.7895,
+              "f1": 0.8824,
+              "f1_ci": [
+                0.75,
+                0.9744
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 3,
+              "positives": 16,
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.8966,
+              "f1_ci": [
+                0.7498,
+                1.0
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "positives": 17,
+              "precision": 0.9286,
+              "recall": 0.7647,
+              "f1": 0.8387,
+              "f1_ci": [
+                0.6667,
+                0.9714
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 17,
+              "fp": 3,
+              "fn": 7,
+              "positives": 24,
+              "precision": 0.85,
+              "recall": 0.7083,
+              "f1": 0.7727,
+              "f1_ci": [
+                0.6047,
+                0.8936
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.8182,
+              "f1": 0.9,
+              "f1_ci": [
+                0.7366,
+                1.0
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 2,
+              "positives": 11,
+              "precision": 0.9,
+              "recall": 0.8182,
+              "f1": 0.8571,
+              "f1_ci": [
+                0.6667,
+                1.0
+              ]
+            },
+            "day_care_covered": {
+              "tp": 18,
+              "fp": 4,
+              "fn": 6,
+              "positives": 24,
+              "precision": 0.8182,
+              "recall": 0.75,
+              "f1": 0.7826,
+              "f1_ci": [
+                0.6221,
+                0.9167
+              ]
+            },
+            "ayush_covered": {
+              "tp": 17,
+              "fp": 2,
+              "fn": 7,
+              "positives": 24,
+              "precision": 0.8947,
+              "recall": 0.7083,
+              "f1": 0.7907,
+              "f1_ci": [
+                0.619,
+                0.9303
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 12,
+              "fp": 7,
+              "fn": 4,
+              "positives": 16,
+              "precision": 0.6316,
+              "recall": 0.75,
+              "f1": 0.6857,
+              "f1_ci": [
+                0.4848,
+                0.8421
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       }
     },
@@ -1034,6 +1862,282 @@
               0.9341
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 21,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 21 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 126,
+            "fp": 44,
+            "fn": 119,
+            "positives": 245,
+            "precision": 0.7412,
+            "recall": 0.5143,
+            "f1": 0.6072,
+            "f1_ci": [
+              0.5418,
+              0.6699
+            ],
+            "precision_ci": [
+              0.6627,
+              0.8212
+            ],
+            "recall_ci": [
+              0.4454,
+              0.5818
+            ]
+          },
+          "macro": {
+            "f1": 0.5628,
+            "f1_ci": [
+              0.4971,
+              0.6205
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.5809,
+            "f1_ci": [
+              0.5126,
+              0.6387
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 11,
+              "fp": 9,
+              "fn": 5,
+              "positives": 16,
+              "precision": 0.55,
+              "recall": 0.6875,
+              "f1": 0.6111,
+              "f1_ci": [
+                0.3784,
+                0.8127
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 13,
+              "fp": 6,
+              "fn": 8,
+              "positives": 21,
+              "precision": 0.6842,
+              "recall": 0.619,
+              "f1": 0.65,
+              "f1_ci": [
+                0.439,
+                0.8293
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 3,
+              "fp": 10,
+              "fn": 9,
+              "positives": 12,
+              "precision": 0.2308,
+              "recall": 0.25,
+              "f1": 0.24,
+              "f1_ci": [
+                0.0,
+                0.4805
+              ]
+            },
+            "icu_limit": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 12,
+              "positives": 13,
+              "precision": 0.5,
+              "recall": 0.0769,
+              "f1": 0.1333,
+              "f1_ci": [
+                0.0,
+                0.3756
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 15,
+              "positives": 19,
+              "precision": 0.8,
+              "recall": 0.2105,
+              "f1": 0.3333,
+              "f1_ci": [
+                0.0909,
+                0.5517
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 14,
+              "positives": 14,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "f1_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 9,
+              "positives": 19,
+              "precision": 0.9091,
+              "recall": 0.5263,
+              "f1": 0.6667,
+              "f1_ci": [
+                0.4514,
+                0.8485
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 6,
+              "positives": 16,
+              "precision": 0.9091,
+              "recall": 0.625,
+              "f1": 0.7407,
+              "f1_ci": [
+                0.5,
+                0.9091
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 6,
+              "positives": 17,
+              "precision": 1.0,
+              "recall": 0.6471,
+              "f1": 0.7857,
+              "f1_ci": [
+                0.6085,
+                0.9286
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 11,
+              "fp": 3,
+              "fn": 9,
+              "positives": 20,
+              "precision": 0.7857,
+              "recall": 0.55,
+              "f1": 0.6471,
+              "f1_ci": [
+                0.4374,
+                0.8333
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 5,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.5455,
+              "f1": 0.7059,
+              "f1_ci": [
+                0.3636,
+                0.9231
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 7,
+              "fp": 2,
+              "fn": 4,
+              "positives": 11,
+              "precision": 0.7778,
+              "recall": 0.6364,
+              "f1": 0.7,
+              "f1_ci": [
+                0.4,
+                0.9474
+              ]
+            },
+            "day_care_covered": {
+              "tp": 12,
+              "fp": 2,
+              "fn": 8,
+              "positives": 20,
+              "precision": 0.8571,
+              "recall": 0.6,
+              "f1": 0.7059,
+              "f1_ci": [
+                0.5161,
+                0.8649
+              ]
+            },
+            "ayush_covered": {
+              "tp": 14,
+              "fp": 1,
+              "fn": 6,
+              "positives": 20,
+              "precision": 0.9333,
+              "recall": 0.7,
+              "f1": 0.8,
+              "f1_ci": [
+                0.625,
+                0.9444
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 13,
+              "fp": 7,
+              "fn": 3,
+              "positives": 16,
+              "precision": 0.65,
+              "recall": 0.8125,
+              "f1": 0.7222,
+              "f1_ci": [
+                0.5143,
+                0.8947
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       },
       "annotator_a": {
@@ -1283,6 +2387,282 @@
               0.556
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 21,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 21 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 207,
+            "fp": 14,
+            "fn": 38,
+            "positives": 245,
+            "precision": 0.9367,
+            "recall": 0.8449,
+            "f1": 0.8884,
+            "f1_ci": [
+              0.86,
+              0.9152
+            ],
+            "precision_ci": [
+              0.9056,
+              0.966
+            ],
+            "recall_ci": [
+              0.8108,
+              0.8802
+            ]
+          },
+          "macro": {
+            "f1": 0.8743,
+            "f1_ci": [
+              0.8371,
+              0.9024
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.8785,
+            "f1_ci": [
+              0.8463,
+              0.9072
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 11,
+              "fp": 7,
+              "fn": 5,
+              "positives": 16,
+              "precision": 0.6111,
+              "recall": 0.6875,
+              "f1": 0.6471,
+              "f1_ci": [
+                0.4,
+                0.8649
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 17,
+              "fp": 4,
+              "fn": 4,
+              "positives": 21,
+              "precision": 0.8095,
+              "recall": 0.8095,
+              "f1": 0.8095,
+              "f1_ci": [
+                0.619,
+                0.9524
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 7,
+              "fp": 1,
+              "fn": 5,
+              "positives": 12,
+              "precision": 0.875,
+              "recall": 0.5833,
+              "f1": 0.7,
+              "f1_ci": [
+                0.4,
+                0.9091
+              ]
+            },
+            "icu_limit": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 4,
+              "positives": 13,
+              "precision": 1.0,
+              "recall": 0.6923,
+              "f1": 0.8182,
+              "f1_ci": [
+                0.5882,
+                0.96
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 2,
+              "positives": 19,
+              "precision": 0.9444,
+              "recall": 0.8947,
+              "f1": 0.9189,
+              "f1_ci": [
+                0.8,
+                1.0
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 12,
+              "fp": 1,
+              "fn": 2,
+              "positives": 14,
+              "precision": 0.9231,
+              "recall": 0.8571,
+              "f1": 0.8889,
+              "f1_ci": [
+                0.6957,
+                1.0
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "positives": 19,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "positives": 16,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 2,
+              "positives": 17,
+              "precision": 1.0,
+              "recall": 0.8824,
+              "f1": 0.9375,
+              "f1_ci": [
+                0.8387,
+                1.0
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 3,
+              "positives": 20,
+              "precision": 1.0,
+              "recall": 0.85,
+              "f1": 0.9189,
+              "f1_ci": [
+                0.8125,
+                1.0
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "day_care_covered": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "positives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "ayush_covered": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "positives": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 11,
+              "positives": 16,
+              "precision": 1.0,
+              "recall": 0.3125,
+              "f1": 0.4762,
+              "f1_ci": [
+                0.1998,
+                0.6957
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       },
       "annotator_b": {
@@ -1532,6 +2912,282 @@
               0.8982
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 21,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 21 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 189,
+            "fp": 21,
+            "fn": 56,
+            "positives": 245,
+            "precision": 0.9,
+            "recall": 0.7714,
+            "f1": 0.8308,
+            "f1_ci": [
+              0.7608,
+              0.8857
+            ],
+            "precision_ci": [
+              0.8476,
+              0.95
+            ],
+            "recall_ci": [
+              0.6778,
+              0.856
+            ]
+          },
+          "macro": {
+            "f1": 0.8251,
+            "f1_ci": [
+              0.7512,
+              0.8805
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.8289,
+            "f1_ci": [
+              0.7592,
+              0.8825
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 13,
+              "fp": 1,
+              "fn": 3,
+              "positives": 16,
+              "precision": 0.9286,
+              "recall": 0.8125,
+              "f1": 0.8667,
+              "f1_ci": [
+                0.7143,
+                0.9697
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 17,
+              "fp": 2,
+              "fn": 4,
+              "positives": 21,
+              "precision": 0.8947,
+              "recall": 0.8095,
+              "f1": 0.85,
+              "f1_ci": [
+                0.6829,
+                0.9756
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 3,
+              "positives": 12,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571,
+              "f1_ci": [
+                0.6316,
+                1.0
+              ]
+            },
+            "icu_limit": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 4,
+              "positives": 13,
+              "precision": 1.0,
+              "recall": 0.6923,
+              "f1": 0.8182,
+              "f1_ci": [
+                0.6,
+                0.96
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 16,
+              "fp": 2,
+              "fn": 3,
+              "positives": 19,
+              "precision": 0.8889,
+              "recall": 0.8421,
+              "f1": 0.8649,
+              "f1_ci": [
+                0.7027,
+                0.9756
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 5,
+              "fp": 5,
+              "fn": 9,
+              "positives": 14,
+              "precision": 0.5,
+              "recall": 0.3571,
+              "f1": 0.4167,
+              "f1_ci": [
+                0.1331,
+                0.6667
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 4,
+              "positives": 19,
+              "precision": 1.0,
+              "recall": 0.7895,
+              "f1": 0.8824,
+              "f1_ci": [
+                0.7498,
+                0.9744
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 3,
+              "positives": 16,
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.8966,
+              "f1_ci": [
+                0.7586,
+                1.0
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "positives": 17,
+              "precision": 0.9286,
+              "recall": 0.7647,
+              "f1": 0.8387,
+              "f1_ci": [
+                0.6429,
+                0.9714
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 15,
+              "fp": 3,
+              "fn": 5,
+              "positives": 20,
+              "precision": 0.8333,
+              "recall": 0.75,
+              "f1": 0.7895,
+              "f1_ci": [
+                0.6111,
+                0.95
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.8182,
+              "f1": 0.9,
+              "f1_ci": [
+                0.7273,
+                1.0
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 2,
+              "positives": 11,
+              "precision": 0.9,
+              "recall": 0.8182,
+              "f1": 0.8571,
+              "f1_ci": [
+                0.6659,
+                1.0
+              ]
+            },
+            "day_care_covered": {
+              "tp": 18,
+              "fp": 2,
+              "fn": 2,
+              "positives": 20,
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "f1_ci": [
+                0.7778,
+                1.0
+              ]
+            },
+            "ayush_covered": {
+              "tp": 16,
+              "fp": 1,
+              "fn": 4,
+              "positives": 20,
+              "precision": 0.9412,
+              "recall": 0.8,
+              "f1": 0.8649,
+              "f1_ci": [
+                0.7222,
+                0.9756
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 12,
+              "fp": 3,
+              "fn": 4,
+              "positives": 16,
+              "precision": 0.8,
+              "recall": 0.75,
+              "f1": 0.7742,
+              "f1_ci": [
+                0.5926,
+                0.9143
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       }
     },
@@ -1784,6 +3440,282 @@
               0.9626
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 19,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 19 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 123,
+            "fp": 38,
+            "fn": 105,
+            "positives": 228,
+            "precision": 0.764,
+            "recall": 0.5395,
+            "f1": 0.6324,
+            "f1_ci": [
+              0.57,
+              0.6921
+            ],
+            "precision_ci": [
+              0.6855,
+              0.8344
+            ],
+            "recall_ci": [
+              0.4755,
+              0.6044
+            ]
+          },
+          "macro": {
+            "f1": 0.5814,
+            "f1_ci": [
+              0.5165,
+              0.6385
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.6053,
+            "f1_ci": [
+              0.5412,
+              0.658
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 10,
+              "fp": 9,
+              "fn": 5,
+              "positives": 15,
+              "precision": 0.5263,
+              "recall": 0.6667,
+              "f1": 0.5882,
+              "f1_ci": [
+                0.3529,
+                0.8
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 13,
+              "fp": 5,
+              "fn": 6,
+              "positives": 19,
+              "precision": 0.7222,
+              "recall": 0.6842,
+              "f1": 0.7027,
+              "f1_ci": [
+                0.4737,
+                0.8947
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 3,
+              "fp": 9,
+              "fn": 8,
+              "positives": 11,
+              "precision": 0.25,
+              "recall": 0.2727,
+              "f1": 0.2609,
+              "f1_ci": [
+                0.0,
+                0.5
+              ]
+            },
+            "icu_limit": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 11,
+              "positives": 12,
+              "precision": 0.5,
+              "recall": 0.0833,
+              "f1": 0.1429,
+              "f1_ci": [
+                0.0,
+                0.4211
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 14,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 0.2222,
+              "f1": 0.3636,
+              "f1_ci": [
+                0.1,
+                0.6087
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 12,
+              "positives": 12,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "f1_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 9,
+              "positives": 18,
+              "precision": 0.9,
+              "recall": 0.5,
+              "f1": 0.6429,
+              "f1_ci": [
+                0.3996,
+                0.8387
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 5,
+              "positives": 15,
+              "precision": 0.9091,
+              "recall": 0.6667,
+              "f1": 0.7692,
+              "f1_ci": [
+                0.5453,
+                0.9375
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 6,
+              "positives": 17,
+              "precision": 1.0,
+              "recall": 0.6471,
+              "f1": 0.7857,
+              "f1_ci": [
+                0.56,
+                0.9287
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 10,
+              "fp": 3,
+              "fn": 8,
+              "positives": 18,
+              "precision": 0.7692,
+              "recall": 0.5556,
+              "f1": 0.6452,
+              "f1_ci": [
+                0.4138,
+                0.8485
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 5,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.5455,
+              "f1": 0.7059,
+              "f1_ci": [
+                0.3636,
+                0.9091
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 7,
+              "fp": 2,
+              "fn": 4,
+              "positives": 11,
+              "precision": 0.7778,
+              "recall": 0.6364,
+              "f1": 0.7,
+              "f1_ci": [
+                0.4,
+                0.9412
+              ]
+            },
+            "day_care_covered": {
+              "tp": 12,
+              "fp": 1,
+              "fn": 6,
+              "positives": 18,
+              "precision": 0.9231,
+              "recall": 0.6667,
+              "f1": 0.7742,
+              "f1_ci": [
+                0.5926,
+                0.9143
+              ]
+            },
+            "ayush_covered": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 4,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 0.7778,
+              "f1": 0.875,
+              "f1_ci": [
+                0.7333,
+                0.973
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 13,
+              "fp": 6,
+              "fn": 2,
+              "positives": 15,
+              "precision": 0.6842,
+              "recall": 0.8667,
+              "f1": 0.7647,
+              "f1_ci": [
+                0.5622,
+                0.9444
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       },
       "annotator_a": {
@@ -2033,6 +3965,282 @@
               0.5829
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 19,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 19 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 192,
+            "fp": 13,
+            "fn": 36,
+            "positives": 228,
+            "precision": 0.9366,
+            "recall": 0.8421,
+            "f1": 0.8868,
+            "f1_ci": [
+              0.8559,
+              0.9149
+            ],
+            "precision_ci": [
+              0.9032,
+              0.9664
+            ],
+            "recall_ci": [
+              0.8037,
+              0.8795
+            ]
+          },
+          "macro": {
+            "f1": 0.8714,
+            "f1_ci": [
+              0.8313,
+              0.9029
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.8775,
+            "f1_ci": [
+              0.8407,
+              0.9075
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 10,
+              "fp": 7,
+              "fn": 5,
+              "positives": 15,
+              "precision": 0.5882,
+              "recall": 0.6667,
+              "f1": 0.625,
+              "f1_ci": [
+                0.375,
+                0.8422
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 15,
+              "fp": 4,
+              "fn": 4,
+              "positives": 19,
+              "precision": 0.7895,
+              "recall": 0.7895,
+              "f1": 0.7895,
+              "f1_ci": [
+                0.5789,
+                0.9474
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 5,
+              "positives": 11,
+              "precision": 0.8571,
+              "recall": 0.5455,
+              "f1": 0.6667,
+              "f1_ci": [
+                0.3636,
+                0.9
+              ]
+            },
+            "icu_limit": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 4,
+              "positives": 12,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "f1": 0.8,
+              "f1_ci": [
+                0.5556,
+                0.9565
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 2,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 0.8889,
+              "f1": 0.9412,
+              "f1_ci": [
+                0.8384,
+                1.0
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 10,
+              "fp": 1,
+              "fn": 2,
+              "positives": 12,
+              "precision": 0.9091,
+              "recall": 0.8333,
+              "f1": 0.8696,
+              "f1_ci": [
+                0.64,
+                1.0
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 0,
+              "positives": 15,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 2,
+              "positives": 17,
+              "precision": 1.0,
+              "recall": 0.8824,
+              "f1": 0.9375,
+              "f1_ci": [
+                0.8276,
+                1.0
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 2,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 0.8889,
+              "f1": 0.9412,
+              "f1_ci": [
+                0.8387,
+                1.0
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "day_care_covered": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "ayush_covered": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f1_ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 10,
+              "positives": 15,
+              "precision": 1.0,
+              "recall": 0.3333,
+              "f1": 0.5,
+              "f1_ci": [
+                0.1998,
+                0.7275
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       },
       "annotator_b": {
@@ -2282,6 +4490,282 @@
               0.891
             ]
           }
+        },
+        "f1": {
+          "unit": "policy",
+          "n_units": 19,
+          "n_boot": 1000,
+          "seed": 20261118,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 19 policys, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 179,
+            "fp": 15,
+            "fn": 49,
+            "positives": 228,
+            "precision": 0.9227,
+            "recall": 0.7851,
+            "f1": 0.8483,
+            "f1_ci": [
+              0.778,
+              0.9029
+            ],
+            "precision_ci": [
+              0.8764,
+              0.962
+            ],
+            "recall_ci": [
+              0.6867,
+              0.8761
+            ]
+          },
+          "macro": {
+            "f1": 0.8381,
+            "f1_ci": [
+              0.7633,
+              0.8975
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ],
+            "n_classes": 15
+          },
+          "weighted": {
+            "f1": 0.8461,
+            "f1_ci": [
+              0.7711,
+              0.8988
+            ],
+            "classes": [
+              "co_pay_percent",
+              "co_pay_condition",
+              "room_rent_limit",
+              "icu_limit",
+              "proportionate_deduction",
+              "proportionate_exempt_heads",
+              "initial_waiting_days",
+              "ped_waiting_months",
+              "specific_disease_waiting_months",
+              "maternity_waiting_months",
+              "pre_hospitalisation_days",
+              "post_hospitalisation_days",
+              "day_care_covered",
+              "ayush_covered",
+              "cataract_sub_limit"
+            ]
+          },
+          "per_class": {
+            "co_pay_percent": {
+              "tp": 13,
+              "fp": 1,
+              "fn": 2,
+              "positives": 15,
+              "precision": 0.9286,
+              "recall": 0.8667,
+              "f1": 0.8966,
+              "f1_ci": [
+                0.7498,
+                1.0
+              ]
+            },
+            "co_pay_condition": {
+              "tp": 16,
+              "fp": 2,
+              "fn": 3,
+              "positives": 19,
+              "precision": 0.8889,
+              "recall": 0.8421,
+              "f1": 0.8649,
+              "f1_ci": [
+                0.7027,
+                1.0
+              ]
+            },
+            "room_rent_limit": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 3,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.7273,
+              "f1": 0.8421,
+              "f1_ci": [
+                0.6154,
+                1.0
+              ]
+            },
+            "icu_limit": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 4,
+              "positives": 12,
+              "precision": 1.0,
+              "recall": 0.6667,
+              "f1": 0.8,
+              "f1_ci": [
+                0.5553,
+                0.96
+              ]
+            },
+            "proportionate_deduction": {
+              "tp": 15,
+              "fp": 1,
+              "fn": 3,
+              "positives": 18,
+              "precision": 0.9375,
+              "recall": 0.8333,
+              "f1": 0.8824,
+              "f1_ci": [
+                0.7096,
+                1.0
+              ]
+            },
+            "proportionate_exempt_heads": {
+              "tp": 4,
+              "fp": 5,
+              "fn": 8,
+              "positives": 12,
+              "precision": 0.4444,
+              "recall": 0.3333,
+              "f1": 0.381,
+              "f1_ci": [
+                0.1,
+                0.6667
+              ]
+            },
+            "initial_waiting_days": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 4,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 0.7778,
+              "f1": 0.875,
+              "f1_ci": [
+                0.733,
+                0.973
+              ]
+            },
+            "ped_waiting_months": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 2,
+              "positives": 15,
+              "precision": 1.0,
+              "recall": 0.8667,
+              "f1": 0.9286,
+              "f1_ci": [
+                0.8,
+                1.0
+              ]
+            },
+            "specific_disease_waiting_months": {
+              "tp": 13,
+              "fp": 1,
+              "fn": 4,
+              "positives": 17,
+              "precision": 0.9286,
+              "recall": 0.7647,
+              "f1": 0.8387,
+              "f1_ci": [
+                0.6667,
+                0.9714
+              ]
+            },
+            "maternity_waiting_months": {
+              "tp": 14,
+              "fp": 2,
+              "fn": 4,
+              "positives": 18,
+              "precision": 0.875,
+              "recall": 0.7778,
+              "f1": 0.8235,
+              "f1_ci": [
+                0.6667,
+                0.9444
+              ]
+            },
+            "pre_hospitalisation_days": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.8182,
+              "f1": 0.9,
+              "f1_ci": [
+                0.75,
+                1.0
+              ]
+            },
+            "post_hospitalisation_days": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 2,
+              "positives": 11,
+              "precision": 1.0,
+              "recall": 0.8182,
+              "f1": 0.9,
+              "f1_ci": [
+                0.75,
+                1.0
+              ]
+            },
+            "day_care_covered": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 1,
+              "positives": 18,
+              "precision": 0.9444,
+              "recall": 0.9444,
+              "f1": 0.9444,
+              "f1_ci": [
+                0.8485,
+                1.0
+              ]
+            },
+            "ayush_covered": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 3,
+              "positives": 18,
+              "precision": 1.0,
+              "recall": 0.8333,
+              "f1": 0.9091,
+              "f1_ci": [
+                0.7857,
+                1.0
+              ]
+            },
+            "cataract_sub_limit": {
+              "tp": 11,
+              "fp": 2,
+              "fn": 4,
+              "positives": 15,
+              "precision": 0.8462,
+              "recall": 0.7333,
+              "f1": 0.7857,
+              "f1_ci": [
+                0.5926,
+                0.9375
+              ]
+            }
+          },
+          "excluded_from_macro": {}
         }
       }
     }
@@ -5854,12 +8338,12 @@
       "tools/r6/r6_review_Daksh.csv"
     ],
     "git": {
-      "commit": "abf55a96c517",
+      "commit": "19beaf1b1ee4",
       "dirty": true,
-      "branch": "lead/handchecks"
+      "branch": "lead/f1"
     },
     "seed": 20261118,
-    "utc": "2026-11-27T06:21:01+00:00",
+    "utc": "2026-11-27T18:13:49+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

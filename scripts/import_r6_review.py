@@ -14,6 +14,11 @@ docs/R6_SCORING.md section 7:
 * **Each annotator against the final silver** (accuracy per family).
 * **Parser precision and recall against the final silver**, per field
   (Wilson) and overall (policy-cluster bootstrap), for all25, hosp21, hosp19.
+* **F1 from counts** (``bima.eval.f1``; owner's rule of 27 Nov 2026) for the
+  parser and both annotators: micro over all fields, macro over fields with at
+  least 5 silver values, per field; policy bootstrap, 1,000 resamples. A wrong
+  value on a cell with a silver value counts once as FP and once as FN; a value
+  on a "not stated" cell is an FP; undecided cells are not scored.
 
 Writes ``results/r6_review.json``, ``results/r6_silver_reviewed.csv`` (every
 cell's reviewed silver value) and ``reports/R6_review.md`` (all three go to
@@ -36,6 +41,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from bima.eval.f1 import f1_report, fmt_f1  # noqa: E402
 from bima.eval.kits import REPLACES, guard_fake, results_dir  # noqa: E402
 from bima.eval.r6 import FIELDS, agree, canon  # noqa: E402
 from bima.eval.stats import cluster_bootstrap, wilson  # noqa: E402
@@ -91,6 +97,7 @@ def score(cells: list[dict], pred_of) -> dict:
     """Precision / recall of ``pred_of(cell)`` against each cell's final silver."""
     p_vals, p_cl, r_vals, r_cl = [], [], [], []
     per = {f: {"tp": 0, "pred": 0, "ref_values": 0} for f in FIELDS}
+    records = []                          # (policy, field, tp, fp, fn) for F1
     for c in cells:
         kind, ref = c["final"][0], c["final"][1]
         if kind == "undecided":
@@ -106,12 +113,15 @@ def score(cells: list[dict], pred_of) -> dict:
             per[f]["ref_values"] += 1
             r_vals.append(float(right))
             r_cl.append(c["policy"])
+        records.append((c["policy"], f, int(right), int(pv is not None and not right),
+                        int(kind == "value" and not right)))
     for d in per.values():
         d["precision"] = round(d["tp"] / d["pred"], 4) if d["pred"] else None
         d["precision_ci"] = ci(d["tp"], d["pred"])
         d["recall"] = round(d["tp"] / d["ref_values"], 4) if d["ref_values"] else None
         d["recall_ci"] = ci(d["tp"], d["ref_values"])
-    return {"precision": boot(p_vals, p_cl), "recall": boot(r_vals, r_cl), "per_field": per}
+    return {"precision": boot(p_vals, p_cl), "recall": boot(r_vals, r_cl), "per_field": per,
+            "f1": f1_report(records, seed=SEED, unit_name="policy")}
 
 
 def _pr(d: dict | None) -> str:
@@ -140,11 +150,24 @@ def render(res: dict, path: Path) -> str:
         f"cells {', '.join(f'`{i}`' for i in au['ids']) or 'none'}.",
         f"- Silver after review (375 cells): {res['silver_after_review']}.", "",
         "## Precision and recall (policy-cluster bootstrap, 95%)", "",
-        "| Set | Who | Precision | Recall |", "|---|---|---|---|"]
+        "F1 is computed from counts (`bima.eval.f1`), never from the rounded P and R: micro "
+        "pools TP/FP/FN over the 15 fields; macro is the mean per-field F1 over fields with at "
+        "least 5 silver values (fields with fewer are listed below the table). 95% intervals: "
+        "policy bootstrap, 1,000 resamples (P and R keep their 10,000).", "",
+        "| Set | Who | Precision | Recall | F1 micro (TP, FP, FN) | F1 macro |",
+        "|---|---|---|---|---|---|"]
     for sname, s in res["sets"].items():
         for who, label in (("parser", "parser"), ("annotator_a", "annotator A (Claude)"),
                            ("annotator_b", "annotator B (Gemini)")):
-            lines.append(f"| {sname} | {label} | {_pr(s[who]['precision'])} | {_pr(s[who]['recall'])} |")
+            f1 = s[who]["f1"]
+            mac = f1["macro"]
+            mtxt = (f"{fmt_f1(mac)} ({mac['n_classes']} fields)" if mac else "n/a")
+            lines.append(f"| {sname} | {label} | {_pr(s[who]['precision'])} | "
+                         f"{_pr(s[who]['recall'])} | {fmt_f1(f1['micro'])} | {mtxt} |")
+    ex = {sname: s["parser"]["f1"]["excluded_from_macro"] for sname, s in res["sets"].items()}
+    lines += ["", "Fields left out of the macro (fewer than 5 silver values): "
+              + "; ".join(f"{k}: {', '.join(f'{f} ({n})' for f, n in v.items()) or 'none'}"
+                          for k, v in ex.items()) + "."]
     lines += ["", "## Per field, hosp21 (Wilson 95%)", "",
               "| Field | Silver: value / not stated / undecided | Parser precision | Parser recall |",
               "|---|---|---|---|"]
@@ -155,6 +178,13 @@ def render(res: dict, path: Path) -> str:
         r = f"{d['tp']}/{d['ref_values']} {d['recall_ci']}" if d["ref_values"] else "no silver values"
         lines.append(f"| {f} | {sv.get('value', 0)} / {sv.get('ns', 0)} / {sv.get('undecided', 0)} "
                      f"| {p} | {r} |")
+    lines += ["", "## F1 per field, hosp21 (policy bootstrap, 1,000 resamples)", "",
+              "| Field | Parser F1 (TP, FP, FN) | Annotator A (Claude) F1 | Annotator B (Gemini) F1 |",
+              "|---|---|---|---|"]
+    for f in h["parser"]["per_field"]:
+        lines.append("| " + " | ".join([f] + [fmt_f1(h[who]["f1"]["per_class"].get(f))
+                                               for who in ("parser", "annotator_a", "annotator_b")])
+                     + " |")
     return "\n".join(lines) + "\n"
 
 

@@ -201,6 +201,21 @@ line's own name in two, so the deduction was not matched to the surgeon's
 line. It was found on the test set, so fixing it and re-scoring would be
 tuning on test; it is in `PARKING_LOT.md`.
 
+**F1, after the Excl02 re-run (HEADLINE E5, 27 Nov; added 28 Nov).** The
+test-set counts in the table are superseded by the re-run on main after Excl02
+(`results/a4_claims_eval_text_postexcl02.json`; cases redrawn, not a product
+change): wrongful deductions TP **116**, FP **0**, FN **1** over 123 letters.
+F1 from the counts is 232 / 233 = **0.996 [0.986, 1.000]** (micro; 95%
+bootstrap over letters, 1,000 resamples; `bima.eval.f1`). Per deduction
+category (the audit's category): co-pay 29/0/0, deductible 17/0/0,
+proportionate 22/0/0, room 24/0/0 (F1 1.000 each), non-payable 24/0/1 (F1
+**0.980** [0.931, 1.000]); macro over these five 0.996 [0.986, 1.000]. Per
+injected kind the macro is 0.997 over six kinds; `W_prop_exempt_heads` has 2
+positives (both found) and stays out of the macro. Dev: 42/0/0. File
+`results/a4_wrongful_f1.json`; `python scripts/score_f1.py a4`. With no false
+positive in the data, the bootstrap cannot widen the precision side, so the
+interval is narrower than it should be.
+
 **Can the evaluation fail?** `tests/test_eval_a4.py` breaks the product five
 ways on the dev set and requires the matching measure to move: a line under
 the wrong head, the total read as a charge, co-pay deductions unrecognised,

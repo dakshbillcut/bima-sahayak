@@ -1,0 +1,304 @@
+{
+  "what": "LifeSpec precision, recall and F1 on the documents of the precision sample (results/life_field_sample.json, seed 20261116), every field of each document judged against the PDF text",
+  "judged_by": "Claude agent (lead/f1 subagent), against the PDF text with page and quote; not a person",
+  "documents": 49,
+  "cells": 511,
+  "f1": {
+    "unit": "document",
+    "n_units": 49,
+    "n_boot": 1000,
+    "seed": 20261127,
+    "min_positives": 5,
+    "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 49 documents, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+    "micro": {
+      "tp": 315,
+      "fp": 28,
+      "fn": 127,
+      "positives": 442,
+      "precision": 0.9184,
+      "recall": 0.7127,
+      "f1": 0.8025,
+      "f1_ci": [
+        0.7706,
+        0.8344
+      ],
+      "precision_ci": [
+        0.8845,
+        0.9474
+      ],
+      "recall_ci": [
+        0.6764,
+        0.7539
+      ]
+    },
+    "macro": {
+      "f1": 0.7814,
+      "f1_ci": [
+        0.7478,
+        0.8155
+      ],
+      "classes": [
+        "individual",
+        "linked",
+        "participating",
+        "plan_kind",
+        "free_look_days",
+        "grace_period_days",
+        "surrender_after_years",
+        "revival_years",
+        "policy_loan",
+        "charges.fund_management_pct_pa",
+        "charges.premium_allocation",
+        "charges.policy_administration",
+        "charges.mortality",
+        "charges.discontinuance"
+      ],
+      "n_classes": 14
+    },
+    "weighted": {
+      "f1": 0.7708,
+      "f1_ci": [
+        0.7332,
+        0.8072
+      ],
+      "classes": [
+        "individual",
+        "linked",
+        "participating",
+        "plan_kind",
+        "free_look_days",
+        "grace_period_days",
+        "surrender_after_years",
+        "revival_years",
+        "policy_loan",
+        "charges.fund_management_pct_pa",
+        "charges.premium_allocation",
+        "charges.policy_administration",
+        "charges.mortality",
+        "charges.discontinuance"
+      ]
+    },
+    "per_class": {
+      "individual": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 7,
+        "positives": 34,
+        "precision": 1.0,
+        "recall": 0.7941,
+        "f1": 0.8852,
+        "f1_ci": [
+          0.7857,
+          0.9566
+        ]
+      },
+      "linked": {
+        "tp": 45,
+        "fp": 3,
+        "fn": 4,
+        "positives": 49,
+        "precision": 0.9375,
+        "recall": 0.9184,
+        "f1": 0.9278,
+        "f1_ci": [
+          0.8542,
+          0.9897
+        ]
+      },
+      "participating": {
+        "tp": 37,
+        "fp": 0,
+        "fn": 5,
+        "positives": 42,
+        "precision": 1.0,
+        "recall": 0.881,
+        "f1": 0.9367,
+        "f1_ci": [
+          0.8767,
+          0.988
+        ]
+      },
+      "plan_kind": {
+        "tp": 37,
+        "fp": 5,
+        "fn": 10,
+        "positives": 47,
+        "precision": 0.881,
+        "recall": 0.7872,
+        "f1": 0.8315,
+        "f1_ci": [
+          0.7228,
+          0.9248
+        ]
+      },
+      "free_look_days": {
+        "tp": 45,
+        "fp": 1,
+        "fn": 1,
+        "positives": 46,
+        "precision": 0.9783,
+        "recall": 0.9783,
+        "f1": 0.9783,
+        "f1_ci": [
+          0.9318,
+          1.0
+        ]
+      },
+      "grace_period_days": {
+        "tp": 19,
+        "fp": 10,
+        "fn": 23,
+        "positives": 42,
+        "precision": 0.6552,
+        "recall": 0.4524,
+        "f1": 0.5352,
+        "f1_ci": [
+          0.3714,
+          0.6761
+        ]
+      },
+      "surrender_after_years": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 27,
+        "positives": 30,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.1818,
+        "f1_ci": [
+          0.0,
+          0.3556
+        ]
+      },
+      "revival_years": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 26,
+        "positives": 41,
+        "precision": 1.0,
+        "recall": 0.3659,
+        "f1": 0.5357,
+        "f1_ci": [
+          0.3555,
+          0.6885
+        ]
+      },
+      "policy_loan": {
+        "tp": 28,
+        "fp": 5,
+        "fn": 16,
+        "positives": 44,
+        "precision": 0.8485,
+        "recall": 0.6364,
+        "f1": 0.7273,
+        "f1_ci": [
+          0.5946,
+          0.8462
+        ]
+      },
+      "charges.fund_management_pct_pa": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 8,
+        "positives": 12,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4,
+        "f1_ci": [
+          0.0864,
+          0.7001
+        ]
+      },
+      "charges.premium_allocation": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "positives": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "charges.policy_administration": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "positives": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "charges.mortality": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "positives": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "charges.discontinuance": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "positives": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f1_ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "excluded_from_macro": {}
+  },
+  "_provenance": {
+    "script": "scripts\\score_f1.py",
+    "argv": [
+      "lifespec"
+    ],
+    "git": {
+      "commit": "d4c8c15048e4",
+      "dirty": true,
+      "branch": "lead/f1"
+    },
+    "seed": 20261127,
+    "utc": "2026-11-27T18:30:53+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\life_field_sample.json": {
+        "exists": true,
+        "bytes": 21176,
+        "sha256": "4a2d62eaffcc004e"
+      },
+      "results\\lifespec_recall_sample.json": {
+        "exists": true,
+        "bytes": 220639,
+        "sha256": "00a6b1a3db6f43b2"
+      }
+    }
+  }
+}

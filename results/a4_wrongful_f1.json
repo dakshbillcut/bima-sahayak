@@ -1,0 +1,882 @@
+{
+  "synthetic": "bills, people and settlement letters are synthetic",
+  "source": "results\\a4_claims_eval_text_postexcl02.json",
+  "reading": "text",
+  "splits": {
+    "test": {
+      "cases": 140,
+      "letters": 123,
+      "by_category": {
+        "unit": "letter",
+        "n_units": 123,
+        "n_boot": 1000,
+        "seed": 20261112,
+        "min_positives": 5,
+        "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 123 letters, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+        "micro": {
+          "tp": 116,
+          "fp": 0,
+          "fn": 1,
+          "positives": 117,
+          "precision": 1.0,
+          "recall": 0.9915,
+          "f1": 0.9957,
+          "f1_ci": [
+            0.9862,
+            1.0
+          ],
+          "precision_ci": [
+            1.0,
+            1.0
+          ],
+          "recall_ci": [
+            0.9727,
+            1.0
+          ]
+        },
+        "macro": {
+          "f1": 0.9959,
+          "f1_ci": [
+            0.9862,
+            1.0
+          ],
+          "classes": [
+            "non_payable",
+            "deductible",
+            "proportionate",
+            "co_pay",
+            "room"
+          ],
+          "n_classes": 5
+        },
+        "weighted": {
+          "f1": 0.9956,
+          "f1_ci": [
+            0.9856,
+            1.0
+          ],
+          "classes": [
+            "non_payable",
+            "deductible",
+            "proportionate",
+            "co_pay",
+            "room"
+          ]
+        },
+        "per_class": {
+          "non_payable": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 1,
+            "positives": 25,
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.9796,
+            "f1_ci": [
+              0.931,
+              1.0
+            ]
+          },
+          "deductible": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 0,
+            "positives": 17,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "proportionate": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "positives": 22,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "documents": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "co_pay": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 0,
+            "positives": 29,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "sum_insured": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "room": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "positives": 24,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "customary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "sub_limit": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          }
+        },
+        "excluded_from_macro": {
+          "documents": 0,
+          "sum_insured": 0,
+          "customary": 0,
+          "sub_limit": 0
+        }
+      },
+      "by_kind": {
+        "unit": "letter",
+        "n_units": 123,
+        "n_boot": 1000,
+        "seed": 20261112,
+        "min_positives": 5,
+        "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 123 letters, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+        "micro": {
+          "tp": 116,
+          "fp": 0,
+          "fn": 1,
+          "positives": 117,
+          "precision": 1.0,
+          "recall": 0.9915,
+          "f1": 0.9957,
+          "f1_ci": [
+            0.9862,
+            1.0
+          ],
+          "precision_ci": [
+            1.0,
+            1.0
+          ],
+          "recall_ci": [
+            0.9727,
+            1.0
+          ]
+        },
+        "macro": {
+          "f1": 0.9966,
+          "f1_ci": [
+            0.9885,
+            1.0
+          ],
+          "classes": [
+            "W_np_medical_line",
+            "W_prop_no_basis",
+            "W_room_no_basis",
+            "W_copay_rate",
+            "W_deductible_no_basis",
+            "W_room_overstated"
+          ],
+          "n_classes": 6
+        },
+        "weighted": {
+          "f1": 0.9956,
+          "f1_ci": [
+            0.9854,
+            1.0
+          ],
+          "classes": [
+            "W_np_medical_line",
+            "W_prop_no_basis",
+            "W_room_no_basis",
+            "W_copay_rate",
+            "W_deductible_no_basis",
+            "W_room_overstated"
+          ]
+        },
+        "per_class": {
+          "non_payable_lump": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "deductible": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_np_medical_line": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 1,
+            "positives": 25,
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.9796,
+            "f1_ci": [
+              0.931,
+              1.0
+            ]
+          },
+          "W_prop_no_basis": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "positives": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "U_documents": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "co_pay": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "sum_insured": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_room_no_basis": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "positives": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "non_payable_item": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_copay_rate": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 0,
+            "positives": 29,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "U_customary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "room": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "proportionate": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_deductible_no_basis": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 0,
+            "positives": 17,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "W_room_overstated": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "positives": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "sub_limit": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_prop_exempt_heads": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "positives": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "excluded_from_macro": {
+          "non_payable_lump": 0,
+          "deductible": 0,
+          "U_documents": 0,
+          "co_pay": 0,
+          "sum_insured": 0,
+          "non_payable_item": 0,
+          "U_customary": 0,
+          "room": 0,
+          "proportionate": 0,
+          "sub_limit": 0,
+          "W_prop_exempt_heads": 2
+        }
+      }
+    },
+    "dev": {
+      "cases": 60,
+      "letters": 49,
+      "by_category": {
+        "unit": "letter",
+        "n_units": 49,
+        "n_boot": 1000,
+        "seed": 20261112,
+        "min_positives": 5,
+        "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 49 letters, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+        "micro": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "positives": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "f1_ci": [
+            1.0,
+            1.0
+          ],
+          "precision_ci": [
+            1.0,
+            1.0
+          ],
+          "recall_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "macro": {
+          "f1": 1.0,
+          "f1_ci": [
+            1.0,
+            1.0
+          ],
+          "classes": [
+            "non_payable",
+            "co_pay",
+            "room",
+            "proportionate"
+          ],
+          "n_classes": 4
+        },
+        "weighted": {
+          "f1": 1.0,
+          "f1_ci": [
+            1.0,
+            1.0
+          ],
+          "classes": [
+            "non_payable",
+            "co_pay",
+            "room",
+            "proportionate"
+          ]
+        },
+        "per_class": {
+          "non_payable": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "positives": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "deductible": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "positives": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "documents": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "co_pay": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "positives": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "room": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "positives": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "proportionate": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "positives": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "customary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "sum_insured": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          }
+        },
+        "excluded_from_macro": {
+          "deductible": 4,
+          "documents": 0,
+          "customary": 0,
+          "sum_insured": 0
+        }
+      },
+      "by_kind": {
+        "unit": "letter",
+        "n_units": 49,
+        "n_boot": 1000,
+        "seed": 20261112,
+        "min_positives": 5,
+        "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 49 letters, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+        "micro": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "positives": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "f1_ci": [
+            1.0,
+            1.0
+          ],
+          "precision_ci": [
+            1.0,
+            1.0
+          ],
+          "recall_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "macro": {
+          "f1": 1.0,
+          "f1_ci": [
+            1.0,
+            1.0
+          ],
+          "classes": [
+            "W_prop_no_basis",
+            "W_copay_rate",
+            "W_room_no_basis",
+            "W_np_medical_line"
+          ],
+          "n_classes": 4
+        },
+        "weighted": {
+          "f1": 1.0,
+          "f1_ci": [
+            1.0,
+            1.0
+          ],
+          "classes": [
+            "W_prop_no_basis",
+            "W_copay_rate",
+            "W_room_no_basis",
+            "W_np_medical_line"
+          ]
+        },
+        "per_class": {
+          "non_payable_item": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "deductible": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "U_documents": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "co_pay": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "room": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_prop_no_basis": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "positives": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "U_customary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "non_payable_lump": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_deductible_no_basis": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "positives": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "W_copay_rate": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "positives": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "sum_insured": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_room_no_basis": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "positives": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "W_np_medical_line": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "positives": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          },
+          "proportionate": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "positives": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "f1_ci": null
+          },
+          "W_room_overstated": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "positives": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "f1_ci": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "excluded_from_macro": {
+          "non_payable_item": 0,
+          "deductible": 0,
+          "U_documents": 0,
+          "co_pay": 0,
+          "room": 0,
+          "U_customary": 0,
+          "non_payable_lump": 0,
+          "W_deductible_no_basis": 4,
+          "sum_insured": 0,
+          "proportionate": 0,
+          "W_room_overstated": 2
+        }
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\score_f1.py",
+    "argv": [
+      "a4"
+    ],
+    "git": {
+      "commit": "0ed00ac2ac19",
+      "dirty": true,
+      "branch": "lead/f1"
+    },
+    "seed": 20261112,
+    "utc": "2026-11-27T18:15:52+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\a4_claims_eval_text_postexcl02.json": {
+        "exists": true,
+        "bytes": 341725,
+        "sha256": "77525106888d9cd4"
+      }
+    }
+  }
+}
