@@ -666,6 +666,7 @@ and gate on four scenarios. Engine latency **0.15 ms/claim**
 | Bonus split | 45 specs stop crediting a rate as bonus; 296 of 26,600 basket pairs change payout | — | `results/spec_change_16nov_bonus.json` |
 | Excl02 lists (switch off) | 54 of 74 read; with them, 690 of 26,600 pairs repudiated | — | `results/spec_change_16nov_lists_on.json` |
 | A3 v3, Haiku 4.5 | 3-shot 0.708 [0.665, 0.748], zero-shot 0.668; one run | 794 ex. | `results/a3_v3.json` |
+| A3 v3, Sonnet 5.5 / Opus 5.5 (added 27 Nov, L10) | 3-shot Opus 0.793 [0.754, 0.830] (best prompted), 3-shot Sonnet 0.790, zero-shot Opus 0.789, zero-shot Sonnet 0.778; 2 runs each (pre-registered from a dev pilot); every encoder − 3-shot Opus difference −0.067 to −0.108, all significant after BH; Opus/Sonnet − Haiku 5.5 +0.033 to +0.049; $27.27 | 794 ex. | `results/a3_v3.json`; `reports/B2_A3_v3_results.md` |
 | B8 item 4 | published − rewritten accuracy: +0.007, +0.015, +0.015 (Haiku 5.5, Haiku 4.5, Gemini Flash-Lite); none significant | 196 pairs | `reports/B8_counterfactual.md` |
 | B8 item 5 | SmolLM3-3B-Base exchangeability excess p = 0.102 | 56 seq. | `reports/B8_exchangeability_replication.md` |
 | B7 answer key | v1 letters disagreed with the engine in 92/200 cases; letters v2 built; ceiling arm on v2 precision 1.00 [0.92, 1.00], recall 0.65 | 200 cases | `reports/B7_design.md` |
