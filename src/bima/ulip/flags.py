@@ -247,9 +247,13 @@ def evaluate(ill, res: dict, a) -> list[dict]:
         if looks:
             days = looks[0]["value"]
             out.append(_flag(
-                "free_look", "Free-look period", "clear" if days >= 30 else "raised",
+                # Under 30 is not raised: 389 of 721 held documents give 15 days, most
+                # written before the 2024 circular, and the sale date is not asked.
+                "free_look", "Free-look period", "clear" if days >= 30 else "not_checked",
                 f"The policy document gives {days:g} days (page {looks[0]['page']}: "
-                f"\"{looks[0]['quote']}\"). The 2024 master circular gives 30 days; an older "
-                "document may predate it. Read by LifeSpec, not checked by a person.",
+                f"\"{looks[0]['quote']}\"). The 2024 master circular gives 30 days"
+                + ("." if days >= 30 else "; whether the shorter period applied depends on when "
+                   "the policy was sold, which is not asked here.")
+                + " Read by LifeSpec, not checked by a person.",
                 rules=["free_look"]))
     return out
