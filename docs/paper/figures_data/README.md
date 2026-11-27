@@ -84,9 +84,9 @@ Source: `results/a3_leakage_audit.json`.
 
 ## b6_human_test_per_flag.csv
 
-B6 on the human test set (198 clauses): classifier (mean of 5 ModernBERT seeds at 0.50) and the two pre-label families; Wilson 95% for precision and recall. Macro-F1 over ambiguous, discretionary, undefined_term, hidden_limitation: classifier 0.3681, Claude 0.3991, Gemini 0.2797. Labels: one labeller (owner) (lead/b6 re-scores this on the two-person C4 labels).
+B6 on the human test set (183 clauses; gold: interim primary (reports/B6_dicey_terms.md §1.1) and each annotator alone; annotators Daksh and Amey; cut 0.5). Per flag, with Wilson 95% intervals for precision and recall and a clause bootstrap for F1. Pre-registered macro-F1 over ambiguous, discretionary, hidden_limitation, undefined_term: shipped classifier 0.3024, Sonnet 5.5 zero-shot 0.3411. Superseded one-reader macro: 0.368.
 
-Rows: 15. Columns: `flag`, `arm`, `dev_positives`, `test_positives`, `tp`, `fp`, `fn`, `precision`, `precision_ci_lo`, `precision_ci_hi`, `recall`, `recall_ci_lo`, `recall_ci_hi`, `f1`, `labels`.
+Rows: 29. Columns: `set`, `arm`, `flag`, `clauses`, `positives`, `predicted`, `tp`, `fp`, `fn`, `precision`, `precision_ci_lo`, `precision_ci_hi`, `recall`, `recall_ci_lo`, `recall_ci_hi`, `f1`, `f1_ci_lo`, `f1_ci_hi`.
 
 Source: `results/b6_gold_scores.json`.
 

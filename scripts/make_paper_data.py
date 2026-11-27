@@ -253,26 +253,29 @@ def corpus():
 
 
 def b6_human_test():
+    """B6 on the human test set, two annotators (lead/b6, 27 Nov): every arm, every flag."""
     d = load("b6_gold_scores.json")
+    t = d["item1"]["primary/test"]
     rows = []
-    for flag, v in d["flags"].items():
-        for arm in ("test_at_0.50", "test_prelabel_claude", "test_prelabel_gemini"):
-            t = v.get(arm)
-            if not t:
-                continue
-            plo, phi = ci(t.get("precision_ci"))
-            rlo, rhi = ci(t.get("recall_ci"))
-            rows.append({"flag": flag, "arm": arm, "dev_positives": v.get("dev_positives"),
-                         "test_positives": t["positives"], "tp": t["tp"], "fp": t["fp"], "fn": t["fn"],
-                         "precision": r4(t["precision"]), "precision_ci_lo": plo, "precision_ci_hi": phi,
-                         "recall": r4(t["recall"]), "recall_ci_lo": rlo, "recall_ci_hi": rhi, "f1": r4(t["f1"]),
-                         "labels": d["labels"]})
+    for arm, a in t["arms"].items():
+        for flag, v in a["flags"].items():
+            plo, phi = ci(v.get("precision_ci"))
+            rlo, rhi = ci(v.get("recall_ci"))
+            flo, fhi = ci(v.get("f1_ci_clause") or v.get("f1_ci"))
+            rows.append({"set": "primary/test", "arm": arm, "flag": flag, "clauses": v["n"],
+                         "positives": v["positives"], "predicted": v["predicted"],
+                         "tp": v["tp"], "fp": v["fp"], "fn": v["fn"],
+                         "precision": r4(v["precision"]), "precision_ci_lo": plo, "precision_ci_hi": phi,
+                         "recall": r4(v["recall"]), "recall_ci_lo": rlo, "recall_ci_hi": rhi,
+                         "f1": r4(v["f1"]), "f1_ci_lo": flo, "f1_ci_hi": fhi})
+    arms = t["arms"]
     return (rows, list(rows[0]), ["b6_gold_scores.json"],
-            f"B6 on the human test set ({d['n']['test']} clauses): classifier (mean of 5 ModernBERT seeds at 0.50) and "
-            f"the two pre-label families; Wilson 95% for precision and recall. Macro-F1 over "
-            f"{', '.join(d['macro_f1_flags'])}: classifier {d['macro_f1_test_at_0.50']}, Claude "
-            f"{d['macro_f1_test_prelabel_claude']}, Gemini {d['macro_f1_test_prelabel_gemini']}. Labels: {d['labels']} "
-            "(lead/b6 re-scores this on the two-person C4 labels).")
+            f"B6 on the human test set ({t['clauses']} clauses; gold: {d['gold']}; annotators "
+            f"{' and '.join(d['annotators'])}; cut {d['cut']}). Per flag, with Wilson 95% intervals for "
+            f"precision and recall and a clause bootstrap for F1. Pre-registered macro-F1 over "
+            f"{', '.join(t['macro_flags'])}: shipped classifier {arms['classifier']['macro_f1']}, "
+            f"Sonnet 5.5 zero-shot {arms['zeroshot_sonnet55']['macro_f1']}. Superseded one-reader macro: "
+            f"{d['old_macro_f1_superseded']}.")
 
 
 def b6_silver_dev():

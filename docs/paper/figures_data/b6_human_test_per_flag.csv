@@ -1,16 +1,30 @@
-flag,arm,dev_positives,test_positives,tp,fp,fn,precision,precision_ci_lo,precision_ci_hi,recall,recall_ci_lo,recall_ci_hi,f1,labels
-ambiguous,test_at_0.50,10,8,2,25,6,0.0741,0.0206,0.2337,0.25,0.0715,0.5907,0.1143,one labeller (owner)
-ambiguous,test_prelabel_claude,10,8,4,33,4,0.1081,0.0429,0.2471,0.5,0.2152,0.7848,0.1778,one labeller (owner)
-ambiguous,test_prelabel_gemini,10,8,1,29,7,0.0333,0.0059,0.1667,0.125,0.0224,0.4709,0.0526,one labeller (owner)
-discretionary,test_at_0.50,6,6,6,5,0,0.5455,0.2801,0.7873,1.0,0.6097,1.0,0.7059,one labeller (owner)
-discretionary,test_prelabel_claude,6,6,6,6,0,0.5,0.2538,0.7462,1.0,0.6097,1.0,0.6667,one labeller (owner)
-discretionary,test_prelabel_gemini,6,6,4,4,2,0.5,0.2152,0.7848,0.6667,0.3,0.9032,0.5714,one labeller (owner)
-undefined_term,test_at_0.50,18,30,28,61,2,0.3146,0.2275,0.417,0.9333,0.7868,0.9815,0.4706,one labeller (owner)
-undefined_term,test_prelabel_claude,18,30,28,55,2,0.3373,0.2448,0.4442,0.9333,0.7868,0.9815,0.4956,one labeller (owner)
-undefined_term,test_prelabel_gemini,18,30,22,57,8,0.2785,0.1917,0.3858,0.7333,0.5555,0.8582,0.4037,one labeller (owner)
-conflicting,test_at_0.50,0,0,0,0,0,,,,,,,,one labeller (owner)
-conflicting,test_prelabel_claude,0,0,0,3,0,0.0,0.0,0.5615,,,,0.0,one labeller (owner)
-conflicting,test_prelabel_gemini,0,0,0,0,0,,,,,,,,one labeller (owner)
-hidden_limitation,test_at_0.50,1,7,2,13,5,0.1333,0.0374,0.3788,0.2857,0.0822,0.6411,0.1818,one labeller (owner)
-hidden_limitation,test_prelabel_claude,1,7,5,27,2,0.1562,0.0686,0.3175,0.7143,0.3589,0.9178,0.2564,one labeller (owner)
-hidden_limitation,test_prelabel_gemini,1,7,1,14,6,0.0667,0.0119,0.2982,0.1429,0.0257,0.5131,0.0909,one labeller (owner)
+set,arm,flag,clauses,positives,predicted,tp,fp,fn,precision,precision_ci_lo,precision_ci_hi,recall,recall_ci_lo,recall_ci_hi,f1,f1_ci_lo,f1_ci_hi
+primary/test,classifier_v1,ambiguous,180,6,23,2,21,4,0.087,0.0242,0.268,0.3333,0.0968,0.7,0.1379,0.0,0.3159
+primary/test,classifier_v1,discretionary,181,5,10,5,5,0,0.5,0.2366,0.7634,1.0,0.5655,1.0,0.6667,0.2857,0.9091
+primary/test,classifier_v1,undefined_term,174,13,79,13,66,0,0.1646,0.0988,0.2615,1.0,0.7719,1.0,0.2826,0.1628,0.404
+primary/test,classifier_v1,conflicting,182,0,0,0,0,0,,,,,,,,,
+primary/test,classifier_v1,hidden_limitation,179,3,11,1,10,2,0.0909,0.0162,0.3774,0.3333,0.0615,0.7923,0.1429,0.0,0.4004
+primary/test,classifier,ambiguous,180,6,28,4,24,2,0.1429,0.057,0.3149,0.6667,0.3,0.9032,0.2353,0.0606,0.4287
+primary/test,classifier,discretionary,181,5,9,4,5,1,0.4444,0.1888,0.7333,0.8,0.3755,0.9638,0.5714,0.1818,0.8333
+primary/test,classifier,undefined_term,174,13,76,12,64,1,0.1579,0.0927,0.256,0.9231,0.6669,0.9863,0.2697,0.1481,0.3864
+primary/test,classifier,conflicting,182,0,0,0,0,0,,,,,,,,,
+primary/test,classifier,hidden_limitation,179,3,12,1,11,2,0.0833,0.0149,0.3539,0.3333,0.0615,0.7923,0.1333,0.0,0.4
+primary/test,prelabel_claude,ambiguous,180,6,33,3,30,3,0.0909,0.0314,0.2357,0.5,0.1876,0.8124,0.1538,0.0,0.3001
+primary/test,prelabel_claude,discretionary,181,5,11,5,6,0,0.4545,0.2127,0.7199,1.0,0.5655,1.0,0.625,0.25,0.8575
+primary/test,prelabel_claude,undefined_term,174,13,72,12,60,1,0.1667,0.098,0.2691,0.9231,0.6669,0.9863,0.2824,0.1538,0.404
+primary/test,prelabel_claude,conflicting,182,0,2,0,2,0,0.0,0.0,0.6576,,,,0.0,0.0,0.0
+primary/test,prelabel_claude,hidden_limitation,179,3,27,3,24,0,0.1111,0.0385,0.2806,1.0,0.4385,1.0,0.2,0.0,0.4
+primary/test,prelabel_gemini,ambiguous,180,6,27,2,25,4,0.0741,0.0206,0.2337,0.3333,0.0968,0.7,0.1212,0.0,0.2759
+primary/test,prelabel_gemini,discretionary,181,5,8,4,4,1,0.5,0.2152,0.7848,0.8,0.3755,0.9638,0.6154,0.2,0.8889
+primary/test,prelabel_gemini,undefined_term,174,13,70,9,61,4,0.1286,0.0691,0.2266,0.6923,0.4237,0.8732,0.2169,0.1039,0.3297
+primary/test,prelabel_gemini,conflicting,182,0,0,0,0,0,,,,,,,,,
+primary/test,prelabel_gemini,hidden_limitation,179,3,12,1,11,2,0.0833,0.0149,0.3539,0.3333,0.0615,0.7923,0.1333,0.0,0.3751
+primary/test,zeroshot_sonnet55,ambiguous,180,6,38,4,34,2,0.1053,0.0417,0.2413,0.6667,0.3,0.9032,0.1818,0.0454,0.3333
+primary/test,zeroshot_sonnet55,discretionary,181,5,10,5,5,0,0.5,0.2366,0.7634,1.0,0.5655,1.0,0.6667,0.2857,0.9231
+primary/test,zeroshot_sonnet55,undefined_term,174,13,63,13,50,0,0.2063,0.1248,0.3217,1.0,0.7719,1.0,0.3421,0.1999,0.4706
+primary/test,zeroshot_sonnet55,conflicting,182,0,7,0,7,0,0.0,0.0,0.3543,,,,0.0,0.0,0.0
+primary/test,zeroshot_sonnet55,hidden_limitation,179,3,20,2,18,1,0.1,0.0279,0.301,0.6667,0.2077,0.9385,0.1739,0.0,0.3871
+primary/test,rule_D1,undefined_term,174,13,88,9,79,4,0.1023,0.0547,0.1831,0.6923,0.4237,0.8732,0.1782,0.0833,0.281
+primary/test,rule_D2,discretionary,181,5,1,1,0,4,1.0,0.2065,1.0,0.2,0.0362,0.6245,0.3333,0.0,0.8
+primary/test,rule_D3,conflicting,182,0,21,0,21,0,0.0,0.0,0.1546,,,,0.0,0.0,0.0
+primary/test,rule_D4,hidden_limitation,179,3,6,0,6,3,0.0,0.0,0.3903,0.0,0.0,0.5615,0.0,0.0,0.0
