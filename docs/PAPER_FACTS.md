@@ -589,8 +589,9 @@ The Appeal screen shows the B2 outcome model's estimate and the A3 entailment
 model's reading of each offered precedent as **model estimates, never a
 decision**; they are computed after the letter and change nothing in it.
 The win chance is fragile to non-merits inputs (worked example 0.318; 0.263
-with the year 2026; 0.476 with the text eight times longer). 338 of the 460
-offerable precedents were in the entailment model's training split.
+with the year 2026; 0.476 with the text eight times longer). 338 of the 458
+offerable precedents read were in the entailment model's training split; the
+model reads 457 of 458 as not dealing with room-rent proportionate deduction.
 Precedents stay BM25 (dense BGE-M3 not wired; reasons in the report). Fact
 lock detection F1 (letters, from counts): micro 0.997 [0.994, 0.999], TP 895,
 FP 0, FN 6.

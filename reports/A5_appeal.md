@@ -30,10 +30,12 @@ insurers' settlement letters. The policies are real wordings as parsed.
 4. **Word and PDF.** `POST /api/appeal/export`. Both written with the standard
    library (the demo installs one package and runs offline; `python-docx` and
    `fpdf2` were the candidates, rejected for that reason, recorded in
-   `export.py`). The PDF uses built-in Courier: no ₹ (printed "Rs") and no
-   Devanagari; the response says when to use the Word file. An edited letter
-   is exported as written and re-checked by the fact lock; its findings come
-   back with the file.
+   `export.py`). ~~The PDF uses built-in Courier: no ₹ (printed "Rs") and no
+   Devanagari; the response says when to use the Word file.~~ Superseded
+   27 Nov (section 6.1): the PDF embeds Noto Sans and Noto Sans Devanagari
+   and prints both; Courier is the fallback without `uharfbuzz`. An edited
+   letter is exported as written and re-checked by the fact lock; its
+   findings come back with the file.
 5. **Precedents, offered and never inserted.** See section 3.
 
 Checked in a browser against the live offline server: the worked example goes
@@ -199,5 +201,164 @@ fault in first drafts or delivered letters, by the deterministic check only.
   arithmetic slip) are not covered by a deterministic check beyond the
   relabelled "total deducted".
 * Real disputes: every scenario is synthetic.
-* The insurer's claim number is not read from the settlement letter; the
-  letter leaves "[claim number]" for the user.
+* ~~The insurer's claim number is not read from the settlement letter; the
+  letter leaves "[claim number]" for the user.~~ Done 27 Nov (section 6.2);
+  the blank remains only when the letter has no labelled claim number and
+  the user types none.
+
+## 6. Along the way (lead prompt 2.6, 27-28 Nov)
+
+Branch `lead/appeal-ui`. Everything below is synthetic where it touches a
+claim; the policies are real wordings as parsed.
+
+### 6.1 The PDF prints ₹ and Devanagari
+
+`bima.appeal.pdftext` writes the letter with two embedded fonts, **Noto Sans**
+(Latin, punctuation, ₹; subset to 27,808 bytes) and **Noto Sans Devanagari**
+(subset to 160,992 bytes, every OpenType layout feature kept). Both SIL OFL
+1.1, pinned to `notofonts/notofonts.github.io` commit `92d2ea74`, rebuilt by
+`scripts/build_pdf_fonts.py` from hash-checked originals; hashes in
+`src/bima/appeal/fonts/fonts.json`, licence and fetch log in
+`docs/INVENTORY.md`. Hindi is shaped by HarfBuzz (`uharfbuzz` 0.57.0, one
+wheel, added to `requirements-demo.txt`): the vowel sign of शि is drawn first,
+क्ष is one conjunct glyph, marks sit on their base. Each (glyph, text) pair
+gets its own character code, so copying text out of the PDF gives back what
+was written, with no reliance on `/ActualText` (which MuPDF repeats a mark of;
+found while testing, `फ़े` came out `फ़ेे`). Courier stays as the fallback when
+`uharfbuzz` is missing, and `/api/appeal/export` says which font it used
+(`pdf_font`).
+
+Checked (`tests/test_appeal_pdf_unicode.py`, 16 tests): a 13-line Hindi
+letter with ₹ extracts **exactly** with PyMuPDF and with all whitespace
+ignored with pypdf (pypdf adds spaces at some cluster edges); no glyph is
+`.notdef`; the Hindi line puts ink on the page; ₹ reads back with both
+readers; the PDF is byte-for-byte reproducible; a character in neither font
+(CJK) is listed and printed as U+FFFD, never dropped. The worked example's
+letter is **21,908 bytes** (Latin font only); with a Hindi line added by the
+user, **89,483 bytes** (both fonts).
+
+### 6.2 The claim number from the settlement letter
+
+`bima.claims.settlement.read_claim_number`, deterministic: a value counts
+only when it follows a claim label (Claim No / Number / ID / Ref / Control
+No / Intimation No, CCN) and contains a digit; policy, IPD, UHID and AL
+numbers have their own labels and never match. Two different values are
+`ambiguous` (the user chooses); none is `not found`, shown as "not found"
+with a box to type it on the claim screen and the Appeal screen. The
+confirmed or typed value replaces the letter's `[claim number]` blank; it
+moves no rupee figure (test).
+
+Scored by `scripts/eval_claim_number.py` (`results/a5_claim_number_eval.json`):
+347 synthetic letters (the 172 non-repudiated A4 evaluation letters with
+their number, the same 172 with the line removed, the demo letter and the
+test suite's two). **TP 174, FP 0, FN 0: precision 1.000, recall 1.000,
+F1 1.000** (micro; one class), bootstrap 95% [1.000, 1.000] over letters
+(1,000 resamples; a perfect score has no spread), Wilson 95% for P and R
+[0.978, 1.000]; false reads on letters without a number 0/173 [0, 0.022].
+One generator's format: the label variants are covered by unit tests only.
+
+### 6.3 Model estimates beside the letter: win chance and entailment
+
+`model_estimates` in the letter response (`bima.appeal.estimates`), on the
+screen as a card titled **"Model estimates: not a decision"**. Computed after
+the letter, from the fact sheet, and never passed back: the tests run the
+same request with the models off, at p = 0.99 and at p = 0.01, and the fact
+sheet and letter are identical (`tests/test_appeal_estimates.py`). Three parts:
+
+1. **Past awards on the same ground (observed, not a model):** the share of
+   decided health complaints mentioning the ground that went to the
+   policyholder, with Wilson intervals (B6 evidence, HEADLINE N-B6-3). Worked
+   example (room-rent proportionate): **4 of 6, 67% [30%, 90%]**, flagged as
+   few; all decided health complaints 48.9% of 2,344.
+2. **Win chance (B2 outcome model):** calibrated `p_allowed` from the
+   disputed deductions' labels (only the labels: the sheet's explanations made
+   the ground rules read "non-payable items" into "exempt: consumables"), the
+   insurer in the model's own spelling when it is one of its 16, the year as
+   unknown (it learnt from 2004-2014 awards), and the sum insured. Shown with
+   its measured performance (grouped 5-fold CV accuracy 0.80 calibrated,
+   ECE 0.092, Brier 0.152, n 2,170 from 19 books, effective n about 111;
+   HEADLINE B2-dup, B2-2, B2-5), its caveats (time split no better than the
+   majority, N-B8-1; the 0.8-0.9 band right half the time uncalibrated, B2-7;
+   rule-made outcomes) and a **sensitivity** list: the same model with one
+   non-merits input changed. Worked example: **0.318**; 0.263 told the year
+   is 2026; 0.318 without the sum insured; 0.476 with the same text written
+   out eight times. That fragility is the main finding about this feature,
+   and the screen shows it rather than a bare percentage.
+3. **What the entailment model reads in each offered precedent (A3 model):**
+   for each of the up to three awards offered, and each ground of the
+   dispute the model knows, ENTAILED ("the Ombudsman upheld the insurer on
+   this ground"), CONTRADICTED ("relied on and rejected") or NOT_MENTIONED,
+   with its confidence. The laptop has no award text (the BM25 index keeps
+   citation fields only), so `scripts/build_precedent_entailment.py` ran the
+   shipped model once over every offerable award (460: decided for the
+   policyholder, with a case number) and the 13 health ground hypotheses,
+   cutting each premise as A3 does; only labels and probabilities are
+   committed (`data/precedents/entailment.json`). Agreement with the
+   `/api/entailment` code path on the first 24 pairs: **24/24** (same label, confidence within 0.001).
+   458 of the 460 read (2 skipped: text missing, fused or too short after
+   the cut), 5,954 pairs, 2,031 s on CPU. Shown with
+   measured performance (clean-test macro-F1 0.68, full test 0.82 with 212 of
+   353 premises shared with training; per class 0.72 / 0.81 / 0.93; HEADLINE
+   A3-d) and caveats (rule-made labels, C5 dropped). **338 of the 458 awards
+   read were in the model's training split** (59 dev, 23 test, 38 in no A3
+   split); the screen marks each such award: its reading is what the model
+   learnt, not a test of it.
+
+   **What it shows about BM25's picks.** On the room-rent proportionate
+   ground, the model reads 457 of the 458 offerable awards as NOT_MENTIONED
+   and one as CONTRADICTED (a training-split award); on non-payable items,
+   456 and 2. On the worked example, all three awards BM25 offers
+   (OIC/1/131, 11-008-0182, 11-002-0295-10, all in the training split) are
+   read as not dealing with proportionate deduction (confidence 0.87 to
+   0.99). That agrees with section 3 (BM25 offers exclusion and waiting-period
+   awards for a proportionate-deduction dispute) and is the honest message
+   to the user: the offered awards are not comparable on their ground. The
+   readings are shown, not used to re-rank; using them to choose what is
+   offered would be a product decision for the owner, and the corpus has
+   almost no allowed award on these grounds to offer.
+
+### 6.4 Precedents: BM25 is the decision
+
+The dense retriever (BGE-M3, `src/bima/models/retrieval.py` `run_dense`) is
+measured: on B1's 200 queries nDCG@10 **0.459** [0.426, 0.492] against BM25
+**0.350** [0.320, 0.379] (random 0.287; RRF 0.435; `results/phase2_tables.json`
+B1, HEADLINE B1-1 to B1-4; the dense - BM25 difference itself was not tested
+as a pair, but the intervals do not overlap). It is **not wired**, and BM25
+stays, because:
+
+* there is no offline dense artefact: no embedding index of the 1,356 awards
+  and no shipped encoder. Wiring it means shipping BGE-M3 (568M parameters;
+  4.3 GB in this machine's cache) to an 8 GB laptop with no GPU, against
+  421.7 MB for all three current models (PAPER_FACTS 17);
+* its advantage is measured against a relevance proxy no person checked
+  (regex ground-set Jaccard, C8 dropped; PAPER_FACTS Q4), on 200 queries from
+  4 documents (intervals too narrow, PAPER_FACTS 18.6), with award premises
+  as queries, not the product's query (the disputed deductions' labels and
+  reasons). Neither retriever has been measured on the product's query;
+* precedents are offered, never cited unless ticked, and each now carries
+  the entailment model's reading of whether it deals with the user's ground,
+  which is a second filter on BM25's weak ranking.
+
+What would change it: a person-judged relevance set on product-style queries
+(C8), or a small encoder whose index and weights fit the laptop budget.
+
+### 6.5 F1 for the fact lock (owner, 27 Nov)
+
+`scripts/eval_factlock.py` now reports detection P/R/F1 from counts (unit
+a letter; TP/FN on the 107 letters per fault type, FP = clean template
+letters with any violation, 0 of 214, shared by every type; 1,000-resample
+bootstrap): **micro F1 0.997 [0.994, 0.999]** (TP 895, FP 0, FN 6; P 1.000,
+R 0.993), **macro 0.997 [0.994, 0.999]** over 9 fault types, all with at
+least 5 positives. Per type: transposed amount 0.986 [0.971, 1.000] and
+shifted date 0.986 [0.966, 1.000] (3 misses each, all collisions with
+another permitted value); the other seven 1.000. Recall and false positives
+are identical to the stored run (re-run, no API).
+
+### 6.6 Reproduce
+
+    python scripts/build_pdf_fonts.py --src <originals>   # fonts (fontTools, build time only)
+    python scripts/eval_claim_number.py                    # 6.2
+    python scripts/build_precedent_entailment.py           # 6.3 readings (CPU, about 40 min)
+    python scripts/eval_factlock.py --letters 120          # 6.5
+    python -m pytest tests/test_appeal_pdf_unicode.py tests/test_claim_number.py \
+        tests/test_eval_claim_number.py tests/test_appeal_estimates.py tests/test_factlock_f1.py

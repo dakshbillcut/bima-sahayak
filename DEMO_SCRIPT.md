@@ -322,8 +322,9 @@ Scroll down to **Model estimates: not a decision**:
 > that is: tell it the year is 2026 and it says 26%; write the same words
 > out eight times and it says 48%. That is why it is an estimate and not a
 > decision. Under each offered Ombudsman decision, the entailment model says
-> whether that award deals with your ground, and marks the awards it was
-> trained on.
+> whether that award deals with your ground: here it reads all three as not
+> about proportionate deduction, so they are not comparable, and it marks
+> that it was trained on them.
 
 ## A3 · Terms to watch (1 minute)
 

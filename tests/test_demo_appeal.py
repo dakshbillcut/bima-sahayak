@@ -75,6 +75,9 @@ def test_each_offered_decision_carries_the_entailment_reading(appeal):
         pytest.skip("precedent readings not available on this machine")
     for award in appeal["precedent_suggestions"]["awards"]:
         row = readings["by_award"][award["award_id"]]
-        if row["available"]:
-            assert row["readings"][0]["ground"] == "room_rent_proportionate"
-            assert isinstance(row["in_training_data"], bool)
+        assert row["available"]
+        reading = row["readings"][0]
+        assert reading["ground"] == "room_rent_proportionate"
+        # The script says: not about proportionate deduction, and trained on.
+        assert reading["label"] == "NOT_MENTIONED"
+        assert row["in_training_data"] is True

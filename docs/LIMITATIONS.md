@@ -125,8 +125,10 @@ only when a test shows it is gone.
    (`win_chance.sensitivity`, shown on screen). It is labelled a model
    estimate, never a decision, and nothing in the letter uses it.
 2. **The precedent readings are mostly not tests of the model.** 338 of the
-   460 awards the screen can offer were in the entailment model's training
-   split, so for them the reading is what it learnt; each is marked. Its
+   458 offerable awards read were in the entailment model's training split,
+   so for them the reading is what it learnt; each is marked. They also show
+   BM25 offering awards off the user's ground: on room-rent proportionate
+   deduction the model reads 457 of 458 as not dealing with it. Its
    labels are rule-made from award outcomes (C5 dropped), and on unseen text
    its macro-F1 is 0.68 (HEADLINE A3-d). The readings are precomputed
    (`data/precedents/entailment.json`) because the laptop carries no award
