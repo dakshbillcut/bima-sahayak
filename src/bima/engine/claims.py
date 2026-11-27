@@ -13,7 +13,9 @@ is stated once, here, and tested.
     1.  admissibility gates      waiting periods and exclusions; may repudiate
                                  (exclusions: see ``engine.exclusions``)
     2.  non-payable items        IRDAI 145-item list, and lines the policy's
-                                 own exclusions remove (Excl14)
+                                 own exclusions remove (Excl14); ambulance
+                                 (List I item 67) beyond the policy's own
+                                 ambulance benefit (see ``engine.ambulance``)
     3.  room rent cap            excess room charge itself
     4.  proportionate deduction  scale associated heads by eligible/charged
     5.  sub-limits               per-procedure caps
@@ -36,6 +38,7 @@ from ..schemas.claim import (
     Outcome,
 )
 from ..schemas.policy_spec import LimitBasis, PolicySpec
+from .ambulance import ruling as ambulance_ruling
 from .exclusions import clause_of, find_exclusions, line_exclusion_code
 
 TWO_DP = Decimal("0.01")
@@ -227,7 +230,19 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
             clause_id=NON_PAYABLE_AUTHORITY,
         )
 
+    # Road ambulance: List I item 67, paid only as the policy's own capped
+    # benefit. The allowed part stays on the bill and goes through every later
+    # step like any other payable line.
+    amb = ambulance_ruling(spec, claim)
+    warnings.extend(amb.warnings)
+    if amb.cut_by_line:
+        trail.deduct(amb.rule_id, amb.label, amb.cut, amb.explanation,
+                     amb.clause_id, amb.page)
+
     payable_lines = [ln for ln in claim.lines if not ln.is_non_payable]
+    #: What each payable line contributes after step 2. Only ambulance lines
+    #: can differ from their billed amount.
+    allowed_amount = {id(claim.lines[i]): amt for i, amt in amb.allowed.items()}
 
     # ---- 3. room rent cap -------------------------------------------------
     eligible_rate = _eligible_room_rate(spec, claim)
@@ -285,8 +300,9 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
         scalable = [
             ln for ln in payable_lines
             if ln.head not in exempt and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)
+            and allowed_amount.get(id(ln), ln.amount) > 0
         ]
-        base = sum((ln.amount for ln in scalable), Decimal(0))
+        base = sum((allowed_amount.get(id(ln), ln.amount) for ln in scalable), Decimal(0))
         prop_cut = base * (Decimal(1) - room_ratio)
         p_clause, p_page = _first_evidence(prop)
         trail.deduct(

@@ -97,6 +97,10 @@ def _scale_spec(spec: PolicySpec, k: Decimal) -> PolicySpec:
         f = getattr(s.room_rent, field_name)
         if f is not None and not f.is_missing and f.value.basis is LimitBasis.ABSOLUTE:
             f.value.amount = (f.value.amount or Decimal(0)) * k
+    amb = s.ambulance_benefit
+    if (amb is not None and not amb.is_missing and amb.value is not None
+            and amb.value.basis is LimitBasis.ABSOLUTE and amb.value.amount is not None):
+        amb.value.amount = amb.value.amount * k
     if s.sub_limits is not None and not s.sub_limits.is_missing:
         for sub in s.sub_limits.value:
             if sub.limit.basis is LimitBasis.ABSOLUTE and sub.limit.amount is not None:
@@ -472,8 +476,10 @@ def mr11_room_at_the_cap(spec, claim, rng) -> Outcome:
 def _lift_caps(spec: PolicySpec, gross: Decimal) -> PolicySpec:
     """A copy of the policy with every cap out of the way.
 
-    Sum insured far above the bill, no room cap, no deductible, no sub-limits.
-    What is left is linear: non-payable items and the co-pay. MR5 and MR13 are
+    Sum insured far above the bill, no room cap, no deductible, no sub-limits,
+    no cap on a stated ambulance benefit (it is per hospitalisation, so per
+    claim). What is left is linear: non-payable items (ambulance included,
+    where the policy states no ambulance benefit) and the co-pay. MR5 and MR13 are
     statements about that linear core; with a cap binding they are false for a
     correct engine, for reasons given in each.
     """
@@ -490,6 +496,11 @@ def _lift_caps(spec: PolicySpec, gross: Decimal) -> PolicySpec:
         free.deductible.value = Money(amount=Decimal(0))
     if free.sub_limits is not None and not free.sub_limits.is_missing:
         free.sub_limits.value = []
+    amb = free.ambulance_benefit
+    if amb is not None and not amb.is_missing and amb.value is not None:
+        amb.value.basis = LimitBasis.NO_LIMIT
+        amb.value.amount = None
+        amb.value.percent = None
     return free
 
 
