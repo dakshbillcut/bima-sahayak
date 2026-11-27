@@ -355,6 +355,8 @@ file records 8 failures in 42.8 minutes.
 
 ### 8. Every trained model
 
+**Model cards (28 Nov):** `docs/model_cards/`, one per trained or fitted model (A3 v3, v2, Phase 2 and life encoders; demo entailment; outcome; BM25; B6; voice LoRA stub), each with split hashes, settings, numbers with their HEADLINE rows, failures and where the weights are. The paragraphs below are the October record.
+
 **A3 encoders** (`src/bima/models/train_entailment.py`): bases
 `google-bert/bert-base-uncased`, `nlpaueb/legal-bert-base-uncased`,
 `law-ai/InLegalBERT` (109,484,547 parameters each) and
@@ -412,6 +414,8 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
 ## Methods
 
 ### 10. Exact prompts
+
+**Generated set (28 Nov):** `docs/prompts/*.prompt.txt`, written by `scripts/extract_prompts.py` verbatim from the code (14 prompt sites; the A1 advisor's is pending the merge of `lead/a1-advisor`), each with the source commit, line ranges, body SHA-256 and a check of whether the code at each result file's recorded run commit was the same; `tests/test_prompts_extracted.py` fails if a prompt drifts from the code. Index: `docs/prompts/README.md`. The hand-written October files listed below are kept for their run notes.
 
 Every LLM condition's template, verbatim, with source file, line numbers and
 call parameters in a header: **`docs/prompts/`** (15 files). A1:
@@ -505,6 +509,8 @@ cannot be computed**: the study never passes per-head working to the gate.
 ## Results and figures
 
 ### 14. Figure data
+
+**Paper figures and tables (28 Nov):** `docs/paper/figures_data/` (written by `scripts/make_paper_data.py` from the result JSONs; `MANIFEST.json` has each source file's SHA-256 and producing commit; `tests/test_paper_data.py` fails if a CSV goes stale): Figure 1 (B3 ladder), Figure 2 (A3 by test set), Tables 1-5, A3 v2 and Phase 2, B6 human-test and silver-dev, B7 readers, and Table 9's spend (`spend_by_task.csv`, from `scripts/spend_reconciliation.py`). Figure 2's v3 prompted point in `docs/paper/build_paper.py` (0.745, Haiku 5.5) predates the L10 arms; the best prompted arm is now 0.793 (Opus 5.5, `N-A3-8`). The October CSVs:
 
 CSV files in `results/figures/` (written by `scripts/make_paper_figures.py`;
 see `results/figures/README.md` for columns, sources and n):
