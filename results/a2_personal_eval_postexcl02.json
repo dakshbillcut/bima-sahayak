@@ -1,0 +1,3060 @@
+{
+  "summary": {
+    "users_exact_match": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "room_options_exact_match": {
+      "k": 90,
+      "n": 90,
+      "rate": 1.0,
+      "wilson95": [
+        0.9591,
+        1.0
+      ]
+    },
+    "schedule_fields_read_correctly": {
+      "k": 157,
+      "n": 157,
+      "rate": 1.0,
+      "wilson95": [
+        0.9761,
+        1.0
+      ]
+    },
+    "estimates_reconciled": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "estimates_with_every_line_read": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "users_with_a_spurious_schedule_field": 0,
+    "repudiated_rooms": 15,
+    "by_layout": {
+      "A": {
+        "k": 12,
+        "n": 12,
+        "rate": 1.0,
+        "wilson95": [
+          0.7575,
+          1.0
+        ]
+      },
+      "B": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "wilson95": [
+          0.7009,
+          1.0
+        ]
+      },
+      "C": {
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "wilson95": [
+          0.7009,
+          1.0
+        ]
+      }
+    },
+    "note": "Synthetic users, schedules and hospital estimates; real parsed wordings. Expected values come from a second calculator in this script, not from a hand check."
+  },
+  "users": [
+    {
+      "id": "U01",
+      "layout": "A",
+      "doc_id": "60e1958726019987",
+      "insurer": "niva_bupa",
+      "uin": "NBHPAIP22153V012122",
+      "procedure": "Treatment of dengue fever",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2026-06-28",
+          "read": "2026-06-28",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 375000.0,
+          "read": 375000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-06-28",
+          "read": "2026-06-28",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 750000.0,
+          "read": 750000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 3000.0,
+          "expected": 133200.0,
+          "got": 133200.0,
+          "ok": true,
+          "working": [
+            "bill 133,200.00 (room 3,000 x 4)",
+            "policy pays 133,200.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 6000.0,
+          "expected": 145200.0,
+          "got": 145200.0,
+          "ok": true,
+          "working": [
+            "bill 145,200.00 (room 6,000 x 4)",
+            "policy pays 145,200.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 12000.0,
+          "expected": 169200.0,
+          "got": 169200.0,
+          "ok": true,
+          "working": [
+            "bill 169,200.00 (room 12,000 x 4)",
+            "policy pays 169,200.00"
+          ],
+          "engine_steps": []
+        }
+      ],
+      "exact": true,
+      "schedule_text": "NIVA BUPA\nPOLICY SCHEDULE\n\nPolicy Number: P/813183/2026/5459\nPeriod of Insurance: From 28/06/2026 to 27/06/2027\nDate of First Inception: 28/06/2026\n\nSum Insured (Rs.): 7,50,000\nCumulative Bonus: Rs. 3,75,000\nDeductible: Nil\nCo-payment: Nil\n\nPremium (Rs.): 12,393\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Farah Khan        Self       15/06/1975\n2   Imran Khan        Spouse       15/06/1993\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Treatment of dengue fever\n\n1. Room rent   4 days   6,000        24,000\n2. Implant                    23,700\n3. Pharmacy and medicines                    30,200\n4. Nursing charges                    9,100\n5. Surgeon fees                    50,600\n6. Laboratory and imaging                    7,600\n\nEstimated total            1,45,200\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U02",
+      "layout": "A",
+      "doc_id": "2ad1216c9c81bd7d",
+      "insurer": "care_health",
+      "uin": "CHIHLIP22223V012122",
+      "procedure": "Appendicectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2022-12-16",
+          "read": "2022-12-16",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 75000.0,
+          "read": 75000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [
+            "Type 2 Diabetes"
+          ],
+          "read": [
+            "Type 2 Diabetes"
+          ],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-12-16",
+          "read": "2026-12-16",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 750000.0,
+          "read": 750000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 143400.0,
+          "got": 143400.0,
+          "ok": true,
+          "working": [
+            "bill 143,900.00 (room 1,250 x 2)",
+            "non-payable items -500.00",
+            "policy pays 143,400.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -500.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 145900.0,
+          "got": 145900.0,
+          "ok": true,
+          "working": [
+            "bill 146,400.00 (room 2,500 x 2)",
+            "non-payable items -500.00",
+            "policy pays 145,900.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -500.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 150900.0,
+          "got": 150900.0,
+          "ok": true,
+          "working": [
+            "bill 151,400.00 (room 5,000 x 2)",
+            "non-payable items -500.00",
+            "policy pays 150,900.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -500.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "CARE HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/830426/2026/7743\nPeriod of Insurance: From 16/12/2026 to 15/12/2027\nDate of First Inception: 16/12/2022\n\nSum Insured (Rs.): 7,50,000\nCumulative Bonus: Rs. 75,000\nDeductible: Nil\nCo-payment: Nil\n\nPremium (Rs.): 35,387\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Gurpreet Singh        Self       15/06/1967\n2   Harleen Kaur        Spouse       15/06/1988\n\nPre-existing Diseases declared: Type 2 Diabetes\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Appendicectomy\n\n1. Room rent   2 days   2,500        5,000\n2. Operation theatre charges                    22,300\n3. Laboratory and imaging                    8,200\n4. Pharmacy and medicines                    14,500\n5. Nursing charges                    8,300\n6. Implant                    87,600\n7. Surgical gloves                    500\n\nEstimated total            1,46,400\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U03",
+      "layout": "A",
+      "doc_id": "a8c45d23cf55f1c0",
+      "insurer": "star_health",
+      "uin": "SHAHLGP21267V022021",
+      "procedure": "Hernia repair",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2023-01-12",
+          "read": "2023-01-12",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 100000.0,
+          "read": 100000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [
+            "Type 2 Diabetes"
+          ],
+          "read": [
+            "Type 2 Diabetes"
+          ],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2027-01-12",
+          "read": "2027-01-12",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000.0,
+          "read": 1000000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 7000.0,
+          "expected": 172300.0,
+          "got": 172300.0,
+          "ok": true,
+          "working": [
+            "bill 172,300.00 (room 7,000 x 7)",
+            "policy pays 172,300.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 14000.0,
+          "expected": 221300.0,
+          "got": 221300.0,
+          "ok": true,
+          "working": [
+            "bill 221,300.00 (room 14,000 x 7)",
+            "policy pays 221,300.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 28000.0,
+          "expected": 237071.45,
+          "got": 237071.45,
+          "ok": true,
+          "working": [
+            "bill 319,300.00 (room 28,000 x 7)",
+            "room excess (28,000 - 20,000.00) x 7 = -56,000.00",
+            "proportionate: 91,800.00 x (1 - 0.714286) = -26,228.55",
+            "policy pays 237,071.45"
+          ],
+          "engine_steps": [
+            "Room rent excess -56,000.00",
+            "Proportionate deduction -26,228.55"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "STAR HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/669476/2026/8839\nPeriod of Insurance: From 12/01/2027 to 11/01/2028\nDate of First Inception: 12/01/2023\n\nSum Insured (Rs.): 10,00,000\nCumulative Bonus: Rs. 1,00,000\nDeductible: Nil\nCo-payment: Nil\n\nPremium (Rs.): 20,647\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Rohan Mehta        Self       15/06/1984\n2   Anita Mehta        Spouse       15/06/1979\n\nPre-existing Diseases declared: Type 2 Diabetes\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hernia repair\n\n1. Room rent   7 days   14,000        98,000\n2. Pharmacy and medicines                    31,500\n3. Nursing charges                    8,200\n4. Anaesthetist fees                    24,800\n5. Laboratory and imaging                    11,300\n6. Surgeon fees                    47,500\n\nEstimated total            2,21,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U04",
+      "layout": "B",
+      "doc_id": "f4723651c24dbe7f",
+      "insurer": "manipal_cigna",
+      "uin": null,
+      "procedure": "Total knee replacement",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "continuous_since",
+          "expected": "2023-10-06",
+          "read": "2023-10-06",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 10000.0,
+          "read": 10000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-10-06",
+          "read": "2026-10-06",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "co_pay_pct",
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 107650.0,
+          "got": 107650.0,
+          "ok": true,
+          "working": [
+            "bill 118,050.00 (room 1,250 x 3)",
+            "non-payable items -400.00",
+            "deductible -10,000.00",
+            "policy pays 107,650.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -400.00",
+            "Deductible -10,000.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 111400.0,
+          "got": 111400.0,
+          "ok": true,
+          "working": [
+            "bill 121,800.00 (room 2,500 x 3)",
+            "non-payable items -400.00",
+            "deductible -10,000.00",
+            "policy pays 111,400.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -400.00",
+            "Deductible -10,000.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 118900.0,
+          "got": 118900.0,
+          "ok": true,
+          "working": [
+            "bill 129,300.00 (room 5,000 x 3)",
+            "non-payable items -400.00",
+            "deductible -10,000.00",
+            "policy pays 118,900.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -400.00",
+            "Deductible -10,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Manipal Cigna - Certificate of Insurance\nPolicy No. P/648179/2026/5112\nPolicy Period: 6 October 2026 to 5 October 2027\nInsured since: 6-Oct-2023\nTotal Sum Insured  Rs 3,00,000/-\nNo Claim Bonus accrued  Rs 0\nAggregate Deductible  Rs 10,000\nTotal Premium  Rs 27,447\nInsured members\nSuresh Iyer  Self  57 years\nLakshmi Iyer  Spouse  36 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Total knee replacement\n\n1. Room rent   3 days   2,500        7,500\n2. Laboratory and imaging                    20,000\n3. Implant                    19,500\n4. Surgeon fees                    37,200\n5. Nursing charges                    11,200\n6. Operation theatre charges                    26,000\n7. Surgical gloves                    400\n\nEstimated total            1,21,800\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U05",
+      "layout": "B",
+      "doc_id": "3c4b3caf0b9f02ae",
+      "insurer": "star_health",
+      "uin": "SHAHLGP21239V022021",
+      "procedure": "Cataract surgery",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 20.0,
+          "read": 20.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2024-12-06",
+          "read": "2024-12-06",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 150000.0,
+          "read": 150000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-12-06",
+          "read": "2026-12-06",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1500000.0,
+          "read": 1500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "deductible"
+      ],
+      "rooms": [
+        {
+          "rate": 3000.0,
+          "expected": 154960.0,
+          "got": 154960.0,
+          "ok": true,
+          "working": [
+            "bill 194,300.00 (room 3,000 x 7)",
+            "non-payable items -600.00",
+            "co-pay 20% -38,740.00",
+            "policy pays 154,960.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -600.00",
+            "Co-pay (20%) -38,740.00"
+          ]
+        },
+        {
+          "rate": 6000.0,
+          "expected": 171760.0,
+          "got": 171760.0,
+          "ok": true,
+          "working": [
+            "bill 215,300.00 (room 6,000 x 7)",
+            "non-payable items -600.00",
+            "co-pay 20% -42,940.00",
+            "policy pays 171,760.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -600.00",
+            "Co-pay (20%) -42,940.00"
+          ]
+        },
+        {
+          "rate": 12000.0,
+          "expected": 180000.0,
+          "got": 180000.0,
+          "ok": true,
+          "working": [
+            "bill 257,300.00 (room 12,000 x 7)",
+            "non-payable items -600.00",
+            "sum insured: 225,000.00 available",
+            "co-pay 20% -45,000.00",
+            "policy pays 180,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -600.00",
+            "Sum insured cap -31,700.00",
+            "Co-pay (20%) -45,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health - Certificate of Insurance\nPolicy No. P/886202/2026/1471\nPolicy Period: 6 December 2026 to 5 December 2027\nInsured since: 6-Dec-2024\nTotal Sum Insured  Rs 15,00,000/-\nNo Claim Bonus accrued  Rs 1,50,000\nVoluntary Co-pay  20%\nTotal Premium  Rs 34,443\nInsured members\nGurpreet Singh  Self  61 years\nHarleen Kaur  Spouse  65 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Cataract surgery\n\n1. Room rent   7 days   6,000        42,000\n2. Operation theatre charges                    13,800\n3. Implant                    89,700\n4. Anaesthetist fees                    21,800\n5. Nursing charges                    3,500\n6. Surgeon fees                    43,900\n7. Surgical gloves                    600\n\nEstimated total            2,15,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U06",
+      "layout": "B",
+      "doc_id": "a8c45d23cf55f1c0",
+      "insurer": "star_health",
+      "uin": "SHAHLGP21267V022021",
+      "procedure": "Laparoscopic cholecystectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 5,
+      "lines_true": 5,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 10.0,
+          "read": 10.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2023-08-21",
+          "read": "2023-08-21",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 125000.0,
+          "read": 125000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-08-21",
+          "read": "2026-08-21",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 7500.0,
+          "read": 7500.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "deductible"
+      ],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 111240.0,
+          "got": 111240.0,
+          "ok": true,
+          "working": [
+            "bill 123,600.00 (room 1,250 x 6)",
+            "co-pay 10% -12,360.00",
+            "policy pays 111,240.00"
+          ],
+          "engine_steps": [
+            "Co-pay (10%) -12,360.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 117990.0,
+          "got": 117990.0,
+          "ok": true,
+          "working": [
+            "bill 131,100.00 (room 2,500 x 6)",
+            "co-pay 10% -13,110.00",
+            "policy pays 117,990.00"
+          ],
+          "engine_steps": [
+            "Co-pay (10%) -13,110.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 131490.0,
+          "got": 131490.0,
+          "ok": true,
+          "working": [
+            "bill 146,100.00 (room 5,000 x 6)",
+            "co-pay 10% -14,610.00",
+            "policy pays 131,490.00"
+          ],
+          "engine_steps": [
+            "Co-pay (10%) -14,610.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health - Certificate of Insurance\nPolicy No. P/612520/2026/7033\nPolicy Period: 21 August 2026 to 20 August 2027\nInsured since: 21-Aug-2023\nTotal Sum Insured  Rs 5,00,000/-\nNo Claim Bonus accrued  Rs 1,25,000\nVoluntary Co-pay  10%\nRoom rent  Rs 7,500 / day\nTotal Premium  Rs 37,996\nInsured members\nSuresh Iyer  Self  48 years\nLakshmi Iyer  Spouse  35 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Laparoscopic cholecystectomy\n\n1. Room rent   6 days   2,500        15,000\n2. Nursing charges                    5,800\n3. Anaesthetist fees                    23,100\n4. Surgeon fees                    46,500\n5. Operation theatre charges                    40,700\n\nEstimated total            1,31,100\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U07",
+      "layout": "C",
+      "doc_id": "38bd2217455cd9c3",
+      "insurer": "care_health",
+      "uin": "CHIHLIP25036V012425",
+      "procedure": "Laparoscopic cholecystectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-12-14",
+          "read": "2026-12-14",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000.0,
+          "read": 1000000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct",
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 173200.0,
+          "got": 173200.0,
+          "ok": true,
+          "working": [
+            "bill 173,200.00 (room 2,000 x 2)",
+            "policy pays 173,200.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 4000.0,
+          "expected": 177200.0,
+          "got": 177200.0,
+          "ok": true,
+          "working": [
+            "bill 177,200.00 (room 4,000 x 2)",
+            "policy pays 177,200.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 8000.0,
+          "expected": 185200.0,
+          "got": 185200.0,
+          "ok": true,
+          "working": [
+            "bill 185,200.00 (room 8,000 x 2)",
+            "policy pays 185,200.00"
+          ],
+          "engine_steps": []
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Care Health\nHEALTH CARD\nPolicy Number: P/277908/2026/5060\nSum Insured: 1000000\nValid From: 2026-12-14\nValid Till: 2027-12-13\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Laparoscopic cholecystectomy\n\n1. Room rent   2 days   4,000        8,000\n2. Pharmacy and medicines                    33,500\n3. Anaesthetist fees                    15,700\n4. Surgeon fees                    29,100\n5. Implant                    81,200\n6. Nursing charges                    9,700\n\nEstimated total            1,77,200\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U08",
+      "layout": "C",
+      "doc_id": "15126ef2694a65ce",
+      "insurer": "niva_bupa",
+      "uin": "MAXHLIP21176V022021",
+      "procedure": "Total knee replacement",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-12-29",
+          "read": "2026-12-29",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible"
+      ],
+      "rooms": [
+        {
+          "rate": 3000.0,
+          "expected": 158800.0,
+          "got": 158800.0,
+          "ok": true,
+          "working": [
+            "bill 160,100.00 (room 3,000 x 5)",
+            "non-payable items -1,300.00",
+            "policy pays 158,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,300.00"
+          ]
+        },
+        {
+          "rate": 6000.0,
+          "expected": 158800.0,
+          "got": 158800.0,
+          "ok": true,
+          "working": [
+            "bill 175,100.00 (room 6,000 x 5)",
+            "non-payable items -1,300.00",
+            "room excess (6,000 - 3,000.00) x 5 = -15,000.00",
+            "policy pays 158,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,300.00",
+            "Room rent excess -15,000.00"
+          ]
+        },
+        {
+          "rate": 12000.0,
+          "expected": 158800.0,
+          "got": 158800.0,
+          "ok": true,
+          "working": [
+            "bill 205,100.00 (room 12,000 x 5)",
+            "non-payable items -1,300.00",
+            "room excess (12,000 - 3,000.00) x 5 = -45,000.00",
+            "policy pays 158,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,300.00",
+            "Room rent excess -45,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Niva Bupa\nHEALTH CARD\nPolicy Number: P/829535/2026/8578\nSum Insured: 300000\nValid From: 2026-12-29\nValid Till: 2027-12-28\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Total knee replacement\n\n1. Room rent   5 days   6,000        30,000\n2. Implant                    56,900\n3. Laboratory and imaging                    13,300\n4. Surgeon fees                    60,600\n5. Anaesthetist fees                    13,000\n6. Surgical gloves                    1,300\n\nEstimated total            1,75,100\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U09",
+      "layout": "C",
+      "doc_id": "8bb4bb302e23536c",
+      "insurer": "oriental",
+      "uin": "OICHLIP24174V012324",
+      "procedure": "Appendicectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-10-07",
+          "read": "2026-10-07",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1500000.0,
+          "read": 1500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 92000.0,
+          "got": 92000.0,
+          "ok": true,
+          "working": [
+            "bill 93,400.00 (room 2,000 x 2)",
+            "non-payable items -1,400.00",
+            "policy pays 92,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,400.00"
+          ]
+        },
+        {
+          "rate": 4000.0,
+          "expected": 96000.0,
+          "got": 96000.0,
+          "ok": true,
+          "working": [
+            "bill 97,400.00 (room 4,000 x 2)",
+            "non-payable items -1,400.00",
+            "policy pays 96,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,400.00"
+          ]
+        },
+        {
+          "rate": 8000.0,
+          "expected": 104000.0,
+          "got": 104000.0,
+          "ok": true,
+          "working": [
+            "bill 105,400.00 (room 8,000 x 2)",
+            "non-payable items -1,400.00",
+            "policy pays 104,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,400.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Oriental\nHEALTH CARD\nPolicy Number: P/866921/2026/4601\nSum Insured: 1500000\nValid From: 2026-10-07\nValid Till: 2027-10-06\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Appendicectomy\n\n1. Room rent   2 days   4,000        8,000\n2. Pharmacy and medicines                    16,700\n3. Nursing charges                    5,300\n4. Anaesthetist fees                    20,100\n5. Operation theatre charges                    34,600\n6. Laboratory and imaging                    11,300\n7. Surgical gloves                    1,400\n\nEstimated total            97,400\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U10",
+      "layout": "A",
+      "doc_id": "ff43c1c097270876",
+      "insurer": "star_health",
+      "uin": "SHAHLIP22032V052122",
+      "procedure": "Hysterectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2024-12-01",
+          "read": "2024-12-01",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 100000.0,
+          "read": 100000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [
+            "Hypertension"
+          ],
+          "read": [
+            "Hypertension"
+          ],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 25000.0,
+          "read": 25000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-12-01",
+          "read": "2026-12-01",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 7500.0,
+          "read": 7500.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000.0,
+          "read": 1000000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "pre-existing, 26 of 36 months served"
+          ],
+          "engine_steps": [
+            "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "pre-existing, 26 of 36 months served"
+          ],
+          "engine_steps": [
+            "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "pre-existing, 26 of 36 months served"
+          ],
+          "engine_steps": [
+            "Excl01: pre-existing condition, 26 of 36 months of the PED waiting period elapsed"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "STAR HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/559755/2026/6717\nPeriod of Insurance: From 01/12/2026 to 30/11/2027\nDate of First Inception: 01/12/2024\n\nSum Insured (Rs.): 10,00,000\nCumulative Bonus: Rs. 1,00,000\nDeductible: Rs. 25,000\nCo-payment: Nil\nRoom Rent Limit: Rs. 7,500 per day\n\nPremium (Rs.): 41,973\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Meera Nair        Self       15/06/1967\n2   Arun Nair        Spouse       15/06/1997\n\nPre-existing Diseases declared: Hypertension\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hysterectomy\n\n1. Room rent   1 days   2,500        2,500\n2. Pharmacy and medicines                    24,200\n3. Nursing charges                    8,000\n4. Surgeon fees                    59,000\n5. Anaesthetist fees                    18,600\n6. Laboratory and imaging                    19,200\n7. Operation theatre charges                    18,500\n\nEstimated total            1,50,000\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U11",
+      "layout": "A",
+      "doc_id": "f7c50e9fa20abaf2",
+      "insurer": "care_health",
+      "uin": "CHIHLIP25036V012425",
+      "procedure": "Cataract surgery",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2025-11-08",
+          "read": "2025-11-08",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 10000.0,
+          "read": 10000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-11-08",
+          "read": "2026-11-08",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000.0,
+          "read": 1000000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 7000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 16 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Cataract surgery' is within the 24-month specified-disease waiting period"
+          ]
+        },
+        {
+          "rate": 14000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 16 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Cataract surgery' is within the 24-month specified-disease waiting period"
+          ]
+        },
+        {
+          "rate": 28000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 16 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Cataract surgery' is within the 24-month specified-disease waiting period"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "CARE HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/955159/2026/6434\nPeriod of Insurance: From 08/11/2026 to 07/11/2027\nDate of First Inception: 08/11/2025\n\nSum Insured (Rs.): 10,00,000\nCumulative Bonus: Nil\nDeductible: Rs. 10,000\nCo-payment: Nil\n\nPremium (Rs.): 22,698\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Gurpreet Singh        Self       15/06/1971\n2   Harleen Kaur        Spouse       15/06/1998\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Cataract surgery\n\n1. Room rent   7 days   14,000        98,000\n2. Pharmacy and medicines                    29,700\n3. Anaesthetist fees                    23,200\n4. Nursing charges                    8,600\n5. Laboratory and imaging                    5,100\n6. Surgeon fees                    55,800\n7. Implant                    1,13,000\n\nEstimated total            3,33,400\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U12",
+      "layout": "A",
+      "doc_id": "8bb4bb302e23536c",
+      "insurer": "oriental",
+      "uin": "OICHLIP24174V012324",
+      "procedure": "Cataract surgery",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 10.0,
+          "read": 10.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2022-11-15",
+          "read": "2022-11-15",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 10000.0,
+          "read": 10000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-11-15",
+          "read": "2026-11-15",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 4500.0,
+          "expected": 198360.0,
+          "got": 198360.0,
+          "ok": true,
+          "working": [
+            "bill 230,400.00 (room 4,500 x 5)",
+            "deductible -10,000.00",
+            "co-pay 10% -22,040.00",
+            "policy pays 198,360.00"
+          ],
+          "engine_steps": [
+            "Deductible -10,000.00",
+            "Co-pay (10%) -22,040.00"
+          ]
+        },
+        {
+          "rate": 9000.0,
+          "expected": 163530.04,
+          "got": 163530.04,
+          "ok": true,
+          "working": [
+            "bill 252,900.00 (room 9,000 x 5)",
+            "room excess (9,000 - 6,000.00) x 5 = -15,000.00",
+            "proportionate: 138,600.00 x (1 - 0.666667) = -46,199.95",
+            "deductible -10,000.00",
+            "co-pay 10% -18,170.01",
+            "policy pays 163,530.04"
+          ],
+          "engine_steps": [
+            "Room rent excess -15,000.00",
+            "Proportionate deduction -46,199.95",
+            "Deductible -10,000.00",
+            "Co-pay (10%) -18,170.01"
+          ]
+        },
+        {
+          "rate": 18000.0,
+          "expected": 121949.95,
+          "got": 121949.95,
+          "ok": true,
+          "working": [
+            "bill 297,900.00 (room 18,000 x 5)",
+            "room excess (18,000 - 6,000.00) x 5 = -60,000.00",
+            "proportionate: 138,600.00 x (1 - 0.333333) = -92,400.05",
+            "deductible -10,000.00",
+            "co-pay 10% -13,550.00",
+            "policy pays 121,949.95"
+          ],
+          "engine_steps": [
+            "Room rent excess -60,000.00",
+            "Proportionate deduction -92,400.05",
+            "Deductible -10,000.00",
+            "Co-pay (10%) -13,550.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "ORIENTAL\nPOLICY SCHEDULE\n\nPolicy Number: P/843174/2026/5429\nPeriod of Insurance: From 15/11/2026 to 14/11/2027\nDate of First Inception: 15/11/2022\n\nSum Insured (Rs.): 3,00,000\nCumulative Bonus: Nil\nDeductible: Rs. 10,000\nCo-payment: 10%\n\nPremium (Rs.): 23,901\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Gurpreet Singh        Self       15/06/1998\n2   Harleen Kaur        Spouse       15/06/1965\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Cataract surgery\n\n1. Room rent   5 days   9,000        45,000\n2. Laboratory and imaging                    20,600\n3. Implant                    1,01,300\n4. Surgeon fees                    69,300\n5. Pharmacy and medicines                    6,500\n6. Nursing charges                    10,200\n\nEstimated total            2,52,900\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U13",
+      "layout": "B",
+      "doc_id": "e42b2df15861efea",
+      "insurer": "aditya_birla_health",
+      "uin": "ADIHLIP27048V022627",
+      "procedure": "Hernia repair",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 10.0,
+          "read": 10.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2023-09-24",
+          "read": "2023-09-24",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 250000.0,
+          "read": 250000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-09-24",
+          "read": "2026-09-24",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 5000.0,
+          "read": 5000.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000.0,
+          "read": 1000000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "deductible"
+      ],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 223155.0,
+          "got": 223155.0,
+          "ok": true,
+          "working": [
+            "bill 247,950.00 (room 1,250 x 1)",
+            "co-pay 10% -24,795.00",
+            "policy pays 223,155.00"
+          ],
+          "engine_steps": [
+            "Co-pay (10%) -24,795.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 224280.0,
+          "got": 224280.0,
+          "ok": true,
+          "working": [
+            "bill 249,200.00 (room 2,500 x 1)",
+            "co-pay 10% -24,920.00",
+            "policy pays 224,280.00"
+          ],
+          "engine_steps": [
+            "Co-pay (10%) -24,920.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 226530.0,
+          "got": 226530.0,
+          "ok": true,
+          "working": [
+            "bill 251,700.00 (room 5,000 x 1)",
+            "co-pay 10% -25,170.00",
+            "policy pays 226,530.00"
+          ],
+          "engine_steps": [
+            "Co-pay (10%) -25,170.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Aditya Birla Health - Certificate of Insurance\nPolicy No. P/958316/2026/4986\nPolicy Period: 24 September 2026 to 23 September 2027\nInsured since: 24-Sep-2023\nTotal Sum Insured  Rs 10,00,000/-\nNo Claim Bonus accrued  Rs 2,50,000\nVoluntary Co-pay  10%\nRoom rent  Rs 5,000 / day\nTotal Premium  Rs 33,746\nInsured members\nFarah Khan  Self  69 years\nImran Khan  Spouse  45 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hernia repair\n\n1. Room rent   1 days   2,500        2,500\n2. Operation theatre charges                    26,000\n3. Surgeon fees                    79,700\n4. Anaesthetist fees                    13,300\n5. Laboratory and imaging                    13,800\n6. Pharmacy and medicines                    36,500\n7. Implant                    77,400\n\nEstimated total            2,49,200\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U14",
+      "layout": "B",
+      "doc_id": "d6b8e0206cd1e4a6",
+      "insurer": "star_health",
+      "uin": "SHAHLIP23182V012223",
+      "procedure": "Coronary angioplasty",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "continuous_since",
+          "expected": "2023-02-05",
+          "read": "2023-02-05",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 250000.0,
+          "read": 250000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2027-02-05",
+          "read": "2027-02-05",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 3000.0,
+          "read": 3000.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 3000.0,
+          "expected": 169800.0,
+          "got": 169800.0,
+          "ok": true,
+          "working": [
+            "bill 170,300.00 (room 3,000 x 4)",
+            "non-payable items -500.00",
+            "policy pays 169,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -500.00"
+          ]
+        },
+        {
+          "rate": 6000.0,
+          "expected": 169800.0,
+          "got": 169800.0,
+          "ok": true,
+          "working": [
+            "bill 182,300.00 (room 6,000 x 4)",
+            "non-payable items -500.00",
+            "room excess (6,000 - 3,000.00) x 4 = -12,000.00",
+            "policy pays 169,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -500.00",
+            "Room rent excess -12,000.00"
+          ]
+        },
+        {
+          "rate": 12000.0,
+          "expected": 169800.0,
+          "got": 169800.0,
+          "ok": true,
+          "working": [
+            "bill 206,300.00 (room 12,000 x 4)",
+            "non-payable items -500.00",
+            "room excess (12,000 - 3,000.00) x 4 = -36,000.00",
+            "policy pays 169,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -500.00",
+            "Room rent excess -36,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health - Certificate of Insurance\nPolicy No. P/902939/2026/1263\nPolicy Period: 5 February 2027 to 4 February 2028\nInsured since: 5-Feb-2023\nTotal Sum Insured  Rs 5,00,000/-\nNo Claim Bonus accrued  Rs 2,50,000\nRoom rent  Rs 3,000 / day\nTotal Premium  Rs 11,941\nInsured members\nFarah Khan  Self  56 years\nImran Khan  Spouse  60 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Coronary angioplasty\n\n1. Room rent   4 days   6,000        24,000\n2. Pharmacy and medicines                    24,100\n3. Implant                    19,600\n4. Laboratory and imaging                    16,700\n5. Surgeon fees                    79,300\n6. Anaesthetist fees                    18,100\n7. Surgical gloves                    500\n\nEstimated total            1,82,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U15",
+      "layout": "B",
+      "doc_id": "a8c45d23cf55f1c0",
+      "insurer": "star_health",
+      "uin": "SHAHLGP21267V022021",
+      "procedure": "Coronary angioplasty",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 10.0,
+          "read": 10.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2019-10-21",
+          "read": "2019-10-21",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 150000.0,
+          "read": 150000.0,
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 10000.0,
+          "read": 10000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-10-21",
+          "read": "2026-10-21",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 3000.0,
+          "read": 3000.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1500000.0,
+          "read": 1500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 181125.0,
+          "got": 181125.0,
+          "ok": true,
+          "working": [
+            "bill 211,250.00 (room 1,250 x 3)",
+            "deductible -10,000.00",
+            "co-pay 10% -20,125.00",
+            "policy pays 181,125.00"
+          ],
+          "engine_steps": [
+            "Deductible -10,000.00",
+            "Co-pay (10%) -20,125.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 184500.0,
+          "got": 184500.0,
+          "ok": true,
+          "working": [
+            "bill 215,000.00 (room 2,500 x 3)",
+            "deductible -10,000.00",
+            "co-pay 10% -20,500.00",
+            "policy pays 184,500.00"
+          ],
+          "engine_steps": [
+            "Deductible -10,000.00",
+            "Co-pay (10%) -20,500.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 144702.0,
+          "got": 144702.0,
+          "ok": true,
+          "working": [
+            "bill 222,500.00 (room 5,000 x 3)",
+            "room excess (5,000 - 3,000.00) x 3 = -6,000.00",
+            "proportionate: 114,300.00 x (1 - 0.600000) = -45,720.00",
+            "deductible -10,000.00",
+            "co-pay 10% -16,078.00",
+            "policy pays 144,702.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -6,000.00",
+            "Proportionate deduction -45,720.00",
+            "Deductible -10,000.00",
+            "Co-pay (10%) -16,078.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health - Certificate of Insurance\nPolicy No. P/274530/2026/3394\nPolicy Period: 21 October 2026 to 20 October 2027\nInsured since: 21-Oct-2019\nTotal Sum Insured  Rs 15,00,000/-\nNo Claim Bonus accrued  Rs 1,50,000\nAggregate Deductible  Rs 10,000\nVoluntary Co-pay  10%\nRoom rent  Rs 3,000 / day\nTotal Premium  Rs 10,335\nInsured members\nMeera Nair  Self  70 years\nArun Nair  Spouse  30 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Coronary angioplasty\n\n1. Room rent   3 days   2,500        7,500\n2. Surgeon fees                    83,700\n3. Nursing charges                    5,700\n4. Operation theatre charges                    12,700\n5. Implant                    93,200\n6. Anaesthetist fees                    12,200\n\nEstimated total            2,15,000\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U16",
+      "layout": "C",
+      "doc_id": "0d5808eb960a557b",
+      "insurer": "aditya_birla_health",
+      "uin": "ADIHLIP27048V022627",
+      "procedure": "Laparoscopic cholecystectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2027-03-10",
+          "read": "2027-03-10",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct",
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 228000.0,
+          "got": 228000.0,
+          "ok": true,
+          "working": [
+            "bill 228,000.00 (room 2,000 x 3)",
+            "policy pays 228,000.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 4000.0,
+          "expected": 234000.0,
+          "got": 234000.0,
+          "ok": true,
+          "working": [
+            "bill 234,000.00 (room 4,000 x 3)",
+            "policy pays 234,000.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 8000.0,
+          "expected": 246000.0,
+          "got": 246000.0,
+          "ok": true,
+          "working": [
+            "bill 246,000.00 (room 8,000 x 3)",
+            "policy pays 246,000.00"
+          ],
+          "engine_steps": []
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Aditya Birla Health\nHEALTH CARD\nPolicy Number: P/514532/2026/7450\nSum Insured: 500000\nValid From: 2027-03-10\nValid Till: 2028-03-08\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Laparoscopic cholecystectomy\n\n1. Room rent   3 days   4,000        12,000\n2. Nursing charges                    5,200\n3. Pharmacy and medicines                    26,600\n4. Surgeon fees                    69,300\n5. Implant                    1,04,400\n6. Anaesthetist fees                    16,500\n\nEstimated total            2,34,000\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U17",
+      "layout": "C",
+      "doc_id": "f51eba4384f42273",
+      "insurer": "star_health",
+      "uin": null,
+      "procedure": "Appendicectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 8,
+      "lines_true": 8,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-10-22",
+          "read": "2026-10-22",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 4500.0,
+          "expected": 280800.0,
+          "got": 280800.0,
+          "ok": true,
+          "working": [
+            "bill 281,200.00 (room 4,500 x 6)",
+            "non-payable items -400.00",
+            "policy pays 280,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -400.00"
+          ]
+        },
+        {
+          "rate": 9000.0,
+          "expected": 307800.0,
+          "got": 307800.0,
+          "ok": true,
+          "working": [
+            "bill 308,200.00 (room 9,000 x 6)",
+            "non-payable items -400.00",
+            "policy pays 307,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -400.00"
+          ]
+        },
+        {
+          "rate": 18000.0,
+          "expected": 313800.0,
+          "got": 313800.0,
+          "ok": true,
+          "working": [
+            "bill 362,200.00 (room 18,000 x 6)",
+            "non-payable items -400.00",
+            "room excess (18,000 - 10,000.00) x 6 = -48,000.00",
+            "policy pays 313,800.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -400.00",
+            "Room rent excess -48,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health\nHEALTH CARD\nPolicy Number: P/522930/2026/3252\nSum Insured: 500000\nValid From: 2026-10-22\nValid Till: 2027-10-21\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Appendicectomy\n\n1. Room rent   6 days   9,000        54,000\n2. Nursing charges                    10,200\n3. Implant                    82,200\n4. Operation theatre charges                    42,100\n5. Surgeon fees                    87,900\n6. Pharmacy and medicines                    12,200\n7. Anaesthetist fees                    19,200\n8. Surgical gloves                    400\n\nEstimated total            3,08,200\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U18",
+      "layout": "C",
+      "doc_id": "a8c45d23cf55f1c0",
+      "insurer": "star_health",
+      "uin": "SHAHLGP21267V022021",
+      "procedure": "Laparoscopic cholecystectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2027-02-23",
+          "read": "2027-02-23",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 0 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period",
+            "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
+          ]
+        },
+        {
+          "rate": 4000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 0 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period",
+            "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
+          ]
+        },
+        {
+          "rate": 8000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 0 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period",
+            "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health\nHEALTH CARD\nPolicy Number: P/302880/2026/9206\nSum Insured: 500000\nValid From: 2027-02-23\nValid Till: 2028-02-22\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Laparoscopic cholecystectomy\n\n1. Room rent   3 days   4,000        12,000\n2. Anaesthetist fees                    22,300\n3. Nursing charges                    3,400\n4. Operation theatre charges                    19,900\n5. Laboratory and imaging                    9,700\n6. Implant                    68,500\n7. Pharmacy and medicines                    23,000\n\nEstimated total            1,58,800\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U19",
+      "layout": "A",
+      "doc_id": "72dc49b74c063a75",
+      "insurer": "care_health",
+      "uin": "CHIHLGP25041V032425",
+      "procedure": "Laparoscopic cholecystectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2026-08-14",
+          "read": "2026-08-14",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 375000.0,
+          "read": 375000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-08-14",
+          "read": "2026-08-14",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 750000.0,
+          "read": 750000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 6 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period"
+          ]
+        },
+        {
+          "rate": 4000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 6 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period"
+          ]
+        },
+        {
+          "rate": 8000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "specified disease, 6 of 24 months served"
+          ],
+          "engine_steps": [
+            "Excl02: 'Laparoscopic cholecystectomy' is within the 24-month specified-disease waiting period"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "CARE HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/489078/2026/2111\nPeriod of Insurance: From 14/08/2026 to 13/08/2027\nDate of First Inception: 14/08/2026\n\nSum Insured (Rs.): 7,50,000\nCumulative Bonus: Rs. 3,75,000\nDeductible: Nil\nCo-payment: Nil\n\nPremium (Rs.): 33,578\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Rohan Mehta        Self       15/06/1968\n2   Anita Mehta        Spouse       15/06/1987\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Laparoscopic cholecystectomy\n\n1. Room rent   6 days   4,000        24,000\n2. Implant                    80,800\n3. Nursing charges                    8,900\n4. Operation theatre charges                    12,100\n5. Pharmacy and medicines                    13,100\n6. Surgical gloves                    400\n\nEstimated total            1,39,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U20",
+      "layout": "A",
+      "doc_id": "066cee9ae50de800",
+      "insurer": "care_health",
+      "uin": "CHIHLIA27059V022627",
+      "procedure": "Treatment of dengue fever",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2020-01-14",
+          "read": "2020-01-14",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [
+            "Type 2 Diabetes"
+          ],
+          "read": [
+            "Type 2 Diabetes"
+          ],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2027-01-14",
+          "read": "2027-01-14",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 7500.0,
+          "read": 7500.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 120000.0,
+          "got": 120000.0,
+          "ok": true,
+          "working": [
+            "bill 257,550.00 (room 1,250 x 7)",
+            "non-payable items -600.00",
+            "sum insured: 120,000.00 available",
+            "policy pays 120,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -600.00",
+            "Sum insured cap -136,950.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 120000.0,
+          "got": 120000.0,
+          "ok": true,
+          "working": [
+            "bill 266,300.00 (room 2,500 x 7)",
+            "non-payable items -600.00",
+            "sum insured: 120,000.00 available",
+            "policy pays 120,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -600.00",
+            "Sum insured cap -145,700.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 120000.0,
+          "got": 120000.0,
+          "ok": true,
+          "working": [
+            "bill 283,800.00 (room 5,000 x 7)",
+            "non-payable items -600.00",
+            "sum insured: 120,000.00 available",
+            "policy pays 120,000.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -600.00",
+            "Sum insured cap -163,200.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "CARE HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/228695/2026/6744\nPeriod of Insurance: From 14/01/2027 to 13/01/2028\nDate of First Inception: 14/01/2020\n\nSum Insured (Rs.): 3,00,000\nCumulative Bonus: Nil\nDeductible: Nil\nCo-payment: Nil\nRoom Rent Limit: Rs. 7,500 per day\n\nPremium (Rs.): 26,571\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Joseph Dsouza        Self       15/06/1963\n2   Maria Dsouza        Spouse       15/06/1987\n\nPre-existing Diseases declared: Type 2 Diabetes\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Treatment of dengue fever\n\n1. Room rent   7 days   2,500        17,500\n2. Operation theatre charges                    16,000\n3. Implant                    1,07,900\n4. Pharmacy and medicines                    29,700\n5. Nursing charges                    6,300\n6. Surgeon fees                    88,300\n7. Surgical gloves                    600\n\nEstimated total            2,66,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U21",
+      "layout": "A",
+      "doc_id": "a8c45d23cf55f1c0",
+      "insurer": "star_health",
+      "uin": "SHAHLGP21267V022021",
+      "procedure": "Treatment of dengue fever",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2024-11-08",
+          "read": "2024-11-08",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 250000.0,
+          "read": 250000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-11-08",
+          "read": "2026-11-08",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 180300.0,
+          "got": 180300.0,
+          "ok": true,
+          "working": [
+            "bill 180,300.00 (room 2,000 x 3)",
+            "policy pays 180,300.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 4000.0,
+          "expected": 186300.0,
+          "got": 186300.0,
+          "ok": true,
+          "working": [
+            "bill 186,300.00 (room 4,000 x 3)",
+            "policy pays 186,300.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 8000.0,
+          "expected": 198300.0,
+          "got": 198300.0,
+          "ok": true,
+          "working": [
+            "bill 198,300.00 (room 8,000 x 3)",
+            "policy pays 198,300.00"
+          ],
+          "engine_steps": []
+        }
+      ],
+      "exact": true,
+      "schedule_text": "STAR HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/840575/2026/5942\nPeriod of Insurance: From 08/11/2026 to 07/11/2027\nDate of First Inception: 08/11/2024\n\nSum Insured (Rs.): 5,00,000\nCumulative Bonus: Rs. 2,50,000\nDeductible: Nil\nCo-payment: Nil\n\nPremium (Rs.): 17,730\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Rohan Mehta        Self       15/06/1966\n2   Anita Mehta        Spouse       15/06/1994\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Treatment of dengue fever\n\n1. Room rent   3 days   4,000        12,000\n2. Implant                    81,300\n3. Operation theatre charges                    21,100\n4. Laboratory and imaging                    17,100\n5. Anaesthetist fees                    8,900\n6. Surgeon fees                    45,900\n\nEstimated total            1,86,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U22",
+      "layout": "B",
+      "doc_id": "e23b442094d63eb5",
+      "insurer": "star_health",
+      "uin": "SHAHLGP24144V012324",
+      "procedure": "Appendicectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 5,
+      "lines_true": 5,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 10.0,
+          "read": 10.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2026-11-15",
+          "read": "2026-11-15",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 25000.0,
+          "read": 25000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-11-15",
+          "read": "2026-11-15",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 1000000.0,
+          "read": 1000000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 7000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "inside the 1-month initial waiting period (0 served)"
+          ],
+          "engine_steps": [
+            "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
+          ]
+        },
+        {
+          "rate": 14000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "inside the 1-month initial waiting period (0 served)"
+          ],
+          "engine_steps": [
+            "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
+          ]
+        },
+        {
+          "rate": 28000.0,
+          "expected": 0.0,
+          "got": 0.0,
+          "ok": true,
+          "working": [
+            "inside the 1-month initial waiting period (0 served)"
+          ],
+          "engine_steps": [
+            "Excl03: admission 0 month(s) after inception, within the 1-month initial waiting period"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Star Health - Certificate of Insurance\nPolicy No. P/578175/2026/2130\nPolicy Period: 15 November 2026 to 14 November 2027\nInsured since: 15-Nov-2026\nTotal Sum Insured  Rs 10,00,000/-\nNo Claim Bonus accrued  Rs 0\nAggregate Deductible  Rs 25,000\nVoluntary Co-pay  10%\nTotal Premium  Rs 21,477\nInsured members\nSuresh Iyer  Self  54 years\nLakshmi Iyer  Spouse  41 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Appendicectomy\n\n1. Room rent   3 days   14,000        42,000\n2. Operation theatre charges                    12,400\n3. Nursing charges                    5,500\n4. Laboratory and imaging                    14,900\n5. Pharmacy and medicines                    21,500\n\nEstimated total            96,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U23",
+      "layout": "B",
+      "doc_id": "066cee9ae50de800",
+      "insurer": "care_health",
+      "uin": "CHIHLIA27059V022627",
+      "procedure": "Hysterectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 5,
+      "lines_true": 5,
+      "schedule_fields": [
+        {
+          "field": "continuous_since",
+          "expected": "2024-10-06",
+          "read": "2024-10-06",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 187500.0,
+          "read": 187500.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-10-06",
+          "read": "2026-10-06",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 750000.0,
+          "read": 750000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 4500.0,
+          "expected": 106900.0,
+          "got": 106900.0,
+          "ok": true,
+          "working": [
+            "bill 112,900.00 (room 4,500 x 4)",
+            "room excess (4,500 - 3,000.00) x 4 = -6,000.00",
+            "policy pays 106,900.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -6,000.00"
+          ]
+        },
+        {
+          "rate": 9000.0,
+          "expected": 106900.0,
+          "got": 106900.0,
+          "ok": true,
+          "working": [
+            "bill 130,900.00 (room 9,000 x 4)",
+            "room excess (9,000 - 3,000.00) x 4 = -24,000.00",
+            "policy pays 106,900.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -24,000.00"
+          ]
+        },
+        {
+          "rate": 18000.0,
+          "expected": 106900.0,
+          "got": 106900.0,
+          "ok": true,
+          "working": [
+            "bill 166,900.00 (room 18,000 x 4)",
+            "room excess (18,000 - 3,000.00) x 4 = -60,000.00",
+            "policy pays 106,900.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -60,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Care Health - Certificate of Insurance\nPolicy No. P/356010/2026/5146\nPolicy Period: 6 October 2026 to 5 October 2027\nInsured since: 6-Oct-2024\nTotal Sum Insured  Rs 7,50,000/-\nNo Claim Bonus accrued  Rs 1,87,500\nTotal Premium  Rs 35,450\nInsured members\nJoseph Dsouza  Self  53 years\nMaria Dsouza  Spouse  54 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hysterectomy\n\n1. Room rent   4 days   9,000        36,000\n2. Operation theatre charges                    36,700\n3. Laboratory and imaging                    9,500\n4. Surgeon fees                    27,000\n5. Anaesthetist fees                    21,700\n\nEstimated total            1,30,900\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U24",
+      "layout": "B",
+      "doc_id": "8bb4bb302e23536c",
+      "insurer": "oriental",
+      "uin": "OICHLIP24174V012324",
+      "procedure": "Coronary angioplasty",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 4,
+      "lines_true": 4,
+      "schedule_fields": [
+        {
+          "field": "continuous_since",
+          "expected": "2024-09-27",
+          "read": "2024-09-27",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 25000.0,
+          "read": 25000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-09-27",
+          "read": "2026-09-27",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 7500.0,
+          "read": 7500.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 750000.0,
+          "read": 750000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 4500.0,
+          "expected": 132800.0,
+          "got": 132800.0,
+          "ok": true,
+          "working": [
+            "bill 157,800.00 (room 4,500 x 4)",
+            "deductible -25,000.00",
+            "policy pays 132,800.00"
+          ],
+          "engine_steps": [
+            "Deductible -25,000.00"
+          ]
+        },
+        {
+          "rate": 9000.0,
+          "expected": 123583.29,
+          "got": 123583.29,
+          "ok": true,
+          "working": [
+            "bill 175,800.00 (room 9,000 x 4)",
+            "room excess (9,000 - 7,500.00) x 4 = -6,000.00",
+            "proportionate: 127,300.00 x (1 - 0.833333) = -21,216.71",
+            "deductible -25,000.00",
+            "policy pays 123,583.29"
+          ],
+          "engine_steps": [
+            "Room rent excess -6,000.00",
+            "Proportionate deduction -21,216.71",
+            "Deductible -25,000.00"
+          ]
+        },
+        {
+          "rate": 18000.0,
+          "expected": 70541.71,
+          "got": 70541.71,
+          "ok": true,
+          "working": [
+            "bill 211,800.00 (room 18,000 x 4)",
+            "room excess (18,000 - 7,500.00) x 4 = -42,000.00",
+            "proportionate: 127,300.00 x (1 - 0.416667) = -74,258.29",
+            "deductible -25,000.00",
+            "policy pays 70,541.71"
+          ],
+          "engine_steps": [
+            "Room rent excess -42,000.00",
+            "Proportionate deduction -74,258.29",
+            "Deductible -25,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Oriental - Certificate of Insurance\nPolicy No. P/496127/2026/7128\nPolicy Period: 27 September 2026 to 26 September 2027\nInsured since: 27-Sep-2024\nTotal Sum Insured  Rs 7,50,000/-\nNo Claim Bonus accrued  Rs 0\nAggregate Deductible  Rs 25,000\nRoom rent  Rs 7,500 / day\nTotal Premium  Rs 36,599\nInsured members\nRohan Mehta  Self  69 years\nAnita Mehta  Spouse  26 years\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Coronary angioplasty\n\n1. Room rent   4 days   9,000        36,000\n2. Implant                    1,19,800\n3. Pharmacy and medicines                    7,500\n4. Anaesthetist fees                    12,500\n\nEstimated total            1,75,800\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U25",
+      "layout": "C",
+      "doc_id": "38bd2217455cd9c3",
+      "insurer": "care_health",
+      "uin": "CHIHLIP25036V012425",
+      "procedure": "Coronary angioplasty",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 5,
+      "lines_true": 5,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-05-29",
+          "read": "2026-05-29",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct",
+        "room_limit_per_day"
+      ],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 80900.0,
+          "got": 80900.0,
+          "ok": true,
+          "working": [
+            "bill 82,300.00 (room 1,250 x 4)",
+            "non-payable items -1,400.00",
+            "policy pays 80,900.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,400.00"
+          ]
+        },
+        {
+          "rate": 2500.0,
+          "expected": 85900.0,
+          "got": 85900.0,
+          "ok": true,
+          "working": [
+            "bill 87,300.00 (room 2,500 x 4)",
+            "non-payable items -1,400.00",
+            "policy pays 85,900.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,400.00"
+          ]
+        },
+        {
+          "rate": 5000.0,
+          "expected": 95900.0,
+          "got": 95900.0,
+          "ok": true,
+          "working": [
+            "bill 97,300.00 (room 5,000 x 4)",
+            "non-payable items -1,400.00",
+            "policy pays 95,900.00"
+          ],
+          "engine_steps": [
+            "Non-payable items -1,400.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Care Health\nHEALTH CARD\nPolicy Number: P/260662/2026/9888\nSum Insured: 300000\nValid From: 2026-05-29\nValid Till: 2027-05-28\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Coronary angioplasty\n\n1. Room rent   4 days   2,500        10,000\n2. Implant                    33,500\n3. Pharmacy and medicines                    23,000\n4. Laboratory and imaging                    19,400\n5. Surgical gloves                    1,400\n\nEstimated total            87,300\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U26",
+      "layout": "C",
+      "doc_id": "34cb88caaf8847a7",
+      "insurer": "care_health",
+      "uin": "CHIHLIP27063V012627",
+      "procedure": "Hernia repair",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 7,
+      "lines_true": 7,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-09-25",
+          "read": "2026-09-25",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 1250.0,
+          "expected": 151100.0,
+          "got": 151100.0,
+          "ok": true,
+          "working": [
+            "bill 151,100.00 (room 1,250 x 2)",
+            "policy pays 151,100.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 2500.0,
+          "expected": 153600.0,
+          "got": 153600.0,
+          "ok": true,
+          "working": [
+            "bill 153,600.00 (room 2,500 x 2)",
+            "policy pays 153,600.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 5000.0,
+          "expected": 154600.0,
+          "got": 154600.0,
+          "ok": true,
+          "working": [
+            "bill 158,600.00 (room 5,000 x 2)",
+            "room excess (5,000 - 3,000.00) x 2 = -4,000.00",
+            "policy pays 154,600.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -4,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Care Health\nHEALTH CARD\nPolicy Number: P/132507/2026/2247\nSum Insured: 300000\nValid From: 2026-09-25\nValid Till: 2027-09-24\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hernia repair\n\n1. Room rent   2 days   2,500        5,000\n2. Nursing charges                    8,700\n3. Operation theatre charges                    28,500\n4. Pharmacy and medicines                    10,200\n5. Laboratory and imaging                    5,500\n6. Anaesthetist fees                    22,200\n7. Implant                    73,500\n\nEstimated total            1,53,600\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U27",
+      "layout": "C",
+      "doc_id": "8bb4bb302e23536c",
+      "insurer": "oriental",
+      "uin": "OICHLIP24174V012324",
+      "procedure": "Hernia repair",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 5,
+      "lines_true": 5,
+      "schedule_fields": [
+        {
+          "field": "policy_start",
+          "expected": "2026-11-21",
+          "read": "2026-11-21",
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [
+        "cumulative_bonus",
+        "deductible",
+        "co_pay_pct"
+      ],
+      "rooms": [
+        {
+          "rate": 4500.0,
+          "expected": 25000.0,
+          "got": 25000.0,
+          "ok": true,
+          "working": [
+            "bill 217,700.00 (room 4,500 x 4)",
+            "sum insured: 25,000.00 available",
+            "policy pays 25,000.00"
+          ],
+          "engine_steps": [
+            "Sum insured cap -192,700.00"
+          ]
+        },
+        {
+          "rate": 9000.0,
+          "expected": 25000.0,
+          "got": 25000.0,
+          "ok": true,
+          "working": [
+            "bill 235,700.00 (room 9,000 x 4)",
+            "sum insured: 25,000.00 available",
+            "policy pays 25,000.00"
+          ],
+          "engine_steps": [
+            "Sum insured cap -210,700.00"
+          ]
+        },
+        {
+          "rate": 18000.0,
+          "expected": 25000.0,
+          "got": 25000.0,
+          "ok": true,
+          "working": [
+            "bill 271,700.00 (room 18,000 x 4)",
+            "room excess (18,000 - 10,000.00) x 4 = -32,000.00",
+            "proportionate: 94,500.00 x (1 - 0.555556) = -41,999.96",
+            "sum insured: 25,000.00 available",
+            "policy pays 25,000.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -32,000.00",
+            "Proportionate deduction -41,999.96",
+            "Sum insured cap -172,700.04"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "Oriental\nHEALTH CARD\nPolicy Number: P/272474/2026/6231\nSum Insured: 500000\nValid From: 2026-11-21\nValid Till: 2027-11-20\nTPA helpline 1800 000 0000\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hernia repair\n\n1. Room rent   4 days   9,000        36,000\n2. Anaesthetist fees                    18,100\n3. Surgeon fees                    87,100\n4. Implant                    66,900\n5. Pharmacy and medicines                    27,600\n\nEstimated total            2,35,700\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U28",
+      "layout": "A",
+      "doc_id": "9dd1335efa652136",
+      "insurer": "care_health",
+      "uin": "CHIHLIA23060V012223",
+      "procedure": "Treatment of dengue fever",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 5,
+      "lines_true": 5,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2027-01-05",
+          "read": "2027-01-05",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 25000.0,
+          "read": 25000.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2027-01-05",
+          "read": "2027-01-05",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 3000.0,
+          "read": 3000.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 124500.0,
+          "got": 124500.0,
+          "ok": true,
+          "working": [
+            "bill 149,500.00 (room 2,000 x 6)",
+            "deductible -25,000.00",
+            "policy pays 124,500.00"
+          ],
+          "engine_steps": [
+            "Deductible -25,000.00"
+          ]
+        },
+        {
+          "rate": 4000.0,
+          "expected": 130500.0,
+          "got": 130500.0,
+          "ok": true,
+          "working": [
+            "bill 161,500.00 (room 4,000 x 6)",
+            "room excess (4,000 - 3,000.00) x 6 = -6,000.00",
+            "deductible -25,000.00",
+            "policy pays 130,500.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -6,000.00",
+            "Deductible -25,000.00"
+          ]
+        },
+        {
+          "rate": 8000.0,
+          "expected": 130500.0,
+          "got": 130500.0,
+          "ok": true,
+          "working": [
+            "bill 185,500.00 (room 8,000 x 6)",
+            "room excess (8,000 - 3,000.00) x 6 = -30,000.00",
+            "deductible -25,000.00",
+            "policy pays 130,500.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -30,000.00",
+            "Deductible -25,000.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "CARE HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/633126/2026/4114\nPeriod of Insurance: From 05/01/2027 to 04/01/2028\nDate of First Inception: 05/01/2027\n\nSum Insured (Rs.): 5,00,000\nCumulative Bonus: Nil\nDeductible: Rs. 25,000\nCo-payment: Nil\nRoom Rent Limit: Rs. 3,000 per day\n\nPremium (Rs.): 23,169\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Suresh Iyer        Self       15/06/1983\n2   Lakshmi Iyer        Spouse       15/06/1973\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Treatment of dengue fever\n\n1. Room rent   6 days   4,000        24,000\n2. Implant                    76,000\n3. Pharmacy and medicines                    25,600\n4. Laboratory and imaging                    18,400\n5. Operation theatre charges                    17,500\n\nEstimated total            1,61,500\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U29",
+      "layout": "A",
+      "doc_id": "28c0b6b96e4dc26e",
+      "insurer": "care_health",
+      "uin": "CHIHLIP27060V012627",
+      "procedure": "Treatment of dengue fever",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 6,
+      "lines_true": 6,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 10.0,
+          "read": 10.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2023-02-01",
+          "read": "2023-02-01",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [
+            "Type 2 Diabetes"
+          ],
+          "read": [
+            "Type 2 Diabetes"
+          ],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2027-02-01",
+          "read": "2027-02-01",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 7500.0,
+          "read": 7500.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 500000.0,
+          "read": 500000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 3000.0,
+          "expected": 22500.0,
+          "got": 22500.0,
+          "ok": true,
+          "working": [
+            "bill 145,000.00 (room 3,000 x 4)",
+            "sum insured: 25,000.00 available",
+            "co-pay 10% -2,500.00",
+            "policy pays 22,500.00"
+          ],
+          "engine_steps": [
+            "Sum insured cap -120,000.00",
+            "Co-pay (10%) -2,500.00"
+          ]
+        },
+        {
+          "rate": 6000.0,
+          "expected": 22500.0,
+          "got": 22500.0,
+          "ok": true,
+          "working": [
+            "bill 157,000.00 (room 6,000 x 4)",
+            "sum insured: 25,000.00 available",
+            "co-pay 10% -2,500.00",
+            "policy pays 22,500.00"
+          ],
+          "engine_steps": [
+            "Sum insured cap -132,000.00",
+            "Co-pay (10%) -2,500.00"
+          ]
+        },
+        {
+          "rate": 12000.0,
+          "expected": 22500.0,
+          "got": 22500.0,
+          "ok": true,
+          "working": [
+            "bill 181,000.00 (room 12,000 x 4)",
+            "room excess (12,000 - 7,500.00) x 4 = -18,000.00",
+            "sum insured: 25,000.00 available",
+            "co-pay 10% -2,500.00",
+            "policy pays 22,500.00"
+          ],
+          "engine_steps": [
+            "Room rent excess -18,000.00",
+            "Sum insured cap -138,000.00",
+            "Co-pay (10%) -2,500.00"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "CARE HEALTH\nPOLICY SCHEDULE\n\nPolicy Number: P/985202/2026/2269\nPeriod of Insurance: From 01/02/2027 to 31/01/2028\nDate of First Inception: 01/02/2023\n\nSum Insured (Rs.): 5,00,000\nCumulative Bonus: Nil\nDeductible: Nil\nCo-payment: 10%\nRoom Rent Limit: Rs. 7,500 per day\n\nPremium (Rs.): 9,627\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Meera Nair        Self       15/06/1959\n2   Arun Nair        Spouse       15/06/1992\n\nPre-existing Diseases declared: Type 2 Diabetes\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Treatment of dengue fever\n\n1. Room rent   4 days   6,000        24,000\n2. Surgeon fees                    34,600\n3. Operation theatre charges                    31,600\n4. Anaesthetist fees                    19,600\n5. Implant                    42,500\n6. Nursing charges                    4,700\n\nEstimated total            1,57,000\nAdvance payable            20,000\n"
+    },
+    {
+      "id": "U30",
+      "layout": "A",
+      "doc_id": "8bb4bb302e23536c",
+      "insurer": "oriental",
+      "uin": "OICHLIP24174V012324",
+      "procedure": "Hysterectomy",
+      "status": 200,
+      "error": null,
+      "reconciliation": "ok",
+      "lines_read": 4,
+      "lines_true": 4,
+      "schedule_fields": [
+        {
+          "field": "co_pay_pct",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "continuous_since",
+          "expected": "2023-08-31",
+          "read": "2023-08-31",
+          "ok": true
+        },
+        {
+          "field": "cumulative_bonus",
+          "expected": 30000.0,
+          "read": 30000.0,
+          "ok": true
+        },
+        {
+          "field": "declared_conditions",
+          "expected": [],
+          "read": [],
+          "ok": true
+        },
+        {
+          "field": "deductible",
+          "expected": 0.0,
+          "read": 0.0,
+          "ok": true
+        },
+        {
+          "field": "policy_start",
+          "expected": "2026-08-31",
+          "read": "2026-08-31",
+          "ok": true
+        },
+        {
+          "field": "room_limit_per_day",
+          "expected": 7500.0,
+          "read": 7500.0,
+          "ok": true
+        },
+        {
+          "field": "sum_insured",
+          "expected": 300000.0,
+          "read": 300000.0,
+          "ok": true
+        }
+      ],
+      "spurious_fields": [],
+      "assumed": [],
+      "rooms": [
+        {
+          "rate": 2000.0,
+          "expected": 175300.0,
+          "got": 175300.0,
+          "ok": true,
+          "working": [
+            "bill 175,300.00 (room 2,000 x 4)",
+            "policy pays 175,300.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 4000.0,
+          "expected": 183300.0,
+          "got": 183300.0,
+          "ok": true,
+          "working": [
+            "bill 183,300.00 (room 4,000 x 4)",
+            "policy pays 183,300.00"
+          ],
+          "engine_steps": []
+        },
+        {
+          "rate": 8000.0,
+          "expected": 191718.75,
+          "got": 191718.75,
+          "ok": true,
+          "working": [
+            "bill 199,300.00 (room 8,000 x 4)",
+            "room excess (8,000 - 7,500.00) x 4 = -2,000.00",
+            "proportionate: 89,300.00 x (1 - 0.937500) = -5,581.25",
+            "policy pays 191,718.75"
+          ],
+          "engine_steps": [
+            "Room rent excess -2,000.00",
+            "Proportionate deduction -5,581.25"
+          ]
+        }
+      ],
+      "exact": true,
+      "schedule_text": "ORIENTAL\nPOLICY SCHEDULE\n\nPolicy Number: P/966507/2026/1984\nPeriod of Insurance: From 31/08/2026 to 30/08/2027\nDate of First Inception: 31/08/2023\n\nSum Insured (Rs.): 3,00,000\nCumulative Bonus: Rs. 30,000\nDeductible: Nil\nCo-payment: Nil\nRoom Rent Limit: Rs. 7,500 per day\n\nPremium (Rs.): 33,494\n\fDETAILS OF INSURED PERSONS\nSr  Name   Relationship   Date of Birth\n1   Rohan Mehta        Self       15/06/1957\n2   Anita Mehta        Spouse       15/06/1980\n\nPre-existing Diseases declared: None\n",
+      "estimate_text": "CITY CARE HOSPITAL - ESTIMATE\nProcedure: Hysterectomy\n\n1. Room rent   4 days   4,000        16,000\n2. Implant                    64,400\n3. Surgeon fees                    78,000\n4. Operation theatre charges                    24,900\n\nEstimated total            1,83,300\nAdvance payable            20,000\n"
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\eval_a2_personal.py",
+    "argv": [],
+    "git": {
+      "commit": "097e9aa66e7c",
+      "dirty": false,
+      "branch": "lead/engine"
+    },
+    "seed": 20261111,
+    "utc": "2026-11-27T06:16:00+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\policy_specs\\wordings": {
+        "exists": true,
+        "files": 130,
+        "bytes": 1953700,
+        "listing_digest": "22df622540897bfd"
+      }
+    }
+  }
+}
