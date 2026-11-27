@@ -180,7 +180,11 @@ def main() -> None:
         pol = sum(r["policies_same_answer_digits"] for r in sel)
         tot = sum(r["policies"] for r in sel)
         lines.append(f"| {name} | {ci(k, len(sel))} | {pol}/{tot} ({pol / tot:.1%}) |")
-    lines += ["", "Sarvam cost: $0.0147 for 138 s of audio (A1_advisor ledger). "
+    lines += ["", "Earlier run (26 Nov 2026, before number words were read as digits in "
+              "`bima.assistant.numwords`, `reports/A1_advisor.md`): Sarvam 24/30 and Whisper "
+              "20/30 as written; 28/30 and 23/30 with digits. Superseded by the table above; "
+              "the transcripts and the 30 clips are unchanged, only the explainer changed.",
+              "", "Sarvam cost: $0.0147 for 138 s of audio (A1_advisor ledger). "
               "Whisper ran locally on the lab GPU and is a comparison, not the product's path.",
               "", "## Clips not right on every policy", "",
               "| System | Clip | Policies right | With digits | Script | Transcript |",
