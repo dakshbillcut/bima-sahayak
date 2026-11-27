@@ -97,15 +97,27 @@ def main() -> None:
         result = RESULT.with_name(f"b4_crawl_{batch}.json")
     names = args or list(SEEDS)
     prior = json.loads(result.read_text(encoding="utf-8"))["insurers"] if result.exists() else {}
+    # Resume: documents an interrupted run of this batch already fetched (its log) are not requested again.
+    fetched: dict[str, set[str]] = {}
+    if log.exists():
+        with log.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["kind"] == "pdf" and r["status"] not in ("skipped", "error"):
+                    fetched.setdefault(r["insurer"], set()).add(r["url"])
     crawler = PoliteCrawler(log)
     held = held_shas()
     try:
         for name in names:
             general = name not in WHOLE_SITE
             res = crawler.crawl(name, SEEDS[name], OUT / name, held_sha=held, max_pdfs=150,
-                                want=HEALTH if general else None, prefer=HEALTH_PAGES if general else None)
+                                want=HEALTH if general else None, prefer=HEALTH_PAGES if general else None,
+                                skip_docs=fetched.get(name))
             prior[name] = {k: v for k, v in asdict(res).items() if k != "files"} | {
                 "files": len(res.files)}
+            if fetched.get(name):
+                prior[name]["resumed"] = (f"run interrupted on 27 Nov at 06:43 UTC; {len(fetched[name])} document "
+                                          "requests from the first run were not repeated (their files are on disk "
+                                          "and are not counted in 'files')")
             print(json.dumps(prior[name]), flush=True)
             write_json(result, {"insurers": prior, "log": str(log.relative_to(ROOT))}, script=__file__)
     finally:

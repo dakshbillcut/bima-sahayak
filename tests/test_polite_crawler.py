@@ -69,3 +69,13 @@ def test_disallowed_page_is_skipped_and_logged(tmp_path):
     c.close()
     rows = list(csv.DictReader((tmp_path / "log.csv").open(encoding="utf-8")))
     assert any(r["status"] == "skipped" and r["robots"] == "disallowed" for r in rows)
+
+
+def test_resumed_run_does_not_request_documents_already_fetched(tmp_path):
+    c = _crawler(tmp_path, ROUTES)
+    done = {"https://example.in/docs/health-policy-wording.pdf"}
+    res = c.crawl("x", ["https://example.in/"], tmp_path / "out", skip_docs=done)
+    c.close()
+    assert res.files == ["docs_motor-policy-wording.pdf"]
+    rows = list(csv.DictReader((tmp_path / "log.csv").open(encoding="utf-8")))
+    assert not any(r["url"] in done for r in rows)

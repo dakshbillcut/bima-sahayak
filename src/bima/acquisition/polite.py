@@ -126,13 +126,16 @@ class PoliteCrawler:
 
     def crawl(self, insurer: str, seeds: list[str], out_dir: Path, *, max_pages: int = 120,
               max_pdfs: int = 400, held_sha: set[str] | None = None,
-              want: re.Pattern | None = None, prefer: re.Pattern | None = None) -> CrawlResult:
+              want: re.Pattern | None = None, prefer: re.Pattern | None = None,
+              skip_docs: set[str] | None = None) -> CrawlResult:
         """Breadth-first crawl of one insurer's own site.
 
         ``want``, when given, narrows documents further: the link (address and
         text) must also match it (B4, 27 Nov: health documents at a general
         insurer). ``prefer`` replaces the default product-page pattern that
-        decides which pages are visited first.
+        decides which pages are visited first. ``skip_docs`` are document
+        addresses an earlier, interrupted run already fetched (read from its
+        log): they are not requested again.
         """
         host = urlparse(seeds[0]).netloc
         res = CrawlResult(insurer, host)
@@ -187,6 +190,8 @@ class PoliteCrawler:
                         continue
                     if urlparse(link).netloc != host and not urlparse(link).netloc.endswith(
                             host.split(".", 1)[-1]):
+                        continue
+                    if skip_docs and link in skip_docs:
                         continue
                     link_host = urlparse(link).netloc
                     if link_host != host and link_host not in other_robots:
