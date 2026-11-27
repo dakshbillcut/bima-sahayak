@@ -1,0 +1,80 @@
+{
+ "arm": "dec",
+ "name": "dec",
+ "base_model": "openai/whisper-medium",
+ "lora": {
+  "r": 32,
+  "alpha": 64,
+  "dropout": 0.05,
+  "target_modules": ".*decoder\\.layers\\.\\d+\\.(self_attn|encoder_attn)\\.(q_proj|k_proj|v_proj|out_proj)"
+ },
+ "lr": 0.0005,
+ "warmup": 50,
+ "epochs_max": 3,
+ "batch": 8,
+ "accum": 2,
+ "eval_every": 150,
+ "patience": 4,
+ "train_clips": 2867,
+ "dev_clips": 210,
+ "steps_run": 537,
+ "base_dev_wer": 0.2729591836734694,
+ "base_dev_wer_by_lang": {
+  "hi": 0.4303,
+  "en": 0.0693
+ },
+ "best_dev_wer": 0.022534013605442178,
+ "best_step": 450,
+ "fallback_condition_met": false,
+ "adapter_dir": "models/voice_adapt/dec",
+ "log": [
+  {
+   "step": 0,
+   "dev_wer": 0.2729591836734694,
+   "dev_wer_by_lang": {
+    "hi": 0.4303,
+    "en": 0.0693
+   },
+   "note": "base model"
+  },
+  {
+   "step": 150,
+   "epoch": 0,
+   "dev_wer": 0.05782312925170068,
+   "dev_wer_by_lang": {
+    "hi": 0.0874,
+    "en": 0.0195
+   },
+   "train_loss": 0.11128666751086712,
+   "seconds": 344
+  },
+  {
+   "step": 300,
+   "epoch": 1,
+   "dev_wer": 0.029336734693877552,
+   "dev_wer_by_lang": {
+    "hi": 0.0452,
+    "en": 0.0088
+   },
+   "train_loss": 0.0557220259681344,
+   "seconds": 689
+  },
+  {
+   "step": 450,
+   "epoch": 2,
+   "dev_wer": 0.022534013605442178,
+   "dev_wer_by_lang": {
+    "hi": 0.0332,
+    "en": 0.0088
+   },
+   "train_loss": 0.023540192819200455,
+   "seconds": 1036
+  }
+ ],
+ "gpu": "NVIDIA RTX A4000",
+ "seconds": 1179,
+ "command": "python scripts/voice_adapt_train.py --arm dec",
+ "commit": "9cd4228",
+ "date": "2026-11-27",
+ "data": "data/voice/adapt/sentences.csv sha256 in data/manifests/voice_adapt_sentences.sha256"
+}

@@ -56,9 +56,9 @@ LARGE = "Whisper large-v3 (reference)"
 
 #: The product's number-word normaliser (A1 advisor, `bima.assistant.numwords.normalise`),
 #: used for the primary "with normalisation" scores at the lead's request
-#: (docs/VOICE_ADAPT.md addendum A3). Until lead/a1-advisor is merged it is
-#: read from that branch's blob, unchanged.
-PRODUCT_NORMALISER_REF = "lead/a1-advisor:src/bima/assistant/numwords.py"
+#: (docs/VOICE_ADAPT.md addendum A3). Until lead/voice is merged into main it is
+#: read from main's blob (e20d8cf, the same blob lead/a1-advisor had), unchanged.
+PRODUCT_NORMALISER_REF = "main:src/bima/assistant/numwords.py"
 
 
 def product_normaliser():
