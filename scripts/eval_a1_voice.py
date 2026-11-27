@@ -89,6 +89,9 @@ def read(path: Path, col: str) -> dict[str, str]:
 
 
 def main() -> None:
+    # Stamped before any output is written, so "dirty" means the code or inputs.
+    prov = stamp(script=__file__, seed=None, inputs=[VOICE / "references.csv",
+                                                     *(p for p, _ in SYSTEMS.values())])
     specs = [PolicySpec.model_validate_json(Path(p).read_text(encoding="utf-8"))
              for p in sorted(glob.glob(str(ROOT / "data/policy_specs/wordings/*.json")))]
     refs = read(VOICE / "references.csv", "script_text")
@@ -192,10 +195,8 @@ def main() -> None:
               + ", ".join(f"{k} ({v})" for k, v in OUT_OF_EXPLAINER_SCOPE.items())
               + ". For these, agreement still shows the transcript reached the same "
               "clauses, but the answer itself is not the feature's.", ""]
-    prov = stamp(script=__file__, seed=None, inputs=[VOICE / "references.csv",
-                                                     *(p for p, _ in SYSTEMS.values())])
     git = prov["git"] or {}
-    lines += [f"Provenance: `python {prov['script']}` at git `{git.get('commit')}`"
+    lines += [f"Provenance: `python {prov['script'].replace(chr(92), '/')}` at git `{git.get('commit')}`"
               f"{' (uncommitted changes)' if git.get('dirty') else ''}, {prov['utc']}, "
               "offline, no paid call.", ""]
     OUT_MD.write_bytes("\n".join(lines).encode("utf-8"))
