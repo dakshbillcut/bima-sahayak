@@ -400,6 +400,7 @@ def score_dialogues(arm: str) -> dict | None:
     for r in rows:
         by[r["dialogue"]].append(r)
     slots, strict, success, describe, per_slot = [], [], [], [], defaultdict(list)
+    ages_only, ages_slots = [], []
     per_lang: dict[str, list] = defaultdict(list)
     cluster = []
     for did, d in ds.items():
@@ -422,6 +423,15 @@ def score_dialogues(arm: str) -> dict | None:
         ok = done and all(rights) and final["fit_ready"] and all(t["lock_passed"]
                                                                   for t in turns)
         success.append(ok)
+        # Post hoc (not pre-registered): members scored on ages alone.
+        ages = [done and (sc.slot_right(sl, w, (got.get(sl) or {}).get("value"))
+                          if sl != "members" else
+                          sorted(m["age"] for m in w) == sorted(
+                              m["age"] for m in ((got.get(sl) or {}).get("value") or [])))
+                for sl, w in d["expected"].items()]
+        ages_only.append(done and all(ages) and final["fit_ready"]
+                         and all(t["lock_passed"] for t in turns))
+        ages_slots.extend(ages)
         if arm != "template" and done:
             describe.append(final["fell_back"] or any(
                 t in ("get_fit_report", "get_policy_details") for t in final["tools_by_model"]))
@@ -440,6 +450,10 @@ def score_dialogues(arm: str) -> dict | None:
            "per_language": {k: _w(sum(v), len(v)) for k, v in per_lang.items()},
            "dialogues_all_slots_right": _w(sum(all(x) for x in cluster), len(cluster)),
            "task_success": _w(sum(success), len(success)),
+           "post_hoc_members_by_age_only": {
+               "slot_accuracy": _w(sum(ages_slots), len(ages_slots)),
+               "task_success": _w(sum(ages_only), len(ages_only)),
+               "note": "not pre-registered: a member's sex is not compared"},
            "failed_dialogues": [did for did, ok in zip(ds, success, strict=True) if not ok]}
     if arm != "template":
         out["final_reply_describes_report"] = _w(sum(describe), len(describe))
