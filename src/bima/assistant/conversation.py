@@ -82,7 +82,7 @@ QUESTIONS = {
 def question_facts(slot: str, lang: str) -> Facts:
     """The example figures in a fixed question ("5 lakh or 10 lakh"). They are
     constants of the template, not statements about any policy."""
-    return tools.facts_in(QUESTIONS[slot][lang])
+    return text_facts(QUESTIONS[slot][lang])
 
 
 # ------------------------------------------------------------- the profile
@@ -305,7 +305,7 @@ def turn(payload: dict, *, today: date | None = None, client=None) -> dict:
     profile = apply(profile, ex, asking)
     intent = _intent(message, ex, spec)
     calls: list[dict] = []
-    facts = tools.facts_in(normalise(message)) | tools.facts_in(message) | profile_facts(profile)
+    facts = text_facts(message) | profile_facts(profile)
     answer = summary = None
 
     if intent == "explain":
@@ -356,8 +356,21 @@ def turn(payload: dict, *, today: date | None = None, client=None) -> dict:
     }
 
 
+def text_facts(text: str) -> Facts:
+    """Every figure a piece of text states, number words included."""
+    return (tools.facts_in(text) | tools.facts_in(normalise(text))
+            | tools.facts_in(normalise(text, mark_amounts=True)))
+
+
 def _lock(text: str, facts: Facts) -> dict:
+    """The fact lock on the text as written and with its number words as
+    digits ("दस लाख" is checked as an amount)."""
     violations = [v.as_dict() for v in verify(text, facts)]
+    seen = {(v["kind"], v["normalised"]) for v in violations}
+    for v in verify(normalise(text, mark_amounts=True), facts):
+        if (v.kind, v.normalised) not in seen:
+            seen.add((v.kind, v.normalised))
+            violations.append(v.as_dict())
     for m in ADVICE.finditer(text):
         violations.append({"kind": "advice", "raw": m.group(0), "normalised": m.group(0),
                            "reason": "the advisor does not recommend or judge a policy"})

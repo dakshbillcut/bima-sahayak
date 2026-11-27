@@ -248,3 +248,11 @@ def test_a_hindi_message_made_only_of_number_words_is_still_hindi():
     r = _turn("दस लाख", profile={"members": [{"age": 64}]}, asking="sum_insured")
     assert r["reply"]["lang"] == "hi"
     assert r["profile"]["sum_insured"]["value"] == 1000000.0
+
+
+def test_amounts_in_number_words_are_checked():
+    facts = conv.text_facts("cover of 10 lakh")
+    assert conv.lock("आपका कवर दस लाख है", facts)["passed"]
+    bad = conv.lock("आपको बयालीस हज़ार देने होंगे", facts)
+    assert not bad["passed"] and bad["violations"][0]["kind"] == "amount"
+    assert not conv.lock("you would pay forty two thousand rupees", facts)["passed"]

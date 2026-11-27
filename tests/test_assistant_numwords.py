@@ -76,6 +76,7 @@ def test_every_hindi_number_from_one_to_ninety_nine_has_one_value():
     "Is there a second opinion cover?",       # ordinals are not changed
     "Section 4.1 and Excl02",
     "What is 64?",
+    "a room at Rs 5000 a day",
 ])
 def test_words_that_are_not_figures_are_left_alone(text):
     assert normalise(text) == text.translate(str.maketrans("०१२३४५६७८९", "0123456789"))

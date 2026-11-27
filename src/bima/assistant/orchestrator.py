@@ -210,6 +210,7 @@ def run(*, message: str, lang: str, profile: NeedsProfile, ex: slots.Extracted, 
         text, msg = _loop(client, messages, state)
         attempts = 1
         check = conv.lock(text, state.facts, lang)
+        first = list(check["violations"])
         if not check["passed"]:
             messages.append({"role": "assistant", "content": msg["content"]})
             messages.append({"role": "user", "content": (
@@ -228,10 +229,12 @@ def run(*, message: str, lang: str, profile: NeedsProfile, ex: slots.Extracted, 
             if not check["passed"]:
                 return _fallback(template, lang, base_facts, profile, client, attempts,
                                  "the model's reply failed the fact check twice", state,
-                                 first_violations=check["violations"])
+                                 first_violations=first + check["violations"])
         return {"text": text, "lang": lang, "source": "model", "model": client.model,
                 "cached": all(c.cached for c in client.calls), "attempts": attempts,
-                "fell_back": False, "fallback_reason": None, "model_violations": [],
+                # What the lock caught before the reply returned (step 5
+                # reports this rate per fault type).
+                "fell_back": False, "fallback_reason": None, "model_violations": first,
                 "lock": check,
                 "cost_usd": round(client.spent_usd, 6), "profile": state.profile,
                 "tool_calls": state.calls, "summary": True if state.summary_used else None}

@@ -20,7 +20,7 @@ Rules, chosen so that ordinary words are not turned into figures:
 * A small number can follow only a multiplier ("thousand five") or, in
   English, a tens word ("sixty four"). "दो तीन दिन" ("two or three days") stays
   two figures.
-* **Ambiguous words** convert only before a unit (day, month, year, साल,
+* **Ambiguous words** convert only before a unit ("a" only before a multiplier) (day, month, year, साल,
   महीने, rupees ...) or a multiplier: "one" ("one of the exclusions"), "a"
   ("a hundred"), "एक" (also an article), "दो" (also "give": "बता दो") and
   Hinglish "do" (also English "do"). "डेढ़" (1.5) and "ढाई" (2.5) likewise.
@@ -131,8 +131,12 @@ def _fmt(value: Decimal) -> str:
     return format(value.normalize(), "f")
 
 
-def normalise(text: str) -> str:
-    """``text`` with every number written in words as digits (see the module doc)."""
+def normalise(text: str, *, mark_amounts: bool = False) -> str:
+    """``text`` with every number written in words as digits (see the module doc).
+
+    With ``mark_amounts``, a figure written with thousand, lakh or crore (any
+    language) is followed by "rupees", so the fact lock reads "दस लाख" as the
+    amount it is. Used only for checking, never for display or search."""
     text = text.translate(_DEVANAGARI_DIGITS)
     text = _GROUPED.sub(lambda m: m.group(0).replace(",", ""), text)
     text = _HYPHEN.sub(r"\1 \2", text)
@@ -145,25 +149,28 @@ def normalise(text: str) -> str:
         if run is None:
             i += 1
             continue
-        j, value = run
+        j, value, big = run
         first, last = tokens[i], tokens[j - 1]
         pre, _, _ = _split(first.group(0))
         _, _, post = _split(last.group(0))
         out.append(text[pos:first.start()])
-        out.append(f"{pre}{_fmt(value)}{post}")
+        unit = " rupees" if mark_amounts and big else ""
+        out.append(f"{pre}{_fmt(value)}{unit}{post}")
         pos = last.end()
         i = j
     out.append(text[pos:])
     return "".join(out)
 
 
-def _run(tokens: list[re.Match], i: int) -> tuple[int, Decimal] | None:
-    """(end index, value) of the figure starting at token ``i``, or None."""
+def _run(tokens: list[re.Match], i: int) -> tuple[int, Decimal, bool] | None:
+    """(end index, value, written with thousand or more) of the figure starting
+    at token ``i``, or None."""
     total, current = Decimal(0), Decimal(0)
     has_word = has_multiplier = False
     last_kind: str | None = None          # "tens", "small", "digits", "mult", "and"
     j = i
     ambiguous_only = False
+    big = False
     while j < len(tokens):
         pre, core, post = _split(tokens[j].group(0))
         if j > i and pre:
@@ -185,6 +192,7 @@ def _run(tokens: list[re.Match], i: int) -> tuple[int, Decimal] | None:
                 total += base * mult
                 current = Decimal(0)
             has_multiplier = True
+            big = big or mult >= 1000
             last_kind = "mult"
         elif small is not None and (
                 last_kind is None or last_kind in ("mult", "and")
@@ -205,11 +213,13 @@ def _run(tokens: list[re.Match], i: int) -> tuple[int, Decimal] | None:
         return None
     if ambiguous_only and not has_multiplier:
         nxt = _split(tokens[j].group(0))[1] if j < len(tokens) else ""
-        if j - i != 1 or _key(nxt) not in UNITS:
+        first = _split(tokens[i].group(0))[1].lower()
+        # "a" is a number only before a multiplier: "₹5,000 a day" is a rate.
+        if j - i != 1 or _key(nxt) not in UNITS or first == "a":
             return None
     elif not (has_word or has_multiplier):
         return None                       # digits alone stay as typed
-    return j, total + current
+    return j, total + current, big
 
 
 def value_of(text: str) -> int | float | None:
