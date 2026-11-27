@@ -502,6 +502,106 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "100000",
+    "200000",
+    "300000",
+    "400000",
+    "500000",
+    "1000000",
+    "1500000"
+   ],
+   "min_amount": "100000",
+   "max_amount": "1500000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "10c99ba09f666f6d",
+    "page": 54,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs & 5Lacs",
+    "bbox": null
+   },
+   {
+    "doc_id": "10c99ba09f666f6d",
+    "page": 55,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs, 5Lacs, 10Lacs & 15Lacs",
+    "bbox": null
+   },
+   {
+    "doc_id": "10c99ba09f666f6d",
+    "page": 56,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured: 5Lacs, 10Lacs & 15Lacs",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "10c99ba09f666f6d",
+    "page": 12,
+    "clause_id": "maternity_cover",
+    "quote": "c. The female Insured Person in respect of whom a claim for Maternity Beneﬁts is made must have been covered as Product Name: Heartbeat | Product UIN: MAXHLIP21175V062",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": 48,
+  "evidence": [
+   {
+    "doc_id": "10c99ba09f666f6d",
+    "page": 54,
+    "clause_id": "maternity_waiting_months",
+    "quote": "ransplant Emergency Ambulance Pharmacy and diagnostic services HIV / AIDS (waiting period of 4 years) Emergency assistan",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

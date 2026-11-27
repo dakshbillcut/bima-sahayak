@@ -492,6 +492,75 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "maternity_cover",
+    "quote": "s from the date of discharge from the hospital III(G) 11. \u0007Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section up to Rs.50,000/- per policy period III(H) 12. \u0007Organ Donor Expenses",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "50000",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "dee7ad7164961f85",
+    "page": 2,
+    "clause_id": "maternity_sub_limit",
+    "quote": "spital III(G) 11. \u0007Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section up to Rs.50,000/- per policy perio",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

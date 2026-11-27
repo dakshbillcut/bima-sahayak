@@ -426,6 +426,84 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": {
+   "value": 1,
+   "unit": "days"
+  },
+  "evidence": [
+   {
+    "doc_id": "d0eeff62adc29d61",
+    "page": 35,
+    "clause_id": "entry_age_min",
+    "quote": "as agreed with the Policyholder. Minimum Entry Age Maximum Entry Age 1 day No Limit Product Name: Group Activ Health, Produ",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_max": {
+  "value": {
+   "value": null,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "d0eeff62adc29d61",
+    "page": 35,
+    "clause_id": "entry_age_max",
+    "quote": "as agreed with the Policyholder. Minimum Entry Age Maximum Entry Age 1 day No Limit Product Name: Group Activ Health, Produ",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "d0eeff62adc29d61",
+    "page": 21,
+    "clause_id": "maternity_cover",
+    "quote": "25. Maternity Beneﬁt We will cover Medical Expenses incurred in respect of a female Insured Pe",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

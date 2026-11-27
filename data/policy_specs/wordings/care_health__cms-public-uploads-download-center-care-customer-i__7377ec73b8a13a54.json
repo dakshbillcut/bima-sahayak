@@ -433,6 +433,83 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 5,
+    "clause_id": "maternity_cover",
+    "quote": "e India. r r r r r Up to Sum Insured r r r Clause 3.1.14 Maternity Cover – We will pay up to a specified amount, for the Medical Expenses assoc",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": 24,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 5,
+    "clause_id": "maternity_waiting_months",
+    "quote": "provided that : - The delivery occurs after the completion of a waiting period of 24 months since the r r r r",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_sub_limit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "100000",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 5,
+    "clause_id": "maternity_sub_limit",
+    "quote": "or above) for the delivery of a child, provided that : - The delivery occurs after the completion of a waiting period of 24 months since the r r r r r up to Rs 1 Lac up to Rs 2 Lac r",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

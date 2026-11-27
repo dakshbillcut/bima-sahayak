@@ -45,6 +45,7 @@ from ..schemas.policy_spec import (
 )
 from ..schemas.provenance import Evidence, Sourced
 from .cis_parser import UIN
+from .eligibility import entry_ages, maternity, sum_insured_options
 from .wording_parser import (
     HEAD_SYNONYMS,
     PROPORTIONATE,
@@ -1056,6 +1057,29 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
     if excl:
         found.append("exclusions")
 
+    # Eligibility facts (A1's filter_eligible), from parsing/eligibility.py.
+    ages = entry_ages(doc)
+    si_opts = sum_insured_options(doc)
+    mat, mat_note = maternity(doc, any(e.code == "Excl18" for e, _ in excl))
+    if mat_note:
+        notes.append(mat_note)
+
+    def elig(hit: Hit | None, clause: str, reason: str = "not stated in document"):
+        if hit is None:
+            return absent(reason)
+        found.append(clause)
+        return _src(doc, hit, clause)
+
+    if si_opts:
+        found.append("sum_insured_options")
+        si_field = Sourced(value=si_opts[0],
+                           evidence=[Evidence(doc_id=doc.doc_id, page=h.page,
+                                              clause_id="sum_insured_options", quote=h.quote)
+                                     for h in si_opts[1]],
+                           confidence=1.0, extractor=EXTRACTOR)
+    else:
+        si_field = absent("not stated in document (usually on the prospectus or schedule)")
+
     uin = UIN.search(doc.full.upper())
     exempt_field = (opt(exempt, "proportionate_exempt_heads") if exempt
                     else absent("wording does not name heads exempt from "
@@ -1089,6 +1113,15 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         ambulance_benefit=opt(amb, "ambulance"),
         waiting_periods=wait_field,
         exclusions=excl_field,
+        entry_age_min=elig(ages.get("min"), "entry_age_min"),
+        entry_age_max=elig(ages.get("max"), "entry_age_max"),
+        child_entry_age_min=elig(ages.get("child_min"), "child_entry_age_min"),
+        child_entry_age_max=elig(ages.get("child_max"), "child_entry_age_max"),
+        sum_insured_options=si_field,
+        maternity_cover=elig(mat.get("cover"), "maternity_cover",
+                             mat_note or "not stated in document"),
+        maternity_waiting_months=elig(mat.get("waiting_months"), "maternity_waiting_months"),
+        maternity_sub_limit=elig(mat.get("sub_limit"), "maternity_sub_limit"),
         claims_procedure=ClaimsProcedure(
             cashless_preauth_hours=absent(), emergency_intimation_hours=absent(),
             planned_intimation_hours=absent(), document_submission_days=absent()),

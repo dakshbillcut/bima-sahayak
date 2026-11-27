@@ -571,6 +571,98 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "100000",
+    "200000",
+    "300000",
+    "400000",
+    "500000",
+    "1000000",
+    "1500000"
+   ],
+   "min_amount": "100000",
+   "max_amount": "1500000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "b54af2ed017bbeda",
+    "page": 52,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs & 5Lacs",
+    "bbox": null
+   },
+   {
+    "doc_id": "b54af2ed017bbeda",
+    "page": 53,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured: 1Lacs, 2Lacs, 3Lacs, 4Lacs, 5Lacs, 10Lacs & 15Lacs",
+    "bbox": null
+   },
+   {
+    "doc_id": "b54af2ed017bbeda",
+    "page": 54,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured: 5Lacs, 10 Lacs & 15 Lacs",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "b54af2ed017bbeda",
+    "page": 12,
+    "clause_id": "maternity_cover",
+    "quote": "c. The female Insured Person in respect of whom a claim for Maternity Benefits is made must have been covered as an Insured Person for a period of 24 months of continuo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

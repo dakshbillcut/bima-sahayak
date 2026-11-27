@@ -432,6 +432,132 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": {
+   "value": 18,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 46,
+    "clause_id": "entry_age_min",
+    "quote": "- Product Beneﬁt Table In-built Covers Minimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Indivi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_max": {
+  "value": {
+   "value": null,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 46,
+    "clause_id": "entry_age_max",
+    "quote": "- Product Beneﬁt Table In-built Covers Minimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Indivi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_min": {
+  "value": {
+   "value": 91,
+   "unit": "days"
+  },
+  "evidence": [
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 46,
+    "clause_id": "child_entry_age_min",
+    "quote": "inimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Individual) - 91 Days to 25 Years Individual – minimum age of entry - 5 Y",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_max": {
+  "value": {
+   "value": 25,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 46,
+    "clause_id": "child_entry_age_max",
+    "quote": "inimum - 18 Years, Maximum - No capping Dependent Child (Floater / Multi Individual) - 91 Days to 25 Years Individual – minimum age of entry - 5 Y",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "1000000",
+    "1500000",
+    "2000000",
+    "2500000"
+   ],
+   "min_amount": "1000000",
+   "max_amount": "2500000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 47,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured Options - INR 10 Lacs, INR 15 Lacs, INR 20 Lacs and INR 25 Lacs",
+    "bbox": null
+   },
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 47,
+    "clause_id": "sum_insured_options",
+    "quote": "Base Sum Insured Options - INR 10 Lacs, INR 15 Lacs, INR 20 Lacs, INR 25 Lacs",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "73ff738922e11968",
+    "page": 13,
+    "clause_id": "maternity_cover",
+    "quote": "D.1.18. Maternity Expenses (Code-Excl18): a) Medical treatment expenses traceable to childbirth (including complicate",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

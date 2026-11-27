@@ -31,7 +31,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from enum import Enum
-from typing import ClassVar
+from typing import ClassVar, Literal
 
 from pydantic import BaseModel, Field
 
@@ -163,6 +163,60 @@ class Exclusion(BaseModel):
     permanent: bool = True
 
 
+class AgeBound(BaseModel):
+    """An entry-age limit as the wording states it ("91 days", "18 years").
+
+    ``value=None`` means the wording says there is **no** such limit ("Maximum
+    - No capping", "no upper age limit"). A limit the wording does not mention
+    at all is not an AgeBound: the enclosing ``Sourced`` is absent instead.
+    """
+
+    value: int | None = Field(None, ge=0)
+    unit: Literal["days", "months", "years"] = "years"
+
+    model_config = {"frozen": True}
+
+    @property
+    def no_limit(self) -> bool:
+        return self.value is None
+
+    @property
+    def years(self) -> Decimal | None:
+        """The limit in years (days / 365, months / 12), or None for no limit."""
+        if self.value is None:
+            return None
+        if self.unit == "years":
+            return Decimal(self.value)
+        per = Decimal(365) if self.unit == "days" else Decimal(12)
+        return (Decimal(self.value) / per).quantize(Decimal("0.001"))
+
+
+class SumInsuredOptions(BaseModel):
+    """The sums insured a buyer can choose, as the wording lists them.
+
+    ``amounts`` holds every amount the wording names, ascending, in rupees. A
+    range ("50k to 10L in multiples of 50k") is stored as its two ends with
+    ``step``, and ``is_range`` says so. Lists for several plans in one wording
+    are merged, so a value inside [min_amount, max_amount] may belong to only
+    some plans.
+    """
+
+    amounts: list[Decimal] = Field(..., min_length=1)
+    min_amount: Decimal
+    max_amount: Decimal
+    is_range: bool = False
+    step: Decimal | None = None
+
+
+#: How a wording treats maternity: in the base cover, as an optional cover or
+#: plan the buyer chooses, or excluded (IRDAI Excl18 with no maternity benefit).
+MaternityCover = Literal["base", "optional", "excluded"]
+
+
+def _not_stated() -> Sourced:
+    return Sourced(value=None, evidence=[], confidence=1.0, extractor="not stated in document")
+
+
 class ClaimsProcedure(BaseModel):
     """Deadlines the insured must meet. Breaching these is a common denial ground."""
 
@@ -221,6 +275,25 @@ class PolicySpec(BaseModel):
     # ---- time bars and exclusions ---------------------------------------
     waiting_periods: Sourced[list[WaitingPeriod]]
     exclusions: Sourced[list[Exclusion]]
+
+    # ---- eligibility (read since 27 Nov 2026; older specs load with these
+    # absent). For A1's ``filter_eligible``. Each is read from the wording
+    # with its page and quote, or absent with "not stated in document".
+    #: Minimum entry age for adults, or for every insured person when the
+    #: wording gives one range without an adult/child split.
+    entry_age_min: Sourced[AgeBound | None] = Field(default_factory=_not_stated)
+    #: Maximum entry age, same scope. ``AgeBound(value=None)`` = "no limit".
+    entry_age_max: Sourced[AgeBound | None] = Field(default_factory=_not_stated)
+    #: Entry ages for dependent children, only where stated separately.
+    child_entry_age_min: Sourced[AgeBound | None] = Field(default_factory=_not_stated)
+    child_entry_age_max: Sourced[AgeBound | None] = Field(default_factory=_not_stated)
+    sum_insured_options: Sourced[SumInsuredOptions | None] = Field(default_factory=_not_stated)
+    maternity_cover: Sourced[MaternityCover | None] = Field(default_factory=_not_stated)
+    #: The maternity waiting period in months (also in ``waiting_periods`` as
+    #: kind "maternity" when read there).
+    maternity_waiting_months: Sourced[int | None] = Field(default_factory=_not_stated)
+    #: A rupee or %-of-sum-insured cap on maternity, per delivery or event.
+    maternity_sub_limit: Sourced[Limit | None] = Field(default_factory=_not_stated)
 
     # ---- process ---------------------------------------------------------
     claims_procedure: ClaimsProcedure

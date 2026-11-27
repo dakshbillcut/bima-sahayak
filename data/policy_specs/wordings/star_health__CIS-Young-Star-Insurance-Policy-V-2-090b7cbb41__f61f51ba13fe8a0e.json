@@ -503,6 +503,75 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "optional",
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "5 / 2025 3 / 14 Coverage Available only under Gold Plan 16. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section (including pre-natal and post natal expenses) up to Rs.30,000/- per delivery is payable III (1) 17. \u0007Hospital Cash",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "30000",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "maternity_sub_limit",
+    "quote": "under Gold Plan 16. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section (including pre-natal and post natal expenses) up to Rs.30,000/- per delivery is p",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,

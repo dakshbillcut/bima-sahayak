@@ -460,6 +460,106 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "entry_age_min": {
+  "value": {
+   "value": 18,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "5af2c7d73d1da155",
+    "page": 40,
+    "clause_id": "entry_age_min",
+    "quote": "lacs 25 lacs 25 lacs/50 lacs Notes: - Entry age for Adults is 18 years - 65 Years (last birthday) and from 91 days to 21",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_max": {
+  "value": {
+   "value": 65,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "5af2c7d73d1da155",
+    "page": 40,
+    "clause_id": "entry_age_max",
+    "quote": "lacs 25 lacs 25 lacs/50 lacs Notes: - Entry age for Adults is 18 years - 65 Years (last birthday) and from 91 days to 21",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_min": {
+  "value": {
+   "value": 91,
+   "unit": "days"
+  },
+  "evidence": [
+   {
+    "doc_id": "5af2c7d73d1da155",
+    "page": 40,
+    "clause_id": "child_entry_age_min",
+    "quote": "18 years - 65 Years (last birthday) and from 91 days to 21 years (last birthday) for children (dependent children). - All benefits",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_max": {
+  "value": {
+   "value": 21,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "5af2c7d73d1da155",
+    "page": 40,
+    "clause_id": "child_entry_age_max",
+    "quote": "18 years - 65 Years (last birthday) and from 91 days to 21 years (last birthday) for children (dependent children). - All benefits",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "5af2c7d73d1da155",
+    "page": 22,
+    "clause_id": "maternity_cover",
+    "quote": "c. Gestational Surrogacy d. Reversal of sterilization XVIII. Maternity (Code-Excl18) a. Medical treatment expenses traceable to childbirth (including com",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "claims_procedure": {
   "cashless_preauth_hours": {
    "value": null,
