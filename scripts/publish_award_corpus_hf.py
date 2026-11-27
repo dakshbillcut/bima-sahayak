@@ -18,6 +18,14 @@ it on the website before anyone else can.
     python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name>          # dry run
     python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --publish
     python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --record   # read back, write results/b9_upload.json
+    python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --squash-history
+    python scripts/publish_award_corpus_hf.py --repo <hf-user>/<dataset-name> --go-public
+
+``--squash-history`` folds every earlier commit into the current one and
+permanently deletes the LFS files no longer referenced, so earlier private
+revisions (before the 28 Nov ID masking) can't be fetched once the dataset is
+public. ``--go-public`` refuses unless the history is a single commit and the
+gates pass.
 """
 from __future__ import annotations
 
@@ -98,15 +106,51 @@ def record(repo: str) -> int:
     return 0
 
 
+def squash_history(repo: str) -> int:
+    """One commit left; LFS objects not in it deleted for good."""
+    from huggingface_hub import HfApi
+    api = HfApi(token=token())
+    api.super_squash_history(repo_id=repo, repo_type="dataset",
+                             commit_message="Award corpus release (history squashed: ID masking, 28 Nov 2026)")
+    head = {s.lfs.sha256 for s in api.dataset_info(repo, files_metadata=True).siblings if s.lfs}
+    stale = [f for f in api.list_lfs_files(repo_id=repo, repo_type="dataset") if f.file_oid not in head]
+    if stale:
+        api.permanently_delete_lfs_files(repo_id=repo, lfs_files=stale, repo_type="dataset")
+    commits = api.list_repo_commits(repo_id=repo, repo_type="dataset")
+    print(f"commits now: {len(commits)}; stale LFS files deleted: {len(stale)}")
+    return 0
+
+
+def go_public(repo: str) -> int:
+    from huggingface_hub import HfApi
+    api = HfApi(token=token())
+    if not all(ok for _, ok, _ in checks()):
+        print("refused: a gate is not met")
+        return 2
+    commits = api.list_repo_commits(repo_id=repo, repo_type="dataset")
+    if len(commits) != 1:
+        print(f"refused: {len(commits)} commits; run --squash-history first")
+        return 2
+    api.update_repo_settings(repo_id=repo, repo_type="dataset", private=False)
+    print(f"public: {not api.dataset_info(repo).private}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True, help="<hf-user>/<dataset-name>")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--public", action="store_true", help="make the dataset public (default private)")
     ap.add_argument("--record", action="store_true", help="read the uploaded dataset back into results/")
+    ap.add_argument("--squash-history", action="store_true", help="one commit; delete unreferenced LFS files")
+    ap.add_argument("--go-public", action="store_true", help="make an existing, squashed dataset public")
     args = ap.parse_args()
     if args.record:
         return record(args.repo)
+    if args.squash_history:
+        return squash_history(args.repo)
+    if args.go_public:
+        return go_public(args.repo)
     results = checks()
     for name, ok, why in results:
         print(f"  [{'ok' if ok else '  '}] {name}" + ("" if ok else f"  ({why})"))
