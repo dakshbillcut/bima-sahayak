@@ -1,8 +1,10 @@
 # --- data: large, and some of it is personal ------------------------------
 # Hospital bills contain patient data and must never be committed.
 data/raw/
+data/raw
 data/interim/
 data/processed/
+data/processed
 data/gold/*/
 
 data/bills/
@@ -47,6 +49,7 @@ data/manifests/_backup_*.csv
 dist/
 web/dist/
 web/node_modules/
+web/node_modules
 node_modules/
 *.bundle
 
