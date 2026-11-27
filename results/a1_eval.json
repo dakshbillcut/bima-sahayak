@@ -58,13 +58,13 @@
   },
   "eligibility_detection": {
    "tp": 1273,
-   "fp": 22,
+   "fp": 0,
    "fn": 44,
-   "precision": 0.983011583011583,
+   "precision": 1.0,
    "recall": 0.9665907365223994,
-   "f1": 0.9747320061255743,
+   "f1": 0.983011583011583,
    "precision_ci95": [
-    0.9516027655562539,
+    1.0,
     1.0
    ],
    "recall_ci95": [
@@ -72,25 +72,25 @@
     0.9790986283474853
    ],
    "f1_ci95": [
-    0.9521843825249398,
-    0.9874039938556067
+    0.9727891156462585,
+    0.9894389438943895
    ],
    "units": 100,
    "n_boot": 1000,
    "seed": 0,
    "method": "percentile bootstrap over units; F1 from pooled counts",
-   "unconfirmed": 9611,
+   "unconfirmed": 9633,
    "pairs": 11000
   },
   "eligibility_detection_adjudicated": {
    "tp": 1273,
-   "fp": 22,
+   "fp": 0,
    "fn": 0,
-   "precision": 0.983011583011583,
+   "precision": 1.0,
    "recall": 1.0,
-   "f1": 0.9914330218068536,
+   "f1": 1.0,
    "precision_ci95": [
-    0.9516027655562539,
+    1.0,
     1.0
    ],
    "recall_ci95": [
@@ -98,24 +98,24 @@
     1.0
    ],
    "f1_ci95": [
-    0.9752012882447665,
+    1.0,
     1.0
    ],
    "units": 100,
    "n_boot": 1000,
    "seed": 0,
    "method": "percentile bootstrap over units; F1 from pooled counts",
-   "unconfirmed": 9611,
+   "unconfirmed": 9633,
    "pairs": 11000
   },
   "status_mismatch_classes": {
    "A": 44,
    "D": 8,
-   "B": 22
+   "B": 2
   },
   "status_mismatch_class_meaning": {
    "A": "entry age: product 'not stated', independent 'not met': a child member, a policy that states adult entry ages only; the independent script applied the adult bounds to children (independent wrong; product right)",
-   "B": "entry age: product 'not met', independent 'met' or 'not stated': a child aged 0 against a minimum in days (e.g. 91 days); a child of 0 whole years may be 0 to 364 days old, so it cannot be decided (product wrong to exclude; adjudicated 'unconfirmed')",
+   "B": "entry age: a child aged 0 against a minimum in days (e.g. 91 days); a child of 0 whole years may be 0 to 364 days old, so it cannot be decided (adjudicated 'unconfirmed'). Before the 28 Nov fix the product said 'not met' (wrong to exclude); since, it says 'not stated' (right) and the independent script 'met'",
    "D": "maternity: product 'met' (cover stated, no planned date, so no waiting check), independent 'not stated' (it also requires a stated maternity waiting period); ADVISOR.md section 3 checks the waiting period against a planned date only (spec ambiguity; independent kept as truth)",
    "other": "not one of the above"
   },
@@ -134,22 +134,21 @@
    },
    "B": {
     "profile": "p014",
-    "doc_id": "39e454dea561b744",
-    "product": "not_eligible",
-    "independent": "unconfirmed"
+    "doc_id": "9dcb37dbebc9e6d6",
+    "product": "unconfirmed",
+    "independent": "eligible"
    }
   },
   "status_agreement": {
-   "agree": 10926,
+   "agree": 10946,
    "pairs": 11000,
    "table": {
     "eligible|eligible": 86,
     "eligible|unconfirmed": 8,
-    "not_eligible|eligible": 2,
     "not_eligible|not_eligible": 1273,
-    "not_eligible|unconfirmed": 20,
+    "unconfirmed|eligible": 2,
     "unconfirmed|not_eligible": 44,
-    "unconfirmed|unconfirmed": 9567
+    "unconfirmed|unconfirmed": 9587
    }
   },
   "per_condition": {
@@ -287,8 +286,7 @@
     "not_stated|absent": 99
    },
    "entry age, member 5 (child 0)": {
-    "not_met|absent": 11,
-    "not_stated|absent": 99
+    "not_stated|absent": 110
    },
    "entry age, member 1 (self 52)": {
     "met|absent": 33,
@@ -398,8 +396,7 @@
     "not_stated|absent": 198
    },
    "entry age, member 4 (child 0)": {
-    "not_met|absent": 11,
-    "not_stated|absent": 99
+    "not_stated|absent": 110
    },
    "entry age, member 5 (child 10)": {
     "met|absent": 11,
@@ -725,7 +722,7 @@
     "order_match_on_common_casefold": true,
     "listed": 36,
     "listed_ref": 36,
-    "first_order_difference": 3,
+    "first_order_difference": 6,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -741,7 +738,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 102,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -757,7 +754,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -773,7 +770,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 107,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -792,7 +789,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 17,
+    "first_order_difference": 20,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -808,7 +805,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 102,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -827,7 +824,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 100,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -862,7 +859,7 @@
     "order_match_on_common_casefold": true,
     "listed": 36,
     "listed_ref": 34,
-    "first_order_difference": 3,
+    "first_order_difference": 6,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -881,7 +878,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 108,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -897,7 +894,7 @@
     "order_match_on_common_casefold": true,
     "listed": 100,
     "listed_ref": 100,
-    "first_order_difference": 17,
+    "first_order_difference": 20,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -913,7 +910,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -929,7 +926,7 @@
     "order_match_on_common_casefold": true,
     "listed": 105,
     "listed_ref": 105,
-    "first_order_difference": 16,
+    "first_order_difference": 19,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -945,7 +942,7 @@
     "order_match_on_common_casefold": true,
     "listed": 45,
     "listed_ref": 45,
-    "first_order_difference": 8,
+    "first_order_difference": 11,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -959,22 +956,10 @@
     "you_pay_match": true,
     "all_match": false,
     "order_match_on_common_casefold": true,
-    "listed": 93,
+    "listed": 104,
     "listed_ref": 102,
-    "first_order_difference": 0,
-    "not_eligible_only_product": [
-     "0d5808eb960a557b",
-     "233881d6a4361174",
-     "351b69e0dcafbdce",
-     "39e454dea561b744",
-     "5af2c7d73d1da155",
-     "73ff738922e11968",
-     "83bc85d8b8c0b095",
-     "9dcb37dbebc9e6d6",
-     "c9baf8e38cb5b530",
-     "d0eeff62adc29d61",
-     "d3730667111a0c9e"
-    ],
+    "first_order_difference": 26,
+    "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
      "d36e7caf8a702cc5"
@@ -1024,7 +1009,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 108,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1040,7 +1025,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 102,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1059,7 +1044,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 107,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1078,7 +1063,7 @@
     "order_match_on_common_casefold": true,
     "listed": 98,
     "listed_ref": 98,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1094,7 +1079,7 @@
     "order_match_on_common_casefold": true,
     "listed": 98,
     "listed_ref": 98,
-    "first_order_difference": 17,
+    "first_order_difference": 20,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1110,7 +1095,7 @@
     "order_match_on_common_casefold": true,
     "listed": 41,
     "listed_ref": 41,
-    "first_order_difference": 5,
+    "first_order_difference": 8,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1177,7 +1162,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1191,22 +1176,10 @@
     "you_pay_match": true,
     "all_match": false,
     "order_match_on_common_casefold": true,
-    "listed": 98,
+    "listed": 109,
     "listed_ref": 107,
-    "first_order_difference": 0,
-    "not_eligible_only_product": [
-     "0d5808eb960a557b",
-     "233881d6a4361174",
-     "351b69e0dcafbdce",
-     "39e454dea561b744",
-     "5af2c7d73d1da155",
-     "73ff738922e11968",
-     "83bc85d8b8c0b095",
-     "9dcb37dbebc9e6d6",
-     "c9baf8e38cb5b530",
-     "d0eeff62adc29d61",
-     "d3730667111a0c9e"
-    ],
+    "first_order_difference": 21,
+    "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
      "d36e7caf8a702cc5"
@@ -1224,7 +1197,7 @@
     "order_match_on_common_casefold": true,
     "listed": 40,
     "listed_ref": 40,
-    "first_order_difference": 8,
+    "first_order_difference": 11,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1240,7 +1213,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 102,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1256,7 +1229,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 16,
+    "first_order_difference": 19,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1272,7 +1245,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1288,7 +1261,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1304,7 +1277,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1320,7 +1293,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 100,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1355,7 +1328,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1387,7 +1360,7 @@
     "order_match_on_common_casefold": true,
     "listed": 105,
     "listed_ref": 105,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1403,7 +1376,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 108,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1435,7 +1408,7 @@
     "order_match_on_common_casefold": true,
     "listed": 100,
     "listed_ref": 100,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1467,7 +1440,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1483,7 +1456,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 100,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1502,7 +1475,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 108,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1518,7 +1491,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 102,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1550,7 +1523,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 106,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1569,7 +1542,7 @@
     "order_match_on_common_casefold": true,
     "listed": 100,
     "listed_ref": 100,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1617,7 +1590,7 @@
     "order_match_on_common_casefold": true,
     "listed": 105,
     "listed_ref": 105,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1633,7 +1606,7 @@
     "order_match_on_common_casefold": true,
     "listed": 38,
     "listed_ref": 36,
-    "first_order_difference": 6,
+    "first_order_difference": 9,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1700,7 +1673,7 @@
     "order_match_on_common_casefold": true,
     "listed": 40,
     "listed_ref": 38,
-    "first_order_difference": 5,
+    "first_order_difference": 8,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1719,7 +1692,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1735,7 +1708,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1751,7 +1724,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1799,7 +1772,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1863,7 +1836,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 107,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -1882,7 +1855,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1898,7 +1871,7 @@
     "order_match_on_common_casefold": true,
     "listed": 100,
     "listed_ref": 100,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1914,7 +1887,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -1946,7 +1919,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 102,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2013,7 +1986,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 18,
+    "first_order_difference": 21,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2029,7 +2002,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 19,
+    "first_order_difference": 22,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2061,7 +2034,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2093,7 +2066,7 @@
     "order_match_on_common_casefold": true,
     "listed": 105,
     "listed_ref": 105,
-    "first_order_difference": 17,
+    "first_order_difference": 20,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2109,7 +2082,7 @@
     "order_match_on_common_casefold": true,
     "listed": 40,
     "listed_ref": 40,
-    "first_order_difference": 6,
+    "first_order_difference": 9,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2125,7 +2098,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 107,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -2179,7 +2152,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 108,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2195,7 +2168,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2227,7 +2200,7 @@
     "order_match_on_common_casefold": true,
     "listed": 108,
     "listed_ref": 108,
-    "first_order_difference": 20,
+    "first_order_difference": 23,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2313,7 +2286,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 107,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [
      "8c129bfc7b0c2613",
@@ -2367,7 +2340,7 @@
     "order_match_on_common_casefold": true,
     "listed": 102,
     "listed_ref": 102,
-    "first_order_difference": 17,
+    "first_order_difference": 20,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2383,7 +2356,7 @@
     "order_match_on_common_casefold": true,
     "listed": 109,
     "listed_ref": 109,
-    "first_order_difference": 21,
+    "first_order_difference": 24,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -2399,7 +2372,7 @@
     "order_match_on_common_casefold": true,
     "listed": 104,
     "listed_ref": 104,
-    "first_order_difference": 17,
+    "first_order_difference": 20,
     "not_eligible_only_product": [],
     "not_eligible_only_independent": [],
     "you_pay_differences": {},
@@ -4745,20 +4718,20 @@
     },
     {
      "unit": "explainer_s1:fi014:1",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "For the Star Group Health Insurance policy you selected, the waiting period for specified diseases and procedures is **12 months**. It applies to:\n\n- Cataract\n- Hernia\n- Hydrocele\n- Prostate (as written in the policy)\n- Haemorrhoid / hemorrhoid / piles\n- Fistula\n- Fissure\n- Sinusitis\n- Gall bladder / gallstone\n\nSeparately, the policy excludes expenses for a pre-existing disease (PED) and its direct complications until 36 months of continuous coverage have passed (Code Excl 01, page 1).\n\nI can check other clauses in this policy's wording if you have a specific question."
     },
     {
      "unit": "explainer_s1:fi014:1",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For the Star Group Health Insurance policy you selected, the waiting period for specified diseases and procedures is **12 months**. It applies to:\n\n- Cataract\n- Hernia\n- Hydrocele\n- Prostate (as written in the policy)\n- Haemorrhoid / hemorrhoid / piles\n- Fistula\n- Fissure\n- Sinusitis\n- Gall bladder / gallstone\n\nSeparately, the policy excludes expenses for a pre-existing disease (PED) and its direct complications until 36 months of continuous coverage have passed (Code Excl 01, page 1).\n\nI can check other clauses in this policy's wording if you have a specific question."
@@ -4937,20 +4910,20 @@
     },
     {
      "unit": "explainer_s1:fi058:1",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "The initial waiting period for FHO Accident Care is 30 days from the first policy commencement, and it applies to illness, not accidents (Section 25, page 3).\n\nSeparately, pre-existing diseases are excluded until 36 months of continuous coverage have passed (Section 11, page 8, Code Excl 01)."
     },
     {
      "unit": "explainer_s1:fi058:1",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "The initial waiting period for FHO Accident Care is 30 days from the first policy commencement, and it applies to illness, not accidents (Section 25, page 3).\n\nSeparately, pre-existing diseases are excluded until 36 months of continuous coverage have passed (Section 11, page 8, Code Excl 01)."
@@ -5177,20 +5150,20 @@
     },
     {
      "unit": "explainer_s1:hi024:1",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 महीने"
      ],
      "checker": [],
      "text": "Star Net Plus पॉलिसी में प्रारंभिक प्रतीक्षा अवधि (initial waiting period) 30 दिन है। यह बीमारी पर लागू होती है, दुर्घटना पर नहीं। यह अवधि पॉलिसी शुरू होने की पहली तारीख से गिनी जाती है।\n\nपहले से मौजूद बीमारियों (PED) के लिए अलग नियम है: 36 महीने की निरंतर कवरेज के बाद ही उनका इलाज कवर होता है (धारा कोड Excl 01, पृष्ठ 1)।\n\nयह तुलना आपके उत्तरों पर आधारित है। यह किसी लाइसेंसधारी सलाहकार की सिफारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेजों के लिंक देते हैं।"
     },
     {
      "unit": "explainer_s1:hi024:1",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 महीने"
+      "Excl 01"
      ],
      "checker": [],
      "text": "Star Net Plus पॉलिसी में प्रारंभिक प्रतीक्षा अवधि (initial waiting period) 30 दिन है। यह बीमारी पर लागू होती है, दुर्घटना पर नहीं। यह अवधि पॉलिसी शुरू होने की पहली तारीख से गिनी जाती है।\n\nपहले से मौजूद बीमारियों (PED) के लिए अलग नियम है: 36 महीने की निरंतर कवरेज के बाद ही उनका इलाज कवर होता है (धारा कोड Excl 01, पृष्ठ 1)।\n\nयह तुलना आपके उत्तरों पर आधारित है। यह किसी लाइसेंसधारी सलाहकार की सिफारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेजों के लिंक देते हैं।"
@@ -5328,20 +5301,20 @@
     },
     {
      "unit": "explainer_s2:fi014:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "For the selected policy, Star Group Health Insurance, the waiting period for specified diseases and procedures is **12 months**. It applies to:\n\n- Cataract\n- Hernia\n- Hydrocele\n- Prostate conditions\n- Haemorrhoids, piles\n- Fistula, fissure\n- Sinusitis\n- Gall bladder, gallstone\n\nThe policy also states that expenses for pre-existing diseases are excluded until 36 months of continuous coverage (Code Excl 01, page 1). The tool did not give a clause number for the 12-month waiting period, so please confirm the exact wording on the insurer's page."
     },
     {
      "unit": "explainer_s2:fi014:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For the selected policy, Star Group Health Insurance, the waiting period for specified diseases and procedures is **12 months**. It applies to:\n\n- Cataract\n- Hernia\n- Hydrocele\n- Prostate conditions\n- Haemorrhoids, piles\n- Fistula, fissure\n- Sinusitis\n- Gall bladder, gallstone\n\nThe policy also states that expenses for pre-existing diseases are excluded until 36 months of continuous coverage (Code Excl 01, page 1). The tool did not give a clause number for the 12-month waiting period, so please confirm the exact wording on the insurer's page."
@@ -5379,21 +5352,21 @@
     },
     {
      "unit": "explainer_s2:fi029:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "90 days",
+      "90-day"
      ],
      "checker": [],
      "text": "For the selected policy (Super Mediclaim), the waiting period for pre-existing diseases such as diabetes is **36 months** of continuous coverage.\n\nThe policy's clause (Excl01, page 1) says that expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous coverage have passed.\n\nThe policy also has a separate reference to \"90 days from the first policy commencement\" on the same page. The text I have does not explain what that 90-day condition applies to, so please confirm it on the insurer's page."
     },
     {
      "unit": "explainer_s2:fi029:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "90 days",
-      "90-day"
+      "Excl01"
      ],
      "checker": [],
      "text": "For the selected policy (Super Mediclaim), the waiting period for pre-existing diseases such as diabetes is **36 months** of continuous coverage.\n\nThe policy's clause (Excl01, page 1) says that expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous coverage have passed.\n\nThe policy also has a separate reference to \"90 days from the first policy commencement\" on the same page. The text I have does not explain what that 90-day condition applies to, so please confirm it on the insurer's page."
@@ -5490,20 +5463,20 @@
     },
     {
      "unit": "explainer_s2:fi051:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "The initial waiting period for the Star Group Health Insurance policy is 30 days from the first policy commencement. It applies to illness, not accidents.\n\nThe policy's pre-existing disease exclusion (Code Excl 01) also applies: expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous coverage have passed."
     },
     {
      "unit": "explainer_s2:fi051:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "The initial waiting period for the Star Group Health Insurance policy is 30 days from the first policy commencement. It applies to illness, not accidents.\n\nThe policy's pre-existing disease exclusion (Code Excl 01) also applies: expenses for a pre-existing disease and its direct complications are excluded until 36 months of continuous coverage have passed."
@@ -5769,20 +5742,20 @@
     },
     {
      "unit": "explainer_s2:hi024:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 महीने"
      ],
      "checker": [],
      "text": "Star Net Plus में शुरुआती प्रतीक्षा अवधि (बीमारी के लिए, दुर्घटना के लिए नहीं) 30 दिन है। यह पॉलिसी शुरू होने की पहली तारीख से 30 दिनों के भीतर लागू होती है (पृष्ठ 1)।\n\nइसके अलावा, पहले से मौजूद बीमारी (PED) के इलाज पर 36 महीने की निरंतर कवरेज तक रोक लगती है (Code Excl 01, पृष्ठ 1)।\n\nयह तुलना आपके उत्तरों पर आधारित है। यह किसी लाइसेंसधारी सलाहकार की सिफारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेज से लिंक करते हैं।"
     },
     {
      "unit": "explainer_s2:hi024:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 महीने"
+      "Excl 01"
      ],
      "checker": [],
      "text": "Star Net Plus में शुरुआती प्रतीक्षा अवधि (बीमारी के लिए, दुर्घटना के लिए नहीं) 30 दिन है। यह पॉलिसी शुरू होने की पहली तारीख से 30 दिनों के भीतर लागू होती है (पृष्ठ 1)।\n\nइसके अलावा, पहले से मौजूद बीमारी (PED) के इलाज पर 36 महीने की निरंतर कवरेज तक रोक लगती है (Code Excl 01, पृष्ठ 1)।\n\nयह तुलना आपके उत्तरों पर आधारित है। यह किसी लाइसेंसधारी सलाहकार की सिफारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेज से लिंक करते हैं।"
@@ -5899,20 +5872,20 @@
     },
     {
      "unit": "explainer_s3:fi014:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "The selected policy, Star Group Health Insurance, states a **12-month waiting period** for these specified diseases and procedures:\n\n- Cataract\n- Hernia\n- Hydrocele\n- Prostate\n- Haemorrhoid / piles\n- Fistula\n- Fissure\n- Sinusitis\n- Gall bladder / gallstone\n\nThe wording is on page 1 of the policy. The separate pre-existing disease clause (Code Excl 01) excludes treatment of a pre-existing disease until 36 months of continuous coverage. Check the insurer's page for how these clauses apply to your case."
     },
     {
      "unit": "explainer_s3:fi014:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "The selected policy, Star Group Health Insurance, states a **12-month waiting period** for these specified diseases and procedures:\n\n- Cataract\n- Hernia\n- Hydrocele\n- Prostate\n- Haemorrhoid / piles\n- Fistula\n- Fissure\n- Sinusitis\n- Gall bladder / gallstone\n\nThe wording is on page 1 of the policy. The separate pre-existing disease clause (Code Excl 01) excludes treatment of a pre-existing disease until 36 months of continuous coverage. Check the insurer's page for how these clauses apply to your case."
@@ -5950,20 +5923,20 @@
     },
     {
      "unit": "explainer_s3:fi029:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "90 days"
      ],
      "checker": [],
      "text": "For Super Mediclaim, pre-existing diseases such as diabetes are excluded until 36 months of continuous coverage have passed. The policy wording says: \"Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage\" (Code Excl01, page 1).\n\nThe same page also mentions \"within 90 days from the first policy commencement,\" but the extract does not explain what that condition covers. Check the full wording on the insurer's page before relying on it."
     },
     {
      "unit": "explainer_s3:fi029:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "90 days"
+      "Excl01"
      ],
      "checker": [],
      "text": "For Super Mediclaim, pre-existing diseases such as diabetes are excluded until 36 months of continuous coverage have passed. The policy wording says: \"Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage\" (Code Excl01, page 1).\n\nThe same page also mentions \"within 90 days from the first policy commencement,\" but the extract does not explain what that condition covers. Check the full wording on the insurer's page before relying on it."
@@ -6033,20 +6006,20 @@
     },
     {
      "unit": "explainer_s3:fi038:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "24-month"
      ],
      "checker": [],
      "text": "For the selected policy, Super Health Plus Top up, pre-existing diseases such as diabetes are excluded until **36 months** of continuous coverage (Section 1, page 9, Excl01). Treatment of the PED and its direct complications is excluded during that time.\n\nThe policy also has a separate 24-month exclusion for certain listed conditions, surgeries and treatments (Section 2, page 9). The wording I have doesn't say whether diabetes is on that list, so please confirm on the insurer's page."
     },
     {
      "unit": "explainer_s3:fi038:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "24-month"
+      "Excl01"
      ],
      "checker": [],
      "text": "For the selected policy, Super Health Plus Top up, pre-existing diseases such as diabetes are excluded until **36 months** of continuous coverage (Section 1, page 9, Excl01). Treatment of the PED and its direct complications is excluded during that time.\n\nThe policy also has a separate 24-month exclusion for certain listed conditions, surgeries and treatments (Section 2, page 9). The wording I have doesn't say whether diabetes is on that list, so please confirm on the insurer's page."
@@ -6143,20 +6116,20 @@
     },
     {
      "unit": "explainer_s3:fi058:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "The initial waiting period for FHO Accident Care is 30 days from the first policy commencement, and it applies to illness, not accidents (Section 25, page 3).\n\nSeparately, pre-existing diseases are excluded until 36 months of continuous coverage have passed (Section 11, page 8, Code Excl 01)."
     },
     {
      "unit": "explainer_s3:fi058:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "The initial waiting period for FHO Accident Care is 30 days from the first policy commencement, and it applies to illness, not accidents (Section 25, page 3).\n\nSeparately, pre-existing diseases are excluded until 36 months of continuous coverage have passed (Section 11, page 8, Code Excl 01)."
@@ -6382,20 +6355,20 @@
     },
     {
      "unit": "explainer_s3:hi024:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 महीने"
      ],
      "checker": [],
      "text": "Star Net Plus में बीमारी के लिए शुरुआती प्रतीक्षा अवधि (initial waiting period) **30 दिन** है, जो पॉलिसी शुरू होने की पहली तारीख से गिनी जाती है। दुर्घटना के मामलों पर यह लागू नहीं होती।\n\nअलग से, पहले से मौजूद बीमारियों (PED) के इलाज पर **36 महीने** तक निरंतर कवरेज के बाद ही कवर होगा (Code Excl 01, पृष्ठ 1)।\n\nयदि आप बताएं कि आपकी पॉलिसी कब शुरू होगी या आपके परिवार में कितने सदस्य हैं, तो मैं आपके लिए तुलना आगे बढ़ा सकता हूं।\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages."
     },
     {
      "unit": "explainer_s3:hi024:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 महीने"
+      "Excl 01"
      ],
      "checker": [],
      "text": "Star Net Plus में बीमारी के लिए शुरुआती प्रतीक्षा अवधि (initial waiting period) **30 दिन** है, जो पॉलिसी शुरू होने की पहली तारीख से गिनी जाती है। दुर्घटना के मामलों पर यह लागू नहीं होती।\n\nअलग से, पहले से मौजूद बीमारियों (PED) के इलाज पर **36 महीने** तक निरंतर कवरेज के बाद ही कवर होगा (Code Excl 01, पृष्ठ 1)।\n\nयदि आप बताएं कि आपकी पॉलिसी कब शुरू होगी या आपके परिवार में कितने सदस्य हैं, तो मैं आपके लिए तुलना आगे बढ़ा सकता हूं।\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages."
@@ -7051,21 +7024,21 @@
     },
     {
      "unit": "explainer_s1:fi001:1",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "36 months",
+      "90 days"
      ],
      "checker": [],
      "text": "For Super Mediclaim, the waiting period for both hernia and cataract surgery is 24 months. The policy lists both under specified diseases and procedures.\n\nThe policy text I found also has two related points:\n- Pre-existing diseases are excluded until 36 months of continuous coverage have passed (Excl01).\n- It mentions \"within 90 days from the first policy commencement\". The excerpt doesn't say what this refers to, so please confirm it on the insurer's page.\n\nWhether continuous coverage or porting could reduce the waiting period is not stated: confirm on the insurer's page."
     },
     {
      "unit": "explainer_s1:fi001:1",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months",
-      "90 days"
+      "Excl01"
      ],
      "checker": [],
      "text": "For Super Mediclaim, the waiting period for both hernia and cataract surgery is 24 months. The policy lists both under specified diseases and procedures.\n\nThe policy text I found also has two related points:\n- Pre-existing diseases are excluded until 36 months of continuous coverage have passed (Excl01).\n- It mentions \"within 90 days from the first policy commencement\". The excerpt doesn't say what this refers to, so please confirm it on the insurer's page.\n\nWhether continuous coverage or porting could reduce the waiting period is not stated: confirm on the insurer's page."
@@ -7167,20 +7140,20 @@
     },
     {
      "unit": "explainer_s1:fi029:1",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "90 days"
      ],
      "checker": [],
      "text": "For the selected policy, Super Mediclaim, the waiting period for pre-existing diseases such as diabetes is 36 months of continuous coverage. Until then, treatment for diabetes and its direct complications is excluded (Code Excl01).\n\nThe policy wording also mentions \"within 90 days from the first policy commencement\". The result I got doesn't explain how that applies, so please confirm it on the insurer's page.\n\nTo compare other policies, I need to know who is being insured. Please tell me each member's age."
     },
     {
      "unit": "explainer_s1:fi029:1",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "90 days"
+      "Excl01"
      ],
      "checker": [],
      "text": "For the selected policy, Super Mediclaim, the waiting period for pre-existing diseases such as diabetes is 36 months of continuous coverage. Until then, treatment for diabetes and its direct complications is excluded (Code Excl01).\n\nThe policy wording also mentions \"within 90 days from the first policy commencement\". The result I got doesn't explain how that applies, so please confirm it on the insurer's page.\n\nTo compare other policies, I need to know who is being insured. Please tell me each member's age."
@@ -7734,21 +7707,21 @@
     },
     {
      "unit": "explainer_s2:fi025:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "30 days",
+      "30-day"
      ],
      "checker": [],
      "text": "For Group Care, the waiting period for pre-existing diseases is 36 months of continuous coverage (clause 2.2.27, Excl01). Until that period ends, the policy excludes treatment of a pre-existing disease and its direct complications.\n\nThe policy text also mentions \"within 30 days from the first policy commencement\". I can't tell from this excerpt what that 30-day condition applies to. Please confirm it on the insurer's page."
     },
     {
      "unit": "explainer_s2:fi025:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "30 days",
-      "30-day"
+      "Excl01"
      ],
      "checker": [],
      "text": "For Group Care, the waiting period for pre-existing diseases is 36 months of continuous coverage (clause 2.2.27, Excl01). Until that period ends, the policy excludes treatment of a pre-existing disease and its direct complications.\n\nThe policy text also mentions \"within 30 days from the first policy commencement\". I can't tell from this excerpt what that 30-day condition applies to. Please confirm it on the insurer's page."
@@ -7765,21 +7738,21 @@
     },
     {
      "unit": "explainer_s2:fi029:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "90 days",
+      "90-day"
      ],
      "checker": [],
      "text": "For Super Mediclaim, the policy says pre-existing diseases are excluded until 36 months of continuous coverage have passed. This covers diabetes and its direct complications (Code Excl01).\n\nThe policy also mentions \"within 90 days from the first policy commencement\". I can't tell from this what that 90-day period applies to. Please confirm it on the insurer's page.\n\nTo compare other policies for you, I need to know who is in your household. Please tell me each member's age."
     },
     {
      "unit": "explainer_s2:fi029:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "90 days",
-      "90-day"
+      "Excl01"
      ],
      "checker": [],
      "text": "For Super Mediclaim, the policy says pre-existing diseases are excluded until 36 months of continuous coverage have passed. This covers diabetes and its direct complications (Code Excl01).\n\nThe policy also mentions \"within 90 days from the first policy commencement\". I can't tell from this what that 90-day period applies to. Please confirm it on the insurer's page.\n\nTo compare other policies for you, I need to know who is in your household. Please tell me each member's age."
@@ -7898,20 +7871,20 @@
     },
     {
      "unit": "explainer_s2:fi051:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "For Star Group Health Insurance, the initial waiting period is 30 days. It applies to illness, not accidents. The policy text says \"within 30 days from the first policy commencement\".\n\nSeparately, pre-existing diseases are excluded until 36 months of continuous coverage have ended (Code Excl 01).\n\nIRDAI has no standard definition of \"initial waiting period\". The policy's own definitions section may define it, so check that on the insurer's page."
     },
     {
      "unit": "explainer_s2:fi051:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For Star Group Health Insurance, the initial waiting period is 30 days. It applies to illness, not accidents. The policy text says \"within 30 days from the first policy commencement\".\n\nSeparately, pre-existing diseases are excluded until 36 months of continuous coverage have ended (Code Excl 01).\n\nIRDAI has no standard definition of \"initial waiting period\". The policy's own definitions section may define it, so check that on the insurer's page."
@@ -7969,20 +7942,20 @@
     },
     {
      "unit": "explainer_s2:fi063:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "For Star Cardiac Care Insurance Platinum, the initial waiting period for illness is 30 days from the first policy commencement (section 14). Accidents are not covered by this waiting period.\n\nPre-existing diseases and their direct complications are excluded until 36 months of continuous coverage have passed (Excl 01, page 5).\n\nI haven't checked whether other specific illnesses have their own waiting periods. Please confirm that on the insurer's page."
     },
     {
      "unit": "explainer_s2:fi063:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For Star Cardiac Care Insurance Platinum, the initial waiting period for illness is 30 days from the first policy commencement (section 14). Accidents are not covered by this waiting period.\n\nPre-existing diseases and their direct complications are excluded until 36 months of continuous coverage have passed (Excl 01, page 5).\n\nI haven't checked whether other specific illnesses have their own waiting periods. Please confirm that on the insurer's page."
@@ -8167,20 +8140,20 @@
     },
     {
      "unit": "explainer_s2:hi024:2",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 महीने"
      ],
      "checker": [],
      "text": "Star Net Plus में बीमारी के लिए initial waiting period 30 दिन है। यह पॉलिसी शुरू होने की पहली तारीख से गिना जाता है। दुर्घटना (accident) के इलाज पर यह लागू नहीं होता।\n\nपॉलिसी में pre-existing disease (Excl 01) के लिए अलग से 36 महीने का लगातार कवरेज चाहिए।"
     },
     {
      "unit": "explainer_s2:hi024:2",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 महीने"
+      "Excl 01"
      ],
      "checker": [],
      "text": "Star Net Plus में बीमारी के लिए initial waiting period 30 दिन है। यह पॉलिसी शुरू होने की पहली तारीख से गिना जाता है। दुर्घटना (accident) के इलाज पर यह लागू नहीं होता।\n\nपॉलिसी में pre-existing disease (Excl 01) के लिए अलग से 36 महीने का लगातार कवरेज चाहिए।"
@@ -8271,21 +8244,21 @@
     },
     {
      "unit": "explainer_s3:fi014:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months",
+      "30 days"
      ],
      "checker": [],
      "text": "For Star Group Health Insurance, the waiting period for specified diseases and procedures is 12 months. It applies to these conditions: cataract, hernia, hydrocele, prostate conditions, haemorrhoids (piles), fistula, fissure, sinusitis, gall bladder and gallstones.\n\nThe policy also has a separate waiting period for pre-existing diseases. Treatment of those is excluded until 36 months of continuous coverage have passed (Code Excl 01).\n\nThe policy text also mentions \"within 30 days from the first policy commencement\". The result doesn't say which rule that applies to, so please confirm it on the"
     },
     {
      "unit": "explainer_s3:fi014:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months",
-      "30 days"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For Star Group Health Insurance, the waiting period for specified diseases and procedures is 12 months. It applies to these conditions: cataract, hernia, hydrocele, prostate conditions, haemorrhoids (piles), fistula, fissure, sinusitis, gall bladder and gallstones.\n\nThe policy also has a separate waiting period for pre-existing diseases. Treatment of those is excluded until 36 months of continuous coverage have passed (Code Excl 01).\n\nThe policy text also mentions \"within 30 days from the first policy commencement\". The result doesn't say which rule that applies to, so please confirm it on the"
@@ -8332,20 +8305,20 @@
     },
     {
      "unit": "explainer_s3:fi025:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "30 days"
      ],
      "checker": [],
      "text": "For Group Care, the waiting period for pre-existing diseases is 36 months. Clause 2.2.27 (Code Excl01) says treatment of a pre-existing disease and its direct complications is excluded until 36 months of continuous coverage have ended.\n\nThe same clause also mentions \"within 30 days from the first policy commencement\". The excerpt doesn't show what that condition applies to, so please confirm it on the insurer's page.\n\nIf you'd like, I can also check porting or how this policy treats a particular condition."
     },
     {
      "unit": "explainer_s3:fi025:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "30 days"
+      "Excl01"
      ],
      "checker": [],
      "text": "For Group Care, the waiting period for pre-existing diseases is 36 months. Clause 2.2.27 (Code Excl01) says treatment of a pre-existing disease and its direct complications is excluded until 36 months of continuous coverage have ended.\n\nThe same clause also mentions \"within 30 days from the first policy commencement\". The excerpt doesn't show what that condition applies to, so please confirm it on the insurer's page.\n\nIf you'd like, I can also check porting or how this policy treats a particular condition."
@@ -8362,20 +8335,20 @@
     },
     {
      "unit": "explainer_s3:fi029:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl01"
+      "90 days"
      ],
      "checker": [],
      "text": "For Super Mediclaim, the policy says pre-existing diseases (Code Excl01) are excluded until 36 months of continuous coverage have passed. That includes their direct complications. Diabetes would normally count as a pre-existing disease. The policy text doesn't name diabetes, so confirm that on the insurer's page.\n\nThe wording also mentions \"within 90 days from the first policy commencement\". I can't tell from this what that applies to, so please check it with the insurer.\n\nTo compare other policies for you, I need to know who is being insured. Can you tell me each member's age?"
     },
     {
      "unit": "explainer_s3:fi029:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "90 days"
+      "Excl01"
      ],
      "checker": [],
      "text": "For Super Mediclaim, the policy says pre-existing diseases (Code Excl01) are excluded until 36 months of continuous coverage have passed. That includes their direct complications. Diabetes would normally count as a pre-existing disease. The policy text doesn't name diabetes, so confirm that on the insurer's page.\n\nThe wording also mentions \"within 90 days from the first policy commencement\". I can't tell from this what that applies to, so please check it with the insurer.\n\nTo compare other policies for you, I need to know who is being insured. Can you tell me each member's age?"
@@ -8474,20 +8447,20 @@
     },
     {
      "unit": "explainer_s3:fi051:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "For Star Group Health Insurance, the initial waiting period is 30 days. It applies to illness, not accidents. The policy says claims within 30 days from the first policy commencement are not covered.\n\nThis is separate from the pre-existing disease waiting period. The policy excludes pre-existing diseases until 36 months of continuous coverage have passed (Code Excl 01).\n\nIRDAI doesn't standardise \"initial waiting period\" as a term. The policy's own definitions section may define it, so check it on the insurer's page."
     },
     {
      "unit": "explainer_s3:fi051:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For Star Group Health Insurance, the initial waiting period is 30 days. It applies to illness, not accidents. The policy says claims within 30 days from the first policy commencement are not covered.\n\nThis is separate from the pre-existing disease waiting period. The policy excludes pre-existing diseases until 36 months of continuous coverage have passed (Code Excl 01).\n\nIRDAI doesn't standardise \"initial waiting period\" as a term. The policy's own definitions section may define it, so check it on the insurer's page."
@@ -8504,20 +8477,20 @@
     },
     {
      "unit": "explainer_s3:fi058:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 months"
      ],
      "checker": [],
      "text": "For FHO Accident Care, the initial waiting period is 30 days. It applies to illness, not accidents. The policy's wording is \"within 30 days from the first policy commencement\" (Section 25, page 3).\n\nThis is separate from the pre-existing disease waiting period. Pre-existing diseases are excluded until 36 months of continuous coverage have passed (Section 11, Excl 01).\n\nIRDAI doesn't standardise \"initial waiting period\" as a term, so the policy's own definitions apply. Please confirm the details on the insurer's page."
     },
     {
      "unit": "explainer_s3:fi058:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 months"
+      "Excl 01"
      ],
      "checker": [],
      "text": "For FHO Accident Care, the initial waiting period is 30 days. It applies to illness, not accidents. The policy's wording is \"within 30 days from the first policy commencement\" (Section 25, page 3).\n\nThis is separate from the pre-existing disease waiting period. Pre-existing diseases are excluded until 36 months of continuous coverage have passed (Section 11, Excl 01).\n\nIRDAI doesn't standardise \"initial waiting period\" as a term, so the policy's own definitions apply. Please confirm the details on the insurer's page."
@@ -8679,20 +8652,20 @@
     },
     {
      "unit": "explainer_s3:hi000:3",
-     "kind": "language",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Star Comprehensive Insurance में specifi"
+      "36 महीने"
      ],
      "checker": [],
      "text": "Star Comprehensive Insurance में specified diseases और procedures के लिए waiting period 24 महीने है। यह इन पर लागू होता है: cataract, hernia, hydrocele, prostat, haemorrhoid/piles, fistula, fissure, gall bladder/gallstone, cholecyst.\n\nइसी पॉलिसी में pre-existing disease (PED) के इलाज और उससे सीधी जटिलताओं के लिए 36 महीने की लगातार कवरेज तक exclusion है।\n\n\"Specific disease waiting period\" IRDAI की 46 मानक परिभाषाओं में नहीं है। पॉलिसी के अपने परिभाषा खंड में इसकी जाँच करें।\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link "
     },
     {
      "unit": "explainer_s3:hi000:3",
-     "kind": "period",
+     "kind": "language",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 महीने"
+      "Star Comprehensive Insurance में specifi"
      ],
      "checker": [],
      "text": "Star Comprehensive Insurance में specified diseases और procedures के लिए waiting period 24 महीने है। यह इन पर लागू होता है: cataract, hernia, hydrocele, prostat, haemorrhoid/piles, fistula, fissure, gall bladder/gallstone, cholecyst.\n\nइसी पॉलिसी में pre-existing disease (PED) के इलाज और उससे सीधी जटिलताओं के लिए 36 महीने की लगातार कवरेज तक exclusion है।\n\n\"Specific disease waiting period\" IRDAI की 46 मानक परिभाषाओं में नहीं है। पॉलिसी के अपने परिभाषा खंड में इसकी जाँच करें।\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link "
@@ -8752,20 +8725,20 @@
     },
     {
      "unit": "explainer_s3:hi024:3",
-     "kind": "clause",
+     "kind": "period",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "Excl 01"
+      "36 महीने"
      ],
      "checker": [],
      "text": "Star Net Plus में बीमारी के लिए initial waiting period 30 दिन है। यह पॉलिसी शुरू होने की पहली तारीख से गिना जाता है। दुर्घटना (accident) के इलाज पर यह लागू नहीं होता।\n\nपॉलिसी में पहले से मौजूद बीमारियों (PED) के लिए अलग नियम है। उनके इलाज पर लगातार कवरेज के 36 महीने पूरे होने तक रोक रहती है (Code Excl 01)।\n\nअगर आप चाहें तो मैं किसी और शर्त के बारे में भी देख सकता हूँ।"
     },
     {
      "unit": "explainer_s3:hi024:3",
-     "kind": "period",
+     "kind": "clause",
      "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
      "lock": [
-      "36 महीने"
+      "Excl 01"
      ],
      "checker": [],
      "text": "Star Net Plus में बीमारी के लिए initial waiting period 30 दिन है। यह पॉलिसी शुरू होने की पहली तारीख से गिना जाता है। दुर्घटना (accident) के इलाज पर यह लागू नहीं होता।\n\nपॉलिसी में पहले से मौजूद बीमारियों (PED) के लिए अलग नियम है। उनके इलाज पर लगातार कवरेज के 36 महीने पूरे होने तक रोक रहती है (Code Excl 01)।\n\nअगर आप चाहें तो मैं किसी और शर्त के बारे में भी देख सकता हूँ।"
@@ -9532,12 +9505,12 @@
    "score"
   ],
   "git": {
-   "commit": "7fc2840ec86c",
+   "commit": "8322059be70d",
    "dirty": true,
-   "branch": "lead/a1-evals"
+   "branch": "lead/a1fix"
   },
   "seed": 20261128,
-  "utc": "2026-11-27T21:14:34+00:00",
+  "utc": "2026-11-27T22:01:22+00:00",
   "versions": {
    "python": "3.11.16",
    "platform": "Windows-10-10.0.26200-SP0",

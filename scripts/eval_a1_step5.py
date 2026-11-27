@@ -242,10 +242,10 @@ MISMATCH_CLASSES = {
     "A": "entry age: product 'not stated', independent 'not met': a child member, a policy "
          "that states adult entry ages only; the independent script applied the adult "
          "bounds to children (independent wrong; product right)",
-    "B": "entry age: product 'not met', independent 'met' or 'not stated': a child aged 0 "
-         "against a minimum in days (e.g. 91 days); a child of 0 whole years may be 0 to "
-         "364 days old, so it cannot be decided (product wrong to exclude; adjudicated "
-         "'unconfirmed')",
+    "B": "entry age: a child aged 0 against a minimum in days (e.g. 91 days); a child of "
+         "0 whole years may be 0 to 364 days old, so it cannot be decided (adjudicated "
+         "'unconfirmed'). Before the 28 Nov fix the product said 'not met' (wrong to "
+         "exclude); since, it says 'not stated' (right) and the independent script 'met'",
     "D": "maternity: product 'met' (cover stated, no planned date, so no waiting check), "
          "independent 'not stated' (it also requires a stated maternity waiting period); "
          "ADVISOR.md section 3 checks the waiting period against a planned date only "
@@ -277,7 +277,7 @@ def _mismatch_class(prod: dict, ref: dict, profile: dict) -> str:
     diff = {c for c in set(prod) | set(ref) if prod.get(c) != ref.get(c)}
     if diff == {"entry_age"} and prod["entry_age"] == "not_stated"             and ref.get("entry_age") == "not_met":
         return "A"
-    if "entry_age" in diff and prod.get("entry_age") == "not_met"             and any(m["age"] == 0 for m in profile["members"]):
+    if "entry_age" in diff and prod.get("entry_age") in ("not_met", "not_stated")             and any(m["age"] == 0 for m in profile["members"]):
         return "B"
     if diff == {"maternity"} and prod.get("maternity") == "met"             and not profile.get("planned_delivery"):
         return "D"
