@@ -960,6 +960,552 @@
         }
       },
       "tradeoff": {
+        "next_doc_id": "e970f2d6593535b5",
+        "next_product": "Aspire",
+        "tied_on_criterion": true,
+        "difference_you_pay": 0.0,
+        "difference_premium": null,
+        "driven_by": null
+      },
+      "position": 3
+    },
+    {
+      "doc_id": "e970f2d6593535b5",
+      "insurer": "niva_bupa",
+      "product": "Aspire",
+      "uin": "NBHHLIP26049V022526",
+      "source_kind": "wording",
+      "eligibility": {
+        "status": "unconfirmed",
+        "conditions": [
+          {
+            "condition": "entry age, member 1 (self 38)",
+            "status": "not_stated",
+            "detail": "the adult entry age is not stated in full",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          },
+          {
+            "condition": "entry age, member 2 (spouse 36)",
+            "status": "not_stated",
+            "detail": "the adult entry age is not stated in full",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          },
+          {
+            "condition": "sum insured offered",
+            "status": "not_stated",
+            "detail": "the sum-insured options are not stated",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          },
+          {
+            "condition": "maternity cover",
+            "status": "not_stated",
+            "detail": "maternity cover is not stated",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          }
+        ],
+        "never_checked": [
+          "OPD cover",
+          "network hospitals near you"
+        ]
+      },
+      "claims": [
+        {
+          "key": "hernia",
+          "name": "Hernia repair (hernioplasty), planned surgery",
+          "member_index": 0,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 42,
+          "bill": 33974.0,
+          "policy_pays": 33974.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        },
+        {
+          "key": "hernia",
+          "name": "Hernia repair (hernioplasty), planned surgery",
+          "member_index": 1,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 40,
+          "bill": 33974.0,
+          "policy_pays": 33974.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        },
+        {
+          "key": "normal_delivery",
+          "name": "Normal delivery",
+          "member_index": 1,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 40,
+          "bill": 24200.0,
+          "policy_pays": 24200.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        },
+        {
+          "key": "caesarean",
+          "name": "Caesarean delivery",
+          "member_index": 1,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 40,
+          "bill": 36157.0,
+          "policy_pays": 36157.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        }
+      ],
+      "total_bill": 128305.0,
+      "total_you_pay": 0.0,
+      "expected_you_pay_per_year": 0.0,
+      "premium": {
+        "known": false,
+        "amount": null,
+        "source": "premium not available",
+        "label": null,
+        "tax_basis": null,
+        "citation": null,
+        "reason": "no printed premium table has been collected for this product; type your own quote from the insurer"
+      },
+      "terms_to_watch": [],
+      "ped_waiting_period": {
+        "months": null,
+        "ends": null,
+        "citation": null,
+        "note": "no pre-existing-disease waiting period was read from this policy"
+      },
+      "scorecard": {
+        "available": true,
+        "entity": "Niva Bupa",
+        "published": [
+          {
+            "figure": "repudiated_share",
+            "display": "7.5% (75,892 of 10,18,435)",
+            "definition": "claims repudiated / (claims settled + repudiated)",
+            "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+            "form": "NL-37",
+            "page": 42,
+            "source_url": "https://transactions.nivabupa.com/pages/doc/pub-dis/quarterly-reports/Website-Public-Disclosures-Mar-2025.pdf?v=1.0"
+          },
+          {
+            "figure": "paid_within_1_month",
+            "display": ">99.9% (9,42,090 of 9,42,543)",
+            "definition": "claims paid within 1 month / claims paid",
+            "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+            "form": "NL-39",
+            "page": 44,
+            "source_url": "https://transactions.nivabupa.com/pages/doc/pub-dis/quarterly-reports/Website-Public-Disclosures-Mar-2025.pdf?v=1.0"
+          },
+          {
+            "figure": "ombudsman_awards_for_complainant",
+            "display": "58.7% (237 of 404)",
+            "definition": "Ombudsman awards for the complainant / all awards (health)",
+            "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+            "form": "CIO Statement H3",
+            "page": 57,
+            "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+          }
+        ],
+        "ombudsman_awards": {
+          "health": {
+            "awards": 7,
+            "outcomes": {
+              "dismissed": 3,
+              "allowed": 2,
+              "unknown": 2
+            },
+            "determined": 5,
+            "decided_for_policyholder": 2,
+            "share_for_policyholder": 0.4,
+            "wilson_95": [
+              0.1176,
+              0.7693
+            ],
+            "years": [
+              2021,
+              2021
+            ],
+            "dated": 4,
+            "top_grounds": [
+              [
+                "non_disclosure",
+                2
+              ],
+              [
+                "policy_exclusion",
+                2
+              ],
+              [
+                "pre_existing_disease",
+                1
+              ],
+              [
+                "waiting_period",
+                1
+              ],
+              [
+                "not_medically_necessary",
+                1
+              ]
+            ]
+          },
+          "life": {
+            "awards": 1,
+            "outcomes": {
+              "unknown": 1
+            },
+            "determined": 0,
+            "decided_for_policyholder": 0,
+            "share_for_policyholder": null,
+            "wilson_95": null,
+            "years": [
+              2019,
+              2019
+            ],
+            "dated": 1,
+            "top_grounds": [
+              [
+                "pre_existing_disease",
+                1
+              ],
+              [
+                "waiting_period",
+                1
+              ]
+            ]
+          }
+        },
+        "not_published": {
+          "claim_rejection_reasons": "not collected insurer-wise by IRDAI",
+          "cashless_approval_time": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished"
+        },
+        "warning": "Only disputed claims reach the Ombudsman. This shows how disputes end, not how often claims are denied.",
+        "order": "not ranked"
+      },
+      "porting": {
+        "same_policy": false,
+        "waiting_periods": [
+          {
+            "kind": "initial",
+            "exclusion_code": "Excl03",
+            "new_policy_months": 1,
+            "served_months": 1,
+            "remaining_months": 0,
+            "remaining_on_increase_months": 0
+          }
+        ],
+        "window": {
+          "opens": "2026-12-31",
+          "closes": "2027-01-30",
+          "open_today": false,
+          "page": 25,
+          "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por"
+        },
+        "increase_restarts_waits": {
+          "status": "the new policy's wording does not say; ask the insurer"
+        },
+        "credits": {
+          "status": "your current policy's clause does not list them"
+        }
+      },
+      "tradeoff": {
+        "next_doc_id": "ecb9091c62ef48f5",
+        "next_product": "Aspire",
+        "tied_on_criterion": true,
+        "difference_you_pay": 0.0,
+        "difference_premium": null,
+        "driven_by": null
+      },
+      "position": 4
+    },
+    {
+      "doc_id": "ecb9091c62ef48f5",
+      "insurer": "niva_bupa",
+      "product": "Aspire",
+      "uin": "NBHHLIP24129V012324",
+      "source_kind": "wording",
+      "eligibility": {
+        "status": "unconfirmed",
+        "conditions": [
+          {
+            "condition": "entry age, member 1 (self 38)",
+            "status": "not_stated",
+            "detail": "the adult entry age is not stated in full",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          },
+          {
+            "condition": "entry age, member 2 (spouse 36)",
+            "status": "not_stated",
+            "detail": "the adult entry age is not stated in full",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          },
+          {
+            "condition": "sum insured offered",
+            "status": "not_stated",
+            "detail": "the sum-insured options are not stated",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          },
+          {
+            "condition": "maternity cover",
+            "status": "not_stated",
+            "detail": "maternity cover is not stated",
+            "citation": null,
+            "date": null,
+            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
+          }
+        ],
+        "never_checked": [
+          "OPD cover",
+          "network hospitals near you"
+        ]
+      },
+      "claims": [
+        {
+          "key": "hernia",
+          "name": "Hernia repair (hernioplasty), planned surgery",
+          "member_index": 0,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 42,
+          "bill": 33974.0,
+          "policy_pays": 33974.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        },
+        {
+          "key": "hernia",
+          "name": "Hernia repair (hernioplasty), planned surgery",
+          "member_index": 1,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 40,
+          "bill": 33974.0,
+          "policy_pays": 33974.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        },
+        {
+          "key": "normal_delivery",
+          "name": "Normal delivery",
+          "member_index": 1,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 40,
+          "bill": 24200.0,
+          "policy_pays": 24200.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        },
+        {
+          "key": "caesarean",
+          "name": "Caesarean delivery",
+          "member_index": 1,
+          "admission_date": "2030-11-27",
+          "age_at_claim": 40,
+          "bill": 36157.0,
+          "policy_pays": 36157.0,
+          "you_pay": 0.0,
+          "outcome": "payable",
+          "repudiated": false,
+          "grounds": [],
+          "steps": [],
+          "warnings": []
+        }
+      ],
+      "total_bill": 128305.0,
+      "total_you_pay": 0.0,
+      "expected_you_pay_per_year": 0.0,
+      "premium": {
+        "known": false,
+        "amount": null,
+        "source": "premium not available",
+        "label": null,
+        "tax_basis": null,
+        "citation": null,
+        "reason": "no printed premium table has been collected for this product; type your own quote from the insurer"
+      },
+      "terms_to_watch": [],
+      "ped_waiting_period": {
+        "months": null,
+        "ends": null,
+        "citation": null,
+        "note": "no pre-existing-disease waiting period was read from this policy"
+      },
+      "scorecard": {
+        "available": true,
+        "entity": "Niva Bupa",
+        "published": [
+          {
+            "figure": "repudiated_share",
+            "display": "7.5% (75,892 of 10,18,435)",
+            "definition": "claims repudiated / (claims settled + repudiated)",
+            "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+            "form": "NL-37",
+            "page": 42,
+            "source_url": "https://transactions.nivabupa.com/pages/doc/pub-dis/quarterly-reports/Website-Public-Disclosures-Mar-2025.pdf?v=1.0"
+          },
+          {
+            "figure": "paid_within_1_month",
+            "display": ">99.9% (9,42,090 of 9,42,543)",
+            "definition": "claims paid within 1 month / claims paid",
+            "period": "FY2024-25 Q4 (as at 31 Mar 2025)",
+            "form": "NL-39",
+            "page": 44,
+            "source_url": "https://transactions.nivabupa.com/pages/doc/pub-dis/quarterly-reports/Website-Public-Disclosures-Mar-2025.pdf?v=1.0"
+          },
+          {
+            "figure": "ombudsman_awards_for_complainant",
+            "display": "58.7% (237 of 404)",
+            "definition": "Ombudsman awards for the complainant / all awards (health)",
+            "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
+            "form": "CIO Statement H3",
+            "page": 57,
+            "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
+          }
+        ],
+        "ombudsman_awards": {
+          "health": {
+            "awards": 7,
+            "outcomes": {
+              "dismissed": 3,
+              "allowed": 2,
+              "unknown": 2
+            },
+            "determined": 5,
+            "decided_for_policyholder": 2,
+            "share_for_policyholder": 0.4,
+            "wilson_95": [
+              0.1176,
+              0.7693
+            ],
+            "years": [
+              2021,
+              2021
+            ],
+            "dated": 4,
+            "top_grounds": [
+              [
+                "non_disclosure",
+                2
+              ],
+              [
+                "policy_exclusion",
+                2
+              ],
+              [
+                "pre_existing_disease",
+                1
+              ],
+              [
+                "waiting_period",
+                1
+              ],
+              [
+                "not_medically_necessary",
+                1
+              ]
+            ]
+          },
+          "life": {
+            "awards": 1,
+            "outcomes": {
+              "unknown": 1
+            },
+            "determined": 0,
+            "decided_for_policyholder": 0,
+            "share_for_policyholder": null,
+            "wilson_95": null,
+            "years": [
+              2019,
+              2019
+            ],
+            "dated": 1,
+            "top_grounds": [
+              [
+                "pre_existing_disease",
+                1
+              ],
+              [
+                "waiting_period",
+                1
+              ]
+            ]
+          }
+        },
+        "not_published": {
+          "claim_rejection_reasons": "not collected insurer-wise by IRDAI",
+          "cashless_approval_time": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished"
+        },
+        "warning": "Only disputed claims reach the Ombudsman. This shows how disputes end, not how often claims are denied.",
+        "order": "not ranked"
+      },
+      "porting": {
+        "same_policy": false,
+        "waiting_periods": [
+          {
+            "kind": "initial",
+            "exclusion_code": "Excl03",
+            "new_policy_months": 1,
+            "served_months": 1,
+            "remaining_months": 0,
+            "remaining_on_increase_months": 1
+          }
+        ],
+        "window": {
+          "opens": "2026-12-31",
+          "closes": "2027-01-30",
+          "open_today": false,
+          "page": 25,
+          "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por"
+        },
+        "increase_restarts_waits": {
+          "value": true,
+          "page": 13,
+          "quote": "enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase"
+        },
+        "credits": {
+          "status": "your current policy's clause does not list them"
+        }
+      },
+      "tradeoff": {
         "next_doc_id": "e694b13914542855",
         "next_product": "Care Classic",
         "tied_on_criterion": true,
@@ -967,7 +1513,7 @@
         "difference_premium": null,
         "driven_by": null
       },
-      "position": 3
+      "position": 5
     },
     {
       "doc_id": "e694b13914542855",
@@ -1171,7 +1717,7 @@
         "difference_premium": null,
         "driven_by": null
       },
-      "position": 4
+      "position": 6
     },
     {
       "doc_id": "02d3b6d0f32c5088",
@@ -1366,7 +1912,7 @@
         "difference_premium": null,
         "driven_by": null
       },
-      "position": 5
+      "position": 7
     },
     {
       "doc_id": "0fea69c1f8cb142a",
@@ -1556,401 +2102,6 @@
       "tradeoff": {
         "next_doc_id": "203610da16d1069e",
         "next_product": "Care Plus",
-        "tied_on_criterion": true,
-        "difference_you_pay": 0.0,
-        "difference_premium": null,
-        "driven_by": null
-      },
-      "position": 6
-    },
-    {
-      "doc_id": "203610da16d1069e",
-      "insurer": "care_health",
-      "product": "Care Plus",
-      "uin": "CHIHLIP22047V012122",
-      "source_kind": "cis",
-      "eligibility": {
-        "status": "unconfirmed",
-        "conditions": [
-          {
-            "condition": "entry age, member 1 (self 38)",
-            "status": "not_stated",
-            "detail": "the adult entry age is not stated in full",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          },
-          {
-            "condition": "entry age, member 2 (spouse 36)",
-            "status": "not_stated",
-            "detail": "the adult entry age is not stated in full",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          },
-          {
-            "condition": "sum insured offered",
-            "status": "not_stated",
-            "detail": "the sum-insured options are not stated",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          },
-          {
-            "condition": "maternity cover",
-            "status": "met",
-            "detail": "covered (as an optional cover you choose) after a 24-month waiting period, which ends on 2028-11-27",
-            "citation": {
-              "page": 4,
-              "quote": "Maternity & New Born Cover: Medical Expenses for Hospitalization of Insured Person (aged 18 Years or above) for the delivery of a child and for the New Born Baby, covered up to specified amount. Available only under Floater combination of 2A & 2A1C and after Waiting period of 24 months",
-              "clause_id": "Excl18"
-            },
-            "date": "2028-11-27",
-            "note": null
-          }
-        ],
-        "never_checked": [
-          "OPD cover",
-          "network hospitals near you"
-        ]
-      },
-      "claims": [
-        {
-          "key": "hernia",
-          "name": "Hernia repair (hernioplasty), planned surgery",
-          "member_index": 0,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 42,
-          "bill": 33974.0,
-          "policy_pays": 33974.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        },
-        {
-          "key": "hernia",
-          "name": "Hernia repair (hernioplasty), planned surgery",
-          "member_index": 1,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 40,
-          "bill": 33974.0,
-          "policy_pays": 33974.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        },
-        {
-          "key": "normal_delivery",
-          "name": "Normal delivery",
-          "member_index": 1,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 40,
-          "bill": 24200.0,
-          "policy_pays": 24200.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        },
-        {
-          "key": "caesarean",
-          "name": "Caesarean delivery",
-          "member_index": 1,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 40,
-          "bill": 36157.0,
-          "policy_pays": 36157.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        }
-      ],
-      "total_bill": 128305.0,
-      "total_you_pay": 0.0,
-      "expected_you_pay_per_year": 0.0,
-      "premium": {
-        "known": false,
-        "amount": null,
-        "source": "premium not available",
-        "label": null,
-        "tax_basis": null,
-        "citation": null,
-        "reason": "no printed premium table has been collected for this product; type your own quote from the insurer"
-      },
-      "terms_to_watch": [],
-      "ped_waiting_period": {
-        "months": null,
-        "ends": null,
-        "citation": null,
-        "note": "no pre-existing-disease waiting period was read from this policy"
-      },
-      "scorecard": {
-        "available": true,
-        "entity": "Care Health",
-        "published": [
-          {
-            "figure": "ombudsman_awards_for_complainant",
-            "display": "58.6% (576 of 983)",
-            "definition": "Ombudsman awards for the complainant / all awards (health)",
-            "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
-            "form": "CIO Statement H3",
-            "page": 56,
-            "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
-          }
-        ],
-        "ombudsman_awards": {
-          "health": {
-            "awards": 2,
-            "outcomes": {
-              "unknown": 2
-            },
-            "determined": 0,
-            "decided_for_policyholder": 0,
-            "share_for_policyholder": null,
-            "wilson_95": null,
-            "years": null,
-            "dated": 0,
-            "top_grounds": []
-          }
-        },
-        "not_published": {
-          "claim_rejection_reasons": "not collected insurer-wise by IRDAI",
-          "cashless_approval_time": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished"
-        },
-        "warning": "Only disputed claims reach the Ombudsman. This shows how disputes end, not how often claims are denied.",
-        "order": "not ranked"
-      },
-      "porting": {
-        "same_policy": false,
-        "waiting_periods": [
-          {
-            "kind": "maternity",
-            "exclusion_code": "Excl18",
-            "new_policy_months": 24,
-            "served_months": 24,
-            "remaining_months": 0,
-            "remaining_on_increase_months": 0
-          }
-        ],
-        "window": {
-          "opens": "2026-12-31",
-          "closes": "2027-01-30",
-          "open_today": false,
-          "page": 25,
-          "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por"
-        },
-        "increase_restarts_waits": {
-          "status": "the new policy's wording does not say; ask the insurer"
-        },
-        "credits": {
-          "status": "your current policy's clause does not list them"
-        }
-      },
-      "tradeoff": {
-        "next_doc_id": "dc2b372e19c7246d",
-        "next_product": "Care Saksham",
-        "tied_on_criterion": true,
-        "difference_you_pay": 0.0,
-        "difference_premium": null,
-        "driven_by": null
-      },
-      "position": 7
-    },
-    {
-      "doc_id": "dc2b372e19c7246d",
-      "insurer": "care_health",
-      "product": "Care Saksham",
-      "uin": "CHIHLIP23186V012223",
-      "source_kind": "cis",
-      "eligibility": {
-        "status": "unconfirmed",
-        "conditions": [
-          {
-            "condition": "entry age, member 1 (self 38)",
-            "status": "not_stated",
-            "detail": "the adult entry age is not stated in full",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          },
-          {
-            "condition": "entry age, member 2 (spouse 36)",
-            "status": "not_stated",
-            "detail": "the adult entry age is not stated in full",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          },
-          {
-            "condition": "sum insured offered",
-            "status": "not_stated",
-            "detail": "the sum-insured options are not stated",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          },
-          {
-            "condition": "maternity cover",
-            "status": "not_stated",
-            "detail": "maternity cover is not stated",
-            "citation": null,
-            "date": null,
-            "note": "not stated in the policy as we parsed it: confirm on the insurer's page"
-          }
-        ],
-        "never_checked": [
-          "OPD cover",
-          "network hospitals near you"
-        ]
-      },
-      "claims": [
-        {
-          "key": "hernia",
-          "name": "Hernia repair (hernioplasty), planned surgery",
-          "member_index": 0,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 42,
-          "bill": 33974.0,
-          "policy_pays": 33974.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        },
-        {
-          "key": "hernia",
-          "name": "Hernia repair (hernioplasty), planned surgery",
-          "member_index": 1,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 40,
-          "bill": 33974.0,
-          "policy_pays": 33974.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        },
-        {
-          "key": "normal_delivery",
-          "name": "Normal delivery",
-          "member_index": 1,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 40,
-          "bill": 24200.0,
-          "policy_pays": 24200.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        },
-        {
-          "key": "caesarean",
-          "name": "Caesarean delivery",
-          "member_index": 1,
-          "admission_date": "2030-11-27",
-          "age_at_claim": 40,
-          "bill": 36157.0,
-          "policy_pays": 36157.0,
-          "you_pay": 0.0,
-          "outcome": "payable",
-          "repudiated": false,
-          "grounds": [],
-          "steps": [],
-          "warnings": []
-        }
-      ],
-      "total_bill": 128305.0,
-      "total_you_pay": 0.0,
-      "expected_you_pay_per_year": 0.0,
-      "premium": {
-        "known": false,
-        "amount": null,
-        "source": "premium not available",
-        "label": null,
-        "tax_basis": null,
-        "citation": null,
-        "reason": "no printed premium table has been collected for this product; type your own quote from the insurer"
-      },
-      "terms_to_watch": [],
-      "ped_waiting_period": {
-        "months": null,
-        "ends": null,
-        "citation": null,
-        "note": "no pre-existing-disease waiting period was read from this policy"
-      },
-      "scorecard": {
-        "available": true,
-        "entity": "Care Health",
-        "published": [
-          {
-            "figure": "ombudsman_awards_for_complainant",
-            "display": "58.6% (576 of 983)",
-            "definition": "Ombudsman awards for the complainant / all awards (health)",
-            "period": "FY2023-24 (01.04.2023 to 31.03.2024)",
-            "form": "CIO Statement H3",
-            "page": 56,
-            "source_url": "https://cioins.co.in/annualreports/AnnualReport2023-2024.pdf"
-          }
-        ],
-        "ombudsman_awards": {
-          "health": {
-            "awards": 2,
-            "outcomes": {
-              "unknown": 2
-            },
-            "determined": 0,
-            "decided_for_policyholder": 0,
-            "share_for_policyholder": null,
-            "wilson_95": null,
-            "years": null,
-            "dated": 0,
-            "top_grounds": []
-          }
-        },
-        "not_published": {
-          "claim_rejection_reasons": "not collected insurer-wise by IRDAI",
-          "cashless_approval_time": "not found in the NL forms or other disclosures read; no official statement found that it is unpublished"
-        },
-        "warning": "Only disputed claims reach the Ombudsman. This shows how disputes end, not how often claims are denied.",
-        "order": "not ranked"
-      },
-      "porting": {
-        "same_policy": false,
-        "waiting_periods": [],
-        "window": {
-          "opens": "2026-12-31",
-          "closes": "2027-01-30",
-          "open_today": false,
-          "page": 25,
-          "quote": "other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 30 days before, but not earlier than 60 days from the policy renewal date as per IRDAI guidelines related to por"
-        },
-        "increase_restarts_waits": {
-          "status": "the new policy's wording does not say; ask the insurer"
-        },
-        "credits": {
-          "status": "your current policy's clause does not list them"
-        }
-      },
-      "tradeoff": {
-        "next_doc_id": "4bce1a10ebf35729",
-        "next_product": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
         "tied_on_criterion": true,
         "difference_you_pay": 0.0,
         "difference_premium": null,
@@ -3761,11 +3912,14 @@
           "39e454dea561b744",
           "c9baf8e38cb5b530",
           "a284044647d63264",
+          "e970f2d6593535b5",
+          "ecb9091c62ef48f5",
           "e694b13914542855",
           "02d3b6d0f32c5088",
           "0fea69c1f8cb142a",
           "203610da16d1069e",
           "dc2b372e19c7246d",
+          "0ee0258712855b18",
           "4bce1a10ebf35729",
           "8c129bfc7b0c2613",
           "d36e7caf8a702cc5",
@@ -3776,9 +3930,6 @@
           "f4723651c24dbe7f",
           "c753cf63930f44a7",
           "38bd2217455cd9c3",
-          "e970f2d6593535b5",
-          "ecb9091c62ef48f5",
-          "0ee0258712855b18",
           "7377ec73b8a13a54",
           "1faddea2d287db36",
           "10c99ba09f666f6d",
@@ -3814,11 +3965,14 @@
           "39e454dea561b744",
           "c9baf8e38cb5b530",
           "a284044647d63264",
+          "e970f2d6593535b5",
+          "ecb9091c62ef48f5",
           "e694b13914542855",
           "02d3b6d0f32c5088",
           "0fea69c1f8cb142a",
           "203610da16d1069e",
           "dc2b372e19c7246d",
+          "0ee0258712855b18",
           "4bce1a10ebf35729",
           "8c129bfc7b0c2613",
           "d36e7caf8a702cc5",
@@ -3830,9 +3984,6 @@
           "c753cf63930f44a7",
           "38bd2217455cd9c3",
           "7377ec73b8a13a54",
-          "e970f2d6593535b5",
-          "ecb9091c62ef48f5",
-          "0ee0258712855b18",
           "1faddea2d287db36",
           "10c99ba09f666f6d",
           "65fa88838c14c193",
@@ -3857,8 +4008,8 @@
           "32629c317b812672",
           "a273ce33a0dd1cc5"
         ],
-        "positions_changed": 4,
-        "same_order": false
+        "positions_changed": 0,
+        "same_order": true
       },
       {
         "price_level": 1.0,
@@ -3867,11 +4018,14 @@
           "39e454dea561b744",
           "c9baf8e38cb5b530",
           "a284044647d63264",
+          "e970f2d6593535b5",
+          "ecb9091c62ef48f5",
           "e694b13914542855",
           "02d3b6d0f32c5088",
           "0fea69c1f8cb142a",
           "203610da16d1069e",
           "dc2b372e19c7246d",
+          "0ee0258712855b18",
           "4bce1a10ebf35729",
           "8c129bfc7b0c2613",
           "d36e7caf8a702cc5",
@@ -3888,9 +4042,6 @@
           "34cb88caaf8847a7",
           "b6d9630a263af9f1",
           "1665b0351ab8635e",
-          "e970f2d6593535b5",
-          "ecb9091c62ef48f5",
-          "0ee0258712855b18",
           "7377ec73b8a13a54",
           "0d5808eb960a557b",
           "233881d6a4361174",
@@ -3910,7 +4061,7 @@
           "a273ce33a0dd1cc5",
           "f61f51ba13fe8a0e"
         ],
-        "positions_changed": 27,
+        "positions_changed": 24,
         "same_order": false
       },
       {
@@ -3920,10 +4071,13 @@
           "39e454dea561b744",
           "c9baf8e38cb5b530",
           "a284044647d63264",
+          "e970f2d6593535b5",
+          "ecb9091c62ef48f5",
           "e694b13914542855",
           "02d3b6d0f32c5088",
           "0fea69c1f8cb142a",
           "203610da16d1069e",
+          "0ee0258712855b18",
           "4bce1a10ebf35729",
           "8c129bfc7b0c2613",
           "d36e7caf8a702cc5",
@@ -3933,9 +4087,6 @@
           "f4723651c24dbe7f",
           "c753cf63930f44a7",
           "38bd2217455cd9c3",
-          "e970f2d6593535b5",
-          "ecb9091c62ef48f5",
-          "0ee0258712855b18",
           "7377ec73b8a13a54",
           "dc2b372e19c7246d",
           "9dcb37dbebc9e6d6",
@@ -3963,7 +4114,7 @@
           "32629c317b812672",
           "a273ce33a0dd1cc5"
         ],
-        "positions_changed": 25,
+        "positions_changed": 23,
         "same_order": false
       }
     ]
