@@ -4,7 +4,7 @@
  * Nothing here computes money. Every rupee on the screen is a number one of
  * these endpoints returned.
  */
-import { ApiError } from "../../lib/api";
+import { ApiError, type Preauth } from "../../lib/api";
 
 export type LibraryHit = {
   doc_id: string; uin: string | null; insurer: string | null;
@@ -68,10 +68,18 @@ export type Assumption = {
   policy_pays_assumed: number; policy_pays_alternative: number;
 };
 
+export type PickedProcedure = {
+  name: string; code: string; source: string; year: string;
+  schedule_cost: number; cost_used: number | null; edited: boolean;
+  city_tier: string; tier_multiplier: number | null;
+};
+
 export type PersonalEstimate = {
   policy: { insurer: string; product_name: string; uin: string | null; doc_id: string };
   admission: { procedure_name: string; admission_date: string; days: number;
-               city_tier: string; network: boolean | null; bill_source: string };
+               city_tier: string; network: boolean | null; bill_source: string;
+               /** The procedure picked from the published schedules, or null. */
+               procedure: PickedProcedure | null };
   fields: PersonalField[];
   eligible_room_per_day: number | null;
   options: RoomOption[];
@@ -83,6 +91,16 @@ export type PersonalEstimate = {
   still_to_ask: { field: string; question: string }[];
   schedule: { conflicts: Record<string, unknown[]>; notes: string[] };
   disclaimer: string; stored: boolean; privacy: string;
+};
+
+export type MyPolicyPreauth = Preauth & {
+  personal_fields: PersonalField[];
+  procedure: PickedProcedure | null;
+  bill_source: string;
+  sum_insured: PersonalEstimate["sum_insured"];
+  gate: RoomOption["gate"];
+  schedule: { conflicts: Record<string, unknown[]>; notes: string[] };
+  stored: boolean; privacy: string;
 };
 
 export type EstimateRequest = {
@@ -131,10 +149,19 @@ export async function readHospitalEstimate(text: string): Promise<HospitalEstima
   return post<HospitalEstimate>("/api/mypolicy/hospital-estimate", { text });
 }
 
+/** W2's pack on the user's own policy: the estimate request plus the room
+ * the user intends to take and the patient's details. */
+export async function myPolicyPreauth(req: Record<string, unknown>): Promise<MyPolicyPreauth> {
+  if (__USE_FIXTURES__) return fixture<MyPolicyPreauth>("mypolicy_preauth");
+  return post<MyPolicyPreauth>("/api/mypolicy/preauth", req);
+}
+
 export async function personalEstimate(req: EstimateRequest): Promise<PersonalEstimate> {
   if (__USE_FIXTURES__) {
+    const a = req.admission as { procedure_source?: unknown };
     return fixture<PersonalEstimate>(
-      req.schedule_text ? "mypolicy_estimate" : "mypolicy_estimate_no_schedule");
+      a.procedure_source ? "mypolicy_estimate_procedure"
+        : req.schedule_text ? "mypolicy_estimate" : "mypolicy_estimate_no_schedule");
   }
   return post<PersonalEstimate>("/api/mypolicy/estimate", req);
 }
@@ -147,7 +174,7 @@ export const EXAMPLE = {
 
 Policy Number: P/141100/01/2026/004521
 Period of Insurance: From 15/03/2026 to 14/03/2027
-Date of First Inception: 15/03/2025
+Date of First Inception: 15/03/2024
 Policy Type: Family Floater
 
 Sum Insured (Rs.): 7,50,000

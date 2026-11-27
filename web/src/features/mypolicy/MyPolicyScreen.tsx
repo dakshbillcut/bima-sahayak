@@ -18,7 +18,8 @@
  */
 import { useState } from "react";
 import { TermsPanel } from "../terms/TermsPanel";
-import { inr } from "../../lib/api";
+import { inr, searchProcedures, type ProcedureHit } from "../../lib/api";
+import { setMyPolicy } from "../../lib/handoff";
 import {
   EXAMPLE,
   personalEstimate,
@@ -32,6 +33,13 @@ import {
   type RoomOption,
   type ScheduleReading,
 } from "./api";
+
+const TIERS = [
+  ["metro", "Metro (Delhi, Mumbai, Bengaluru…)"],
+  ["tier1", "Tier 1 city"],
+  ["tier2", "Tier 2 city"],
+  ["tier3", "Tier 3 / town"],
+] as const;
 
 const HEADS = ["room", "icu", "doctor", "ot", "investigation", "nursing",
   "pharmacy", "consumables", "implant", "procedure", "ambulance", "other"];
@@ -74,6 +82,10 @@ export function MyPolicyScreen() {
   const [declared, setDeclared] = useState<"" | "yes" | "no">("");
   const [network, setNetwork] = useState<"" | "yes" | "no">("");
   const [cost, setCost] = useState<number | "">("");
+  const [tier, setTier] = useState<string>("tier1");
+  const [procQuery, setProcQuery] = useState("");
+  const [procHits, setProcHits] = useState<ProcedureHit[]>([]);
+  const [picked, setPicked] = useState<ProcedureHit | null>(null);
   const [estimateText, setEstimateText] = useState("");
   const [parsed, setParsed] = useState<HospitalEstimate | null>(null);
   const [lines, setLines] = useState<EstimateLine[]>([]);
@@ -89,6 +101,15 @@ export function MyPolicyScreen() {
 
   async function find() {
     try { setHits(await searchLibrary(query)); setError(null); } catch (e) { fail(e); }
+  }
+
+  async function findProcedure() {
+    try { setProcHits(await searchProcedures(procQuery, 8)); setError(null); } catch (e) { fail(e); }
+  }
+
+  function pickProcedure(h: ProcedureHit) {
+    setPicked(h); setCost(h.cost); setProcHits([]);
+    if (!procedure) setProcedure(h.name);
   }
 
   async function doReadSchedule() {
@@ -117,6 +138,7 @@ export function MyPolicyScreen() {
     setNetwork("yes");
     setTold({ claims_paid_this_year: "0" });
     setReading(null); setParsed(null); setLines([]); setConfirmed(false); setResult(null);
+    setPicked(null); setProcHits([]); setTier("tier1");
   }
 
   async function run() {
@@ -126,20 +148,29 @@ export function MyPolicyScreen() {
     for (const [k, v] of Object.entries(told)) if (v !== "") personal[k] = ASKABLE[k]?.type === "date" ? v : Number(v);
     setBusy(true);
     try {
-      const r = await personalEstimate({
+      const usePick = !confirmed && picked !== null;
+      const req = {
         policy: { doc_id: policy.doc_id },
         schedule_text: scheduleText.trim() ? scheduleText : undefined,
         personal,
         admission: {
-          date: admission, procedure_name: procedure || "Planned procedure",
+          date: admission,
+          procedure_name: usePick ? picked.name : (procedure || "Planned procedure"),
           days, member_age: age === "" ? null : age,
           for_declared_condition: declared === "" ? null : declared === "yes",
           network: network === "" ? null : network === "yes",
           procedure_cost: confirmed ? null : (cost === "" ? null : cost),
+          // the server looks the rate up from these; it never trusts a rate sent
+          procedure_source: usePick ? picked.source : null,
+          procedure_code: usePick ? picked.code : null,
+          city_tier: tier,
           lines: confirmed ? lines : null,
         },
-      });
+      };
+      const r = await personalEstimate(req);
       setResult(r); setError(null); setOpen(null);
+      // In memory only, for the pre-authorisation pack (no retyping).
+      setMyPolicy({ request: req, label: `${policy.product_name ?? policy.doc_id} (${policy.uin ?? "no UIN"})` });
     } catch (e) { fail(e); } finally { setBusy(false); }
   }
 
@@ -296,11 +327,49 @@ export function MyPolicyScreen() {
               </>
             )}
             {!confirmed && (
-              <label className="field">
-                <span>Or one procedure cost<i>₹, without the room</i></span>
-                <input type="number" step={5000} value={cost}
-                       onChange={(e) => setCost(e.target.value === "" ? "" : Number(e.target.value))} />
-              </label>
+              <>
+                <h3>Or a procedure from the published schedules</h3>
+                <div className="tamper" style={{ gridTemplateColumns: "1fr auto" }}>
+                  <input type="text" value={procQuery}
+                         placeholder="e.g. cataract, hernia, angioplasty"
+                         onChange={(e) => setProcQuery(e.target.value)}
+                         onKeyDown={(e) => e.key === "Enter" && findProcedure()} />
+                  <button className="add" onClick={findProcedure}
+                          disabled={procQuery.trim().length < 2}>Search</button>
+                </div>
+                {procHits.length > 0 && (
+                  <ul className="hits">
+                    {procHits.map((h, i) => (
+                      <li key={i}>
+                        <button onClick={() => pickProcedure(h)}>
+                          <span>{h.name}</span>
+                          <b>{inr(h.cost)}</b>
+                          <i>{h.source} {h.year}</i>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {picked && (
+                  <p className="sub">
+                    Using <b>{picked.name}</b> at {inr(picked.cost)} from {picked.source}{" "}
+                    ({picked.year}). Hospitals are not bound by these rates; change the
+                    cost below if yours quoted more.{" "}
+                    <button className="add" onClick={() => setPicked(null)}>Clear</button>
+                  </p>
+                )}
+                <label className="field">
+                  <span>{picked ? "Procedure cost" : "Or one procedure cost"}<i>₹, without the room</i></span>
+                  <input type="number" step={5000} value={cost}
+                         onChange={(e) => setCost(e.target.value === "" ? "" : Number(e.target.value))} />
+                </label>
+                <label className="field">
+                  <span>City<i>scales the cost; an assumption</i></span>
+                  <select value={tier} onChange={(e) => setTier(e.target.value)}>
+                    {TIERS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                  </select>
+                </label>
+              </>
             )}
           </div>
 

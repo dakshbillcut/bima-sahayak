@@ -15,3 +15,20 @@ export function setClaimRequest(req: Record<string, unknown> | null): void {
 export function takeClaimRequest(): Record<string, unknown> | null {
   return claimRequest;
 }
+
+/**
+ * "My policy" puts its last estimate request here, so the pre-authorisation
+ * pack can be built on the same policy, schedule and admission without
+ * retyping. Same rule: memory only, gone on reload.
+ */
+export type MyPolicyHandoff = { request: Record<string, unknown>; label: string };
+
+let myPolicy: MyPolicyHandoff | null = null;
+
+export function setMyPolicy(h: MyPolicyHandoff | null): void {
+  myPolicy = h;
+}
+
+export function getMyPolicy(): MyPolicyHandoff | null {
+  return myPolicy;
+}
