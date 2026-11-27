@@ -314,6 +314,41 @@ Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
 
 ---
 
+## A1 · Find a policy: the advisor (2 minutes)
+
+Open **Find a policy**. The notice at the top stays on screen: this compares
+policies on your answers; it is not a recommendation by a licensed adviser,
+and there is no commission. Type (or, with voice on, **Speak**):
+
+`I am 38, my wife is 36 and we plan a baby. 5 lakh cover, hospital prices about 2x, room 6000 a day`
+
+> The profile fills in under the chat: two members, ₹5,00,000, a room at
+> ₹6,000 a day, twice the CGHS rate, a planned child. Each value says "from
+> what you said: check it", and every one can be edited. The reply: 45 of the
+> 110 standalone hospitalisation policies are listed and 65 are left out (64
+> exclude maternity or make its waiting period too long; 1 does not offer a
+> ₹5 lakh sum insured), and the household's basket of 4 likely claims (two
+> hernia repairs, a normal and a caesarean delivery, priced from the CGHS 2020
+> list) comes to bills of ₹2,04,614. The first policies tie at ₹0 out of
+> pocket and are in name order, which the reply says.
+
+Point at **1 of them meets every condition**: for the other 44, entry ages or
+sum-insured options are not stated in the policies as we parsed them, so they
+say "confirm on the insurer's page". Nothing unchecked is called eligible.
+
+Change **Order by** to *Lowest premium* and click **Update the report**: the
+same 45 policies, and every premium reads "not available", because no
+insurer's printed premium table for these products is on file and the advisor
+never invents one. Open a policy's details: each claim's deductions with their
+clauses, the terms to watch, the porting dates from the current policy and
+the insurer's scorecard, not ranked.
+
+Offline, every reply is a template from the tools; with a model switched on,
+the model only phrases the tools' results and the same check refuses any
+figure they did not produce.
+
+---
+
 ## A1 · Ask about a policy (1 minute)
 
 Open **Ask about a policy** and click **Use the worked example** (Care Heart).

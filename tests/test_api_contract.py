@@ -174,13 +174,17 @@ def test_assistant_matches_its_fixture(name):
     compare(live, load(name), f"{path} [{name}]")
 
 
-def _ulip_requests() -> dict:
+def _fixture_module():
     import importlib.util
     spec = importlib.util.spec_from_file_location(
         "make_fixtures", ROOT / "scripts" / "make_fixtures.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.ulip_requests()
+    return module
+
+
+def _ulip_requests() -> dict:
+    return _fixture_module().ulip_requests()
 
 
 @pytest.mark.parametrize("name", ["ulip_example", "ulip_parse", "ulip_analyse",
@@ -191,6 +195,23 @@ def test_ulip_matches_its_fixture(name):
     path, request = _ulip_requests()[name]
     status, live = dispatch("POST", path, request)
     assert status == 200, live
+    compare(live, load(name), f"{path} [{name}]")
+
+
+def _advisor_requests():
+    return _fixture_module()
+
+
+@pytest.mark.parametrize("name", ["advisor_fit", "assistant_turn", "assistant_turn_fit",
+                                  "assistant_turn_hi", "assistant_turn_explain"])
+def test_advisor_matches_its_fixture(name):
+    """A1 steps 2 and 3. The fit report's lists are trimmed as in the fixture."""
+    module = _advisor_requests()
+    path, request = module.advisor_requests()[name]
+    status, live = dispatch("POST", path, request)
+    assert status == 200, live
+    if name == "advisor_fit":
+        live = module.trim_advisor(live)
     compare(live, load(name), f"{path} [{name}]")
 
 
@@ -209,7 +230,9 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
                  "claim_audit", "claim_pack", "assistant_ask", "assistant_ask_hi",
                  "assistant_ask_define", "assistant_ask_abstain", "assistant_scenario",
                  "ulip_example", "ulip_parse", "ulip_analyse", "ulip_analyse_term",
-                 "ulip_analyse_endowment", "ulip_products"}
+                 "ulip_analyse_endowment", "ulip_products",
+                 "advisor_fit", "assistant_turn", "assistant_turn_fit", "assistant_turn_hi",
+                 "assistant_turn_explain"}
                 | {f"adjudicate_{s['id']}" for s in SCENARIOS})
     known_routes = {p for _, p in ROUTES}
     # Endpoints whose response depends on a trained model are deliberately
@@ -224,8 +247,9 @@ def test_every_route_has_a_fixture_or_is_deliberately_exempt():
     fixtured_routes = known_routes - MODEL_BACKED
     # 13 until November; A2 added five /api/mypolicy routes, A4 four
     # /api/claim routes; A5 /api/appeal/export and /api/claim/appeal; A3 /api/terms;
-    # A1 /api/assistant/ask and /api/assistant/scenario; A7 four /api/ulip routes.
-    assert len(fixtured_routes) == 31, (
+    # A1 /api/assistant/ask and /api/assistant/scenario; A7 four /api/ulip routes;
+    # A1 /api/assistant/turn and /api/advisor/fit.
+    assert len(fixtured_routes) == 33, (
         f"fixtured routes changed to {sorted(fixtured_routes)}; add fixtures "
         f"in scripts/make_fixtures.py and update this count")
     assert expected <= recorded, f"missing fixtures: {sorted(expected - recorded)}"

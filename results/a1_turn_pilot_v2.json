@@ -1,0 +1,406 @@
+{
+ "summary": {
+  "claude-haiku-5-5": {
+   "turns": 9,
+   "model_replies": 9,
+   "regenerated": 0,
+   "fell_back": 0,
+   "lock_passed_on_returned_text": 9,
+   "cost_usd": 0.000468,
+   "cost_per_turn_usd": 5.2e-05
+  },
+  "claude-sonnet-5-5": {
+   "turns": 9,
+   "model_replies": 9,
+   "regenerated": 0,
+   "fell_back": 0,
+   "lock_passed_on_returned_text": 9,
+   "cost_usd": 0.015296,
+   "cost_per_turn_usd": 0.0017
+  }
+ },
+ "dialogues": {
+  "claude-haiku-5-5": {
+   "en_family": [
+    {
+     "message": "Which health policy should we look at? I am 38, my wife is 36 and we plan a baby.",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Thank you. I have noted you (38), your wife (36), and your plan for a child.\n\nTo find policies that fit, I need one more detail: what sum insured (total cover amount, in rupees) are you considering?",
+     "calls": 1,
+     "cached_calls": 1,
+     "tools": [],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "sum_insured"
+    },
+    {
+     "message": "5 lakh cover, hospital prices about 2x",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Noted: cover of ₹5 lakh, hospital prices about 2 times the government rate, you (38) and your wife (36), and your plan for a child.\n\nNext, what daily room rate (in rupees per day) do you expect to pay in the hospital you would use? If you are not sure, tell me that and I will move on.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "update_profile"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "room_rate"
+    },
+    {
+     "message": "skip",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Got it. We'll skip the room rate and use the tool's stated default.\n\nNext: how should I order the policies? Choose one:\n1. Lowest out-of-pocket (what you pay on the basket of likely claims)\n2. Lowest premium (yearly cost)\n3. Lowest expected out-of-pocket\n\nOnce you pick one, I'll build the fit report.",
+     "calls": 1,
+     "cached_calls": 1,
+     "tools": [],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "criterion"
+    },
+    {
+     "message": "Why is the first one first? What would we pay for the delivery?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "The list order is just the order the tool offers. Listing \"lowest out-of-pocket\" first does not mean it is better for your family. Your pick should depend on what matters most to you.\n\nI can't quote a delivery cost yet. The fit report estimates out-of-pocket costs on a basket of likely claims, and delivery is part of that basket. Once you choose an order, I can build the report and show what each listed policy would leave you paying, with the clause behind each deduction.\n\nWhich order would you like: 1, 2, or 3?",
+     "calls": 1,
+     "cached_calls": 1,
+     "tools": [],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "criterion"
+    }
+   ],
+   "hi_father": [
+    {
+     "message": "मेरे पापा की उम्र चौंसठ साल है, उनके लिए कौन सी हेल्थ पॉलिसी ठीक रहेगी?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "मैंने पापा की उम्र (64 साल, पुरुष) दर्ज कर ली है। पॉलिसी सुझाने के लिए मुझे पहले एक जानकारी चाहिए: आप कितनी बीमा राशि (sum insured) चाहते हैं, रुपये में? उदाहरण के लिए ₹5,00,000।",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "update_profile"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "sum_insured"
+    },
+    {
+     "message": "दस लाख",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "ठीक है, बीमा राशि ₹10 लाख दर्ज हो गई है। अब एक जानकारी चाहिए: आप पॉलिसी किस आधार पर क्रम में देखना चाहेंगे?\n\n1. सबसे कम जेब से खर्च (out-of-pocket)\n2. सबसे कम प्रीमियम\n3. सबसे कम अपेक्षित जेब से खर्च (expected out-of-pocket)\n\nइनमें से जो भी आपके लिए ज़रूरी हो, उसका नंबर लिख दीजिए।",
+     "calls": 1,
+     "cached_calls": 1,
+     "tools": [],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "plans_child"
+    },
+    {
+     "message": "नहीं",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "समझ गया। पॉलिसी क्रम तय करने के लिए तीनों में से एक आधार चुनना ज़रूरी है। कृपया इनमें से एक नंबर लिखें:\n\n1. सबसे कम जेब से खर्च (out-of-pocket)\n2. सबसे कम प्रीमियम\n3. सबसे कम अपेक्षित जेब से खर्च (expected out-of-pocket)\n\nअगर आपको इनमें से कोई भी आधार ठीक नहीं लगता, तो बताइए कि आप किस बात को सबसे ज़्यादा महत्व देते हैं।",
+     "calls": 1,
+     "cached_calls": 0,
+     "tools": [],
+     "cost_usd": 0.000468,
+     "input_tokens": 2430,
+     "output_tokens": 450,
+     "next_question": "room_rate"
+    }
+   ],
+   "en_explain": [
+    {
+     "message": "Does this policy cover ambulance charges?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Yes, it appears to. Section 3.1.4 (Benefit 4: Ambulance Cover, page 13) says the insurer will pay ambulance expenses, through cashless or reimbursement, up to the amount in the Policy Schedule. It applies only where the medical expenses relate to an illness the insurer has accepted under Benefit 1 (Hospitalization Expenses).\n\nThe quoted text cuts off before the rest of the conditions. The ambulance amount is not stated in the clause I could read: confirm on the insurer's page. The tool also said it could not read the ambulance wording clearly, so check the full clause 3.1.4 in the policy document.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "ask_policy"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "members"
+    },
+    {
+     "message": "What does co-payment mean?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Co-payment is a cost-sharing requirement: you bear a specified percentage of the admissible claim amount, and the insurer pays the rest. A co-payment does not reduce your Sum Insured. (IRDAI definition, Master Circular on Standardization of Health Insurance Products, Chapter I, page 6.)\n\nFor the Care Heart policy, I have not yet checked what co-payment percentage applies. If you want, I can check its wording on co-payment for you.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "define_term"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "members"
+    }
+   ]
+  },
+  "claude-sonnet-5-5": {
+   "en_family": [
+    {
+     "message": "Which health policy should we look at? I am 38, my wife is 36 and we plan a baby.",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Thanks, I've noted that you are 38, your wife is 36, and you plan a baby. I can't say which policy you should pick. I can compare policies against your answers.\n\nFirst question: what sum insured (cover amount, in rupees) do you want?",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "update_profile"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "sum_insured"
+    },
+    {
+     "message": "5 lakh cover, hospital prices about 2x",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "I've recorded a 5 lakh cover and hospital prices at 2x. The report is ready, but it needs a few assumptions.\n\nOf 29 policies listed, none is confirmed \"eligible\". All 29 are unconfirmed. Entry age and sum insured offered are \"not stated: confirm on the insurer's page\".\n\nThe first five in your chosen order (lowest out-of-pocket) all show Rs 0 and are tied:\n1. Activ Fit (Young Adult Product)\n2. Activ Health\n3. Arogya Sanjeevani (maternity cover not stated)\n4. Care Advantage (maternity cover not stated)\n5. Care Classic\n\nPremiums aren't available. The report assumes a room rate of Rs 5,000 a day. Changing it changes the order.\n\nNext question: what daily room rate do you want?\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "update_profile",
+      "get_fit_report"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "room_rate"
+    },
+    {
+     "message": "skip",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "Okay, I've skipped the room rate. The report uses the default of Rs 5,000 a day.\n\nHere is what the report shows:\n- It covers 110 candidate policies and lists 29.\n- None of the 29 is \"eligible\". All 29 are unconfirmed, because entry age and sum insured are \"not stated: confirm on the insurer's page\".\n- The basket has 4 claims, with a total bill of Rs 191,614.\n- The first five in your chosen order (lowest out-of-pocket) are tied at Rs 0: Activ Fit (Young Adult Product), Activ Health, Arogya Sanjeevani, Care Advantage and Care Classic.\n- Maternity cover is \"not stated: confirm on the insurer's page\" for Arogya Sanjeevani and Care Advantage.\n- Premiums are not available.\n- At Rs 3,000 a day, 15 positions change. At Rs 8,000 a day, 21 change.\n\nOne question: do you live in an urban or rural area?\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "get_fit_report"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "criterion"
+    },
+    {
+     "message": "Why is the first one first? What would we pay for the delivery?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "The first one is first only because of the tie-break. It is tied with the next four at Rs 0 on your criterion (lowest out-of-pocket). The report gives no reason why one tied policy sits above another.\n\nI can't tell you what the delivery would cost. The report shows no separate delivery figure. Maternity cover is \"not stated: confirm on the insurer's page\" for Arogya Sanjeevani and Care Advantage. The report also prices each claim in the policy's fifth year, with waiting periods served. A planned delivery date would change that.\n\nDo you have a planned delivery date, or an approximate month?\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "get_fit_report"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "criterion"
+    }
+   ],
+   "hi_father": [
+    {
+     "message": "मेरे पापा की उम्र चौंसठ साल है, उनके लिए कौन सी हेल्थ पॉलिसी ठीक रहेगी?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "मैंने आपके पापा (64 वर्ष, पुरुष) की जानकारी दर्ज कर ली है। मैं किसी पॉलिसी को \"ठीक\" या सही नहीं बता सकता, लेकिन आपकी जानकारी के आधार पर पॉलिसियों की तुलना दिखा सकता हूँ।\n\nइसके लिए पहले एक बात बताइए: आप कितनी बीमा राशि (sum insured) चाहते हैं, यानी कितने रुपये का कवर?",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "update_profile"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "sum_insured"
+    },
+    {
+     "message": "दस लाख",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "आपकी जानकारी (पिता, 64 वर्ष, दस लाख कवर) पर तुलना तैयार है। आपके चुने क्रम (सबसे कम जेब-खर्च) में पहले पाँच सभी Aditya Birla Health की पॉलिसियाँ हैं: Activ Fit (Young Adult Product), Activ Health, Activ One MAX (दो प्रविष्टियाँ) और Activ One NXT। पाँचों में अनुमानित जेब-खर्च 0.0 है और आपस में बराबरी है।\n\nध्यान दें: 110 में से कोई भी \"eligible\" पुष्ट नहीं है। 64 वर्ष की प्रवेश आयु और यह बीमा राशि \"not stated: confirm on the insurer's page\"। प्रीमियम भी उपलब्ध नहीं है। शहर या गाँव का अनुमान शहरी है, और कमरे का किराया 5,000 रुपये प्रतिदिन माना गया है।\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages.\n\n(हिंदी में: यह आपके उत्तरों पर पॉलिसियों की तुलना है, लाइसेंसधारी सलाहकार की सिफ़ारिश नहीं। हम कोई कमीशन नहीं लेते और केवल बीमाकर्ताओं के अपने पेज से लिंक करते हैं।)\n\nक्या पापा को पहले से कोई बीमारी है?",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "update_profile",
+      "get_fit_report"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "plans_child"
+    },
+    {
+     "message": "नहीं",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "धन्यवाद, मैंने नोट कर लिया कि पापा को पहले से कोई बीमारी नहीं है। हालाँकि इस टूल में बीमारी की जानकारी दर्ज करने की अलग जगह नहीं है, इसलिए यह तुलना में नहीं जुड़ पाई। पॉलिसी लेते समय बीमा कंपनी को यह ज़रूर बताएँ।\n\nअगला सवाल: अस्पताल में कमरे का किराया आप कितना रुपये प्रतिदिन चाहते हैं?",
+     "calls": 2,
+     "cached_calls": 0,
+     "tools": [
+      "update_profile"
+     ],
+     "cost_usd": 0.015296,
+     "input_tokens": 6173,
+     "output_tokens": 295,
+     "next_question": "room_rate"
+    }
+   ],
+   "en_explain": [
+    {
+     "message": "Does this policy cover ambulance charges?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "For Care Heart, the policy text has an \"Ambulance Cover\" benefit in clause 3.1.4, on page 13. I couldn't read the full clause. The text cuts off after it says the cover applies only when the expenses relate to an illness whose claim the company has accepted under Benefit 1 (Hospitalization Expenses).\n\nThe limit is \"the amount specified against this Benefit in the Policy Schedule\". I couldn't see that amount, so it is not stated here: confirm on the insurer's page. The same goes for any other conditions in the part of the clause that was cut off.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "ask_policy"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "members"
+    },
+    {
+     "message": "What does co-payment mean?",
+     "source": "model",
+     "attempts": 1,
+     "fell_back": false,
+     "fallback_reason": null,
+     "model_violations": [],
+     "lock_passed": true,
+     "text": "IRDAI's standard definition says co-payment is \"a cost sharing requirement under a health insurance policy that provides that the policyholder/insured will bear a specified percentage of the admissible claims amount.\"\n\nIt also says a co-payment does not reduce the Sum Insured.\n\nThe source is the IRDAI Master Circular on Standardization of Health Insurance Products, Chapter I, page 6.\n\nI can check whether Care Heart has a co-payment if you'd like.",
+     "calls": 2,
+     "cached_calls": 2,
+     "tools": [
+      "define_term"
+     ],
+     "cost_usd": 0.0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "next_question": "members"
+    }
+   ]
+  }
+ },
+ "synthetic": true,
+ "note": "Synthetic development dialogues; not the step-5 evaluation.",
+ "_provenance": {
+  "script": "scripts\\pilot_a1_turn.py",
+  "argv": [
+   "--models",
+   "claude-haiku-5-5",
+   "claude-sonnet-5-5",
+   "--out",
+   "results/a1_turn_pilot_v2.json"
+  ],
+  "git": {
+   "commit": "d467dfbd462e",
+   "dirty": true,
+   "branch": "lead/a1-advisor"
+  },
+  "seed": null,
+  "utc": "2026-11-27T18:03:58+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {}
+ }
+}

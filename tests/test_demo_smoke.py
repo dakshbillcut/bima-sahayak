@@ -176,6 +176,19 @@ def test_step_3_repudiation_names_its_ground(server, scenarios):
     assert r["gate"]["repudiated"]
 
 
+def test_step_a1_advisor_reply_is_what_the_script_reads(server):
+    """DEMO_SCRIPT.md, "A1 · Find a policy": offline, the template reply."""
+    r = _post(f"{server}/api/assistant/turn", {
+        "message": "I am 38, my wife is 36 and we plan a baby. 5 lakh cover, hospital "
+                   "prices about 2x, room 6000 a day", "today": "2026-11-27"})
+    text = r["reply"]["text"]
+    assert r["reply"]["source"] == "template" and r["reply"]["lock"]["passed"]
+    for figure in ("45 of the 110", "65 are left out", "4 likely claims", "₹2,04,614",
+                   "1 of them meets every condition"):
+        assert figure in text, figure
+    assert "not a recommendation by a licensed adviser" in text
+
+
 # ----------------------------------------------------- step 4: the gate
 
 def test_step_4_the_gate_passes_the_engines_own_answer(server, scenarios):
