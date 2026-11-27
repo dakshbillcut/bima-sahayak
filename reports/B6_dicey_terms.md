@@ -8,6 +8,21 @@ were computed (the commit that adds a section's results comes after the commit t
 `git log -- reports/B6_dicey_terms.md` shows the order). Changes to a method after it was committed go
 under "Amendments" at the end, dated, with the reason, before the affected numbers are computed.
 
+## Summary (27-28 Nov 2026)
+
+* **C4:** Daksh v. Amey kappa ambiguous 0.89, discretionary 0.77, undefined term 0.75, hidden limitation
+  0.49, not a clause 0.89; positive agreement (F1) 0.90, 0.78, 0.77, 0.50, 0.90. 30 clauses to
+  adjudicate (`tools/term_review/ADJUDICATE.md`, about 45 to 60 minutes for the two together). Until
+  then the gold is the pre-registered interim rule (clauses they agree on, per flag).
+* **Classifier on the human test set** (retrained, shipped): macro-F1 0.36 (flags with >= 5 positives),
+  micro 0.29; no different from the LLM pre-labels (0.35) or a Sonnet 5.5 zero-shot (0.40); rule
+  detectors lower. Silver-dev (models' agreement): 0.84. The old 0.37 (one reader) is superseded.
+* **Thresholds:** by grouped cross-validation over all 300, no flag reaches 0.80 precision anywhere;
+  **no flag is supported, so A3 shows every dicey-wording flag only as "possible", provisional.**
+* **Guideline:** "directly or indirectly" is `ambiguous` for both people on all 11 clauses; the
+  pre-labels under-marked it, so the guideline and silver labels were fixed and the model retrained once
+  (`ambiguous` F1 0.14 → 0.24 on test; averages unchanged).
+
 ## 0. What is being evaluated
 
 * **Classifier.** B6's ModernBERT-large clause classifier, the mean sigmoid probability of the five
