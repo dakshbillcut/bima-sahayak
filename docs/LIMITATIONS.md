@@ -79,9 +79,25 @@ only when a test shows it is gone.
    spares only medicines; the 2020 product-filing guideline was not supplied
    and is itself superseded), so the range stays
    (`docs/REGULATORY_FINDINGS.md` section 5).
-6. **ICU charges are paid as billed.** ICU days are not checked against the
+6. ~~**ICU charges are paid as billed.** ICU days are not checked against the
    ICU limit, and a bill with room lines at more than one rate uses the
-   highest for every room day.
+   highest for every room day.~~ *Superseded 27 Nov (lead/product):* the ICU
+   days and rate are read from the ICU lines (quantity x rate as printed, or
+   typed by the user; never an ICU total divided by days), and an
+   **ICU-only** stay is checked against the policy's ICU limit through the
+   engine's ICU branch, with the associated charges scaled by the ICU ratio
+   where the policy has a proportionate clause (as the standard product's
+   clause does, 193/07/2020 Annexure 1 clause 4.1 Note 2, p. 121; the note
+   on screen states the amount at stake under the superseded June 2020 norm,
+   which did not permit it). What is still not done: (a) a **stay with both
+   ward and ICU days** has its ward days checked and its ICU charges paid as
+   billed, with a note, because no primary-source rule says how the two
+   ratios combine (`docs/REGULATORY_FINDINGS.md` section 6); (b) ICU lines
+   with no rate per day are not checked until the user enters it; (c) ICU or
+   room lines at more than one rate use the highest for every day. The
+   synthetic A4 bills have no ICU lines, so the A4 evaluation does not
+   measure this path; the ten known-answer tests in
+   `tests/test_claim_audit_icu.py` do.
 7. **Scanned bills need an OCR engine the laptop demo does not install.**
    Without it the product says so and takes a text PDF, pasted text or typed
    lines. Which OCR reader is best is Track B's B7; RapidOCR is used

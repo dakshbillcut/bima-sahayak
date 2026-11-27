@@ -92,6 +92,24 @@ its own heading; the owning track decides.
     the synthetic soundness sweep never hits it, so G3 stands. `_has_live_covered_head`
     should return False when the deductible can absorb the whole admissible
     balance (lead/engine, 27 Nov 2026).
+12. **The estimate path drops ICU lines from a hospital's written estimate.**
+    `bima.personal.estimate._bill_lines` skips every `room` and `icu` line
+    ("the room is priced per option"), so an ICU line in a confirmed
+    estimate leaves the bill, the payout and "you pay". The claim audit now
+    prices ICU-only bills (`tests/test_claim_audit_icu.py`); the estimate,
+    the pre-auth pack and the A2 screen do not. Keeping the ICU line as
+    billed, and an ICU option against the ICU limit, needs a decision on
+    how ICU days appear on the room-options table (lead/product, 27 Nov 2026).
+13. **`bima.personal.estimate.inr` truncates paise** (`int(x)`): Rs 19,999.98
+    shows as 19,999, not 20,000. Every figure it formats is display text in
+    notes and flags, not a number the engine uses; the ICU notes use their
+    own formatter with paise (lead/product, 27 Nov 2026).
+14. **The Care Supreme spec is read from its Customer Information Sheet**
+    (`data/raw/health_wordings/...care-supreme---customer-information-sheet.pdf`),
+    not its policy wording: the library has no Care Supreme wording PDF. The
+    CIS states the co-pay "as opted" (p. 12) and a 10% co-pay only when
+    treatment is taken without first consulting the empanelled practitioners
+    (p. 6). Fetch the wording when B4 next collects (lead/product, 27 Nov 2026).
 
 ---
 
