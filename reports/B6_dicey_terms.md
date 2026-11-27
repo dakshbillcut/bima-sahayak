@@ -218,6 +218,30 @@ of item 2), a stratum-weighted estimate is required as well (weights N_stratum /
 * Positives are few: on the test set 13 undefined_term, 6 ambiguous, 5 discretionary, 3
   hidden_limitation, 0 conflicting. Every per-flag number below carries that.
 
+### R3. The "directly or indirectly" check (§2.3; computed 27 Nov, before any model score)
+
+The 11 phrase clauses (8 dev, 3 test); none is excluded from the gold for `ambiguous` or
+`undefined_term`, and none was called not a clause.
+
+| | Human gold (both agree on all 11) | Claude Haiku 5.5 pre-label | Gemini Flash-Lite pre-label |
+|---|---|---|---|
+| `ambiguous` = 1 | **11 / 11** | 6 / 11 (under 5, over 0) | 4 / 11 (under 7, over 0) |
+| `undefined_term` = 1 | 2 / 11 | 7 / 11 (over 5, under 0) | 4 / 11 (over 2, under 0) |
+
+* **Systematic, on `ambiguous`:** both families have at least 3 discordant clauses (5 and 7), all in
+  the same direction (the pre-labels under-mark it). On `undefined_term` Claude over-marks 5 times but
+  Gemini differs on only 2 clauses, so it does not meet the rule. The 8 dev clauses alone give the same
+  verdict (Claude under 3 of 3 discordant, Gemini under 4 of 4).
+* The silver labels the classifier was trained on: of the 208 silver clauses with the phrase (170
+  train, 38 dev), `ambiguous` is 1 on 42, 0 on 51 and masked on 115.
+* 11 of the 17 human `ambiguous` positives on the 300 (3 of the 6 on test) are phrase clauses: the
+  human `ambiguous` label is largely this phrase.
+* **Action (as pre-registered):** the guideline's Changes section now says the phrase earns
+  `ambiguous` (`docs/TERM_LABELS.md`, 27 Nov entry); the silver labels are relabelled (`ambiguous` = 1
+  on all 208 phrase clauses, `undefined_term` unchanged); ModernBERT-large is retrained once (seeds 0 to
+  4). Caveat: the check looked at 3 test clauses' labels; the dev clauses alone give the same decision,
+  and the relabel touches only silver training clauses, never the 300.
+
 ## Amendments
 
 (none yet)

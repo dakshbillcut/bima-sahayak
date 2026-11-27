@@ -86,4 +86,15 @@ so disagreements can be checked against the text.
 
 ## Changes
 
-(none yet)
+* **27 Nov 2026, "directly or indirectly" (lead prompt 2.4 item 3; check in `reports/B6_dicey_terms.md`
+  §2.3 and R3).** The worked example under `ambiguous` (`7377ec73b8a1:c16.p5`) and rule 3 pointed
+  different ways for this phrase. Both human annotators (Daksh and Amey, labelling independently) marked
+  **all 11** of the 300 gold clauses containing it `ambiguous` (and only 2 of them `undefined_term`),
+  following the worked example; both pre-label families marked it `ambiguous` far less often (Claude 6
+  of 11, Gemini 4 of 11). **The rule from now on:** "directly or indirectly" (and "arising out of or
+  directly or indirectly due to") in an exclusion or a condition earns **`ambiguous`**: how far
+  "indirectly" reaches gives two readings with different cover. It earns `undefined_term` only when a
+  separate word or phrase in the clause is itself undefined. Rule 3 still applies (standard IRDAI
+  wording is not excused); it now reads "flag it as `ambiguous`" for this phrase. The pre-labels' silver
+  labels were relabelled to match (`ambiguous` = 1 on every silver clause with the phrase;
+  `data/benchmarks/b6/silver_{train,dev}_v2.json`) and the classifier retrained once.
