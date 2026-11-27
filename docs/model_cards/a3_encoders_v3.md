@@ -70,7 +70,7 @@ Macro-F1, seed mean, award-clustered percentile bootstrap (10,000 resamples), fr
 ## Weights
 
 Saved: **yes**, all 25 best-epoch models, safetensors with tokenizer and config, 16 GB in all, at
-`C:\Users\dc163\Desktop\bima-trackB\models\a3_v3\<arm>-lr<lr>-s<seed>\` (directories `bert-base-lr1e-05-s0` ...
+`C:\Users\dc163\Desktop\bima-sahayak\models\a3_v3\<arm>-lr<lr>-s<seed>\` (moved from `bima-trackB`, 28 Nov) (directories `bert-base-lr1e-05-s0` ...
 `ModernBERT-large-lr1e-05-s4`, `legal-bert-lr2e-05-s*`, `InLegalBERT-lr3e-05-s*`, `InLegalBERT+CNLI-lr3e-05-s*`).
 Per-model sha256 in `results/a3_v3_models.json` (`weights_sha256`). Not in git, not on Hugging Face, not copied
 anywhere else.

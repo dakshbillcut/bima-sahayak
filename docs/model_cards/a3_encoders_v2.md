@@ -25,7 +25,7 @@ Bases as v3 (bert-base-uncased, legal-bert-base-uncased, InLegalBERT, ModernBERT
 `bima.models.train_entailment` defaults, as Phase 2: 3 epochs, batch 8, lr 2e-5, max length 512, class-weighted
 cross-entropy; seeds 0, 1, 2; **dev not used for model selection**, final-epoch weights scored on test
 (`reports/A3_resplit_design.md`). 15 encoder runs, about 1.2 GPU hours on the RTX A4000 (`reports/A3_resplit_results.md`).
-Per-run records (train seconds, predictions, confidences): `Desktop\bima-trackB\runs\a3_v2\*.json`.
+Per-run records (train seconds, predictions, confidences): `Desktop\bima-sahayak\runs\trackB_a3_v2\*.json` (moved from `bima-trackB`, 28 Nov).
 
 ## Evaluation (v2 test, 351 examples, 107 awards)
 
@@ -52,6 +52,6 @@ Seed-mean macro-F1, award-clustered bootstrap, 10,000 resamples; `results/a3_v2.
 ## Weights
 
 Saved: **no** for the evaluated models. Only the three ContractNLI-stage checkpoints (the starting point of the
-InLegalBERT + ContractNLI arm) were kept: `C:\Users\dc163\Desktop\bima-trackB\runs\a3_v2\checkpoints\law-ai__InLegalBERT-cnli-s{0,1,2}\`
+InLegalBERT + ContractNLI arm) were kept: `C:\Users\dc163\Desktop\bima-sahayak\runs\trackB_a3_v2\checkpoints\law-ai__InLegalBERT-cnli-s{0,1,2}\`
 (1.3 GB with the run records). The numbers above can be checked from the stored predictions in the run records, not
 re-run from weights.

@@ -129,12 +129,12 @@ discretionary (9) cannot meet the rule on this set at all.
 **Retrained (shipped, silver v2):** saved, 5 ModernBERT-large best-epoch models, **7.4 GB**, at
 `C:\Users\dc163\Desktop\bima-sahayak\models\b6_v2\ModernBERT-large-s{0..4}\` (gitignored; checked present 28 Nov).
 sha256 per seed in `results/b6_models_v2.json` (`weights_sha256`); predict with
-`B6_MODELS=models/b6_v2 B6_RECORDS=runs/b6_model_v2 B6_SILVER=v2 python scripts/predict_b6_clauses.py`. Run records (`runs/b6_model_v2/`) are on 28 Nov only in the `lead/b6` worktree,
-`C:\Users\dc163\Desktop\bima-lead-b6\runs\b6_model_v2\`, not under `bima-sahayak\runs\`; copy them before that worktree is
-removed.
+`B6_MODELS=models/b6_v2 B6_RECORDS=runs/b6_model_v2 B6_SILVER=v2 python scripts/predict_b6_clauses.py`. Run records: `C:\Users\dc163\Desktop\bima-sahayak\runs\b6_b6_model_v2\*.json` (copied from the `lead/b6`
+worktree, 28 Nov; checked present).
 
-**First training (silver v1):** saved: **yes**, all 10 best-epoch models (safetensors, tokenizer, config), 9.5 GB, at
-`C:\Users\dc163\Desktop\bima-trackB\models\b6\{InLegalBERT,ModernBERT-large}-s{0..4}\` (checked present 28 Nov). sha256 per seed in
+**First training (silver v1):** saved: **yes**, all 10 best-epoch models (safetensors, tokenizer, config), 9.4 GB, at
+`C:\Users\dc163\Desktop\bima-sahayak\models\b6\{InLegalBERT,ModernBERT-large}-s{0..4}\` (moved from `bima-trackB`, which
+was removed on 28 Nov; checked present). sha256 per seed in
 `results/b6_models_silver_dev.json` (`weights_sha256`); `scripts/predict_b6_clauses.py` checks them before use (path
-from `B6_MODELS`). Run records: `C:\Users\dc163\Desktop\bima-trackB\runs\b6_model\*.json`. Not in git or on Hugging
+from `B6_MODELS`). Run records: `C:\Users\dc163\Desktop\bima-sahayak\runs\trackB_b6_model\*.json`. Not in git or on Hugging
 Face.

@@ -9,5 +9,5 @@ arm), trained on synthetic Sarvam `bulbul:v4-flash` speech (3,079 clips, 3.53 h)
 with a dev split from the synthetic set only, then tested once on the 30 real clips in `data/voice/daksh/`.
 Script WER 0.191 → 0.058 (paired −0.133 [−0.207, −0.067]); right answers 24 → 27 of 30, the gain all on Hindi.
 It does not beat Sarvam `saaras:v4` with the product's number-word normaliser (28 of 30, WER 0.029), which stays
-the product path. Weights: `models/voice_adapt/encdec/` and `models/voice_adapt/dec/` in the lead/voice worktree
+the product path. Weights: `C:\Users\dc163\Desktop\bima-sahayak\models\voice_adapt\{encdec,dec}\`
 (git-ignored, not committed; see the full card). Spend $4.77 of $20.
