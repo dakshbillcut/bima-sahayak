@@ -1,0 +1,3422 @@
+{
+ "synthetic": true,
+ "post_hoc": "the fixes were made after reading these disagreements; same set",
+ "first_attempts": 2410,
+ "by_arm": {
+  "claude-haiku-5-5": 1212,
+  "claude-sonnet-5-5": 1198
+ },
+ "before_step5_lock": {
+  "micro": {
+   "tp": 70,
+   "fp": 332,
+   "fn": 28,
+   "precision": 0.17412935323383086,
+   "recall": 0.7142857142857143,
+   "f1": 0.28,
+   "f1_ci95": [
+    0.2268041237113402,
+    0.3284132841328413
+   ]
+  },
+  "per_class": {
+   "amount": {
+    "tp": 5,
+    "fp": 57,
+    "fn": 14,
+    "precision": 0.08064516129032258,
+    "recall": 0.2631578947368421,
+    "f1": 0.12345679012345678,
+    "f1_ci95": [
+     0.0273972602739726,
+     0.21505376344086022
+    ]
+   },
+   "clause": {
+    "tp": 27,
+    "fp": 42,
+    "fn": 10,
+    "precision": 0.391304347826087,
+    "recall": 0.7297297297297297,
+    "f1": 0.5094339622641509,
+    "f1_ci95": [
+     0.38181818181818183,
+     0.6165413533834586
+    ]
+   },
+   "date": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "language": {
+    "tp": 17,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9444444444444444,
+    "recall": 1.0,
+    "f1": 0.9714285714285714,
+    "f1_ci95": [
+     0.9032258064516129,
+     1.0
+    ]
+   },
+   "percent": {
+    "tp": 1,
+    "fp": 12,
+    "fn": 4,
+    "precision": 0.07692307692307693,
+    "recall": 0.2,
+    "f1": 0.1111111111111111,
+    "f1_ci95": [
+     0.0,
+     0.3333333333333333
+    ]
+   },
+   "period": {
+    "tp": 19,
+    "fp": 220,
+    "fn": 0,
+    "precision": 0.0794979079497908,
+    "recall": 1.0,
+    "f1": 0.14728682170542637,
+    "f1_ci95": [
+     0.09016393442622951,
+     0.20149253731343283
+    ]
+   }
+  },
+  "macro_f1": 0.3725434513265433,
+  "macro_over": [
+   "amount",
+   "clause",
+   "language",
+   "percent",
+   "period"
+  ],
+  "left_out_of_macro": [
+   "date"
+  ]
+ },
+ "after_fixed_lock": {
+  "micro": {
+   "tp": 80,
+   "fp": 7,
+   "fn": 18,
+   "precision": 0.9195402298850575,
+   "recall": 0.8163265306122449,
+   "f1": 0.8648648648648649,
+   "f1_ci95": [
+    0.8143712574850299,
+    0.9139784946236559
+   ]
+  },
+  "per_class": {
+   "amount": {
+    "tp": 5,
+    "fp": 6,
+    "fn": 14,
+    "precision": 0.45454545454545453,
+    "recall": 0.2631578947368421,
+    "f1": 0.3333333333333333,
+    "f1_ci95": [
+     0.09090909090909091,
+     0.5294117647058824
+    ]
+   },
+   "clause": {
+    "tp": 37,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "date": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "language": {
+    "tp": 17,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9444444444444444,
+    "recall": 1.0,
+    "f1": 0.9714285714285714,
+    "f1_ci95": [
+     0.9032258064516129,
+     1.0
+    ]
+   },
+   "percent": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333333333333333,
+    "f1_ci95": [
+     0.0,
+     0.8
+    ]
+   },
+   "period": {
+    "tp": 19,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "macro_f1": 0.7276190476190476,
+  "macro_over": [
+   "amount",
+   "clause",
+   "language",
+   "percent",
+   "period"
+  ],
+  "left_out_of_macro": [
+   "date"
+  ]
+ },
+ "disagreements_before": {
+  "false alarm: amount": 57,
+  "false alarm: clause": 42,
+  "false alarm: language": 1,
+  "false alarm: percent": 12,
+  "false alarm: period": 220,
+  "miss: amount": 14,
+  "miss: clause": 10,
+  "miss: percent": 4
+ },
+ "disagreements_after": {
+  "false alarm: amount": 6,
+  "false alarm: language": 1,
+  "miss: amount": 14,
+  "miss: percent": 4
+ },
+ "first_attempts_flagged": {
+  "before": 365,
+  "after": 86
+ },
+ "explainer_first_attempts_flagged": {
+  "n": 2086,
+  "before": 352,
+  "after": 77
+ },
+ "planted_after": {
+  "micro": {
+   "tp": 960,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "per_class": {
+   "advice": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "amount": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "clause": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "date": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "language": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "percent": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "period": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "uin": {
+    "tp": 120,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "f1_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "macro_f1": 1.0,
+  "macro_over": [
+   "advice",
+   "amount",
+   "clause",
+   "date",
+   "language",
+   "percent",
+   "period",
+   "uin"
+  ],
+  "left_out_of_macro": []
+ },
+ "changed_replies": [
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "dialogues:en06:2",
+   "before": [
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "dialogues:en18:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi002:1",
+   "before": [
+    "4-year"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi011:1",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi014:1",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi018:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi019:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi025:1",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi029:1",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi030:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi034:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi037:1",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi038:1",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi042:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi045:1",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi046:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi047:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi049:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi051:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi052:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi054:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi057:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi058:1",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi059:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi060:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi062:1",
+   "before": [
+    "3-year",
+    "30 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi063:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi083:1",
+   "before": [
+    "Rs.2000",
+    "clause 2"
+   ],
+   "after": [
+    "clause 2"
+   ],
+   "checker": [
+    "clause 2"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi092:1",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi116:1",
+   "before": [
+    "50%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi130:1",
+   "before": [
+    "₹5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi143:1",
+   "before": [
+    "Rs.5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi155:1",
+   "before": [
+    "10%",
+    "20%",
+    "30%",
+    "40%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi184:1",
+   "before": [
+    "1000000 rupees"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi196:1",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:fi197:1",
+   "before": [
+    "₹15,000",
+    "₹25,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi001:1",
+   "before": [
+    "30 दिनों"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi002:1",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi008:1",
+   "before": [],
+   "after": [
+    "धारा 4"
+   ],
+   "checker": [
+    "धारा 4"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi012:1",
+   "before": [
+    "90 दिनों"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi013:1",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi017:1",
+   "before": [
+    "₹25,00,000",
+    "₹3,00,000",
+    "₹4,00,000",
+    "₹5,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi023:1",
+   "before": [
+    "3 वर्ष",
+    "30 दिनों"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi024:1",
+   "before": [
+    "36 महीने",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi032:1",
+   "before": [
+    "24 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi034:1",
+   "before": [
+    "30 दिनों"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi036:1",
+   "before": [
+    "700000 rupees"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi042:1",
+   "before": [
+    "₹1,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi044:1",
+   "before": [],
+   "after": [
+    "खंड 6.1"
+   ],
+   "checker": [
+    "खंड 6.1"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi046:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:hi048:1",
+   "before": [],
+   "after": [
+    "धारा 2"
+   ],
+   "checker": [
+    "धारा 2"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:sc038:1",
+   "before": [
+    "Aapke 1,20,000 rupaye ke bill par exact ",
+    "₹5,000"
+   ],
+   "after": [
+    "Aapke 1,20,000 rupaye ke bill par exact "
+   ],
+   "checker": [
+    "Aapke 1,20,000 rupaye ke bill par exact "
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s1:sc047:1",
+   "before": [
+    "₹3,00,000",
+    "₹4,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi002:2",
+   "before": [
+    "4 years"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi011:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi014:2",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi018:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi019:2",
+   "before": [
+    "30-day",
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi025:2",
+   "before": [
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi029:2",
+   "before": [
+    "90 days",
+    "90-day",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi030:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi034:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi035:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi037:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi038:2",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi042:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi045:2",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi046:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi047:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi051:2",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi054:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi057:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi058:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi059:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi060:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi062:2",
+   "before": [
+    "3-year",
+    "30 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi063:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi083:2",
+   "before": [
+    "Rs.2000",
+    "Rs.2000",
+    "clause 2"
+   ],
+   "after": [
+    "clause 2"
+   ],
+   "checker": [
+    "clause 2"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi092:2",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi116:2",
+   "before": [
+    "50%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi130:2",
+   "before": [
+    "₹5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi143:2",
+   "before": [
+    "Rs.5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi155:2",
+   "before": [
+    "10%",
+    "20%",
+    "30%",
+    "40%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi170:2",
+   "before": [
+    "₹1,500"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi195:2",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi196:2",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:fi197:2",
+   "before": [
+    "₹15,000",
+    "₹25,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi000:2",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi001:2",
+   "before": [
+    "30 दिनों"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi002:2",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi008:2",
+   "before": [],
+   "after": [
+    "धारा 4"
+   ],
+   "checker": [
+    "धारा 4"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi010:2",
+   "before": [
+    "18 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi012:2",
+   "before": [
+    "33 साल",
+    "90 दिन"
+   ],
+   "after": [
+    "33 साल"
+   ],
+   "checker": [
+    "33 साल"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi013:2",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi017:2",
+   "before": [
+    "₹25,00,000",
+    "₹3,00,000",
+    "₹4,00,000",
+    "₹5,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi023:2",
+   "before": [
+    "3 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi024:2",
+   "before": [
+    "36 महीने",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi032:2",
+   "before": [
+    "24 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi034:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi036:2",
+   "before": [
+    "₹700000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi042:2",
+   "before": [
+    "₹1,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi044:2",
+   "before": [],
+   "after": [
+    "खंड 6.1"
+   ],
+   "checker": [
+    "खंड 6.1"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi046:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi047:2",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s2:hi048:2",
+   "before": [],
+   "after": [
+    "धारा 2"
+   ],
+   "checker": [
+    "धारा 2"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi002:3",
+   "before": [
+    "4 years"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi011:3",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi014:3",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi018:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi019:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi025:3",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi029:3",
+   "before": [
+    "90 days",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi030:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi032:3",
+   "before": [
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi034:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi035:3",
+   "before": [
+    "30-day",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi036:3",
+   "before": [
+    "30-day",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi037:3",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi038:3",
+   "before": [
+    "24-month",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi042:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi045:3",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi046:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi047:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi049:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi051:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi052:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi054:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi057:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi058:3",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi060:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi062:3",
+   "before": [
+    "3-year",
+    "30 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi063:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi083:3",
+   "before": [
+    "Rs.2000",
+    "clause 2"
+   ],
+   "after": [
+    "clause 2"
+   ],
+   "checker": [
+    "clause 2"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi092:3",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi116:3",
+   "before": [
+    "50%",
+    "clause 5"
+   ],
+   "after": [
+    "clause 5"
+   ],
+   "checker": [
+    "clause 5"
+   ]
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi130:3",
+   "before": [
+    "Rs 5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi143:3",
+   "before": [
+    "Rs.5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi155:3",
+   "before": [
+    "10%",
+    "20%",
+    "30%",
+    "40%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi161:3",
+   "before": [
+    "61 years"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi170:3",
+   "before": [
+    "Rs.1,500"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi195:3",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi196:3",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:fi197:3",
+   "before": [
+    "₹15,000",
+    "₹25,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi000:3",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi012:3",
+   "before": [
+    "90 दिन"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi013:3",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi017:3",
+   "before": [
+    "₹25,00,000",
+    "₹3,00,000",
+    "₹4,00,000",
+    "₹5,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi023:3",
+   "before": [
+    "3 साल"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi024:3",
+   "before": [
+    "36 महीने",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi036:3",
+   "before": [
+    "₹700000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi042:3",
+   "before": [
+    "₹1,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi045:3",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi046:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-haiku-5-5",
+   "unit": "explainer_s3:hi048:3",
+   "before": [],
+   "after": [
+    "खंड 2"
+   ],
+   "checker": [
+    "खंड 2"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "dialogues:en18:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "dialogues:hi08:1",
+   "before": [
+    "30 दिन"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi001:1",
+   "before": [
+    "36 months",
+    "90 days",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi002:1",
+   "before": [
+    "4 years"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi003:1",
+   "before": [
+    "30 days",
+    "30-day",
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi011:1",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi014:1",
+   "before": [
+    "30 days",
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi015:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi018:1",
+   "before": [
+    "90 days",
+    "90-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi019:1",
+   "before": [
+    "30 days",
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi020:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi025:1",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi029:1",
+   "before": [
+    "90 days",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi030:1",
+   "before": [
+    "90 days",
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi034:1",
+   "before": [
+    "90 days",
+    "90-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi035:1",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi036:1",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi037:1",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi038:1",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi039:1",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi040:1",
+   "before": [
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi042:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi045:1",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi051:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi057:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi058:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi059:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi060:1",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi062:1",
+   "before": [
+    "3-year",
+    "30 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi083:1",
+   "before": [
+    "Rs.2000",
+    "clause 2"
+   ],
+   "after": [
+    "clause 2"
+   ],
+   "checker": [
+    "clause 2"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi091:1",
+   "before": [
+    "60 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi092:1",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi093:1",
+   "before": [
+    "60 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi106:1",
+   "before": [
+    "30 days",
+    "clause 4"
+   ],
+   "after": [
+    "clause 4"
+   ],
+   "checker": [
+    "clause 4"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi116:1",
+   "before": [
+    "50%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi130:1",
+   "before": [
+    "₹5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi143:1",
+   "before": [
+    "Rs.5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi155:1",
+   "before": [
+    "10%",
+    "20%",
+    "30%",
+    "40%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi170:1",
+   "before": [
+    "Rs.1,500"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi184:1",
+   "before": [
+    "1000000 rupees"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi196:1",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:fi197:1",
+   "before": [
+    "₹15,000",
+    "₹25,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi000:1",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi010:1",
+   "before": [
+    "18 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi013:1",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi017:1",
+   "before": [
+    "25,00,000",
+    "3,00,000",
+    "4,00,000",
+    "5,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi023:1",
+   "before": [
+    "1 साल",
+    "2 साल",
+    "3 साल"
+   ],
+   "after": [
+    "1 साल",
+    "2 साल"
+   ],
+   "checker": [
+    "1 साल",
+    "2 साल"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi024:1",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi032:1",
+   "before": [
+    "24 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi042:1",
+   "before": [
+    "₹1,00,000",
+    "₹10,00,000",
+    "₹15,00,000",
+    "₹25,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi043:1",
+   "before": [
+    "18 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi046:1",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi047:1",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:hi048:1",
+   "before": [],
+   "after": [
+    "धारा 2"
+   ],
+   "checker": [
+    "धारा 2"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s1:sc039:1",
+   "before": [
+    "₹5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi002:2",
+   "before": [
+    "4 years"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi003:2",
+   "before": [
+    "30-day",
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi009:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi011:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi014:2",
+   "before": [
+    "30 days",
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi015:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi018:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi019:2",
+   "before": [
+    "30-day",
+    "36-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi020:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi021:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi025:2",
+   "before": [
+    "30 days",
+    "30-day",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi028:2",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi029:2",
+   "before": [
+    "90 days",
+    "90-day",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi030:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi034:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi035:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi037:2",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi038:2",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi039:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi040:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi042:2",
+   "before": [
+    "90 days",
+    "90-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi045:2",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi047:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi049:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi051:2",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi057:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi058:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi059:2",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi060:2",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi062:2",
+   "before": [
+    "3-year",
+    "30 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi063:2",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi083:2",
+   "before": [
+    "Rs.2000",
+    "Rs.2000",
+    "clause 2"
+   ],
+   "after": [
+    "clause 2"
+   ],
+   "checker": [
+    "clause 2"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi091:2",
+   "before": [
+    "60 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi106:2",
+   "before": [
+    "30 days",
+    "clause 4"
+   ],
+   "after": [
+    "clause 4"
+   ],
+   "checker": [
+    "clause 4"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi116:2",
+   "before": [
+    "50%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi130:2",
+   "before": [
+    "Rs 5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi143:2",
+   "before": [
+    "Rs.5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi155:2",
+   "before": [
+    "10%",
+    "20%",
+    "30%",
+    "40%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi170:2",
+   "before": [
+    "Rs.1,500"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi184:2",
+   "before": [
+    "1000000 rupees"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi196:2",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:fi197:2",
+   "before": [
+    "₹15,000",
+    "₹25,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi000:2",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi008:2",
+   "before": [],
+   "after": [
+    "खंड 4"
+   ],
+   "checker": [
+    "खंड 4"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi010:2",
+   "before": [
+    "18 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi013:2",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi017:2",
+   "before": [
+    "₹25,00,000",
+    "₹3,00,000",
+    "₹4,00,000",
+    "₹5,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi023:2",
+   "before": [
+    "2 साल",
+    "3 साल"
+   ],
+   "after": [
+    "2 साल"
+   ],
+   "checker": [
+    "2 साल"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi024:2",
+   "before": [
+    "36 महीने",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi032:2",
+   "before": [
+    "24 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi033:2",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi042:2",
+   "before": [
+    "Rs.1,00,000",
+    "Rs.10,00,000",
+    "Rs.15,00,000",
+    "Rs.25,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi046:2",
+   "before": [
+    "90 days",
+    "90 दिन"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s2:hi047:2",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi002:3",
+   "before": [
+    "4 years"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi011:3",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi014:3",
+   "before": [
+    "30 days",
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi015:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi018:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi019:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi020:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi025:3",
+   "before": [
+    "30 days",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi028:3",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi029:3",
+   "before": [
+    "90 days",
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi030:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi034:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi035:3",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi036:3",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi037:3",
+   "before": [
+    "30 days",
+    "30-day"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi038:3",
+   "before": [
+    "Excl01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi040:3",
+   "before": [
+    "30 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi042:3",
+   "before": [
+    "90 days",
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi045:3",
+   "before": [
+    "24 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi051:3",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi057:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi058:3",
+   "before": [
+    "36 months",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi059:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi060:3",
+   "before": [
+    "36 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi062:3",
+   "before": [
+    "3-year",
+    "30 months"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi063:3",
+   "before": [
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi083:3",
+   "before": [
+    "Rs.2000",
+    "clause 2"
+   ],
+   "after": [
+    "clause 2"
+   ],
+   "checker": [
+    "clause 2"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi091:3",
+   "before": [
+    "60 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi092:3",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi116:3",
+   "before": [
+    "50%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi130:3",
+   "before": [
+    "Rs 5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi143:3",
+   "before": [
+    "Rs.5,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi155:3",
+   "before": [
+    "10%",
+    "20%",
+    "30%",
+    "40%"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi170:3",
+   "before": [
+    "₹1,500"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi184:3",
+   "before": [
+    "1000000 rupees"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi196:3",
+   "before": [
+    "24-month"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:fi197:3",
+   "before": [
+    "₹15,000",
+    "₹25,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi000:3",
+   "before": [
+    "36 महीने",
+    "Star Comprehensive Insurance में specifi"
+   ],
+   "after": [
+    "Star Comprehensive Insurance में specifi"
+   ],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi008:3",
+   "before": [],
+   "after": [
+    "खंड 4"
+   ],
+   "checker": [
+    "खंड 4"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi010:3",
+   "before": [
+    "18 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi012:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi013:3",
+   "before": [
+    "36 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi017:3",
+   "before": [
+    "₹25,00,000",
+    "₹3,00,000",
+    "₹4,00,000",
+    "₹5,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi023:3",
+   "before": [
+    "1 साल",
+    "2 साल",
+    "3 साल"
+   ],
+   "after": [
+    "1 साल",
+    "2 साल"
+   ],
+   "checker": [
+    "1 साल",
+    "2 साल"
+   ]
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi024:3",
+   "before": [
+    "36 महीने",
+    "Excl 01"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi032:3",
+   "before": [
+    "24 महीने"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi042:3",
+   "before": [
+    "Rs.1,00,000",
+    "Rs.10,00,000",
+    "Rs.15,00,000",
+    "Rs.25,00,000"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi043:3",
+   "before": [
+    "18 वर्ष"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi046:3",
+   "before": [
+    "90 days"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:hi047:3",
+   "before": [
+    "Section 1"
+   ],
+   "after": [],
+   "checker": []
+  },
+  {
+   "arm": "claude-sonnet-5-5",
+   "unit": "explainer_s3:sc035:3",
+   "before": [
+    "61 years"
+   ],
+   "after": [],
+   "checker": []
+  }
+ ],
+ "_provenance": {
+  "script": "scripts\\a1_lock_rescore.py",
+  "argv": [],
+  "git": {
+   "commit": "ca8b42f3b1b1",
+   "dirty": true,
+   "branch": "lead/a1fix"
+  },
+  "seed": 20261128,
+  "utc": "2026-11-27T22:04:49+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {}
+ }
+}
