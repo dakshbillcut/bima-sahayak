@@ -433,6 +433,22 @@ Synthetic households, schedules and bills; real parsed wordings for library poli
 | N-A6-1 | **100 / 100 synthetic households exact** against an independent calculator (every claim's bill and you-pay range, expected cost a year, floater drawdown, gaps, overlaps, renewals, premium total, life cover); **411 / 411 basket claims**. Checked by code, not by hand; six planted mutants each caught (2 to 64 households flagged) | households Wilson [0.963, 1.0]; claims [0.991, 1.0] | `results/a6_portfolio_eval.json`; `python scripts/eval_a6_portfolio.py` |
 | N-A6-2 | Upload reader on its own three layouts (synthetic): health F1 **1.00** (TP 116, FP 0, FN 0), life F1 **1.00** (231, 0, 0), micro; on a wording the patterns were not written for: health **0.36** [0.26, 0.43] (8, 0, 29), life **0.46** [0.40, 0.50] (22, 0, 52), precision 1.00 | 30 + 30 + 10 + 10 schedules; bootstrap over schedules, 1,000 | `results/a6_reader_eval.json`; `python scripts/eval_a6_reader.py` |
 
+### A1 voice: speech to text and adaptation on synthetic speech (28 Nov)
+
+`reports/A1_voice_adapt.md`; `python scripts/eval_voice_adapt.py` (scoring; the one test decode was `--decode`).
+Same 30 real clips (15 en, 15 hi), never trained or tuned on. M1 = transcript gives the script's answer on all
+130 parsed policies. "Norm." = the product's number-word normaliser (`bima.assistant.numwords`) on script and
+transcript. Script WER: the reference is the read script, not a verbatim transcript (~5% paraphrased).
+
+| ID | Number | n / interval | File |
+|---|---|---|---|
+| N-V-1 | **Sarvam saaras:v4 + norm.: 28/30** right on every policy; script WER **0.029** (raw: 24/30, 0.064) | Wilson [0.79, 0.98]; WER [0.009, 0.053] | `reports/A1_voice_adapt_summary.json` |
+| N-V-2 | **Domain adaptation on synthetic speech of common insurance questions** (whisper-medium + LoRA enc+dec, 2,109 template questions, 3.53 h of Sarvam bulbul speech, $4.77): script WER **0.191 → 0.058**, paired difference **−0.133 [−0.207, −0.067]**; M1 24/30 → 27/30 (McNemar 3 v. 0, p = 0.25, n.s.). Pre-registered verdict: helps | 30 clips | same |
+| N-V-3 | The gain is Hindi: Hindi script WER 0.348 → 0.071, Hindi M1 11/15 → 14/15; English 13/15 both, WER 0.032 → 0.045 | 15 + 15 | same |
+| N-V-4 | Adapted model v. Sarvam + norm.: M1 27 v. 28 (0 v. 1 discordant), script WER **+0.029 [+0.003, +0.055]** worse. Product path stays Sarvam + normaliser | 30 | same |
+| N-V-5 | Decoder-only LoRA is as good as encoder+decoder: 27/30, WER 0.052; difference v. enc+dec −0.006 [−0.022, +0.009] (vocabulary and spelling convention, not acoustics) | 30 | same |
+| N-V-6 | Number-word normalisation alone: Sarvam 24 → 28/30, Whisper large-v3 20 → 24/30 (4 v. 0 discordant each, p = 0.125) | 30 | same |
+
 ### Superseded or withdrawn (November)
 
 | Old | New | Reason |

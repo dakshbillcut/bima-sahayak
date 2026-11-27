@@ -1,0 +1,67 @@
+{
+ "command": "python scripts/voice_adapt_text.py",
+ "commit": "5b14bcf",
+ "date": "2026-11-27",
+ "seed": 0,
+ "source": "hand-written templates (scripts/voice_adapt_templates.py), no LLM",
+ "thresholds": {
+  "char_ngram": 4,
+  "char_jaccard_max": 0.45,
+  "token_jaccard_max": 0.5,
+  "shared_word_ngram": 5
+ },
+ "candidates": 2550,
+ "after_dedup": 2158,
+ "excluded_too_close": 49,
+ "kept_pool": 2109,
+ "chosen": 2109,
+ "chosen_by_group": {
+  "en": 905,
+  "hi": 619,
+  "hing": 585
+ },
+ "chosen_by_split": {
+  "dev": 210,
+  "train": 1899
+ },
+ "excluded_by_group": {
+  "en": 37,
+  "hi": 2,
+  "hing": 10
+ },
+ "templates": 375,
+ "topics": {
+  "letter": 59,
+  "pre_post": 43,
+  "daycare_ayush_home": 46,
+  "bonus_restore": 28,
+  "room_rent": 131,
+  "ambulance": 51,
+  "maternity": 61,
+  "documents": 88,
+  "sum_insured": 87,
+  "deductions": 111,
+  "waiting_initial": 31,
+  "compare": 60,
+  "deductible": 43,
+  "co_pay": 78,
+  "waiting_ped": 113,
+  "waiting_specific": 80,
+  "rejection": 89,
+  "advice": 130,
+  "sub_limits": 123,
+  "cashless": 66,
+  "renewal_premium": 45,
+  "porting": 52,
+  "ombudsman": 85,
+  "proportionate": 44,
+  "bill_scenario": 99,
+  "definitions": 53,
+  "intimation": 40,
+  "exclusions": 55,
+  "icu": 51,
+  "out_of_pocket": 67
+ },
+ "spoken_chars": 130379,
+ "sha256": "d31d127445eb64993d9edb531f9d7e34edb0e0173e8a5ea734fbbcd283e45101"
+}
