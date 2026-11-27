@@ -129,6 +129,10 @@ STALE_RESERVATION_S = 3600
 #: A lock file older than this is assumed left behind by a killed process.
 STALE_LOCK_S = 30.0
 
+#: Parsed ledger events per path, per process (``Ledger._events``).
+_EVENT_CACHE: dict[str, dict] = {}
+_EVENT_CACHE_LOCK = threading.Lock()
+
 ZERO = Decimal(0)
 
 
@@ -319,20 +323,58 @@ class Ledger:
 
     # ------------------------------------------------------------ reading --
     def _events(self) -> list[dict]:
+        """Every event in the ledger, in order.
+
+        The file only grows, so each process keeps what it has parsed (per
+        path, shared by every ``Ledger`` on that path) and reads only the
+        lines appended since. The bytes just before the saved offset are
+        compared first: a ledger rewritten or truncated in place is read again
+        from the start. A last line with no newline yet is parsed every time
+        and not kept, so it is never counted twice."""
         if not self.path.exists():
             return []
-        events = []
-        with self.path.open(encoding="utf-8") as fh:
-            for number, line in enumerate(fh, start=1):
-                if not line.strip():
-                    continue
-                try:
-                    events.append(json.loads(line))
-                except json.JSONDecodeError as err:
-                    raise LedgerCorrupt(
-                        f"{self.path} line {number} does not parse ({err}); "
-                        f"a skipped spend line would understate the total") from err
+        key = str(self.path.resolve())
+        with _EVENT_CACHE_LOCK:
+            cache = _EVENT_CACHE.get(key)
+            with self.path.open("rb") as fh:
+                size = os.fstat(fh.fileno()).st_size
+                if cache is not None:
+                    start = cache["offset"] - len(cache["tail"])
+                    fh.seek(start)
+                    if size < cache["offset"] or fh.read(len(cache["tail"])) != cache["tail"]:
+                        cache = None
+                if cache is None:
+                    cache = {"offset": 0, "tail": b"", "events": [], "lines": 0}
+                fh.seek(cache["offset"])
+                data = fh.read()
+            end = data.rfind(b"\n") + 1
+            whole, rest = data[:end], data[end:]
+            fresh = []
+            lines = whole.split(b"\n")[:-1] if whole else []
+            for i, raw in enumerate(lines, start=cache["lines"] + 1):
+                fresh.append(self._parse_line(raw, i))
+            fresh = [e for e in fresh if e is not None]
+            cache = {"offset": cache["offset"] + end,
+                     "tail": (cache["tail"] + whole)[-256:],
+                     "events": cache["events"] + fresh,
+                     "lines": cache["lines"] + len(lines)}
+            _EVENT_CACHE[key] = cache
+            events = list(cache["events"])
+        last = self._parse_line(rest, cache["lines"] + 1) if rest.strip() else None
+        if last is not None:
+            events.append(last)
         return events
+
+    def _parse_line(self, raw: bytes, number: int) -> dict | None:
+        line = raw.decode("utf-8")
+        if not line.strip():
+            return None
+        try:
+            return json.loads(line)
+        except json.JSONDecodeError as err:
+            raise LedgerCorrupt(
+                f"{self.path} line {number} does not parse ({err}); "
+                f"a skipped spend line would understate the total") from err
 
     def _summarise(self, events: list[dict]) -> Summary:
         summary = Summary({task: TaskSpend(task, cap)
