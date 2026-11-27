@@ -276,7 +276,10 @@ without it.
 | BM25 | 0.3497 | 0.5150 | 0.6496 | 12.1 |
 | **lift** | **+0.0622** | **+0.1047** | **+0.0711** | |
 
-The dense (BGE-M3) and hybrid arms follow once the GPU is free.
+*Superseded (B10, 28 Nov): "the dense (BGE-M3) and hybrid arms follow once the GPU is free".* Both were run
+(HEADLINE B1-1 to B1-4): nDCG@10 BGE-M3 **0.4585**, RRF hybrid **0.4353**; BGE-M3 − random +0.171
+[+0.136, +0.206]; BGE-M3 − RRF +0.023 [−0.003, +0.050], not established. The product keeps BM25 for
+precedents (`reports/A5_appeal.md` 6.4).
 
 ### The honest limitation
 

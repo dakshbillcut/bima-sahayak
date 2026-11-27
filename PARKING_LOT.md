@@ -159,6 +159,7 @@ Items for **Track B** (later):
    docstring says relevance uses outcome at ~9% density (code ignores outcome;
    41.2%).
    **Status (28 Nov 2026, lead/paper):** assigned to the B10 records refresh (the lead's rewrite of the records and the working paper after all merges); still stale on this branch (`docs/MODELS.md` line 279, `bima.models.retrieval` docstring).
+   **Status (28 Nov 2026, lead/records, B10):** **fixed**: `docs/MODELS.md` B1 states the BGE-M3 and RRF results (B1-1 to B1-4), and the `bima.models.retrieval` docstring says relevance is graded on grounds only, outcome ignored, density 41.2% (docstring only; no code changed).
 7. `scripts/build_award_db.py` parses `cio_books/` and `cio_awards/`, which
    share 70 files; deduplicate by sha256 before parsing (pending the owner's
    answer on deduplication).

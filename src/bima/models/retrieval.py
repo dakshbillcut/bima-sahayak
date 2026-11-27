@@ -6,8 +6,8 @@ that turned on the same grounds.
 
     query      the fact pattern of a held-out award
     corpus     every other award's fact pattern
-    relevant   raises exactly the same set of pleaded grounds, and was
-               decided the same way
+    relevant   graded on pleaded grounds only (identical set 2, Jaccard >= 0.5
+               1); the outcome is not used
 
 **The relevance judgements are weak supervision and the paper must say so.**
 Nobody has annotated which award is a useful precedent for which other, so
@@ -16,8 +16,11 @@ ground-set identity stands in for it.
 The first version of this counted any *single* shared ground as relevant, and
 that marked **52.7% of the corpus relevant to the average query** — a density
 at which nDCG@10 of 0.72 means almost nothing, because guessing scores well.
-Requiring the full ground set plus a matching outcome brings density to ~9%,
-which is a real retrieval problem.
+An intermediate version required the full ground set plus a matching outcome
+(~9% density). The code now uses graded relevance on pleaded grounds only (see
+``relevance``: 2 for identical ground sets, 1 for Jaccard >= 0.5) and **ignores
+the outcome**; the measured density is 41.2% (HEADLINE B1-5), because 70% of
+awards plead exactly one ground.
 
 A **random baseline is reported alongside every arm** for exactly this reason:
 on a proxy this dense the floor is not zero, and a number is uninterpretable
