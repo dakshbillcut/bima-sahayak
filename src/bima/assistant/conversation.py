@@ -46,6 +46,16 @@ ADVICE = re.compile(
     r"\b(?:best|ideal|perfect|top[- ]rated)\s+(?:policy|plan|option|choice|for you)\b|"
     r"\bi\s+(?:would\s+)?(?:recommend|suggest)\b|\byou\s+should\s+(?:buy|choose|take|go\s+for)\b|"
     r"\bwe\s+recommend\b|सबसे\s+अच्छी|सबसे\s+बढ़िया|मेरी\s+सलाह", re.IGNORECASE)
+#: Words that ask the advisor to choose among policies. With a policy
+#: selected they still go to the advisor; the weaker advisor words ("buy",
+#: "look at") do not, when the message is a question about the policy.
+CHOOSE_WORDS = re.compile(
+    r"which\s+(?:health\s+)?(?:policy|plan|insurance)|recommend|suggest|compare|"
+    r"best\s+policy|कौन\s+सी|कौनसी|kaun\s*si|konsi|सुझा|policy\s+chahiye|पॉलिसी\s+ठीक", re.I)
+#: A message that asks something (English, Hindi, Hinglish).
+QUESTION = re.compile(
+    r"\?|^\s*(?:what|how|when|where|is|are|does|do|can|will|after|within|kya|kitna|kitni|"
+    r"kab)|क्या|कितन|कब|कैसे", re.I)
 ADVISOR_WORDS = re.compile(
     r"which\s+(?:health\s+)?(?:policy|plan|insurance)|recommend|suggest|compare|best\s+policy|"
     r"look\s+at|buy|कौन\s+सी|कौनसी|kaun\s*si|konsi|सुझा|policy\s+chahiye|पॉलिसी\s+ठीक", re.I)
@@ -287,10 +297,29 @@ def _noted(ex: slots.Extracted, lang: str) -> str:
 
 # ------------------------------------------------------------------ turn
 
+def policy_question(message: str, policy_spec) -> bool:
+    """With a policy selected, a question about one of its fields or a "how
+    much would I pay" question is for the explainer, even when it has an
+    advisor word ("after I buy") or a slot word ("pregnancy", "sum insured of
+    ₹3,00,000") in it (28 Nov, after A1 step 5). Asking to choose or compare
+    still goes to the advisor."""
+    if policy_spec is None or CHOOSE_WORDS.search(message) or not QUESTION.search(message):
+        return False
+    q = normalise(message)
+    return bool(explain.route_fields(q) or explain._SCENARIO.search(q))
+
+
 def _intent(message: str, ex: slots.Extracted, policy_spec) -> str:
+    if policy_question(message, policy_spec):
+        return "explain"
     if ex.slots or ex.skipped:
         return "profile"
-    if ADVISOR_WORDS.search(message):
+    if CHOOSE_WORDS.search(message):
+        return "profile"
+    # A weak advisor word ("buy") in a question about the selected policy is
+    # not a request to compare ("How long after I buy can I claim?").
+    if ADVISOR_WORDS.search(message) and not (policy_spec is not None
+                                              and QUESTION.search(message)):
         return "profile"
     if policy_spec is not None:
         return "explain"

@@ -37,7 +37,8 @@ from .numwords import normalise
 #: lower-cased question, so Hindi needs no tokeniser.
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "room_rent": ("room rent", "room charge", "room limit", "room category", "which room",
-                  "room", "कमरे", "कमरा", "किराया", "kamra", "kamre", "kiraya"),
+                  "room", "कमरे", "कमरा", "किराया", "kamra", "kamre", "kiraya",
+                  "रूम"),          # "रूम रेंट", "रूम कैटेगरी" (28 Nov)
     "icu": ("icu", "intensive care", "आईसीयू"),
     "co_pay": ("co-pay", "copay", "co pay", "co-payment", "copayment", "सह-भुगतान",
                "सह भुगतान", "को-पे"),
@@ -125,7 +126,7 @@ def route_fields(question: str) -> list[str]:
         waits = [k for k in hits if k in WAITING_KEYS]
         hits = [k for k in hits if k not in WAITING_KEYS] + (waits or list(WAITING_KEYS))
     # "room" alone also matches "ICU room": prefer the specific entry.
-    if "icu" in hits and "room_rent" in hits and "room rent" not in q:
+    if "icu" in hits and "room_rent" in hits and "room rent" not in q             and "रूम रेंट" not in q:
         hits.remove("room_rent")
     return hits
 
