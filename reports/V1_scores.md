@@ -10,7 +10,18 @@ python scripts/run_policy_scores.py              # ~4 min, no API
 python -m pytest tests/test_scores.py            # 28 tests
 ```
 
-**Headline: 133 policies get a clarity score, but only 35 get a coverage
+> **Restated 27 November 2026 (owner decision L6): the headline population
+> is the 110 standalone hospitalisation products**, with 130 kept as
+> "parsed" (`reports/L6_library_restated.md`). On the 110: clarity 110 / 110,
+> mean **69.09**; coverage **32 / 110 (29.1%)**, mean **59.66** (37.4–80.0),
+> 11 distinct scores, tau-b v. basket B +0.921; no findable definitions
+> section 78 / 110 (70.9%). On all 130: clarity mean 69.24, coverage 35 / 130,
+> mean 60.83. Care Heart's coverage moved 64.5 → 71.6 when its misread 10%
+> co-pay was fixed. `results/v1_scores.json` now holds `summary` (110) and
+> `summary_all_parsed` (130). The 133-policy figures below are kept as
+> written and are superseded.
+
+**Headline (superseded, 133 specs): 133 policies get a clarity score, but only 35 get a coverage
 score.** The other 98 do not state a room-rent rule anywhere in the wording,
 and without it the largest single driver of an Indian health settlement is
 unknown. They are reported as *coverage not available*, never as zero.
