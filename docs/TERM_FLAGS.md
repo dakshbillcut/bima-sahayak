@@ -81,3 +81,17 @@ published dataset keeps names.
 ---
 
 Amendments (dated, with reasons) go below this line.
+
+* **27 Nov 2026, §2 thresholds now from the human labels (lead prompt 2.4 items 2 and 5;
+  method in `reports/B6_dicey_terms.md` §2.2, committed before computing).** `threshold_set`
+  is `human_cv`: per flag, the same rule (lowest t from 0.50 with precision >= 0.80 and >= 10
+  clauses above) applied to all 300 human-labelled clauses (interim gold: Daksh and Amey agree;
+  the adjudicated labels once they exist), chosen by 5-fold cross-validation grouped by document
+  rather than on the 102-clause dev split. A flag is shown as a **flag**, without "provisional",
+  only where the 95% bootstrap interval of out-of-fold precision is above 0.80 both on the sample
+  and stratum-weighted to the library; **every other flag is shown only as "possible"** and keeps
+  "provisional". The thresholds and their evidence are written into `configs/term_flags.json`
+  (`flags`) by `scripts/b6_thresholds_to_config.py`. Reason: the silver-dev thresholds were set on
+  two models' agreement, and the human labels show those models are far less precise than they
+  agree (`reports/B6_dicey_terms.md`). The model is the retrained one of B6 item 3 (silver labels
+  relabelled for "directly or indirectly", `docs/TERM_LABELS.md` Changes, 27 Nov).
