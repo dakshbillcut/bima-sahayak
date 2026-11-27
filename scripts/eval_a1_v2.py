@@ -8,6 +8,17 @@
     python scripts/eval_a1_v2.py explainer --arm claude-haiku-5-5 # paid, 3 samples
     python scripts/eval_a1_v2.py score                            # free
 
+    # the v3 test (reports/A1_v3_prereg.md): the same runner and scoring, v3 sets
+    python scripts/eval_a1_v2.py estimate --set v3
+    python scripts/eval_a1_v2.py dialogues --set v3 --arm claude-haiku-5-5  # paid
+    python scripts/eval_a1_v2.py explainer --set v3 --arm claude-haiku-5-5  # paid
+    python scripts/eval_a1_v2.py score --set v3                             # free
+
+The two v3 parts write separate raw rows (``runs/a1_v3/<arm>/dialogues.jsonl``
+and ``explainer_s1..s3.jsonl``) and caches, so they can run in parallel;
+``score --set v3`` reads both and writes the one result file
+``results/a1_v3_eval.json``. ``--set v2`` (the default) is unchanged.
+
 The step-5 runner (``scripts/eval_a1_step5.py``) does the work, pointed at the
 v2 sets (``data/benchmarks/a1_v2/``), its own raw rows (``runs/a1_v2/``), its
 own cache (``data/cache/a1_turn_v2/``) and a **$10.00** stop counted on this
@@ -44,6 +55,17 @@ V2 = {"BENCH": ROOT / "data" / "benchmarks" / "a1_v2", "RUNS": ROOT / "runs" / "
       "CACHE": ROOT / "data" / "cache" / "a1_turn_v2",
       "OUT": ROOT / "results" / "a1_v2_eval.json", "STOP_USD": 10.00,
       "MODELS": ("claude-haiku-5-5",)}
+V3 = {"BENCH": ROOT / "data" / "benchmarks" / "a1_v3", "RUNS": ROOT / "runs" / "a1_v3",
+      "CACHE": ROOT / "data" / "cache" / "a1_turn_v3",
+      "OUT": ROOT / "results" / "a1_v3_eval.json", "STOP_USD": 10.00,
+      "MODELS": ("claude-haiku-5-5",)}
+SETS = {"v2": V2, "v3": V3}
+#: The items sha256 committed in reports/A1_v3_prereg.md before any v3 call.
+V3_SHA = {"a1_dialogues.json": "1a3c1d729b562466ed1fce63ef6c4fbabe5825a14f50635a2230fc7dc44da798",
+          "a1_explainer_questions.json":
+          "67a5f4afaea943a19c0803af29a9b64b88fff18ad08f23cf6a95e719c63e0a8f"}
+#: v2's measured Haiku 5.5 cost per turn (results/a1_v2_eval.json; A1_advisor.md 6.5).
+V2_TURN = {"dialogue": 0.176 / 144, "explainer": 0.751 / 1050}
 PILOT = {"BENCH": ROOT / "data" / "benchmarks", "RUNS": ROOT / "runs" / "a1_v2_pilot",
          "CACHE": ROOT / "data" / "cache" / "a1_turn_v2_pilot", "STOP_USD": 1.00}
 PILOT_IDS = ("en01", "en02", "en03", "en04", "en05", "hi01", "hi02", "hi03", "hi04", "hi05")
@@ -56,6 +78,21 @@ HAIKU_TURN = {"dialogue": 0.00073, "explainer": 0.00075}
 def point(cfg: dict) -> None:
     for k, v in cfg.items():
         setattr(ev, k, v)
+
+
+def check_v3_sets() -> dict:
+    """The v3 sets load and their items hash to the pre-registered values."""
+    import make_a1_step5_sets as s5
+    out = {}
+    for name, key in (("a1_dialogues.json", "dialogues"),
+                      ("a1_explainer_questions.json", "items")):
+        body = json.loads((V3["BENCH"] / name).read_text(encoding="utf-8"))
+        got = s5.sha256(body[key])
+        if got != V3_SHA[name] or got != body.get(f"sha256_of_{key}"):
+            raise SystemExit(f"{name}: items sha256 {got} is not the pre-registered "
+                             f"{V3_SHA[name]}")
+        out[name] = {"n": len(body[key]), "sha256": got}
+    return out
 
 
 def _dialogues(arm: str, ids=None, label="A1 v2 dialogue") -> list[dict]:
@@ -88,7 +125,7 @@ def _dialogues(arm: str, ids=None, label="A1 v2 dialogue") -> list[dict]:
     return rows
 
 
-def _explainer(arm: str, samples: list[int]) -> None:
+def _explainer(arm: str, samples: list[int], label: str = "A1 v2 explainer") -> None:
     items = json.loads((ev.BENCH / "a1_explainer_questions.json").read_text(
         encoding="utf-8"))["items"]
     spend = ev.Spend(ev._spent_so_far())
@@ -96,7 +133,7 @@ def _explainer(arm: str, samples: list[int]) -> None:
         def one(x, k=k):
             row = ev.run_turn({"message": x["question"], "profile": {}, "asking": None,
                                "history": [], "_spec": load_spec(x["doc_id"])},
-                              arm, k, spend, f"A1 v2 explainer {x['id']} s{k}")
+                              arm, k, spend, f"{label} {x['id']} s{k}")
             row.update(item=x["id"], sample=k)
             return row
         with ThreadPoolExecutor(1 if arm == "template" else ev.WORKERS) as ex:
@@ -104,6 +141,21 @@ def _explainer(arm: str, samples: list[int]) -> None:
         ev._write_rows(ev.RUNS / arm / f"explainer_s{k}.jsonl", rows)
         print(f"{arm} explainer sample {k}: {len(rows)} items, "
               f"${spend.usd:.4f} spent by this test")
+
+
+def estimate_v3() -> dict:
+    """From v2's actual Haiku 5.5 cost per turn, plus 15% for regenerations."""
+    d = json.loads((V3["BENCH"] / "a1_dialogues.json").read_text(encoding="utf-8"))
+    q = json.loads((V3["BENCH"] / "a1_explainer_questions.json").read_text(encoding="utf-8"))
+    dia = d["turns"] * V2_TURN["dialogue"]
+    exp = q["n"] * 3 * V2_TURN["explainer"]
+    out = {"dialogue_turns": d["turns"], "explainer_turns": q["n"] * 3,
+           "usd_per_turn_from_v2": {k: round(v, 6) for k, v in V2_TURN.items()},
+           "dialogues_usd": round(dia, 3), "explainer_usd": round(exp, 3),
+           "with_15pct_regenerations_usd": round((dia + exp) * 1.15, 3),
+           "stop_usd": V3["STOP_USD"]}
+    print(json.dumps(out, indent=1))
+    return out
 
 
 def estimate() -> dict:
@@ -180,13 +232,71 @@ def _with_gold_fix(arm: str) -> dict | None:
             "members_by_age_only": d["post_hoc_members_by_age_only"]}
 
 
-def score() -> None:
+def _scenario_beside(arm: str) -> dict | None:
+    """v3, reported beside P7 (not the decision): P7's reading on the core 50,
+    the extra 150, and the extra complete / missing halves, each scored by the
+    same ``score_explainer`` on a copy of the set holding only those items."""
+    import tempfile
+    src = json.loads((ev.BENCH / "a1_explainer_questions.json").read_text(encoding="utf-8"))
+    groups = {"core": lambda x: x.get("subset") == "core",
+              "extra": lambda x: x.get("subset") == "extra",
+              "extra_complete": lambda x: x.get("complete") is True,
+              "extra_missing": lambda x: x.get("complete") is False}
+    keep_b, keep_r = ev.BENCH, ev.RUNS
+    out = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, keep in groups.items():
+            items = [x for x in src["items"] if keep(x)]
+            ids = {x["id"] for x in items}
+            b, r = Path(tmp) / name / "bench", Path(tmp) / name / "runs"
+            b.mkdir(parents=True)
+            (b / "a1_explainer_questions.json").write_bytes(
+                json.dumps({"items": items}, ensure_ascii=False).encode("utf-8"))
+            for k in (1, 2, 3):
+                rows = [x for x in ev._read_rows(keep_r / arm / f"explainer_s{k}.jsonl")
+                        if x.get("item") in ids]
+                if rows:
+                    ev._write_rows(r / arm / f"explainer_s{k}.jsonl", rows)
+            ev.BENCH, ev.RUNS = b, r
+            try:
+                e = ev.score_explainer(arm)
+            finally:
+                ev.BENCH, ev.RUNS = keep_b, keep_r
+            out[name] = None if e is None else {
+                "n_items": len(items), "p7_restated": e["post_hoc_accuracy_scenario"],
+                "as_in_step5": e["accuracy_scenario"]}
+    return out
+
+
+def score(which: str = "v2") -> None:
+    if which == "v3":
+        return score_v3()
     point(V2)
     body: dict = {"synthetic": True, "prereg": "reports/A1_v2_prereg.md",
                   "sets": {p.name: ev._sha(p) for p in sorted(ev.BENCH.glob("a1_*.json"))}}
     body["dialogues"] = {a: ev.score_dialogues(a) for a in ARMS}
     body["explainer"] = {a: ev.score_explainer(a) for a in ARMS}
     body["dialogues_post_hoc_gold_fix"] = {a: _with_gold_fix(a) for a in ARMS}
+    body["lock_before_lock"] = {a: ev.lock_eval(a) for a in ARMS[1:]}
+    body["pass"] = {a: passes(body, a) for a in ARMS[1:]}
+    body["spend_usd"] = round(ev._spent_so_far(), 6)
+    body["_provenance"] = stamp(script=__file__, seed=ev.SEED,
+                                inputs=sorted(ev.BENCH.glob("a1_*.json")))
+    ev.OUT.write_bytes((json.dumps(body, indent=1, ensure_ascii=False, default=str) + "\n")
+                       .encode("utf-8"))
+    print(json.dumps(body["pass"], indent=1))
+
+
+def score_v3() -> None:
+    """As ``score``, on the v3 sets: no gold fix (v2's GOLD_FIX is v2's), and P7
+    broken down beside the decision (``_scenario_beside``)."""
+    point(V3)
+    sets = check_v3_sets()
+    body: dict = {"synthetic": True, "prereg": "reports/A1_v3_prereg.md", "sets_items": sets,
+                  "sets": {p.name: ev._sha(p) for p in sorted(ev.BENCH.glob("a1_*.json"))}}
+    body["dialogues"] = {a: ev.score_dialogues(a) for a in ARMS}
+    body["explainer"] = {a: ev.score_explainer(a) for a in ARMS}
+    body["scenario_beside_p7"] = {a: _scenario_beside(a) for a in ARMS}
     body["lock_before_lock"] = {a: ev.lock_eval(a) for a in ARMS[1:]}
     body["pass"] = {a: passes(body, a) for a in ARMS[1:]}
     body["spend_usd"] = round(ev._spent_so_far(), 6)
@@ -223,19 +333,26 @@ def main() -> None:
     ap.add_argument("what", choices=["estimate", "pilot", "dialogues", "explainer", "score"])
     ap.add_argument("--arm", default="template", choices=list(ARMS))
     ap.add_argument("--samples", type=int, nargs="+", default=[1, 2, 3])
+    ap.add_argument("--set", default="v2", choices=list(SETS), dest="which",
+                    help="v2 (default, unchanged) or v3 (reports/A1_v3_prereg.md)")
     a = ap.parse_args()
+    if a.which == "v3" and a.what == "pilot":
+        raise SystemExit("the pilot is v2's; v3 has none")
     if a.what == "estimate":
-        estimate()
+        estimate_v3() if a.which == "v3" else estimate()
     elif a.what == "pilot":
         pilot()
     elif a.what == "score":
-        score()
+        score(a.which)
     else:
-        point(V2)
+        point(SETS[a.which])
+        tag = f"A1 {a.which}"
+        if a.which == "v3":
+            check_v3_sets()
         if a.what == "dialogues":
-            _dialogues(a.arm)
+            _dialogues(a.arm, label=f"{tag} dialogue")
         else:
-            _explainer(a.arm, a.samples)
+            _explainer(a.arm, a.samples, label=f"{tag} explainer")
 
 
 if __name__ == "__main__":

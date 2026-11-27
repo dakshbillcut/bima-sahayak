@@ -1,0 +1,2455 @@
+{
+ "synthetic": true,
+ "n": 50,
+ "today": "2026-11-27",
+ "seed": 20261130,
+ "note": "Generated on 28 Nov 2026 before any v3 run by scripts/a1_v3_dialogues.py (seeded); the truth is the generator's structured input. A member's sex is scored only where its phrase states it (relation word, Hindi grammar, or explicitly); 'generator' says how, per member.",
+ "explain_policies": [
+  "15126ef2694a65ce",
+  "28c0b6b96e4dc26e",
+  "7377ec73b8a13a54",
+  "80df62fbb625ac0f",
+  "d16a38a64b32a962",
+  "ff43c1c097270876"
+ ],
+ "turns": 199,
+ "explainer_turns": 19,
+ "scored_slots": 184,
+ "members": 105,
+ "members_sex_stated_by": {
+  "relation": 56,
+  "grammar": 7,
+  "explicit": 17,
+  "None": 25
+ },
+ "dialogues": [
+  {
+   "id": "v3en01",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "I need health insurance for myself, 26, my partner, a 26-year-old woman, my son (6) and a kid of 6.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "A sum insured of 20 lakh, please.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I need the sum insured restored after a claim.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Can you tell me the waiting period for existing diseases in this policy?",
+     "policy": "7377ec73b8a13a54",
+     "intent": "explain"
+    },
+    {
+     "message": "Show the lowest premium first.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our nearest hospital charges about 3200 a day for a room.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 26
+     },
+     {
+      "age": 26,
+      "sex": "female"
+     },
+     {
+      "age": 6,
+      "sex": "male"
+     },
+     {
+      "age": 6
+     }
+    ],
+    "sum_insured": 2000000,
+    "requires_restoration": true,
+    "criterion": "lowest_premium",
+    "room_rate": 3200
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "explicit",
+     "relation",
+     null
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en02",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "I need health insurance for myself, 39 and my husband (38).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Twenty lakh of cover.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "How many days after discharge does this policy cover?",
+     "policy": "d16a38a64b32a962",
+     "intent": "explain"
+    },
+    {
+     "message": "We're planning to have a child soon.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 39
+     },
+     {
+      "age": 38,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 2000000,
+    "plans_child": true
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en03",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "I need health insurance for my brother (34). 5 lakh",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 34,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 500000
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en04",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "The policy is for my brother (26). A sum insured of 7 lakh, please.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Hospitals here charge about one and a half times the CGHS rate.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 26,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 700000,
+    "price_level": 1.5
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en05",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Can you find cover for myself (31, female), my partner (29), my son aged 7 and my daughter aged 1?",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'll take 20 lakh as the cover amount.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Show the lowest premium first.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Restoration of the cover is not needed.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "No pregnancy is planned for us.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 31,
+      "sex": "female"
+     },
+     {
+      "age": 29
+     },
+     {
+      "age": 7,
+      "sex": "male"
+     },
+     {
+      "age": 1,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 2000000,
+    "criterion": "lowest_premium",
+    "requires_restoration": false,
+    "plans_child": false
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     null,
+     "relation",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en06",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "The policy is for my aunt (57).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'll take 3 lakh as the cover amount.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Hospitals here charge about one and a half times the CGHS rate.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "How many days after discharge does this policy cover?",
+     "policy": "ff43c1c097270876",
+     "intent": "explain"
+    },
+    {
+     "message": "Order them by my expected cost per year.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 57,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 300000,
+    "price_level": 1.5,
+    "criterion": "lowest_expected_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en07",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "I need health insurance for myself, 42 and my son aged 7.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'd like cover of three lakh rupees.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our nearest hospital charges about 2500 a day for a room.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "What is the ambulance limit in this wording?",
+     "policy": "28c0b6b96e4dc26e",
+     "intent": "explain"
+    },
+    {
+     "message": "Okay, show me the plans that fit.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 42
+     },
+     {
+      "age": 7,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 300000,
+    "room_rate": 2500
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en08",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Please compare plans that would cover my uncle (63).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "15 lakh",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Restoration of the cover is not needed.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Order them by my expected cost per year.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 63,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1500000,
+    "requires_restoration": false,
+    "criterion": "lowest_expected_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en09",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "The policy is for me (43), my wife (43) and my father (71). five lakh of cover.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "What is the ambulance limit in this wording?",
+     "policy": "7377ec73b8a13a54",
+     "intent": "explain"
+    },
+    {
+     "message": "Rooms in our local hospital are roughly ₹4500 per day.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our home is in a rural district.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 43
+     },
+     {
+      "age": 43,
+      "sex": "female"
+     },
+     {
+      "age": 71,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 500000,
+    "room_rate": 4500,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en10",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Can you find cover for myself (48, female) and my son (5)?",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "A sum insured of 12 lakh, please.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Show the lowest premium first.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 48,
+      "sex": "female"
+     },
+     {
+      "age": 5,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1200000,
+    "criterion": "lowest_premium"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en11",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Please compare plans that would cover my father (76).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'll take 2 lakh as the cover amount.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I need the sum insured restored after a claim.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Hospitals here charge about one and a half times the CGHS rate.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 76,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 200000,
+    "requires_restoration": true,
+    "price_level": 1.5
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en12",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Can you find cover for my dad, 60 and my mum, 55?",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'll take 15 lakh as the cover amount.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Can you tell me the waiting period for existing diseases in this policy?",
+     "policy": "80df62fbb625ac0f",
+     "intent": "explain"
+    },
+    {
+     "message": "Our nearest hospital charges about 1800 a day for a room.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "We live in a village.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Rank them by how little I'd pay out of pocket on a claim.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 60,
+      "sex": "male"
+     },
+     {
+      "age": 55,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 1500000,
+    "room_rate": 1800,
+    "sector": "rural",
+    "criterion": "lowest_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en13",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Health insurance for me alone: I'm a woman of 30.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "1 crore",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 30,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 10000000
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en14",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Please compare plans that would cover myself, 55, my husband, 54 and my daughter aged 19.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'd like cover of fifty lakh rupees.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our nearest hospital charges about 7000 a day for a room.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Order them by my expected cost per year.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 55
+     },
+     {
+      "age": 54,
+      "sex": "male"
+     },
+     {
+      "age": 19,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 5000000,
+    "room_rate": 7000,
+    "criterion": "lowest_expected_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en15",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Can you find cover for me (37) and my husband, 38?",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'll take 20 lakh as the cover amount.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "We hope to have a baby in the next year or two.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 37
+     },
+     {
+      "age": 38,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 2000000,
+    "plans_child": true
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en16",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "The policy is for myself (43, female) and my mum, 70.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "50 lakh",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Hospital prices here are about the same as CGHS rates.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Does this one have any co-payment?",
+     "policy": "15126ef2694a65ce",
+     "intent": "explain"
+    },
+    {
+     "message": "Show the lowest premium first.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 43,
+      "sex": "female"
+     },
+     {
+      "age": 70,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 5000000,
+    "price_level": 1,
+    "criterion": "lowest_premium"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en17",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "The policy is for myself (36, male) and my wife (35).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'll take 2 lakh as the cover amount.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "We live in a village.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 36,
+      "sex": "male"
+     },
+     {
+      "age": 35,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 200000,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en18",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "The policy is for myself, 47, my wife, aged 51, my daughter aged 17 and a girl aged 1.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'd like cover of twelve lakh rupees.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I need the sum insured restored after a claim.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 47
+     },
+     {
+      "age": 51,
+      "sex": "female"
+     },
+     {
+      "age": 17,
+      "sex": "female"
+     },
+     {
+      "age": 1,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 1200000,
+    "requires_restoration": true
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation",
+     "relation",
+     "explicit"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en19",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Looking for a family policy: me (36) and my father (70). A sum insured of 5 lakh, please.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "What does this plan say about the room rent limit?",
+     "policy": "7377ec73b8a13a54",
+     "intent": "explain"
+    },
+    {
+     "message": "Our home is in a rural district.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 36
+     },
+     {
+      "age": 70,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 500000,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en20",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Please compare plans that would cover myself, 25 and a girl aged 2.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "I'd like cover of twenty-five lakh rupees.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our private hospitals cost about two times what CGHS pays.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 25
+     },
+     {
+      "age": 2,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 2500000,
+    "price_level": 2
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "explicit"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en21",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Looking for a family policy: me (23) and my mother (48).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "One crore of cover.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "How many days after discharge does this policy cover?",
+     "policy": "7377ec73b8a13a54",
+     "intent": "explain"
+    },
+    {
+     "message": "Okay, show me the plans that fit.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 23
+     },
+     {
+      "age": 48,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 10000000
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en22",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Can you find cover for my grandpa, 74?",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "A sum insured of 15 lakh, please.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our home is in a rural district.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 74,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1500000,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en23",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Health insurance for me alone: I'm a man of 34.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Eight lakh of cover.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Order them by my expected cost per year.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Restoration of the cover is not needed.",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "Our nearest hospital charges about 4500 a day for a room.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 34,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 800000,
+    "criterion": "lowest_expected_out_of_pocket",
+    "requires_restoration": false,
+    "room_rate": 4500
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en24",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Please compare plans that would cover myself, 47, my husband (44) and my father-in-law (75).",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "A sum insured of 5 lakh, please.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 47
+     },
+     {
+      "age": 44,
+      "sex": "male"
+     },
+     {
+      "age": 75,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 500000
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3en25",
+   "lang": "en",
+   "turns": [
+    {
+     "message": "Can you find cover for myself (30, male) and my dad, 55?",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "10 lakh",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "What does this plan say about the room rent limit?",
+     "policy": "15126ef2694a65ce",
+     "intent": "explain"
+    },
+    {
+     "message": "Okay, show me the plans that fit.",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 30,
+      "sex": "male"
+     },
+     {
+      "age": 55,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1000000
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation"
+    ],
+    "style": "en"
+   }
+  },
+  {
+   "id": "v3hi01",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "सिर्फ़ अपने लिए बीमा लेना है, उम्र 51 साल।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "कवर 20 लाख का होना चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "इस पॉलिसी में आईसीयू की सीमा क्या लिखी है?",
+     "policy": "7377ec73b8a13a54",
+     "intent": "explain"
+    },
+    {
+     "message": "यहाँ अस्पताल CGHS से तीन गुना महँगे हैं।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "क्लेम के बाद बीमा राशि फिर से भरने वाली (restoration) पॉलिसी चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल का कमरा लगभग 2500 रुपये रोज़ का है।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 51
+     }
+    ],
+    "sum_insured": 2000000,
+    "price_level": 3,
+    "requires_restoration": true,
+    "room_rate": 2500
+   },
+   "generator": {
+    "sex_stated_by": [
+     null
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi02",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "akele mere liye cover dhoondhna hai, umar 50, 8 lakh ka cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan room ka kiraya 4500 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "claim pe jeb se sabse kam dena pade, woh pehle",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 50
+     }
+    ],
+    "sum_insured": 800000,
+    "room_rate": 4500,
+    "criterion": "lowest_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi03",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "परिवार में ये लोग हैं: मेरी उम्र 54 साल और पापा 83 के।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "3 लाख",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "साल भर के अनुमानित खर्च के हिसाब से क्रम लगाइए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल CGHS दर का डेढ़ गुना लेते हैं।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल का कमरा लगभग 1800 रुपये रोज़ का है।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 54
+     },
+     {
+      "age": 83,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 300000,
+    "criterion": "lowest_expected_out_of_pocket",
+    "price_level": 1.5,
+    "room_rate": 1800
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi04",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "policy chahiye: sasur ji 70, 8 lakh",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan room ka kiraya 3200 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum gaon mein rehte hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 70,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 800000,
+    "room_rate": 3200,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi05",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "इनके लिए पॉलिसी चाहिए: मैं 51 और पत्नी 56।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "5 लाख",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल का कमरा लगभग 4500 रुपये रोज़ का है।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "जिसमें क्लेम पर जेब से सबसे कम देना पड़े, वह पहले दिखाइए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "इस पॉलिसी में आईसीयू की सीमा क्या लिखी है?",
+     "policy": "15126ef2694a65ce",
+     "intent": "explain"
+    },
+    {
+     "message": "ठीक है, अब उपयुक्त पॉलिसियाँ दिखाइए।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 51
+     },
+     {
+      "age": 56,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 500000,
+    "room_rate": 4500,
+    "criterion": "lowest_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi06",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "akele mere liye cover dhoondhna hai, umar 58",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "cover 3 lakh ka rakhna",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum gaon mein rehte hain",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan room ka kiraya 4500 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "restoration ki zarurat nahi hai",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 58
+     }
+    ],
+    "sum_insured": 300000,
+    "sector": "rural",
+    "room_rate": 4500,
+    "requires_restoration": false
+   },
+   "generator": {
+    "sex_stated_by": [
+     null
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi07",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "परिवार में ये लोग हैं: मैं 23 साल का हूँ और मेरी पत्नी 21 साल की।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "सात लाख का कवर चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल CGHS दर का डेढ़ गुना लेते हैं।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "जिसमें क्लेम पर जेब से सबसे कम देना पड़े, वह पहले दिखाइए।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 23,
+      "sex": "male"
+     },
+     {
+      "age": 21,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 700000,
+    "price_level": 1.5,
+    "criterion": "lowest_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar",
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi08",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "hum log: meri age 26, wife 24, beti 5, mera beta 2 saal ka aur beti 1, sabke liye cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "7 lakh ka cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "sabse kam premium wali pehle dikhao",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum gaon mein rehte hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 26
+     },
+     {
+      "age": 24,
+      "sex": "female"
+     },
+     {
+      "age": 5,
+      "sex": "female"
+     },
+     {
+      "age": 2,
+      "sex": "male"
+     },
+     {
+      "age": 1,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 700000,
+    "criterion": "lowest_premium",
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation",
+     "relation",
+     "relation",
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi09",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "परिवार में ये लोग हैं: पिताजी 76 और माँ 73।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "चार लाख का कवर चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल CGHS से तीन गुना महँगे हैं।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 76,
+      "sex": "male"
+     },
+     {
+      "age": 73,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 400000,
+    "price_level": 3
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation",
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi10",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "hum log: main 28 aur biwi 29, sabke liye cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "cover 4 lakh ka rakhna",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "isme ambulance ka kitna milta hai?",
+     "policy": "15126ef2694a65ce",
+     "intent": "explain"
+    },
+    {
+     "message": "yahan room ka kiraya 1800 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum baby plan kar rahe hain agle saal",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan ke hospital CGHS ke rate ka teen guna maangte hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 28
+     },
+     {
+      "age": 29,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 400000,
+    "room_rate": 1800,
+    "plans_child": true,
+    "price_level": 3
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi11",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "मैं 42 साल का हूँ, अपने लिए पॉलिसी चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "15 लाख",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "क्लेम के बाद बीमा राशि फिर से भरने वाली (restoration) पॉलिसी चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 42,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1500000,
+    "requires_restoration": true
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi12",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "hum log: main 56 saal ka hoon aur papa 85, sabke liye cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "cover 3 lakh ka rakhna",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "sabse kam premium wali pehle dikhao",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "restoration benefit zaroor chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum gaon mein rehte hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 56,
+      "sex": "male"
+     },
+     {
+      "age": 85,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 300000,
+    "criterion": "lowest_premium",
+    "requires_restoration": true,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar",
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi13",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "मैं 40 साल का पुरुष हूँ और पत्नी 40 — इनके लिए स्वास्थ्य बीमा देखना है।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "कवर 4 लाख का होना चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "साल भर के अनुमानित खर्च के हिसाब से क्रम लगाइए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल का कमरा लगभग 7000 रुपये रोज़ का है।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 40,
+      "sex": "male"
+     },
+     {
+      "age": 40,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 400000,
+    "criterion": "lowest_expected_out_of_pocket",
+    "room_rate": 7000
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi14",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "policy chahiye: main 58 saal ka hoon aur mummy 90",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "8 lakh ka cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "sabse kam premium wali pehle dikhao",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan room ka kiraya 2500 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan hospital CGHS jitna hi rate lete hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 58,
+      "sex": "male"
+     },
+     {
+      "age": 90,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 800000,
+    "criterion": "lowest_premium",
+    "room_rate": 2500,
+    "price_level": 1
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar",
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi15",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "इनके लिए पॉलिसी चाहिए: मैं 57 और मेरी पत्नी 62 साल की।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "2 लाख",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल CGHS से तीन गुना महँगे हैं।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "इसमें पुरानी बीमारी कितने समय बाद कवर होती है?",
+     "policy": "15126ef2694a65ce",
+     "intent": "explain"
+    },
+    {
+     "message": "ठीक है, अब उपयुक्त पॉलिसियाँ दिखाइए।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 57
+     },
+     {
+      "age": 62,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 200000,
+    "price_level": 3
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi16",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "policy chahiye: chachi 48",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "8 lakh",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum gaon mein rehte hain",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "yahan room ka kiraya 5500 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "restoration benefit zaroor chahiye",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 48,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 800000,
+    "sector": "rural",
+    "room_rate": 5500,
+    "requires_restoration": true
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi17",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "इनके लिए पॉलिसी चाहिए: दादी 75। कवर 5 लाख का होना चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "यहाँ अस्पताल CGHS से तीन गुना महँगे हैं।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 75,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 500000,
+    "price_level": 3
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi18",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "policy chahiye: meri age 27, partner 28 aur saas 59, 12 lakh ka cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "aur bachcha plan nahi hai",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "restoration benefit zaroor chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "hum gaon mein rehte hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 27
+     },
+     {
+      "age": 28
+     },
+     {
+      "age": 59,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 1200000,
+    "plans_child": false,
+    "requires_restoration": true,
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     null,
+     null,
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi19",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "मैं 47 साल का हूँ, जीवनसाथी 45 और 15 साल का एक लड़का — इनके लिए स्वास्थ्य बीमा देखना है।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "12 लाख",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "हम गाँव में रहते हैं।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "साल भर के अनुमानित खर्च के हिसाब से क्रम लगाइए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "इसमें पुरानी बीमारी कितने समय बाद कवर होती है?",
+     "policy": "d16a38a64b32a962",
+     "intent": "explain"
+    },
+    {
+     "message": "ठीक है, अब उपयुक्त पॉलिसियाँ दिखाइए।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 47,
+      "sex": "male"
+     },
+     {
+      "age": 45
+     },
+     {
+      "age": 15,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1200000,
+    "sector": "rural",
+    "criterion": "lowest_expected_out_of_pocket"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar",
+     null,
+     "explicit"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi20",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "hum log: mama ji 66, sabke liye cover chahiye, 6 lakh ka cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "har saal ke expected kharche se order karo",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "isme ambulance ka kitna milta hai?",
+     "policy": "28c0b6b96e4dc26e",
+     "intent": "explain"
+    },
+    {
+     "message": "yahan room ka kiraya 3200 rupaye roz hai",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 66,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 600000,
+    "criterion": "lowest_expected_out_of_pocket",
+    "room_rate": 3200
+   },
+   "generator": {
+    "sex_stated_by": [
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi21",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "इनके लिए पॉलिसी चाहिए: मैं 53 साल का हूँ, मेरी पत्नी 55 साल की और पिताजी 82।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "छह लाख का कवर चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "इस पॉलिसी में आईसीयू की सीमा क्या लिखी है?",
+     "policy": "ff43c1c097270876",
+     "intent": "explain"
+    },
+    {
+     "message": "क्लेम के बाद बीमा राशि फिर से भरने वाली (restoration) पॉलिसी चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 53,
+      "sex": "male"
+     },
+     {
+      "age": 55,
+      "sex": "female"
+     },
+     {
+      "age": 82,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 600000,
+    "requires_restoration": true
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar",
+     "relation",
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi22",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "hum log: main 47 saal ki mahila hoon, husband 43 aur sasur ji 77, sabke liye cover chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "5 lakh",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "restoration benefit zaroor chahiye",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "isme ambulance ka kitna milta hai?",
+     "policy": "80df62fbb625ac0f",
+     "intent": "explain"
+    },
+    {
+     "message": "yahan ke hospital CGHS ke rate ka teen guna maangte hain",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 47,
+      "sex": "female"
+     },
+     {
+      "age": 43,
+      "sex": "male"
+     },
+     {
+      "age": 77,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 500000,
+    "requires_restoration": true,
+    "price_level": 3
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation",
+     "relation"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi23",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "परिवार में ये लोग हैं: मैं 25 साल की महिला हूँ, मेरे पति 28 साल के, बेटा 5 साल का, 3 साल का एक लड़का और बेटी 5 साल की। कवर 25 लाख का होना चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "साल भर के अनुमानित खर्च के हिसाब से क्रम लगाइए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "इसमें पुरानी बीमारी कितने समय बाद कवर होती है?",
+     "policy": "28c0b6b96e4dc26e",
+     "intent": "explain"
+    },
+    {
+     "message": "हम गाँव में रहते हैं।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 25,
+      "sex": "female"
+     },
+     {
+      "age": 28,
+      "sex": "male"
+     },
+     {
+      "age": 5,
+      "sex": "male"
+     },
+     {
+      "age": 3,
+      "sex": "male"
+     },
+     {
+      "age": 5,
+      "sex": "female"
+     }
+    ],
+    "sum_insured": 2500000,
+    "criterion": "lowest_expected_out_of_pocket",
+    "sector": "rural"
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     "relation",
+     "relation",
+     "explicit",
+     "relation"
+    ],
+    "style": "hi"
+   }
+  },
+  {
+   "id": "v3hi24",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "sirf apne liye cover chahiye, main 54 saal ka hoon",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "cover 15 lakh ka rakhna",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 54,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 1500000
+   },
+   "generator": {
+    "sex_stated_by": [
+     "grammar"
+    ],
+    "style": "hinglish"
+   }
+  },
+  {
+   "id": "v3hi25",
+   "lang": "hi",
+   "turns": [
+    {
+     "message": "परिवार में ये लोग हैं: मैं 34 साल का पुरुष हूँ, जीवनसाथी 37, बेटी 8 साल की, 7 साल का एक लड़का और बेटा 7।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "तीन लाख का कवर चाहिए।",
+     "policy": null,
+     "intent": "profile"
+    },
+    {
+     "message": "बच्चे की कोई योजना नहीं है।",
+     "policy": null,
+     "intent": "profile"
+    }
+   ],
+   "expected": {
+    "members": [
+     {
+      "age": 34,
+      "sex": "male"
+     },
+     {
+      "age": 37
+     },
+     {
+      "age": 8,
+      "sex": "female"
+     },
+     {
+      "age": 7,
+      "sex": "male"
+     },
+     {
+      "age": 7,
+      "sex": "male"
+     }
+    ],
+    "sum_insured": 300000,
+    "plans_child": false
+   },
+   "generator": {
+    "sex_stated_by": [
+     "explicit",
+     null,
+     "relation",
+     "explicit",
+     "relation"
+    ],
+    "style": "hi"
+   }
+  }
+ ],
+ "overlap_with_step5_and_v2": {
+  "dialogue_messages": {
+   "short_messages_equal_to_an_old_one": 7,
+   "longer_messages_equal_to_an_old_one": 0,
+   "max_similarity_longer": 0.839,
+   "closest_pair": [
+    "बच्चे की कोई योजना नहीं है।",
+    "नहीं, बच्चे की योजना नहीं है।"
+   ]
+  },
+  "dialogues": {
+   "max_similarity": 0.761,
+   "closest_pair": [
+    "sirf apne liye cover chahiye, main 54 saal ka hoon | cover 15 lakh ka rakhna",
+    "bhai ke liye policy chahiye, wo 30 saal ka hai | 10 lakh | nahi"
+   ]
+  }
+ },
+ "sha256_of_dialogues": "1a3c1d729b562466ed1fce63ef6c4fbabe5825a14f50635a2230fc7dc44da798",
+ "_provenance": {
+  "script": "scripts\\make_a1_v3_sets.py",
+  "argv": [],
+  "git": {
+   "commit": "667fd6a186e3",
+   "dirty": true,
+   "branch": "lead/a1-v3sets"
+  },
+  "seed": 20261130,
+  "utc": "2026-11-27T23:35:53+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {
+   "scripts\\a1_v3_dialogues.py": {
+    "exists": true,
+    "bytes": 22917,
+    "sha256": "03e89adfcc305267"
+   }
+  }
+ }
+}
