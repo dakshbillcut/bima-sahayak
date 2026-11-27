@@ -1,0 +1,128 @@
+{
+  "insurers": {
+    "new_india": {
+      "insurer": "new_india",
+      "host": "www.newindia.co.in",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 623,
+      "pdfs_downloaded": 2,
+      "pdfs_skipped_robots": 0,
+      "files": 2
+    },
+    "united_india": {
+      "insurer": "united_india",
+      "host": "uiic.co.in",
+      "status": "ok",
+      "note": "no robots.txt (404): no rules",
+      "pages": 120,
+      "pdfs_seen": 2644,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0,
+      "resumed": "run interrupted on 27 Nov at 06:43 UTC; 56 document requests from the first run were not repeated (their files are on disk and are not counted in 'files')"
+    },
+    "national": {
+      "insurer": "national",
+      "host": "nationalinsurance.nic.co.in",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 896,
+      "pdfs_downloaded": 10,
+      "pdfs_skipped_robots": 0,
+      "files": 10
+    },
+    "oriental": {
+      "insurer": "oriental",
+      "host": "orientalinsurance.org.in",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 70,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "generali_central_gi": {
+      "insurer": "generali_central_gi",
+      "host": "www.generalicentralinsurance.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 1368,
+      "pdfs_downloaded": 36,
+      "pdfs_skipped_robots": 93,
+      "files": 36
+    },
+    "manipal_cigna": {
+      "insurer": "manipal_cigna",
+      "host": "www.manipalcigna.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 86,
+      "pdfs_downloaded": 13,
+      "pdfs_skipped_robots": 0,
+      "files": 13
+    },
+    "niva_bupa": {
+      "insurer": "niva_bupa",
+      "host": "www.nivabupa.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 34,
+      "pdfs_downloaded": 1,
+      "pdfs_skipped_robots": 20,
+      "files": 1
+    },
+    "aditya_birla_health": {
+      "insurer": "aditya_birla_health",
+      "host": "www.adityabirlacapital.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 1,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    }
+  },
+  "log": "data\\census\\crawl_log_c.csv",
+  "_provenance": {
+    "script": "scripts\\b4_collect.py",
+    "argv": [
+      "--batch",
+      "c",
+      "united_india",
+      "national",
+      "oriental",
+      "generali_central_gi",
+      "manipal_cigna",
+      "niva_bupa",
+      "aditya_birla_health"
+    ],
+    "git": {
+      "commit": "445ec7bdd5c4",
+      "dirty": true,
+      "branch": "lead/data"
+    },
+    "seed": null,
+    "utc": "2026-11-27T17:57:36+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

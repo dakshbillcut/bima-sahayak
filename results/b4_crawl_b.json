@@ -1,0 +1,127 @@
+{
+  "insurers": {
+    "acko_general": {
+      "insurer": "acko_general",
+      "host": "www.acko.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 415,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "tata_aig": {
+      "insurer": "tata_aig",
+      "host": "www.tataaig.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 829,
+      "pdfs_downloaded": 88,
+      "pdfs_skipped_robots": 0,
+      "files": 88
+    },
+    "universal_sompo": {
+      "insurer": "universal_sompo",
+      "host": "www.universalsompo.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 7393,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0,
+      "resumed": "run interrupted on 27 Nov at 06:43 UTC; 67 document requests from the first run were not repeated (their files are on disk and are not counted in 'files')"
+    },
+    "reliance_general": {
+      "insurer": "reliance_general",
+      "host": "www.indusindinsurance.com",
+      "status": "blocked_firewall",
+      "note": "three 503s in a row; stopped",
+      "pages": 57,
+      "pdfs_seen": 2,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 1,
+      "files": 0
+    },
+    "shriram_general": {
+      "insurer": "shriram_general",
+      "host": "www.shriramgi.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 56,
+      "pdfs_downloaded": 3,
+      "pdfs_skipped_robots": 0,
+      "files": 3
+    },
+    "navi_general": {
+      "insurer": "navi_general",
+      "host": "navi.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 213,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "zuno": {
+      "insurer": "zuno",
+      "host": "www.hizuno.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 403,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 51,
+      "files": 0
+    },
+    "sbi_general": {
+      "insurer": "sbi_general",
+      "host": "www.sbigeneral.in",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 0,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    }
+  },
+  "log": "data\\census\\crawl_log_b.csv",
+  "_provenance": {
+    "script": "scripts\\b4_collect.py",
+    "argv": [
+      "--batch",
+      "b",
+      "universal_sompo",
+      "reliance_general",
+      "shriram_general",
+      "navi_general",
+      "zuno",
+      "sbi_general"
+    ],
+    "git": {
+      "commit": "445ec7bdd5c4",
+      "dirty": true,
+      "branch": "lead/data"
+    },
+    "seed": null,
+    "utc": "2026-11-27T18:18:07+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

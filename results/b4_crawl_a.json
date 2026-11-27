@@ -1,0 +1,124 @@
+{
+  "insurers": {
+    "lic": {
+      "insurer": "lic",
+      "host": "licindia.in",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 84,
+      "pdfs_seen": 244,
+      "pdfs_downloaded": 150,
+      "pdfs_skipped_robots": 0,
+      "files": 150
+    },
+    "hdfc_life": {
+      "insurer": "hdfc_life",
+      "host": "www.hdfclife.com",
+      "status": "blocked_firewall",
+      "note": "robots.txt answered 403 with a firewall page",
+      "pages": 0,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "icici_lombard": {
+      "insurer": "icici_lombard",
+      "host": "www.icicilombard.com",
+      "status": "blocked_firewall",
+      "note": "robots.txt answered 403 with a firewall page",
+      "pages": 0,
+      "pdfs_seen": 0,
+      "pdfs_downloaded": 0,
+      "pdfs_skipped_robots": 0,
+      "files": 0
+    },
+    "bajaj_general": {
+      "insurer": "bajaj_general",
+      "host": "www.bajajgeneralinsurance.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 46,
+      "pdfs_seen": 260,
+      "pdfs_downloaded": 150,
+      "pdfs_skipped_robots": 0,
+      "files": 150
+    },
+    "chola_ms": {
+      "insurer": "chola_ms",
+      "host": "www.cholainsurance.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 1648,
+      "pdfs_downloaded": 89,
+      "pdfs_skipped_robots": 0,
+      "files": 89
+    },
+    "iffco_tokio": {
+      "insurer": "iffco_tokio",
+      "host": "www.iffcotokio.co.in",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 398,
+      "pdfs_downloaded": 77,
+      "pdfs_skipped_robots": 2,
+      "files": 77
+    },
+    "magma": {
+      "insurer": "magma",
+      "host": "www.magmainsurance.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 1074,
+      "pdfs_downloaded": 142,
+      "pdfs_skipped_robots": 0,
+      "files": 142
+    },
+    "go_digit": {
+      "insurer": "go_digit",
+      "host": "www.godigit.com",
+      "status": "ok",
+      "note": "robots.txt read",
+      "pages": 120,
+      "pdfs_seen": 574,
+      "pdfs_downloaded": 85,
+      "pdfs_skipped_robots": 0,
+      "files": 85
+    }
+  },
+  "log": "data\\census\\crawl_log_a.csv",
+  "_provenance": {
+    "script": "scripts\\b4_collect.py",
+    "argv": [
+      "--batch",
+      "a",
+      "chola_ms",
+      "iffco_tokio",
+      "magma",
+      "go_digit"
+    ],
+    "git": {
+      "commit": "445ec7bdd5c4",
+      "dirty": true,
+      "branch": "lead/data"
+    },
+    "seed": null,
+    "utc": "2026-11-27T18:05:03+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
