@@ -67,22 +67,10 @@
   "extractor": "wording-regex"
  },
  "co_pay": {
-  "value": {
-   "percent": "10",
-   "applies_when": "always",
-   "age_threshold": null
-  },
-  "evidence": [
-   {
-    "doc_id": "7377ec73b8a13a54",
-    "page": 5,
-    "clause_id": "co_pay",
-    "quote": "maximum 90 days on a cumulative basis in a Policy Year). Note – An additional Co- Payment of 10% per Claim is applicable. Annual Health Check- up – Up on the Insured Person's request, the Company shall arrange for health check-up at our Network Provider or other Service Providers specifically empanelled with us to provide the services, for each",
-    "bbox": null
-   }
-  ],
+  "value": null,
+  "evidence": [],
   "confidence": 1.0,
-  "extractor": "wording-regex"
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
  },
  "room_rent": {
   "normal_room": {

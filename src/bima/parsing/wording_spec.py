@@ -460,6 +460,17 @@ OPTIONAL = re.compile(
 CO_PAY_CONDITION = re.compile(
     r"(?i)instead\s+of\s+cashless|reimbursement|consultation|\bif\b|\bwhere\b|in\s+case"
     r"|\bopted\b|\bselect")
+#: A percentage that is added to a co-payment set elsewhere: "the applicable
+#: Co-payment will increase by 10%" (Care Heart, after age 71), "an additional
+#: cumulative co-payment of 10%" (ReAssure 3.0, on late intimation). It is not
+#: the rate on every claim. Read in the co-pay span and just before it.
+CO_PAY_INCREMENT = re.compile(
+    r"(?i)\bincreas(?:e[sd]?|ing)\b|\badditional\b|\bover\s*(?:&|and)\s*above\b")
+#: "a Co-payment per Claim (as specified in the Policy Schedule)": the rate is
+#: printed on the schedule, which is not published.
+CO_PAY_ON_SCHEDULE = re.compile(
+    r"(?is)co[\s-]*pay(?:ment)?\b[^.]{0,80}?(?:as\s+)?(?:specified|mentioned|stated|shown)\s+"
+    r"(?:in|on)\s+(?:the\s+|your\s+)?(?:policy\s+)?schedule")
 
 
 def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
@@ -476,6 +487,12 @@ def co_pay(doc: Document) -> tuple[Hit | None, str | None]:
     percent = Decimal(m.group(1))
     if not 0 < percent <= 50:
         return None, f"co-pay clause with an implausible {percent}%: {quote[:80]!r}"
+    lo, _ = doc.page_span(m.start())
+    if CO_PAY_INCREMENT.search(doc.full[max(m.start() - 40, lo): m.start()] + m.group(0)):
+        on_schedule = CO_PAY_ON_SCHEDULE.search(doc.full, max(lo, m.start() - 600), m.start())
+        return None, (f"co-payment {percent}% is an increase or additional co-payment on top "
+                      "of a rate set elsewhere, not the rate on every claim"
+                      + ("; the rate itself is on the policy schedule" if on_schedule else ""))
     if OPTIONAL.search(quote):
         return None, "co-payment is optional (buyer's choice); not a product term"
     if ZONE.search(quote):

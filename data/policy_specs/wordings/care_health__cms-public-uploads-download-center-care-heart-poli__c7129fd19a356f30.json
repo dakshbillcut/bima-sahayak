@@ -48,22 +48,10 @@
   "extractor": "not stated in document"
  },
  "co_pay": {
-  "value": {
-   "percent": "10",
-   "applies_when": "always",
-   "age_threshold": null
-  },
-  "evidence": [
-   {
-    "doc_id": "c7129fd19a356f30",
-    "page": 10,
-    "clause_id": "co_pay",
-    "quote": "f the balance amount subject to the available Sum Insured. 2. The applicable Co-payment will increase by 10% per Claim in the Policy Year following the Insured Person (or eldest Insured Person in the case of a Floater cover) attaining Age 71. If an Insured Person (or eldest Insured Person in the case of a Floater cover) attains age 71 years during the Policy Period",
-    "bbox": null
-   }
-  ],
+  "value": null,
+  "evidence": [],
   "confidence": 1.0,
-  "extractor": "wording-regex"
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim; the rate itself is on the policy schedule"
  },
  "room_rent": {
   "normal_room": {

@@ -463,3 +463,40 @@ def test_ambulance_cap_and_basis(text, amount, per):
 def test_ambulance_collar_is_not_an_ambulance_benefit():
     from bima.parsing.wording_spec import ambulance_benefit
     assert ambulance_benefit(_doc(HEALTH_BODY, "List I: Ambulance collar, up to Rs 500 each")) is None
+
+
+# Care Heart (c7129fd19a356f30), p. 10, Specific Conditions B.1-2 (Track A's
+# NEEDS-B, A1). The co-payment rate is on the schedule; the 10% is the yearly
+# increase after the eldest insured turns 71.
+CARE_HEART_SPECIFIC_CONDITIONS = (
+    "B. Specific Conditions Specific Conditions shall be applicable only if the Specific "
+    "Condition is specified to be applicable to the Insured Person in the Policy Schedule. "
+    "1. The Policyholder shall bear a Co-payment per Claim (as specified in the Policy "
+    "Schedule) of the final amount admitted as payable by the Company in accordance with "
+    "Clause 6.1.6 and the Company's liability shall be restricted to payment of the balance "
+    "amount subject to the available Sum Insured. 2. The applicable Co-payment will increase "
+    "by 10% per Claim in the Policy Year following the Insured Person (or eldest Insured "
+    "Person in the case of a Floater cover) attaining Age 71. ")
+
+
+def test_co_pay_increase_after_an_age_is_not_a_flat_co_pay():
+    r = _spec(CARE_HEART_SPECIFIC_CONDITIONS)
+    assert r.spec.co_pay.is_missing
+    assert any("schedule" in n for n in r.notes)
+
+
+def test_an_additional_co_pay_is_a_surcharge_not_the_rate():
+    # ReAssure 3.0 (e33a168ae932ad5b), p. 44: only on late intimation.
+    r = _spec("In event of failure to intimate within 7 days from date of hospitalization, "
+              "an additional cumulative co-payment of 10% will be levied on your final "
+              "admissible amount. ")
+    assert r.spec.co_pay.is_missing
+    assert any("additional" in n or "increase" in n for n in r.notes)
+
+
+def test_a_flat_co_pay_on_every_claim_is_still_read():
+    # Arogya Sanjeevani: the unconditional 5% must survive the fix above.
+    r = _spec("Each and every claim under the Policy shall be subject to a co-payment of 5% "
+              "applicable to claim amount admissible and payable. ")
+    cp = r.spec.co_pay.value
+    assert cp.percent == Decimal(5) and cp.applies_when == "always"

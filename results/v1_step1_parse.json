@@ -20,9 +20,9 @@
     "executable": 130,
     "informative": 107,
     "engine_fields_found_distribution": {
-      "1": 53,
-      "2": 35,
-      "3": 17,
+      "1": 54,
+      "2": 36,
+      "3": 15,
       "0": 23,
       "4": 2
     },
@@ -36,8 +36,8 @@
       "day_care": 0.508,
       "cumulative_bonus_rate_pct": 0.346,
       "room_rent": 0.269,
-      "co_pay": 0.254,
       "ambulance": 0.246,
+      "co_pay": 0.231,
       "restoration": 0.131,
       "icu": 0.131,
       "proportionate_deduction": 0.085,
@@ -1225,7 +1225,7 @@
       "executable": true,
       "engine_problems": [],
       "notes": [
-        "co-payment is optional (buyer's choice); not a product term"
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim; the rate itself is on the policy schedule"
       ]
     },
     {
@@ -1427,7 +1427,6 @@
       },
       "fields_found": [
         "ayush",
-        "co_pay",
         "day_care",
         "deductible",
         "exclusions",
@@ -1438,13 +1437,14 @@
         "waiting_periods"
       ],
       "engine_fields_found": [
-        "co_pay",
         "deductible",
         "waiting_periods"
       ],
       "executable": true,
       "engine_problems": [],
-      "notes": []
+      "notes": [
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
+      ]
     },
     {
       "file": "cms__public__uploads__download_center__care-advanced---customer-information-sheet.pdf",
@@ -1530,7 +1530,6 @@
       },
       "fields_found": [
         "ayush",
-        "co_pay",
         "day_care",
         "exclusions",
         "icu",
@@ -1541,13 +1540,14 @@
         "waiting_periods"
       ],
       "engine_fields_found": [
-        "co_pay",
         "room_rent",
         "waiting_periods"
       ],
       "executable": true,
       "engine_problems": [],
-      "notes": []
+      "notes": [
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim; the rate itself is on the policy schedule"
+      ]
     },
     {
       "file": "cms__public__uploads__download_center__care-opd--customer-information-sheet.pdf",
@@ -1855,7 +1855,7 @@
       "executable": true,
       "engine_problems": [],
       "notes": [
-        "co-payment applies only in a stated circumstance (not representable): 'ICU charges : up to 2% of SI per day (SI 2-4 L) and No Limit (SI 5-10 L) Specified Co-payment percentage applicable on e'",
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim",
         "no Excl01/02/03 waiting-period sentence found"
       ]
     },
@@ -1939,7 +1939,7 @@
       "executable": true,
       "engine_problems": [],
       "notes": [
-        "co-payment applies only in a stated circumstance (not representable): 're any benefits are payable by the Company and is on aggregate basis for all claims in a policy year 3.2.1 8 19. Co-Paym'",
+        "co-payment 20% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim",
         "no Excl01/02/03 waiting-period sentence found"
       ]
     },
@@ -2752,7 +2752,7 @@
       "executable": true,
       "engine_problems": [],
       "notes": [
-        "co-payment applies only in a stated circumstance (not representable): 're any benefits are payable by the Company and is on aggregate basis for all claims in a policy year 3.2.2 8 29. Co-Paym'",
+        "co-payment 20% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim",
         "no Excl01/02/03 waiting-period sentence found"
       ]
     },
@@ -3010,7 +3010,7 @@
       "executable": true,
       "engine_problems": [],
       "notes": [
-        "co-payment is optional (buyer's choice); not a product term"
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
       ]
     },
     {
@@ -3629,7 +3629,7 @@
       "executable": true,
       "engine_problems": [],
       "notes": [
-        "co-payment is optional (buyer's choice); not a product term"
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
       ]
     },
     {
@@ -4695,19 +4695,19 @@
         "quote": "Product Name: ReAssure 3.0: Product UIN: NBHHLIP26047V012526"
       },
       "fields_found": [
-        "co_pay",
         "exclusions",
         "post_hospitalisation_days",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
-        "co_pay",
         "waiting_periods"
       ],
       "executable": true,
       "engine_problems": [],
-      "notes": []
+      "notes": [
+        "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
+      ]
     },
     {
       "file": "pages__doc__policy_wording__Rise_Policy_Wordings.pdf",
@@ -5547,12 +5547,12 @@
     "script": "scripts\\parse_health_wordings.py",
     "argv": [],
     "git": {
-      "commit": "794246bba081",
+      "commit": "097e9aa66e7c",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/library"
     },
     "seed": null,
-    "utc": "2026-11-16T01:15:17+00:00",
+    "utc": "2026-11-27T06:21:06+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
