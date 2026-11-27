@@ -205,3 +205,57 @@ def oof_predictions(probs: Sequence[float], gold: Sequence[int], folds: Sequence
             if ff == f:
                 pred[i] = int(t is not None and probs[i] >= t)
     return pred, chosen
+
+
+# ------------------------------------------------- F1 everywhere (owner, 27 Nov)
+# Lead prompt §5: F1 from counts (never from rounded P and R), with TP/FP/FN, a 95% bootstrap
+# interval of 1,000 resamples with the clause as the unit, and macro / micro / weighted named;
+# classes with fewer than 5 positives stay out of the macro and are listed separately.
+
+def positive_agreement(reference: Sequence[int], other: Sequence[int]) -> dict:
+    """F1 of ``other`` against ``reference`` (positive specific agreement; symmetric)."""
+    tp = sum(1 for a, b in zip(reference, other, strict=True) if a and b)
+    fp = sum(1 for a, b in zip(reference, other, strict=True) if (not a) and b)
+    fn = sum(1 for a, b in zip(reference, other, strict=True) if a and not b)
+    f1 = f1_of(tp, fp, fn)
+    return {"tp": tp, "fp": fp, "fn": fn, "f1": None if f1 is None else round(f1, 4)}
+
+
+def bootstrap_f1(gold: Sequence[int], pred: Sequence[int], *, n_boot: int = 1000,
+                 seed: int = 20261127) -> list[float] | None:
+    """95% percentile interval of F1, resampling clauses (rows) with replacement."""
+    g = np.asarray(gold, dtype=int)
+    p = np.asarray(pred, dtype=int)
+    if not g.size:
+        return None
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, g.size, size=(n_boot, g.size))
+    gg, pp = g[idx], p[idx]
+    tp = ((gg == 1) & (pp == 1)).sum(1)
+    fp = ((gg == 0) & (pp == 1)).sum(1)
+    fn = ((gg == 1) & (pp == 0)).sum(1)
+    d = 2 * tp + fp + fn
+    draws = (2 * tp / np.where(d > 0, d, 1))[d > 0]
+    if not draws.size:
+        return None
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    return [round(float(lo), 4), round(float(hi), 4)]
+
+
+def averages(counts: dict[str, tuple[int, int, int]], min_positives: int = 5) -> dict:
+    """Macro (mean F1), weighted (F1 weighted by positives) and micro (pooled counts) over the
+    flags with at least ``min_positives`` positives; the others are listed separately."""
+    flags = sorted(f for f, (tp, _, fn) in counts.items() if tp + fn >= min_positives)
+    rest = sorted(f for f in counts if f not in flags)
+    out: dict = {"flags": flags, "listed_separately": rest, "min_positives": min_positives}
+    if not flags:
+        return {**out, "macro_f1": None, "weighted_f1": None, "micro_f1": None, "micro_counts": None}
+    f1s = {f: f1_of(*counts[f]) or 0.0 for f in flags}
+    pos = {f: counts[f][0] + counts[f][2] for f in flags}
+    tp = sum(counts[f][0] for f in flags)
+    fp = sum(counts[f][1] for f in flags)
+    fn = sum(counts[f][2] for f in flags)
+    out.update(macro_f1=round(sum(f1s.values()) / len(flags), 4),
+               weighted_f1=round(sum(pos[f] * f1s[f] for f in flags) / sum(pos.values()), 4),
+               micro_f1=round(f1_of(tp, fp, fn) or 0.0, 4), micro_counts={"tp": tp, "fp": fp, "fn": fn})
+    return out

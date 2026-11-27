@@ -6,7 +6,9 @@
 Rules (pre-registered in reports/B6_dicey_terms.md §1, 27 Nov 2026):
 
 * Cohen's kappa per flag (and ``not_a_clause``), on all clauses and on dev / test, with a
-  95% document-cluster bootstrap interval (10,000 resamples, seed 20261127).
+  95% document-cluster bootstrap interval (10,000 resamples, seed 20261127); beside it the
+  positive agreement (F1 of the second person against the first, symmetric) with TP / FP / FN
+  and a 95% clause bootstrap interval (1,000 resamples; owner's "F1 everywhere", 27 Nov).
 * **Interim gold:** per flag, the value both gave; a disagreement excludes the clause for
   that flag only; a clause either person marked ``not_a_clause`` is out of every flag.
   Each person's own labels are kept as the sensitivity gold sets.
@@ -30,7 +32,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from bima.eval.b6_human import NAC, cohen_kappa, interim_gold, kappa_interval  # noqa: E402
+from bima.eval.b6_human import (  # noqa: E402
+    NAC,
+    bootstrap_f1,
+    cohen_kappa,
+    interim_gold,
+    kappa_interval,
+    positive_agreement,
+)
 from bima.eval.kits import REPLACES, guard_fake, results_dir  # noqa: E402
 from bima.models.term_prelabel import FLAGS  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
@@ -99,7 +108,10 @@ def main() -> None:
             x, y = [a[i][f] for i in sub], [b[i][f] for i in sub]
             k = cohen_kappa(x, y)
             iv = kappa_interval(x, y, [doc[i] for i in sub]) if k is not None else {"ci95": None}
+            pa = positive_agreement(x, y)          # F1 of the second person against the first
+            pa["f1_ci"] = bootstrap_f1(x, y) if pa["f1"] is not None else None
             row[s] = {"n": len(sub), "kappa": None if k is None else round(k, 4), **iv,
+                      "positive_agreement": pa,
                       "agree": sum(p == q for p, q in zip(x, y, strict=True)),
                       "both_1": sum(p and q for p, q in zip(x, y, strict=True))}
         res["kappa"][f] = row

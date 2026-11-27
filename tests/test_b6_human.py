@@ -150,3 +150,36 @@ def test_weighted_precision():
     w = [1, 1, 9]
     assert weighted_precision(pred, gold, w) == pytest.approx(10 / 11)
     assert math.isnan(weighted_precision([0, 0], [1, 1], [1, 1]))
+
+
+# ------------------------------------------------- F1 everywhere (owner, 27 Nov)
+
+def test_positive_agreement_is_f1_of_one_person_against_the_other():
+    from bima.eval.b6_human import positive_agreement
+    a = [1, 1, 1, 0, 0, 1]          # reference
+    b = [1, 1, 0, 1, 0, 0]
+    r = positive_agreement(a, b)
+    assert (r["tp"], r["fp"], r["fn"]) == (2, 1, 2)
+    assert r["f1"] == pytest.approx(2 * 2 / (2 * 2 + 1 + 2), abs=1e-4)
+    assert positive_agreement(b, a)["f1"] == r["f1"]          # symmetric
+
+
+def test_averages_hand_made():
+    from bima.eval.b6_human import averages
+    counts = {"x": (8, 2, 2), "y": (1, 1, 4), "z": (1, 0, 1)}     # positives 10, 5, 2
+    r = averages(counts, min_positives=5)
+    assert r["flags"] == ["x", "y"] and r["listed_separately"] == ["z"]
+    fx, fy = 16 / 20, 2 / 7
+    assert r["macro_f1"] == pytest.approx((fx + fy) / 2, abs=1e-4)
+    assert r["weighted_f1"] == pytest.approx((10 * fx + 5 * fy) / 15, abs=1e-4)
+    assert r["micro_f1"] == pytest.approx(2 * 9 / (2 * 9 + 3 + 6), abs=1e-4)
+    assert r["micro_counts"] == {"tp": 9, "fp": 3, "fn": 6}
+
+
+def test_clause_bootstrap_interval_contains_the_point_and_is_reproducible():
+    from bima.eval.b6_human import bootstrap_f1
+    gold = [1] * 10 + [0] * 30
+    pred = [1] * 8 + [0] * 2 + [1] * 2 + [0] * 28
+    ci = bootstrap_f1(gold, pred, n_boot=1000, seed=1)
+    assert ci == bootstrap_f1(gold, pred, n_boot=1000, seed=1)
+    assert ci[0] < 0.8 < ci[1]
