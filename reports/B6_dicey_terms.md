@@ -218,6 +218,20 @@ of item 2), a stratum-weighted estimate is required as well (weights N_stratum /
 * Positives are few: on the test set 13 undefined_term, 6 ambiguous, 5 discretionary, 3
   hidden_limitation, 0 conflicting. Every per-flag number below carries that.
 
+### R1b. C4 positive agreement beside kappa (owner's F1 rule)
+
+F1 of Amey against Daksh per flag (symmetric), TP / FP / FN with Daksh as reference, 95% clause
+bootstrap (1,000). `results/b6_gold.json` → `kappa.<flag>.<split>.positive_agreement`.
+
+| Flag | All 300 | Dev | Test |
+|---|---|---|---|
+| ambiguous | 17/0/4, **0.895** [0.769, 0.978] | 0.957 [0.833, 1.0] | 0.800 [0.444, 1.0] |
+| discretionary | 9/3/2, **0.783** [0.546, 0.938] | 0.727 [0.333, 1.0] | 0.833 [0.500, 1.0] |
+| undefined_term | 22/5/8, **0.772** [0.625, 0.879] | 0.818 [0.571, 0.966] | 0.743 [0.552, 0.889] |
+| hidden_limitation | 4/1/7, **0.500** [0.154, 0.750] | 0.500 [0.0, 1.0] | 0.500 [0.0, 0.800] |
+| not_a_clause | 23/4/1, **0.902** [0.800, 0.971] | 0.960 [0.857, 1.0] | 0.846 [0.640, 0.968] |
+| conflicting | 0/1/0, 0.0 (Amey's single positive) | undefined | 0.0 |
+
 ### R3. The "directly or indirectly" check (§2.3; computed 27 Nov, before any model score)
 
 The 11 phrase clauses (8 dev, 3 test); none is excluded from the gold for `ambiguous` or
@@ -241,6 +255,162 @@ The 11 phrase clauses (8 dev, 3 test); none is excluded from the gold for `ambig
   on all 208 phrase clauses, `undefined_term` unchanged); ModernBERT-large is retrained once (seeds 0 to
   4). Caveat: the check looked at 3 test clauses' labels; the dev clauses alone give the same decision,
   and the relabel touches only silver training clauses, never the 300.
+
+### R2. Items 1, 4 and 6: per-flag results on the human labels, baselines beside
+
+`python scripts/score_b6_on_gold.py` → `results/b6_gold_scores.json` (`item1`). Each cell: TP/FP/FN,
+precision, recall, **F1** [95% clause bootstrap, 1,000]. The pre-registered document-cluster intervals
+(10,000) for the primary blocks are in the file (`f1_ci`). Two averages are shown: the owner's (macro,
+weighted and micro over flags with **>= 5 positives**; on the test set that is ambiguous,
+discretionary and undefined_term, with hidden_limitation (3) and conflicting (0) listed separately) and
+the pre-registered one (macro and micro over flags with >= 1 positive: the same plus
+hidden_limitation; document-cluster intervals). **The old macro, 0.368** (`387f786`, one reader, hub set),
+is not comparable: different labels, and it included not-a-clause clauses.
+
+**primary/test: 183 clauses; positives {'ambiguous': 6, 'discretionary': 5, 'undefined_term': 13, 'conflicting': 0, 'hidden_limitation': 3}**
+
+| Arm | ambiguous | discretionary | undefined_term | conflicting | hidden_limitation | owner macro / weighted / micro (>= 5 positives) | pre-registered macro / micro |
+|---|---|---|---|---|---|---|---|
+| Classifier, first training | 2/21/4: P 0.09 R 0.33 F1 **0.14** [0.00, 0.32] | 5/5/0: P 0.50 R 1.00 F1 **0.67** [0.29, 0.91] | 13/66/0: P 0.16 R 1.00 F1 **0.28** [0.16, 0.40] | 0/0/0: P - R - F1 **-** | 1/10/2: P 0.09 R 0.33 F1 **0.14** [0.00, 0.40] | 0.362 [0.231, 0.472] / 0.327 [0.219, 0.456] / 0.294 [0.202, 0.384] | 0.307 [0.193, 0.414] / 0.280 [0.186, 0.379] |
+| Classifier, retrained (shipped) | 4/24/2: P 0.14 R 0.67 F1 **0.24** [0.06, 0.43] | 4/5/1: P 0.44 R 0.80 F1 **0.57** [0.18, 0.83] | 12/64/1: P 0.16 R 0.92 F1 **0.27** [0.15, 0.39] | 0/0/0: P - R - F1 **-** | 1/11/2: P 0.08 R 0.33 F1 **0.13** [0.00, 0.40] | 0.359 [0.211, 0.475] / 0.324 [0.227, 0.440] / 0.292 [0.190, 0.385] | 0.302 [0.167, 0.425] / 0.276 [0.176, 0.380] |
+| Pre-labels, Claude Haiku 5.5 | 3/30/3: P 0.09 R 0.50 F1 **0.15** [0.00, 0.30] | 5/6/0: P 0.45 R 1.00 F1 **0.62** [0.25, 0.86] | 12/60/1: P 0.17 R 0.92 F1 **0.28** [0.15, 0.40] | 0/2/0: P 0.00 R - F1 **0.00** [0.00, 0.00] | 3/24/0: P 0.11 R 1.00 F1 **0.20** [0.00, 0.40] | 0.354 [0.219, 0.459] / 0.322 [0.220, 0.454] / 0.286 [0.191, 0.373] | 0.315 [0.206, 0.401] / 0.271 [0.180, 0.362] |
+| Pre-labels, Gemini Flash-Lite | 2/25/4: P 0.07 R 0.33 F1 **0.12** [0.00, 0.28] | 4/4/1: P 0.50 R 0.80 F1 **0.62** [0.20, 0.89] | 9/61/4: P 0.13 R 0.69 F1 **0.22** [0.10, 0.33] | 0/0/0: P - R - F1 **-** | 1/11/2: P 0.08 R 0.33 F1 **0.13** [0.00, 0.38] | 0.318 [0.160, 0.428] / 0.276 [0.169, 0.404] / 0.233 [0.144, 0.317] | 0.272 [0.142, 0.380] / 0.222 [0.133, 0.310] |
+| Zero-shot, Claude Sonnet 5.5 | 4/34/2: P 0.11 R 0.67 F1 **0.18** [0.05, 0.33] | 5/5/0: P 0.50 R 1.00 F1 **0.67** [0.29, 0.92] | 13/50/0: P 0.21 R 1.00 F1 **0.34** [0.20, 0.47] | 0/7/0: P 0.00 R - F1 **0.00** [0.00, 0.00] | 2/18/1: P 0.10 R 0.67 F1 **0.17** [0.00, 0.39] | 0.397 [0.267, 0.496] / 0.370 [0.268, 0.489] / 0.326 [0.225, 0.417] | 0.341 [0.240, 0.418] / 0.304 [0.210, 0.392] |
+| Rule D1 |  |  | 9/79/4: P 0.10 R 0.69 F1 **0.18** [0.08, 0.28] |  |  | 0.178 [0.083, 0.281] / 0.178 [0.083, 0.281] / 0.178 [0.083, 0.281] | - |
+| Rule D2 |  | 1/0/4: P 1.00 R 0.20 F1 **0.33** [0.00, 0.80] |  |  |  | 0.333 [0.000, 0.800] / 0.333 [0.000, 0.800] / 0.333 [0.000, 0.800] | - |
+| Rule D3 |  |  |  | 0/21/0: P 0.00 R - F1 **0.00** [0.00, 0.00] |  | - | - |
+| Rule D4 |  |  |  |  | 0/6/3: P 0.00 R 0.00 F1 **0.00** [0.00, 0.00] | - | - |
+
+
+**primary/all: 272 clauses; positives {'ambiguous': 17, 'discretionary': 9, 'undefined_term': 22, 'conflicting': 0, 'hidden_limitation': 4}**
+
+| Arm | ambiguous | discretionary | undefined_term | conflicting | hidden_limitation | owner macro / weighted / micro (>= 5 positives) | pre-registered macro / micro |
+|---|---|---|---|---|---|---|---|
+| Classifier, first training | 4/32/13: P 0.11 R 0.24 F1 **0.15** [0.03, 0.29] | 8/5/1: P 0.62 R 0.89 F1 **0.73** [0.47, 0.92] | 22/99/0: P 0.18 R 1.00 F1 **0.31** [0.21, 0.40] | 0/0/0: P - R - F1 **-** | 2/13/2: P 0.13 R 0.50 F1 **0.21** [0.00, 0.46] | 0.395 [0.300, 0.483] / 0.331 [0.242, 0.432] / 0.312 [0.235, 0.392] | 0.349 [0.262, 0.435] / 0.304 [0.224, 0.381] |
+| Classifier, retrained (shipped) | 12/36/5: P 0.25 R 0.71 F1 **0.37** [0.21, 0.51] | 7/5/2: P 0.58 R 0.78 F1 **0.67** [0.38, 0.88] | 21/98/1: P 0.18 R 0.95 F1 **0.30** [0.20, 0.39] | 0/0/0: P - R - F1 **-** | 2/14/2: P 0.12 R 0.50 F1 **0.20** [0.00, 0.43] | 0.445 [0.331, 0.540] / 0.392 [0.304, 0.483] / 0.352 [0.275, 0.428] | 0.383 [0.285, 0.476] / 0.340 [0.257, 0.418] |
+| Pre-labels, Claude Haiku 5.5 | 9/42/8: P 0.18 R 0.53 F1 **0.26** [0.13, 0.39] | 9/6/0: P 0.60 R 1.00 F1 **0.75** [0.52, 0.93] | 21/90/1: P 0.19 R 0.95 F1 **0.32** [0.21, 0.41] | 0/3/0: P 0.00 R - F1 **0.00** [0.00, 0.00] | 3/42/1: P 0.07 R 0.75 F1 **0.12** [0.00, 0.25] | 0.444 [0.350, 0.525] / 0.379 [0.297, 0.473] / 0.347 [0.267, 0.423] | 0.363 [0.283, 0.427] / 0.307 [0.229, 0.383] |
+| Pre-labels, Gemini Flash-Lite | 6/38/11: P 0.14 R 0.35 F1 **0.20** [0.07, 0.33] | 7/5/2: P 0.58 R 0.78 F1 **0.67** [0.37, 0.88] | 18/94/4: P 0.16 R 0.82 F1 **0.27** [0.17, 0.36] | 0/0/0: P - R - F1 **-** | 1/16/3: P 0.06 R 0.25 F1 **0.10** [0.00, 0.29] | 0.377 [0.270, 0.465] / 0.318 [0.231, 0.410] / 0.287 [0.214, 0.360] | 0.307 [0.217, 0.390] / 0.270 [0.194, 0.342] |
+| Rule D1 |  |  | 16/119/6: P 0.12 R 0.73 F1 **0.20** [0.12, 0.29] |  |  | 0.204 [0.122, 0.289] / 0.204 [0.122, 0.289] / 0.204 [0.122, 0.289] | - |
+| Rule D2 |  | 2/0/7: P 1.00 R 0.22 F1 **0.36** [0.00, 0.67] |  |  |  | 0.364 [0.000, 0.667] / 0.364 [0.000, 0.667] / 0.364 [0.000, 0.667] | - |
+| Rule D3 |  |  |  | 0/34/0: P 0.00 R - F1 **0.00** [0.00, 0.00] |  | - | - |
+| Rule D4 |  |  |  |  | 0/12/4: P 0.00 R 0.00 F1 **0.00** [0.00, 0.00] | - | - |
+
+
+**Daksh/test: 187 clauses; positives {'ambiguous': 9, 'discretionary': 6, 'undefined_term': 20, 'conflicting': 0, 'hidden_limitation': 8}**
+
+| Arm | ambiguous | discretionary | undefined_term | conflicting | hidden_limitation | owner macro / weighted / micro (>= 5 positives) | pre-registered macro / micro |
+|---|---|---|---|---|---|---|---|
+| Classifier, first training | 4/22/5: P 0.15 R 0.44 F1 **0.23** [0.06, 0.39] | 6/5/0: P 0.55 R 1.00 F1 **0.71** [0.31, 0.92] | 19/68/1: P 0.22 R 0.95 F1 **0.36** [0.23, 0.46] | 0/0/0: P - R - F1 **-** | 3/10/5: P 0.23 R 0.38 F1 **0.29** [0.00, 0.53] | 0.394 [0.273, 0.492] / 0.365 [0.275, 0.470] / 0.356 [0.269, 0.439] | 0.394 / 0.356 |
+| Classifier, retrained (shipped) | 6/25/3: P 0.19 R 0.67 F1 **0.30** [0.12, 0.47] | 5/5/1: P 0.50 R 0.83 F1 **0.62** [0.20, 0.88] | 18/66/2: P 0.21 R 0.90 F1 **0.35** [0.23, 0.45] | 0/0/0: P - R - F1 **-** | 3/11/5: P 0.21 R 0.38 F1 **0.27** [0.00, 0.52] | 0.386 [0.256, 0.489] / 0.362 [0.276, 0.464] / 0.352 [0.266, 0.435] | 0.386 / 0.352 |
+| Pre-labels, Claude Haiku 5.5 | 5/30/4: P 0.14 R 0.56 F1 **0.23** [0.05, 0.38] | 6/6/0: P 0.50 R 1.00 F1 **0.67** [0.31, 0.89] | 18/62/2: P 0.23 R 0.90 F1 **0.36** [0.23, 0.47] | 0/3/0: P 0.00 R - F1 **0.00** [0.00, 0.00] | 7/25/1: P 0.22 R 0.88 F1 **0.35** [0.14, 0.53] | 0.401 [0.292, 0.486] / 0.373 [0.286, 0.480] / 0.356 [0.269, 0.441] | 0.401 / 0.356 |
+| Pre-labels, Gemini Flash-Lite | 4/25/5: P 0.14 R 0.44 F1 **0.21** [0.05, 0.38] | 4/4/2: P 0.50 R 0.67 F1 **0.57** [0.00, 0.84] | 14/63/6: P 0.18 R 0.70 F1 **0.29** [0.17, 0.41] | 0/0/0: P - R - F1 **-** | 3/11/5: P 0.21 R 0.38 F1 **0.27** [0.00, 0.50] | 0.336 [0.206, 0.433] / 0.309 [0.221, 0.408] / 0.292 [0.206, 0.376] | 0.336 / 0.292 |
+| Zero-shot, Claude Sonnet 5.5 | 5/35/4: P 0.12 R 0.56 F1 **0.20** [0.05, 0.35] | 5/6/1: P 0.45 R 0.83 F1 **0.59** [0.22, 0.82] | 20/52/0: P 0.28 R 1.00 F1 **0.43** [0.30, 0.56] | 0/9/0: P 0.00 R - F1 **0.00** [0.00, 0.00] | 3/19/5: P 0.14 R 0.38 F1 **0.20** [0.00, 0.40] | 0.357 [0.241, 0.434] / 0.364 [0.275, 0.462] / 0.351 [0.267, 0.429] | 0.357 / 0.351 |
+| Rule D1 |  |  | 12/84/8: P 0.12 R 0.60 F1 **0.21** [0.11, 0.30] |  |  | 0.207 [0.113, 0.302] / 0.207 [0.113, 0.302] / 0.207 [0.113, 0.302] | - |
+| Rule D2 |  | 1/0/5: P 1.00 R 0.17 F1 **0.29** [0.00, 0.80] |  |  |  | 0.286 [0.000, 0.800] / 0.286 [0.000, 0.800] / 0.286 [0.000, 0.800] | - |
+| Rule D3 |  |  |  | 0/22/0: P 0.00 R - F1 **0.00** [0.00, 0.00] |  | - | - |
+| Rule D4 |  |  |  |  | 2/6/6: P 0.25 R 0.25 F1 **0.25** [0.00, 0.50] | 0.250 [0.000, 0.500] / 0.250 [0.000, 0.500] / 0.250 [0.000, 0.500] | - |
+
+
+**Amey/test: 183 clauses; positives {'ambiguous': 6, 'discretionary': 6, 'undefined_term': 15, 'conflicting': 1, 'hidden_limitation': 4}**
+
+| Arm | ambiguous | discretionary | undefined_term | conflicting | hidden_limitation | owner macro / weighted / micro (>= 5 positives) | pre-registered macro / micro |
+|---|---|---|---|---|---|---|---|
+| Classifier, first training | 2/23/4: P 0.08 R 0.33 F1 **0.13** [0.00, 0.30] | 5/6/1: P 0.45 R 0.83 F1 **0.59** [0.22, 0.82] | 15/72/0: P 0.17 R 1.00 F1 **0.29** [0.18, 0.41] | 0/0/1: P - R 0.00 F1 **0.00** [0.00, 0.00] | 1/11/3: P 0.08 R 0.25 F1 **0.12** [0.00, 0.38] | 0.337 [0.214, 0.440] / 0.323 [0.221, 0.439] / 0.293 [0.207, 0.384] | 0.284 / 0.277 |
+| Classifier, retrained (shipped) | 4/26/2: P 0.13 R 0.67 F1 **0.22** [0.06, 0.41] | 4/6/2: P 0.40 R 0.67 F1 **0.50** [0.15, 0.76] | 14/70/1: P 0.17 R 0.93 F1 **0.28** [0.17, 0.40] | 0/0/1: P - R 0.00 F1 **0.00** [0.00, 0.00] | 1/12/3: P 0.08 R 0.25 F1 **0.12** [0.00, 0.36] | 0.335 [0.200, 0.447] / 0.318 [0.222, 0.427] / 0.291 [0.200, 0.380] | 0.281 / 0.274 |
+| Pre-labels, Claude Haiku 5.5 | 3/32/3: P 0.09 R 0.50 F1 **0.15** [0.00, 0.29] | 5/7/1: P 0.42 R 0.83 F1 **0.56** [0.19, 0.80] | 14/66/1: P 0.17 R 0.93 F1 **0.29** [0.18, 0.41] | 1/2/0: P 0.33 R 1.00 F1 **0.50** [0.00, 1.00] | 4/26/0: P 0.13 R 1.00 F1 **0.24** [0.06, 0.42] | 0.332 [0.207, 0.434] / 0.320 [0.217, 0.439] / 0.286 [0.194, 0.374] | 0.308 / 0.277 |
+| Pre-labels, Gemini Flash-Lite | 2/27/4: P 0.07 R 0.33 F1 **0.11** [0.00, 0.26] | 4/4/2: P 0.50 R 0.67 F1 **0.57** [0.18, 0.84] | 10/66/5: P 0.13 R 0.67 F1 **0.22** [0.11, 0.33] | 0/0/1: P - R 0.00 F1 **0.00** [0.00, 0.00] | 1/12/3: P 0.08 R 0.25 F1 **0.12** [0.00, 0.33] | 0.302 [0.158, 0.408] / 0.275 [0.168, 0.389] / 0.229 [0.142, 0.313] | 0.256 / 0.217 |
+| Zero-shot, Claude Sonnet 5.5 | 4/35/2: P 0.10 R 0.67 F1 **0.18** [0.04, 0.33] | 6/5/0: P 0.55 R 1.00 F1 **0.71** [0.36, 0.93] | 14/57/1: P 0.20 R 0.93 F1 **0.33** [0.20, 0.45] | 1/7/0: P 0.12 R 1.00 F1 **0.22** [0.00, 0.57] | 3/19/1: P 0.14 R 0.75 F1 **0.23** [0.00, 0.44] | 0.403 [0.283, 0.494] / 0.377 [0.274, 0.491] / 0.324 [0.229, 0.412] | 0.360 / 0.310 |
+| Rule D1 |  |  | 10/82/5: P 0.11 R 0.67 F1 **0.19** [0.10, 0.29] |  |  | 0.187 [0.097, 0.288] / 0.187 [0.097, 0.288] / 0.187 [0.097, 0.288] | - |
+| Rule D2 |  | 1/0/5: P 1.00 R 0.17 F1 **0.29** [0.00, 0.75] |  |  |  | 0.286 [0.000, 0.750] / 0.286 [0.000, 0.750] / 0.286 [0.000, 0.750] | - |
+| Rule D3 |  |  |  | 0/21/1: P 0.00 R 0.00 F1 **0.00** [0.00, 0.00] |  | - | - |
+| Rule D4 |  |  |  |  | 0/8/4: P 0.00 R 0.00 F1 **0.00** [0.00, 0.00] | - | - |
+
+
+
+**Reading.**
+* **The retrained classifier (shipped) on the human test set:** owner macro-F1 **0.359** [0.211,
+  0.475], weighted 0.324, micro **0.292** [0.190, 0.385]; pre-registered macro 0.302 [0.167, 0.425]
+  (old macro 0.368 beside it, not comparable). The first training: 0.362 / 0.327 / 0.294 (pre-registered
+  0.307). Retraining raised `ambiguous` (F1 0.14 → 0.24 on test; 0.15 → 0.37 on all 300, where 11 of the
+  17 positives carry the phrase) and lowered `discretionary` by one clause (0.67 → 0.57); macro is
+  unchanged within noise.
+* **No arm is distinguishable from another on the test set.** Owner macro: Sonnet 5.5 zero-shot 0.397,
+  first training 0.362, retrained 0.359, Claude pre-labels 0.354, Gemini 0.318; every interval overlaps
+  every other widely. With 6, 5 and 13 positives the per-flag intervals span 0.3 to 0.6.
+* **Precision is the problem, not recall.** Every model arm finds nearly all `undefined_term` and
+  `discretionary` positives (recall 0.80 to 1.00) but flags 4 to 6 times as many clauses as the people
+  do (undefined_term precision 0.13 to 0.21). The models agree with each other far more than with the
+  people: that is why silver-dev F1 (two models' agreement) is 0.83 to 0.84 and human F1 about 0.3.
+* **Rule detectors:** D1 (undefined terms) F1 0.18 (P 0.10); D2 (discretion phrases) P 1.00 but R 0.20
+  (1 of 5); D3 flags 21 test clauses for `conflicting`, which has no human positive; D4 finds none of the
+  3 hidden limitations. All four are well below the learned and prompted arms where they can be compared.
+* **Against each person alone** the ranking is the same; against Daksh every arm scores higher on
+  `hidden_limitation` (8 test positives v. Amey's 4).
+
+**silver-dev, classifier (silver v2): 1311 clauses; positives {'ambiguous': 219, 'discretionary': 78, 'undefined_term': 402, 'conflicting': 0, 'hidden_limitation': 50}; A3 silver thresholds {'ambiguous': 0.52, 'discretionary': 0.5, 'undefined_term': 0.5, 'hidden_limitation': 0.53}**
+
+| Arm | ambiguous | discretionary | undefined_term | conflicting | hidden_limitation | owner macro / weighted / micro (>= 5 positives) | pre-registered macro / micro |
+|---|---|---|---|---|---|---|---|
+| at 0.50 | 158/40/61: P 0.80 R 0.72 F1 **0.76** [0.71, 0.80] | 73/8/5: P 0.90 R 0.94 F1 **0.92** [0.87, 0.96] | 368/39/34: P 0.90 R 0.92 F1 **0.91** [0.89, 0.93] | 0/0/0: P - R - F1 **-** | 38/10/12: P 0.79 R 0.76 F1 **0.78** [0.68, 0.86] | 0.840 [0.810, 0.868] / 0.857 [0.838, 0.876] / 0.859 [0.840, 0.877] | 0.840 / 0.859 |
+| at A3 silver thresholds | 157/39/62: P 0.80 R 0.72 F1 **0.76** [0.71, 0.80] | 73/8/5: P 0.90 R 0.94 F1 **0.92** [0.87, 0.96] | 368/39/34: P 0.90 R 0.92 F1 **0.91** [0.89, 0.93] |  | 37/8/13: P 0.82 R 0.74 F1 **0.78** [0.68, 0.86] | 0.841 [0.811, 0.868] / 0.857 [0.837, 0.875] / 0.859 [0.840, 0.877] | 0.841 / 0.859 |
+| human test, A3 silver thresholds | 4/24/2: P 0.14 R 0.67 F1 **0.24** [0.06, 0.43] | 4/5/1: P 0.44 R 0.80 F1 **0.57** [0.18, 0.83] | 12/64/1: P 0.16 R 0.92 F1 **0.27** [0.15, 0.39] |  | 1/11/2: P 0.08 R 0.33 F1 **0.13** [0.00, 0.40] | 0.359 [0.211, 0.475] / 0.324 [0.227, 0.440] / 0.292 [0.190, 0.385] | 0.302 / 0.276 |
+
+
+
+**Item 6 (silver-dev) and item 7 (A3 before 27 Nov).** On each model's own silver-dev set the classifier
+reaches owner macro-F1 0.830 (first training) and **0.840** (retrained), micro 0.854 / 0.859. Until
+27 Nov the A3 "Terms to watch" screen used thresholds chosen on silver-dev (first training: ambiguous
+0.63, the others 0.50); on silver-dev those give macro 0.830, micro 0.855 (in-sample: chosen there).
+**Applied to the human test set, the same silver thresholds give owner macro 0.341, micro 0.284**
+(first training) and 0.359 / 0.292 (retrained). The A3 thresholds were silver-based until this branch;
+they are now replaced by the human ones (R5), under which nothing is shown as a flag.
+
+### R3b. Item 3, before and after the retrain
+
+| | First training (silver v1) | Retrained (silver v2) |
+|---|---|---|
+| silver-dev macro-F1 per seed (mean, sd) | 0.821 (0.006), `results/b6_models_silver_dev.json` | **0.827 (0.006)**, `results/b6_models_v2.json` |
+| silver-dev, mean of seeds, owner macro / micro | 0.830 / 0.854 | 0.840 / 0.859 |
+| human test, `ambiguous` F1 | 0.14 (2/21/4) | **0.24** (4/24/2) |
+| human all 300, `ambiguous` F1 | 0.15 (4/32/13) | **0.37** (12/36/5) |
+| human test, owner macro / micro | 0.362 / 0.294 | 0.359 / 0.292 |
+| human test, pre-registered macro / micro | 0.307 / 0.280 | 0.302 / 0.276 |
+| thresholds supported (R5) | none | none |
+
+Training: 5 seeds, 151 GPU minutes (A4000), best epoch 4 for every seed. The gain on `ambiguous` comes
+mostly from the phrase clauses the check was about, so it is partly built in; the dev phrase clauses
+alone gave the same decision (R3).
+
+### R5. Item 2: thresholds by cross-validation over all labelled clauses
+
+`results/b6_gold_scores.json` → `item2`. No fold's training part ever reaches 0.80 precision with 10
+clauses above a threshold, for any flag, for either model, and neither does the rule on all 300; so
+there are no out-of-fold predictions to put an interval on, and **no flag is supported. Every flag stays
+"possible".** The best precision any threshold reaches with at least 10 clauses above it (all 300,
+descriptive): retrained model ambiguous 0.52 (11 of 21 at t 0.99), discretionary 0.64 (7 of 11),
+undefined_term 0.20, hidden_limitation 0.20. Two flags cannot meet the rule on this set at all:
+`hidden_limitation` has 4 positives and `discretionary` 9, and the rule needs at least 8 true
+positives among 10.
+
+**item 2, classifier**
+
+| Flag | Labelled / positives | Fold thresholds | OOF predicted (TP) | OOF precision [95%] | weighted [95%] | OOF recall | Rule on all 300 | Best P with >= 10 above | 20-seed OOF P range | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ambiguous | 268 / 17 | [None, None, None, None, None] | 0 (0) | - | - | 0.000 | None | 0.524 at t 0.99 (21) | no predictions (20 seeds none) | possible |
+| discretionary | 268 / 9 | [None, None, None, None, None] | 0 (0) | - | - | 0.000 | None | 0.636 at t 0.60 (11) | no predictions (20 seeds none) | possible |
+| undefined_term | 259 / 22 | [None, None, None, None, None] | 0 (0) | - | - | 0.000 | None | 0.203 at t 0.99 (79) | no predictions (20 seeds none) | possible |
+| hidden_limitation | 266 / 4 | [None, None, None, None, None] | 0 (0) | - | - | 0.000 | None | 0.200 at t 0.88 (10) | no predictions (20 seeds none) | possible |
+
+
+### R6. Item 5: hand-off to A3
+
+`configs/term_flags.json`: `threshold_set` `human_cv`, every flag `threshold: null`, `supported: false`
+(`scripts/b6_thresholds_to_config.py`). `scripts/build_term_flags.py` rebuilt
+`data/term_flags/library.json` from the retrained model's probabilities: 133 documents, **0 flags**,
+possible: undefined_term 6,320 clause rows, ambiguous 3,236, discretionary 1,035, hidden_limitation 960.
+`/api/terms` now returns `threshold: null`, `precision: null`, `provisional: true` for every kind; the
+screen shows them as "possible" with the provisional banner. "Provisional" would be dropped for a flag
+only if its interval supported 0.80; none does.
 
 ## Amendments
 
