@@ -382,3 +382,10 @@ def test_update_profile_accepts_an_age_in_days():
     member = next(t for t in orch.TOOLS if t["name"] == "update_profile")[
         "input_schema"]["properties"]["members"]["items"]
     assert "age_days" in member["properties"]
+
+
+def test_an_explainer_turn_is_not_told_what_the_profile_lacks():
+    from bima.assistant import orchestrator as orch
+    text = orch._user_content("What is the co-pay?", "en", conv.from_payload({}),
+                              load_spec(CARE_HEART), "explain")
+    assert "Missing from the profile" not in text
