@@ -83,6 +83,12 @@ The map of every dropped id is released as `award_duplicates.jsonl`.
 
 **Personal data. The corpus contains it, unredacted, by the owner's decision (N3).**
 * Complainant names appear in 12,791 records; an honorific plus a name in about 12,300; policy numbers in 5,472.
+* Other contact and identity data, counted on the release file on 27 Nov 2026 as records with at least one match of the project redactor's own patterns (`bima.privacy.redact`; pattern matches, not checked by hand, and they over-match):
+  * phone numbers 2,386;
+  * an address block 5,838;
+  * email addresses 392;
+  * 12-digit groups written 4-4-4, the shape of an Aadhaar number, 110 (unverified; some may be policy or claim numbers);
+  * PAN-shaped strings 7.
 * Many awards state a medical condition, which is sensitive personal data under India's Digital Personal Data Protection Act, 2023.
 * The awards were published by the Council for Insurance Ombudsmen itself.
 
