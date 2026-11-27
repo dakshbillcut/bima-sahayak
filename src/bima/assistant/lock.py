@@ -15,8 +15,8 @@ co-payment", "covered after 36 months"), so this module adds:
 * **periods**: a number (digits or words, "thirty", "forty-eight") before
   day, week, month, year or hour, in English or Hindi. Years and weeks are
   normalised to months and days, so "three years" matches a tool's 36 months;
-* **section references**: "section 4.1", "clause 4.1" and IRDAI exclusion
-  codes ("Excl02"), matched against the sections of the clauses the tools
+* **section references**: "section 4.1", "clause 4.1", the Hindi "धारा 4.1",
+  "खंड 4.1" or "खण्ड 4.1", and IRDAI exclusion codes ("Excl02"), matched against the sections of the clauses the tools
   cited;
 * **UINs** in IRDAI's product-code shapes.
 
@@ -65,8 +65,13 @@ PERIOD = re.compile(
 PERCENT = re.compile(
     r"(?<![\w.,])(?P<n>\d+(?:\.\d+)?)\s*(?:%|per\s*cent\b|percent\b|प्रतिशत)",
     re.IGNORECASE)
+_SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*"
+#: "section 4.1", "clause 4.1", "Excl02", and the Hindi section words धारा,
+#: खंड and खण्ड (added 28 Nov after A1 step 5, where "धारा 4" and "खंड 6.1"
+#: went unchecked). ``section_ref`` reads whichever matched.
 SECTION = re.compile(
-    r"\b(?:section|clause|sec\.)\s+(?P<id>(?=[0-9A-Za-z.]*\d)[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)"
+    rf"\b(?:section|clause|sec\.)\s+(?P<id>{_SECTION_ID})"
+    rf"|(?<![\wऀ-ॿ])(?:धारा|खंड|खण्ड)\s+(?P<hid>{_SECTION_ID})"
     r"|\b(?P<excl>Excl\s?\d{2})\b", re.IGNORECASE)
 #: New-style IRDAI health UINs (ADIHLIP27048V022627) and life UINs (512N123V01).
 UIN = re.compile(r"\b(?:[A-Z]{5,8}\d{5}V\d{6}|\d{3}[A-Z]\d{3}V\d{2})\b")
@@ -100,6 +105,11 @@ def period(n: Decimal | int, unit: str) -> tuple[Decimal, str]:
 
 def _section(s: str) -> str:
     return re.sub(r"\s+", "", s).lower().rstrip(".")
+
+
+def section_ref(m: re.Match) -> str:
+    """The normalised section number of a ``SECTION`` match."""
+    return _section(m["id"] or m["hid"] or m["excl"])
 
 
 @dataclass
@@ -161,7 +171,7 @@ def verify(text: str, facts: Facts) -> list[Violation]:
     allowed_sections = {_section(s) for s in facts.sections}
     for m in SECTION.finditer(text):
         taken.append(m.span())
-        ref = _section(m["id"] or m["excl"])
+        ref = section_ref(m)
         if ref not in allowed_sections:
             out.append(Violation("clause", m.group(0), ref,
                                  "no clause cited by a tool has this number"))

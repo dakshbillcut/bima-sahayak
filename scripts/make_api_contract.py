@@ -412,7 +412,9 @@ DESCRIPTIONS = {
         '"today"?: "YYYY-MM-DD"}`. Each profile slot is a bare value (counts as '
         'typed by the user) or `{"value", "source": "user"|"chat"|"assumed", '
         '"note"?}`; `assumed` with `value: null` means skipped (the stated '
-        "default is used). Slots: `members` (`[{age, sex?, relation?}]`), "
+        "default is used). Slots: `members` (`[{age, sex?, relation?, "
+        "age_days?}]`; `age_days` for a baby, checked against an entry age in "
+        "days), "
         "`sum_insured` (both required), `sector`, `city` (recorded only), "
         "`price_level` (multiple of CGHS), `room_rate`, `plans_child`, "
         "`planned_delivery`, `requires_restoration`, `criterion` "
@@ -422,7 +424,7 @@ DESCRIPTIONS = {
         "continuous_months?, sum_insured?, renewal_date?}`), `pre_existing`.\n\n"
         "`ready: false` with `missing[]` when members or the sum insured are "
         "absent. Otherwise `policies[]` are the listed candidates (no condition "
-        "\"not met\") in the criterion's order, ties by product name "
+        "\"not met\") in the criterion's order, ties by product name (case-insensitive) "
         "(`tradeoff.tied_on_criterion`); `not_eligible[]` are apart, with the "
         "reason. Each policy: `eligibility.status` (`eligible` only when every "
         "condition is `met`; `unconfirmed` when one is `not_stated`), "

@@ -265,3 +265,136 @@ def test_amount_with_a_multiplier_after_the_digits_and_ages_are_not_false_alarms
     assert conv.lock("पापा (64 वर्ष) के लिए ₹10 लाख का कवर दर्ज है।", facts)["passed"]
     assert not conv.lock("₹12 लाख का कवर", facts)["passed"]
     assert not conv.lock("a 65 year waiting period", facts)["passed"]
+
+
+# The clause quotes ask_policy passes to the model are in the lock's
+# allow-list (28 Nov, after A1 step 5: figures in those quotes caused 332
+# false alarms and a regeneration on 17% of explainer turns).
+
+HEARTBEAT = "10c99ba09f666f6d"      # step 5 item fi002: a quote states "4 years"
+
+
+def _restate_a_quoted_period(body):
+    """A faithful model: repeat a period that is only in a clause quote."""
+    from bima.assistant.lock import PERIOD
+    res = json.loads(body["messages"][-1]["content"][0]["content"])
+    for c in res["citations"]:
+        m = next((m for m in PERIOD.finditer(c["quote"])
+                  if m.group(0) not in res["text"]), None)
+        if m:
+            return _text(f"The clause quoted says: {m.group(0)}.")
+    raise AssertionError("no quote with a period of its own")
+
+
+def test_a_figure_from_a_clause_quote_the_model_was_shown_passes(tmp_path):
+    spec = load_spec(HEARTBEAT)
+    script = Script(_tool("ask_policy", {"question": "waiting period for specific diseases"}),
+                    _restate_a_quoted_period)
+    r = conv.turn({"message": "What is the waiting period for specific diseases?",
+                   "_spec": spec, "use_model": True},
+                  today=TODAY, client=_client(tmp_path, script))
+    assert r["reply"]["source"] == "model" and r["reply"]["attempts"] == 1
+    assert r["reply"]["model_violations"] == [], r["reply"]["model_violations"]
+
+
+def test_a_figure_in_no_quote_is_still_caught_after_ask_policy(tmp_path):
+    spec = load_spec(HEARTBEAT)
+    script = Script(_tool("ask_policy", {"question": "waiting period for specific diseases"}),
+                    _text("The waiting period is 41 months."),
+                    _text("The waiting period is 41 months."))
+    r = conv.turn({"message": "What is the waiting period for specific diseases?",
+                   "_spec": spec, "use_model": True},
+                  today=TODAY, client=_client(tmp_path, script))
+    assert r["reply"]["fell_back"]
+    assert {v["kind"] for v in r["reply"]["model_violations"]} == {"period"}
+
+
+# Routing with a policy selected (28 Nov, after A1 step 5: "buy" in "how many
+# days after buying ..." and a slot word in a field question sent explainer
+# questions to the advisor).
+
+@pytest.mark.parametrize("message", [
+    "How soon after I buy this policy is maternity covered?",
+    "If I buy it today, when does the pre-existing disease waiting period end?",
+    "Is the room rent capped if I buy the 5 lakh option?",
+    "After how many months is a pregnancy covered?",
+    "रूम रेंट की लिमिट कितनी है?",
+    "Purchase ke baad PED ka waiting period kitna hai?",
+])
+def test_a_field_question_with_a_policy_selected_goes_to_the_explainer(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain", r["understood"]
+    assert r["answer"]["route"] == "fields"
+
+
+@pytest.mark.parametrize("message", [
+    "How much would I pay on a bill of ₹2,00,000 with a 5 lakh sum insured?",
+    "₹80,000 के बिल पर मुझे अपनी जेब से कितना देना होगा?",
+])
+def test_a_scenario_question_with_a_policy_selected_goes_to_the_explainer(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain"
+
+
+@pytest.mark.parametrize("message", [
+    "Which policy should I buy for my family?",
+    "Compare policies for me and my wife",
+    "I want to buy a policy for my parents",
+    "मेरे पापा की उम्र 64 साल है",
+])
+def test_advisor_messages_still_go_to_the_advisor_with_a_policy_selected(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "profile"
+
+
+def test_without_a_policy_buy_still_goes_to_the_advisor():
+    r = conv.turn({"message": "When does cover begin after I buy?"}, today=TODAY)
+    assert r["intent"] == "profile"
+
+
+@pytest.mark.parametrize("message", [
+    "How long after I buy can I make my first claim?",
+    "Can I use this policy to buy a car?",
+])
+def test_buy_in_a_question_about_the_selected_policy_is_not_an_advisor_request(message):
+    r = conv.turn({"message": message, "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain"
+
+
+# The orchestrator prompt (28 Nov, after A1 step 5 P5: with the profile
+# complete the models mostly asked the next optional question instead of
+# describing the fit report).
+
+def test_the_prompt_says_to_call_the_fit_report_when_the_profile_is_complete():
+    from bima.assistant import orchestrator as orch
+    assert "get_fit_report" in orch.SYSTEM and "complete" in orch.SYSTEM.lower()
+    done = conv.from_payload(PROFILE)
+    assert "Missing from the profile: nothing" in orch._user_content("hi", "en", done, None)
+    assert "call get_fit_report" in orch._user_content("hi", "en", done, None)
+    part = conv.from_payload({"members": [{"age": 40}]})
+    text = orch._user_content("hi", "en", part, None)
+    assert "Missing from the profile: sum_insured" in text
+    assert "call get_fit_report" not in text
+
+
+def test_update_profile_accepts_an_age_in_days():
+    from bima.assistant import orchestrator as orch
+    member = next(t for t in orch.TOOLS if t["name"] == "update_profile")[
+        "input_schema"]["properties"]["members"]["items"]
+    assert "age_days" in member["properties"]
+
+
+def test_an_explainer_turn_is_not_told_what_the_profile_lacks():
+    from bima.assistant import orchestrator as orch
+    text = orch._user_content("What is the co-pay?", "en", conv.from_payload({}),
+                              load_spec(CARE_HEART), "explain")
+    assert "Missing from the profile" not in text
+
+
+def test_a_question_without_a_question_mark_is_still_a_question():
+    # The QUESTION pattern had a backspace byte where \b was meant, so its
+    # start-word branch never matched (found by test_no_control_bytes).
+    assert conv.QUESTION.search("how long after I buy can I claim")
+    r = conv.turn({"message": "how long after I buy can I make a claim",
+                   "_spec": load_spec(CARE_HEART)}, today=TODAY)
+    assert r["intent"] == "explain"

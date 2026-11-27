@@ -86,8 +86,13 @@ waiting period and when it would end.
    unknown are listed after them, unordered, saying so.
 3. `lowest_expected_out_of_pocket`: the NSS-weighted expected cost a year.
 
-Ties are broken by product name, so the order is deterministic. Changing the
+Ties are broken by product name, case-insensitive (names compared in
+lower case, then by `doc_id`), so the order is deterministic. Changing the
 criterion reorders the eligible set and never changes its membership.
+*(Case-insensitive added 28 Nov 2026, after step 5: the spec said only "by
+product name", and the independent script compared names with their letter
+case, so its order differed on 100 of 100 profiles; see
+`reports/A1_advisor.md` 3.2. The code always compared them in lower case.)*
 
 ## 5. What each policy shows
 
@@ -155,6 +160,14 @@ independent script and the advisor read the same rules. Each says why.
    ("not stated in the policy as we parsed it: confirm on the insurer's
    page"). OPD cover and network hospitals are never checked and say so.
    Policies with a "not met" condition are listed apart, with the reason.
+   *Entry age in whole years (added 28 Nov 2026, after step 5):* a member's
+   age is in whole years, so a member of age *n* is *n* to *n* + 1 years old.
+   A minimum or maximum in days or months ("91 days") is met or not met only
+   when that whole range is on one side of it; otherwise (a child of 0
+   against 91 days) it is **not stated: confirm on the insurer's page**,
+   unless the member's age in days (`age_days`) is given, when it is
+   compared in days. Whole-year limits are compared on the whole years
+   (17 is below 18; 65 is within "up to 65").
 10. **Premiums on disk (27 Nov).** `data/premiums` holds 208 printed tables for
     11 HDFC ERGO products; none of them is among the 110 candidates (UINs
     compared, version digits ignored). So a premium is "not available" unless

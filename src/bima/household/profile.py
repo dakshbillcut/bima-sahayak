@@ -19,7 +19,7 @@ from datetime import date
 from decimal import Decimal
 from typing import ClassVar, Generic, Literal, TypeVar
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 T = TypeVar("T")
 
@@ -62,6 +62,17 @@ class Member(BaseModel):
     age: int = Field(..., ge=0, le=120)
     sex: Literal["male", "female"] | None = None
     relation: str | None = None
+    #: Optional age in days, for a baby: a child of 0 whole years is 0 to 364
+    #: days old, so a minimum entry age in days ("91 days") can be checked
+    #: only when this is given (otherwise the condition is "not stated").
+    age_days: int | None = Field(None, ge=0, le=366 * 121)
+
+    @model_validator(mode="after")
+    def _days_match_years(self) -> Member:
+        d = self.age_days
+        if d is not None and not (365 * self.age <= d < 366 * (self.age + 1)):
+            raise ValueError(f"age_days {d} does not match an age of {self.age} years")
+        return self
 
 
 class CurrentPolicy(BaseModel):
@@ -155,7 +166,10 @@ def _plain(v):
     if isinstance(v, date):
         return v.isoformat()
     if isinstance(v, BaseModel):
-        return {k: _plain(x) for k, x in v.model_dump().items()}
+        d = v.model_dump()
+        if isinstance(v, Member) and d.get("age_days") is None:
+            d.pop("age_days")          # optional; left out when not given
+        return {k: _plain(x) for k, x in d.items()}
     if isinstance(v, list):
         return [_plain(x) for x in v]
     if isinstance(v, dict):

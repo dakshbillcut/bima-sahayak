@@ -22,6 +22,12 @@ maternity for 90 (lead, 28 Nov), so "not stated" is the usual outcome.
 Children: the child limits when stated; otherwise the general limits when the
 general minimum is under 18 years (then they cover every insured person);
 otherwise "not stated".
+
+Ages are whole years, so a member of age *n* is *n* to *n* + 1 years old. A
+limit in days or months ("91 days") is decided only when that whole range is
+on one side of it, or when the member's ``age_days`` is given; a child of 0
+against 91 days is "not stated: confirm on the insurer's page" (fixed 28 Nov
+after A1 step 5, which found it read as "not met").
 """
 from __future__ import annotations
 
@@ -191,6 +197,41 @@ def _age_limits(spec: PolicySpec, age: int) -> tuple[str, Fact, Fact]:
     return "child", lo, hi
 
 
+def _whole(y: Decimal) -> bool:
+    return y == y.to_integral_value()
+
+
+def _below_min(m, lo_y: Decimal) -> bool | None:
+    """Is the member younger than the minimum? None when it cannot be decided.
+
+    The age is in whole years, so the member is ``age`` to ``age + 1`` years
+    old. A whole-year minimum is compared as before (17 < 18). A minimum in
+    days or months ("91 days") is compared with the age in days when it is
+    given; otherwise it is decided only when the whole range is on one side
+    (a child of 0 against 91 days is undecidable)."""
+    if m.age_days is not None and not _whole(lo_y):
+        return Decimal(m.age_days) / Decimal(365) < lo_y
+    if m.age >= lo_y:
+        return False
+    if _whole(lo_y) or m.age + 1 <= lo_y:
+        return True
+    return None
+
+
+def _above_max(m, hi_y: Decimal) -> bool | None:
+    """Is the member older than the maximum (in completed years)? None when it
+    cannot be decided (a maximum in days or months, no age in days)."""
+    if _whole(hi_y):
+        return m.age > hi_y
+    if m.age_days is not None:
+        return Decimal(m.age_days) / Decimal(365) > hi_y
+    if m.age > hi_y:
+        return True
+    if m.age + 1 <= hi_y:
+        return False
+    return None
+
+
 def _entry_age(spec: PolicySpec, profile: NeedsProfile) -> list[Condition]:
     out = []
     for i, m in enumerate(profile.members.value or []):
@@ -199,12 +240,19 @@ def _entry_age(spec: PolicySpec, profile: NeedsProfile) -> list[Condition]:
         lo_ok, lo_y = _bound(lo)
         hi_ok, hi_y = _bound(hi)
         name = f"entry age, {who}"
-        if lo_ok and lo_y is not NO_LIMIT and m.age < lo_y:
+        below = _below_min(m, lo_y) if lo_ok and lo_y is not NO_LIMIT else False
+        above = _above_max(m, hi_y) if hi_ok and hi_y is not NO_LIMIT else False
+        if below:
             out.append(Condition(name, NOT_MET,
                                  f"{m.age} is below the {kind} entry age the policy states", lo))
-        elif hi_ok and hi_y is not NO_LIMIT and m.age > hi_y:
+        elif above:
             out.append(Condition(name, NOT_MET,
                                  f"{m.age} is above the {kind} entry age the policy states", hi))
+        elif below is None or above is None:
+            f = lo if below is None else hi
+            out.append(Condition(name, NOT_STATED, (
+                f"the {kind} entry age is given in days or months and the age in days is "
+                f"not given ({m.age} whole years), so it cannot be checked"), f))
         elif lo_ok and hi_ok:
             out.append(Condition(name, MET, (
                 f"within the {kind} entry ages the policy states"

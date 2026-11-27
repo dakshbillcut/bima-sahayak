@@ -97,9 +97,64 @@ def test_child_limits_in_days():
     s = _spec(entry_age_min=_age(18), entry_age_max=_age(65),
               child_entry_age_min=_age(91, "days"), child_entry_age_max=_age(25))
     e = el.filter_eligible(s, _profile(members=[{"age": 40}, {"age": 0}]), START)
-    assert [c.status for c in e.conditions] == [el.MET, el.NOT_MET, el.MET]   # 0 < 91 days
+    # A child of 0 whole years is 0 to 364 days old: against a 91-day minimum
+    # that cannot be decided, so it is "not stated", never "not met".
+    assert [c.status for c in e.conditions] == [el.MET, el.NOT_STATED, el.MET]
+    assert e.status == "unconfirmed"
     assert el.filter_eligible(s, _profile(members=[{"age": 40}, {"age": 5}]),
                               START).status == "eligible"
+
+
+def test_age_zero_reads_confirm_on_the_insurers_page():
+    s = _spec(child_entry_age_min=_age(91, "days"), child_entry_age_max=_age(25))
+    c = el.filter_eligible(s, _profile(members=[{"age": 0}]), START).conditions[0]
+    d = c.as_dict()
+    assert c.status == el.NOT_STATED and d["note"] == el.CONFIRM
+    assert "days" in c.detail and d["citation"]["page"] == 3
+
+
+def test_age_in_days_given_is_compared():
+    s = _spec(child_entry_age_min=_age(91, "days"), child_entry_age_max=_age(25))
+
+    def status(**m):
+        return el.filter_eligible(s, _profile(members=[{"age": 0, **m}]),
+                                  START).conditions[0].status
+    assert status(age_days=60) == el.NOT_MET
+    assert status(age_days=90) == el.NOT_MET
+    assert status(age_days=91) == el.MET
+    assert status(age_days=200) == el.MET
+
+
+def test_whole_year_bounds_are_unchanged_by_the_age_zero_rule():
+    s = _spec(child_entry_age_min=_age(1), child_entry_age_max=_age(25))
+    c = el.filter_eligible(s, _profile(members=[{"age": 0}]), START).conditions[0]
+    assert c.status == el.NOT_MET                   # 0 whole years < 1 year, surely
+    assert el.filter_eligible(s, _profile(members=[{"age": 1}]),
+                              START).conditions[0].status == el.MET
+    s5 = _spec(child_entry_age_min=_age(5), child_entry_age_max=_age(15))
+    assert el.filter_eligible(s5, _profile(members=[{"age": 4}]),
+                              START).conditions[0].status == el.NOT_MET
+    assert el.filter_eligible(s5, _profile(members=[{"age": 16}]),
+                              START).conditions[0].status == el.NOT_MET
+
+
+def test_a_fractional_minimum_above_zero_years():
+    s = _spec(child_entry_age_min=_age(6, "months"), child_entry_age_max=_age(25))
+    st = [el.filter_eligible(s, _profile(members=[m]), START).conditions[0].status
+          for m in ({"age": 0}, {"age": 1}, {"age": 0, "age_days": 100},
+                    {"age": 0, "age_days": 200})]
+    assert st == [el.NOT_STATED, el.MET, el.NOT_MET, el.MET]
+
+
+def test_age_days_must_agree_with_age():
+    import pytest
+
+    from bima.household.profile import ProfileError
+    with pytest.raises(ProfileError):
+        _profile(members=[{"age": 0, "age_days": 400}])
+    with pytest.raises(ProfileError):
+        _profile(members=[{"age": 2, "age_days": 100}])
+    assert _profile(members=[{"age": 1, "age_days": 400}]).members.value[0].age_days == 400
 
 
 def test_a_child_uses_the_general_range_only_when_it_starts_below_18():

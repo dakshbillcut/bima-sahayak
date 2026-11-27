@@ -80,3 +80,31 @@ def test_facts_merge_across_tools_in_a_turn():
 def test_an_empty_turn_allows_no_figures_at_all():
     assert not passes("The co-payment is 10%.", Facts())
     assert passes("The policy does not say.", Facts())
+
+
+# Hindi section words (28 Nov, after A1 step 5: "धारा 4" and "खंड 6.1" were
+# not read, so Hindi clause numbers went unchecked; 10 of the 14 misses).
+
+@pytest.mark.parametrize("text", [
+    "यह पॉलिसी की धारा 4.1 में लिखा है।",
+    "खंड 4.1 के अनुसार कमरे का किराया सीमित है।",
+    "खण्ड 4.1 देखें।",
+    "यह Excl02 में है।",
+])
+def test_a_hindi_section_word_with_an_allowed_number_passes(text):
+    assert verify(text, FACTS) == [], verify(text, FACTS)
+
+
+@pytest.mark.parametrize("text", [
+    "यह जानकारी पॉलिसी की धारा 4(1.1)(v) में दी गई है।",   # step 5, hi008
+    "GoActive पॉलिसी के खंड 6.1 (I) के अनुसार",             # step 5, hi044
+    "पॉलिसी की धारा 2(I) देखें।",
+    "खण्ड 9.7 देखें।",
+])
+def test_a_hindi_section_word_with_a_number_no_tool_cited_is_caught(text):
+    assert [v.kind for v in verify(text, FACTS)] == ["clause"], verify(text, FACTS)
+
+
+def test_hindi_section_words_are_read_from_source_text_too():
+    from bima.assistant.tools import facts_in
+    assert facts_in("धारा 6.1 और खंड 3.2.29").sections == {"6.1", "3.2.29"}

@@ -38,6 +38,11 @@ def test_language(question, lang):
     ("What is the waiting period for pre-existing diseases?", ["waiting_ped"]),
     ("मातृत्व प्रतीक्षा अवधि कितनी है?", ["waiting_maternity"]),
     ("Does it pay for an ambulance?", ["ambulance"]),
+    # Hindi in Devanagari transliteration (28 Nov, after A1 step 5: the
+    # DEMO_SCRIPT's own "रूम रेंट" found no field).
+    ("मेरी पॉलिसी में रूम रेंट की लिमिट कितनी है?", ["room_rent"]),
+    ("रूम कैटेगरी की लिमिट क्या है?", ["room_rent"]),
+    ("आईसीयू रूम का खर्च कितना मिलेगा?", ["icu"]),
 ])
 def test_routing(question, keys):
     assert explain.route_fields(question) == keys

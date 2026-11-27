@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/extract_prompts.py",
-  "head": "2681e5c0fad9",
+  "head": "2469ad64d55d",
   "entries": [
     {
       "id": "a1_settlement_methods",
@@ -315,15 +315,20 @@
       "title": "A1 advisor and explainer: the model's system prompt and tools",
       "file": "a1_advisor_orchestrator.prompt.txt",
       "source": "src/bima/assistant/orchestrator.py",
-      "source_last_commit": "359ce0e 2026-11-27",
+      "source_last_commit": "8f10649 2026-11-28",
       "symbols": {
-        "SYSTEM": "L26-47"
+        "SYSTEM": "L26-54"
       },
-      "body_sha256": "04edeb90038b8741587b4f760407829ffd44f52745d8de7b8f4b7abd47d2be91",
+      "body_sha256": "c2cc8643ef687b72898318acf00366d39b376114416131d40d042d467622889e",
       "runs": [
-        "A1 advisor pilot runs 1 and 2 (A1_advisor, 52 calls)"
+        "A1 advisor pilot runs 1 and 2 (A1_advisor, 52 calls)",
+        "A1 step 5 (A1_advisor, 5,049 calls; rules 1-6, before rule 7)",
+        "A1 v2 pilot and test (A1_advisor, 2,482 calls; with rule 7)"
       ],
-      "run_checks": []
+      "run_checks": [
+        "results/a1_eval.json: run at 8322059be70d (dirty tree): changed since: SYSTEM",
+        "results/a1_v2_eval.json: run at d072a9a1e378 (dirty tree): identical"
+      ]
     }
   ],
   "pending": []

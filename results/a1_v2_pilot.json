@@ -1,0 +1,45 @@
+{
+ "dialogues": 10,
+ "final_reply_describes_report": 10,
+ "fell_back": 0,
+ "first_attempt_lock_failures": 1,
+ "spend_usd": 0.043153,
+ "finals": {
+  "en01": "Your fit report lists 109 of 110 candidate policies: 1 eligible, 108 unconfirmed, and 1 not eligible.\n\nIn your chosen order (lowest out-of-pocket on your two claims, at ₹4,000 a day and 1x CGHS price level), the first five are all Aditya Birla Health: Activ Fit, Activ Health, Activ One MAX (two entr",
+  "en02": "Correction first: I earlier used 1x the government rate and a Rs 5,000 room rate that you never gave. Your 2x price level is now applied. The room rate is still assumed at Rs 5,000 a day, and admission rates are urban.\n\nFor your father, 104 of 110 candidate policies are listed, ordered by lowest out",
+  "en03": "I listed 104 of 110 candidate policies for your family of four with a Rs 15 lakh sum insured, ordered by lowest premium. No premium is available for any policy, so this order cannot be checked against premiums. The first five show Rs 0 to pay on the basket (Rs 116596 at the standard price level and ",
+  "en04": "Your profile is complete: one member, aged 26 (self), with a Rs 3,00,000 sum insured. I used the lowest out-of-pocket criterion, since you did not pick one.\n\nThe report lists 109 policies. Eligibility is unconfirmed for 108 and marked eligible for 1. One is not eligible.\n\nIn your chosen order, the f",
+  "en05": "We compared 40 of 110 candidate policies at Rs 7 lakh. Only 1 is eligible, 39 are unconfirmed, and 70 are not eligible.\n\nI should correct my earlier message: you did not choose the ranking order. This list uses lowest out-of-pocket on your claims, at the standard CGHS rate and your Rs 5,000 room rat",
+  "hi01": "पिछले जवाब में मैंने लिखा था कि यह क्रम आपका चुना हुआ है, पर वह सही नहीं था। आपने अभी तक कोई क्रम नहीं चुना है। यह सूची \"सबसे कम जेब से खर्च\" के क्रम में है।\n\n110 में से 108 पॉलिसियाँ सूची में हैं। इनमें से 1 पात्र दिखाई गई है, 107 की पात्रता की पुष्टि नहीं हुई, और 2 अपात्र हैं।\n\nइस क्रम में पहली पा",
+  "hi02": "आपकी प्रोफ़ाइल के आधार पर 110 उम्मीदवारों में से 45 पॉलिसियाँ दिखाई गई हैं। इनमें से 1 पात्र दिखी है, 44 की पात्रता अभी पुष्ट नहीं है और 65 पात्र नहीं दिखीं।\n\nआपके चुने हुए क्रम (सबसे कम जेब से खर्च) में पहली पाँच: Activ Fit (Young Adult Product), Activ Health, Arogya Sanjeevani, Aspire (Niva Bupa) ",
+  "hi03": "माँ (68 साल, ₹3 लाख बीमा राशि, कमरा ₹3,000 रोज़) के लिए रिपोर्ट तैयार है।\n\n110 में से 105 पॉलिसियाँ दिखाई गई हैं। 1 पात्र है, 104 की पात्रता की पुष्टि बाकी है, और 5 पात्र नहीं हैं।\n\nक्रम \"बाहर से जेब खर्च सबसे कम\" है, जो आपने नहीं चुना बल्कि डिफ़ॉल्ट है। पहली पाँच (सभी Aditya Birla Health): Activ Fi",
+  "hi04": "आपकी प्रोफ़ाइल पूरी है। 110 पॉलिसियाँ जाँची गईं, 108 सूची में हैं: 1 \"eligible\", 107 \"unconfirmed\", 2 \"not eligible\"। आपके चुने हुए क्रम (सबसे कम जेब से खर्च) में पहली पाँच:\n\n1. Activ Fit (Young Adult Product)\n2. Activ Health\n3. Activ One MAX\n4. Activ One MAX (दूसरा संस्करण)\n5. Activ One NXT\n\nइन सभी",
+  "hi05": "Your profile is complete. The fit report lists 109 policies out of 110 candidates. Only 1 is marked eligible; 108 are unconfirmed.\n\nRanked by lowest out-of-pocket on your basket of 6 claims (total bill Rs 326,746), at 1x CGHS and a Rs 5,000 room rate per day:\n\n1. Activ Fit (Young Adult Product): you"
+ },
+ "_provenance": {
+  "script": "scripts\\eval_a1_v2.py",
+  "argv": [
+   "pilot"
+  ],
+  "git": {
+   "commit": "6ec0891c3d67",
+   "dirty": false,
+   "branch": "lead/a1fix"
+  },
+  "seed": null,
+  "utc": "2026-11-27T22:24:03+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {}
+ }
+}
