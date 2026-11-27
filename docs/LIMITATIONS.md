@@ -36,7 +36,9 @@ only when a test shows it is gone.
 6. **Exclusions are matched by narrow phrase lists**, never scored on real
    claim diagnoses (the project has none). A missed exclusion over-states the
    payout.
-7. **The library is the 133 wordings parsed so far**, not the market. A policy
+7. **The library is the 130 wordings parsed so far** (122 in the demo
+   library since 27 Nov: the 8 that are not hospitalisation products are left
+   out, owner decision L6; earlier text said 133), not the market. A policy
    that is not in it cannot be estimated unless its wording is uploaded, which
    needs a package the laptop demo does not install.
 8. **Uploaded documents are read in memory and not stored.** There is no
@@ -237,9 +239,14 @@ kits stay in the repository as future work.
     are narrow in-patient covers (2 surrogacy, 1 PM-JAY scheme) and 1 is a
     home-and-health package; 110 are standalone hospitalisation products
     (`results/spec_product_lines.json`, agent-judged on 18 Nov). V1's line
-    classifier counts keywords and let them through. Coverage scores and any
+    classifier counts keywords and let them through. ~~Coverage scores and any
     "133 / 123 policies" figure include products a hospitalisation claim
-    basket does not apply to, until the owner decides how to restate them.
+    basket does not apply to, until the owner decides how to restate them.~~
+    Since 27 Nov (owner decision L6) V1's scores and coverage figures are on
+    the 110 and the 8 non-hospitalisation specs are out of the demo library
+    (`reports/L6_library_restated.md`). The 110 is still agent-judged. A3's
+    term-flag market population ("123 in-patient", a file-name filter) and
+    B6's clause counts were not restated.
 26. **One person does every hand check (owner's statement, 25 Nov).** The owner
     enters all answers himself, without a model; on 26 Nov he stated that the
     answers were worked out by hand and loaded into the page together with a
@@ -254,3 +261,13 @@ kits stay in the repository as future work.
     flag reaches 0.80 precision on the human dev set, so every flag is shown
     only as "possible" (`results/b6_gold_scores.json`). Positives are few
     (dev: 0 to 18 per flag), so the per-flag numbers are noisy.
+28. **Eligibility facts are rarely in the wording** (27 Nov). Of the 110
+    standalone hospitalisation wordings, 13 state an entry age and 11 a
+    sum-insured menu; insurers put both in the prospectus or on the schedule.
+    A1's fit report must show a missing fact as "not checked". Maternity is
+    determined for 90 of 110, but "base" versus "optional" rests on wording
+    cues and section headings, and 20 wordings mention maternity without a
+    benefit clause the parser reads (left "not determined"). Precision
+    (46 / 47 after fixes, 40 / 49 before) was judged by the agent, not a
+    person, and the after-fix sample shares 14 items with the first
+    (`results/eligibility_facts.json`).
