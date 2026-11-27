@@ -14,6 +14,12 @@ its own heading; the owning track decides.
    for which ratio scales the associated charges on a mixed stay, from the
    primary source (IRDAI's standardisation guidelines on proportionate
    deduction), with URL and date. A4 needs this: real bills mix ward and ICU.
+   **Looked for, 27 Nov 2026 (lead/engine): no primary-source rule found.**
+   The 2020 standard product scales by the ratio of "Room Rent/ICU/ICCU"
+   without saying how two ratios combine (193/07/2020 Section 3, Annexure 1,
+   clause 4.1 Note 2, p. 121); the June 2020 norm barring proportionate
+   deduction on ICU is superseded. Kept as a limitation, behaviour unchanged
+   (`docs/REGULATORY_FINDINGS.md` section 6).
 2. **V1 coverage score ignores exclusions** because `api/adjudication.build_policy`
    passes an empty list. Applying them moves 24 of 35 scores by 4.00 to 8.33
    points (all through the maternity claim). Waiting for the owner's answer
@@ -30,11 +36,20 @@ its own heading; the owning track decides.
    waiting for the owner (`REPORT_FOR_REVIEW.md`, Track A, question 5). The
    circular is listed as superseded in the 2024 Master Circular's Annexure-6
    and no replacement text was found, so its present force is unverified.
+   **Checked 27 Nov 2026 (lead/engine, L9): not settled; default unchanged,
+   the audit keeps stating the range.** The file supplied as the 2020
+   product-filing guideline is the 2016 one (IRDA/HLT/REG/CIR/150/07/2016);
+   the 2020 one (194/07/2020) is itself superseded (2024 MC Annexure-6 item
+   2); the 2020 standard product spares only medicines (193/07/2020 p. 121).
+   `docs/REGULATORY_FINDINGS.md` section 5.
 7. **`NON_PAYABLE_AUTHORITY` cites IRDAI/HLT/REG/CIR/193/07/2020**, which the
    2024 Master Circular on Health Insurance Business supersedes (its
    Annexure-6, item 1, per the retrieval of 11 Nov 2026). Find where the
    non-payable lists now live and update the citation every deduction trail
-   prints.
+   prints. **Done 27 Nov 2026 (lead/engine, L8(d)):** the 2024 Master Circular
+   carries no list, so the trail cites the 2020 Annexure I marked "(2020;
+   superseded 2024, no list in the 2024 circular)"; details in
+   `bima.engine.claims.NON_PAYABLE_SOURCE`.
 9. **The settlement reader splits a deduction from its reason at the first
    " - "**, which cuts a bill line's own name when that name has a dash
    ("Dengue - conservative management - surgeon fees - non medical
