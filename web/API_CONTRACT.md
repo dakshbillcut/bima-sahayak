@@ -114,6 +114,14 @@ A full recorded example is in [`fixtures/adjudicate_room_upgrade.json`](fixtures
 
 ---
 
+## `POST /api/advisor/fit`
+
+A1 step 2. The fit report for a needs profile: `{"profile": {...}, "today"?: "YYYY-MM-DD"}`. Each profile slot is a bare value (counts as typed by the user) or `{"value", "source": "user"|"chat"|"assumed", "note"?}`; `assumed` with `value: null` means skipped (the stated default is used). Slots: `members` (`[{age, sex?, relation?}]`), `sum_insured` (both required), `sector`, `city` (recorded only), `price_level` (multiple of CGHS), `room_rate`, `plans_child`, `planned_delivery`, `requires_restoration`, `criterion` (`lowest_out_of_pocket` default, `lowest_premium`, `lowest_expected_out_of_pocket`), `start_date`, `premiums` (`{doc_id: rupees}`, the user's quotes), `current_policy` (`{doc_id, continuous_months?, sum_insured?, renewal_date?}`), `pre_existing`.
+
+`ready: false` with `missing[]` when members or the sum insured are absent. Otherwise `policies[]` are the listed candidates (no condition "not met") in the criterion's order, ties by product name (`tradeoff.tied_on_criterion`); `not_eligible[]` are apart, with the reason. Each policy: `eligibility.status` (`eligible` only when every condition is `met`; `unconfirmed` when one is `not_stated`), `claims[]` (engine result per basket claim, `steps[]` with `clause_id` and `page`), `total_you_pay`, `expected_you_pay_per_year`, `premium` (`known: false` and `source: "premium not available"` unless quoted or printed), `terms_to_watch[]` (A3 market flags, worst three), `ped_waiting_period`, `scorecard` (W1, `order: "not ranked"`), `porting` (W4, null without `current_policy`), `tradeoff` (against the next policy; null on the last). `basket` has the claims priced from CGHS 2020 Delhi/NCR NABH rates with `citation` (file, page, serial); `sensitivity.variants[]` gives the order at the price levels and room rates not given. Show `notice` (or `notice_hi`) always. `profile_table[]` is every slot with its source, for the editable profile. Not fixtured in full: the fixture keeps 8 rows of each list.
+
+---
+
 ## `POST /api/appeal/eligibility`
 
 V2. Can this complaint go to the Insurance Ombudsman yet, and on what rule. Deterministic, free, no engine run. Send `ground`, `policy_capacity`, `disputed_amount`, `filing_on`, `representation_sent`, `insurer_reply` (`none` / `rejected` / `partial`), `reply_received`, `elsewhere`.
@@ -147,6 +155,14 @@ A1. A question about one policy: `{"policy": {"doc_id" | "uin" | "spec"}, "quest
 ## `POST /api/assistant/scenario`
 
 A1. What the policy would pay on a bill, at the user's own sum insured: `policy` plus `procedure_cost`, `sum_insured` (required: the wording does not state it), `days`, optional `room_rate` and `city_tier`. `result` is the `/api/mypolicy/estimate` response (engine steps with clauses, gate interval); `answer` is as in `/api/assistant/ask`.
+
+---
+
+## `POST /api/assistant/turn`
+
+A1 step 3. One conversation turn: `{"message", "profile"?, "asking"?, "lang"?: "en"|"hi"|"auto", "policy"?: {"doc_id"|"uin"}, "use_model"?: bool, "model"?: "claude-haiku-5-5"|"claude-sonnet-5-5", "history"?: [{"role", "text"}], "today"?}`. The server keeps no state: send back `profile` (edited or not) and `asking` (the previous response's `next_question`).
+
+`reply.text` is the reply, in `reply.lang`; `reply.lock.passed` is always true for the text returned (amounts, dates, periods, percentages, clauses and UINs from this turn's tools, the message or the profile; no "best policy" or "I recommend"). `reply.source` is `template` offline, or `model`; `reply.fell_back` true means a model reply failed the lock twice (`model_violations[]`) or no model was reachable (`fallback_reason`). `understood[]` says what was read from the message (marked `chat` in the profile, shown so the user can correct it). `intent` is `profile` or `explain`; `fit` is the fit summary (first five, counts, basket, sensitivity) once the profile is complete, else null; `answer` is the `/api/assistant/ask` answer for an explainer question, else null. `missing[]`, `next_question`, `profile_table[]`, `notice` as in `/api/advisor/fit`.
 
 ---
 
