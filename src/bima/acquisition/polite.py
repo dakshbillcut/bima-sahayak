@@ -125,7 +125,15 @@ class PoliteCrawler:
         return rp, "robots.txt read"
 
     def crawl(self, insurer: str, seeds: list[str], out_dir: Path, *, max_pages: int = 120,
-              max_pdfs: int = 400, held_sha: set[str] | None = None) -> CrawlResult:
+              max_pdfs: int = 400, held_sha: set[str] | None = None,
+              want: re.Pattern | None = None, prefer: re.Pattern | None = None) -> CrawlResult:
+        """Breadth-first crawl of one insurer's own site.
+
+        ``want``, when given, narrows documents further: the link (address and
+        text) must also match it (B4, 27 Nov: health documents at a general
+        insurer). ``prefer`` replaces the default product-page pattern that
+        decides which pages are visited first.
+        """
         host = urlparse(seeds[0]).netloc
         res = CrawlResult(insurer, host)
         rp, why = self.robots(insurer, seeds[0])
@@ -175,6 +183,8 @@ class PoliteCrawler:
                     name = unquote(link) + " " + label
                     if not WANTED_DOC.search(name) or SKIP_DOC.search(name):
                         continue
+                    if want is not None and not want.search(name):
+                        continue
                     if urlparse(link).netloc != host and not urlparse(link).netloc.endswith(
                             host.split(".", 1)[-1]):
                         continue
@@ -208,5 +218,5 @@ class PoliteCrawler:
                     if res.pdfs_downloaded >= max_pdfs:
                         break
                 elif urlparse(link).netloc == host and link not in seen_pages:
-                    (queue if PRODUCT_PAGE.search(link) else later).append(link)
+                    (queue if (prefer or PRODUCT_PAGE).search(link) else later).append(link)
         return res
