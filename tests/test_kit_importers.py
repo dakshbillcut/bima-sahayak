@@ -124,6 +124,43 @@ def test_handcalc_agreement_with_the_engine(tmp_path):
     assert (tmp_path / "out" / "B3_handcalc.md").exists()
 
 
+def test_handcalc_two_readers_list_person_v_person_and_minutes_not_recorded(tmp_path):
+    """C3 with two people (lead prompt L2): each v. the engine, the two v. each
+    other, every disagreement listed, and blank minutes reported as not
+    recorded, never filled in from the kit's printed estimates."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    ids = kit["claim_ids"]
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    a = _write(tmp_path / "results_alice.csv", header,
+               [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids])
+    # Bob is off by Rs 300 on the first two claims and by 40 paise on the third.
+    bump = {0: 300, 1: 300, 2: 0.40}
+    b = _write(tmp_path / "results_bob.csv", header,
+               [[i, f"{float(test[i]['payable']) + bump.get(k, 0):.2f}", "", "no", FAKE_MARK]
+                for k, i in enumerate(ids)])
+    r = _run("import_handcalc.py", a, b, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    assert set(res["checkers"]) == {"alice", "bob"}       # "results_" prefix dropped
+    assert res["checkers"]["alice"]["agree_with_engine"] == len(ids)
+    assert res["checkers"]["bob"]["agree_with_engine"] == len(ids) - 2
+    assert res["checkers"]["bob"]["ci"] is not None
+    assert res["checker_agreement"]["n"] == len(ids)
+    assert res["checker_agreement"]["agree"] == len(ids) - 2
+    assert res["checker_agreement"]["ci"] is not None
+    pvp = res["person_v_person"]
+    assert [d["claim_id"] for d in pvp] == ids[:2]
+    assert {"alice", "bob", "engine", "stages"} <= set(pvp[0])
+    assert [d["claim_id"] for d in res["disagreements"]] == ids[:2]
+    for c in res["checkers"].values():
+        assert c["minutes"] == "not recorded" and c["median_minutes"] is None
+    raw = (tmp_path / "out" / "B3_handcalc.md").read_bytes().decode("utf-8")
+    assert "not recorded" in raw and "alice" in raw.lower() and "bob" in raw.lower()
+    assert "\r\n" not in raw
+
+
 @pytest.mark.skipif(not (ROOT / "runs" / "b6" / "full" / "claude.jsonl").exists(),
                     reason="B6 pre-labels (runs/, gitignored) not in this checkout")
 def test_term_review_kappa_and_open_disagreements(tmp_path):

@@ -1,36 +1,106 @@
 {
+  "provenance": "Provenance (owner's statement, 26 Nov 2026, lead prompt L2): \"Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script.\" Source: the record page \"Bima Sahayak Hand Checks\" (artifact 4pT9833wD9sJ1ZycruZdGJ) exports in `tools/handcalc/`; see `tools/AMEY_EXPORT_NOTE.md`.",
   "checkers": {
-    "results_daksh": {
+    "daksh": {
+      "file": "results_daksh.csv",
       "answered": 40,
       "agree_with_engine": 40,
       "ci": [
         0.9124,
         1.0
       ],
-      "median_minutes": {
-        "easy": 6.0,
-        "medium": 10.0,
-        "hard": 15.0
-      }
+      "minutes_recorded": 0,
+      "minutes": "not recorded",
+      "median_minutes": null
+    },
+    "amey": {
+      "file": "results_amey.csv",
+      "answered": 40,
+      "agree_with_engine": 40,
+      "ci": [
+        0.9124,
+        1.0
+      ],
+      "minutes_recorded": 0,
+      "minutes": "not recorded",
+      "median_minutes": null
     }
   },
   "disagreements": [],
-  "checker_agreement": null,
+  "person_v_person": [],
+  "checker_agreement": {
+    "n": 40,
+    "agree": 40,
+    "ci": [
+      0.9124,
+      1.0
+    ],
+    "repudiation_n": 40,
+    "repudiation_agree": 40
+  },
+  "judgement_notes": [
+    {
+      "claim_id": "B3-20261111-00003",
+      "stratum": "easy",
+      "engine": "112900.00",
+      "notes": {
+        "daksh": "gross 139310.00; non-payable removed 1410.00 -> 137900.00; room 2000/day within eligible no limit: no room excess; SI available 300000.00 not hit; deductible 25000.00 -> 112900.00 | Judgement: diagnosis 'Cholelithiasis' does not literally mention 'calculus', so the calculus sub-limit (Rs 70,000) is not applied (sheet defines the sub-limit by keyword).",
+        "amey": "Bill 139,310.00 less non-payable 1,410.00; room within limit; after steps 2-4: 137,900.00; SI cap 300,000.00 not hit; deductible 25,000.00. Judgement: diagnosis 'Cholelithiasis' does not literally mention 'calculus', so the Rs 70,000 calculus sub-limit was NOT applied (keyword test as stated on sheet). If gallstones were treated as 'calculus', payable would be 45,000.00."
+      }
+    },
+    {
+      "claim_id": "B3-20261111-00008",
+      "stratum": "easy",
+      "engine": "136638.00",
+      "notes": {
+        "daksh": "gross 233520.00; non-payable removed 5790.00 -> 227730.00; ICU 25000/day vs eligible 15000.00/day x 4 days: excess 40000.00 deducted -> 187730.00; proportionate deduction on non-exempt heads 127730.00 x (1 - 15000.00/25000) = 51092.00 (exempt: none) -> 136638.00; SI available 2500000.00 not hit | Inception 2024-04-21, admission 2024-06-01 (41 days, 1 full month): 1-month initial wait completed. Judgement: for an ICU stay the ICU limit (Rs 15,000) is taken as the eligible rate for both the room excess and the proportionate ratio 15000/25000 = 0.6; nursing treated as a non-exempt head. Proportionate deduction rounded once on the aggregate of non-exempt heads.",
+        "amey": "Bill 233,520.00 less non-payable 5,790.00; room/ICU excess (25,000.00-15,000.00) x 4 = 40,000.00; proportionate deduction 51,092.00 (exempt: none); after steps 2-4: 136,638.00; SI cap 2,500,000.00 not hit. Initial 1-month wait satisfied (2024-04-21 to 2024-06-01 = 41 days). Judgement: proportionate deduction triggered by the ICU limit (eligible rate for an ICU stay per rule 3), ratio 15,000/25,000; the ICU charge does not exceed the 1% room limit (25,000), so under a room-limit-only reading there would be no proportionate deduction."
+      }
+    },
+    {
+      "claim_id": "B3-20261111-00093",
+      "stratum": "easy",
+      "engine": "119760.00",
+      "notes": {
+        "daksh": "gross 173250.00; non-payable removed 3490.00 -> 169760.00; room 6500/day within eligible 10000.00: no room excess; proportionate clause applies but limit not breached: none; SI available 1000000.00 not hit; deductible 50000.00 -> 119760.00 | Judgement: specific-disease wait (24 months, list includes 'calculus') with only 8 months since inception; 'Cholelithiasis' (gallstones) does not literally mention 'calculus', so treated as outside the keyword list and admissible. If gallstones are read as calculus disease, this claim would be repudiated instead.",
+        "amey": "Bill 173,250.00 less non-payable 3,490.00; room within limit; after steps 2-4: 169,760.00; SI cap 1,000,000.00 not hit; deductible 50,000.00. Judgement: 'Cholelithiasis' does not literally mention any specific-disease keyword (calculus etc.), so the 24-month specific-disease wait (only 8 months elapsed) was not applied. If gallstones were read as 'calculus', the claim would be repudiated."
+      }
+    },
+    {
+      "claim_id": "B3-20261111-00311",
+      "stratum": "medium",
+      "engine": "0.00",
+      "notes": {
+        "daksh": "gross 105985.00; non-payable removed 3400.00 -> 102585.00; ICU 12000/day vs eligible 8000.00/day x 2 days: excess 8000.00 deducted -> 94585.00; proportionate deduction on non-exempt heads 78585.00 x (1 - 8000.00/12000) = 26195.00 (exempt: none) -> 68390.00; SI available 356000.00 not hit; deductible 100000.00 -> 0.00; co-pay 20% (age 31) -> 0.00 | Judgement: ICU limit used as eligible rate for proportionate ratio 8000/12000 (result is nil after deductible either way). Proportionate deduction rounded once on the aggregate of non-exempt heads.",
+        "amey": "Bill 105,985.00 less non-payable 3,400.00; room/ICU excess (12,000.00-8,000.00) x 2 = 8,000.00; proportionate deduction 26,195.01 (exempt: none); after steps 2-4: 68,389.99; SI cap 356,000.00 not hit; deductible 100,000.00; co-pay 20%; amount after deductible is nil (admissible but nothing payable)."
+      }
+    },
+    {
+      "claim_id": "B3-20261111-00332",
+      "stratum": "medium",
+      "engine": "146311.20",
+      "notes": {
+        "daksh": "gross 202515.00; non-payable removed 3740.00 -> 198775.00; ICU 25000/day vs eligible 20000.00/day x 4 days: excess 20000.00 deducted -> 178775.00; proportionate deduction on non-exempt heads 81035.00 x (1 - 20000.00/25000) = 16207.00 (exempt: pharmacy, consumables, implant, ambulance) -> 162568.00; SI available 582000.00 not hit; co-pay 10% (age 56) -> 146311.20 | Judgement: ICU limit (2% of SI = 20,000) used as eligible rate for both the ICU excess and the proportionate ratio 20000/25000. Proportionate deduction rounded once on the aggregate of non-exempt heads.",
+        "amey": "Bill 202,515.00 less non-payable 3,740.00; room/ICU excess (25,000.00-20,000.00) x 4 = 20,000.00; proportionate deduction 16,207.00 (exempt: pharmacy, consumables, implant, ambulance); after steps 2-4: 162,568.00; SI cap 582,000.00 not hit; co-pay 10%. Judgement: proportionate deduction triggered by ICU limit breach (20,000 eligible vs 25,000 charged), ratio 0.8."
+      }
+    }
+  ],
   "kit": "handcalc",
   "replaces": "B3's ground truth is the engine's own reading (LIMITATIONS 8)",
   "fake_input": false,
   "_provenance": {
     "script": "scripts\\import_handcalc.py",
     "argv": [
-      "tools/handcalc/results_daksh.csv"
+      "tools/handcalc/results_daksh.csv",
+      "tools/handcalc/results_amey.csv"
     ],
     "git": {
-      "commit": "76df3d6896ce",
+      "commit": "097e9aa66e7c",
       "dirty": true,
-      "branch": "trackB/nov-b1"
+      "branch": "lead/handchecks"
     },
     "seed": null,
-    "utc": "2026-11-26T05:40:41+00:00",
+    "utc": "2026-11-27T06:18:50+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -46,8 +116,13 @@
     "inputs": {
       "tools\\handcalc\\results_daksh.csv": {
         "exists": true,
-        "bytes": 14261,
-        "sha256": "2dce4a8a89e40ffc"
+        "bytes": 15188,
+        "sha256": "2b14e686a2423ecf"
+      },
+      "tools\\handcalc\\results_amey.csv": {
+        "exists": true,
+        "bytes": 11137,
+        "sha256": "014af54a8eba802a"
       },
       "data\\benchmarks\\b3\\test.json": {
         "exists": true,
