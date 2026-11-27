@@ -51,3 +51,17 @@ def test_pass_k_counts_unparsed_as_wrong():
 
 def test_pass_k_is_none_for_a_single_run():
     assert analysis.pass_k(np.array([0]), [np.array([0])]) is None
+
+
+def test_choose_runs_takes_the_largest_count_that_fits_both_models():
+    proj = _load_projection()
+    assert proj.choose_runs({"s": 5.0, "o": 7.0}, 39.5) == 3
+    assert proj.choose_runs({"s": 5.0, "o": 12.0}, 39.5) == 2
+    assert proj.choose_runs({"s": 10.0, "o": 20.0}, 39.5) == 1
+    assert proj.choose_runs({"s": 10.0, "o": 40.0}, 39.5) == 0
+
+
+def _load_projection():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    return _load("project_a3_v3_frontier")

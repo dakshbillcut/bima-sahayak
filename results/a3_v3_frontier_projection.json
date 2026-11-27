@@ -1,0 +1,108 @@
+{
+  "pilot": {
+    "split": "dev",
+    "examples": 30,
+    "rows": 120,
+    "cost_usd": 0.4763
+  },
+  "models": {
+    "claude-sonnet-5-5": {
+      "arms": {
+        "zero_shot": {
+          "pilot_calls": 30,
+          "tokens_per_char": 0.3875,
+          "pilot_mean_out": 80.8,
+          "unparsed": 0,
+          "projected_in_tokens": 732027,
+          "projected_out_tokens": 64182,
+          "projected_usd": 1.053
+        },
+        "3_shot": {
+          "pilot_calls": 30,
+          "tokens_per_char": 0.4196,
+          "pilot_mean_out": 66.4,
+          "unparsed": 0,
+          "projected_in_tokens": 2719211,
+          "projected_out_tokens": 52695,
+          "projected_usd": 2.983
+        }
+      },
+      "per_run_usd": 4.036,
+      "per_run_with_safety_usd": 5.045,
+      "pilot_mean_cost_per_call": 0.002494
+    },
+    "claude-opus-5-5": {
+      "arms": {
+        "zero_shot": {
+          "pilot_calls": 30,
+          "tokens_per_char": 0.3875,
+          "pilot_mean_out": 113.4,
+          "unparsed": 0,
+          "projected_in_tokens": 732027,
+          "projected_out_tokens": 90066,
+          "projected_usd": 2.365
+        },
+        "3_shot": {
+          "pilot_calls": 30,
+          "tokens_per_char": 0.4196,
+          "pilot_mean_out": 125.0,
+          "unparsed": 0,
+          "projected_in_tokens": 2719211,
+          "projected_out_tokens": 99224,
+          "projected_usd": 6.431
+        }
+      },
+      "per_run_usd": 8.795,
+      "per_run_with_safety_usd": 10.994,
+      "pilot_mean_cost_per_call": 0.005444
+    }
+  },
+  "decision": {
+    "cap_usd": 40.0,
+    "left_after_pilot_usd": 39.5237,
+    "safety": 1.25,
+    "runs_per_model": 2,
+    "projected_total_usd": 32.077,
+    "rule": "largest R in {3,2,1} with R x (P_Sonnet + P_Opus) <= cap - pilot spend"
+  },
+  "_provenance": {
+    "script": "scripts\\project_a3_v3_frontier.py",
+    "argv": [],
+    "git": {
+      "commit": "e3bf1a9db25d",
+      "dirty": true,
+      "branch": "lead/research"
+    },
+    "seed": null,
+    "utc": "2026-11-27T06:26:08+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "runs\\a3_v3_frontier_pilot\\rows.jsonl": {
+        "exists": true,
+        "bytes": 27534,
+        "sha256": "a1450c1a84341477"
+      },
+      "data\\processed\\a3_entailment_v3\\test.jsonl": {
+        "exists": true,
+        "bytes": 2397757,
+        "sha256": "c0012f1f33a19dc4"
+      },
+      "data\\processed\\a3_entailment_v3\\dev.jsonl": {
+        "exists": true,
+        "bytes": 1736527,
+        "sha256": "202e4324051f76db"
+      }
+    }
+  }
+}
