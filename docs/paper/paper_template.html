@@ -109,7 +109,7 @@ summary { cursor: pointer; font-family: var(--sans); font-size: .9rem; font-weig
 <main>
 <div class="kicker">Working paper · Bima Sahayak, product and research · 28 November 2026</div>
 <h1>Tools Decide, Models Explain: Building and Auditing an Indian Health-Insurance Assistant with Deterministic Engines, Language Models and an Ombudsman Award Corpus</h1>
-<div class="byline">Bima Sahayak project (Daksh and Amey). Written from the result files in the project repository; every number carries its row in <code>reports/HEADLINE_NUMBERS.md</code> (in brackets, e.g. N-A3-8) or its result file. Results on synthetic bills, letters, users and illustrations are marked synthetic. Two streams were not merged when this version was written; their sections are marked <span class="tag pend">[PENDING lead/voice]</span> and <span class="tag pend">[PENDING lead/a1-evals]</span>.</div>
+<div class="byline">Bima Sahayak project (Daksh and Amey). Written from the result files in the project repository; every number carries its row in <code>reports/HEADLINE_NUMBERS.md</code> (in brackets, e.g. N-A3-8) or its result file. Results on synthetic bills, letters, users and illustrations are marked synthetic. One stream was not merged when this version was written; its section is marked <span class="tag pend">[PENDING lead/a1-evals]</span>.</div>
 
 <section class="abstract">
 <h2>Abstract</h2>
@@ -368,7 +368,7 @@ summary { cursor: pointer; font-family: var(--sans); font-size: .9rem; font-weig
 <h3 id="a1">5.7 The advisor, explainer and voice (A1)</h3>
 <p>The advisor filters the 110 policies on the user's profile, runs the engine on a personal basket of claims, and orders the result by a criterion the user picks; it never ranks by judgement and shows a not-a-licensed-adviser notice. Eligibility facts are rarely in the wording: on 100 committed synthetic profiles, 94 have exactly one policy that meets every condition and the rest are "listed, unconfirmed" (N-A1-1). In a development pilot (not the evaluation), 18 / 18 model replies passed the fact lock first time after two lock fixes (N-A1-2).</p>
 <p><b>Step-5 evaluations</b> (100 profiles against an independent script; 50 scripted dialogues in English and Hindi or Hinglish; 350 explainer questions × 3 samples; the lock's violation rate before the lock per fault type, with P/R/F1; two orchestrator models): <span class="tag pend">[PENDING lead/a1-evals]</span> (N-A1-E).</p>
-<p><b>Voice.</b> On 30 real clips (15 English, 15 Hindi, several speakers), a clip counts as right when the explainer gives its transcript the same answer as the script on all 130 parsed policies. After number words are normalised before clause search, Sarvam <code>saaras:v4</code> is right on 28 / 30 [0.787, 0.982] and local Whisper large-v3 on 24 / 30 (N-A1V-2; 24 / 30 and 20 / 30 before the fix, N-A1V-1). <b>Domain adaptation on synthetic speech of common insurance questions, evaluated on held-out real recordings</b> (base against adapted Whisper, Sarvam with and without normalisation, word error rate and right answer, by language and noise): <span class="tag pend">[PENDING lead/voice]</span> (N-A1V-3).</p>
+<p><b>Voice.</b> On 30 real clips (15 English, 15 Hindi, several speakers), a clip counts as right when the explainer gives its transcript the same answer as the script on all 130 parsed policies. After number words are normalised before clause search, Sarvam <code>saaras:v4</code> is right on 28 / 30 [0.787, 0.982] and local Whisper large-v3 on 24 / 30 (N-A1V-2; 24 / 30 and 20 / 30 before the fix, N-A1V-1). <b>Domain adaptation on synthetic speech of common insurance questions, evaluated on held-out real recordings</b> (pre-registered in <code>docs/VOICE_ADAPT.md</code>): whisper-medium with LoRA, trained on 3.53 h of synthetic Sarvam <code>bulbul</code> speech of 2,109 template questions (49 dropped as too close to a test script), cuts script word error rate on the 30 real clips from 0.191 to 0.058, a paired difference of −0.133 [−0.207, −0.067] (N-V-2), and moves right answers from 24 to 27 of 30 (McNemar 3 v. 0, p = 0.25, not significant). The gain is all on Hindi: Hindi WER 0.348 → 0.071, Hindi right 11 → 14 of 15; English 13 of 15 both ways (N-V-3). A decoder-only LoRA does as well (27 / 30, WER 0.052; N-V-5), which points to vocabulary and spelling convention rather than acoustics. The adapted model does not beat Sarvam with the product's normaliser (28 / 30, WER 0.029 [0.009, 0.053]; N-V-1), which is worse by +0.029 [+0.003, +0.055] WER for the adapted model (N-V-4); number-word normalisation alone moves Sarvam 24 → 28 and Whisper large-v3 20 → 24 of 30 (N-V-6). So adaptation helps the local model and the product path stays Sarvam plus normaliser. Spend $4.77 of the $20 cap <code>A1_voice_adapt</code> (<code>reports/A1_voice_adapt.md</code>).</p>
 
 <h2 id="corrections">6. Corrections made during the project</h2>
 <p>We report what changed because the changes are evidence about how easily this kind of pipeline produces confident wrong numbers.</p>
@@ -413,17 +413,17 @@ summary { cursor: pointer; font-family: var(--sans); font-size: .9rem; font-weig
 <caption>Table 11. Compute and API spend (S4, N-GPU). Spend reconciled by <code>scripts/spend_reconciliation.py</code> into <code>reports/SPEND_RECONCILIATION.md</code>.</caption>
 <thead><tr><th>Item</th><th class="r">Amount</th><th>Note</th></tr></thead>
 <tbody>
-<tr><td>GPU, training loops measured (RTX A4000, 16 GB)</td><td class="r">{{GPU_HOURS}}</td><td>A3 health and life, R2, B2 v3, B6 classifiers, open-model inference; voice LoRA <span class="tag pend">[PENDING lead/voice]</span></td></tr>
+<tr><td>GPU, training loops measured (RTX A4000, 16 GB)</td><td class="r">{{GPU_HOURS}}</td><td>A3 health and life, R2, B2 v3, B6 classifiers, open-model inference; voice LoRA 41 + 20 min training and about 2 min test decode (<code>reports/A1_voice_adapt.md</code>)</td></tr>
 <tr><td>All API spend recorded, all time (snapshot 27 Nov 18:30 UTC)</td><td class="r">$298.39</td><td>$18.00 before the shared ledger + $250.39 billed calls in it + $30.00 estimated from tokens for the 22 Oct model ladder run outside it</td></tr>
 <tr><td>By provider</td><td class="r"></td><td>Anthropic direct $227.80; OpenRouter $17.80 + $18.00; Sarvam $4.79</td></tr>
-<tr><td>Final total</td><td class="r"><span class="tag pend">pending</span></td><td>The ledger keeps growing while the A1 evaluations and the voice adaptation run; the final figure comes from re-running the script after those merges <span class="tag pend">[PENDING lead/a1-evals, lead/voice]</span></td></tr>
+<tr><td>Final total</td><td class="r"><span class="tag pend">pending</span></td><td>The ledger keeps growing while the A1 evaluations run (the voice adaptation, merged, spent $4.77); the final figure comes from re-running the script after that merge <span class="tag pend">[PENDING lead/a1-evals]</span></td></tr>
 </tbody></table></div>
 <p>One provider-side check exists (OpenRouter's counter $30.06 against $30.15 recorded, 14 Oct); the Anthropic console total has not been compared (S4).</p>
 
 <h2 id="next">9. What remains</h2>
 <ul class="plain">
 <li><b>For the authors:</b> adjudicate the 30 C4 disagreements (the B6 gold is interim until then) and confirm the 5 C3 judgement notes.</li>
-<li><b>Pending merges:</b> the voice adaptation and the A1 step-5 evaluations (§5.7).</li>
+<li><b>Pending merge:</b> the A1 step-5 evaluations (§5.7).</li>
 <li><b>Not yet done:</b> the market comparison of §5.4 restated on the 110; the 342 crawled specs into the demo library; real benefit illustrations for A7 and the regulatory minimum-cover rule; real bills, letters and schedules for any reader.</li>
 </ul>
 

@@ -1,14 +1,13 @@
-# Whisper LoRA for common insurance questions (A1 voice): stub
+# Whisper LoRA for common insurance questions (A1 voice): pointer
 
-**Owned by the voice stream (`lead/voice`), not written here.** The experiment is pre-registered in
-`docs/VOICE_ADAPT.md` on that branch (lead prompt section 3, cap `A1_voice_adapt` $20): LoRA on Whisper trained on
-synthetic speech (Sarvam `bulbul:v4-flash`) of about 2,100 template questions, dev split from the synthetic set only,
-then one test on the 30 real clips in `data/voice/daksh/`.
+**The full card is `docs/MODEL_CARD_voice_adapt.md`** (written by the voice stream, `lead/voice`, merged
+28 Nov 2026). The experiment was pre-registered in `docs/VOICE_ADAPT.md` (lead prompt section 3, cap
+`A1_voice_adapt` $20) and is reported in `reports/A1_voice_adapt.md`.
 
-When that stream finishes, this card needs, in the same layout as the others: base model and LoRA settings; the
-training text and its filtered-list hash; TTS voices, speeds and noise augmentation; dev results; the one test on the
-30 real clips with Wilson intervals (base against adapted Whisper; Sarvam with and without number-word
-normalisation; by language and by quiet against noisy); known failures; where the adapter weights are saved and
-whether they are.
-
-Until then: not recorded here.
+In short, from HEADLINE N-V-1 to N-V-6: whisper-medium with LoRA (r 32; encoder and decoder, and a decoder-only
+arm), trained on synthetic Sarvam `bulbul:v4-flash` speech (3,079 clips, 3.53 h) of 2,109 template questions,
+with a dev split from the synthetic set only, then tested once on the 30 real clips in `data/voice/daksh/`.
+Script WER 0.191 → 0.058 (paired −0.133 [−0.207, −0.067]); right answers 24 → 27 of 30, the gain all on Hindi.
+It does not beat Sarvam `saaras:v4` with the product's number-word normaliser (28 of 30, WER 0.029), which stays
+the product path. Weights: `models/voice_adapt/encdec/` and `models/voice_adapt/dec/` in the lead/voice worktree
+(git-ignored, not committed; see the full card). Spend $4.77 of $20.

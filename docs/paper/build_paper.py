@@ -112,7 +112,7 @@ REPLICATION = ("<b>Replication on a second family (pre-registered 13 November)</
                "canonical-order excess is +0.303, t = +1.66, <b>p = 0.102</b> (n = 56; the pre-registered secondary "
                "without duplicated awards p = 0.103, n = 51). The replication is null, so the Qwen2.5-3B result is "
                "reported as one family's (N-B8-5).")
-GPU_HOURS = "≈ 19.1 h + 151 min (B6 retrain)"
+GPU_HOURS = "≈ 19.1 h + 151 min (B6 retrain) + about 63 min (voice LoRA)"
 
 
 def main() -> None:

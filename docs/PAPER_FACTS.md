@@ -11,9 +11,9 @@ re-running analyses that need no API calls.
 November facts are in sections 20 to 22 (Track B and the lead's streams) and
 20c (Track A's product evaluations); October statements that November work
 replaced are marked superseded in place, with the reason. The numbers
-themselves live in `reports/HEADLINE_NUMBERS.md` (row ids cited). Two streams
-are not merged and stay placeholders: voice adaptation `[PENDING lead/voice]`
-and the A1 step-5 evaluations `[PENDING lead/a1-evals]`.
+themselves live in `reports/HEADLINE_NUMBERS.md` (row ids cited). Voice adaptation
+was merged on 28 Nov (HEADLINE N-V-1 to N-V-6, `reports/A1_voice_adapt.md`); the A1
+step-5 evaluations are not merged and stay a placeholder `[PENDING lead/a1-evals]`.
 
 Three findings from this compilation change what the paper can claim. They
 are listed first, with full detail in the items below.
@@ -427,7 +427,8 @@ Index time: BGE-M3 34.4 s, BM25 0.09 s; query time 13.2 / 11.7 ms.
 ### 9. Totals
 
 - *Superseded by HEADLINE N-GPU (about 19.1 h measured to 13 Nov, plus the B6
-  retrain's 151 GPU minutes, N-B6-14, and the voice LoRA `[PENDING lead/voice]`):
+  retrain's 151 GPU minutes, N-B6-14, and the voice LoRA's 41 + 20 training minutes and about 2 test-decode minutes,
+  `reports/A1_voice_adapt.md`):
   4.78 omitted A3 v2 and R2 and predates November.* **GPU hours: 4.78** (17,206.9 s of recorded training loops on one RTX
   A4000: health 4,530.7 s + life 8,297.0 s + the discarded pre-bug-18 life runs
   4,379.2 s). Excluding discarded runs: 3.56 h. Not included: evaluation,
@@ -797,7 +798,7 @@ section "Track A product evaluations, November" (and A6's own section).
 | A2 My policy | 30 / 30 synthetic users exact, 157 / 157 schedule fields, 30 / 30 estimates reconciled (second calculator); hand check C2 30 / 30 within Rs 1; re-run after Excl02 unchanged (repudiated rooms 6 → 15) | 30 users | N-A2-1, N-C2-1, E6 |
 | A4 My claim | first untuned run pays exact 26 / 140; after dev-set fixes and the Excl02 re-run 140 / 140, wrongful found 116 / 117, F1 0.996 [0.986, 1.000]; image path: OCR + rules 5 / 3 / 4 of 20 (11 Nov), Flash-Lite on the image 16 / 16 / 14 (default since 27 Nov) | 140; 20 per quality | N-A4-0, E5, E5-F1, N-A4-OCR, N-A4-IMG |
 | A5 Appeal | 450 model letters: 0 / 450 delivered with a violation, 12,163 / 12,163 figures traced; first-draft real errors Haiku 1 / 150, Sonnet 0, Opus 0 (owner's reading); C7 read 16 / 30 fine, 8 wrong argument, 6 wrong fact, both recurring faults fixed (0 in 27 regenerated letters, deterministic check); live model Haiku 5.5 at $0.0016 a letter; fact-lock F1 0.997; claim number F1 1.000 (synthetic) | 450; 30; 46 | N-A5-1, N-C7-1..4, N-A5L-1, N-A5-FL, N-A5-CN |
-| A1 voice | 30 real clips (15 en, 15 hi): Sarvam 24 / 30 → **28 / 30** [0.79, 0.98] after the number-word fix; Whisper large-v3 20 → 24 / 30; voice adaptation `[PENDING lead/voice]` | 30 clips | N-A1V-1, N-A1V-2, N-A1V-3 |
+| A1 voice | 30 real clips (15 en, 15 hi): Sarvam 24 / 30 → **28 / 30** [0.79, 0.98] after the number-word fix; Whisper large-v3 20 → 24 / 30; voice adaptation (whisper-medium + LoRA on synthetic speech of common questions): script WER 0.191 → 0.058 (−0.133 [−0.207, −0.067]), 24 → 27 / 30, gain all on Hindi; still behind Sarvam + normaliser (28 / 30, WER 0.029), which stays the product path | 30 clips | N-A1V-1, N-A1V-2, N-V-1..N-V-6 |
 | A1 advisor | eligibility on the merged facts: 94 / 100 synthetic profiles have one policy meeting every condition; premiums for 0 of 110 candidates; pilot 18 / 18 replies passed the lock; step-5 evaluations `[PENDING lead/a1-evals]` | 100 profiles; 18 replies | N-A1-1, N-A1-2, N-A1-E |
 | A3 Terms to watch | market flags on 18 of 123 in-patient policies (27 flags; population not restated on the 110); dicey-wording flags: 0 shown as flags, every kind "possible" and provisional (no human-CV threshold supported) | 123 | N-A3T-1, N-A3T-2, N-B6-12 |
 | A6 My policies | 100 / 100 synthetic households and 411 / 411 basket claims exact against an independent calculator; upload reader F1 1.00 on its own layouts, 0.36 (health) and 0.46 (life) on wordings it was not written for | 100 | N-A6-1, N-A6-2 |
