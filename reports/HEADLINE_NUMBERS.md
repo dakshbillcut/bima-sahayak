@@ -351,9 +351,32 @@ Provenance for every row: one set of answers per check, entered under the owner'
 | N-R6-8 | **Parser v. silver after review, hosp21: precision 0.752 [0.665, 0.829] (n 169), recall 0.529 [0.452, 0.603] (n 240)**; all25 P 0.738, R 0.532; hosp19 P 0.775, R 0.554. Weakest: ICU recall 1/13, exempt heads 0/12, proportionate deduction 4/19, room limit P 3/13 | policy-cluster bootstrap | same → `sets` |
 | N-R6-9 | Annotators v. silver after review, hosp21: A (Claude) P 0.950, R 0.871; B (Gemini) P 0.885, R 0.771 | same | same |
 | N-C3-1 | **Engine v. hand calculation: 40 / 40 within Rs 1** | Wilson [0.912, 1.0] | `results/b3_handcalc.json`; `reports/B3_handcalc.md` |
-| N-B6-5 | Human labels (300 clauses; 102 dev, 198 test): prevalence undefined term 16%, ambiguous 6%, not a clause 4.7%, discretionary 4%, hidden limitation 2.7%, conflicting 0 | 300 | `results/b6_gold.json`; `data/benchmarks/b6/gold.json` |
-| N-B6-6 | **B6 classifier on the human test set (mean of 5 seeds, 0.50): macro-F1 0.368** over the 4 flags with test positives; Claude pre-labels 0.399, Gemini 0.280. Per flag F1: discretionary 0.71, undefined term 0.47, hidden limitation 0.18, ambiguous 0.11 | 198 test clauses | `results/b6_gold_scores.json`; `python scripts/score_b6_on_gold.py` |
-| N-B6-7 | **No flag reaches 0.80 precision on the human dev set** (with >= 10 predictions): no display threshold; per docs/TERM_FLAGS.md flags show only as "possible" | 102 dev | same |
+| N-B6-5 | **Superseded 27 Nov (one-reader hub set; see N-C4-3).** Human labels (300 clauses; 102 dev, 198 test): prevalence undefined term 16%, ambiguous 6%, not a clause 4.7%, discretionary 4%, hidden limitation 2.7%, conflicting 0 | 300 | `results/b6_gold.json`; `data/benchmarks/b6/gold.json` |
+| N-B6-6 | **Superseded 27 Nov (one-reader hub set; see N-B6-8).** B6 classifier on the human test set (mean of 5 seeds, 0.50): macro-F1 0.368 over the 4 flags with test positives; Claude pre-labels 0.399, Gemini 0.280. Per flag F1: discretionary 0.71, undefined term 0.47, hidden limitation 0.18, ambiguous 0.11 | 198 test clauses | `results/b6_gold_scores.json`; `python scripts/score_b6_on_gold.py` |
+| N-B6-7 | **Superseded 27 Nov (see N-B6-12).** No flag reaches 0.80 precision on the human dev set (with >= 10 predictions): no display threshold; per docs/TERM_FLAGS.md flags show only as "possible" | 102 dev | same |
+
+### C4 and B6 on two annotators (27 Nov, `reports/B6_dicey_terms.md`)
+
+Labels by Daksh and Amey, each by hand (owner's statement, L2), from the record page (L3). Gold is the
+**interim** rule pre-registered before computing: per flag, the clauses both agree on; a disagreement
+excludes the clause for that flag; either person's "not a clause" excludes it. Replace with the
+adjudicated labels when they exist (`python scripts/run_b6_human_eval.py`). Intervals: document-cluster
+bootstrap (87 documents, 10,000 resamples) unless Wilson is named.
+
+| ID | Number | n / interval | File |
+|---|---|---|---|
+| N-C4-1 | **Kappa, Daksh v. Amey (all 300): ambiguous 0.888, discretionary 0.774, undefined term 0.748, hidden limitation 0.488, not a clause 0.893; conflicting 0.0 (one positive)** | [0.763, 0.977], [0.500, 0.944], [0.593, 0.872], [0.148, 0.743], [0.764, 0.976]; dev and test in the report | `results/b6_gold.json` |
+| N-C4-2 | 30 of 300 clauses differ on at least one flag (undefined term 13, hidden limitation 8, discretionary 5, not a clause 5, ambiguous 4, conflicting 1): the adjudication list | 300 | `tools/term_review/adjudication_queue.csv` |
+| N-C4-3 | Interim gold, test set (183 clauses after 15 not-a-clause): positives undefined term 13, ambiguous 6, discretionary 5, hidden limitation 3, conflicting 0; all 300: 22, 17, 9, 4, 0 | 198 / 300 | `data/benchmarks/b6/gold.json` |
+| N-C4-4 | All 11 human clauses with "directly or indirectly" are `ambiguous` for both people (11 of the 17 ambiguous positives); pre-labels mark 6 (Claude) and 4 (Gemini): systematic by the pre-registered rule, so the guideline was fixed and the silver relabelled | 11 clauses | report R3 |
+| N-C4-5 | **Positive agreement (F1 of Amey against Daksh), all 300:** ambiguous 0.895 (17/0/4), discretionary 0.783 (9/3/2), undefined term 0.772 (22/5/8), hidden limitation 0.500 (4/1/7), not a clause 0.902 (23/4/1) | clause bootstrap (1,000): [0.769, 0.978], [0.546, 0.938], [0.625, 0.879], [0.154, 0.750], [0.800, 0.971] | `results/b6_gold.json` → `positive_agreement` |
+| N-B6-8 | **B6 classifier, retrained (shipped), human test set, 0.50: owner macro-F1 0.359, weighted 0.324, micro 0.292** (flags with >= 5 positives: ambiguous, discretionary, undefined term; hidden limitation (3) and conflicting (0) listed separately); pre-registered macro 0.302 [0.167, 0.425] (doc-cluster), micro 0.276, over the 4 flags with positives. **Old macro 0.368 (superseded labels) beside it, not comparable** | 183 clauses; [0.211, 0.475], [0.227, 0.440], [0.190, 0.385] (clause bootstrap, 1,000) | `results/b6_gold_scores.json` → `item1.primary/test`; `python scripts/score_b6_on_gold.py` |
+| N-B6-9 | Same, per flag (TP/FP/FN, P, R, F1): ambiguous 4/24/2, 0.14, 0.67, **0.24** [0.06, 0.43]; discretionary 4/5/1, 0.44, 0.80, **0.57** [0.18, 0.83]; undefined term 12/64/1, 0.16, 0.92, **0.27** [0.15, 0.39]; hidden limitation 1/11/2, 0.08, 0.33, **0.13** [0.00, 0.40] | 183 clauses | same |
+| N-B6-10 | First training (silver v1) on the same test set: owner macro 0.362, weighted 0.327, micro 0.294; pre-registered macro 0.307. Retraining on the relabelled silver (item 3) moved ambiguous F1 0.14 → 0.24 (test), 0.15 → 0.37 (all 300) and discretionary 0.67 → 0.57; averages unchanged within noise | 183 / 272 clauses | same |
+| N-B6-11 | **Baselines, human test set, owner macro / micro:** Sonnet 5.5 zero-shot **0.397** / 0.326 ($0.264, 198 calls); Claude Haiku 5.5 pre-labels 0.354 / 0.286; Gemini Flash-Lite pre-labels 0.318 / 0.233. Rule detectors (own flag only): D1 undefined term F1 0.18 (9/79/4); D2 discretionary 0.33 (1/0/4, P 1.00, R 0.20); D3 conflicting 0/21/0 (no positives); D4 hidden limitation 0.00 (0/6/3). No arm is distinguishable from another | 183 clauses; intervals in the report | same; `results/b6_zeroshot_sonnet55.jsonl`, `results/b6_rule_baselines.json` |
+| N-B6-12 | **Thresholds by 5-fold CV grouped by document over all labelled clauses: no flag reaches 0.80 precision with >= 10 clauses above any threshold in any fold, nor on all 300. No flag supported; every flag is "possible" and provisional in A3.** Best precision with >= 10 above (descriptive): ambiguous 0.52, discretionary 0.64, undefined term 0.20, hidden limitation 0.20 | 259-268 clauses per flag | same → `item2`; `configs/term_flags.json` |
+| N-B6-13 | Classifier on silver-dev (two models' agreement, not people), mean of seeds, 0.50: first training owner macro 0.830, micro 0.854; retrained 0.840 / 0.859 (per-seed mean 0.827, sd 0.006). **A3 until 27 Nov used silver-dev thresholds** (ambiguous 0.63, others 0.50): on silver-dev macro 0.830 / micro 0.855 (in-sample), **on the human test set 0.341 / 0.284** | 1,311 silver-dev clauses; 183 human | same → `silver_dev`; `results/b6_models_v2.json` |
+| N-B6-14 | Guideline check: 11 / 11 phrase clauses ambiguous for both people; retrained once (5 seeds, 151 GPU minutes) | — | report R3, R3b |
 
 ### Superseded or withdrawn (November)
 
@@ -361,6 +384,7 @@ Provenance for every row: one set of answers per check, entered under the owner'
 |---|---|---|
 | N-R6-4 parser v. pre-review silver (P 0.79/0.82, R 0.52/0.58) | N-R6-8 (P 0.752, R 0.529, hosp21) | provisional until the C1 review; now scored against the reviewed silver |
 | N-B6-4 classifier macro-F1 0.821 on silver-dev | N-B6-6 0.368 on the human test set | silver-dev is two models' agreement; on human labels the classifier does not beat the Claude pre-labels |
+| N-B6-5, N-B6-6 (macro-F1 0.368), N-B6-7 | N-C4-3, N-B6-8 (owner macro 0.359; pre-registered 0.302), N-B6-12 | the hub export of one reader is replaced by the record-page exports of two annotators (L3); interim gold until adjudication; retrained model (item 3); thresholds by CV over all 300, not the dev split |
 | V1 detector precision D3 50/50, D4 50/50 | **withdrawn as precision estimates** | judged by the same rule that generated them (circular); the human re-check (C6) was dropped by the owner on 18 Nov, so they stay withdrawn; D1 and D2 are builder-checked only |
 | GPU hours 4.78 | 15.49 + | omitted A3 v2 and R2; now includes B2 v3 |
 | K4 67.8% outcome-known | 69.7% | pre-dedup figure |
