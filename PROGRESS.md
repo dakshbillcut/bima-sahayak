@@ -13,9 +13,10 @@ The lead owns `main` in `Desktop/bima-sahayak`. Subagents work in worktrees `Des
 
 | | |
 |---|---|
-| Last green commit on `main` | `d9089f0`: 1,982 passed, 3 skipped; ruff clean; 23/23 bug reverts (run on `d42b0ce`) |
+| Last green commit on `main` | `4aca1ab` (28 Nov): 2,443 passed, 35 skipped on the integration run; ruff clean; 23/23 bug reverts. Before each merge check, rebuild `web/dist` (`cd web && npm run build`): a stale build failed the A7 smoke test once |
+| Merged (27–28 Nov) | `lead/research` (B2 report; Sonnet/Opus arms, approved by the owner; B9 public, research use only, Aadhaar- and PAN-shaped numbers masked) · `lead/handchecks` (C1, C2, C3 with two people, C7, letter faults, L8a) · `lead/library` (L6 on the 110, eligibility facts, Care Heart) · `lead/engine` (L8b–e, ambulance rule, frozen keys flagged, L9 not settled) · `lead/a7` (ULIP true cost) · `lead/claims` (Flash-Lite default reader, word-join fixes, generator v2). Worktrees removed, run outputs copied into `runs/`, remote branches deleted |
 | Consolidation (2.1) | `origin/main` pulled. Record-page hand-check CSVs committed (`0b2dc0f`); they replace the hub set of `387f786`. `slice/A1-advisor` merged (`d42b0ce`). The A7 WIP was cherry-picked to `lead/a7` and the `bima-A7` worktree removed (`trackA/a7-ulip` is on origin). `.gitignore` fixed. Caps `B2_frontier_arms` $40 and `A1_voice_adapt` $20 added (L10, L11). Waiting: Track B's `HANDOVER_TRACKB.md` (not pushed yet); then the `bima-trackB` worktree comes out and the merged remote branches are deleted |
-| Running streams | `lead/handchecks` (C1, C2, C3, C7, letter faults, L8a) · `lead/b6` (C4 kappa, 2.4) · `lead/engine` (L8b–e, L9, ward+ICU, A2/A4 re-runs) · `lead/library` (L6, eligibility facts, Care Heart co-pay) · `lead/claims` (Flash-Lite reader default, word-join, Oxygen mask, ICU in the generator) · `lead/a1-advisor` (steps 2–3, number words, voice in the advisor) · `lead/voice` (section 3, GPU) · `lead/research` (B2 report, L10 arms, B9 publish) · `lead/a7` (A7 ULIP) |
+| Running streams | `lead/b6` (C4 kappa, 2.4, F1) · `lead/a1-advisor` (steps 2–3) · `lead/voice` (section 3) · `lead/data` (B4, L7, B5) · `lead/appeal-ui` (A5 PDF fonts, claim number, win chance, precedents) · `lead/product` (pre-auth on own policy, procedure picker, ICU in the audit, co-pay misreads, voice ledger) · `lead/f1` (section 5 items 1–4) · `lead/paper` (model cards, prompts, figure CSVs, spend, parking lot). Integration worktree: `bima-lead-integ` |
 
 ### RUNNING jobs
 
