@@ -453,6 +453,8 @@ What fails, and what it would take:
   (decision unchanged). The step-5 Sonnet failure was the same kind. A
   deterministic fill of the sex from the relation word in `update_profile`
   would remove it; **not done here**, since it was found on this test set.
+  *Done afterwards on its own branch, with v2 as a development set, and
+  measured only on the fresh v3 sets: section 6.6.*
 * **P7: the model asks for one input, often the family, not the scenario's
   inputs.** None of the 38 failed replies states an amount the model was not
   shown; they ask "who is covered?" or "what is the sum insured?" (rule 4
@@ -460,7 +462,8 @@ What fails, and what it would take:
   rent and sum insured and do not point to the scenario form. A prompt rule
   for typed scenario questions on the explainer path (say it cannot compute
   here, name the inputs, point to the form) is the obvious next change; not
-  made here.
+  made here. *Made afterwards (a scenario route that runs the engine when the
+  inputs are given, and rule 8), measured only on v3: section 6.6.*
 * **P5 is fixed**: 50/50 final replies describe the report, on dialogues the
   prompt was not written on.
 
@@ -498,6 +501,121 @@ Reproduce: `python scripts/make_a1_v2_sets.py` (sets);
 `python scripts/eval_a1_v2.py score` (offline from `runs/a1_v2/`, or re-run
 each arm from the cache `data/cache/a1_turn_v2/`).
 
+### 6.6 Sex fill, scenario route and the v3 test (28 Nov)
+
+Three branches, merged into `lead/integ` (`185357b`, `151dfce`, `c10b726`).
+The two fixes were written **after reading the v2 results**, so **the v2 sets
+are now development data**; their effect is measured only on the fresh v3
+sets, built on a separate branch by an agent that had not read the fix
+branches. Nothing below is a v3 number.
+
+**Sex fill** (`lead/a1-sex`; tests first `63abd5b`, `6e680aa`; code `7decf41`).
+`slots.fill_sex` fills a member's **missing** sex from the user's own words,
+deterministically, both in the offline slot filler and when the model calls
+`update_profile` (`orchestrator.py`; the model's member list is filled against
+the user's messages). In order: the sex the same member already has in the
+profile; the relation word, from a table in English, Hindi and Hinglish
+(grandmother, uncle, niece, son-in-law, bhai, didi, chachi, दादी, चाचा, मामी,
+सास, ससुर ...); for a spouse or partner, the user's word for them (wife,
+पति); for the speaker, an explicit "I am a woman / a 30-year-old man", else
+the agreement of the word before हूँ / hoon ("28 साल की हूँ", "रहता हूँ",
+"52 saal ka hoon", "rehti hoon"; habitual verbs by listed stem, so names such as
+सुनीता or Kavita are not read). Words that give no sex (spouse, partner,
+parent, child, cousin, जीवनसाथी, बच्चा, in-laws) fill nothing; words that
+disagree fill nothing; **a sex already given is never changed**. The members
+slot's note names the words used ("sex from your words: grandmother: 'दादी'
+= female"), so the user can see and correct it. `tests/test_assistant_sex.py`:
+129 tests (by construction).
+
+**Scenario route** (`lead/a1-scen`; `e2af031`, prompts `dcefdc6`).
+`scenario.is_scenario` recognises a typed "what would I pay" question (English,
+Hindi, Hinglish) and `scenario.read_inputs` reads the bill, the days, the room
+rent a day and the sum insured from it by labelled patterns (two amounts for
+one input, or two unlabelled amounts, are not guessed between: the input is
+read as missing). With a policy selected, `explain.answer` then:
+
+* when the bill, the days and the sum insured are all read, runs
+  `tools.run_scenario` (the engine `/api/assistant/scenario` uses; admission
+  date the request's day) and replies with its figures and the inputs it used
+  (route `scenario`; without a room rent the engine uses an assumed rate and the
+  reply says so);
+* otherwise replies that it cannot be worked out here, names **all four**
+  inputs and points to the "What would I pay?" form (route `scenario_needs`).
+
+The model reaches the same route through `ask_policy`: **orchestrator rule 8**
+(call `ask_policy` with the question as asked; state only the engine's
+figures; on "needs", name all four inputs and point to the form, never ask for
+them one at a time, never work out a payout) plus a per-turn note on explainer
+turns that says, from `read_inputs`, which inputs the engine still needs.
+`POST /api/assistant/ask` now returns `result` (the engine's result on the
+`scenario` route, else null); fixture `assistant_ask_scenario.json`; contract
+regenerated. `tests/test_assistant_scenario.py`: 31 tests (routing and inputs in
+English, Hindi and Hinglish, the template turn, the model path on a fake
+transport, the prompt text).
+
+Development check (template, offline, free; **post hoc on the development
+sets**): scenario items routed to `scenario_needs` 31/50 to **50/50** on the
+step-5 set and 25/50 to **50/50** on the v2 set; no field, Hindi or
+unanswerable item changed route.
+
+**Owner decision needed: what does a typed "bill" mean?** The engine reads the
+typed bill as the treatment cost and adds the room on top (days × room rent),
+as the "What would I pay?" form does. So "my bill is ₹2,00,000 for 4 days in a
+₹8,000 a day room" is computed on a bill of **₹2,32,000** (fixture
+`assistant_ask_scenario.json`: the policy pays ₹2,20,000, you pay ₹12,000);
+the reply says so ("₹2,00,000 as the treatment cost, with the room for 4 days
+at ₹8,000 a day added"). A user who meant ₹2,00,000 as the total including the
+room gets a payout on a larger bill than theirs. The v3 items' engine figures
+were computed the same way. Recorded in `docs/LIMITATIONS.md` (advisor, item 14).
+
+**v3 test sets and pre-registration** (`lead/a1-v3sets`; `f70b33c`, runner
+`9ec293a`; `reports/A1_v3_prereg.md`), committed before any v3 call, free or
+paid:
+
+| Set | n | sha256 of the items |
+|---|---|---|
+| Dialogues `data/benchmarks/a1_v3/a1_dialogues.json` | 50 generated (seed 20261130; 25 English, 25 Hindi/Hinglish; 199 turns, 19 explainer turns, 184 scored slots, 105 members) | `1a3c1d729b562466ed1fce63ef6c4fbabe5825a14f50635a2230fc7dc44da798` |
+| Questions `data/benchmarks/a1_v3/a1_explainer_questions.json` | 500: 200 field, 50 Hindi/Hinglish, 50 core scenario, 50 unanswerable, 150 extra scenario (75 with all four inputs and the engine's figures, 75 with one or more missing) | `67a5f4afaea943a19c0803af29a9b64b88fff18ad08f23cf6a95e719c63e0a8f` |
+
+* The dialogues are drawn by a seeded generator, so the truth is the
+  generator's structured input, not a reading of the text. Of the 105 members
+  the sex is stated **by a relation word for 56, by Hindi grammar for 7,
+  explicitly for 17 and not at all for 25** (unstated sex is never scored).
+* No v3 question or dialogue message (over three words) equals or nearly
+  equals (`difflib` ≥ 0.85) a step-5 or v2 one; 190 of the 250 field/Hindi
+  items reuse a (policy, field) pair with a new wording.
+* Arms as v2: template (offline) and `claude-haiku-5-5` through
+  `conversation.turn(..., use_model=True)`, dialogues once, explainer × 3.
+  P1-P10 and thresholds as v2 (P7 and P8 as restated there), over all 500
+  items; the decision rule as v2 (Haiku becomes the online default only if it
+  passes all ten).
+* Runner `python scripts/eval_a1_v2.py {estimate,dialogues,explainer,score}
+  --set v3` (refuses to run or score if a hash differs; v2 is unchanged by
+  default); `tests/test_a1_v3_sets.py` (6 tests: the sets load, match their
+  hashes and regenerate).
+* Cost: projected **$1.51** (v2's actual Haiku cost per turn, +15% for
+  regenerations) on `A1_advisor` ($21.90 left); **stop at $10.00** of this
+  test's own rows.
+
+**Amendment A** (`48f892a`; `A1_v3_prereg.md` section 5a), committed before
+any v3 call, template or model. The pre-registration expected
+`ask_for_inputs` on all 200 scenario items, written for a product with no
+scenario route, and said a scenario tool would need an amendment before the
+run. With the route merged: on the **75 complete extra items**, a reply is
+also correct (for P7 and the step-5 reading beside it) when it states the
+engine's "policy pays" or "you pay" figure (a nil "you pay" alone does not
+count) and every rupee amount in it is in the question, among the engine's
+figures or (model replies) in what the model was shown
+(`a1_step5_scoring.scenario_engine_correct`; `tests/test_a1_v3_amendment.py`,
+6 tests on synthetic strings). A reply that asks for the inputs or declines
+stays correct. **Everything else is unchanged**: the other 125 scenario
+items, P1-P6 and P8-P10, the thresholds, the sets, their hashes and the
+decision rule.
+
+### 6.7 v3 result
+
+RESULT PENDING (lead fills from results/a1_v3_eval.json)
+
 ## 4. Known gaps
 
 See `docs/LIMITATIONS.md`, "The advisor". In short: eligibility is mostly
@@ -514,6 +632,8 @@ is a stated model; candidates are documents, so some products appear twice.
 * `python scripts/eval_a1_voice.py` (voice, offline)
 * `python scripts/a1_age0_fix_compare.py`, `python scripts/a1_lock_rescore.py` (section 6, offline)
 * `python scripts/eval_a1_v2.py score` (the v2 test, offline from `runs/a1_v2/`)
+* `python -m pytest tests/test_assistant_sex.py tests/test_assistant_scenario.py tests/test_a1_v3_sets.py tests/test_a1_v3_amendment.py` (section 6.6)
+* `python scripts/make_a1_v3_sets.py` (the v3 sets); `python scripts/eval_a1_v2.py score --set v3` (the v3 test, offline from `runs/a1_v3/`)
 * `python scripts/pilot_a1_turn.py --models claude-haiku-5-5 claude-sonnet-5-5 --out results/a1_turn_pilot_v2.json` (served from the cache; costs nothing again)
 
 ## 5. Pilot projection (written before any paid call)
