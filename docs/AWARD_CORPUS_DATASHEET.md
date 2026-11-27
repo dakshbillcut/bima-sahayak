@@ -81,14 +81,16 @@ Two records carry impossible years ("0234", "7022"; date-parse errors).
 
 The map of every dropped id is released as `award_duplicates.jsonl`.
 
-**Personal data. The corpus contains it, unredacted, by the owner's decision (N3).**
+**Personal data. The corpus contains it, unredacted, by the owner's decision (N3), except that ID-shaped numbers are masked (below).**
 * Complainant names appear in 12,791 records; an honorific plus a name in about 12,300; policy numbers in 5,472.
-* Other contact and identity data, counted on the release file on 27 Nov 2026 as records with at least one match of the project redactor's own patterns (`bima.privacy.redact`; pattern matches, not checked by hand, and they over-match):
+* Other contact data, published as it is by the owner's decision (28 Nov 2026), counted on the release file on 27 Nov 2026 as records with at least one match of the project redactor's own patterns (`bima.privacy.redact`; pattern matches, not checked by hand, and they over-match):
   * phone numbers 2,386;
   * an address block 5,838;
-  * email addresses 392;
-  * 12-digit groups written 4-4-4, the shape of an Aadhaar number, 110 (unverified; some may be policy or claim numbers);
-  * PAN-shaped strings 7.
+  * email addresses 392.
+* **ID-shaped numbers are masked in this release** (28 Nov 2026; Aadhaar numbers must not be displayed publicly). With the same patterns:
+  * every 12-digit group written 4-4-4 (the shape of an Aadhaar number) is replaced by `[AADHAAR-SHAPED NUMBER REMOVED]`: **37 occurrences in 24 records**. The 158 groups that are the tail of a complaint or award number (after `-`, `/`, a dash, or `L- `) are kept. Of the 37, a read of each: 2 are labelled Aadhaar numbers, about 10 are parts of credit-card numbers, about 19 are parts of policy numbers in policy tables, and the rest are a toll-free number, two cells of a numeric table and two complaint-number lists. None is a date or an amount;
+  * every PAN-shaped string (five letters, four digits, a letter) is replaced by `[PAN-SHAPED STRING REMOVED]`: **8 occurrences in 7 records** (7 PAN numbers and one agent code).
+  * The `n_chars` field still counts the text before masking. Other 16-digit card numbers written without spaces are not masked.
 * Many awards state a medical condition, which is sensitive personal data under India's Digital Personal Data Protection Act, 2023.
 * The awards were published by the Council for Insurance Ombudsmen itself.
 
@@ -134,13 +136,13 @@ See "Uses" and `docs/PERMISSIONS.md`.
 
 ## Distribution
 
-* **Release:** Hugging Face dataset **`dakshchpra12/bima-sahayak-ombudsman-awards`**, <https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards> (owner's decision L5, 26 Nov 2026). Files over 50 MB are stored there with Git LFS, never in the project's git history.
+* **Release:** public Hugging Face dataset **`dakshchpra12/bima-sahayak-ombudsman-awards`**, <https://huggingface.co/datasets/dakshchpra12/bima-sahayak-ombudsman-awards> (owner's decision L5, 26 Nov 2026; public from 28 Nov 2026). Files over 50 MB are stored there with Git LFS, never in the project's git history.
 * **Files:**
   * `awards.jsonl` (combined, with `corpus`), `awards.duckdb`;
   * `award_duplicates.jsonl`, `award_sources.csv`;
   * `MANIFEST.json` (sha256 of each file);
   * this datasheet (`DATASHEET.md`, and again as the dataset card `README.md`), and `rebuild_award_corpus.py`.
-* **Licence:** **to be decided by the owner** (`docs/PERMISSIONS.md`). The Council publishes no reuse licence for the award texts.
+* **Licence:** **No licence granted; research use only** (the owner's statement, 28 Nov 2026). The Council for Insurance Ombudsmen publishes no reuse licence for the award texts, and this release grants none.
 * **Takedown:** write to **dc163@snu.edu.in**. Requests from named individuals will be handled by removing their records in the next version, with a changelog entry.
 
 ## Maintenance

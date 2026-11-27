@@ -1,8 +1,9 @@
 # Permissions and licence status
 
-**Status (27 Nov 2026): the professor's permission is recorded (§1, owner's
-confirmation of 26 Nov 2026, decision L4), and the award corpus may be published
-(decision L5). A licence statement for the release is still open (§0, item 4).
+**Status (28 Nov 2026): the professor's permission is recorded (§1, owner's
+confirmation of 26 Nov 2026, decision L4), the award corpus is published (decision
+L5), and its licence statement is "No licence granted; research use only" (§0,
+item 4, owner, 28 Nov 2026).
 Everything else in this file that says "not cleared" still applies to every
 other source.**
 
@@ -32,7 +33,8 @@ Track B on 11 November 2026; §1 confirmation and §0 status updated on 27 Novem
 1. **The professor's permission in writing.** **Done:** recorded in §1 as the owner's confirmation of 26 Nov 2026 (L4); the written proof is attached to the final report.
 2. **The destination:** **done:** a Hugging Face dataset under the owner's account, `dakshchpra12/bima-sahayak-ombudsman-awards` (L5; account name read from the token with `whoami`).
 3. **A takedown contact address** for the datasheet: **done:** `dc163@snu.edu.in`, given by the owner for this purpose (L5).
-4. **A licence statement**, or an explicit "no licence granted; research use", for the release. **Still open:** L4 and L5 don't state one, and the Council publishes no reuse licence.
+4. **A licence statement**, or an explicit "no licence granted; research use", for the release. **Done (owner, 28 Nov 2026):** "No licence granted; research use only". It is on the dataset card and in the datasheet.
+5. **ID-shaped numbers (lead's decision, 28 Nov 2026):** Aadhaar-shaped 4-4-4 digit groups and PAN-shaped strings are masked in the release file (`scripts/package_award_corpus.py`, `mask_ids`). The owner chose to publish names, phone numbers, address blocks and emails as they are.
 
 **Recorded so the decision is made knowingly, not reopened.** The awards name complainants, and many state a medical condition. Under India's Digital Personal Data Protection Act, 2023, health information is personal data, and the §1 caveat about the publishers' copyright still applies. The datasheet (`docs/AWARD_CORPUS_DATASHEET.md`) says what the corpus contains, gives a takedown route, and lists uses it is not for.
 
