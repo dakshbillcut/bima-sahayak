@@ -1,8 +1,64 @@
 {
-  "precision_target": 0.80,
-  "threshold_set": "silver_dev",
-  "threshold_status": "provisional: silver-dev labels are two models' agreement; switch threshold_set to the human dev set when C4 is done",
-  "threshold_floor": 0.50,
+  "precision_target": 0.8,
+  "threshold_set": "human_cv",
+  "threshold_status": "human labels (Daksh and Amey, interim gold until adjudication), thresholds by 5-fold cross-validation grouped by document; a flag is shown as a flag only where the 95% bootstrap interval of out-of-fold precision (unweighted and stratum-weighted) is above 0.8. Supported: none; every other flag is shown only as 'possible' and stays provisional (reports/B6_dicey_terms.md \u00a72.2)",
+  "threshold_floor": 0.5,
   "min_predictions_above_threshold": 10,
-  "market_worse_than_pct": 75
+  "market_worse_than_pct": 75,
+  "threshold_model": "answerdotai/ModernBERT-large (B6), mean of seeds 0-4, retrained on silver v2 (B6 item 3)",
+  "threshold_source": "results/b6_gold_scores.json -> item2.classifier",
+  "flags": {
+    "ambiguous": {
+      "threshold": null,
+      "threshold_all_labelled_rule": null,
+      "labelled": 268,
+      "positives": 17,
+      "oof_predicted": 0,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_recall": 0.0,
+      "supported": false
+    },
+    "discretionary": {
+      "threshold": null,
+      "threshold_all_labelled_rule": null,
+      "labelled": 268,
+      "positives": 9,
+      "oof_predicted": 0,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_recall": 0.0,
+      "supported": false
+    },
+    "undefined_term": {
+      "threshold": null,
+      "threshold_all_labelled_rule": null,
+      "labelled": 259,
+      "positives": 22,
+      "oof_predicted": 0,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_recall": 0.0,
+      "supported": false
+    },
+    "hidden_limitation": {
+      "threshold": null,
+      "threshold_all_labelled_rule": null,
+      "labelled": 266,
+      "positives": 4,
+      "oof_predicted": 0,
+      "oof_precision": null,
+      "oof_precision_ci": null,
+      "oof_precision_weighted": null,
+      "oof_precision_weighted_ci": null,
+      "oof_recall": 0.0,
+      "supported": false
+    }
+  }
 }

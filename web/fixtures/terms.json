@@ -28,17 +28,28 @@
     "flags": {
       "ambiguous": {
         "why": "This clause can be read two ways, and the two readings pay different amounts.",
-        "threshold": 0.63,
-        "precision_on_silver_dev": 0.8027,
+        "threshold": null,
+        "precision": null,
+        "threshold_basis": "human_cv",
         "provisional": true,
-        "flagged": [
+        "flagged": [],
+        "flagged_total": 0,
+        "possible": [
+          {
+            "clause_id": "a8c45d23cf55:c4",
+            "page": 8,
+            "heading": "12",
+            "text": "12. Maternity \u2013 Code Excl 18: a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. Specific Exclusions",
+            "probability": 1.0,
+            "status": "possible"
+          },
           {
             "clause_id": "a8c45d23cf55:c17.p5",
             "page": 8,
             "heading": "26",
             "text": "Fraud: lf any claim made by the insured person, is in any respect fraudulent, or if any false statement, or declaration is made or used in support thereof, or if any fraudulent means or devices are used by the insured person or anyone acting on his/her behalf to obtain any benefit under this policy, all benefits under this policy and the premium paid shall be forfeited. Any amount already paid against claims made under this policy but which are found fraudulent later shall be repaid by all recipient(s)/policyholder(s), who has made that particular claim, who shall be jointly and severally liable for such repayment to the insurer.",
             "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c17.p6",
@@ -46,74 +57,35 @@
             "heading": "26",
             "text": "For the purpose of this clause, the expression \"fraud\" means any of the following acts committed by the insured person or by his agent or the hospital/doctor/any other party acting on behalf of the insured person, with intent to deceive the insurer or to induce the insurer to issue an insurance policy: a) the suggestion, as a fact of that which is not true and which the insured person does not believe to be true; b) the active concealment of a fact by the insured person having knowledge or belief of the fact; c) any other act fitted to deceive; and d) any such act or omission as the law specially declares to be fraudulent The Company shall not repudiate the claim and / or forfeit the policy benefits on the ground of Fraud, if the insured person / beneficiary can prove that the misstatement was true to the best of his knowledge and there was no deliberate intention to suppress the fact or that such misstatement of or suppression of material fact are within the knowledge of the insurer. 6. Cancellation: Applicable for Section I i. Where policy term is less than 1 year- no refunds will be given on cancellation where the chosen term is less than 1 year. ii. Where the policy term is 1 year or more, the Insured may cancel the policy by providing a notice of 7 days, and in such an event, the Company shall refund the premium for the unexpired policy period as per the rates provided under the below tables showing cancellation charges. iii.",
             "probability": 1.0,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p15",
-            "page": 1,
-            "heading": null,
-            "text": "Coverage under the policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer. 2. Specified disease/procedure waiting period \u2013 Code Excl 02: A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. The expenses on treatment of Cataract, Hysterectomy for Menorrhagia or Fibromyom, Knee replacement Surgery (other than caused by an accident), Joint Replacement Surgery(other than caused by an accident), Prolapse of intervertibral disc(other than caused by accident), Varicose veins and Varicose ulcers. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. The expenses on treatment of diseases such as Benign Prostate Hypertrophy, Hernia, Hydrocele, Congenital Internal disease/defect, Fistula in anus, Piles, Sinusitis and related disorders, Gallstones and renal stones removal are not payable. B. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. C.",
-            "probability": 0.999,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c4",
-            "page": 8,
-            "heading": "12",
-            "text": "12. Maternity \u2013 Code Excl 18: a. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. Specific Exclusions",
-            "probability": 0.999,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c18",
-            "page": 12,
-            "heading": "10",
-            "text": "10. Moratorium Period (Applicable for Section II): After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of sums insured only on the enhanced limits.",
-            "probability": 0.998,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c30",
-            "page": 13,
-            "heading": "22",
-            "text": "22. Package Charges: The Company's liability in respect of package charges will be restricted to 80% of such amount. (Package charges refer to charges that are not advertised in the Schedule of the Hospital) Where Package rates are charged the Post-Hospitalisation benefit will be calculated after taking the room and boarding charges at 2% of the sum insured per day",
-            "probability": 0.998,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c17.p9",
-            "page": 8,
-            "heading": "26",
-            "text": "In the likelihood of this product being withdrawn in future, the Company will intimate the insured person about the same 90 days prior to expiry of the policy ii. lnsured Person will have the option to migrate to similar health insurance product available with the Company at the time of renewal with all the accrued continuity benefits such as cumulative bonus, waiver of waiting period as per IRDAI guidelines, provided the policy has been maintained without a break",
-            "probability": 0.997,
-            "status": "flag"
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c1.p9",
             "page": 1,
             "heading": null,
             "text": "Section I \u2013 HIV Cover Section The insured person shall contract the covered disease / illness/ accidental injuries as defined herein, the Company will pay to the Insured the limit mentioned in the Schedule as a lump sum. In the event of any claim becoming admissible under this insurance, the Company will pay to the Insured as follows:- The lump-sum amount as specified in the Policy Schedule for the covered disease / illness / accidental injuries, subject to terms, conditions, limitations and exclusions mentioned therein, if the Insured Person is declared as having reached the stage of AIDS (if the cd4 count falls below 150) as defined herein and the same is diagnosed and certified by a team of doctors appointed / nominated by the Company after conducting appropriate test(s) and during the Period of Insurance and if all of the following conditions are satisfied. The stage of AIDS experienced by the Insured Person is the first incidence; and The signs or symptoms experienced by the Insured Person commenced more than 90 days (ninety days) following the Commencement Date of the policy. The Insured Person subjects himself/herself to examination by the panel doctor of the Company and AIDS is confirmed by the panel doctor. Only one lump sum payment shall be provided during the Insured Person\u2019s lifetime regardless of the number of treatments undergone by the Insured Person.",
-            "probability": 0.996,
-            "status": "flag"
+            "probability": 0.999,
+            "status": "possible"
           }
         ],
-        "flagged_total": 18,
-        "possible": [],
-        "possible_not_listed": 0
+        "possible_not_listed": 14
       },
       "discretionary": {
         "why": "The insurer's own opinion or satisfaction decides this, with nothing in the text to check that decision against.",
-        "threshold": 0.5,
-        "precision_on_silver_dev": 0.9012,
+        "threshold": null,
+        "precision": null,
+        "threshold_basis": "human_cv",
         "provisional": true,
-        "flagged": [
+        "flagged": [],
+        "flagged_total": 0,
+        "possible": [
           {
             "clause_id": "a8c45d23cf55:c17.p3",
             "page": 8,
             "heading": "26",
             "text": "However the Company will examine and relax the time limit mentioned in these conditions depending upon the merits of the case. E. Documents to be submitted for Reimbursement: The reimbursement claim is to be supported with the following documents and submitted within the prescribed time limit. a. Duly completed claim form, and b. Pre Admission investigations and treatment papers. c. Discharge Summary from the hospital in original d. Cash receipts from hospital, chemists e. Cash receipts and reports for tests done f. Receipts from doctors, surgeons, anaesthetist g. Certificate from the attending doctor regarding the diagnosis. h. Copy of PAN card i. KYC (Identity proof with Address) of the proposer, as per AML Guidelines j. NEFT documents viz., Customer name, Bank Account No., Name of the Bank, IFSC code k. CKYC No. of the proposer (if available) Note: For assistance call 24 hours help-line 044-69006900 or Toll Free No. 1800 425 2255, Senior Citizens may call at 044-40020888 3. Complete Discharge: Any payment to the policyholder, insured person or his/ her nominees or his/ her legal representative or assignee or to the Hospital, as the case may be, for any benefit under the policy shall be a valid discharge towards payment of claim by the Company to the extent of that amount for the particular claim 4.",
             "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c33.p1",
@@ -121,7 +93,15 @@
             "heading": "25",
             "text": "25. Conditions Applicable for Section I 1. This policy is available for all persons irrespective of age. However, the Company can decline cover to any persons subsequent to pre-insurance medical tests. 2. The renewals shall be automatic provided the renewal premium is paid before expiry of the current policy. The yearly renewal premiums may vary over the period as and when this policy product is reviewed and amended with the clearance of the Statutory Authorities. 3. Pre-insurance medical tests are a pre-condition for all persons also who are included for the first time under this insurance, at the time of renewal of the policy. Insurer can decline cover for any person or persons based on the outcome of such tests. 4. The Insured shall obtain and furnish the Company with all documents upon which a claim is based and shall also give the Company such additional information and assistance as the Company may require in dealing with the claim. 5. The findings of such medical team shall be final and binding in deciding the admissibility of a claim. 6. Automatic Termination: This policy shall terminate in respect of the relevant Insured person immediately on the earlier of the following events: a) Upon the death of the relevant Insured person b) Upon payment of benefit under the policy in respect of the relevant Insured person. 7. Limitation:",
             "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
+          },
+          {
+            "clause_id": "a8c45d23cf55:c34.p1",
+            "page": 14,
+            "heading": "26",
+            "text": "26. SPECIAL CONDITIONS: UNDER SECTION I The eligibility of a claim under the policy must be confirmed by a registered medical practitioner as defined herein and must be supported by clinical and laboratory evidence acceptable to the Company. Insurance under this policy shall cease upon payment of the compensation as provided herein and no further payment will be made for any consequent disease or dependent disease. Payment of claims will be made to the Insured whose discharge shall be final and binding. It is for the Insured to decide to pass on the benefit of a claim to the claimant either by way of treatment or cash in lieu thereof. Waiting Period- No claim for compensation will become payable if illness/disease/condition specified in the policy incepts or manifests during the first 90 days of the inception of the policy. In the event of renewal with the Company this 90 days limit shall not apply. List of Ombudsman Office Details Jurisdiction of Office Union Territory, District) AHMEDABAD Office of the Insurance Ombudsman, Jeevan Prakash Building, 6th floor, Tilak Marg, Relief Road, Gujarat, Dadra & Nagar Haveli, Daman and Diu. List of Ombudsman Office Details Jurisdiction of Office Union Territory, District) AHMEDABAD \u2013 380 001. Tel.: 079 - 25501201/02/05/06 Email: bimalokpal.ahmedabad@cioins.co.in BENGALURU Office of the Insurance Ombudsman, Jeevan Soudha Building,PID No. 57-27-N-19 Ground Floor, 19/19, 24th Main Road, JP Nagar, Ist Phase, Bengaluru \u2013 560 078.",
+            "probability": 1.0,
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c1.p8",
@@ -129,58 +109,27 @@
             "heading": null,
             "text": "Diagnosis means diagnosis by a registered medical practitioner, supported by clinical, radiological, histological, histo-pathological and laboratory evidence and also surgical evidence wherever applicable, acceptable to the Company. HIV: HIV means Human Immuno Virus. In-Patient: In-Patient means an Insured Person who is admitted to Hospital and stays there for a minimum period of 24 hours for the sole purpose of receiving treatment. Insured: Insured means Government or Non-Governmental Organization or Agencies active in the field of serving the cause of people with HIV / AIDS which has proposed this policy and who remits the premium with service tax, as applicable, to the Company under this policy. Insured Person: Insured Person means the name/s of persons shown in the schedule of the Policy who are covered under this policy, for whom the insurance is proposed, appropriate premium is paid. Pre-Insurance medical test: Pre-Insurance medical test means the clinical and laboratorial tests including CD4 test and/or HIV Viral Load Test or any other test as may be required, conducted on the Insured persons, to establish HIV infection and also to rule out the stage of AIDS. C. COVERAGE In consideration of the premium paid in full and subject to the terms and conditions as set out in the Schedule with all its Parts, the Company by this Policy agrees as under :- 1.",
             "probability": 0.999,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c34.p1",
-            "page": 14,
-            "heading": "26",
-            "text": "26. SPECIAL CONDITIONS: UNDER SECTION I The eligibility of a claim under the policy must be confirmed by a registered medical practitioner as defined herein and must be supported by clinical and laboratory evidence acceptable to the Company. Insurance under this policy shall cease upon payment of the compensation as provided herein and no further payment will be made for any consequent disease or dependent disease. Payment of claims will be made to the Insured whose discharge shall be final and binding. It is for the Insured to decide to pass on the benefit of a claim to the claimant either by way of treatment or cash in lieu thereof. Waiting Period- No claim for compensation will become payable if illness/disease/condition specified in the policy incepts or manifests during the first 90 days of the inception of the policy. In the event of renewal with the Company this 90 days limit shall not apply. List of Ombudsman Office Details Jurisdiction of Office Union Territory, District) AHMEDABAD Office of the Insurance Ombudsman, Jeevan Prakash Building, 6th floor, Tilak Marg, Relief Road, Gujarat, Dadra & Nagar Haveli, Daman and Diu. List of Ombudsman Office Details Jurisdiction of Office Union Territory, District) AHMEDABAD \u2013 380 001. Tel.: 079 - 25501201/02/05/06 Email: bimalokpal.ahmedabad@cioins.co.in BENGALURU Office of the Insurance Ombudsman, Jeevan Soudha Building,PID No. 57-27-N-19 Ground Floor, 19/19, 24th Main Road, JP Nagar, Ist Phase, Bengaluru \u2013 560 078.",
-            "probability": 0.998,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p9",
-            "page": 1,
-            "heading": null,
-            "text": "Section I \u2013 HIV Cover Section The insured person shall contract the covered disease / illness/ accidental injuries as defined herein, the Company will pay to the Insured the limit mentioned in the Schedule as a lump sum. In the event of any claim becoming admissible under this insurance, the Company will pay to the Insured as follows:- The lump-sum amount as specified in the Policy Schedule for the covered disease / illness / accidental injuries, subject to terms, conditions, limitations and exclusions mentioned therein, if the Insured Person is declared as having reached the stage of AIDS (if the cd4 count falls below 150) as defined herein and the same is diagnosed and certified by a team of doctors appointed / nominated by the Company after conducting appropriate test(s) and during the Period of Insurance and if all of the following conditions are satisfied. The stage of AIDS experienced by the Insured Person is the first incidence; and The signs or symptoms experienced by the Insured Person commenced more than 90 days (ninety days) following the Commencement Date of the policy. The Insured Person subjects himself/herself to examination by the panel doctor of the Company and AIDS is confirmed by the panel doctor. Only one lump sum payment shall be provided during the Insured Person\u2019s lifetime regardless of the number of treatments undergone by the Insured Person.",
-            "probability": 0.995,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c17.p2",
-            "page": 8,
-            "heading": "26",
-            "text": "Once all the details are furnished, the Company will process the request as per the terms and conditions as well as the exclusions therein and either approve or reject the request based on the merits. ix. In case of emergency hospitalization information to be given within 24 hours after hospitalization x. Cashless facility can be availed only in networked Hospitals xi. KYC (Identity proof with Address) of the proposer, as per AML Guidelines Denial of a Pre-authorization request is in no way to be construed as denial of treatment or denial of coverage. The Insured Person can go ahead with the treatment, settle the hospital bills and submit the claim for a permissible reimbursement. In non-network hospitals payment must be made up-front by Insured /Insured Person and then reimbursement will be effected on submission of documents upon its admissibility. C. For Reimbursement claims: Time limit for submission of Sl.No. Type of Claim Prescribed time limit Reimbursement of hospitalization, day care and pre hospitalization expenses Claim must be filed within 15 days from the date of discharge from the Hospital. D. Notification of Claim: Upon the happening of the event, notice with full particulars shall be sent to the Company within 24 hours from the date of occurrence of the event irrespective of whether the event is likely to give rise to a claim under the policy or not. Note: Conditions C and D are precedent to admission of liability under the policy.",
-            "probability": 0.957,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c21",
-            "page": 12,
-            "heading": "13",
-            "text": "13. The Insured Person/s shall obtain and furnish the Company with all original bills, receipts and other documents upon which a claim is based and shall also give the Company such additional information and assistance as the Company may require in dealing with the claim.",
-            "probability": 0.872,
-            "status": "flag"
+            "status": "possible"
           }
         ],
-        "flagged_total": 7,
-        "possible": [],
-        "possible_not_listed": 0
+        "possible_not_listed": 3
       },
       "undefined_term": {
         "why": "A word that decides cover is not defined, or is defined by an open standard such as 'reasonable' or 'necessary'.",
-        "threshold": 0.5,
-        "precision_on_silver_dev": 0.9002,
+        "threshold": null,
+        "precision": null,
+        "threshold_basis": "human_cv",
         "provisional": true,
-        "flagged": [
+        "flagged": [],
+        "flagged_total": 0,
+        "possible": [
           {
             "clause_id": "a8c45d23cf55:c1.p1",
             "page": 1,
             "heading": null,
             "text": "STAR NET PLUS A. PREAMBLE The Proposal, Declaration and other documents if any given by the proposer forms the basis of this policy of insurance B. DEFINITIONS Standard Definitions Any one illness: Any one illness means continuous period of illness and includes relapse within 45 days from the date of last consultation with the Hospital/Nursing Home where treatment was taken. AYUSH Treatment: AYUSH Treatment refers to the medical and / or hospitalization treatments given under 'Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homeopathy systems. AYUSH Day Care Centre: AYUSH Day Care Centre means and includes Community Health Centre (CHC), Primary Health Centre (PHC), Dispensary, Clinic, Polyclinic or any such health centre which is registered with the local authorities, wherever applicable and having facilities for carrying out treatment procedures and medical or surgical/para-surgical interventions or both under the supervision of registered AYUSH Medical Practitioner (s) on day care basis without in-patient services and must comply with all the following criterion: i. Having qualified registered AYUSH Medical Practitioner(s) in charge; ii. Having dedicated AYUSH therapy sections as required and/or has equipped operation theatre where surgical procedures are to be carried out; iii. Maintaining daily records of the patients and making them accessible to the insurance company\u2019s authorized representative. AYUSH Hospital:",
             "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c1.p2",
@@ -188,7 +137,7 @@
             "heading": null,
             "text": "An AYUSH Hospital is a healthcare facility wherein medical/surgical/para-surgical treatment procedures and interventions are carried out by AYUSH Medical Practitioner(s) comprising of any of the following: a. Central or State Government AYUSH Hospital; or b. Teaching hospital attached to AYUSH College recognized by the Central Government/Central Council of Indian Medicine/Central Council for Homeopathy; or c. AYUSH Hospital, standalone or co-located with in-patient healthcare facility of any recognized system of medicine, registered with the local authorities, wherever applicable, and is under the supervision of a qualified registered AYUSH Medical Practitioner and must comply with all the following criterion: i. Having at least 5 in-patient beds; ii. Having qualified AYUSH Medical Practitioner in charge round the clock; iii. Having dedicated AYUSH therapy sections as required and/or has equipped operation theatre where surgical procedures are to be carried out; iv. Maintaining daily records of the patients and making them accessible to the insurance company\u2019s authorized representative. Break in policy means the period of gap that occurs at the end of the existing policy term/instalment premium due date, when the premium due for renewal on a given policy or instalment premium due is not paid on or before the premium renewal date or Grace Period. Co-Payment:",
             "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c1.p4",
@@ -196,7 +145,7 @@
             "heading": null,
             "text": "A hospital means any institution established for in-patient care and day care treatment of illness and/or injuries and which has been registered as a hospital with the local authorities under Clinical Establishments (Registration and Regulation) Act 2010 or under enactments specified under the Schedule of Section 56(1) of the said act Or complies with all minimum criteria as under: i) has qualified nursing staff under its employment round the clock; ii) has at least 10 in-patient beds in towns having a population of less than 10,00,000 and at least 15 in- patient beds in all other places; iii) has qualified medical practitioner(s) in charge round the clock; iv) has a fully equipped operation theatre of its own where surgical procedures are carried out; v) maintains daily records of patients and makes these accessible to the insurance company\u2019s authorized personnel; Medical Practitioner: Medical Practitioner means a person who holds a valid registration from the Medical Council of any State or Medical Council of India or Council for Indian Medicine or for Homeopathy set up by the Government of India or a State Government and is thereby entitled to practice medicine within its jurisdiction; and is acting within its scope and jurisdiction of license. Migration (Applicable for Section II):",
             "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c1.p6",
@@ -204,98 +153,57 @@
             "heading": null,
             "text": "Post-hospitalization Medical Expenses means medical expenses incurred during pre-defined number of days immediately after the insured person is discharged from the hospital provided that: i. Such Medical Expenses are for the same condition for which the insured person\u2019s hospitalization was required, and ii. The inpatient hospitalization claim for such hospitalization is admissible by the insurance company. Qualified Nurse: Qualified nurse means a person who holds a valid registration from the Nursing Council of India or the Nursing Council of any state in India. Reasonable and Customary Charges: Reasonable and Customary charges means the charges for services or supplies, which are the standard charges for the specific provider and consistent with the prevailing charges in the geographical area for identical or similar services, taking into account the nature of the illness / injury involved. Specific waiting period: Specific waiting period means a period up to 36 months from the commencement of a health insurance policy during which period specified diseases/treatments (except due to an accident) are not covered. On completion of the period, diseases/treatments shall be covered provided the policy has been continuously renewed without any break. Surgery or Surgical Procedure:",
             "probability": 1.0,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p8",
-            "page": 1,
-            "heading": null,
-            "text": "Diagnosis means diagnosis by a registered medical practitioner, supported by clinical, radiological, histological, histo-pathological and laboratory evidence and also surgical evidence wherever applicable, acceptable to the Company. HIV: HIV means Human Immuno Virus. In-Patient: In-Patient means an Insured Person who is admitted to Hospital and stays there for a minimum period of 24 hours for the sole purpose of receiving treatment. Insured: Insured means Government or Non-Governmental Organization or Agencies active in the field of serving the cause of people with HIV / AIDS which has proposed this policy and who remits the premium with service tax, as applicable, to the Company under this policy. Insured Person: Insured Person means the name/s of persons shown in the schedule of the Policy who are covered under this policy, for whom the insurance is proposed, appropriate premium is paid. Pre-Insurance medical test: Pre-Insurance medical test means the clinical and laboratorial tests including CD4 test and/or HIV Viral Load Test or any other test as may be required, conducted on the Insured persons, to establish HIV infection and also to rule out the stage of AIDS. C. COVERAGE In consideration of the premium paid in full and subject to the terms and conditions as set out in the Schedule with all its Parts, the Company by this Policy agrees as under :- 1.",
-            "probability": 1.0,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p9",
-            "page": 1,
-            "heading": null,
-            "text": "Section I \u2013 HIV Cover Section The insured person shall contract the covered disease / illness/ accidental injuries as defined herein, the Company will pay to the Insured the limit mentioned in the Schedule as a lump sum. In the event of any claim becoming admissible under this insurance, the Company will pay to the Insured as follows:- The lump-sum amount as specified in the Policy Schedule for the covered disease / illness / accidental injuries, subject to terms, conditions, limitations and exclusions mentioned therein, if the Insured Person is declared as having reached the stage of AIDS (if the cd4 count falls below 150) as defined herein and the same is diagnosed and certified by a team of doctors appointed / nominated by the Company after conducting appropriate test(s) and during the Period of Insurance and if all of the following conditions are satisfied. The stage of AIDS experienced by the Insured Person is the first incidence; and The signs or symptoms experienced by the Insured Person commenced more than 90 days (ninety days) following the Commencement Date of the policy. The Insured Person subjects himself/herself to examination by the panel doctor of the Company and AIDS is confirmed by the panel doctor. Only one lump sum payment shall be provided during the Insured Person\u2019s lifetime regardless of the number of treatments undergone by the Insured Person.",
-            "probability": 1.0,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p10",
-            "page": 1,
-            "heading": null,
-            "text": "The cover for the respective individual will be automatically terminated after the lump sum payment is made as above and the cover for the respective person shall not be renewed. 2. Section II \u2013 Medical Section If during the period stated in the Schedule if the insured person shall contract any disease or suffer from any illness or sustain any bodily injury through accident and if such disease or injury shall require such insured Person, upon the advice of the duly Qualified Physician/Medical Specialist /Medical Practitioner or of duly Qualified Surgeon to incur Hospitalization expenses for medical/surgical treatment at any Nursing Home / Hospital in India as herein defined as an inpatient, the Company will pay to the Insured Person the amount of such expenses as are reasonably and necessarily incurred up-to the limits indicated but not exceeding the sum insured in aggregate in any one period stated in the schedule hereto. A. In the event of any claims becoming admissible under this Scheme, the Company will pay to the Insured Person or the estate of the Insured Person. B. The amount of such expenses as would fall under different heads up to the limits mentioned, and as are reasonably and necessarily incurred thereof by or on behalf of such Insured Person, but not exceeding the Sum insured in aggregate mentioned in the schedule hereto. 1. Room, Boarding Expenses as provided by the Hospital / Nursing Home at 2% of the sum insured. 2. Nursing expenses. 3.",
-            "probability": 1.0,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p15",
-            "page": 1,
-            "heading": null,
-            "text": "Coverage under the policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer. 2. Specified disease/procedure waiting period \u2013 Code Excl 02: A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. The expenses on treatment of Cataract, Hysterectomy for Menorrhagia or Fibromyom, Knee replacement Surgery (other than caused by an accident), Joint Replacement Surgery(other than caused by an accident), Prolapse of intervertibral disc(other than caused by accident), Varicose veins and Varicose ulcers. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. The expenses on treatment of diseases such as Benign Prostate Hypertrophy, Hernia, Hydrocele, Congenital Internal disease/defect, Fistula in anus, Piles, Sinusitis and related disorders, Gallstones and renal stones removal are not payable. B. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase. C.",
-            "probability": 1.0,
-            "status": "flag"
+            "status": "possible"
           }
         ],
-        "flagged_total": 31,
-        "possible": [],
-        "possible_not_listed": 0
+        "possible_not_listed": 27
       },
       "hidden_limitation": {
         "why": "A cap, sub-limit or condition that reduces what is paid, placed where a reader of the benefits and exclusions would not look.",
-        "threshold": 0.5,
-        "precision_on_silver_dev": 0.8222,
+        "threshold": null,
+        "precision": null,
+        "threshold_basis": "human_cv",
         "provisional": true,
-        "flagged": [
+        "flagged": [],
+        "flagged_total": 0,
+        "possible": [
+          {
+            "clause_id": "a8c45d23cf55:c1.p13",
+            "page": 1,
+            "heading": null,
+            "text": "However, this time limit will not apply for Dialysis, Chemotherapy, Radiotherapy, Cataract surgery, Dental Surgery, Lithotripsy (Kidney stone removal) Tonsillectomy, Cutting and Draining of Abscess, Liver Aspiration, Pleural Effusion Aspiration, Colonoscopy, Sclerotheraphy, taken in the Hospital / Nursing Home and the Insured is discharged on the same day. The amount payable respect of the following treatment is up-to the limit mentioned there-against: Cataract surgery - Rs.20000/- in respect of one eye and Rs.30000/- in the entire policy period Lithotripsy (Kidney stone removal) \u2013 Rs.20000/- Tonsillectomy- Rs.7500/- Cutting and Draining of Abscess- Rs.1500/- Liver Aspiration- Rs.2000/- Pleural Effusion Aspiration- Rs.2000/- Sclerotheraphy \u2013 Rs.5000/- Provided the waiver of the minimum period of 24 hours hospitalisation is limited to the above noted treatments only. Note: Company\u2019s liability in respect of all claims admitted during the period of insurance shall not exceed the Sum insured per person mentioned (under Section II \u2013 Medical Section) in the Schedule. D.",
+            "probability": 0.999,
+            "status": "possible"
+          },
           {
             "clause_id": "a8c45d23cf55:c30",
             "page": 13,
             "heading": "22",
             "text": "22. Package Charges: The Company's liability in respect of package charges will be restricted to 80% of such amount. (Package charges refer to charges that are not advertised in the Schedule of the Hospital) Where Package rates are charged the Post-Hospitalisation benefit will be calculated after taking the room and boarding charges at 2% of the sum insured per day",
-            "probability": 0.999,
-            "status": "flag"
+            "probability": 0.998,
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c1.p12",
             "page": 1,
             "heading": null,
             "text": "The expenses payable during the entire policy period for in respect of the following treatment / procedures conditions (either as a day care or as in-patient exceeding 24hrs of admission in the hospital) are covered up to sum insured a) Uterine artery Embolization and HIFU b) Balloon Sinuplasty c) Deep Brain Stimulation d) Oral Chemotherapy ( including pre &Post Hospitalization) e) Immunotherapy-Monoclonal Antibody to be given as injection f) Intra Vitreal injections g) Robotic surgeries h) Stereotactic radio surgeries i) Bronchical Thermoplasty, j) Vaporization of the prostate(Green laser treatment or holmium laser treatment), k) IONM-(Intra Operative Neuro Monitoring) l) Stem cell therapy: Hematopoietic stem cells for bone marrow transplant for haematological conditions 9. AYUSH: In patient Hospitalizations Expenses incurred for treatment of diseases / illness / accidental injuries by system of medicines other than allopathic is payable up to 25% of sum insured. Where package rates are charged by the hospitals the Post-Hospitalisation benefit will be calculated after taking the room and boarding charges at 2% of the Sum Insured per day. Expenses on Hospitalization for minimum period of 24 hours are admissible.",
-            "probability": 0.996,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c1.p13",
-            "page": 1,
-            "heading": null,
-            "text": "However, this time limit will not apply for Dialysis, Chemotherapy, Radiotherapy, Cataract surgery, Dental Surgery, Lithotripsy (Kidney stone removal) Tonsillectomy, Cutting and Draining of Abscess, Liver Aspiration, Pleural Effusion Aspiration, Colonoscopy, Sclerotheraphy, taken in the Hospital / Nursing Home and the Insured is discharged on the same day. The amount payable respect of the following treatment is up-to the limit mentioned there-against: Cataract surgery - Rs.20000/- in respect of one eye and Rs.30000/- in the entire policy period Lithotripsy (Kidney stone removal) \u2013 Rs.20000/- Tonsillectomy- Rs.7500/- Cutting and Draining of Abscess- Rs.1500/- Liver Aspiration- Rs.2000/- Pleural Effusion Aspiration- Rs.2000/- Sclerotheraphy \u2013 Rs.5000/- Provided the waiver of the minimum period of 24 hours hospitalisation is limited to the above noted treatments only. Note: Company\u2019s liability in respect of all claims admitted during the period of insurance shall not exceed the Sum insured per person mentioned (under Section II \u2013 Medical Section) in the Schedule. D.",
-            "probability": 0.993,
-            "status": "flag"
+            "probability": 0.995,
+            "status": "possible"
           },
           {
             "clause_id": "a8c45d23cf55:c17.p2",
             "page": 8,
             "heading": "26",
             "text": "Once all the details are furnished, the Company will process the request as per the terms and conditions as well as the exclusions therein and either approve or reject the request based on the merits. ix. In case of emergency hospitalization information to be given within 24 hours after hospitalization x. Cashless facility can be availed only in networked Hospitals xi. KYC (Identity proof with Address) of the proposer, as per AML Guidelines Denial of a Pre-authorization request is in no way to be construed as denial of treatment or denial of coverage. The Insured Person can go ahead with the treatment, settle the hospital bills and submit the claim for a permissible reimbursement. In non-network hospitals payment must be made up-front by Insured /Insured Person and then reimbursement will be effected on submission of documents upon its admissibility. C. For Reimbursement claims: Time limit for submission of Sl.No. Type of Claim Prescribed time limit Reimbursement of hospitalization, day care and pre hospitalization expenses Claim must be filed within 15 days from the date of discharge from the Hospital. D. Notification of Claim: Upon the happening of the event, notice with full particulars shall be sent to the Company within 24 hours from the date of occurrence of the event irrespective of whether the event is likely to give rise to a claim under the policy or not. Note: Conditions C and D are precedent to admission of liability under the policy.",
-            "probability": 0.937,
-            "status": "flag"
-          },
-          {
-            "clause_id": "a8c45d23cf55:c17.p7",
-            "page": 8,
-            "heading": "26",
-            "text": "The Company may cancel the Policy at any time on grounds of misrepresentation, non-disclosure of material facts, fraud by the Insured Person by giving 15 Days written notice. There would be no refund of premium on cancellation on grounds of misrepresentation, non-disclosure of material facts or fraud. Applicable for Section II i. The Policy Holder may cancel this Policy anytime during the term by giving 7 days written notice. In such an event, The Company shall a. refund proportionate premium for unexpired Policy period, for policy term upto one year and there is no claim (s) made during the Policy period. b. refund premium for the unexpired Policy period, in respect of policies with policy term more than 1 year and risk coverage for such Policy years has not commenced ii. The Company may cancel the Policy at any time on grounds of misrepresentation, non-disclosure of material facts, fraud by the Insured Person by giving 15 Days written notice. There would be no refund of premium on cancellation on grounds of misrepresentation, non-disclosure of material facts or fraud. Note: In case of long term policies the refund will be given after adjusting the long term discount availed by the insured/ policyholder. 7. Migration (Applicable for Section II only):",
-            "probability": 0.841,
-            "status": "flag"
+            "probability": 0.971,
+            "status": "possible"
           }
         ],
-        "flagged_total": 5,
-        "possible": [],
-        "possible_not_listed": 0
+        "possible_not_listed": 1
       }
     },
-    "threshold_status": "provisional: silver-dev labels are two models' agreement; switch threshold_set to the human dev set when C4 is done",
+    "threshold_status": "human labels (Daksh and Amey, interim gold until adjudication), thresholds by 5-fold cross-validation grouped by document; a flag is shown as a flag only where the 95% bootstrap interval of out-of-fold precision (unweighted and stratum-weighted) is above 0.8. Supported: none; every other flag is shown only as 'possible' and stays provisional (reports/B6_dicey_terms.md \u00a72.2)",
     "precision_target": 0.8
   },
   "evidence": {
