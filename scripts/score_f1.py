@@ -6,6 +6,7 @@ from counts, 95% percentile bootstrap over units, 1,000 resamples).
 
     python scripts/score_f1.py a4         # A4 wrongful-deduction detection (unit: letter)
     python scripts/score_f1.py b7         # B7 bill readers, line items (unit: bill)
+    python scripts/score_f1.py b7wrongful # B7 readers, wrongful deductions end to end (unit: bill)
     python scripts/score_f1.py lifespec   # LifeSpec precision, recall and F1 (unit: document)
 
 C1 / R6 is not here: its F1 is computed inside ``scripts/import_r6_review.py``,
@@ -221,6 +222,88 @@ def run_b7() -> dict:
     return out
 
 
+B7W_OUT = ROOT / "results" / "b7_wrongful_f1.json"
+
+
+def run_b7_wrongful(out_path: Path = B7W_OUT) -> dict:
+    """B7 wrongful-deduction F1 per reader, re-run end to end on the stored readings.
+
+    The engine and the audit run again on each stored reading (as
+    ``scripts/rescore_b7_heads.py`` does; no reading repeated, $0). The pooled
+    counts are checked against the published ones: where today's code gives
+    other counts than the file the headline cites, the row says so and the
+    headline's own counts stay the record.
+
+    **The published counts reproduce only with the code they were made with.**
+    Letters v2 were priced by the engine of 16 Nov; today's engine (L8(b)
+    ambulance and later changes) prices some co-pay and room deductions
+    differently, so on today's code even the true lines raise false flags. The
+    record (``results/b7_wrongful_f1.json``) is therefore run on the tree of
+    ``8a87c21`` (the commit of ``results/b7_rescore_after_wordjoin_all.json``),
+    whose counts equal both published files for every arm::
+
+        git archive 8a87c21 src scripts data/benchmarks/b7 results/b7_readers_v2.json | tar -x -C <dir>
+        # copy into <dir>: runs/b7/, results/b7_rescore_after_wordjoin_all.json,
+        # scripts/score_f1.py, src/bima/eval/f1.py; then, in <dir>:
+        python scripts/score_f1.py b7wrongful --out results/b7_wrongful_f1.json
+
+    Run here on today's code it writes ``--out results/b7_wrongful_f1_today.json``.
+    """
+    _check_sums()
+    rescore = _load_script("rescore_b7_heads")
+    b7 = rescore.b7
+    from bima.schemas.claim import ClaimInput
+    from bima.schemas.policy_spec import PolicySpec
+
+    cases = {c["claim_id"]: c for c in json.loads(B7_CASES.read_text(encoding="utf-8"))}
+    letters = json.loads(b7.LETTERS_V2.read_text(encoding="utf-8"))["letters"]
+    refs = {}
+    for k, case in cases.items():
+        claim = ClaimInput.model_validate(case["claim"])
+        refs[k] = b7.engine_on(PolicySpec.model_validate(case["spec"]), claim,
+                               b7.true_lines(claim))[1].payable_amount
+    out = {"synthetic": "every bill and letter is synthetic", "letters": "v2",
+           "unit": "bill (letter); the three qualities of one bill resample together",
+           "arms": {}}
+    inputs = [B7_CASES, b7.LETTERS_V2, B7_RUNS / "SHA256SUMS"]
+    for arm in B7_ARMS[1:]:
+        inputs.append(B7_RUNS / f"{arm}.rows.jsonl")
+        rows = rescore.load_rows(arm)
+        res = {}
+        for mode, pub_path in (("stored", B7_STORED), ("current", B7_CURRENT)):
+            recs, pay = [], 0
+            for r in rows:
+                lines = r["lines"] if mode == "stored" else rescore.current_lines(arm, r)[0]
+                e2e = b7.end_to_end(cases[r["case"]], lines, letters[r["case"]], refs[r["case"]])
+                pay += bool(e2e["payable_exact"])
+                for d in e2e["deductions"]:
+                    flagged = d["verdict"] == "not_supported"
+                    recs.append((r["case"], "deduction", int(flagged and d["wrongful"]),
+                                 int(flagged and not d["wrongful"]),
+                                 int(d["wrongful"] and not flagged)))
+                if not e2e["deductions"]:
+                    recs.append((r["case"], "deduction", 0, 0, 0))
+            rep = f1_report(recs, seed=SEED, unit_name="bill")
+            pub = json.loads(pub_path.read_text(encoding="utf-8"))["arms"].get(arm, {})
+            pub = pub.get(mode, pub) if mode == "current" else pub
+            pw = (pub.get("all") or {}).get("wrongful_deductions")
+            m = rep["micro"]
+            same = bool(pw) and (m["tp"], m["fp"], m["fn"]) == (
+                pw["flagged_true"], pw["flagged_false"], pw["missed"])
+            res[mode] = {"f1": rep, "payable_exact_now": {"k": pay, "n": len(rows)},
+                         "published": ({"tp": pw["flagged_true"], "fp": pw["flagged_false"],
+                                        "fn": pw["missed"], "source": str(pub_path.relative_to(ROOT))}
+                                       if pw else None),
+                         "reproduces_published_counts": same}
+            print(f"{arm:<18} {mode:<8} TP {m['tp']} FP {m['fp']} FN {m['fn']} F1 {m['f1']} "
+                  f"{m['f1_ci']}  published {res[mode]['published']}  same={same}", flush=True)
+        out["arms"][arm] = res
+    out["all_published_counts_reproduced"] = all(
+        m["reproduces_published_counts"] for a in out["arms"].values() for m in a.values())
+    write_json(out_path, out, script=__file__, seed=SEED, inputs=inputs)
+    return out
+
+
 # ------------------------------------------------------------------ LifeSpec
 
 LIFE_P = ROOT / "results" / "life_field_sample.json"
@@ -254,8 +337,12 @@ def run_lifespec() -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("a4", "b7", "lifespec"))
+    ap.add_argument("what", choices=("a4", "b7", "b7wrongful", "lifespec"))
+    ap.add_argument("--out", help="b7wrongful only: output path (default results/b7_wrongful_f1.json)")
     args = ap.parse_args()
+    if args.what == "b7wrongful":
+        run_b7_wrongful(ROOT / args.out if args.out else B7W_OUT)
+        return
     {"a4": run_a4, "b7": run_b7, "lifespec": run_lifespec}[args.what]()
 
 

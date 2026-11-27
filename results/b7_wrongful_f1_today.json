@@ -1,0 +1,1042 @@
+{
+  "synthetic": "every bill and letter is synthetic",
+  "letters": "v2",
+  "unit": "bill (letter); the three qualities of one bill resample together",
+  "arms": {
+    "ocr_rules": {
+      "stored": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 104,
+            "fp": 55,
+            "fn": 103,
+            "positives": 207,
+            "precision": 0.6541,
+            "recall": 0.5024,
+            "f1": 0.5683,
+            "f1_ci": [
+              0.4683,
+              0.6667
+            ],
+            "precision_ci": [
+              0.553,
+              0.7513
+            ],
+            "recall_ci": [
+              0.3912,
+              0.6198
+            ]
+          },
+          "macro": {
+            "f1": 0.5683,
+            "f1_ci": [
+              0.4683,
+              0.6667
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.5683,
+            "f1_ci": [
+              0.4683,
+              0.6667
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 104,
+              "fp": 55,
+              "fn": 103,
+              "positives": 207,
+              "precision": 0.6541,
+              "recall": 0.5024,
+              "f1": 0.5683,
+              "f1_ci": [
+                0.4683,
+                0.6667
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 232,
+          "n": 600
+        },
+        "published": {
+          "tp": 104,
+          "fp": 37,
+          "fn": 103,
+          "source": "results\\b7_readers_v2.json"
+        },
+        "reproduces_published_counts": false
+      },
+      "current": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 114,
+            "fp": 114,
+            "fn": 93,
+            "positives": 207,
+            "precision": 0.5,
+            "recall": 0.5507,
+            "f1": 0.5241,
+            "f1_ci": [
+              0.4363,
+              0.6137
+            ],
+            "precision_ci": [
+              0.4091,
+              0.5931
+            ],
+            "recall_ci": [
+              0.4429,
+              0.6619
+            ]
+          },
+          "macro": {
+            "f1": 0.5241,
+            "f1_ci": [
+              0.4363,
+              0.6137
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.5241,
+            "f1_ci": [
+              0.4363,
+              0.6137
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 114,
+              "fp": 114,
+              "fn": 93,
+              "positives": 207,
+              "precision": 0.5,
+              "recall": 0.5507,
+              "f1": 0.5241,
+              "f1_ci": [
+                0.4363,
+                0.6137
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 444,
+          "n": 600
+        },
+        "published": {
+          "tp": 114,
+          "fp": 59,
+          "fn": 93,
+          "source": "results\\b7_rescore_after_wordjoin_all.json"
+        },
+        "reproduces_published_counts": false
+      }
+    },
+    "ocr_llm_haiku55": {
+      "stored": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 113,
+            "fp": 86,
+            "fn": 94,
+            "positives": 207,
+            "precision": 0.5678,
+            "recall": 0.5459,
+            "f1": 0.5567,
+            "f1_ci": [
+              0.4687,
+              0.6386
+            ],
+            "precision_ci": [
+              0.467,
+              0.6667
+            ],
+            "recall_ci": [
+              0.4444,
+              0.6554
+            ]
+          },
+          "macro": {
+            "f1": 0.5567,
+            "f1_ci": [
+              0.4687,
+              0.6386
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.5567,
+            "f1_ci": [
+              0.4687,
+              0.6386
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 113,
+              "fp": 86,
+              "fn": 94,
+              "positives": 207,
+              "precision": 0.5678,
+              "recall": 0.5459,
+              "f1": 0.5567,
+              "f1_ci": [
+                0.4687,
+                0.6386
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 469,
+          "n": 600
+        },
+        "published": {
+          "tp": 113,
+          "fp": 31,
+          "fn": 94,
+          "source": "results\\b7_readers_v2.json"
+        },
+        "reproduces_published_counts": false
+      },
+      "current": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 114,
+            "fp": 84,
+            "fn": 93,
+            "positives": 207,
+            "precision": 0.5758,
+            "recall": 0.5507,
+            "f1": 0.563,
+            "f1_ci": [
+              0.4733,
+              0.6455
+            ],
+            "precision_ci": [
+              0.4724,
+              0.6826
+            ],
+            "recall_ci": [
+              0.447,
+              0.6618
+            ]
+          },
+          "macro": {
+            "f1": 0.563,
+            "f1_ci": [
+              0.4733,
+              0.6455
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.563,
+            "f1_ci": [
+              0.4733,
+              0.6455
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 114,
+              "fp": 84,
+              "fn": 93,
+              "positives": 207,
+              "precision": 0.5758,
+              "recall": 0.5507,
+              "f1": 0.563,
+              "f1_ci": [
+                0.4733,
+                0.6455
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 476,
+          "n": 600
+        },
+        "published": {
+          "tp": 114,
+          "fp": 25,
+          "fn": 93,
+          "source": "results\\b7_rescore_after_wordjoin_all.json"
+        },
+        "reproduces_published_counts": false
+      }
+    },
+    "ocr_llm_flashlite": {
+      "stored": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 113,
+            "fp": 87,
+            "fn": 94,
+            "positives": 207,
+            "precision": 0.565,
+            "recall": 0.5459,
+            "f1": 0.5553,
+            "f1_ci": [
+              0.4672,
+              0.6425
+            ],
+            "precision_ci": [
+              0.4687,
+              0.6629
+            ],
+            "recall_ci": [
+              0.4388,
+              0.6579
+            ]
+          },
+          "macro": {
+            "f1": 0.5553,
+            "f1_ci": [
+              0.4672,
+              0.6425
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.5553,
+            "f1_ci": [
+              0.4672,
+              0.6425
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 113,
+              "fp": 87,
+              "fn": 94,
+              "positives": 207,
+              "precision": 0.565,
+              "recall": 0.5459,
+              "f1": 0.5553,
+              "f1_ci": [
+                0.4672,
+                0.6425
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 465,
+          "n": 600
+        },
+        "published": {
+          "tp": 113,
+          "fp": 33,
+          "fn": 94,
+          "source": "results\\b7_readers_v2.json"
+        },
+        "reproduces_published_counts": false
+      },
+      "current": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 114,
+            "fp": 85,
+            "fn": 93,
+            "positives": 207,
+            "precision": 0.5729,
+            "recall": 0.5507,
+            "f1": 0.5616,
+            "f1_ci": [
+              0.4709,
+              0.6467
+            ],
+            "precision_ci": [
+              0.4737,
+              0.6751
+            ],
+            "recall_ci": [
+              0.4429,
+              0.6619
+            ]
+          },
+          "macro": {
+            "f1": 0.5616,
+            "f1_ci": [
+              0.4709,
+              0.6467
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.5616,
+            "f1_ci": [
+              0.4709,
+              0.6467
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 114,
+              "fp": 85,
+              "fn": 93,
+              "positives": 207,
+              "precision": 0.5729,
+              "recall": 0.5507,
+              "f1": 0.5616,
+              "f1_ci": [
+                0.4709,
+                0.6467
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 472,
+          "n": 600
+        },
+        "published": {
+          "tp": 114,
+          "fp": 27,
+          "fn": 93,
+          "source": "results\\b7_rescore_after_wordjoin_all.json"
+        },
+        "reproduces_published_counts": false
+      }
+    },
+    "vision_haiku55": {
+      "stored": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 128,
+            "fp": 89,
+            "fn": 79,
+            "positives": 207,
+            "precision": 0.5899,
+            "recall": 0.6184,
+            "f1": 0.6038,
+            "f1_ci": [
+              0.522,
+              0.6804
+            ],
+            "precision_ci": [
+              0.4916,
+              0.6891
+            ],
+            "recall_ci": [
+              0.5164,
+              0.7111
+            ]
+          },
+          "macro": {
+            "f1": 0.6038,
+            "f1_ci": [
+              0.522,
+              0.6804
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.6038,
+            "f1_ci": [
+              0.522,
+              0.6804
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 128,
+              "fp": 89,
+              "fn": 79,
+              "positives": 207,
+              "precision": 0.5899,
+              "recall": 0.6184,
+              "f1": 0.6038,
+              "f1_ci": [
+                0.522,
+                0.6804
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 462,
+          "n": 600
+        },
+        "published": {
+          "tp": 128,
+          "fp": 31,
+          "fn": 79,
+          "source": "results\\b7_readers_v2.json"
+        },
+        "reproduces_published_counts": false
+      },
+      "current": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 128,
+            "fp": 89,
+            "fn": 79,
+            "positives": 207,
+            "precision": 0.5899,
+            "recall": 0.6184,
+            "f1": 0.6038,
+            "f1_ci": [
+              0.522,
+              0.6804
+            ],
+            "precision_ci": [
+              0.4916,
+              0.6891
+            ],
+            "recall_ci": [
+              0.5164,
+              0.7111
+            ]
+          },
+          "macro": {
+            "f1": 0.6038,
+            "f1_ci": [
+              0.522,
+              0.6804
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.6038,
+            "f1_ci": [
+              0.522,
+              0.6804
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 128,
+              "fp": 89,
+              "fn": 79,
+              "positives": 207,
+              "precision": 0.5899,
+              "recall": 0.6184,
+              "f1": 0.6038,
+              "f1_ci": [
+                0.522,
+                0.6804
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 462,
+          "n": 600
+        },
+        "published": {
+          "tp": 128,
+          "fp": 31,
+          "fn": 79,
+          "source": "results\\b7_rescore_after_wordjoin_all.json"
+        },
+        "reproduces_published_counts": false
+      }
+    },
+    "vision_flashlite": {
+      "stored": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 128,
+            "fp": 78,
+            "fn": 77,
+            "positives": 205,
+            "precision": 0.6214,
+            "recall": 0.6244,
+            "f1": 0.6229,
+            "f1_ci": [
+              0.5333,
+              0.7083
+            ],
+            "precision_ci": [
+              0.52,
+              0.7314
+            ],
+            "recall_ci": [
+              0.5121,
+              0.7314
+            ]
+          },
+          "macro": {
+            "f1": 0.6229,
+            "f1_ci": [
+              0.5333,
+              0.7083
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.6229,
+            "f1_ci": [
+              0.5333,
+              0.7083
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 128,
+              "fp": 78,
+              "fn": 77,
+              "positives": 205,
+              "precision": 0.6214,
+              "recall": 0.6244,
+              "f1": 0.6229,
+              "f1_ci": [
+                0.5333,
+                0.7083
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 471,
+          "n": 600
+        },
+        "published": {
+          "tp": 128,
+          "fp": 21,
+          "fn": 77,
+          "source": "results\\b7_readers_v2.json"
+        },
+        "reproduces_published_counts": false
+      },
+      "current": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 128,
+            "fp": 78,
+            "fn": 77,
+            "positives": 205,
+            "precision": 0.6214,
+            "recall": 0.6244,
+            "f1": 0.6229,
+            "f1_ci": [
+              0.5333,
+              0.7083
+            ],
+            "precision_ci": [
+              0.52,
+              0.7314
+            ],
+            "recall_ci": [
+              0.5121,
+              0.7314
+            ]
+          },
+          "macro": {
+            "f1": 0.6229,
+            "f1_ci": [
+              0.5333,
+              0.7083
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.6229,
+            "f1_ci": [
+              0.5333,
+              0.7083
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 128,
+              "fp": 78,
+              "fn": 77,
+              "positives": 205,
+              "precision": 0.6214,
+              "recall": 0.6244,
+              "f1": 0.6229,
+              "f1_ci": [
+                0.5333,
+                0.7083
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 471,
+          "n": 600
+        },
+        "published": {
+          "tp": 128,
+          "fp": 21,
+          "fn": 77,
+          "source": "results\\b7_rescore_after_wordjoin_all.json"
+        },
+        "reproduces_published_counts": false
+      }
+    },
+    "vision_sonnet55": {
+      "stored": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 44,
+            "fp": 23,
+            "fn": 25,
+            "positives": 69,
+            "precision": 0.6567,
+            "recall": 0.6377,
+            "f1": 0.6471,
+            "f1_ci": [
+              0.5625,
+              0.7285
+            ],
+            "precision_ci": [
+              0.55,
+              0.7719
+            ],
+            "recall_ci": [
+              0.5394,
+              0.7419
+            ]
+          },
+          "macro": {
+            "f1": 0.6471,
+            "f1_ci": [
+              0.5625,
+              0.7285
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.6471,
+            "f1_ci": [
+              0.5625,
+              0.7285
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 44,
+              "fp": 23,
+              "fn": 25,
+              "positives": 69,
+              "precision": 0.6567,
+              "recall": 0.6377,
+              "f1": 0.6471,
+              "f1_ci": [
+                0.5625,
+                0.7285
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 161,
+          "n": 200
+        },
+        "published": {
+          "tp": 44,
+          "fp": 3,
+          "fn": 25,
+          "source": "results\\b7_readers_v2.json"
+        },
+        "reproduces_published_counts": false
+      },
+      "current": {
+        "f1": {
+          "unit": "bill",
+          "n_units": 200,
+          "n_boot": 1000,
+          "seed": 20261127,
+          "min_positives": 5,
+          "method": "F1 = 2TP/(2TP+FP+FN) from counts; 95% percentile bootstrap over 200 bills, 1,000 resamples; micro pools counts over classes; macro is the mean of per-class F1 over classes with >= 5 positives; weighted weights that mean by positives",
+          "micro": {
+            "tp": 44,
+            "fp": 23,
+            "fn": 25,
+            "positives": 69,
+            "precision": 0.6567,
+            "recall": 0.6377,
+            "f1": 0.6471,
+            "f1_ci": [
+              0.5625,
+              0.7285
+            ],
+            "precision_ci": [
+              0.55,
+              0.7719
+            ],
+            "recall_ci": [
+              0.5394,
+              0.7419
+            ]
+          },
+          "macro": {
+            "f1": 0.6471,
+            "f1_ci": [
+              0.5625,
+              0.7285
+            ],
+            "classes": [
+              "deduction"
+            ],
+            "n_classes": 1
+          },
+          "weighted": {
+            "f1": 0.6471,
+            "f1_ci": [
+              0.5625,
+              0.7285
+            ],
+            "classes": [
+              "deduction"
+            ]
+          },
+          "per_class": {
+            "deduction": {
+              "tp": 44,
+              "fp": 23,
+              "fn": 25,
+              "positives": 69,
+              "precision": 0.6567,
+              "recall": 0.6377,
+              "f1": 0.6471,
+              "f1_ci": [
+                0.5625,
+                0.7285
+              ]
+            }
+          },
+          "excluded_from_macro": {}
+        },
+        "payable_exact_now": {
+          "k": 161,
+          "n": 200
+        },
+        "published": {
+          "tp": 44,
+          "fp": 3,
+          "fn": 25,
+          "source": "results\\b7_rescore_after_wordjoin_all.json"
+        },
+        "reproduces_published_counts": false
+      }
+    }
+  },
+  "all_published_counts_reproduced": false,
+  "_provenance": {
+    "script": "scripts\\score_f1.py",
+    "argv": [
+      "b7wrongful",
+      "--out",
+      "results/b7_wrongful_f1_today.json"
+    ],
+    "git": {
+      "commit": "ed9795b965c2",
+      "dirty": true,
+      "branch": "lead/f1"
+    },
+    "seed": 20261127,
+    "utc": "2026-11-27T18:20:01+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "data\\benchmarks\\b7\\letters_v2.json": {
+        "exists": true,
+        "bytes": 133241,
+        "sha256": "a56ea8290a64372f"
+      },
+      "runs\\b7\\SHA256SUMS": {
+        "exists": true,
+        "bytes": 924,
+        "sha256": "17b974167b5519cd"
+      },
+      "runs\\b7\\ocr_rules.rows.jsonl": {
+        "exists": true,
+        "bytes": 4311276,
+        "sha256": "d43345bb33768dd4"
+      },
+      "runs\\b7\\ocr_llm_haiku55.rows.jsonl": {
+        "exists": true,
+        "bytes": 1809989,
+        "sha256": "393b85b945adcc56"
+      },
+      "runs\\b7\\ocr_llm_flashlite.rows.jsonl": {
+        "exists": true,
+        "bytes": 1809391,
+        "sha256": "ef7aaab57610a2f4"
+      },
+      "runs\\b7\\vision_haiku55.rows.jsonl": {
+        "exists": true,
+        "bytes": 1825110,
+        "sha256": "84848cb21d891240"
+      },
+      "runs\\b7\\vision_flashlite.rows.jsonl": {
+        "exists": true,
+        "bytes": 1831376,
+        "sha256": "487230764c38759e"
+      },
+      "runs\\b7\\vision_sonnet55.rows.jsonl": {
+        "exists": true,
+        "bytes": 608308,
+        "sha256": "e09fc292a0c92e2a"
+      }
+    }
+  }
+}
