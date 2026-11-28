@@ -108,3 +108,34 @@ def segment_pdf(path, *, doc_id: str, max_pages: int = 200) -> list[Clause]:
     with pymupdf.open(path) as doc:
         pages = [doc[i].get_text("text") for i in range(min(doc.page_count, max_pages))]
     return segment_pages(pages, doc_id=doc_id)
+
+
+def doc_of(clause_id: str) -> str:
+    """The document id a clause id belongs to (``"10c99ba09f66:c127.p2"`` -> ``"10c99ba09f66"``)."""
+    return clause_id.split(":", 1)[0]
+
+
+def doc_sources(rows) -> dict[str, tuple[str, str]]:
+    """Document id -> (insurer, doc_type), from clause rows (``health_clauses.jsonl``).
+
+    Raises ``ValueError`` if a document carries two insurers or two document types.
+    """
+    out: dict[str, tuple[str, str]] = {}
+    for r in rows:
+        doc, src = doc_of(r["clause_id"]), (r["insurer"], r["doc_type"])
+        if out.setdefault(doc, src) != src:
+            raise ValueError(f"document {doc} is tagged both {out[doc]} and {src}")
+    return out
+
+
+def source_of(text: dict, sources: dict[str, tuple[str, str]], k: int = 0) -> dict:
+    """Clause id, insurer and doc type of occurrence ``k`` of a distinct clause text.
+
+    A distinct-text record lists its ``clause_ids`` in reading order but its
+    ``insurers`` and ``doc_types`` as sorted sets, so ``insurers[k]`` is not the
+    insurer of ``clause_ids[k]`` when the same text appears in several insurers'
+    documents. Take both from the clause's own document instead.
+    """
+    cid = text["clause_ids"][k]
+    insurer, doc_type = sources[doc_of(cid)]
+    return {"clause_id": cid, "insurer": insurer, "doc_type": doc_type}
