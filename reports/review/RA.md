@@ -7,8 +7,9 @@ Key sets used throughout: **v1** = frozen keyword keys (what the submitted repor
 **v2_wait** = waiting-period list matched by cited ICD-10 disease group (current); **v2_both** = sub-limits
 too (read with care: the sheets the models saw stated a keyword test for sub-limits).
 
-E2, E3, E5 and E6 are not in my assignment (the lead's brief gives me A1, A3, A4, E1, E4, E7 to E10 and
-G1 to G3). I did not work them.
+E2, E3 and E5 were added by the lead after the first merge and are answered below. E6 is RB's: the gate's 176
+payable claims are the payable part of a separate 200-claim set, with 24 repudiations. See RB's response file; I
+did not redo it.
 
 ## Response log
 
@@ -31,6 +32,9 @@ G1 to G3). I did not work them.
 | X7 | CHANGE | 1,952 → 3,432 tests (the lead's run on main `2347b72`); 23/23 bug reverts is unchanged. | lead message; HEADLINE G8b | Done; PROGRESS still says 3,043 |
 | X12 | CHANGE | A4 wrongful-deduction row added with current E5b numbers: 115/116 found, precision 115/115, 0/434 correct cuts called unsupported, F1 0.996 [0.986, 1.000], 122 letters / 140 cases. The addendum's 122/123 (11 Nov) and E5's 116/117 (27 Nov) are marked superseded. | `results/a4_wrongful_f1_medical.json`; `results/a4_claims_eval_text_medical.json`; HEADLINE E5b, E5b-F1 | Done |
 | X13 | CHANGE | Table 7.1 now has both key sets, with the moved claims listed below. Medical-match sentence added to Methods. | `data/benchmarks/b3/keys_v2.json`; `results/b3_rescore_medical.json` → `moved_claims`; `data/reference/disease_synonyms_table.json` (34 groups) | Done |
+| E2 | DEFEND + CHANGE | The report's "205 − 3 travel = 202" is a misreading that our own text invited. The 3 travel documents were never part of the 205 − 130 gap: a parser defect (silent bug 29) had admitted them as health specifications (133), and the fix moved them back among the 15 travel documents (130). Of 214 PDFs: 9 are byte-identical copies, leaving 205 distinct. Of the 205: **130 parsed** (69 wordings, 61 CIS), **72 classified outside health indemnity by content** (17 fixed-benefit, 15 travel, 11 personal accident, 6 motor, 2 life, 21 unclear: no clear health or hospitalisation terms; the unclear group includes Oriental surety-bond and parametric wordings and 4 Care Health documents, Extra Care CIS, Instant Care CIS and wording, Special Care CIS), and **3 with no extractable text** (scanned or empty). 130 + 72 + 3 = 205. The 130 specs carry 96 distinct UINs, and 7 have none. 18 UINs are shared by 2 to 8 specs: 9 are a wording with its CIS, and one UIN (`ADIHLIP27048V022627`, the Activ One variants) appears 8 times. So 130 specs are not 130 products. Product categories (110 standalone hospitalisation, 8 add-ons, 3 narrow, 1 package, 8 not hospitalisation) were judged by an agent and not checked by a person. | `results/v1_step1_parse.json` → `summary`, `documents`; `results/spec_product_lines.json` → `rows`, `judged_by`; `docs/EXPLAINED.md` §8 bug 29; commit `a91c075` | Done |
+| E3 | DEFEND + CHANGE | 30 numbered bugs; the harness `REVERTS` holds 23 (labels 1 to 21, 28, 30). The record gives one reason: "Bugs 22–27, found on 14 October, are fixed and documented but not yet in that harness" (`docs/EXPLAINED.md` §8). For 29 no reason is recorded. Each of the 7 is listed below with its own guard. None was dropped as superseded. | `scripts/verify_silent_bugs.py`; `docs/EXPLAINED.md` §8; tests as listed | Done; adding them is open (Blocked 5) |
+| E5 | DEFEND + CHANGE | Two different 200-claim sets. Table 4.1's "600 images, 200 letters" is the **B7 bill-reading benchmark**: 200 synthetic claims from the B3 generator (seed 20261120, repudiated cases skipped), each rendered as 3 images (clean, scan, poor = 600), each with one settlement letter. Bill reading uses all 200. The **claim reader (A4)** uses its own set, `scripts/eval_a4_claims.py` seed 20261112, 200 claims: cases 1 to 60 dev, 61 to 200 test. The 140 in Table 7.3 is that test split; within it, 18 claims are repudiated by the reference, so 122 carry a letter with an amount owed. Table 4.1 omits the A4 set. | `scripts/build_b7_benchmark.py`; `results/b7_benchmark.json` (n 200, images 600, clean letters 113); `reports/A4_claim_understander.md` §5; `results/a4_claims_eval_text_medical.json` → `design`, `summary.text.test` | Done |
 
 ## Paper edits
 
@@ -102,10 +106,29 @@ OLD: Reasoning effort mattered for Sonnet 5.5: direct answers fell to 73.3% at m
 NEW: Reasoning effort mattered for Sonnet 5.5. At its default setting it answered 97.7% of claims correctly with direct answers. At low and medium effort it produced no thinking tokens and fell to 77.3% and 72.7% (keyword match: 78.3% and 73.3%). Both falls are significant (adjusted p < 0.001; McNemar, Benjamini–Hochberg over the seven effort comparisons). Low and medium effort do not differ after correction (31 against 17 discordant claims, adjusted p = 0.11; keyword match 0.07). Opus 5.5 did not change with effort (95.7% to 97.3%, all adjusted p > 0.3).
 (H9 asked to footnote or cut the "Low effort did not switch thinking off" sentence. This NEW text drops it.)
 
-**X7 · report page 18, section 7.3**
+**X7, E3 · report page 18, section 7.3** (this replaces the X7-only edit from the first merge)
 OLD: Re-introducing each known silent bug into the code was caught 23 of 23 times, and all 1,952 tests pass.
-NEW: Re-introducing each known silent bug into the code was caught 23 of 23 times, and all 3,432 tests pass.
-(J may rename "silent bug". Only the count changes here.)
+NEW: Of the 30 numbered silent failures (Section 7.7), 23 are re-introduced into the code one at a time by a script, and the test suite catches each of them. The other 7 (numbers 22 to 27 and 29) are fixed and documented but not yet in that script. Three of them (24, 26 and 29) have their own tests. All 3,432 tests pass.
+(J may rename "silent failure". The 7 are listed in New evidence.)
+
+**E2 · report page 11, section 4.2**
+OLD: Of the 214 health-policy PDFs located, 205 were distinct. Three travel policies were later removed, leaving 130 executable specifications, of which only 110 are standalone hospitalisation products.
+NEW: Of the 214 health-policy PDFs located, 205 were distinct; the other 9 were byte-identical copies. The parser classifies each document by its content, and it classified 72 of the 205 as outside health indemnity: 17 fixed-benefit, 15 travel, 11 personal accident, 6 motor and 2 life covers, and 21 documents with no clear health or hospitalisation terms, 4 of them from a health insurer. Another 3 have no extractable text. The remaining 130 documents (69 policy wordings and 61 customer information sheets) give 130 executable specifications. Several products appear more than once, for example as a wording and its customer information sheet: the 130 carry 96 distinct product identifiers (UINs), and 7 carry none. Of the 130, 110 are standalone hospitalisation products. The rest are 8 add-ons, 3 narrow in-patient covers, 1 package policy and 8 that are not hospitalisation cover. This categorisation was made by a model and has not been checked by a person.
+
+**E2 · report page 10, Table 4.1, row "Executable PolicySpecs"**
+OLD: Executable PolicySpecs | 130 (110 standalone hospitalisation) | Structured policy records
+NEW: Executable policy specifications | 130 from 130 documents (96 distinct UINs; 110 standalone hospitalisation) | Structured policy records
+
+**E5 · report page 10, Table 4.1, row "Bill-reading benchmark"**
+OLD: Bill-reading benchmark | 600 images, 200 letters | Bill and settlement-letter reading
+NEW: Bill-reading benchmark | 200 synthetic claims, each as 3 images (600) with a settlement letter | Bill reading
+ADD ROW: Claim-reader set | 200 synthetic claims with settlement letters (60 dev, 140 test) | Settlement-letter reading and wrongful-deduction detection
+(RB's E6 adds the gate's 200-claim set to the same table. The lead should merge the rows.)
+
+**E5 · report page 20, Table 7.3, row "Claim reader"**
+OLD: 140 test claims:
+NEW: 140 test claims of a separate 200-claim set (60 development):
+(F4 owns the rest of this row.)
 
 **E7, E9 · report page 19, section 7.5**
 OLD: LLM checkers did worse: chain-of-verification flagged 25% to 37% of correct drafts, a Haiku judge flagged nothing, and a Gemini judge lowered accuracy by 27 and 29 points.
@@ -179,6 +202,20 @@ NEW: 6. The model snapshot returned by each API, and the effort level the newer 
 
 **Moved claims (X13).** B3 test, v2_wait: 00059, 00093, 00097, 00365, 00597, all to 0.00. v2_both adds 00003 (112,900.00 → 45,000.00), 00275 (87,484.90 → 45,000.00) and 00352 (130,540.50 → 22,500.00). Hard: 01247, 05148 (v2_wait); v2_both adds 02083. Dev: 00031; v2_both adds 00010. C3 kit: 00093 (v2_wait), 00003 (v2_both). A4: C098 (E5b). B7: none on v2_wait; 7 cases on v2_both (N-B7-7).
 
+**E3: the 7 numbered bugs not in `REVERTS`.** Descriptions and fixes are from `docs/EXPLAINED.md` §8. I found tests by searching `tests/`; "none found" means that search found no dedicated test.
+
+| # | Where | Defect (fixed) | Guard today | Why not in the harness |
+|---|---|---|---|---|
+| 22 | paid-run scripts (A1, R3, R5) | results were written only at the end; an interruption lost R5's rows ($7.83 of calls, console rates only) | fix checked by re-run (R3 resumes to an identical result); no dedicated test found | the §8 sentence on 22 to 27: not yet added |
+| 23 | paid-run script (R5) | calls stopped by `--budget` were scored as "unparsed" | runner warns; no dedicated test found | same |
+| 24 | disclosure extractor (scorecard) | two blocks on one page got the same period label | `tests/test_scorecard_disclosures.py::test_an_ambiguous_period_label_is_never_used` | same |
+| 25 | scorecard text | stated "not published by IRDAI or insurers" without a source | wording fixed; no dedicated test found | same (a sentence, not a computation) |
+| 26 | `scripts/dedupe_awards.py` | overwrote the kept original award files (recovered byte for byte) | 4 tests in `tests/test_dedupe_awards.py`, incl. `test_missing_stamp_with_a_kept_original_refuses` | same |
+| 27 | `scripts/run_a3_llm.py` | an arm stopped by its budget share still printed a macro-F1 (0.704 on 165 of 351) | the analysis refuses incomplete arms; arm re-run in full (0.828); no dedicated test found | same |
+| 29 | `src/bima/parsing/wording_spec.py` `TRAVEL_TERMS` | backspace bytes in a regex, so 3 travel documents parsed as health specs | `tests/test_no_control_bytes.py` (any control byte in `src/`, `scripts/`, `tests/` fails) | no reason recorded |
+
+Not superseded: all 7 are fixed. None of the 7 touches the settlement engine or the gate.
+
 ## Viva answers
 
 **(1) What independent standard was the engine checked against?** None outside the project for adjudication: the reference answers are the engine's output, so its 100% holds by construction and the LLM scores measure agreement with our rule set (Section 3 calls this implementation agreement). Three checks do not come from the engine code. Both authors worked 40 claims by hand from the stated rules, and the engine agreed with their adjudicated answers on 40/40 with the medical match (39/40 with the keyword match, `results/b3_handcalc.json`). Every rule cites IRDAI text (18/18 exclusion codes; 145/146 list items plus the ambulance rule). The award comparison (A2) gives the only real-outcome evidence. The manual check is not a rubber stamp. It found one real reading disagreement (claim 00093), which changed how the engine matches disease lists.
@@ -220,6 +257,11 @@ NEW: 6. The model snapshot returned by each API, and the effort level the newer 
 
 **PROGRESS.md**: last green on main `2347b72`: 3,432 passed (lead's run); 23/23 bug reverts.
 
+**HEADLINE_NUMBERS.md** (added for E2, E3, E5):
+* `| N-RA-6 | Health PDFs: 214 on disk → 205 distinct (9 byte copies) → 130 parsed (69 wordings, 61 CIS) + 72 not health indemnity by content (fixed-benefit 17, travel 15, PA 11, motor 6, life 2, unclear 21) + 3 no text; the 130 carry 96 distinct UINs (7 none) | 205 | results/v1_step1_parse.json → summary; results/spec_product_lines.json | python scripts/parse_health_wordings.py |`
+* `| N-RA-7 | Silent bugs numbered 30; revert-verified 23 (1–21, 28, 30); not in the harness 22–27, 29 (fixed; tests exist for 24, 26, 29) | 30 | scripts/verify_silent_bugs.py; docs/EXPLAINED.md §8 | — |`
+* `| N-RA-8 | Two 200-claim letter sets: B7 (seed 20261120; 600 images, 200 letters, 113 clean v1 letters) and A4 (seed 20261112; 60 dev / 140 test; 18 test claims repudiated by the reference, 122 with an amount owed) | 200 + 200 | results/b7_benchmark.json; results/a4_claims_eval_text_medical.json | — |`
+
 **REPORT_FOR_REVIEW.md**: point E10 at `reports/review/model_ids_table.md`, and A4 at the N-RA-4 correction.
 
 ## Blocked
@@ -228,3 +270,5 @@ NEW: 6. The model snapshot returned by each API, and the effort level the newer 
 2. **C3 claim 00003.** RUN_NEXT says to treat 45,000.00 as confirmed. `results/b3_handcalc.json` still records 39/40 on v2_both, pending. Once the lead records it, v2_both becomes 40/40 and the paper sentence can say "40 of 40 with either medical reading".
 3. **An external standard for A1.** Insurer-settled claims, or IRDAI worked examples with stated answers, would allow a non-circular check. This needs data the project does not have. A2 (another agent) covers the awards.
 4. **Fable 5.2 CoT and structured (O1a)**: paid; belongs to the paid-runs agent.
+5. **Bugs 22 to 27 and 29 in the revert harness (E3).** This is a code task with no owner input needed, but it is not done here. 24, 26 and 29 already have tests that a revert entry could point at. 22, 23, 25 and 27 need a test first. Once added, the paper can say 30 of 30.
+6. **The 4 Care Health documents classified "unclear" (E2).** Extra Care CIS, Instant Care CIS and wording, and Special Care CIS may be health indemnity products the content classifier missed. A person should check them before the paper says the 72 are all outside health indemnity; the NEW text avoids saying so.
