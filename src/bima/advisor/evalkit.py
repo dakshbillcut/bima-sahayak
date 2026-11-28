@@ -95,7 +95,11 @@ def slot_accuracy(expected: dict, got: dict) -> dict[str, bool]:
         have = (got.get(slot) or {}).get("value")
         if slot == "members":
             def key(ms, with_sex):
-                return sorted((m["age"], m.get("sex") if with_sex else None) for m in ms or [])
+                # A multiset of (age, sex) pairs. The sort key puts an unset sex
+                # ("" for None) beside a set one of the same age instead of
+                # comparing None with a string, which raises.
+                return sorted(((m["age"], m.get("sex") if with_sex else None) for m in ms or []),
+                              key=lambda t: (t[0], t[1] or ""))
             with_sex = any(m.get("sex") for m in want)
             out[slot] = key(want, with_sex) == key(have, with_sex)
         elif isinstance(want, int | float) and have is not None:
