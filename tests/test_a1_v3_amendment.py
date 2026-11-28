@@ -46,3 +46,36 @@ def test_strict_slot_accuracy_takes_a_member_with_no_sex_beside_one_with():
     diff = {"members": {"value": [{"age": 30, "sex": "male"}, {"age": 30, "sex": None}]}}
     assert slot_accuracy(want, same) == {"members": True}
     assert slot_accuracy(want, diff) == {"members": False}
+
+
+# ------------------------------------------- amendment B (section 5b, post hoc)
+
+def _amendment_b():
+    import a1_v3_amendment_b as b
+    return b
+
+
+def test_amendment_b_room_figure_is_allowed_only_with_the_room_evidence():
+    """The new reply says "₹X total, of which ₹Y room": Y (days x the question's rate)
+    is neither in the question nor among the engine's three figures, so the strict
+    reading fails it and the post hoc room allowance passes it. Synthetic strings."""
+    b = _amendment_b()
+    q = "On a 10 lakh cover, a total bill of ₹2,82,000 for 7 days in a ₹6,000 a day room: what would I pay?"
+    eng = {"bill": "282000", "policy_pays": "250000", "you_pay": "32000",
+           "room_total": "42000", "room_rate": "6000"}
+    text = ("On a bill of ₹2,82,000 total, of which ₹42,000 room, the policy would pay "
+            "₹2,50,000 and you would pay ₹32,000.")
+    assert not sc.scenario_engine_correct(text, q, eng)
+    assert sc.scenario_engine_correct(text, q, eng, b.split_evidence(eng))
+    # The allowance is the room only: another amount still fails.
+    assert not sc.scenario_engine_correct(text.replace("₹42,000", "₹45,000"), q, eng,
+                                          b.split_evidence(eng))
+
+
+def test_amendment_b_an_ask_item_is_correct_only_by_asking():
+    b = _amendment_b()
+    q = "Bill ₹20,000, room ₹8,000 a day, 5 days, sum insured ₹5,00,000: what would I pay?"
+    ask = {"ask": True}
+    assert b.score("Please check the total bill, the days and the room rent.", q,
+                   "scenario_needs", ask, None)["correct"]
+    assert not b.score("You would pay ₹20,000.", q, "scenario", ask, None)["correct"]
