@@ -64,3 +64,11 @@ def test_keys_cover_the_test_set_and_v1_equals_frozen_payable():
     keys = rl.load_keys()
     for c in json.loads((rl.SETS / "test.json").read_text(encoding="utf-8")):
         assert Decimal(keys[c["claim_id"]]["v1"]) == Decimal(c["payable"])
+
+
+def test_v3_key_table_keeps_v1_and_v2_columns():
+    v2, v3 = rl.load_keys(), rl._score_keys()
+    assert v2.keys() == v3.keys()
+    for cid, k in v2.items():
+        assert all(v3[cid][r] == k[r] for r in rl.READINGS)
+        assert {"v3", "v3_both"} <= v3[cid].keys()
