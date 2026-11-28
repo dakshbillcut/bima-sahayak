@@ -11,6 +11,8 @@ Provenance (owner's statement, 26 Nov 2026, lead prompt L2): "Amey (co-author) d
 
 The two agree with each other (within Rs 1) on **40 of 40** (Wilson 95% [0.9124, 1.0]); on repudiated or not, 40 of 40.
 
+**After adjudication (28 Nov 2026; Daksh and Amey, adjudication page): the engine agrees with the adjudicated answer on 39 of 40** (Wilson 95% [0.8712, 0.9956]); without the ambulance-rule claims 36 of 36 (Wilson 95% [0.9036, 1.0]). Differs: `B3-20261111-00093`. The table above is each person's submitted figure, before adjudication.
+
 ## Person v. person disagreements (to settle together)
 
 None.
@@ -38,7 +40,7 @@ Under the ambulance rule on branch `lead/engine` (L8b: IRDAI List I item 67 is n
 
 ## Judgement calls the checkers noted (not disagreements)
 
-Both figures agree with the engine on these; a note records a reading the sheet left to judgement. Listed for the two people to confirm together.
+Both figures agree with the engine on these; a note records a reading the sheet left to judgement. Settled together on 28 Nov 2026: see **Adjudication** below.
 
 - `B3-20261111-00003` (easy, engine 112900.00):
   - Daksh: Judgement: diagnosis 'Cholelithiasis' does not literally mention 'calculus', so the calculus sub-limit (Rs 70,000) is not applied (sheet defines the sub-limit by keyword).
@@ -55,3 +57,45 @@ Both figures agree with the engine on these; a note records a reading the sheet 
 - `B3-20261111-00332` (medium, engine 146311.20):
   - Daksh: Judgement: ICU limit (2% of SI = 20,000) used as eligible rate for both the ICU excess and the proportionate ratio 20000/25000. Proportionate deduction rounded once on the aggregate of non-exempt heads.
   - Amey: Judgement: proportionate deduction triggered by ICU limit breach (20,000 eligible vs 25,000 charged), ratio 0.8.
+
+## Adjudication (28 Nov 2026; Daksh and Amey, adjudication page)
+
+Verdicts on the 5 judgement notes: **4 confirm, 1 differ**. Source: `tools/term_review/adjudication_notes.json` ("C4/C3 adjudication page (artifact database, collection 'decisions'), entered by Daksh and Amey; exported 28 Nov 2026"). Each reason below is the first sentence of that person's note, verbatim; the full notes are in `results/b3_handcalc.json` → `adjudication.verdicts`.
+
+- `B3-20261111-00003` (easy): **confirm**; engine 112900.00 confirmed.
+  - Daksh: "The sheet states the trigger as a literal keyword: 'Sub-limit for calculus ... (applies when the diagnosis mentions 'calculus')'."
+  - Amey: "The calculus sub-limit line says it 'applies when the diagnosis mentions 'calculus'', with the word in quotes, which is a word test."
+- `B3-20261111-00008` (easy): **confirm**; engine 136638.00 confirmed.
+  - Daksh: "Rule 3 sets the eligible rate for ICU stays as the ICU limit ('ICU stays use the ICU limit'), and rule 4 uses that same 'eligible rate'."
+  - Amey: "The policy line says proportionate deduction applies 'If the room charged exceeds the eligible limit', rule 3 says 'ICU stays use the ICU limit', and the claim says 'the ICU limit applies'."
+- `B3-20261111-00093` (easy): **differ**; engine 119760.00, adjudicated **0.00**.
+  - Daksh: "Unlike the sub-limit lines, the waiting-period line states no keyword test."
+  - Amey: "Unlike the sub-limit lines, the waiting-period line has no 'mentions' word test."
+- `B3-20261111-00311` (medium): **confirm**; engine 0.00 confirmed.
+  - Daksh: "Same reasoning as 00008: for an ICU stay rule 3's eligible rate is the ICU limit (8,000), and rule 4 uses that rate, so the ratio is 8,000/12,000."
+  - Amey: "On an all-ICU stay, the ICU limit (8,000) is the eligible rate (rule 3, 'the ICU limit applies'), so the ratio is 8,000/12,000."
+- `B3-20261111-00332` (medium): **confirm**; engine 146311.20 confirmed.
+  - Daksh: "The ICU limit (2% of SI = 20,000) is the eligible rate under rule 3 for both the ICU excess and rule 4's ratio, 20,000/25,000 = 0.8."
+  - Amey: "Room and ICU limits are both 2% of SI = 20,000, so the eligible rate is 20,000 on either reading, and 25,000 exceeds it."
+
+## Finding: the specified-disease waiting period is matched by keyword (owner decision open)
+
+Computed by `scripts/b3_waitlist_medical_impact.py` → `results/b3_waitlist_medical_impact.json`. Nothing was changed in the engine or in any frozen key.
+
+- **Engine:** `check_admissibility` (`src/bima/engine/claims.py`) applies Excl02 only when a word of the policy's `applies_to` list is a substring of the lower-cased diagnosis (`any(cond.lower() in diag for cond in wp.applies_to)`); sub-limits are matched the same way by name (step 5). **Sheet:** `describe_policy` (`src/bima/models/deduction_a1.py`) prints the list as "specific_disease 24 months (cataract, hernia, haemorrhoids, calculus, fibroid, osteoarthritis)", with no "applies when the diagnosis mentions" wording; the sub-limit lines carry that wording. So the sheet states a word test for sub-limits but not for the waiting period, and the two people read the waiting-period list as disease names.
+- **`B3-20261111-00093` both ways** (Decimal, from the stored bill and policy, not the engine; `hand_check_00093`). Keyword reading: 173250.00 - 3490.00 non-payable = 169760.00; room 6500.00 within the 10000.00 limit (no excess, no proportionate deduction); no sub-limit matches; sum insured available 1000000.00; less deductible 50000.00 = **119760.00**, the frozen key. Medical reading: 8 of 24 months served (2023-09-17 to 2024-05-17); 'Cholelithiasis' is in the listed group ['calculus'] (synonym ['cholelithiasis']), so Excl02 applies: **0.00**. (The frozen key pays the Rs 2,700.00 ambulance line; under today's engine (L8b) the keyword reading would pay 117,060.00.)
+- **Synonym table** (explicit, in the script): calculus: calculi, cholelithiasis, choledocholithiasis, nephrolithiasis, urolithiasis, ureterolithiasis, sialolithiasis, gallstone, gall stone, gall bladder stone, gallbladder stone, kidney stone, renal stone, ureteric stone, urinary stone, bladder stone; cataract: phacoemulsification, lens opacity, lenticular opacity; hernia: hernioplasty, herniorrhaphy, herniotomy; haemorrhoids: haemorrhoid, hemorrhoid, piles; fibroid: leiomyoma, fibromyoma, myoma; osteoarthritis: osteoarthrosis, osteo-arthritis, osteo arthritis, degenerative joint disease, gonarthrosis, coxarthrosis.
+
+| Set | Cases | Diagnosis medically in a listed group, missed by keyword: waiting-period list / sub-limit list / either | Keys that would move: waiting period only (all to repudiation) / sub-limit only / both |
+|---|---|---|---|
+| b3_dev | 60 | 2 / 2 / 2 | 1 (1) / 2 / 2 |
+| b3_test | 300 | 11 / 4 / 12 | 5 (5) / 4 / 8 |
+| b3_hard | 100 | 4 / 1 / 4 | 2 (2) / 1 / 3 |
+| b7_cases | 200 | 9 / 8 / 13 | 0 (0) / 7 / 7 |
+
+- Diagnoses affected: Cholelithiasis (the generator's 15 diagnoses; the others already contain a listed word or are in no listed group).
+- Waiting period alone would re-key: b3_dev B3-20261112-00031; b3_test B3-20261111-00059, B3-20261111-00093, B3-20261111-00097, B3-20261111-00365, B3-20261111-00597; b3_hard B3-20261113-01247, B3-20261113-05148; b7_cases none.
+- Every B3 case that would move already carries the answer-key audit's `calculus` flag (`results/b3_answer_key_audit.json`): yes. So the B3 headline scores reported *excluding flagged cases* would not change; the all-case scores would be re-keyed on the cases above (per-model effect not computed here: `runs/b3` is not in this checkout).
+- Hand-calc kit: the waiting-period reading moves B3-20261111-00093 (engine v. adjudicated answer would become 40 / 40); the sub-limit reading would move B3-20261111-00003, which the two people confirmed under the keyword test because the sub-limit line states it.
+- Product path: real wordings record synonyms for the list (`SPECIFIED_VOCAB` in `src/bima/parsing/wording_spec.py`: 'gall bladder', 'gallstone', 'cholecyst', 'biliary'), but the engine still tests them as substrings of the diagnosis, so a diagnosis written 'Cholelithiasis' is not caught there either; the A2 estimate matches the procedure name (e.g. 'Laparoscopic cholecystectomy' contains 'cholecyst').
+- **Owner decision:** should the waiting-period disease list be matched medically (an explicit synonym table) rather than by keyword? If yes, the keys above move (and, if sub-limits follow, the sub-limit column too); if no, the sheet's waiting-period line should say "applies when the diagnosis mentions" as the sub-limit lines do, and 00093 stays recorded as differ.
