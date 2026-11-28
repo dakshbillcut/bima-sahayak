@@ -137,10 +137,11 @@ The owner answered section 6 of the response (`OWNER_ANSWERS_28NOV.md`) and spli
 use v3. Indian digit grouping and "Rs" in all new paper text. One line per agent:
 
 * AV3: wording order is the engine's default for every policy; keys_v3 for B3 and B7 (18/5/20/5 moved, = RD); every stored run re-scored at $0 (v3: Fable 5.2 direct 93.7%, 281/282 on the unmoved claims; C3 37/40; gate on drafts 84/105, 0/95); gate ICU-head defect fixed (bug 31) (`reports/review/OWNER_AV3.md`).
-* AREG: June 2020 circular held; clauses 4, 6, 7 (p. 1) and 8 (p. 2) quoted in the engine warnings and the paper ([28]); ICU-stay carve-out; spared heads read from 20 wordings; no key moved; clause-7 default left to the owner (recommend no) (`reports/review/OWNER_AREG.md`).
+* AREG: June 2020 circular held; clauses 4, 6, 7 (p. 1) and 8 (p. 2) quoted in the engine warnings and the paper ([28]); ICU-stay carve-out; spared heads read from 20 wordings; no key moved; clause-7 default left to the owner (recommend no) (`reports/review/OWNER_AREG.md`). *Decided 28 Nov (owner):* clause 7 is not applied to records silent on ICU; the warning stays.
 * AMISC: hand checks "manual, by the two authors working independently", independence limited to arithmetic and implementation; A2 classification single-annotator (a coding agent); Fable 5.2 structured "not run (no API credit)"; LLM latency not measured, pilot medians 6 to 11 s; title, Figure 1.1 (32,655 health, p. 40), AI statement, references checked; A3 market on the 110 (18 of 110) (`reports/review/OWNER_AMISC.md`).
 * AFIG: `scripts/make_report_figures.py` draws all 12 figures (Indian grouping); redrawn in the final assembly on the owner's split (Figure 7.4 v2_wait bars with v3 markers; Figure 5.2 wording order; Figure 7.5 unchanged) (`reports/review/OWNER_AFIG.md`).
 * AHF (owner 5.3, 5.4): datasheet, Hub card, datasheet copy and manifest carry the owner's collection wording; cioins.co.in robots.txt 404 (28 Nov); why names are kept; Ethics P86 and P99 at revision 484d3b4; $0.
+* Owner note on hand checks (28 Nov, `OWNER_NOTE_HANDCHECKS.md`; `lead/recs`): the owner's statement L2 is the final record of C3 and C4 (both authors worked the items independently and by hand, then adjudicated their differences; Amey entered his answers by hand while logged in to the owner's account); the only limitation kept is rule design; the disease-words rule is settled; report pages 1 to 6 and the LaTeX source are not needed and are off every open list; N3 stays as released for now. No number changes.
 * Review O1c (RENC, 28 Nov): InLegalBERT and legal-bert retrained with the B6 item 3 recipe and scored beside ModernBERT-large on the adjudicated human test set: 0.283 / 0.264 / 0.347 macro-F1; ModernBERT-large stays (`results/b6_legal_encoders.json`, `reports/review/RENC.md`).
 
 ### Combined report: the whole project, 28 November 2026
@@ -165,8 +166,8 @@ use v3. Indian digit grouping and "Rs" in all new paper text. One line per agent
 
 #### 2. Hand checks: final numbers (report-back 2)
 
-Made by hand by the two authors (owner's statement, L2). C3 and C4 were done by Daksh and Amey; C1, C2 and C7 by
-Daksh. The source is the record page (L3). Minutes were not recorded.
+Made by hand by the two authors (owner's statement L2, the final record). C3 and C4: both authors worked the items
+independently and by hand, then adjudicated their differences; C1, C2 and C7 by Daksh. The source is the record page (L3). Minutes were not recorded.
 
 | Check | Result | Row |
 |---|---|---|
@@ -268,7 +269,7 @@ exceeded.**
 
 #### 8. What needs the owner, with the time each takes (report-back 8)
 
-1. *Done 28 Nov:* **C3/C4 adjudication with Amey** (34 of 36 C4 labels settled, N-C4-6; C3 4 confirm, 1 differ, N-C3-1c). The decisions it raised were taken on 28 Nov and are built: (i) a typed "bill" is the total, room included; (ii) waiting-period lists and sub-limits are matched medically with a cited ICD-10 table (N-B3-11..13, N-B7-7, N-C3-1d, E5b); (iii) the pushed history is rewritten after the final report. *Done 28 Nov:* C3 00003 confirmed at 45,000.00 under the medical sub-limit (owner; N-C3-1e); B7 letters v2 re-priced (N-B7-8). **Still open, 2 min:** Amey checks the one rule (the sheet's disease keywords mean the disease, not the literal word; it decides 00093 and 00003).
+1. *Done 28 Nov:* **C3/C4 adjudication with Amey** (34 of 36 C4 labels settled, N-C4-6; C3 4 confirm, 1 differ, N-C3-1c). The decisions it raised were taken on 28 Nov and are built: (i) a typed "bill" is the total, room included; (ii) waiting-period lists and sub-limits are matched medically with a cited ICD-10 table (N-B3-11..13, N-B7-7, N-C3-1d, E5b); (iii) the pushed history is rewritten after the final report. *Done 28 Nov:* C3 00003 confirmed at 45,000.00 under the medical sub-limit (owner; N-C3-1e); B7 letters v2 re-priced (N-B7-8). *Settled:* the sheet's disease keywords mean the disease, not the literal word; both authors applied it when they adjudicated 00093 and 00003 (`OWNER_NOTE_HANDCHECKS.md`).
 2. Optional: read the 27 regenerated letters (N-C7-4; only deterministic checks so far), **about 80 min**.
 3. Optional: hand downloads for the scorecard (Care, Star and the others listed in `reports/W1_scorecard.md`), **about 20 min**.
 4. Optional: real benefit illustrations for A7 (none obtained; N-A7-2), **about 30 min**.

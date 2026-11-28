@@ -39,6 +39,7 @@ they still say IN PROGRESS, this table is the current state.
 | Owner answers of 28 Nov applied | lead/av3, lead/areg, lead/amisc, lead/afig, lead/ahf, lead/renc; lead/final | wording order default and keys_v3 (N-AV3-1..7); circular 151/06/2020 (N-AREG-1..4); hand-check wording, A2 single annotator, latency, title, Figure 1.1, AI statement, references (AMISC); figures script, redrawn on the owner's split (7.4 v2_wait + v3, 5.2 wording order); Hub `484d3b4`; legal encoders (N-B6-16, 17); response §1 to §6 updated |
 | Report figures script (owner s. 4) | lead/afig; lead/final | `scripts/make_report_figures.py`, 12 figures in `docs/paper/end_sem/figures/`, Indian grouping; `--beside`, `--stage-keys` for the owner's split |
 | A3 market on the 110 | lead/amisc (`ce73307`, `3f2704e`) | the screen's market is the 110; 18 of 110 after the AREG re-parse |
+| Owner note on hand checks applied (28 Nov) | lead/recs | `OWNER_NOTE_HANDCHECKS.md`: the owner's statement L2 is the final record (no further statement); C3 and C4 described as both authors working independently and by hand, then adjudicating; the disease-words rule settled; report pages 1 to 6 and the LaTeX source not needed; clause 7 not applied to silent records (warning stays); N3 stays as released for now |
 
 ### Open
 
@@ -49,23 +50,23 @@ they still say IN PROGRESS, this table is the current state.
 | A1 next set (v4) | lead | scenario detection for "what's my share" and "out of my pocket"; Hindi के before कवर for the sum insured; "₹X room" with no "a day" as the room rent (found on v3 by amendment B's template run; **do not fix on the v3 items**). Then route explainer questions by field, fix "ped" in "capped", and build v4 with `drop_doubtful=True`, pre-registered |
 | ~~Owner decision: typed "bill"~~ **decided and built 28 Nov** | owner / lead | the total, room included (`lead/bill`; amendment B, prereg §5b, recorded after the v3 score) |
 | ~~Owner decision: waiting-period list~~ **decided and built 28 Nov** | owner / lead | matched medically with the cited ICD-10 table, sub-limits too (`lead/medmatch`; N-B3-11..13, N-B7-7, N-C3-1d, E5b) |
-| ~~Confirm C3 00003 under the medical sub-limit~~ | owner and Amey, 2-5 min | Done 28 Nov: confirmed at 45,000.00 per the owner (N-C3-1e). Left: Amey to check the one rule (2 min) |
+| ~~Confirm C3 00003 under the medical sub-limit~~ | owner and Amey, 2-5 min | Done 28 Nov: confirmed at 45,000.00 per the owner (N-C3-1e). The rule (the sheets' disease words mean the disease) is settled: both authors applied it when they adjudicated 00093 and 00003 (`OWNER_NOTE_HANDCHECKS.md`) |
 | ~~Re-price B7 letters v2 on today's engine~~ | lead | Done 28 Nov (S1; N-B7-8) |
 | Rewrite pushed history to drop the Claude trailers | lead, after the final report (owner, 28 Nov) | force-push of `main`; every clone then needs a reset |
 | ~~A3 market flags on the 110 (L6)~~ **done 28 Nov** | lead | AMISC (`3f2704e`): the screen's market is the 110; 18 of 110 after the AREG re-parse |
 | ~~L9 text~~ | lead | Done (S1, `77f6167`) |
 | ~~B7 letters v2 re-pricing~~ | lead, before any new end-to-end B7 score | Done 28 Nov (S1; N-B7-8) |
 | A7 minimum-cover check | owner supplies the IRDAI Insurance Products Regulations 2024 PDF (5 min) | red flag "Cover v. regulatory minimum" stays "not checked" until then |
-| Examiner review: owner items | owner | `reports/REPORT_REVIEW_RESPONSE.md` section 6 (Amey's statement and the one rule; API credit; pages 1 to 6; title; figure sources; Fig 1.1 sources; repository availability; datasheet wording; three references; circular 151/06/2020; the 4 Care "unclear" documents) |
+| Examiner review: owner items | owner | `reports/REPORT_REVIEW_RESPONSE.md` section 6 (API credit; title; figure sources; Fig 1.1 sources; repository availability; datasheet wording; three references; circular 151/06/2020; the 4 Care "unclear" documents) |
 | Examiner review: final suite and full revert harness | lead | restate "[TESTS]" and confirm 30/30 (`python scripts/verify_silent_bugs.py`) in the paper text (P65, P96) and HEADLINE N-RA-7 |
 | Examiner review: RSLM result | lead/rslm | fill [RSLM result] in the response (P40, O1c-1, viva note); RENC is filled (N-B6-16) |
 | ~~Fable 5.2 structured JSON on B3, timed latency sub-run~~ **closed by the owner 28 Nov: not run (no API credit; no more paid calls)** | lead, after the owner adds API credit | `python scripts/run_b3_review.py --method llm_structured --measured-from review_fable52_llm_cot` (estimate $8.92), then `python scripts/b3_review_grid.py`; latency sub-run $2.25, runner not written (RP) |
 | ~~Owner: decide whether the wording order should become the default for all policies~~ **decided 28 Nov: yes** (AV3, keys_v3; Section 7.2 and C3 lead with v2_wait, owner's split) | owner | N-AV3-1 |
 | Re-price B7 letters v2 in the wording order (4 letters), then re-score B7 F1 | lead | AV3 Blocked 3; until then B7's v3 F1 is understated |
 | Optional: a B3 arm with the wording-order prompt (`system_for()`) | lead, if API credit returns | AV3 Blocked 2 |
-| Owner: make clause 7 (no proportionate deduction on ICU stays) the default for silent records? | owner | keys_v4: 16/300 test, 6/60 dev, 8/100 hard, 12/200 B7 move; AREG recommends no |
+| ~~Owner: make clause 7 (no proportionate deduction on ICU stays) the default for silent records?~~ **decided 28 Nov: no** | owner | IRDAI 151/06/2020 clause 7 is not applied to policies whose record is silent on ICU; the warning stays (keys unchanged; keys_v4 sensitivity 16/300 test, 6/60 dev, 8/100 hard, 12/200 B7 kept as a sensitivity only, N-AREG-3) |
+| ~~Names and contact details in the public corpus (N3)~~ **decided for now 28 Nov: stays as released** | owner | the release keeps names, phone numbers, addresses and emails (ID-shaped numbers masked); the owner may decide separately later; not open (`docs/PERMISSIONS.md` §0) |
 | Parser: proportionate clause not found for 6 Care and 5 Activ One wordings; OSSSP spared-heads form; R6 compare re-run for exempt heads | lead | AREG |
-| Record Amey's statement on arrival (`docs/PERMISSIONS.md` §8) | lead | AMISC |
 | Replace [TAG] in P99 with the final tag | lead | AMISC |
 | Unrelated failing test seen by AV3: `tests/test_a1_v3_gold_doubts.py::test_a_guarded_build_has_no_doubtful_item_and_v3_is_unchanged` | lead | check after `3acb0be` (AV3 Blocked 4) |
 | ~~Parser: read spared heads from the associated-medical-expenses definition~~ **done 28 Nov (AREG)** | lead | 20 of 130 documents (18 of 110) |

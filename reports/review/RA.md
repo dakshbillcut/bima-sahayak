@@ -1,5 +1,7 @@
 # Review response, agent RA (28 Nov 2026)
 
+*Superseded in part, 28 Nov 2026, by `OWNER_NOTE_HANDCHECKS.md`:* no statement from Amey is needed (the owner's statement L2 is the final record, `docs/PERMISSIONS.md` §8) and no reader outside the project will be added; open item 1 below is closed. C3 and C4: both authors worked the items independently and by hand, then adjudicated their differences; the only limitation kept is rule design.
+
 Findings: A1, A3, A4, E1 to E10, G1 to G3; addendum X3, X6, X7, X8 (E1), X9 (E7), X10 (E4), X12, X13.
 Branch `lead/ra` (from `e6e86f6`). No API call; cost $0. All claims are synthetic.
 

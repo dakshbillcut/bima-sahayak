@@ -216,7 +216,7 @@
    "reading": "v2_both",
    "payable": "45000.00",
    "basis": "Both notes give 45,000.00 under the medical reading (Daksh: \"Under that reading the payable would be 45,000.00\"; Amey: \"If the sub-limit applied, the payable would be 70,000.00 - 25,000.00 = 45,000.00\"), and it is the engine's v2_both key (data/benchmarks/b3/keys_v2.json). No reason not to confirm was found: Cholelithiasis is in the calculus group (ICD-10 K80, src/bima/engine/disease_synonyms.py), and the figure is the Rs 70,000 calculus sub-limit less the Rs 25,000 deductible.",
-   "open": "Amey to check the one rule: the sheet's disease keywords mean the disease, not the literal word; it decides both 00093 and 00003."
+   "rule": "Settled (owner, OWNER_NOTE_HANDCHECKS.md, 28 Nov 2026): the sheet's disease keywords mean the disease, not the literal word; both authors applied it when they adjudicated 00093 (repudiated) and 00003 (45,000.00)."
   }
  }
 }

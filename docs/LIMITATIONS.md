@@ -181,10 +181,11 @@ only when a test shows it is gone.
     claims (HEADLINE N-B3-12; the fair reading is N-B3-11); (c) C3 claim `B3-20261111-00003` moves 112,900.00 → 45,000.00 under the
     medical sub-limit; the owner confirmed 45,000.00 for that reading (both
     notes give it; N-C3-1e), while the two people's page verdict for the
-    keyword reading their sheet stated stays 112,900.00; Amey is to check the
-    rule; (d) B7's letters v2 were re-priced with the medical match beside the
-    locked file (N-B7-8). *(Was, before 28 Nov review: 00003 listed for the
-    owner and Amey to confirm; letters v2 not re-priced, N-B7-7.)*
+    keyword reading their sheet stated stays 112,900.00; the rule that the
+    sheets' disease words mean the disease is settled (both authors applied it
+    when they adjudicated 00093 and 00003; `OWNER_NOTE_HANDCHECKS.md`); (d) B7's
+    letters v2 were re-priced with the medical match beside the locked file
+    (N-B7-8). *(Was, before the 28 Nov review: letters v2 not re-priced, N-B7-7.)*
 
 15. **The stage order is a modelling choice** (review RD, 28 Nov). Typed
     top-ups take the deductible and co-pay before the cap; other policies keep
@@ -211,8 +212,8 @@ only when a test shows it is gone.
 19. **ICU stays** (AREG, 28 Nov): with a silent policy record the engine scales the associated charges of an
     ICU stay above the ICU limit (as the 2020 standard product does); IRDAI 151/06/2020 clause 7 forbids
     this for products filed from Oct 2020. Applied where the wording carries it (5 documents); otherwise
-    warned. Under clause 7, 16/300 B3 test keys would be higher. Making it the default is an open owner
-    decision (AREG recommends no).
+    warned. Under clause 7, 16/300 B3 test keys would be higher. *Decided 28 Nov 2026 (owner):* clause 7
+    is not applied to policies whose record is silent on ICU; the warning stays (AREG had recommended no).
 20. **Non-payable matcher vocabulary** (owner 28 Nov §5 item 5, AMISC): 'MRD charges', 'N-95 mask',
     'Respirometer' and 'Food charges' (IRDAI List I items) are not matched, so the engine pays them; no
     change, because the B7 bill generator draws from the same table. Source:
@@ -529,8 +530,10 @@ names the file where the evidence is.
    Daksh and Amey; N-C4-1 to N-C4-5) and C7 (30 letters read, Daksh; N-C7-1 to
    N-C7-3). They check product outputs and the B6 and R6 references, not the
    corpus-level labels above. R6's annotators A (Claude) and B (Gemini) are
-   models, not people. Minutes were not recorded. The C3/C4 disagreement list
-   (30 C4 clauses, 5 C3 judgement notes) is still to be settled by the two.
+   models, not people. Minutes were not recorded. For C3 and C4 both authors
+   worked the items independently and by hand, then adjudicated their
+   differences on 28 Nov (30 C4 clauses, 5 C3 judgement notes; N-C4-6,
+   N-C3-1c).
 2. **Grounds are mentions, not reasons.** A denial ground is any regex match
    in the award, including the complainant's and insurer's submissions
    (`src/bima/parsing/award_parser.py`).
@@ -550,7 +553,8 @@ names the file where the evidence is.
    datasheet. It is **public** on Hugging Face since 28 Nov 2026
    (`dakshchpra12/bima-sahayak-ombudsman-awards`, "No licence granted; research
    use only"), with phone numbers (2,386 records by pattern), addresses and
-   emails as they are. Aadhaar-shaped and PAN-shaped numbers are masked by
+   emails as they are. *Decided for now (owner, 28 Nov 2026):* the release
+   stays as released; the owner may decide separately later (not open). Aadhaar-shaped and PAN-shaped numbers are masked by
    pattern (37 and 8 occurrences); a number written another way (for example
    12 digits without spaces) is not caught. (b) Inside the app, award text is **always redacted** first
    (`bima.privacy.redact.redact_award`, owner's decision of 14 Oct, confirmed
@@ -735,7 +739,7 @@ P7. **Known V1 extractor errors from sample 3 remain.** Re-checked 28 Nov with
 
 ### Human checks dropped, and R6 (owner's decision, 18 Nov)
 
-The owner and Amey do C1, C2, C3, C4 and C7. C5, C6 and C8 were dropped; their
+The two authors do C3 and C4; Daksh does C1, C2 and C7. C5, C6 and C8 were dropped; their
 kits stay in the repository as future work.
 
 21. **A3 label noise is unmeasured (C5 dropped).** The A3 entailment labels
@@ -788,35 +792,37 @@ kits stay in the repository as future work.
     (16 / 110); the screen still uses the 123. B6's clause counts were not
     restated. *Done 28 Nov (AMISC, `3f2704e`):* the screen's market is the 110;
     after AREG's re-parse 18 of 110 [0.106, 0.244], 26 flags.
-26. **Hand checks: two people for C3 and C4, one for C1, C2 and C7 (owner's
-    statement, 26 Nov 2026, lead prompt L2; replaces the 25 Nov line that the
-    owner did every check alone).** "Amey (co-author) did his C3 and C4
-    annotations himself, while logged in to my (Daksh's) claude.ai account.
-    There is no issue with this. All annotation, mine and Amey's, was done
-    manually and then uploaded through a script." The page therefore did not
-    observe answers being entered item by item. C3 now has between-person
-    agreement (40 / 40, and each person 40 / 40 with the engine), but both
-    people read the same sheet, so a rule the sheet states ambiguously
-    (gallstones as "calculus", the ICU limit as the eligible rate; five claims
-    carry such a note) could be read the same wrong way by both. *Updated 28
-    Nov 2026:* the two settled the five notes together on the adjudication
-    page: 4 confirm, 1 differ (`B3-20261111-00093`, waiting period read as a
-    disease list; Track A, My claim, item 14), so the engine agrees with the
-    adjudicated answer on 39 / 40 (36 / 36 without the ambulance-rule claims;
-    `reports/B3_handcalc.md`). C3's key is
-    frozen: four claims would get a different engine payable under the
-    ambulance rule (L8b) and are flagged, not re-keyed (owner, 27 Nov);
-    agreement is given on all 40 and on the 36 without them. C1, C2 and C7
-    rest on one reader. Minutes were not recorded, so no hand-check timing is
-    reported (the hub import's median minutes were the kit's printed
-    estimates and are withdrawn). The regenerated C7 letters (after the two
-    fault fixes) have been checked only deterministically, not re-read.
-    *Updated 28 Nov (owner §1, AMISC):* manual verification (C3, C4) is by the
-    two authors only, working independently; no assessor outside the project,
-    and none will be added. Neither author wrote engine code by hand (coding
-    agents under the authors' direction), but the authors set the rules, so the
-    check is independent of the engine's arithmetic and implementation, not of
-    its rule design. Amey's statement is pending (`docs/PERMISSIONS.md` §8).
+26. **Hand checks: C3 and C4 by both authors, C1, C2 and C7 by one (Daksh).**
+    *(Rewritten 28 Nov 2026 per `OWNER_NOTE_HANDCHECKS.md`; replaces the 25 Nov
+    line that the owner did every check alone and the 26 to 28 Nov wording.)*
+    C3 (40 claims) and C4 (300 clauses): both authors worked the items
+    independently and by hand, then adjudicated their differences. The record
+    is the owner's statement L2 (26 Nov 2026), which is final: "Amey
+    (co-author) did his C3 and C4 annotations himself, while logged in to my
+    (Daksh's) claude.ai account. There is no issue with this. All annotation,
+    mine and Amey's, was done manually and then uploaded through a script."
+    (`docs/PERMISSIONS.md` §8). C3: each author's figures agree with the
+    engine on 40 / 40 and with each other on 40 / 40; five claims carried a
+    judgement note, and the adjudication gave 4 confirm, 1 differ
+    (`B3-20261111-00093`, waiting period read as a disease list; Track A, My
+    claim, item 14), so the engine agrees with the adjudicated answer on
+    39 / 40 on the frozen key (36 / 36 without the ambulance-rule claims) and
+    40 / 40 on the medical keys (N-C3-1e; `reports/B3_handcalc.md`). The
+    sheets' disease words ("calculus" and the others) mean the disease; both
+    authors applied this when they adjudicated 00093 and 00003, and it is
+    settled. C3's key is frozen: four claims would get a different engine
+    payable under the ambulance rule (L8b) and are flagged, not re-keyed
+    (owner, 27 Nov); agreement is given on all 40 and on the 36 without them.
+    **The limitation that stays is rule design.** Neither author wrote engine
+    code by hand (coding agents under the authors' direction), but the authors
+    set the rules the engine follows and wrote the sheets, so the manual check
+    is independent of the engine's arithmetic and implementation, not of its
+    rule design: a rule the authors and the engine read the same way cannot be
+    caught by it. C1, C2 and C7 rest on one reader. Minutes were not
+    recorded, so no hand-check timing is reported (the hub import's median
+    minutes were the kit's printed estimates and are withdrawn). The
+    regenerated C7 letters (after the two fault fixes) have been checked only
+    deterministically, not re-read.
 27. **The B6 classifier does not hold up on human labels, and no flag is precise enough to show as a
     flag** (updated 27 Nov, two annotators; `reports/B6_dicey_terms.md`). On the 183 human test clauses
     (Daksh and Amey, interim gold: clauses they agree on) the retrained classifier reaches macro-F1 0.36

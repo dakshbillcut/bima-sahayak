@@ -242,7 +242,7 @@ def medical_confirmations(doc: dict, verdicts: dict, names: list[str]) -> dict:
         if set(per) != set(names) or not all(fig in t for t in per.values()):
             sys.exit(f"{cid}: every person's note must state {fig} to confirm it")
         out[cid] = {"reading": c["reading"], "payable": f"{value:.2f}", "basis": c.get("basis", ""),
-                    "open": c.get("open", ""), "page_verdict": verdicts[cid]["verdict"],
+                    "rule": c.get("rule", ""), "page_verdict": verdicts[cid]["verdict"],
                     "page_answer": verdicts[cid]["adjudicated"]}
     return out
 
@@ -283,7 +283,7 @@ def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict 
                                       "page_verdict": c["page_verdict"],
                                       "page_answer": c["page_answer"], "basis": c["basis"],
                                       "source": adjudication.get("medical_confirmations_source"),
-                                      "open": c["open"]})
+                                      "rule": c["rule"]})
             agree = [i for i in ans if abs(ans[i] - key[i]) <= TOL]
             clean = [i for i in ans if i not in AMBULANCE_AMBIGUITY]
             differ = []
@@ -296,9 +296,8 @@ def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict 
                                "verdict": notes.get(i, {}).get("verdict"),
                                "engine_v1": keys[i]["v1"], f"engine_{reading}": keys[i][reading],
                                "notes_state_v2_figure": {n: fig in t for n, t in per.items()},
-                               "status": ("listed for the owner and Amey to confirm (listed by the "
-                                          "lead, 28 Nov 2026); the recorded verdict stands until "
-                                          "they do")})
+                               "status": ("listed for the two authors to settle; the recorded "
+                                          "verdict stands until they do")})
             cell["engine_v_adjudicated"] = {
                 "n": len(ans), "agree": len(agree), "ci": ci(len(agree), len(ans)), "differ": differ,
                 "confirmed": confirmed}
@@ -342,8 +341,8 @@ def render_v2(v2: dict, names: list[str]) -> list[str]:
                 f"- {r}: `{d['claim_id']}`: adjudicated {d['adjudicated']} ({d['verdict']}, the "
                 f"keyword reading the sheet stated) v. the engine's {d[f'engine_{r}']} (v1 "
                 f"{d['engine_v1']}). The adjudicated verdict is kept as recorded. Each note's "
-                f"figure under the medical reading: {said}. **Listed for the owner and Amey to "
-                "confirm**: whether the claim, re-read under the medical sub-limit, is "
+                f"figure under the medical reading: {said}. **Listed for the two authors to "
+                "settle**: whether the claim, re-read under the medical sub-limit, is "
                 f"{d[f'engine_{r}']}"
                 + (" (both notes already give that figure)" if d["notes_state_v2_figure"]
                    and all(d["notes_state_v2_figure"].values()) else "") + ".")
@@ -352,7 +351,8 @@ def render_v2(v2: dict, names: list[str]) -> list[str]:
                 f"- {r}: `{c['claim_id']}`: **confirmed at {Decimal(c['confirmed']):,.2f} under the "
                 f"medical reading** ({c['source']}). {c['basis']} The adjudication page's verdict "
                 f"({c['page_verdict']}, {Decimal(c['page_answer']):,.2f}) stays the answer under "
-                f"the keyword reading the sheet stated. Open: {c['open']}")
+                f"the keyword reading the sheet stated."
+                + (f" Rule (settled): {c['rule']}" if c["rule"] else ""))
     return out
 
 

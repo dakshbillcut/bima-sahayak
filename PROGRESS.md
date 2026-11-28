@@ -59,7 +59,7 @@ Commits on `lead/integ` after `109f2ee` (`git log --oneline 109f2ee..395fb73`). 
 * **C3 adjudicated** (`c4b0ec5`, `2a006ef`, `7ae35a6`): 4 confirm, 1 differ (`B3-20261111-00093`: the waiting-period list read as covering cholelithiasis, repudiated, 0.00 v. the engine's 119,760.00). Engine v. the adjudicated answer **39/40** [0.871, 0.996]; **36/36** [0.904, 1.0] without the 4 ambulance-rule claims (N-C3-1c). Finding (`b03c0d4`, `b9e79e3`; `results/b3_waitlist_medical_impact.json`): with the waiting-period list matched medically instead of by keyword, B3 test keys would move on 5/300 (dev 1/60, hard 2/100, B7 0/200), all already carrying the `calculus` audit flag; **not applied**, owner decision (N-C3-2).
 * **Spend:** all time **$317.74** (reconciliation re-run on `lead/integ` `b6b8d31`, `reports/SPEND_RECONCILIATION.md`): $18.00 before the ledger + $269.71 billed + $30.00 estimate + $0.04 open reservations; +$2.47 since S5 ($315.27): `A1_advisor` +$2.44 in the ledger ($17.13 → $19.58; the A1 v2 and v3 runs, whose runners record $0.97 and $1.30) and $0.04 open reservations. `A1_advisor` $19.58 settled + $0.04 reserved of $40.
 
-**Open after this:** the A1 v4 follow-ups (TASKS); Amey to check the one rule (disease keywords mean the disease), which decides 00093 and 00003; rewriting pushed history to drop the Claude trailers (owner: after the final report). The typed-bill and medical-match decisions are built (above), and the v3 audit is done (A1_advisor 6.8).
+**Open after this:** the A1 v4 follow-ups (TASKS); rewriting pushed history to drop the Claude trailers (owner: after the final report). The typed-bill and medical-match decisions are built (above), and the v3 audit is done (A1_advisor 6.8).
 
 ### 28 Nov owner answers (final assembly, `lead/final`)
 
@@ -81,10 +81,11 @@ readings in Table A.4), **Indian number format** in all new paper text, the reco
 section "Owner answers of 28 Nov 2026 applied"; PAPER_FACTS §20e; LIMITATIONS Track A 19 to 21, Track B 36 and
 updates), redrew Figures 7.4 (v2_wait bars, v3 markers) and 5.2 (wording order) with a new `--beside` /
 `--stage-keys` option (Figure 7.5 unchanged: the v3 gate study gives the same counts), and updated
-`reports/REPORT_REVIEW_RESPONSE.md` §1 to §6. Paid spend in the review round stays $10.38. Open: Amey's statement,
-pages 1 to 6 / LaTeX, [TAG], "[TESTS]" and the 30/30 → 31/31 harness confirmation, [RSLM result], N3, the Insurance
-Products Regulations 2024 and Health MC annexure (not supplied), the clause-7 default decision (AREG recommends no),
-B7 letters re-priced in the wording order.
+`reports/REPORT_REVIEW_RESPONSE.md` §1 to §6. Paid spend in the review round stays $10.38. Open: [TAG], "[TESTS]" and the 30/30 → 31/31 harness confirmation,
+[RSLM result], the Insurance Products Regulations 2024 and Health MC annexure (not supplied), B7 letters re-priced in
+the wording order. *(Updated 28 Nov, `OWNER_NOTE_HANDCHECKS.md` and the owner's decisions: the owner's statement L2
+is the final record of the hand checks; report pages 1 to 6 and the LaTeX source are not needed; clause 7 is not
+applied to records silent on ICU, the warning stays; N3 stays as released for now.)*
 
 ### 28 Nov: examiner review (`reports/REPORT_REVIEW_RESPONSE.md`, `lead/assemble`)
 
@@ -111,8 +112,8 @@ the records rows (HEADLINE "Examiner review" section and G9 to G13, N-B3-14 to N
   reverts; 7 tests and 7 revert entries were added since. The lead restates both after the final suite and one full
   `python scripts/verify_silent_bugs.py` ("[TESTS]" and "[lead: confirm after the final harness run]" in the
   paper text).
-* **Open after this:** owner items in REPORT_REVIEW_RESPONSE section 6 (Amey's statement and the one rule; API
-  credit for the Fable 5.2 structured arm and the latency sub-run; pages 1 to 6; title; figure sources; Fig 1.1
+* **Open after this:** owner items in REPORT_REVIEW_RESPONSE section 6 (API
+  credit for the Fable 5.2 structured arm and the latency sub-run; title; figure sources; Fig 1.1
   sources; repository availability; datasheet wording; three references; circular 151/06/2020; wording-order
   decision; the 4 Care "unclear" documents); RSLM and RENC results; the lead's final suite and harness run.
 

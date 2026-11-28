@@ -31,6 +31,7 @@ superseded).
 * **Made by:** the project owner.
 * **Basis stated:** the owner's decision and the professor's permission.
 * **Redaction:** none is to be added unless the owner asks (N3). This supersedes the "redaction required before release" line in §1 and §6 for this corpus.
+* **Names and contact details: decided for now (owner, 28 Nov 2026).** The public release stays as released (names, phone numbers, addresses and emails kept beside medical conditions; Aadhaar- and PAN-shaped strings masked). The owner may decide separately later; this is not an open item.
 
 **Still needed before anything is published** (Track B prepared the package, `scripts/package_award_corpus.py`). Status on 27–28 Nov 2026: all five done, and the corpus was **published on 28 Nov 2026**: uploaded private on 27 Nov (revision `a30e564`, HEADLINE N-B9-1, superseded), then made public with the ID masking and the licence statement, history squashed to one commit so the unmasked private revisions cannot be fetched (revision `8f55e58`, N-B9-2; `results/b9_upload.json`). A logged-out request got 200 for the page, the API and all 9 files.
 
@@ -213,21 +214,22 @@ the record:
 
 ---
 
-## 8. Authors' statements on the manual checks (C3, C4)
+## 8. Record of the manual checks (C3, C4)
 
-Owner's answer of 28 Nov 2026 (`OWNER_ANSWERS_28NOV.md` §1). The C3 manual settlement checks (40
-claims) and the C4 clause labels (300 clauses) were done by the two authors, Daksh Chopra and Amey
-Gautam, each on his own, by hand, without a model. Amey entered his answers while logged in to
-Daksh's claude.ai account (decision L2). There is no reader outside the project, and none will be
-added. Until Amey's statement arrives, the paper and the records describe the checks as "manual, by
-the two authors working independently".
+**Final record: the owner's statement L2 (26 Nov 2026).** "Amey (co-author) did his C3 and C4
+annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this.
+All annotation, mine and Amey's, was done manually and then uploaded through a script." Amey Gautam did
+his C3 and C4 answers himself, by hand, while logged in to the owner's account; all hand-check
+annotation was manual and uploaded through a script. The owner confirmed on 28 Nov 2026
+(`OWNER_NOTE_HANDCHECKS.md`) that this statement is the record and is final; nothing further is
+needed.
 
-| Statement | Status | Text | Where to record it on arrival |
-|---|---|---|---|
-| Amey Gautam: C3 and C4 answers are his, made by hand without a model; entered from Daksh's account; Daksh did not see or change them before submission; disagreements settled together; the C3 rule (a sheet's disease keywords mean the disease, so cholelithiasis falls under "calculus") | **Pending** (28 Nov 2026) | draft in `tools/AMEY_STATEMENT_DRAFT.md`, to be sent from Amey's own email | (1) save the email as a PDF under `data/manual/permissions/` (PDFs are gitignored; the owner keeps the original email) and add one line here: date received, sender address domain only, SHA-256 of the saved file, and any wording Amey changed from the draft; (2) mark this row "Received" with the date; (3) the lead updates the C3 and C4 rows in `reports/HEADLINE_NUMBERS.md` and `docs/PAPER_FACTS.md` and Blocked item 1 of `reports/REPORT_REVIEW_RESPONSE.md` §6 |
+The C3 manual settlement checks (40 claims) and the C4 clause labels (300 clauses): both authors,
+Daksh Chopra and Amey Gautam, worked the items independently and by hand, then adjudicated their
+differences. The disease words on the C3 sheets ("calculus" and the others) mean the disease; both
+authors applied this when they adjudicated 00093 and 00003, and it is settled.
 
-What the statement can and cannot support. It supports "the two authors worked independently and
-without a model". It does not make the check independent of the engine's rules: neither author
-wrote engine code by hand (the code was written by coding agents under the authors' direction),
-but the authors set the rules the engine follows. The manual check is therefore independent of
-the engine's arithmetic and implementation, and not of its rule design. This stays a limitation.
+The limitation that stays is rule design: neither author wrote engine code by hand (the code was
+written by coding agents under the authors' direction), but the authors set the rules the engine
+follows. The manual check is therefore independent of the engine's arithmetic and implementation,
+and not of its rule design.

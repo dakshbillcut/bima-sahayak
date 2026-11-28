@@ -1,5 +1,7 @@
 # RAW: examiner finding A2 (health awards and the engine)
 
+*Superseded in part, 28 Nov 2026, by `OWNER_NOTE_HANDCHECKS.md`:* the owner decided (28 Nov, `OWNER_ANSWERS_28NOV.md` §1) that the 80-award classification is reported as single-annotator; the second-reader item below is closed, not open.
+
 Agent RAW, branch `lead/rawards` (worktree `Desktop\bima-lead-rawards`, from `e6e86f6`). No paid call, no model as
 checker, no GPU. Full report: `reports/A2_awards_engine_check.md`.
 

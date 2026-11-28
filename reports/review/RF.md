@@ -1,5 +1,7 @@
 # RF: supporting components, data and ethics, framing and format (examiner review, 28 Nov 2026)
 
+*Superseded in part, 28 Nov 2026, by `OWNER_NOTE_HANDCHECKS.md`:* report pages 1 to 6 and the LaTeX source are not needed; the front-matter items below marked BLOCKED or asking for those pages are closed (the drafted wording stays as written).
+
 Agent RF, worktree `bima-lead-rf`, branch `lead/rf` (from `e6e86f6`). Findings: F1 to F9; H1, H2, H3, H5, H11,
 H12, H13, H14, H15, H16; I1 to I5; addendum X2, X4, X5, X11 and the text part of 1c. Every number below was
 read from the result file or code named beside it. No paid call; cost $0. Three public web requests (logged

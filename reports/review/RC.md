@@ -1,5 +1,7 @@
 # RC: examiner review, findings C1 to C4, O1b, X14, H4, H7, H8, H9
 
+*Superseded in part, 28 Nov 2026, by `OWNER_NOTE_HANDCHECKS.md`:* the 00003 status quoted below ("listed for the owner and Amey to confirm") is closed: 00003 is confirmed at 45,000.00 (N-C3-1e) and the disease-words rule is settled.
+
 Agent RC, branch `lead/rc` (from `e6e86f6`). Commits: `eefd3db` (script and tests), `eb3902f` (result file), and this report.
 No API call was made. Cost USD 0. One public HTTP GET for the exchange rate (api.frankfurter.dev, ECB reference rates).
 All claims are synthetic.
