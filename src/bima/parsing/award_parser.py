@@ -27,8 +27,6 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-import pymupdf
-
 from ..schemas.award import (
     Award,
     AwardOutcome,
@@ -602,6 +600,10 @@ def _find_award_starts(text: str) -> list[_Candidate]:
 
 def parse_document(path: Path, *, min_chars: int = 400) -> list[Award]:
     """Split one bundled PDF into awards and parse each."""
+    # Imported here: the appeal screen uses classify_grounds on a laptop
+    # where pymupdf is optional (A8 part 2, clean unpack).
+    import pymupdf
+
     doc = pymupdf.open(path)
     page_texts = [doc[i].get_text("text") for i in range(doc.page_count)]
     doc.close()
