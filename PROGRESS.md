@@ -82,10 +82,13 @@ section "Owner answers of 28 Nov 2026 applied"; PAPER_FACTS §20e; LIMITATIONS T
 updates), redrew Figures 7.4 (v2_wait bars, v3 markers) and 5.2 (wording order) with a new `--beside` /
 `--stage-keys` option (Figure 7.5 unchanged: the v3 gate study gives the same counts), and updated
 `reports/REPORT_REVIEW_RESPONSE.md` §1 to §6. Paid spend in the review round stays $10.38. Open: [TAG], "[TESTS]" and the 30/30 → 31/31 harness confirmation,
-[RSLM result], the Insurance Products Regulations 2024 and Health MC annexure (not supplied), B7 letters re-priced in
-the wording order. *(Updated 28 Nov, `OWNER_NOTE_HANDCHECKS.md` and the owner's decisions: the owner's statement L2
+[RSLM result], the Insurance Products Regulations 2024 and Health MC annexure (not supplied). *(Updated 28 Nov, `OWNER_NOTE_HANDCHECKS.md` and the owner's decisions: the owner's statement L2
 is the final record of the hand checks; report pages 1 to 6 and the LaTeX source are not needed; clause 7 is not
 applied to records silent on ICU, the warning stays; N3 stays as released for now.)*
+
+28 Nov (AV3): B7 letters re-priced in the wording order with the v3 match (letters_v2_v3.json; 4
+letters; old modes reproduce both earlier letter files 200/200); B7 v3 F1 equals v2_wait on every arm (vision
+Flash-Lite 0.723). results/b7_letters_v3.json.
 
 ### 28 Nov: examiner review (`reports/REPORT_REVIEW_RESPONSE.md`, `lead/assemble`)
 
@@ -112,10 +115,11 @@ the records rows (HEADLINE "Examiner review" section and G9 to G13, N-B3-14 to N
   reverts; 7 tests and 7 revert entries were added since. The lead restates both after the final suite and one full
   `python scripts/verify_silent_bugs.py` ("[TESTS]" and "[lead: confirm after the final harness run]" in the
   paper text).
-* **Open after this:** owner items in REPORT_REVIEW_RESPONSE section 6 (API
-  credit for the Fable 5.2 structured arm and the latency sub-run; title; figure sources; Fig 1.1
-  sources; repository availability; datasheet wording; three references; circular 151/06/2020; wording-order
-  decision; the 4 Care "unclear" documents); RSLM and RENC results; the lead's final suite and harness run.
+* **Open after this:** RSLM and RENC results; the lead's final suite and harness run. *(The owner items in
+  REPORT_REVIEW_RESPONSE section 6 were answered on 28 Nov, `OWNER_ANSWERS_28NOV.md`: API credit closed, the
+  Fable 5.2 structured arm and the latency sub-run not run; title, Figure 1.1, figure sources, three references,
+  AI statement and repository availability done; datasheet wording done; circular 151/06/2020 supplied and applied;
+  wording order decided (yes, keys_v3); the 4 Care documents stay "unclassified".)*
 
 ### RUNNING jobs
 

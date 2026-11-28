@@ -218,8 +218,9 @@ only when a test shows it is gone.
     'Respirometer' and 'Food charges' (IRDAI List I items) are not matched, so the engine pays them; no
     change, because the B7 bill generator draws from the same table. Source:
     `reports/A2_awards_engine_check.md`, `reports/review/RAW.md`.
-21. **B7 letters v2 were priced cap first** and are not re-priced in the wording order (4 letters
-    inconsistent with v3; B7's v3 wrongful-deduction F1 is understated until they are) (AV3).
+21. ~~B7 letters v2 were priced cap first~~ **Resolved 28 Nov (AV3):** re-priced in the wording order with the v3
+    match beside the locked file (`data/benchmarks/b7/letters_v2_v3.json`, N-B7-10); 200/200 consistent with the v3
+    reference. *(Was: 4 letters inconsistent with v3; B7's v3 wrongful-deduction F1 understated.)*
 
 ### The appeal writer (A5)
 
