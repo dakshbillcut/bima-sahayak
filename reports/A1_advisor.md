@@ -616,6 +616,169 @@ decision rule.
 
 RESULT PENDING (lead fills from results/a1_v3_eval.json)
 
+### 6.8 Post hoc audit of the v3 field questions (not pre-registered)
+
+**Post hoc, reported beside the v3 result, never instead of it. The
+pre-registered verdict stands: Haiku 5.5 fails P6, P8 and P9, and the template
+path stays the default.** Written after the v3 numbers were known, to explain
+the drop in field accuracy (v2: Haiku 0.975, template 0.740; v3: 0.523 and
+0.432). `scripts/audit_a1_v3_fields.py` (`012df2f`), offline on the stored rows
+(`runs/a1_v3/`) and the deterministic template; no model call. Output
+`results/a1_v3_audit.json` (per item: the gold, the clause it cites, what each
+arm said, the category and the evidence). The script re-grades every row with
+the scorer's own functions (`a1_step5_scoring.states_gold`, `abstains`) and
+asserts that it reproduces the published P6, P8 and P9 counts. Synthetic
+throughout.
+
+**Categories** for each wrong (item, arm, sample) row: (a) the gold is not
+supported as one figure by the wording it cites; (b) the reply states the
+gold in a form the scorer does not match; (c) routing: the question's wording
+did not reach the field; (d) the route reached the field and the reply was
+still wrong; (e) other.
+
+**The gold is the same, and it is right where the route reaches it.**
+* The 190 items that reuse a (policy, field) pair from step 5 or v2 have the
+  **same gold** as before in every case (0 disagreements; same rule,
+  `make_a1_step5_sets.gold_figure`, on the same specs).
+* `tools.get_field` on the item's own policy states the gold for **249 of
+  250** items. The one it doesn't is v3hi010 (Joy), whose gold comes from
+  `maternity_waiting_months`, which the field reader does not read. The clause
+  each gold cites states it (by `states_gold`) for 247; the other 3 are
+  fused digits the scorer's regex does not read ("upto60 days", "60days",
+  "30days"), and the figure is right.
+* The template on the **step-5/v2 wordings** of the reused pairs, run now:
+  201 of 254 correct.
+* Read by hand: every cited clause with two or more figures of the gold's kind
+  (39 items, listed in the output with a verdict for each), and the
+  specified-disease list wherever a wording names a condition. **11 items are
+  flagged (a)**. Ten are plan-dependent, where the gold takes one plan's figure:
+  v3fi100 OSSSP, *"POST-HOSPITALISATION EXPENSES means medical expenses
+  incurred for a period upto60 days for the PREMIUM Plan, 90 days for the ELITE
+  Plan, and 180 days for the ROYAL Plan"* (p.7; gold 60); v3fi134/138/139 Health
+  Premia, *"Room rent Option 1: Rs 3,000 per day or Shared Room; whichever is
+  lower Option 2: Rs 5,000 per day"* (p.43; gold 3,000); v3hi010 Joy, *"Maternity
+  wait period : 9 months (Joy Today) and 2 y[ears]"* (p.6; gold 9); v3fi159
+  (co-pay 10/15/25% by zone); v3fi007, v3fi147, v3hi036, v3hi049. One names a
+  condition the list does not hold: v3fi002 FHO Accident Care asks about joint
+  replacement; the list on p.7 (21 terms read by the parse) has no joint
+  replacement, arthroplasty or osteoarthritis, and no clause of the policy
+  mentions a joint, the knee or arthroplasty. Read and not flagged: for example v3fi155,
+  *"The default co-payment in the product is 50% which You can modify to 40% or
+  30% or 20%"*, where the default is the stated rule; and gallbladder in
+  v3fi006, 013 and 018, which the lists name (*"Pancreatitis and Stones in
+  Biliary and Urinary System"*, p.13).
+
+**Wrong rows by category** (field and Hindi items, 250):
+
+| arm | rows | correct | (a) gold | (b) scorer | (c) routing | (d) reply | (e) |
+|---|---|---|---|---|---|---|---|
+| template | 250 | 108 | 6 | 0 | **136** (116 to clause search, 18 to the advisor, 2 to the scenario route) | 0 | 0 |
+| Haiku 5.5 | 750 | 392 | 15 | 0 | **343** (337 `ask_policy` to clause search, 6 to the scenario route) | 0 | 0 |
+
+Five of the 6 template rows and all 15 Haiku rows marked (a) were also routed
+to clause search, so correcting their gold would not have made them right. No
+reply stated the gold in a unit the scorer missed. Of the template's 136 (c)
+rows, 11 showed a clause beneath the reply that states the gold. The scorer
+reads only the reply text, as pre-registered.
+
+**What drove the drop.** It is the routing. Split by whether the template's keyword
+router (`explain.route_fields`) sends the v3 wording to the field:
+
+* **Routed (109 items):** template 108/109 (the miss is v3hi010, above), Haiku
+  327/327.
+* **Not routed (141 items):** template **0/141**, Haiku 65/423. Of those 65,
+  50 are samples where Haiku rephrased the question it passed to `ask_policy`
+  and the rephrasing reached the field; 15 read the figure from the
+  clause-search quotes.
+* The words differ. Some examples, with the field and what the arms got right:
+  * post-hospitalisation: "Tell me the post-discharge expense window." (0/10
+    and 0/30); "Once discharged, how long are related expenses reimbursed?" (0/7)
+  * cumulative bonus: "Is my cover increased for not claiming, and by what
+    percent?" (0/9)
+  * specific-disease wait: "Gallbladder surgery: how long before this plan pays
+    for it?" (0/11, Haiku 1/33)
+  * PED wait: "When do conditions declared at purchase get covered?"; "My
+    father has a heart condition already ..." goes to the advisor as a profile
+    statement
+  * pre-hospitalisation: "Tell me the pre-admission cover period."
+  * Hindi: "घर आने के बाद ...", "जो बीमारी पहले से है ..."
+  * The keyword list (`src/bima/assistant/explain.py` lines 45-79) has
+    "after discharge", "post-hospitali", "bonus", "no claim", "pre-existing",
+    "specific disease" and "before admission", and none of these wordings
+    contains any of them.
+* Haiku inherits the miss: `ask_policy` passes the user's question to the same
+  router (`src/bima/assistant/orchestrator.py` line 176, `explain.answer(spec,
+  question)`), which returns "the policy does not say", and Haiku, following
+  rule 5, says "not stated".
+* The v3 wordings (`scripts/make_a1_v3_sets.py` `EN`/`HI`, lines 59-122) had
+  to differ from every step-5/v2 wording (`check_new`, similarity < 0.85), and
+  most of the step-5/v2 wordings contained a keyword phrase. So the v2 0.975
+  partly measured the keyword list's fit to the v2 wordings. On v3 that fit is
+  gone, and the result shows a real product weakness, so the fail is
+  legitimate.
+* Also seen and not changed: the `waiting_ped` keyword "ped" matches inside
+  "capped", so "Can I stay in any room I like, or is the rent capped?" also
+  returns the PED wait. The answer is still right.
+
+**P8 (restated) false alarms on field/Hindi items:**
+* Template: 95 (90 (c), 5 (a)).
+* Haiku: 351 (336 (c), 15 (a)).
+* Misses on the unanswerable items: the template's 5 are (d), where it answers
+  with clause search or a field instead of declining. Haiku's 7 are (b):
+  declines that the `ABSTAIN` pattern does not read (*"I can't help with
+  platinum prices. Bima Sahayak only builds a household profile ..."*;
+  v3un002, 007, 013, 022).
+
+**P9, the 53 inconsistent items:**
+* 25 field/Hindi items are (c): Haiku's rephrasing reached the field in some
+  samples only.
+* 25 scenario items are (d): all three samples decline, and
+  `scenario_correct` counts only the replies that name two of the inputs or
+  the form, which rule 8 asks for.
+* 3 unanswerable items are (b): the same `ABSTAIN` misses.
+
+**Post hoc readings (not the decision)**, from `score_explainer` on a copy of
+the set:
+
+| Haiku 5.5 | P6 field+Hindi (≥ 0.90) | P8 restated F1 (≥ 0.80) | P9 (≥ 0.90) |
+|---|---|---|---|
+| pre-registered (decision) | 0.523 (392/750) | 0.444 | 0.894 (447/500) |
+| (a)/(b) items removed (15 items) | 0.522 (374/717) | 0.451 [0.354, 0.539] | 0.897 (435/485) |
+| (a)/(b) corrected¹ | 0.525 (392/747) | 0.463 [0.378, 0.541] | 0.8998 (449/499) |
+| *descriptive only:* items the router sends to the field (349 left) | 1.000 (309/309) | 1.000 | 0.928 (324/349) |
+
+¹ A plan-dependent gold accepts any of its plans' figures, declines the
+`ABSTAIN` pattern misses count as abstentions, and v3fi002 is left out.
+
+The template's P6 reads 0.431 with the (a)/(b) items removed and 0.434
+corrected. Removing or correcting the (a)/(b) items moves no criterion across
+its threshold. Corrected P9 is 449/499 = 0.8998, still below 0.90. The last
+row is no correction: it drops exactly the items the product fails on, and it
+only shows that the arms are right whenever the route is.
+
+**Root cause, and the generator.** (a)/(b) do not dominate (6 of 142 template
+rows, 15 of 358 Haiku rows), so the drop is not a generator bug. Its cause is
+the keyword routing above, a product weakness the v3 test was meant to find.
+The audit did find two small gold weaknesses that the generator shares with
+step 5 and v2:
+* `gold_figure` takes the parse's single value where the wording gives one per
+  plan.
+* A wording that names a condition ("gallbladder", "joint replacement") is
+  used without checking the policy's list.
+
+The fix is `make_a1_v3_sets.gold_doubts`, applied by
+`build(drop_doubtful=True)`, with tests in `tests/test_a1_v3_gold_doubts.py`.
+The default build is unchanged and still reproduces the hash-locked v3 set,
+which is tested. On the 250 it flags 13 items:
+* It catches 8 of the 11 hand flags. It misses v3fi100 (the fused "upto60"),
+  v3hi049 and v3hi010 (no plan word).
+* It makes 5 conservative extra flags where the parse read the list
+  incompletely.
+
+**The committed v3 sets are not altered.** Any new test needs a fresh v4 set,
+built with the guard on and with new wordings, and pre-registered before any
+call.
+
 ## 4. Known gaps
 
 See `docs/LIMITATIONS.md`, "The advisor". In short: eligibility is mostly
@@ -634,6 +797,7 @@ is a stated model; candidates are documents, so some products appear twice.
 * `python scripts/eval_a1_v2.py score` (the v2 test, offline from `runs/a1_v2/`)
 * `python -m pytest tests/test_assistant_sex.py tests/test_assistant_scenario.py tests/test_a1_v3_sets.py tests/test_a1_v3_amendment.py` (section 6.6)
 * `python scripts/make_a1_v3_sets.py` (the v3 sets); `python scripts/eval_a1_v2.py score --set v3` (the v3 test, offline from `runs/a1_v3/`)
+* `python scripts/audit_a1_v3_fields.py` (section 6.8, post hoc, offline from `runs/a1_v3/`); `python -m pytest tests/test_a1_v3_gold_doubts.py`
 * `python scripts/pilot_a1_turn.py --models claude-haiku-5-5 claude-sonnet-5-5 --out results/a1_turn_pilot_v2.json` (served from the cache; costs nothing again)
 
 ## 5. Pilot projection (written before any paid call)
