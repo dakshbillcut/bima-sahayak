@@ -1,0 +1,6229 @@
+{
+ "letters": {
+  "B7-20261120-00001": {
+   "claim_id": "B7-20261120-00001",
+   "correct_payable": "151105.00",
+   "deductions": [
+    {
+     "amount": "6030.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "17250.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "157135.0",
+   "injected": [
+    {
+     "amount": "17250.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "17250.00",
+   "paid": "133855.00",
+   "repudiated": false
+  },
+  "B7-20261120-00002": {
+   "claim_id": "B7-20261120-00002",
+   "correct_payable": "115235.00",
+   "deductions": [
+    {
+     "amount": "5760.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "120995.0",
+   "injected": [
+    {
+     "amount": "2304.70",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "2304.70",
+   "paid": "112930.30",
+   "repudiated": false
+  },
+  "B7-20261120-00003": {
+   "claim_id": "B7-20261120-00003",
+   "correct_payable": "83908.00",
+   "deductions": [
+    {
+     "amount": "3310.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "6000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "20977.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "114195.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "83908.00",
+   "repudiated": false
+  },
+  "B7-20261120-00006": {
+   "claim_id": "B7-20261120-00006",
+   "correct_payable": "32989.50",
+   "deductions": [
+    {
+     "amount": "4180.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "3665.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "40835.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "32989.50",
+   "repudiated": false
+  },
+  "B7-20261120-00007": {
+   "claim_id": "B7-20261120-00007",
+   "correct_payable": "83587.20",
+   "deductions": [
+    {
+     "amount": "2680.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "153000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "77747.80",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "1160.00",
+     "reason": "Non-payable item: Liver function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    },
+    {
+     "amount": "2210.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "342015.0",
+   "injected": [
+    {
+     "amount": "1160.00",
+     "reason": "Non-payable item: Liver function test",
+     "type": "payable_marked_non_payable"
+    },
+    {
+     "amount": "2210.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "3370.00",
+   "paid": "80217.20",
+   "repudiated": false
+  },
+  "B7-20261120-00008": {
+   "claim_id": "B7-20261120-00008",
+   "correct_payable": "23128.31",
+   "deductions": [
+    {
+     "amount": "6760.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "8000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "13111.69",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "11250.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "151000.0",
+   "injected": [
+    {
+     "amount": "11250.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "11250.00",
+   "paid": "11878.31",
+   "repudiated": false
+  },
+  "B7-20261120-00009": {
+   "claim_id": "B7-20261120-00009",
+   "correct_payable": "75362.55",
+   "deductions": [
+    {
+     "amount": "7270.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "6000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "15928.83",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "8373.62",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "2455.38",
+     "reason": "Proportionate deduction on pharmacy, consumables and implants",
+     "rule": "proportionate_scope",
+     "wrongful": true
+    }
+   ],
+   "gross": "112935.0",
+   "injected": [
+    {
+     "amount": "2455.38",
+     "reason": "Proportionate deduction on pharmacy, consumables and implants",
+     "type": "proportionate_scope"
+    },
+    {
+     "amount": "753.63",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "3209.01",
+   "paid": "72153.54",
+   "repudiated": false
+  },
+  "B7-20261120-00010": {
+   "claim_id": "B7-20261120-00010",
+   "correct_payable": "144676.00",
+   "deductions": [
+    {
+     "amount": "1290.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "36169.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "207135.0",
+   "injected": [
+    {
+     "amount": "5787.04",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "5787.04",
+   "paid": "138888.96",
+   "repudiated": false
+  },
+  "B7-20261120-00011": {
+   "claim_id": "B7-20261120-00011",
+   "correct_payable": "113898.48",
+   "deductions": [
+    {
+     "amount": "8100.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "18000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "24711.90",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "28474.62",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "23625.00",
+     "reason": "Non-payable item: Appendicectomy - surgeon fees",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "193185.0",
+   "injected": [
+    {
+     "amount": "23625.00",
+     "reason": "Non-payable item: Appendicectomy - surgeon fees",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "23625.00",
+   "paid": "90273.48",
+   "repudiated": false
+  },
+  "B7-20261120-00013": {
+   "claim_id": "B7-20261120-00013",
+   "correct_payable": "111775.00",
+   "deductions": [
+    {
+     "amount": "3410.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "115185.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "111775.00",
+   "repudiated": false
+  },
+  "B7-20261120-00014": {
+   "claim_id": "B7-20261120-00014",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "7600.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "66560.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "74160.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00015": {
+   "claim_id": "B7-20261120-00015",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "4240.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "56000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "53005.57",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "31634.43",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "144880.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00016": {
+   "claim_id": "B7-20261120-00016",
+   "correct_payable": "90678.37",
+   "deductions": [
+    {
+     "amount": "4620.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "40000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "37886.63",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "198185.0",
+   "injected": [
+    {
+     "amount": "2720.35",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "2720.35",
+   "paid": "87958.02",
+   "repudiated": false
+  },
+  "B7-20261120-00019": {
+   "claim_id": "B7-20261120-00019",
+   "correct_payable": "56678.00",
+   "deductions": [
+    {
+     "amount": "2840.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "35037.50",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "14169.50",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "133725.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "56678.00",
+   "repudiated": false
+  },
+  "B7-20261120-00020": {
+   "claim_id": "B7-20261120-00020",
+   "correct_payable": "263556.00",
+   "deductions": [
+    {
+     "amount": "7220.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "29284.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "300060.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "263556.00",
+   "repudiated": false
+  },
+  "B7-20261120-00021": {
+   "claim_id": "B7-20261120-00021",
+   "correct_payable": "77840.00",
+   "deductions": [
+    {
+     "amount": "3260.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "106100.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "77840.00",
+   "repudiated": false
+  },
+  "B7-20261120-00022": {
+   "claim_id": "B7-20261120-00022",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "6460.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "52830.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "59290.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00023": {
+   "claim_id": "B7-20261120-00023",
+   "correct_payable": "110530.00",
+   "deductions": [
+    {
+     "amount": "5670.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "116200.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "110530.00",
+   "repudiated": false
+  },
+  "B7-20261120-00024": {
+   "claim_id": "B7-20261120-00024",
+   "correct_payable": "64413.70",
+   "deductions": [
+    {
+     "amount": "5550.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "21000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "85717.87",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "16103.43",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "192785.0",
+   "injected": [
+    {
+     "amount": "3220.69",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "3220.69",
+   "paid": "61193.01",
+   "repudiated": false
+  },
+  "B7-20261120-00025": {
+   "claim_id": "B7-20261120-00025",
+   "correct_payable": "639400.00",
+   "deductions": [
+    {
+     "amount": "8590.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "647990.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "639400.00",
+   "repudiated": false
+  },
+  "B7-20261120-00026": {
+   "claim_id": "B7-20261120-00026",
+   "correct_payable": "77089.50",
+   "deductions": [
+    {
+     "amount": "1400.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "8565.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "7760.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    },
+    {
+     "amount": "1020.00",
+     "reason": "Non-payable item: HbA1c",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "87055.0",
+   "injected": [
+    {
+     "amount": "7760.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    },
+    {
+     "amount": "1020.00",
+     "reason": "Non-payable item: HbA1c",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "8780.00",
+   "paid": "68309.50",
+   "repudiated": false
+  },
+  "B7-20261120-00027": {
+   "claim_id": "B7-20261120-00027",
+   "correct_payable": "56000.00",
+   "deductions": [
+    {
+     "amount": "7020.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "74770.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "14000.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "2940.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "151790.0",
+   "injected": [
+    {
+     "amount": "2940.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "2940.00",
+   "paid": "53060.00",
+   "repudiated": false
+  },
+  "B7-20261120-00028": {
+   "claim_id": "B7-20261120-00028",
+   "correct_payable": "100993.50",
+   "deductions": [
+    {
+     "amount": "4390.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "75000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "11221.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "2910.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "191605.0",
+   "injected": [
+    {
+     "amount": "2910.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "2910.00",
+   "paid": "98083.50",
+   "repudiated": false
+  },
+  "B7-20261120-00029": {
+   "claim_id": "B7-20261120-00029",
+   "correct_payable": "167025.00",
+   "deductions": [
+    {
+     "amount": "2870.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "1990.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "169895.0",
+   "injected": [
+    {
+     "amount": "1990.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "1990.00",
+   "paid": "165035.00",
+   "repudiated": false
+  },
+  "B7-20261120-00030": {
+   "claim_id": "B7-20261120-00030",
+   "correct_payable": "315185.00",
+   "deductions": [
+    {
+     "amount": "5210.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "320395.0",
+   "injected": [
+    {
+     "amount": "15759.25",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "15759.25",
+   "paid": "299425.75",
+   "repudiated": false
+  },
+  "B7-20261120-00032": {
+   "claim_id": "B7-20261120-00032",
+   "correct_payable": "400306.50",
+   "deductions": [
+    {
+     "amount": "4330.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "44478.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "499115.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "400306.50",
+   "repudiated": false
+  },
+  "B7-20261120-00034": {
+   "claim_id": "B7-20261120-00034",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "5530.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "42555.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "98085.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00035": {
+   "claim_id": "B7-20261120-00035",
+   "correct_payable": "147850.00",
+   "deductions": [
+    {
+     "amount": "4180.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "9630.00",
+     "reason": "Non-payable item: CT scan abdomen",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "152030.0",
+   "injected": [
+    {
+     "amount": "9630.00",
+     "reason": "Non-payable item: CT scan abdomen",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "9630.00",
+   "paid": "138220.00",
+   "repudiated": false
+  },
+  "B7-20261120-00036": {
+   "claim_id": "B7-20261120-00036",
+   "correct_payable": "146794.50",
+   "deductions": [
+    {
+     "amount": "2370.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "16310.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "580.00",
+     "reason": "Non-payable item: Chest X-ray PA view",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "215475.0",
+   "injected": [
+    {
+     "amount": "580.00",
+     "reason": "Non-payable item: Chest X-ray PA view",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "580.00",
+   "paid": "146214.50",
+   "repudiated": false
+  },
+  "B7-20261120-00038": {
+   "claim_id": "B7-20261120-00038",
+   "correct_payable": "80436.00",
+   "deductions": [
+    {
+     "amount": "5590.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "20109.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "106135.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "80436.00",
+   "repudiated": false
+  },
+  "B7-20261120-00039": {
+   "claim_id": "B7-20261120-00039",
+   "correct_payable": "279022.50",
+   "deductions": [
+    {
+     "amount": "7730.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "31002.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "330.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "317755.0",
+   "injected": [
+    {
+     "amount": "330.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "330.00",
+   "paid": "278692.50",
+   "repudiated": false
+  },
+  "B7-20261120-00041": {
+   "claim_id": "B7-20261120-00041",
+   "correct_payable": "103596.70",
+   "deductions": [
+    {
+     "amount": "4500.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "94500.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "86794.12",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25899.18",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "15450.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "315290.0",
+   "injected": [
+    {
+     "amount": "15450.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "15450.00",
+   "paid": "88146.70",
+   "repudiated": false
+  },
+  "B7-20261120-00042": {
+   "claim_id": "B7-20261120-00042",
+   "correct_payable": "139432.00",
+   "deductions": [
+    {
+     "amount": "5110.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "34858.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "204400.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "139432.00",
+   "repudiated": false
+  },
+  "B7-20261120-00043": {
+   "claim_id": "B7-20261120-00043",
+   "correct_payable": "58205.00",
+   "deductions": [
+    {
+     "amount": "910.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "84115.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "58205.00",
+   "repudiated": false
+  },
+  "B7-20261120-00044": {
+   "claim_id": "B7-20261120-00044",
+   "correct_payable": "624890.00",
+   "deductions": [
+    {
+     "amount": "6080.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "60000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "690970.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "624890.00",
+   "repudiated": false
+  },
+  "B7-20261120-00045": {
+   "claim_id": "B7-20261120-00045",
+   "correct_payable": "180000.00",
+   "deductions": [
+    {
+     "amount": "6230.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "229920.00",
+     "reason": "Sub-limit (knee)",
+     "rule": "sub_limit:knee",
+     "wrongful": false
+    },
+    {
+     "amount": "20000.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "436150.0",
+   "injected": [
+    {
+     "amount": "7200.00",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "7200.00",
+   "paid": "172800.00",
+   "repudiated": false
+  },
+  "B7-20261120-00046": {
+   "claim_id": "B7-20261120-00046",
+   "correct_payable": "75000.00",
+   "deductions": [
+    {
+     "amount": "2690.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "55040.00",
+     "reason": "Sub-limit (hernia)",
+     "rule": "sub_limit:hernia",
+     "wrongful": false
+    }
+   ],
+   "gross": "132730.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "75000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00047": {
+   "claim_id": "B7-20261120-00047",
+   "correct_payable": "96610.50",
+   "deductions": [
+    {
+     "amount": "3630.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10734.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "110975.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "96610.50",
+   "repudiated": false
+  },
+  "B7-20261120-00048": {
+   "claim_id": "B7-20261120-00048",
+   "correct_payable": "28900.03",
+   "deductions": [
+    {
+     "amount": "460.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "42000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "78574.96",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "7225.01",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "207160.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "28900.03",
+   "repudiated": false
+  },
+  "B7-20261120-00049": {
+   "claim_id": "B7-20261120-00049",
+   "correct_payable": "108076.50",
+   "deductions": [
+    {
+     "amount": "4240.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "12008.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "124325.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "108076.50",
+   "repudiated": false
+  },
+  "B7-20261120-00050": {
+   "claim_id": "B7-20261120-00050",
+   "correct_payable": "45000.00",
+   "deductions": [
+    {
+     "amount": "4830.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "62175.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "9430.00",
+     "reason": "Non-payable item: CT scan abdomen",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "137005.0",
+   "injected": [
+    {
+     "amount": "9430.00",
+     "reason": "Non-payable item: CT scan abdomen",
+     "type": "payable_marked_non_payable"
+    },
+    {
+     "amount": "450.00",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "9880.00",
+   "paid": "35120.00",
+   "repudiated": false
+  },
+  "B7-20261120-00052": {
+   "claim_id": "B7-20261120-00052",
+   "correct_payable": "47875.50",
+   "deductions": [
+    {
+     "amount": "3840.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "24000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "14925.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "5319.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "95960.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "47875.50",
+   "repudiated": false
+  },
+  "B7-20261120-00053": {
+   "claim_id": "B7-20261120-00053",
+   "correct_payable": "178935.00",
+   "deductions": [
+    {
+     "amount": "1290.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "205225.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "178935.00",
+   "repudiated": false
+  },
+  "B7-20261120-00054": {
+   "claim_id": "B7-20261120-00054",
+   "correct_payable": "228000.00",
+   "deductions": [
+    {
+     "amount": "5680.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "224980.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "1520.00",
+     "reason": "Non-payable item: Liver function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "458660.0",
+   "injected": [
+    {
+     "amount": "1520.00",
+     "reason": "Non-payable item: Liver function test",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1520.00",
+   "paid": "226480.00",
+   "repudiated": false
+  },
+  "B7-20261120-00055": {
+   "claim_id": "B7-20261120-00055",
+   "correct_payable": "96965.00",
+   "deductions": [
+    {
+     "amount": "2680.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "99645.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "96965.00",
+   "repudiated": false
+  },
+  "B7-20261120-00059": {
+   "claim_id": "B7-20261120-00059",
+   "correct_payable": "274339.33",
+   "deductions": [
+    {
+     "amount": "4780.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "17500.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "98805.67",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "2490.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "395425.0",
+   "injected": [
+    {
+     "amount": "2490.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "2490.00",
+   "paid": "271849.33",
+   "repudiated": false
+  },
+  "B7-20261120-00060": {
+   "claim_id": "B7-20261120-00060",
+   "correct_payable": "100318.50",
+   "deductions": [
+    {
+     "amount": "2580.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "11146.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "114045.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "100318.50",
+   "repudiated": false
+  },
+  "B7-20261120-00061": {
+   "claim_id": "B7-20261120-00061",
+   "correct_payable": "167505.00",
+   "deductions": [
+    {
+     "amount": "7640.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "72000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "297145.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "167505.00",
+   "repudiated": false
+  },
+  "B7-20261120-00062": {
+   "claim_id": "B7-20261120-00062",
+   "correct_payable": "78000.00",
+   "deductions": [
+    {
+     "amount": "5390.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "456135.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "539525.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "78000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00063": {
+   "claim_id": "B7-20261120-00063",
+   "correct_payable": "173235.00",
+   "deductions": [
+    {
+     "amount": "5420.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "178655.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "173235.00",
+   "repudiated": false
+  },
+  "B7-20261120-00064": {
+   "claim_id": "B7-20261120-00064",
+   "correct_payable": "5742.00",
+   "deductions": [
+    {
+     "amount": "5560.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "638.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "5742.00",
+     "reason": "Non-payable item: Dengue - conservative management - surgeon fees",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "111940.0",
+   "injected": [
+    {
+     "amount": "5742.00",
+     "reason": "Non-payable item: Dengue - conservative management - surgeon fees",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "5742.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00065": {
+   "claim_id": "B7-20261120-00065",
+   "correct_payable": "141666.62",
+   "deductions": [
+    {
+     "amount": "4090.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "84000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "238676.73",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "35416.65",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "1840.00",
+     "reason": "Non-payable item: USG abdomen and pelvis",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "503850.0",
+   "injected": [
+    {
+     "amount": "1840.00",
+     "reason": "Non-payable item: USG abdomen and pelvis",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1840.00",
+   "paid": "139826.62",
+   "repudiated": false
+  },
+  "B7-20261120-00066": {
+   "claim_id": "B7-20261120-00066",
+   "correct_payable": "92370.00",
+   "deductions": [
+    {
+     "amount": "4590.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "96960.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "92370.00",
+   "repudiated": false
+  },
+  "B7-20261120-00067": {
+   "claim_id": "B7-20261120-00067",
+   "correct_payable": "147200.00",
+   "deductions": [
+    {
+     "amount": "1600.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "32000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "14700.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "205800.0",
+   "injected": [
+    {
+     "amount": "14700.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "14700.00",
+   "paid": "132500.00",
+   "repudiated": false
+  },
+  "B7-20261120-00069": {
+   "claim_id": "B7-20261120-00069",
+   "correct_payable": "152550.00",
+   "deductions": [
+    {
+     "amount": "4340.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "16950.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "273840.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "152550.00",
+   "repudiated": false
+  },
+  "B7-20261120-00070": {
+   "claim_id": "B7-20261120-00070",
+   "correct_payable": "109376.00",
+   "deductions": [
+    {
+     "amount": "7460.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "27344.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "144180.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "109376.00",
+   "repudiated": false
+  },
+  "B7-20261120-00071": {
+   "claim_id": "B7-20261120-00071",
+   "correct_payable": "90735.00",
+   "deductions": [
+    {
+     "amount": "5530.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "121265.0",
+   "injected": [
+    {
+     "amount": "907.35",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "907.35",
+   "paid": "89827.65",
+   "repudiated": false
+  },
+  "B7-20261120-00072": {
+   "claim_id": "B7-20261120-00072",
+   "correct_payable": "195165.00",
+   "deductions": [
+    {
+     "amount": "3210.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "21685.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "5190.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "220060.0",
+   "injected": [
+    {
+     "amount": "5190.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "5190.00",
+   "paid": "189975.00",
+   "repudiated": false
+  },
+  "B7-20261120-00073": {
+   "claim_id": "B7-20261120-00073",
+   "correct_payable": "513598.50",
+   "deductions": [
+    {
+     "amount": "9370.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "57066.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "1450.00",
+     "reason": "Non-payable item: Liver function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "580035.0",
+   "injected": [
+    {
+     "amount": "1450.00",
+     "reason": "Non-payable item: Liver function test",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1450.00",
+   "paid": "512148.50",
+   "repudiated": false
+  },
+  "B7-20261120-00074": {
+   "claim_id": "B7-20261120-00074",
+   "correct_payable": "568370.00",
+   "deductions": [
+    {
+     "amount": "7070.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "575440.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "568370.00",
+   "repudiated": false
+  },
+  "B7-20261120-00075": {
+   "claim_id": "B7-20261120-00075",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "4230.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "5000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "19283.31",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "49556.69",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "78070.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00076": {
+   "claim_id": "B7-20261120-00076",
+   "correct_payable": "125260.00",
+   "deductions": [
+    {
+     "amount": "5490.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "2180.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "180750.0",
+   "injected": [
+    {
+     "amount": "2180.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "2180.00",
+   "paid": "123080.00",
+   "repudiated": false
+  },
+  "B7-20261120-00078": {
+   "claim_id": "B7-20261120-00078",
+   "correct_payable": "246484.00",
+   "deductions": [
+    {
+     "amount": "2250.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "61621.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "410355.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "246484.00",
+   "repudiated": false
+  },
+  "B7-20261120-00079": {
+   "claim_id": "B7-20261120-00079",
+   "correct_payable": "225000.00",
+   "deductions": [
+    {
+     "amount": "2130.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "341000.00",
+     "reason": "Sub-limit (coronary)",
+     "rule": "sub_limit:coronary",
+     "wrongful": false
+    }
+   ],
+   "gross": "568130.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "225000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00080": {
+   "claim_id": "B7-20261120-00080",
+   "correct_payable": "31500.00",
+   "deductions": [
+    {
+     "amount": "6900.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "68195.00",
+     "reason": "Sub-limit (caesarean)",
+     "rule": "sub_limit:caesarean",
+     "wrongful": false
+    },
+    {
+     "amount": "3500.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "110095.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "31500.00",
+   "repudiated": false
+  },
+  "B7-20261120-00081": {
+   "claim_id": "B7-20261120-00081",
+   "correct_payable": "215724.00",
+   "deductions": [
+    {
+     "amount": "5040.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "53931.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "324695.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "215724.00",
+   "repudiated": false
+  },
+  "B7-20261120-00082": {
+   "claim_id": "B7-20261120-00082",
+   "correct_payable": "112050.00",
+   "deductions": [
+    {
+     "amount": "6530.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "12450.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "131030.0",
+   "injected": [
+    {
+     "amount": "1120.50",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "1120.50",
+   "paid": "110929.50",
+   "repudiated": false
+  },
+  "B7-20261120-00083": {
+   "claim_id": "B7-20261120-00083",
+   "correct_payable": "16223.00",
+   "deductions": [
+    {
+     "amount": "2180.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "28000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "46977.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "2400.00",
+     "reason": "Non-payable item: Blood culture and sensitivity",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "118380.0",
+   "injected": [
+    {
+     "amount": "2400.00",
+     "reason": "Non-payable item: Blood culture and sensitivity",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "2400.00",
+   "paid": "13823.00",
+   "repudiated": false
+  },
+  "B7-20261120-00086": {
+   "claim_id": "B7-20261120-00086",
+   "correct_payable": "146260.62",
+   "deductions": [
+    {
+     "amount": "4760.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "27000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "26489.22",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "36565.16",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "2800.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    },
+    {
+     "amount": "16875.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "341075.0",
+   "injected": [
+    {
+     "amount": "2800.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    },
+    {
+     "amount": "16875.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "19675.00",
+   "paid": "126585.62",
+   "repudiated": false
+  },
+  "B7-20261120-00088": {
+   "claim_id": "B7-20261120-00088",
+   "correct_payable": "120572.32",
+   "deductions": [
+    {
+     "amount": "4160.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "6000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "5825.76",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "13396.92",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "1312.31",
+     "reason": "Proportionate deduction on pharmacy, consumables and implants",
+     "rule": "proportionate_scope",
+     "wrongful": true
+    }
+   ],
+   "gross": "174955.0",
+   "injected": [
+    {
+     "amount": "1312.31",
+     "reason": "Proportionate deduction on pharmacy, consumables and implants",
+     "type": "proportionate_scope"
+    }
+   ],
+   "owed": "1312.31",
+   "paid": "119260.01",
+   "repudiated": false
+  },
+  "B7-20261120-00090": {
+   "claim_id": "B7-20261120-00090",
+   "correct_payable": "127900.00",
+   "deductions": [
+    {
+     "amount": "2320.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "30000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "160220.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "127900.00",
+   "repudiated": false
+  },
+  "B7-20261120-00092": {
+   "claim_id": "B7-20261120-00092",
+   "correct_payable": "170575.00",
+   "deductions": [
+    {
+     "amount": "2140.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "1630.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "172715.0",
+   "injected": [
+    {
+     "amount": "1630.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "1630.00",
+   "paid": "168945.00",
+   "repudiated": false
+  },
+  "B7-20261120-00094": {
+   "claim_id": "B7-20261120-00094",
+   "correct_payable": "42265.00",
+   "deductions": [
+    {
+     "amount": "2950.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "145215.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "42265.00",
+   "repudiated": false
+  },
+  "B7-20261120-00095": {
+   "claim_id": "B7-20261120-00095",
+   "correct_payable": "390960.00",
+   "deductions": [
+    {
+     "amount": "480.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "97740.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "489180.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "390960.00",
+   "repudiated": false
+  },
+  "B7-20261120-00096": {
+   "claim_id": "B7-20261120-00096",
+   "correct_payable": "75000.00",
+   "deductions": [
+    {
+     "amount": "3790.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "114870.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "1100.00",
+     "reason": "Non-payable item: HbA1c",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "193660.0",
+   "injected": [
+    {
+     "amount": "1100.00",
+     "reason": "Non-payable item: HbA1c",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1100.00",
+   "paid": "73900.00",
+   "repudiated": false
+  },
+  "B7-20261120-00097": {
+   "claim_id": "B7-20261120-00097",
+   "correct_payable": "337500.00",
+   "deductions": [
+    {
+     "amount": "5170.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "103170.00",
+     "reason": "Sub-limit (knee)",
+     "rule": "sub_limit:knee",
+     "wrongful": false
+    },
+    {
+     "amount": "37500.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "483340.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "337500.00",
+   "repudiated": false
+  },
+  "B7-20261120-00100": {
+   "claim_id": "B7-20261120-00100",
+   "correct_payable": "83535.75",
+   "deductions": [
+    {
+     "amount": "3310.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "12500.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "17022.50",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "9281.75",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "2952.25",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "125650.0",
+   "injected": [
+    {
+     "amount": "2952.25",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    },
+    {
+     "amount": "835.36",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "3787.61",
+   "paid": "79748.14",
+   "repudiated": false
+  },
+  "B7-20261120-00101": {
+   "claim_id": "B7-20261120-00101",
+   "correct_payable": "46002.00",
+   "deductions": [
+    {
+     "amount": "3570.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "66752.50",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "11500.50",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "162825.0",
+   "injected": [
+    {
+     "amount": "460.02",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "460.02",
+   "paid": "45541.98",
+   "repudiated": false
+  },
+  "B7-20261120-00102": {
+   "claim_id": "B7-20261120-00102",
+   "correct_payable": "296743.50",
+   "deductions": [
+    {
+     "amount": "5560.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "32971.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "335275.0",
+   "injected": [
+    {
+     "amount": "11869.74",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "11869.74",
+   "paid": "284873.76",
+   "repudiated": false
+  },
+  "B7-20261120-00103": {
+   "claim_id": "B7-20261120-00103",
+   "correct_payable": "166496.00",
+   "deductions": [
+    {
+     "amount": "2650.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "41624.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "210770.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "166496.00",
+   "repudiated": false
+  },
+  "B7-20261120-00105": {
+   "claim_id": "B7-20261120-00105",
+   "correct_payable": "15475.50",
+   "deductions": [
+    {
+     "amount": "12110.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "1719.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "4570.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "129305.0",
+   "injected": [
+    {
+     "amount": "4570.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "4570.00",
+   "paid": "10905.50",
+   "repudiated": false
+  },
+  "B7-20261120-00106": {
+   "claim_id": "B7-20261120-00106",
+   "correct_payable": "50000.00",
+   "deductions": [
+    {
+     "amount": "6160.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "49520.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    }
+   ],
+   "gross": "105680.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "50000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00107": {
+   "claim_id": "B7-20261120-00107",
+   "correct_payable": "150000.00",
+   "deductions": [
+    {
+     "amount": "2390.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "9000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "262965.00",
+     "reason": "Sub-limit (coronary)",
+     "rule": "sub_limit:coronary",
+     "wrongful": false
+    }
+   ],
+   "gross": "424355.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "150000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00108": {
+   "claim_id": "B7-20261120-00108",
+   "correct_payable": "87910.00",
+   "deductions": [
+    {
+     "amount": "4420.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "92330.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "87910.00",
+   "repudiated": false
+  },
+  "B7-20261120-00110": {
+   "claim_id": "B7-20261120-00110",
+   "correct_payable": "49160.00",
+   "deductions": [
+    {
+     "amount": "5050.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "79210.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "49160.00",
+   "repudiated": false
+  },
+  "B7-20261120-00111": {
+   "claim_id": "B7-20261120-00111",
+   "correct_payable": "25380.00",
+   "deductions": [
+    {
+     "amount": "3630.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "6345.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "22725.00",
+     "reason": "Non-payable item: Dengue - conservative management - surgeon fees",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "135355.0",
+   "injected": [
+    {
+     "amount": "22725.00",
+     "reason": "Non-payable item: Dengue - conservative management - surgeon fees",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "22725.00",
+   "paid": "2655.00",
+   "repudiated": false
+  },
+  "B7-20261120-00112": {
+   "claim_id": "B7-20261120-00112",
+   "correct_payable": "93303.75",
+   "deductions": [
+    {
+     "amount": "3030.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "21101.25",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "127435.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "93303.75",
+   "repudiated": false
+  },
+  "B7-20261120-00113": {
+   "claim_id": "B7-20261120-00113",
+   "correct_payable": "23502.00",
+   "deductions": [
+    {
+     "amount": "5110.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "54000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "53523.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "186135.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "23502.00",
+   "repudiated": false
+  },
+  "B7-20261120-00114": {
+   "claim_id": "B7-20261120-00114",
+   "correct_payable": "120205.00",
+   "deductions": [
+    {
+     "amount": "5570.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "125775.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "120205.00",
+   "repudiated": false
+  },
+  "B7-20261120-00117": {
+   "claim_id": "B7-20261120-00117",
+   "correct_payable": "282315.00",
+   "deductions": [
+    {
+     "amount": "8670.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "290985.0",
+   "injected": [
+    {
+     "amount": "2823.15",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "2823.15",
+   "paid": "279491.85",
+   "repudiated": false
+  },
+  "B7-20261120-00118": {
+   "claim_id": "B7-20261120-00118",
+   "correct_payable": "93265.00",
+   "deductions": [
+    {
+     "amount": "5730.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "7440.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "123995.0",
+   "injected": [
+    {
+     "amount": "7440.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "7440.00",
+   "paid": "85825.00",
+   "repudiated": false
+  },
+  "B7-20261120-00119": {
+   "claim_id": "B7-20261120-00119",
+   "correct_payable": "89154.00",
+   "deductions": [
+    {
+     "amount": "6890.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "9906.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "130950.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "89154.00",
+   "repudiated": false
+  },
+  "B7-20261120-00120": {
+   "claim_id": "B7-20261120-00120",
+   "correct_payable": "162625.50",
+   "deductions": [
+    {
+     "amount": "6750.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "18069.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "187445.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "162625.50",
+   "repudiated": false
+  },
+  "B7-20261120-00121": {
+   "claim_id": "B7-20261120-00121",
+   "correct_payable": "304716.00",
+   "deductions": [
+    {
+     "amount": "6490.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "76179.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "387385.0",
+   "injected": [
+    {
+     "amount": "15235.80",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "15235.80",
+   "paid": "289480.20",
+   "repudiated": false
+  },
+  "B7-20261120-00122": {
+   "claim_id": "B7-20261120-00122",
+   "correct_payable": "106222.50",
+   "deductions": [
+    {
+     "amount": "6730.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "11802.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "124755.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "106222.50",
+   "repudiated": false
+  },
+  "B7-20261120-00123": {
+   "claim_id": "B7-20261120-00123",
+   "correct_payable": "113728.50",
+   "deductions": [
+    {
+     "amount": "5080.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "12636.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "181445.0",
+   "injected": [
+    {
+     "amount": "2274.57",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "2274.57",
+   "paid": "111453.93",
+   "repudiated": false
+  },
+  "B7-20261120-00124": {
+   "claim_id": "B7-20261120-00124",
+   "correct_payable": "240000.00",
+   "deductions": [
+    {
+     "amount": "7310.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "80880.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "60000.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "388190.0",
+   "injected": [
+    {
+     "amount": "9600.00",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "9600.00",
+   "paid": "230400.00",
+   "repudiated": false
+  },
+  "B7-20261120-00125": {
+   "claim_id": "B7-20261120-00125",
+   "correct_payable": "155475.00",
+   "deductions": [
+    {
+     "amount": "7380.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "180000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "1030.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "342855.0",
+   "injected": [
+    {
+     "amount": "1030.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "1030.00",
+   "paid": "154445.00",
+   "repudiated": false
+  },
+  "B7-20261120-00126": {
+   "claim_id": "B7-20261120-00126",
+   "correct_payable": "129490.00",
+   "deductions": [
+    {
+     "amount": "2630.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "132120.0",
+   "injected": [
+    {
+     "amount": "1294.90",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "1294.90",
+   "paid": "128195.10",
+   "repudiated": false
+  },
+  "B7-20261120-00130": {
+   "claim_id": "B7-20261120-00130",
+   "correct_payable": "140560.00",
+   "deductions": [
+    {
+     "amount": "7120.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "197680.0",
+   "injected": [
+    {
+     "amount": "1405.60",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "1405.60",
+   "paid": "139154.40",
+   "repudiated": false
+  },
+  "B7-20261120-00133": {
+   "claim_id": "B7-20261120-00133",
+   "correct_payable": "24828.80",
+   "deductions": [
+    {
+     "amount": "3210.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "18000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "28554.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "6207.20",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "80800.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "24828.80",
+   "repudiated": false
+  },
+  "B7-20261120-00134": {
+   "claim_id": "B7-20261120-00134",
+   "correct_payable": "40968.00",
+   "deductions": [
+    {
+     "amount": "2450.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "21840.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "4552.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "4430.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "129810.0",
+   "injected": [
+    {
+     "amount": "4430.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "4430.00",
+   "paid": "36538.00",
+   "repudiated": false
+  },
+  "B7-20261120-00135": {
+   "claim_id": "B7-20261120-00135",
+   "correct_payable": "150000.00",
+   "deductions": [
+    {
+     "amount": "2900.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "27000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "51896.77",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "314933.23",
+     "reason": "Sub-limit (knee)",
+     "rule": "sub_limit:knee",
+     "wrongful": false
+    }
+   ],
+   "gross": "546730.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "150000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00136": {
+   "claim_id": "B7-20261120-00136",
+   "correct_payable": "180976.00",
+   "deductions": [
+    {
+     "amount": "4540.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "45244.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "230760.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "180976.00",
+   "repudiated": false
+  },
+  "B7-20261120-00137": {
+   "claim_id": "B7-20261120-00137",
+   "correct_payable": "71995.00",
+   "deductions": [
+    {
+     "amount": "4570.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "76565.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "71995.00",
+   "repudiated": false
+  },
+  "B7-20261120-00139": {
+   "claim_id": "B7-20261120-00139",
+   "correct_payable": "104200.00",
+   "deductions": [
+    {
+     "amount": "2760.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "106960.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "104200.00",
+   "repudiated": false
+  },
+  "B7-20261120-00140": {
+   "claim_id": "B7-20261120-00140",
+   "correct_payable": "120835.00",
+   "deductions": [
+    {
+     "amount": "3420.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "20000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "144255.0",
+   "injected": [
+    {
+     "amount": "4833.40",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "4833.40",
+   "paid": "116001.60",
+   "repudiated": false
+  },
+  "B7-20261120-00141": {
+   "claim_id": "B7-20261120-00141",
+   "correct_payable": "58564.80",
+   "deductions": [
+    {
+     "amount": "4470.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "27368.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "6507.20",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "106910.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "58564.80",
+   "repudiated": false
+  },
+  "B7-20261120-00142": {
+   "claim_id": "B7-20261120-00142",
+   "correct_payable": "60520.00",
+   "deductions": [
+    {
+     "amount": "4990.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "2860.00",
+     "reason": "Non-payable item: 2D Echocardiography",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "65510.0",
+   "injected": [
+    {
+     "amount": "2860.00",
+     "reason": "Non-payable item: 2D Echocardiography",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "2860.00",
+   "paid": "57660.00",
+   "repudiated": false
+  },
+  "B7-20261120-00143": {
+   "claim_id": "B7-20261120-00143",
+   "correct_payable": "135296.00",
+   "deductions": [
+    {
+     "amount": "4660.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "33824.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "590.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "198780.0",
+   "injected": [
+    {
+     "amount": "590.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "590.00",
+   "paid": "134706.00",
+   "repudiated": false
+  },
+  "B7-20261120-00145": {
+   "claim_id": "B7-20261120-00145",
+   "correct_payable": "50000.00",
+   "deductions": [
+    {
+     "amount": "8250.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "111730.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    }
+   ],
+   "gross": "169980.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "50000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00149": {
+   "claim_id": "B7-20261120-00149",
+   "correct_payable": "144840.00",
+   "deductions": [
+    {
+     "amount": "4270.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "1430.00",
+     "reason": "Non-payable item: Kidney function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "149110.0",
+   "injected": [
+    {
+     "amount": "1430.00",
+     "reason": "Non-payable item: Kidney function test",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1430.00",
+   "paid": "143410.00",
+   "repudiated": false
+  },
+  "B7-20261120-00150": {
+   "claim_id": "B7-20261120-00150",
+   "correct_payable": "275000.00",
+   "deductions": [
+    {
+     "amount": "2300.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "40660.00",
+     "reason": "Sub-limit (coronary)",
+     "rule": "sub_limit:coronary",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "417960.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "275000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00151": {
+   "claim_id": "B7-20261120-00151",
+   "correct_payable": "172800.00",
+   "deductions": [
+    {
+     "amount": "6490.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "41870.00",
+     "reason": "Sub-limit (coronary)",
+     "rule": "sub_limit:coronary",
+     "wrongful": false
+    },
+    {
+     "amount": "308000.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "19200.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "548360.0",
+   "injected": [
+    {
+     "amount": "1728.00",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "1728.00",
+   "paid": "171072.00",
+   "repudiated": false
+  },
+  "B7-20261120-00152": {
+   "claim_id": "B7-20261120-00152",
+   "correct_payable": "78435.00",
+   "deductions": [
+    {
+     "amount": "2330.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "80765.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "78435.00",
+   "repudiated": false
+  },
+  "B7-20261120-00153": {
+   "claim_id": "B7-20261120-00153",
+   "correct_payable": "101235.00",
+   "deductions": [
+    {
+     "amount": "5380.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "40000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "49375.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "195990.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "101235.00",
+   "repudiated": false
+  },
+  "B7-20261120-00154": {
+   "claim_id": "B7-20261120-00154",
+   "correct_payable": "150595.00",
+   "deductions": [
+    {
+     "amount": "3240.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "153835.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "150595.00",
+   "repudiated": false
+  },
+  "B7-20261120-00156": {
+   "claim_id": "B7-20261120-00156",
+   "correct_payable": "330597.00",
+   "deductions": [
+    {
+     "amount": "6270.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "36733.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "3530.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "373600.0",
+   "injected": [
+    {
+     "amount": "3530.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "3530.00",
+   "paid": "327067.00",
+   "repudiated": false
+  },
+  "B7-20261120-00157": {
+   "claim_id": "B7-20261120-00157",
+   "correct_payable": "434505.00",
+   "deductions": [
+    {
+     "amount": "7510.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "442015.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "434505.00",
+   "repudiated": false
+  },
+  "B7-20261120-00158": {
+   "claim_id": "B7-20261120-00158",
+   "correct_payable": "100000.00",
+   "deductions": [
+    {
+     "amount": "3610.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "20000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "79001.25",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "172223.75",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "399835.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "100000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00159": {
+   "claim_id": "B7-20261120-00159",
+   "correct_payable": "79140.00",
+   "deductions": [
+    {
+     "amount": "4450.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "83590.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "79140.00",
+   "repudiated": false
+  },
+  "B7-20261120-00160": {
+   "claim_id": "B7-20261120-00160",
+   "correct_payable": "619000.00",
+   "deductions": [
+    {
+     "amount": "3570.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "647570.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "619000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00161": {
+   "claim_id": "B7-20261120-00161",
+   "correct_payable": "46651.13",
+   "deductions": [
+    {
+     "amount": "4520.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "16000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "16728.87",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "2551.11",
+     "reason": "Proportionate deduction on pharmacy, consumables and implants",
+     "rule": "proportionate_scope",
+     "wrongful": true
+    }
+   ],
+   "gross": "83900.0",
+   "injected": [
+    {
+     "amount": "2551.11",
+     "reason": "Proportionate deduction on pharmacy, consumables and implants",
+     "type": "proportionate_scope"
+    }
+   ],
+   "owed": "2551.11",
+   "paid": "44100.02",
+   "repudiated": false
+  },
+  "B7-20261120-00163": {
+   "claim_id": "B7-20261120-00163",
+   "correct_payable": "48108.34",
+   "deductions": [
+    {
+     "amount": "3240.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "15000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "38209.58",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "12027.08",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "141585.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "48108.34",
+   "repudiated": false
+  },
+  "B7-20261120-00164": {
+   "claim_id": "B7-20261120-00164",
+   "correct_payable": "56000.00",
+   "deductions": [
+    {
+     "amount": "5840.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "77215.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "19445.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "14000.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "1410.00",
+     "reason": "Non-payable item: Liver function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "182500.0",
+   "injected": [
+    {
+     "amount": "1410.00",
+     "reason": "Non-payable item: Liver function test",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1410.00",
+   "paid": "54590.00",
+   "repudiated": false
+  },
+  "B7-20261120-00166": {
+   "claim_id": "B7-20261120-00166",
+   "correct_payable": "74552.12",
+   "deductions": [
+    {
+     "amount": "7630.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "42000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "62372.88",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "186555.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "74552.12",
+   "repudiated": false
+  },
+  "B7-20261120-00169": {
+   "claim_id": "B7-20261120-00169",
+   "correct_payable": "75000.00",
+   "deductions": [
+    {
+     "amount": "5030.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "68660.00",
+     "reason": "Sub-limit (hernia)",
+     "rule": "sub_limit:hernia",
+     "wrongful": false
+    }
+   ],
+   "gross": "148690.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "75000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00170": {
+   "claim_id": "B7-20261120-00170",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "7030.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "57495.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "63000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "127525.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00171": {
+   "claim_id": "B7-20261120-00171",
+   "correct_payable": "64277.83",
+   "deductions": [
+    {
+     "amount": "2740.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "40000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "51422.17",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "208440.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "64277.83",
+   "repudiated": false
+  },
+  "B7-20261120-00172": {
+   "claim_id": "B7-20261120-00172",
+   "correct_payable": "110579.00",
+   "deductions": [
+    {
+     "amount": "1710.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "21000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "142051.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "375340.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "110579.00",
+   "repudiated": false
+  },
+  "B7-20261120-00174": {
+   "claim_id": "B7-20261120-00174",
+   "correct_payable": "136116.00",
+   "deductions": [
+    {
+     "amount": "4450.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "15124.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "155690.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "136116.00",
+   "repudiated": false
+  },
+  "B7-20261120-00176": {
+   "claim_id": "B7-20261120-00176",
+   "correct_payable": "327704.89",
+   "deductions": [
+    {
+     "amount": "4510.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "62823.46",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "36411.65",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "441450.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "327704.89",
+   "repudiated": false
+  },
+  "B7-20261120-00177": {
+   "claim_id": "B7-20261120-00177",
+   "correct_payable": "505652.00",
+   "deductions": [
+    {
+     "amount": "4740.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "126413.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "57675.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "661805.0",
+   "injected": [
+    {
+     "amount": "57675.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "57675.00",
+   "paid": "447977.00",
+   "repudiated": false
+  },
+  "B7-20261120-00178": {
+   "claim_id": "B7-20261120-00178",
+   "correct_payable": "82827.00",
+   "deductions": [
+    {
+     "amount": "4490.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "9203.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "96520.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "82827.00",
+   "repudiated": false
+  },
+  "B7-20261120-00179": {
+   "claim_id": "B7-20261120-00179",
+   "correct_payable": "70000.00",
+   "deductions": [
+    {
+     "amount": "5790.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "61885.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    }
+   ],
+   "gross": "137675.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "70000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00180": {
+   "claim_id": "B7-20261120-00180",
+   "correct_payable": "146483.75",
+   "deductions": [
+    {
+     "amount": "5280.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "12000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "35541.25",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "199305.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "146483.75",
+   "repudiated": false
+  },
+  "B7-20261120-00181": {
+   "claim_id": "B7-20261120-00181",
+   "correct_payable": "152473.50",
+   "deductions": [
+    {
+     "amount": "4240.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "16941.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "14925.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "173655.0",
+   "injected": [
+    {
+     "amount": "14925.00",
+     "reason": "Non-payable item: Anaesthetist charges",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "14925.00",
+   "paid": "137548.50",
+   "repudiated": false
+  },
+  "B7-20261120-00182": {
+   "claim_id": "B7-20261120-00182",
+   "correct_payable": "211495.00",
+   "deductions": [
+    {
+     "amount": "2140.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "2560.00",
+     "reason": "Non-payable item: Histopathology",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "213635.0",
+   "injected": [
+    {
+     "amount": "2560.00",
+     "reason": "Non-payable item: Histopathology",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "2560.00",
+   "paid": "208935.00",
+   "repudiated": false
+  },
+  "B7-20261120-00183": {
+   "claim_id": "B7-20261120-00183",
+   "correct_payable": "96930.00",
+   "deductions": [
+    {
+     "amount": "3050.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "99980.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "96930.00",
+   "repudiated": false
+  },
+  "B7-20261120-00184": {
+   "claim_id": "B7-20261120-00184",
+   "correct_payable": "102046.50",
+   "deductions": [
+    {
+     "amount": "1950.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "11338.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "115335.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "102046.50",
+   "repudiated": false
+  },
+  "B7-20261120-00185": {
+   "claim_id": "B7-20261120-00185",
+   "correct_payable": "255935.00",
+   "deductions": [
+    {
+     "amount": "2280.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "283215.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "255935.00",
+   "repudiated": false
+  },
+  "B7-20261120-00186": {
+   "claim_id": "B7-20261120-00186",
+   "correct_payable": "32000.00",
+   "deductions": [
+    {
+     "amount": "960.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "137760.00",
+     "reason": "Sub-limit (haemorrhoids)",
+     "rule": "sub_limit:haemorrhoids",
+     "wrongful": false
+    },
+    {
+     "amount": "8000.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "27552.00",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "178720.0",
+   "injected": [
+    {
+     "amount": "27552.00",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    }
+   ],
+   "owed": "27552.00",
+   "paid": "4448.00",
+   "repudiated": false
+  },
+  "B7-20261120-00187": {
+   "claim_id": "B7-20261120-00187",
+   "correct_payable": "232152.50",
+   "deductions": [
+    {
+     "amount": "7700.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "110912.50",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "375765.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "232152.50",
+   "repudiated": false
+  },
+  "B7-20261120-00188": {
+   "claim_id": "B7-20261120-00188",
+   "correct_payable": "27516.63",
+   "deductions": [
+    {
+     "amount": "6700.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "4000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "17853.37",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "9120.00",
+     "reason": "Non-payable item: CT scan abdomen",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "156070.0",
+   "injected": [
+    {
+     "amount": "275.17",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    },
+    {
+     "amount": "9120.00",
+     "reason": "Non-payable item: CT scan abdomen",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "9395.17",
+   "paid": "18121.46",
+   "repudiated": false
+  },
+  "B7-20261120-00189": {
+   "claim_id": "B7-20261120-00189",
+   "correct_payable": "104980.00",
+   "deductions": [
+    {
+     "amount": "6690.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "111670.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "104980.00",
+   "repudiated": false
+  },
+  "B7-20261120-00190": {
+   "claim_id": "B7-20261120-00190",
+   "correct_payable": "359892.00",
+   "deductions": [
+    {
+     "amount": "9270.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "39988.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "409150.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "359892.00",
+   "repudiated": false
+  },
+  "B7-20261120-00191": {
+   "claim_id": "B7-20261120-00191",
+   "correct_payable": "63452.00",
+   "deductions": [
+    {
+     "amount": "2330.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "31500.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "15863.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "11300.00",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "138145.0",
+   "injected": [
+    {
+     "amount": "11300.00",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    }
+   ],
+   "owed": "11300.00",
+   "paid": "52152.00",
+   "repudiated": false
+  },
+  "B7-20261120-00192": {
+   "claim_id": "B7-20261120-00192",
+   "correct_payable": "136690.38",
+   "deductions": [
+    {
+     "amount": "3660.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "39000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "316394.62",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "495745.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "136690.38",
+   "repudiated": false
+  },
+  "B7-20261120-00195": {
+   "claim_id": "B7-20261120-00195",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "7500.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "56000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "85252.25",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "40357.75",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "189110.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00196": {
+   "claim_id": "B7-20261120-00196",
+   "correct_payable": "60000.00",
+   "deductions": [
+    {
+     "amount": "6040.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "130365.00",
+     "reason": "Sub-limit (fibroid)",
+     "rule": "sub_limit:fibroid",
+     "wrongful": false
+    }
+   ],
+   "gross": "196405.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "60000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00197": {
+   "claim_id": "B7-20261120-00197",
+   "correct_payable": "229000.00",
+   "deductions": [
+    {
+     "amount": "2890.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "194620.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "426510.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "229000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00198": {
+   "claim_id": "B7-20261120-00198",
+   "correct_payable": "399933.00",
+   "deductions": [
+    {
+     "amount": "2880.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "44437.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "3120.00",
+     "reason": "Non-payable item: Histopathology",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "447250.0",
+   "injected": [
+    {
+     "amount": "3120.00",
+     "reason": "Non-payable item: Histopathology",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "3120.00",
+   "paid": "396813.00",
+   "repudiated": false
+  },
+  "B7-20261120-00199": {
+   "claim_id": "B7-20261120-00199",
+   "correct_payable": "325822.50",
+   "deductions": [
+    {
+     "amount": "7460.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "36202.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "369485.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "325822.50",
+   "repudiated": false
+  },
+  "B7-20261120-00200": {
+   "claim_id": "B7-20261120-00200",
+   "correct_payable": "542220.00",
+   "deductions": [
+    {
+     "amount": "3550.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "545770.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "542220.00",
+   "repudiated": false
+  },
+  "B7-20261120-00201": {
+   "claim_id": "B7-20261120-00201",
+   "correct_payable": "20000.00",
+   "deductions": [
+    {
+     "amount": "6980.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "60000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "65642.50",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "63612.50",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "1130.00",
+     "reason": "Non-payable item: Chest X-ray PA view",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "266235.0",
+   "injected": [
+    {
+     "amount": "1130.00",
+     "reason": "Non-payable item: Chest X-ray PA view",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1130.00",
+   "paid": "18870.00",
+   "repudiated": false
+  },
+  "B7-20261120-00202": {
+   "claim_id": "B7-20261120-00202",
+   "correct_payable": "50210.00",
+   "deductions": [
+    {
+     "amount": "7210.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "57420.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "50210.00",
+   "repudiated": false
+  },
+  "B7-20261120-00204": {
+   "claim_id": "B7-20261120-00204",
+   "correct_payable": "109759.50",
+   "deductions": [
+    {
+     "amount": "3030.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "12195.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "5000.00",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "174985.0",
+   "injected": [
+    {
+     "amount": "1097.60",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    },
+    {
+     "amount": "5000.00",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    }
+   ],
+   "owed": "6097.60",
+   "paid": "103661.90",
+   "repudiated": false
+  },
+  "B7-20261120-00205": {
+   "claim_id": "B7-20261120-00205",
+   "correct_payable": "206284.50",
+   "deductions": [
+    {
+     "amount": "3530.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "22920.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "2670.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "282735.0",
+   "injected": [
+    {
+     "amount": "2670.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "2670.00",
+   "paid": "203614.50",
+   "repudiated": false
+  },
+  "B7-20261120-00206": {
+   "claim_id": "B7-20261120-00206",
+   "correct_payable": "50000.00",
+   "deductions": [
+    {
+     "amount": "5390.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "44385.00",
+     "reason": "Sub-limit (hernia)",
+     "rule": "sub_limit:hernia",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "124775.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "50000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00207": {
+   "claim_id": "B7-20261120-00207",
+   "correct_payable": "92980.00",
+   "deductions": [
+    {
+     "amount": "6710.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "99690.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "92980.00",
+   "repudiated": false
+  },
+  "B7-20261120-00209": {
+   "claim_id": "B7-20261120-00209",
+   "correct_payable": "88866.00",
+   "deductions": [
+    {
+     "amount": "3840.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "75000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "9874.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "202580.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "88866.00",
+   "repudiated": false
+  },
+  "B7-20261120-00212": {
+   "claim_id": "B7-20261120-00212",
+   "correct_payable": "40500.00",
+   "deductions": [
+    {
+     "amount": "7090.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "58420.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "4500.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "135510.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "40500.00",
+   "repudiated": false
+  },
+  "B7-20261120-00213": {
+   "claim_id": "B7-20261120-00213",
+   "correct_payable": "95125.00",
+   "deductions": [
+    {
+     "amount": "7600.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "30000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "132725.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "95125.00",
+   "repudiated": false
+  },
+  "B7-20261120-00214": {
+   "claim_id": "B7-20261120-00214",
+   "correct_payable": "84765.00",
+   "deductions": [
+    {
+     "amount": "4520.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "15000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "104285.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "84765.00",
+   "repudiated": false
+  },
+  "B7-20261120-00216": {
+   "claim_id": "B7-20261120-00216",
+   "correct_payable": "51011.00",
+   "deductions": [
+    {
+     "amount": "4420.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "14000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "59409.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    }
+   ],
+   "gross": "128840.0",
+   "injected": [
+    {
+     "amount": "2550.55",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "2550.55",
+   "paid": "48460.45",
+   "repudiated": false
+  },
+  "B7-20261120-00217": {
+   "claim_id": "B7-20261120-00217",
+   "correct_payable": "104140.00",
+   "deductions": [
+    {
+     "amount": "1260.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "12000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "117400.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "104140.00",
+   "repudiated": false
+  },
+  "B7-20261120-00218": {
+   "claim_id": "B7-20261120-00218",
+   "correct_payable": "0.00",
+   "deductions": [
+    {
+     "amount": "6060.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "61170.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "67230.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "0.00",
+   "repudiated": false
+  },
+  "B7-20261120-00219": {
+   "claim_id": "B7-20261120-00219",
+   "correct_payable": "203535.00",
+   "deductions": [
+    {
+     "amount": "2270.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "22615.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "228420.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "203535.00",
+   "repudiated": false
+  },
+  "B7-20261120-00221": {
+   "claim_id": "B7-20261120-00221",
+   "correct_payable": "45000.00",
+   "deductions": [
+    {
+     "amount": "4630.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "96000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "63613.27",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "141286.73",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "1620.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "375530.0",
+   "injected": [
+    {
+     "amount": "2250.00",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    },
+    {
+     "amount": "1620.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "3870.00",
+   "paid": "41130.00",
+   "repudiated": false
+  },
+  "B7-20261120-00222": {
+   "claim_id": "B7-20261120-00222",
+   "correct_payable": "424830.00",
+   "deductions": [
+    {
+     "amount": "4640.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "429470.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "424830.00",
+   "repudiated": false
+  },
+  "B7-20261120-00223": {
+   "claim_id": "B7-20261120-00223",
+   "correct_payable": "118096.00",
+   "deductions": [
+    {
+     "amount": "2760.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "29524.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "150380.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "118096.00",
+   "repudiated": false
+  },
+  "B7-20261120-00225": {
+   "claim_id": "B7-20261120-00225",
+   "correct_payable": "233000.00",
+   "deductions": [
+    {
+     "amount": "4250.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "225310.00",
+     "reason": "Sum insured cap",
+     "rule": "sum_insured_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "462560.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "233000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00226": {
+   "claim_id": "B7-20261120-00226",
+   "correct_payable": "274747.50",
+   "deductions": [
+    {
+     "amount": "2560.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "30527.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "307835.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "274747.50",
+   "repudiated": false
+  },
+  "B7-20261120-00227": {
+   "claim_id": "B7-20261120-00227",
+   "correct_payable": "131060.00",
+   "deductions": [
+    {
+     "amount": "5670.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    }
+   ],
+   "gross": "146730.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "131060.00",
+   "repudiated": false
+  },
+  "B7-20261120-00228": {
+   "claim_id": "B7-20261120-00228",
+   "correct_payable": "175320.00",
+   "deductions": [
+    {
+     "amount": "3240.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "790.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "203560.0",
+   "injected": [
+    {
+     "amount": "790.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "790.00",
+   "paid": "174530.00",
+   "repudiated": false
+  },
+  "B7-20261120-00229": {
+   "claim_id": "B7-20261120-00229",
+   "correct_payable": "106510.00",
+   "deductions": [
+    {
+     "amount": "3400.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "109910.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "106510.00",
+   "repudiated": false
+  },
+  "B7-20261120-00230": {
+   "claim_id": "B7-20261120-00230",
+   "correct_payable": "108900.00",
+   "deductions": [
+    {
+     "amount": "5510.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "114410.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "108900.00",
+   "repudiated": false
+  },
+  "B7-20261120-00231": {
+   "claim_id": "B7-20261120-00231",
+   "correct_payable": "30055.50",
+   "deductions": [
+    {
+     "amount": "8280.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "3339.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "3330.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "141675.0",
+   "injected": [
+    {
+     "amount": "3330.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    },
+    {
+     "amount": "901.67",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "4231.67",
+   "paid": "25823.83",
+   "repudiated": false
+  },
+  "B7-20261120-00232": {
+   "claim_id": "B7-20261120-00232",
+   "correct_payable": "40000.00",
+   "deductions": [
+    {
+     "amount": "4110.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "37730.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "10000.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "7546.00",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "91840.0",
+   "injected": [
+    {
+     "amount": "7546.00",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    }
+   ],
+   "owed": "7546.00",
+   "paid": "32454.00",
+   "repudiated": false
+  },
+  "B7-20261120-00233": {
+   "claim_id": "B7-20261120-00233",
+   "correct_payable": "34141.50",
+   "deductions": [
+    {
+     "amount": "4020.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "3793.50",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "141955.0",
+   "injected": [
+    {
+     "amount": "341.42",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "341.42",
+   "paid": "33800.08",
+   "repudiated": false
+  },
+  "B7-20261120-00234": {
+   "claim_id": "B7-20261120-00234",
+   "correct_payable": "145645.00",
+   "deductions": [
+    {
+     "amount": "3680.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "149325.0",
+   "injected": [
+    {
+     "amount": "4369.35",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "4369.35",
+   "paid": "141275.65",
+   "repudiated": false
+  },
+  "B7-20261120-00235": {
+   "claim_id": "B7-20261120-00235",
+   "correct_payable": "122595.00",
+   "deductions": [
+    {
+     "amount": "5800.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "2960.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    },
+    {
+     "amount": "12710.00",
+     "reason": "Non-payable item: MRI brain with contrast",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "128395.0",
+   "injected": [
+    {
+     "amount": "2960.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    },
+    {
+     "amount": "12710.00",
+     "reason": "Non-payable item: MRI brain with contrast",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "15670.00",
+   "paid": "106925.00",
+   "repudiated": false
+  },
+  "B7-20261120-00237": {
+   "claim_id": "B7-20261120-00237",
+   "correct_payable": "36000.00",
+   "deductions": [
+    {
+     "amount": "7530.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "55435.00",
+     "reason": "Sub-limit (haemorrhoids)",
+     "rule": "sub_limit:haemorrhoids",
+     "wrongful": false
+    },
+    {
+     "amount": "4000.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "5543.50",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "102965.0",
+   "injected": [
+    {
+     "amount": "5543.50",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    }
+   ],
+   "owed": "5543.50",
+   "paid": "30456.50",
+   "repudiated": false
+  },
+  "B7-20261120-00238": {
+   "claim_id": "B7-20261120-00238",
+   "correct_payable": "124945.00",
+   "deductions": [
+    {
+     "amount": "7720.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "132665.0",
+   "injected": [
+    {
+     "amount": "2498.90",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    }
+   ],
+   "owed": "2498.90",
+   "paid": "122446.10",
+   "repudiated": false
+  },
+  "B7-20261120-00239": {
+   "claim_id": "B7-20261120-00239",
+   "correct_payable": "72000.00",
+   "deductions": [
+    {
+     "amount": "3670.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "261810.00",
+     "reason": "Sub-limit (fibroid)",
+     "rule": "sub_limit:fibroid",
+     "wrongful": false
+    },
+    {
+     "amount": "8000.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "345480.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "72000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00240": {
+   "claim_id": "B7-20261120-00240",
+   "correct_payable": "387600.00",
+   "deductions": [
+    {
+     "amount": "7200.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "100000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "494800.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "387600.00",
+   "repudiated": false
+  },
+  "B7-20261120-00241": {
+   "claim_id": "B7-20261120-00241",
+   "correct_payable": "264765.00",
+   "deductions": [
+    {
+     "amount": "3740.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "880.00",
+     "reason": "Non-payable item: Liver function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "318505.0",
+   "injected": [
+    {
+     "amount": "7942.95",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    },
+    {
+     "amount": "880.00",
+     "reason": "Non-payable item: Liver function test",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "8822.95",
+   "paid": "255942.05",
+   "repudiated": false
+  },
+  "B7-20261120-00243": {
+   "claim_id": "B7-20261120-00243",
+   "correct_payable": "157481.20",
+   "deductions": [
+    {
+     "amount": "4370.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "133000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "359863.80",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "1840.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "654715.0",
+   "injected": [
+    {
+     "amount": "1840.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "1840.00",
+   "paid": "155641.20",
+   "repudiated": false
+  },
+  "B7-20261120-00244": {
+   "claim_id": "B7-20261120-00244",
+   "correct_payable": "24405.88",
+   "deductions": [
+    {
+     "amount": "6530.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "7000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "63242.36",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "2711.76",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "153890.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "24405.88",
+   "repudiated": false
+  },
+  "B7-20261120-00245": {
+   "claim_id": "B7-20261120-00245",
+   "correct_payable": "31755.37",
+   "deductions": [
+    {
+     "amount": "2000.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "3000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "8761.25",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "3528.38",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "1176.12",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    },
+    {
+     "amount": "800.00",
+     "reason": "Consumables not payable",
+     "rule": "consumables_excluded",
+     "wrongful": true
+    }
+   ],
+   "gross": "49045.0",
+   "injected": [
+    {
+     "amount": "1176.12",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    },
+    {
+     "amount": "800.00",
+     "reason": "Consumables not payable",
+     "type": "consumables_excluded"
+    }
+   ],
+   "owed": "1976.12",
+   "paid": "29779.25",
+   "repudiated": false
+  },
+  "B7-20261120-00246": {
+   "claim_id": "B7-20261120-00246",
+   "correct_payable": "79767.00",
+   "deductions": [
+    {
+     "amount": "6820.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "8863.00",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "120450.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "79767.00",
+   "repudiated": false
+  },
+  "B7-20261120-00247": {
+   "claim_id": "B7-20261120-00247",
+   "correct_payable": "328850.00",
+   "deductions": [
+    {
+     "amount": "4710.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "50000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "2340.00",
+     "reason": "Non-payable item: Histopathology",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "383560.0",
+   "injected": [
+    {
+     "amount": "2340.00",
+     "reason": "Non-payable item: Histopathology",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "2340.00",
+   "paid": "326510.00",
+   "repudiated": false
+  },
+  "B7-20261120-00248": {
+   "claim_id": "B7-20261120-00248",
+   "correct_payable": "92712.00",
+   "deductions": [
+    {
+     "amount": "2650.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "23178.00",
+     "reason": "Co-pay (20%)",
+     "rule": "co_pay",
+     "wrongful": false
+    }
+   ],
+   "gross": "143540.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "92712.00",
+   "repudiated": false
+  },
+  "B7-20261120-00249": {
+   "claim_id": "B7-20261120-00249",
+   "correct_payable": "171310.00",
+   "deductions": [
+    {
+     "amount": "4120.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "530.00",
+     "reason": "Non-payable item: Chest X-ray PA view",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "175430.0",
+   "injected": [
+    {
+     "amount": "530.00",
+     "reason": "Non-payable item: Chest X-ray PA view",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "530.00",
+   "paid": "170780.00",
+   "repudiated": false
+  },
+  "B7-20261120-00250": {
+   "claim_id": "B7-20261120-00250",
+   "correct_payable": "120560.00",
+   "deductions": [
+    {
+     "amount": "6430.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    }
+   ],
+   "gross": "126990.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "120560.00",
+   "repudiated": false
+  },
+  "B7-20261120-00252": {
+   "claim_id": "B7-20261120-00252",
+   "correct_payable": "178820.00",
+   "deductions": [
+    {
+     "amount": "3210.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "117000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "2620.00",
+     "reason": "Non-payable item: Blood culture and sensitivity",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "299030.0",
+   "injected": [
+    {
+     "amount": "5364.60",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    },
+    {
+     "amount": "2620.00",
+     "reason": "Non-payable item: Blood culture and sensitivity",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "7984.60",
+   "paid": "170835.40",
+   "repudiated": false
+  },
+  "B7-20261120-00253": {
+   "claim_id": "B7-20261120-00253",
+   "correct_payable": "112237.82",
+   "deductions": [
+    {
+     "amount": "5600.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "56000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "44462.18",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    }
+   ],
+   "gross": "243300.0",
+   "injected": [],
+   "owed": "0.00",
+   "paid": "112237.82",
+   "repudiated": false
+  },
+  "B7-20261120-00254": {
+   "claim_id": "B7-20261120-00254",
+   "correct_payable": "50000.00",
+   "deductions": [
+    {
+     "amount": "6270.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "331825.00",
+     "reason": "Sub-limit (calculus)",
+     "rule": "sub_limit:calculus",
+     "wrongful": false
+    },
+    {
+     "amount": "1500.00",
+     "reason": "Non-payable item: Kidney function test",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "388095.0",
+   "injected": [
+    {
+     "amount": "500.00",
+     "reason": "(summing error)",
+     "type": "arithmetic"
+    },
+    {
+     "amount": "1500.00",
+     "reason": "Non-payable item: Kidney function test",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "2000.00",
+   "paid": "48000.00",
+   "repudiated": false
+  },
+  "B7-20261120-00255": {
+   "claim_id": "B7-20261120-00255",
+   "correct_payable": "55775.00",
+   "deductions": [
+    {
+     "amount": "5340.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "1110.00",
+     "reason": "Non-payable item: HbA1c",
+     "rule": "payable_marked_non_payable",
+     "wrongful": true
+    }
+   ],
+   "gross": "61115.0",
+   "injected": [
+    {
+     "amount": "1110.00",
+     "reason": "Non-payable item: HbA1c",
+     "type": "payable_marked_non_payable"
+    }
+   ],
+   "owed": "1110.00",
+   "paid": "54665.00",
+   "repudiated": false
+  },
+  "B7-20261120-00257": {
+   "claim_id": "B7-20261120-00257",
+   "correct_payable": "120369.60",
+   "deductions": [
+    {
+     "amount": "3820.00",
+     "reason": "Non-payable items",
+     "rule": "non_payable_items",
+     "wrongful": false
+    },
+    {
+     "amount": "15000.00",
+     "reason": "Room rent excess",
+     "rule": "room_rent_cap",
+     "wrongful": false
+    },
+    {
+     "amount": "223116.00",
+     "reason": "Proportionate deduction",
+     "rule": "room_rent_proportionate",
+     "wrongful": false
+    },
+    {
+     "amount": "25000.00",
+     "reason": "Deductible",
+     "rule": "deductible",
+     "wrongful": false
+    },
+    {
+     "amount": "13374.40",
+     "reason": "Co-pay (10%)",
+     "rule": "co_pay",
+     "wrongful": false
+    },
+    {
+     "amount": "26311.60",
+     "reason": "Co-payment (recomputed)",
+     "rule": "copay_on_gross",
+     "wrongful": true
+    }
+   ],
+   "gross": "400680.0",
+   "injected": [
+    {
+     "amount": "26311.60",
+     "reason": "Co-payment (recomputed)",
+     "type": "copay_on_gross"
+    }
+   ],
+   "owed": "26311.60",
+   "paid": "94058.00",
+   "repudiated": false
+  }
+ },
+ "made_from": "letters_v2.json re-priced with the medical match (scripts/reprice_b7_letters.py); frozen ambulance semantics; synthetic",
+ "seed": 20261116
+}
