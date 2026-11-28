@@ -86,3 +86,14 @@ def test_check_kind():
 def test_rate_block_wilson():
     r = get.rate_block(caught=0, n=10)
     assert r["missed"] == 10 and r["miss_rate"] == 1.0 and r["miss_rate_wilson_95"][1] == 1.0
+
+
+def test_interval_position_rows_bracket_the_engine_answer():
+    pos = _load("gate_interval_position")
+    rows, zero = pos.position_rows(claims=20, seed=11)
+    assert rows and len(rows) + zero == 20
+    for r in rows:
+        assert r["p_lo"] <= r["payable"] <= r["p_hi"]
+        assert r["payable"] - r["p_lo"] <= Decimal("1")      # the lower edge (B1)
+    s = pos.summarise(rows, zero)
+    assert s["caught"]["-1"]["all"]["caught"] == len(rows)

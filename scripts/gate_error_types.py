@@ -166,19 +166,23 @@ def late_stages(spec: PolicySpec, claim: ClaimInput, balance: Decimal,
         elif stage == "deductible":
             if _present(spec.deductible) and spec.deductible.value.amount > 0:
                 total = r2(total - r2(min(spec.deductible.value.amount, total)))
-        elif stage == "co_pay":
-            if _present(spec.co_pay) and spec.co_pay.value.percent > 0:
-                rule = spec.co_pay.value
-                applies = True
-                if rule.applies_when.startswith("age_above") and rule.age_threshold is not None:
-                    applies = (claim.insured_age is not None
-                               and claim.insured_age > rule.age_threshold)
-                elif rule.applies_when == "zone_mismatch":
-                    zone = spec.zone.value if _present(spec.zone) else None
-                    applies = bool(zone and claim.zone and zone != claim.zone)
-                if applies:
-                    total = r2(total - r2(total * rule.percent / Decimal(100)))
+        elif stage == "co_pay" and _copay_applies(spec, claim):
+            pct = spec.co_pay.value.percent
+            total = r2(total - r2(total * pct / Decimal(100)))
     return max(total, Decimal(0))
+
+
+def _copay_applies(spec: PolicySpec, claim: ClaimInput) -> bool:
+    """Mirrors the engine's stage 8 condition."""
+    if not _present(spec.co_pay) or spec.co_pay.value.percent <= 0:
+        return False
+    rule = spec.co_pay.value
+    if rule.applies_when.startswith("age_above") and rule.age_threshold is not None:
+        return claim.insured_age is not None and claim.insured_age > rule.age_threshold
+    if rule.applies_when == "zone_mismatch":
+        zone = spec.zone.value if _present(spec.zone) else None
+        return bool(zone and claim.zone and zone != claim.zone)
+    return True
 
 
 def _pick_line(claim: ClaimInput, rng: random.Random) -> int | None:
