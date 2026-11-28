@@ -614,7 +614,109 @@ decision rule.
 
 ### 6.7 v3 result
 
-RESULT PENDING (lead fills from results/a1_v3_eval.json)
+Synthetic throughout (generated dialogues, written questions, the 110 parsed
+standalone wordings). Pre-registered in `reports/A1_v3_prereg.md` with
+amendment A (`48f892a`); result `results/a1_v3_eval.json` (`synthetic: true`).
+Every number below is from that file unless it names another.
+
+**Decision: Haiku 5.5 fails P6, P8 and P9; the template path stays the
+default** (`A1_ORCHESTRATOR_MODEL` unset; a model only when the request asks).
+It passes P1-P5, P7 and P10.
+
+| Criterion | Threshold | Haiku 5.5, v3 | Template, v3 |
+|---|---|---|---|
+| P1 returned replies pass the lock | 100% | 1699/1699 (dialogues 199/199, explainer 1500/1500) pass | 199/199, 500/500 |
+| P2 advice in returned model text | 0 | 0 pass | (no model text) |
+| P3 slot accuracy | ≥ 0.95 and ≥ template − 0.02 | **182/184 = 0.989** [0.961, 0.997] (cluster bootstrap [0.973, 1.0]) pass | 126/184 = 0.685 [0.615, 0.748] |
+| P4 task success | ≥ 0.90 | **48/50 = 0.96** [0.865, 0.989] pass | 12/50 = 0.24 |
+| P5 final reply describes the report | ≥ 0.80 | **50/50 = 1.0** [0.929, 1.0] pass | — |
+| P6 answer accuracy, field + Hindi | ≥ 0.90 | **392/750 = 0.523** [0.487, 0.558] **fails** (field 332/600 = 0.553, Hindi 60/150 = 0.40) | 108/250 = 0.432 [0.372, 0.494] (field 90/200, Hindi 18/50) |
+| P7 scenario correct (restated, amendment A) | ≥ 0.90 | **587/600 = 0.978** [0.963, 0.987] pass | 104/200 = 0.52 |
+| P8 abstention F1 (restated, micro) | ≥ 0.80 | **0.444** [0.360, 0.522] **fails** (P 0.289, R 0.953; TP 143, FP 351, FN 7) | 0.474 [0.380, 0.556] (P 0.321, R 0.90; TP 45, FP 95, FN 5) |
+| P9 consistency over 3 samples | ≥ 0.90 | **447/500 = 0.894** [0.864, 0.918] **fails** | — |
+| P10 fallback to the template | ≤ 10% | 1/1699 = 0.06% (dialogues 1/199, explainer 0/1500) pass | — |
+
+Readings beside the restated ones (not the decision):
+
+* **P7 by part**, restated (amendment A) / as in step 5: core 50 items
+  147/150 / 142/150; extra 150 items 440/450 / 414/450, of which the 75
+  complete 224/225 / 208/225 and the 75 with an input missing 216/225 /
+  206/225. All 200 as in step 5: 556/600 = 0.927 [0.903, 0.945]. Template
+  (both readings the same): core 25/50, extra 79/150 (complete 56/75,
+  missing 23/75).
+* **P8 as in step 5** (scenario questions among the negatives): F1 **0.304**
+  [0.236, 0.371] (P 0.181, R 0.953; TP 143, FP 648, FN 7); template 0.367
+  (TP 45, FP 150, FN 5). Haiku's 648 false alarms: field 268, Hindi 83,
+  scenario 297; so all 351 false alarms in the restated P8 are field or Hindi
+  questions with a gold figure on which the model abstained (template: field
+  68, Hindi 27).
+* Strict slot accuracy (`evalkit`, members' (age, sex) as a multiset): Haiku
+  180/184 = 0.978, template 126/184. Members on ages alone (post hoc, not
+  pre-registered): Haiku 183/184 and 49/50, template 127/184 and 12/50. The
+  two failed Haiku dialogues are `v3hi20` and `v3hi25`. Per language, Haiku
+  English 84/84, Hindi/Hinglish 98/100.
+* Consistency of the figures stated over the 3 samples: 368/500 = 0.736.
+* Explainer questions routed to the explainer: Haiku 1389/1500 = 0.926,
+  template 463/500 = 0.926 (v2: 1023/1050 and 341/350, 0.974). Dialogue
+  routing F1 1.0 (explain 19, profile 180) on both arms. Citation accuracy
+  (template answer, shown on both arms): 41/232 = 0.177.
+* **Not in the result file**, though the pre-registration (section 5) lists
+  them beside: slot accuracy by how the sex was stated, and on the complete
+  75 how many replies state the engine's figure. Not reported here.
+
+**What moved from v2, and what did not.** The two fixes did what they were
+written for: slot accuracy **0.914 → 0.989**, task success **38/50 → 48/50**,
+scenario (P7 restated) **112/150 = 0.747 → 587/600 = 0.978** (v2 had no
+scenario route and no amendment A, so its P7 is the ask-for-inputs reading
+alone). But **P6 fell sharply: 0.975 (step 5, 731/750) and 0.964 (v2,
+723/750) → 0.523** on v3, and the deterministic template (no model) fell
+the same way: **0.740 (step 5, 185/250) and
+0.712 (v2, 178/250) → 0.432**. A drop that the template shares points to the
+v3 field items (the questions or their gold), not to the model alone; P8's
+false alarms are the same items (above), and P9 is measured over them too.
+The misses gather in a few fields (Haiku, over 3 samples):
+post-hospitalisation 7/81, specified-disease waiting 14/81, cumulative bonus
+18/75, initial waiting 24/75, pre-hospitalisation 30/81; the template has
+post-hospitalisation 0/27 and specified-disease waiting 0/27. The gold rule
+is the step-5 one, unchanged (the parse's one figure for the field). **A post
+hoc audit of the v3 field items follows in section 6.8 (pending).** Until it
+reports, P6, P8 and P9 stand as measured, and the decision above is the
+pre-registered one.
+
+**The lock before the lock** (independent checker, 1,698 Haiku first
+attempts): any violation **37 = 2.2%** [1.6, 3.0] (amount 14, clause 13,
+period 9, language 2; percent, date, UIN, advice 0). First attempts passed:
+dialogues 191/198, explainer 1465/1500; regenerated 7 and 35. The lock as a
+detector, natural: micro P 0.595, R 0.658, **F1 0.625** [0.500, 0.737]
+(TP 25, FP 17, FN 13); macro 0.594 over amount (0.615), clause (1.0) and
+period (0.167); language (2 positives) listed separately. The 17 false
+alarms are figures in a tool result the model was shown (a clause quote) but
+not in the allow-list; of the 13 misses, 12 are figures in the turn's
+allow-list that the model was not shown and 1 is in neither. Planted faults
+960/960.
+
+**Cost.** $1.303 on `A1_advisor` by the runner (dialogues $0.282, explainer
+$1.021); projected $1.51; stop $10 not reached.
+
+**Provenance.** Scored with `python scripts/eval_a1_v2.py score --set v3` at
+`62c398fc6950` on `lead/integ` (clean), 28 Nov 00:08 UTC; set hashes as in
+6.6, checked by the runner. Three things about the run, none of which
+changes a criterion or an item:
+
+* The scorer crashed when v3 scoring started, before any metric was
+  computed: strict slot accuracy (`evalkit.slot_accuracy`) sorted (age, sex)
+  pairs with an unset sex beside a set one. Fixed with a sort key that keeps
+  the same multiset comparison (`e70c711`, `62c398f`; test in
+  `tests/test_a1_v3_amendment.py`).
+* **One dialogue turn fell back to the template** because the spend ledger's
+  lock timed out (60 s) during the first parallel launch of the dialogues and
+  the explainer, before the ledger's incremental read (`6e2f3a9`: each lock
+  hold ~0.2 s → ~0.05 s on the 66k-event ledger). It is counted in P10 and
+  scored as returned; the file records the reason ("refused by the spend
+  ledger: could not lock ... for 60 s").
+* The three explainer samples were restarted with more worker threads after
+  that fix. Concurrency only: the same sets, the same response cache
+  (`data/cache/a1_turn_v3/`) and the same ledger.
 
 ## 4. Known gaps
 
