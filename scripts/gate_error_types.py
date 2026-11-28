@@ -12,11 +12,16 @@ reported one by one. The same file holds the gate's false alarms on the
 unmutated answers and the section 7.4 scalar perturbations on the same claims.
 
     python scripts/gate_error_types.py     -> results/gate_error_types.json
+    python scripts/gate_error_types.py --version 2 --out results/gate_error_types_v2.json
+
+``--version`` picks the gate (1, the product gate, or 2; see
+``reports/review/RB_gate_v2_design.md``).
 
 No API calls, no GPU.
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import json
 import random
@@ -294,7 +299,7 @@ def rate_block(caught: int, n: int) -> dict:
             "miss_rate_wilson_95": None if n == 0 else [round(w.lo, 4), round(w.hi, 4)]}
 
 
-def run(cases: list[dict]) -> dict:
+def run(cases: list[dict], version: int = 1) -> dict:
     prepared = []
     for c in cases:
         spec, claim = c["spec"], c["claim"]
@@ -311,7 +316,7 @@ def run(cases: list[dict]) -> dict:
     # ---- controls: the gate on the unmutated engine answers
     alarms = []
     for c, truth, adm in prepared:
-        g = gate(c["spec"], c["claim"], truth)
+        g = gate(c["spec"], c["claim"], truth, version=version)
         if g.flagged:
             alarms.append({"claim_id": c["claim_id"], "check": check_kind(g.violations),
                            "zero_admissible": adm and truth == 0})
@@ -352,7 +357,7 @@ def run(cases: list[dict]) -> dict:
             under += w < truth
             if truth > 0:
                 rel.append(float(abs(w - truth) / truth))
-            g = gate(c["spec"], c["claim"], w)
+            g = gate(c["spec"], c["claim"], w, version=version)
             if g.flagged:
                 caught += 1
                 by_check[check_kind(g.violations)] += 1
@@ -369,14 +374,15 @@ def run(cases: list[dict]) -> dict:
     scalar = []
     for pct in SCALAR:
         factor = Decimal(100 + pct) / Decimal(100)
-        hit = sum(gate(c["spec"], c["claim"], (t * factor).quantize(TWO_DP)).flagged
+        hit = sum(gate(c["spec"], c["claim"], (t * factor).quantize(TWO_DP),
+                       version=version).flagged
                   for c, t in payable)
         scalar.append({"perturbation_pct": pct, **rate_block(hit, len(payable))})
 
     # ---- interval position of the reference payout
     widths, gap_lo, at_lo, pinned = [], [], 0, 0
     for c, t in payable:
-        g = gate(c["spec"], c["claim"], t)
+        g = gate(c["spec"], c["claim"], t, version=version)
         b = c["claim"].gross_amount
         widths.append(g.relative_width)
         gap_lo.append(float((t - g.p_lo) / b))
@@ -385,6 +391,7 @@ def run(cases: list[dict]) -> dict:
 
     return {
         "synthetic": True,
+        "gate_version": version,
         "design": "reports/review/RB_gate_error_types_design.md",
         "reference": "current engine (medical disease matching, ambulance rule), not the frozen v1 key",
         "claims": len(prepared),
@@ -408,7 +415,11 @@ def run(cases: list[dict]) -> dict:
 
 def main() -> None:
     warnings.filterwarnings("ignore")
-    out = run(load_cases())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version", type=int, choices=(1, 2), default=1)
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args()
+    out = run(load_cases(), version=args.version)
     ctl = out["controls"]
     print(f"{out['claims']} claims; engine = frozen v1 key on "
           f"{out['engine_equals_frozen_v1_key']}; admissible {out['admissible']}; "
@@ -422,11 +433,12 @@ def main() -> None:
     for r in out["scalar_perturbations"]:
         print(f"scalar {r['perturbation_pct']:+}%: {r['caught']}/{r['n']}")
     print(out["interval"])
-    write_json(OUT, out, script=__file__, seed=SEED,
-               inputs=[TEST, DESIGN, ROOT / "src" / "bima" / "eval" / "gate.py",
+    write_json(args.out, out, script=__file__, seed=SEED,
+               inputs=[TEST, DESIGN, DESIGN.with_name("RB_gate_v2_design.md"),
+                       ROOT / "src" / "bima" / "eval" / "gate.py",
                        ROOT / "src" / "bima" / "engine" / "claims.py",
                        ROOT / "src" / "bima" / "engine" / "disease_synonyms.py"])
-    print(f"-> {OUT}")
+    print(f"-> {args.out}")
 
 
 if __name__ == "__main__":
