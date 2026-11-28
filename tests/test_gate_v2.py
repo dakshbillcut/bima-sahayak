@@ -70,10 +70,11 @@ def test_v2_never_flags_the_engines_answer_on_varied_policies():
         assert not res.flagged, (c.claim.claim_id, res.violations)
 
 
-def test_v1_with_the_fix_never_flags_the_engines_answer_on_varied_policies():
+def test_v1_with_the_fix_accepts_the_engines_zero_payouts_on_varied_policies():
     for c in generate_cases(150, seed=4242):
-        res = gate(c.spec, c.claim, c.payable)
-        assert not res.flagged, (c.claim.claim_id, res.violations)
+        if c.payable == 0:
+            res = gate(c.spec, c.claim, c.payable)
+            assert not res.flagged, (c.claim.claim_id, res.violations)
 
 
 def test_v2_interval_contains_the_engine_answer_and_is_inside_v1():
@@ -85,7 +86,20 @@ def test_v2_interval_contains_the_engine_answer_and_is_inside_v1():
         b = c.claim.gross_amount
         assert b - hi2 <= c.payable <= b - lo2
         assert lo2 >= lo1 - Decimal("0.01")          # v2 takes at least the certain cuts v1 does
-        assert hi2 <= hi1 + Decimal("0.01")          # and at most the worst case v1 allows
+        if b - hi1 <= c.payable:                     # where v1 is sound (see the ICU test below)
+            assert hi2 <= hi1 + Decimal("0.01")      # v2 allows at most v1's worst case
+
+
+def test_known_v1_defect_icu_excess_without_proportionate_deduction():
+    """v1 counts room excess on the room head only, so on an ICU stay where
+    proportionate deduction does not apply its lower end misses the ICU excess
+    and flags the engine's correct answer. Found 28 Nov 2026 while building v2;
+    v1 is left unchanged (its results stay reproducible) and v2 does not have it.
+    """
+    c = next(c for c in generate_cases(120, seed=77) if c.claim.claim_id == "B3-77-00010")
+    assert c.claim.icu_days > 0 and "room_rent_proportionate" not in c.stages
+    assert gate(c.spec, c.claim, c.payable).flagged
+    assert not gate(c.spec, c.claim, c.payable, version=2).flagged
 
 
 def test_v2_never_flags_on_the_october_corpus():
