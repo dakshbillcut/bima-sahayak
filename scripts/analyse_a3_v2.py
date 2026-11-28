@@ -54,6 +54,28 @@ def macro_f1(gold: np.ndarray, pred: np.ndarray) -> float:
     return float(np.mean(f1s))
 
 
+def complete_prompted_arms(paths: tuple[Path, ...], n_test: int) -> dict[str, dict]:
+    """Prompted arms that cover the whole test set, by arm name.
+
+    ``paths[0]`` is the main run; later files may replace an arm it cut short.
+    An arm of the main run with no complete version anywhere stops the
+    analysis. Silent bug 27: ``run_a3_llm.py`` stopped an arm when its budget
+    share ran out and printed a macro-F1 on the examples it reached (A3 v2:
+    3-shot Claude, 165 of 351, 0.704 in place of 0.828).
+    """
+    prompted = {}
+    for path in paths:  # the rerun replaces an arm the first run cut short
+        if not path.exists():
+            continue
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            if r["n"] == n_test:
+                prompted[r["arm"]] = r
+    for r in json.loads(paths[0].read_text(encoding="utf-8")):
+        if r["arm"] not in prompted:
+            sys.exit(f"{r['arm']} covers {r['n']} of {n_test} test examples; not a result")
+    return prompted
+
+
 def main() -> None:
     test = [json.loads(x) for x in (DATA / "test.jsonl").open(encoding="utf-8")]
     order = [r["example_id"] for r in test]
@@ -76,16 +98,7 @@ def main() -> None:
             assert (pred >= 0).all(), name
             runs.append(pred)
         arms[name] = runs
-    prompted = {}
-    for path in (LLM, LLM_RERUN, LLM_MODELS):  # the rerun replaces an arm the first run cut short
-        if not path.exists():
-            continue
-        for r in json.loads(path.read_text(encoding="utf-8")):
-            if r["n"] == len(order):
-                prompted[r["arm"]] = r
-    for r in json.loads(LLM.read_text(encoding="utf-8")):
-        if r["arm"] not in prompted:
-            sys.exit(f"{r['arm']} covers {r['n']} of {len(order)} test examples; not a result")
+    prompted = complete_prompted_arms((LLM, LLM_RERUN, LLM_MODELS), len(order))
     for r in prompted.values():
         pred = np.full(len(order), -1)
         for p in r["predictions"]:
