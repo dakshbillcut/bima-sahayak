@@ -1,5 +1,7 @@
 # Review response AREG: the June 2020 circular (D2, D3, clause 7)
 
+*Decided 28 Nov 2026 (owner):* clause 7 is not applied to policies whose record is silent on ICU; the warning stays. The owner decision listed below as open is closed.
+
 Agent AREG, branch `lead/areg` (from `b5de90f`), 28 Nov 2026. Cost: USD 0 (no API call; nothing
 fetched from irdai.gov.in). Supersedes the D2 and D3 parts of `reports/review/RD.md` and paper edits
 P34 (D2 sentences only) and P49 of `reports/REPORT_REVIEW_RESPONSE.md`. Number format in the NEW

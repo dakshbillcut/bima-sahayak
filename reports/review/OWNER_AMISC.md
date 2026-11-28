@@ -1,5 +1,7 @@
 # OWNER_AMISC: applying the owner's answers of 28 Nov (hand checks, API credit, front matter, A3 market, matcher, Care)
 
+*Superseded in part, 28 Nov 2026, by `OWNER_NOTE_HANDCHECKS.md`:* no statement from Amey is needed or coming; the owner's statement L2 (26 Nov) is the final record (`docs/PERMISSIONS.md` §8), and `tools/AMEY_STATEMENT_DRAFT.md` is deleted. C3 and C4 are described as "both authors worked the items independently and by hand, then adjudicated their differences"; the only limitation kept is rule design (no limitation about a reader outside the project). The disease-words rule is settled. Report pages 1 to 6 and the LaTeX source are not needed. Every line below that lists these as open, pending or blocked is closed.
+
 Agent AMISC, branch `lead/amisc` (worktree `Desktop\bima-lead-amisc`, from `b5de90f`). No paid API call, no GPU.
 Inputs: `OWNER_ANSWERS_28NOV.md` §1, §2, §4 (title, Figure 1.1, AI statement, availability, references) and §5
 items 2, 5, 6; `tools/AMEY_STATEMENT_DRAFT.md`; `reports/REPORT_REVIEW_RESPONSE.md` §2 and §6.

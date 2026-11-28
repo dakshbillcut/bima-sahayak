@@ -354,7 +354,7 @@
         "reading": "v2_both",
         "payable": "45000.00",
         "basis": "Both notes give 45,000.00 under the medical reading (Daksh: \"Under that reading the payable would be 45,000.00\"; Amey: \"If the sub-limit applied, the payable would be 70,000.00 - 25,000.00 = 45,000.00\"), and it is the engine's v2_both key (data/benchmarks/b3/keys_v2.json). No reason not to confirm was found: Cholelithiasis is in the calculus group (ICD-10 K80, src/bima/engine/disease_synonyms.py), and the figure is the Rs 70,000 calculus sub-limit less the Rs 25,000 deductible.",
-        "open": "Amey to check the one rule: the sheet's disease keywords mean the disease, not the literal word; it decides both 00093 and 00003.",
+        "rule": "Settled (owner, OWNER_NOTE_HANDCHECKS.md, 28 Nov 2026): the sheet's disease keywords mean the disease, not the literal word; both authors applied it when they adjudicated 00093 (repudiated) and 00003 (45,000.00).",
         "page_verdict": "confirm",
         "page_answer": "112900.00"
       }
@@ -478,7 +478,7 @@
             "page_answer": "112900.00",
             "basis": "Both notes give 45,000.00 under the medical reading (Daksh: \"Under that reading the payable would be 45,000.00\"; Amey: \"If the sub-limit applied, the payable would be 70,000.00 - 25,000.00 = 45,000.00\"), and it is the engine's v2_both key (data/benchmarks/b3/keys_v2.json). No reason not to confirm was found: Cholelithiasis is in the calculus group (ICD-10 K80, src/bima/engine/disease_synonyms.py), and the figure is the Rs 70,000 calculus sub-limit less the Rs 25,000 deductible.",
             "source": "owner, RUN_NEXT_28NOV.md item 1 (28 Nov 2026): \"Claim 00003 (C3, medical sub-limit): both authors' notes already give Rs 45,000. Treat that as confirmed unless you find a reason not to, and say so in the record.\" Recorded by the lead's subagent S1 on 28 Nov 2026; not entered on the adjudication page",
-            "open": "Amey to check the one rule: the sheet's disease keywords mean the disease, not the literal word; it decides both 00093 and 00003."
+            "rule": "Settled (owner, OWNER_NOTE_HANDCHECKS.md, 28 Nov 2026): the sheet's disease keywords mean the disease, not the literal word; both authors applied it when they adjudicated 00093 (repudiated) and 00003 (45,000.00)."
           }
         ]
       },
@@ -504,12 +504,12 @@
       "tools/term_review/adjudication_notes.json"
     ],
     "git": {
-      "commit": "cca567d962e0",
+      "commit": "5239fcf0fc16",
       "dirty": false,
-      "branch": "lead/s1"
+      "branch": "lead/recs"
     },
     "seed": null,
-    "utc": "2026-11-28T01:52:41+00:00",
+    "utc": "2026-11-28T17:40:25+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -540,8 +540,8 @@
       },
       "tools\\term_review\\adjudication_notes.json": {
         "exists": true,
-        "bytes": 41581,
-        "sha256": "89d685c49031c97f"
+        "bytes": 41664,
+        "sha256": "c9cf70c83f329702"
       }
     }
   }

@@ -1,5 +1,7 @@
 # RJ: section J (terminology, writing patterns, consistency), question headings, wording-only H lines
 
+*Superseded in part, 28 Nov 2026, by `OWNER_NOTE_HANDCHECKS.md`:* report pages 1 to 6 and the LaTeX source are not needed; the front-matter items below that ask for them are closed (the old → new wording stays as written).
+
 Agent RJ, branch `lead/rj` (base `e6e86f6`). No code changed, no API calls, cost $0.
 
 How the OLD text was taken: from the submitted PDF (`docs/paper/end_sem/Bima_Sahayak_Report_Pages_7-23.pdf`), extracted with PyMuPDF and checked against page renders. Line-break hyphens are removed ("com-putation" is written "computation"). In the PDF, "Rs." is followed by a thin space (LaTeX `Rs.\,`); OLD writes it as "Rs. ". Figure labels are inside the figure files, and the figure sources are not in the repository. Those edits are listed as label changes that the owner applies wherever the figures were made.
