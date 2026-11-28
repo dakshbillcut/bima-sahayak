@@ -1,0 +1,99 @@
+{
+  "synthetic": true,
+  "prereg": "reports/A1_v3_prereg.md section 5 (reported beside)",
+  "member_match_by_how_sex_was_stated": {
+    "template": {
+      "explicit": {
+        "k": 3,
+        "n": 17,
+        "rate": 0.1765
+      },
+      "grammar": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "not stated": {
+        "k": 6,
+        "n": 25,
+        "rate": 0.24
+      },
+      "relation": {
+        "k": 49,
+        "n": 56,
+        "rate": 0.875
+      }
+    },
+    "claude-haiku-5-5": {
+      "explicit": {
+        "k": 17,
+        "n": 17,
+        "rate": 1.0
+      },
+      "grammar": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0
+      },
+      "not stated": {
+        "k": 25,
+        "n": 25,
+        "rate": 1.0
+      },
+      "relation": {
+        "k": 54,
+        "n": 56,
+        "rate": 0.9643
+      }
+    }
+  },
+  "complete_scenarios_engine_figure_stated": {
+    "template": {
+      "k": 47,
+      "n": 75,
+      "rate": 0.6267,
+      "note": "engine figure stated, every amount in the question or the engine's figures (nothing allowed from tool output, so stricter than P7)"
+    },
+    "claude-haiku-5-5": {
+      "k": 136,
+      "n": 225,
+      "rate": 0.6044,
+      "note": "engine figure stated, every amount in the question or the engine's figures (nothing allowed from tool output, so stricter than P7)"
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\a1_v3_beside.py",
+    "argv": [],
+    "git": {
+      "commit": "8af092bc2243",
+      "dirty": true,
+      "branch": "lead/integ"
+    },
+    "seed": null,
+    "utc": "2026-11-28T00:22:26+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\a1_v3\\a1_dialogues.json": {
+        "exists": true,
+        "bytes": 49780,
+        "sha256": "909310e28825d6e1"
+      },
+      "data\\benchmarks\\a1_v3\\a1_explainer_questions.json": {
+        "exists": true,
+        "bytes": 210020,
+        "sha256": "fb1b3023995fc447"
+      }
+    }
+  }
+}
