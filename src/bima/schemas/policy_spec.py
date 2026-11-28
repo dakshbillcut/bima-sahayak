@@ -213,12 +213,14 @@ class SumInsuredOptions(BaseModel):
 MaternityCover = Literal["base", "optional", "excluded"]
 
 #: What the deductible is a threshold of. ``indemnity``: an ordinary policy,
-#: whose deductible the engine applies after the sum-insured cap (its original
-#: order, kept so that no benchmark key moves). ``top_up``: the insurer pays
+#: which since 28 Nov 2026 also takes the deductible and co-payment before the
+#: sum-insured cap (the wording order, the engine's default); only
+#: ``stage_order("cap_first")`` applies its old order, cap first, to reproduce
+#: the version-1 and version-2 keys. ``top_up``: the insurer pays
 #: the part of each claim (or hospitalisation) above the deductible, up to the
 #: sum insured. ``super_top_up``: the same, with the deductible on the
 #: aggregate of admissible claims in the policy year. For both top-up kinds the
-#: deductible and the co-payment come before the sum insured, as the corpus's
+#: deductible and the co-payment come before the sum insured in either order, as the corpus's
 #: top-up wordings state (Niva Bupa Health Recharge, p. 21; Care Supreme
 #: Enhance, p. 27; Aditya Birla Super Health Plus Top Up, p. 17).
 CoverType = Literal["indemnity", "top_up", "super_top_up"]

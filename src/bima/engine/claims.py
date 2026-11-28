@@ -1,14 +1,12 @@
 """Deterministic claims engine.
 
 The control experiment for A1. Given a PolicySpec and a ClaimInput this
-computes the settled amount by executing the policy's rules in the order an
-Indian TPA applies them, and records every step.
+computes the settled amount by executing the policy's rules in a fixed order,
+and records every step.
 
-The order below is not arbitrary and is not interchangeable. Applying co-pay
-before the sum-insured cap, or the deductible after co-pay, changes the answer
-by thousands of rupees. Getting the order wrong is one of the most common
-failure modes we expect to see in the LLM arms of the experiment, so the order
-is stated once, here, and tested.
+The order below is not interchangeable. Applying co-pay before the
+sum-insured cap, or the deductible after co-pay, changes the answer by
+thousands of rupees, so the order is stated once, here, and tested.
 
     1.  admissibility gates      waiting periods and exclusions; may repudiate
                                  (exclusions: see ``engine.exclusions``)
@@ -22,21 +20,31 @@ is stated once, here, and tested.
                                  (waiting-period lists and sub-limit names are
                                  matched by cited disease group: see
                                  ``engine.disease_synonyms``)
-    6.  sum insured cap          net of prior utilisation in the policy year
-    7.  deductible               flat amount borne by the insured
-    8.  co-pay                   percentage of what remains
+    6.  deductible               flat amount borne by the insured
+    7.  co-pay                   percentage of what remains
+    8.  sum insured cap          net of prior utilisation in the policy year
+
+Steps 6 to 8 are the **wording order** (``WORDING``, the default for every
+policy since 28 Nov 2026, owner decision in ``OWNER_ANSWERS_28NOV.md``
+section 5, item 1): the deductible and the co-payment come off the admissible
+amount and the result is then capped at the balance sum insured, as the Care
+and Niva Bupa wordings that state an assessment order say (30 of 30 readable
+clauses put the deductible first, 28 the co-payment too;
+``results/review_rd.json``). The engine's original order, the cap first and
+then the deductible and the co-pay (``CAP_FIRST``), is kept only so that the
+version-1 and version-2 benchmark keys and every result computed before
+28 Nov 2026 can be reproduced: ``adjudicate(..., order="cap_first")`` or
+``with stage_order("cap_first"):``. Whichever order runs, the result states
+the other order's figure when they differ.
 
 The order is a modelling choice: no IRDAI document held on disk prescribes
-one (searched 28 Nov 2026; ``reports/review/RD.md``). Two departures follow
-the policy wordings themselves:
+one (searched 28 Nov 2026; ``reports/review/RD.md``). Two further rules
+follow the policy wordings:
 
-* **Top-up and super top-up** products (``PolicySpec.cover_type``) take steps
-  7 and 8 before step 6, the order their wordings state, and a super top-up's
+* **Top-up and super top-up** products (``PolicySpec.cover_type``) always use
+  the wording order, also under ``CAP_FIRST``, and a super top-up's
   deductible is on the aggregate of the policy year
-  (``ClaimInput.deductible_already_met``). An ordinary policy keeps 6-7-8 and
-  is warned, with the alternative figure, whenever the cap binds and a
-  deductible or co-pay applies, because the Care and Niva Bupa wordings that
-  state an assessment order put the deductible and co-pay first.
+  (``ClaimInput.deductible_already_met``).
 * **Differential billing** (``ClaimInput.hospital_differential_billing``):
   step 4 is skipped when the hospital does not charge by room category, and
   heads it bills at one rate are never scaled.
@@ -46,6 +54,9 @@ what insurers do and matching them exactly is the metric.
 """
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from decimal import ROUND_HALF_UP, Decimal
 
 from ..schemas.claim import (
@@ -61,6 +72,43 @@ from .disease_synonyms import condition_match
 from .exclusions import clause_of, find_exclusions, line_exclusion_code
 
 TWO_DP = Decimal("0.01")
+
+#: Deductible and co-payment on the admissible amount, then the sum-insured cap
+#: (the default since 28 Nov 2026; see the module docstring).
+WORDING = "wording"
+#: Sum-insured cap, then deductible, then co-payment: the engine's order before
+#: 28 Nov 2026, kept to reproduce the version-1 and version-2 keys.
+CAP_FIRST = "cap_first"
+STAGE_ORDERS = (WORDING, CAP_FIRST)
+
+_ORDER: ContextVar[str] = ContextVar("bima_stage_order", default=WORDING)
+
+
+def _check_order(order: str) -> str:
+    if order not in STAGE_ORDERS:
+        raise ValueError(f"unknown stage order {order!r}; one of {STAGE_ORDERS}")
+    return order
+
+
+@contextmanager
+def stage_order(order: str) -> Iterator[None]:
+    """Choose, for this context only, the order of the last three stages.
+
+    ``stage_order("cap_first")`` is the engine of before 28 Nov 2026; it exists
+    only so that superseded keys and results can be reproduced and re-scored
+    side by side. The gate (``bima.eval.gate``) and the settlement prompt
+    (``bima.models.deduction_a1.system_for``) read the same setting.
+    """
+    token = _ORDER.set(_check_order(order))
+    try:
+        yield
+    finally:
+        _ORDER.reset(token)
+
+
+def current_stage_order() -> str:
+    """The stage order in force in the current context."""
+    return _ORDER.get()
 
 #: Non-payable items are disallowed on the regulator's authority rather than
 #: on any clause of the policy, so the audit trail cites the circular.
@@ -245,8 +293,14 @@ def _eligible_room_rate(spec: PolicySpec, claim: ClaimInput) -> Decimal | None:
     return limit_field.value.resolve(_sum_insured(spec))
 
 
-def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
-    """Compute the payable amount, with a full deduction trail."""
+def adjudicate(spec: PolicySpec, claim: ClaimInput, *,
+               order: str | None = None) -> Adjudication:
+    """Compute the payable amount, with a full deduction trail.
+
+    ``order`` is ``"wording"`` or ``"cap_first"``; ``None`` takes the current
+    context's (``stage_order``), which is ``"wording"`` unless set.
+    """
+    order = _check_order(order) if order is not None else current_stage_order()
     gross = r2(claim.gross_amount)
     # Exclusions raised but not applied (not in the policy, or time-bound with
     # no duration) are said out loud on every path, including repudiation.
@@ -441,15 +495,17 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
 
     admissible = trail.total
 
-    # ---- 6-8. sum insured cap, deductible, co-pay -------------------------
-    # Indemnity (and an absent cover type): cap, then deductible, then co-pay,
-    # the engine's original order, unchanged so that no benchmark key moves.
-    # Top-up and super top-up: deductible, then co-pay, then the cap, the
-    # order their wordings state ("Our liability to make payment shall
-    # commence only once the aggregate amount of all eligible claims ...
-    # exceeds the Deductible", Niva Bupa Health Recharge, p. 21).
+    # ---- 6-8. deductible, co-pay, sum insured cap -------------------------
+    # The wording order (default): deductible, then co-pay, then the cap, as
+    # the wordings that state an assessment order say ("Our liability to make
+    # payment shall commence only once the aggregate amount of all eligible
+    # claims ... exceeds the Deductible", Niva Bupa Health Recharge, p. 21;
+    # Care Ultimate Care, p. 73). ``CAP_FIRST`` (cap, then deductible, then
+    # co-pay) reproduces the engine before 28 Nov 2026 for an ordinary policy;
+    # a typed top-up keeps the wording order in either mode.
     cover_type = _cover_type(spec)
     topup = cover_type in ("top_up", "super_top_up")
+    wording_first = topup or order == WORDING
 
     available: Decimal | None = None
     bonus_pct = Decimal(0)
@@ -518,10 +574,30 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
             c_clause, c_page,
         )
 
-    if topup:
+    def label(ded_on: bool, cop_on: bool) -> str:
+        return ("deductible and co-payment" if ded_on and cop_on
+                else "deductible" if ded_on else "co-payment")
+
+    if wording_first:
         deductible()
         co_pay()
         sum_insured_cap()
+        if (not topup and (ded_amount > 0 or copay_on) and available is not None
+                and r2(admissible) > available):
+            # The engine's order before 28 Nov 2026 caps first; it can differ
+            # only when the admissible amount exceeds the balance sum insured.
+            alt = min(r2(admissible), available)
+            alt = max(alt - ded_amount, Decimal(0))
+            if copay_on:
+                alt = r2(alt - r2(alt * cop.value.percent / Decimal(100)))
+            if alt != max(trail.total, Decimal(0)):
+                warnings.append(
+                    f"The {label(ded_amount > 0, copay_on)} "
+                    f"{'were' if ded_amount > 0 and copay_on else 'was'} applied "
+                    f"before the sum-insured cap, the order that policy wordings "
+                    f"stating an assessment order use. If your policy caps the "
+                    f"claim at the sum insured first, this claim would pay "
+                    f"Rs {alt:,.2f}. Check your policy's claim-assessment clause.")
     else:
         capped = sum_insured_cap()
         deductible()
@@ -536,7 +612,7 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
             if alt != max(trail.total, Decimal(0)):
                 warnings.append(
                     f"The sum-insured cap was applied before the "
-                    f"{'deductible and co-payment' if ded_amount > 0 and copay_on else 'deductible' if ded_amount > 0 else 'co-payment'}"
+                    f"{label(ded_amount > 0, copay_on)}"
                     f", the engine's fixed order for an ordinary policy. Policy "
                     f"wordings that state an assessment order, and top-up "
                     f"products, apply them first and deduct the result from the "

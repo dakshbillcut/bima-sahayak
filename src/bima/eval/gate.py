@@ -33,7 +33,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from ..engine.ambulance import ruling as ambulance_ruling
-from ..engine.claims import check_admissibility
+from ..engine.claims import WORDING, check_admissibility, current_stage_order
 from ..engine.disease_synonyms import condition_match
 from ..schemas.claim import ChargeHead, ClaimInput
 from ..schemas.policy_spec import LimitBasis, PolicySpec
@@ -156,6 +156,46 @@ def _deductible(spec: PolicySpec) -> Decimal:
     return spec.deductible.value.amount
 
 
+def _wording_first(spec: PolicySpec) -> bool:
+    """Does the engine take the deductible and co-pay before the sum-insured cap?
+
+    Yes in the wording order (the default since 28 Nov 2026) and for a typed
+    top-up in either order; no under ``stage_order("cap_first")``. The gate
+    follows the engine's order, so its bounds hold for the answer the engine
+    gives in the same context.
+    """
+    field = getattr(spec, "cover_type", None)
+    topup = (field is not None and not field.is_missing
+             and field.value in ("top_up", "super_top_up"))
+    return topup or current_stage_order() == WORDING
+
+
+def _deductible_left(spec: PolicySpec, claim: ClaimInput) -> Decimal:
+    """The deductible the engine takes: a super top-up's aggregate deductible
+    net of what earlier claims this policy year already met."""
+    ded = _deductible(spec)
+    field = getattr(spec, "cover_type", None)
+    if field is not None and not field.is_missing and field.value == "super_top_up":
+        ded = max(ded - claim.deductible_already_met, Decimal(0))
+    return ded
+
+
+def _late(balance: Decimal, available: Decimal | None, deductible: Decimal,
+          copay: Decimal, wording_first: bool) -> Decimal:
+    """Sum-insured cap, deductible and co-payment on ``balance``, in the
+    engine's order. Monotone in ``balance`` in both orders."""
+    if wording_first:
+        balance = max(balance - deductible, Decimal(0))
+        balance = balance * (Decimal(100) - copay) / Decimal(100)
+        if available is not None:
+            balance = min(balance, available)
+        return max(balance, Decimal(0))
+    if available is not None:
+        balance = min(balance, available)
+    balance = max(balance - deductible, Decimal(0))
+    return max(balance * (Decimal(100) - copay) / Decimal(100), Decimal(0))
+
+
 def _si_available(spec: PolicySpec, claim: ClaimInput) -> Decimal | None:
     if spec.sum_insured is None or spec.sum_insured.is_missing:
         return None
@@ -185,15 +225,13 @@ def deduction_interval(spec: PolicySpec, claim: ClaimInput
     non_payable += amb.cut
     allowed = {id(claim.lines[i]): a for i, a in amb.allowed.items()}
     excess, ratio = _room_excess(spec, claim)
-    deductible = _deductible(spec)
+    deductible = _deductible_left(spec, claim)
     available = _si_available(spec, claim)
+    wording_first = _wording_first(spec)
 
     # ---- the floor: deductions that must happen -------------------------
-    lo_balance = gross - non_payable - excess
-    if available is not None:
-        lo_balance = min(lo_balance, available)
-    lo_balance = max(lo_balance - deductible, Decimal(0))
-    lo_balance = lo_balance * (Decimal(100) - _copay_pct(spec, claim)) / Decimal(100)
+    lo_balance = _late(gross - non_payable - excess, available, deductible,
+                       _copay_pct(spec, claim), wording_first)
     d_lo = max(gross - lo_balance, Decimal(0))
 
     # ---- the ceiling: every deduction at its maximum ---------------------
@@ -235,10 +273,8 @@ def deduction_interval(spec: PolicySpec, claim: ClaimInput
         caps = [c for c in caps if c is not None]
         if caps:
             hi_balance = min(hi_balance, min(caps))
-    if available is not None:
-        hi_balance = min(hi_balance, available)
-    hi_balance = max(hi_balance - deductible, Decimal(0))
-    hi_balance = hi_balance * (Decimal(100) - _copay_possible(spec, claim)) / Decimal(100)
+    hi_balance = _late(hi_balance, available, deductible,
+                       _copay_possible(spec, claim), wording_first)
     d_hi = max(gross - max(hi_balance, Decimal(0)), Decimal(0))
 
     if d_hi < d_lo:              # can only happen through rounding
@@ -337,8 +373,9 @@ def _copay_v2(spec: PolicySpec, claim: ClaimInput) -> tuple[Decimal, Decimal]:
 
 def _late_stages_v2(spec: PolicySpec, claim: ClaimInput, balance: Decimal,
                     copay: Decimal) -> Decimal:
-    """Engine stages 5 to 8 on ``balance``: matched sub-limits, sum-insured
-    cap, deductible, co-payment. Monotone in ``balance``."""
+    """Engine stages 5 to 8 on ``balance``: matched sub-limits, then the
+    deductible, co-payment and sum-insured cap in the engine's order
+    (``_late``). Monotone in ``balance``."""
     si = (spec.sum_insured.value.amount
           if spec.sum_insured is not None and not spec.sum_insured.is_missing else None)
     subs = (spec.sub_limits.value
@@ -349,6 +386,7 @@ def _late_stages_v2(spec: PolicySpec, claim: ClaimInput, balance: Decimal,
         cap = sub.limit.resolve(si, balance)
         if cap is not None and balance > cap:
             balance = cap
+    available = None
     if si is not None and si > 0:
         bonus = Decimal(0)
         if (spec.cumulative_bonus_pct is not None
@@ -356,9 +394,8 @@ def _late_stages_v2(spec: PolicySpec, claim: ClaimInput, balance: Decimal,
             bonus = spec.cumulative_bonus_pct.value
         available = max(si * (Decimal(1) + bonus / Decimal(100))
                         - claim.sum_insured_already_used, Decimal(0))
-        balance = min(balance, available)
-    balance = max(balance - _deductible(spec), Decimal(0))
-    return max(balance * (Decimal(100) - copay) / Decimal(100), Decimal(0))
+    return _late(balance, available, _deductible_left(spec, claim), copay,
+                 _wording_first(spec))
 
 
 def _payout_range_v2(spec: PolicySpec, claim: ClaimInput) -> tuple[Decimal, Decimal]:

@@ -31,7 +31,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal, InvalidOperation
 
-from ..engine.claims import adjudicate
+from ..engine.claims import CAP_FIRST, adjudicate, current_stage_order
 from ..engine.disease_synonyms import sheet_note
 from ..schemas.claim import ClaimInput
 from ..schemas.policy_spec import PolicySpec
@@ -193,6 +193,37 @@ SYSTEM = (
     "  7. apply co-pay to what remains\n\n"
     "Order matters: co-pay before the deductible gives a different answer."
 )
+
+#: The same instruction in the wording order, the engine's default since 28 Nov
+#: 2026 (owner decision; ``bima.engine.claims``): the deductible and co-pay come
+#: off the admissible amount and the result is capped at the balance sum
+#: insured. ``SYSTEM`` above is the cap-first text every stored A1 and B3 run
+#: saw; it is kept unchanged so those runs can be reproduced, and the frozen B3
+#: runners (``scripts/run_b3.py``, ``scripts/run_b3_review.py``) still send it.
+SYSTEM_WORDING_ORDER = (
+    "You are an Indian health insurance claims adjudicator. You compute the "
+    "amount an insurer will actually pay on a hospitalisation claim, applying "
+    "the policy's terms exactly as written.\n\n"
+    "Apply the deductions in this order, which is the claim-assessment order "
+    "Indian policy wordings state:\n"
+    "  1. remove non-payable items\n"
+    "  2. cap the room charge at the eligible rate\n"
+    "  3. apply proportionate deduction to associated heads, if the policy "
+    "says so and the room limit was breached\n"
+    "  4. apply any sub-limits\n"
+    "  5. subtract the deductible\n"
+    "  6. apply co-pay to what remains\n"
+    "  7. cap the result at the balance sum insured\n\n"
+    "Order matters: co-pay before the deductible, or the sum-insured cap "
+    "before either, gives a different answer."
+)
+
+
+def system_for(order: str | None = None) -> str:
+    """The settlement system prompt for a stage order (``None``: the current
+    context's, see ``bima.engine.claims.stage_order``)."""
+    order = order or current_stage_order()
+    return SYSTEM if order == CAP_FIRST else SYSTEM_WORDING_ORDER
 
 DIRECT = """{policy}
 
@@ -664,7 +695,7 @@ def run_llm_method(client: LlmClient, method: str, spec: PolicySpec,
 
     start = time.perf_counter()
     response = client.complete(
-        prompt, system=SYSTEM,
+        prompt, system=system_for(),
         max_tokens=max_tokens,
         temperature=0.0,
         json_mode=(method == "llm_structured"),

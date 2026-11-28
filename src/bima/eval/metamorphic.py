@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 from decimal import Decimal
 
-from ..engine.claims import adjudicate, check_admissibility
+from ..engine.claims import CAP_FIRST, adjudicate, check_admissibility, current_stage_order
 from ..schemas.claim import ChargeHead, ClaimInput
 from ..schemas.policy_spec import CoPay, LimitBasis, Money, PolicySpec
 
@@ -576,7 +576,9 @@ def mr9_deductible(spec, claim, rng) -> Outcome:
     exact figure holds when the co-pay is unconditional and the balance before
     the deductible is at least D: the engine takes the deductible *before* the
     co-pay, so the claimant's loss is D less the co-pay share of it. Taking it
-    after the co-pay costs exactly D, which is inside the bound and wrong.
+    after the co-pay costs exactly D, which is inside the bound and wrong. In
+    the wording order the exact form is checked only where the sum-insured
+    cap does not bind, since the cap comes last there.
     """
     d = Decimal(rng.choice(["5000", "10000", "25000"]))
 
@@ -614,6 +616,20 @@ def mr9_deductible(spec, claim, rng) -> Outcome:
         return Outcome("MR9", claim.claim_id, True,
                        "deductible absorbs the whole balance; bound holds",
                        float(p0), float(pd))
+    # In the wording order (the default since 28 Nov 2026, and a typed top-up
+    # in either order) the sum-insured cap comes after the deductible and the
+    # co-pay, so when it binds it absorbs some or all of the deductible's
+    # effect and only the bound holds.
+    ct = getattr(spec, "cover_type", None)
+    topup = ct is not None and not ct.is_missing and ct.value in ("top_up", "super_top_up")
+    if topup or current_stage_order() != CAP_FIRST:
+        capped = any(st.rule_id == "sum_insured_cap"
+                     for sp in (with_deductible(Decimal(0)), with_deductible(d))
+                     for st in adjudicate(sp, claim).steps)
+        if capped:
+            return Outcome("MR9", claim.claim_id, True,
+                           f"bound holds ({-fall}); the sum-insured cap binds after the "
+                           f"deductible, exact form not checked", float(p0), float(pd))
     expect = d * (Decimal(100) - c) / Decimal(100)
     return Outcome("MR9", claim.claim_id, _close(fall, expect),
                    f"deductible {d} at co-pay {c}%: expected a fall of {expect}, "
