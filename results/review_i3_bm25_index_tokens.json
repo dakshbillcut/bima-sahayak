@@ -1,0 +1,56 @@
+{
+  "indexed_awards": 1356,
+  "citation_fields_stored": [
+    "award_id",
+    "award_year",
+    "case_no",
+    "centre",
+    "grounds",
+    "insurer_normalised",
+    "outcome",
+    "source_doc",
+    "source_page_start"
+  ],
+  "bm25_keeps_per_document_term_counts": true,
+  "vocabulary_size": 27040,
+  "honorific_tokens": [
+    "shri",
+    "shri.",
+    "smt",
+    "smt.",
+    "mr.",
+    "mrs."
+  ],
+  "awards_with_an_honorific_token": 1034,
+  "note": "term counts are tokens of the unredacted award text; no award text or token is written here",
+  "_provenance": {
+    "script": "scripts\\review_i3_bm25_index_tokens.py",
+    "argv": [],
+    "git": {
+      "commit": "e6e86f6f760c",
+      "dirty": true,
+      "branch": "lead/rf"
+    },
+    "seed": null,
+    "utc": "2026-11-28T01:47:19+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "models\\bm25\\index.pkl": {
+        "exists": true,
+        "bytes": 2976996,
+        "sha256": "78b30d794b4abdc9"
+      }
+    }
+  }
+}
