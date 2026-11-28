@@ -97,3 +97,14 @@ def test_interval_position_rows_bracket_the_engine_answer():
         assert r["payable"] - r["p_lo"] <= Decimal("1")      # the lower edge (B1)
     s = pos.summarise(rows, zero)
     assert s["caught"]["-1"]["all"]["caught"] == len(rows)
+
+
+def test_comparison_mutants_and_fractions():
+    cmp_ = _load("gate_v2_comparison")
+    spec, claim = _one_claim(0)
+    p = Decimal("1000.00")
+    assert cmp_.MUTANTS["MR10_minus_1000"](p, spec, claim) == Decimal("0.00")
+    assert cmp_.MUTANTS["MR1_overreacts_x1_5"](p, spec, claim) == Decimal("1500.000")
+    assert cmp_.MUTANTS["MR6_rupee_threshold"](p, spec, claim) == Decimal("6000.00")
+    f = cmp_._frac(0, 10)
+    assert f["rate"] == 0.0 and f["wilson_95"][0] == 0.0

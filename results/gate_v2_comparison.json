@@ -1,0 +1,858 @@
+{
+  "synthetic": true,
+  "design": "reports/review/RB_gate_v2_design.md",
+  "product_gate": "v1 (unchanged default); v2 is gate(..., version=2)",
+  "october_corpus": {
+    "v1": {
+      "payable": 176,
+      "false_alarms": 0,
+      "pinned_within_rs1": 105,
+      "width": {
+        "median": 1.18e-05,
+        "q1": 7.7e-06,
+        "q3": 0.1410103,
+        "mean": 0.0716,
+        "max": 0.4281,
+        "worst_decile_mean": 0.31,
+        "median_room_breach": 0.1525
+      },
+      "truth_minus_p_lo_rupees_max": "0.66000000000000000000",
+      "p_hi_minus_truth_rupees_max": "209722.13",
+      "caught": {
+        "-100": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "-50": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "-10": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "-1": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "1": {
+          "all": {
+            "k": 105,
+            "n": 176,
+            "rate": 0.5966,
+            "wilson_95": [
+              0.5228,
+              0.6663
+            ]
+          },
+          "room_breach": {
+            "k": 1,
+            "n": 72,
+            "rate": 0.0139,
+            "wilson_95": [
+              0.0025,
+              0.0746
+            ]
+          }
+        },
+        "10": {
+          "all": {
+            "k": 109,
+            "n": 176,
+            "rate": 0.6193,
+            "wilson_95": [
+              0.5458,
+              0.6878
+            ]
+          },
+          "room_breach": {
+            "k": 5,
+            "n": 72,
+            "rate": 0.0694,
+            "wilson_95": [
+              0.03,
+              0.1525
+            ]
+          }
+        },
+        "50": {
+          "all": {
+            "k": 161,
+            "n": 176,
+            "rate": 0.9148,
+            "wilson_95": [
+              0.8642,
+              0.9477
+            ]
+          },
+          "room_breach": {
+            "k": 57,
+            "n": 72,
+            "rate": 0.7917,
+            "wilson_95": [
+              0.6843,
+              0.8695
+            ]
+          }
+        },
+        "100": {
+          "all": {
+            "k": 171,
+            "n": 176,
+            "rate": 0.9716,
+            "wilson_95": [
+              0.9352,
+              0.9878
+            ]
+          },
+          "room_breach": {
+            "k": 67,
+            "n": 72,
+            "rate": 0.9306,
+            "wilson_95": [
+              0.8475,
+              0.97
+            ]
+          }
+        }
+      },
+      "metamorphic_payout_mutants": {
+        "MR6_rupee_threshold": {
+          "k": 87,
+          "n": 150,
+          "rate": 0.58,
+          "wilson_95": [
+            0.5,
+            0.656
+          ]
+        },
+        "MR7_first_line_dependence": {
+          "k": 105,
+          "n": 176,
+          "rate": 0.5966,
+          "wilson_95": [
+            0.5228,
+            0.6663
+          ]
+        },
+        "MR12_si_sign_error": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        },
+        "MR1_overreacts_x1_5": {
+          "k": 161,
+          "n": 176,
+          "rate": 0.9148,
+          "wilson_95": [
+            0.8642,
+            0.9477
+          ]
+        },
+        "MR3_non_payable_leak_10pct": {
+          "k": 105,
+          "n": 176,
+          "rate": 0.5966,
+          "wilson_95": [
+            0.5228,
+            0.6663
+          ]
+        },
+        "MR10_minus_1000": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        }
+      }
+    },
+    "v2": {
+      "payable": 176,
+      "false_alarms": 0,
+      "pinned_within_rs1": 176,
+      "width": {
+        "median": 6.9e-06,
+        "q1": 4.8e-06,
+        "q3": 9.5e-06,
+        "mean": 0.0,
+        "max": 0.0,
+        "worst_decile_mean": 0.0,
+        "median_room_breach": 0.0
+      },
+      "truth_minus_p_lo_rupees_max": "0.508446",
+      "p_hi_minus_truth_rupees_max": "0.509086",
+      "caught": {
+        "-100": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "-50": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "-10": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "-1": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "1": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "10": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "50": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        },
+        "100": {
+          "all": {
+            "k": 176,
+            "n": 176,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9786,
+              1.0
+            ]
+          },
+          "room_breach": {
+            "k": 72,
+            "n": 72,
+            "rate": 1.0,
+            "wilson_95": [
+              0.9493,
+              1.0
+            ]
+          }
+        }
+      },
+      "metamorphic_payout_mutants": {
+        "MR6_rupee_threshold": {
+          "k": 150,
+          "n": 150,
+          "rate": 1.0,
+          "wilson_95": [
+            0.975,
+            1.0
+          ]
+        },
+        "MR7_first_line_dependence": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        },
+        "MR12_si_sign_error": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        },
+        "MR1_overreacts_x1_5": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        },
+        "MR3_non_payable_leak_10pct": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        },
+        "MR10_minus_1000": {
+          "k": 176,
+          "n": 176,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9786,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "controls": {
+    "A_seven_seeds_x80": {
+      "claims": 560,
+      "v1": {
+        "k": 0,
+        "n": 560,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0068
+        ],
+        "by_check": {},
+        "first_ids": []
+      },
+      "v2": {
+        "k": 0,
+        "n": 560,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0068
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    },
+    "B_twenty_seeds_x200": {
+      "claims": 4000,
+      "v1": {
+        "k": 0,
+        "n": 4000,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.001
+        ],
+        "by_check": {},
+        "first_ids": []
+      },
+      "v2": {
+        "k": 0,
+        "n": 4000,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.001
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    },
+    "b3_dev": {
+      "claims": 60,
+      "v1": {
+        "k": 0,
+        "n": 60,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0602
+        ],
+        "by_check": {},
+        "first_ids": []
+      },
+      "v2": {
+        "k": 0,
+        "n": 60,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0602
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    },
+    "b3_test": {
+      "claims": 300,
+      "v1": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0126
+        ],
+        "by_check": {},
+        "first_ids": []
+      },
+      "v2": {
+        "k": 0,
+        "n": 300,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0126
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    },
+    "b3_hard": {
+      "claims": 100,
+      "v1": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.037
+        ],
+        "by_check": {},
+        "first_ids": []
+      },
+      "v2": {
+        "k": 0,
+        "n": 100,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.037
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    },
+    "b7_cases": {
+      "claims": 200,
+      "v1": {
+        "k": 0,
+        "n": 200,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0188
+        ],
+        "by_check": {},
+        "first_ids": []
+      },
+      "v2": {
+        "k": 0,
+        "n": 200,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0188
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    },
+    "fresh_varied_seed20261129": {
+      "claims": 2000,
+      "v1": {
+        "k": 1,
+        "n": 2000,
+        "rate": 0.0005,
+        "wilson_95": [
+          0.0001,
+          0.0028
+        ],
+        "by_check": {
+          "lower_bound": 1
+        },
+        "first_ids": [
+          "B3-20261129-01479"
+        ]
+      },
+      "v2": {
+        "k": 0,
+        "n": 2000,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0019
+        ],
+        "by_check": {},
+        "first_ids": []
+      }
+    }
+  },
+  "b4_stored_drafts": {
+    "source": "runs\\b4_scaled\\results.json",
+    "tolerance_inr": 1.0,
+    "anthropic": {
+      "stored": {
+        "detection": {
+          "k": 38,
+          "n": 53,
+          "rate": 0.717,
+          "wilson_95": [
+            0.5843,
+            0.8203
+          ]
+        },
+        "false_flags": {
+          "k": 0,
+          "n": 47,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0756
+          ]
+        }
+      },
+      "v1": {
+        "detection": {
+          "k": 38,
+          "n": 53,
+          "rate": 0.717,
+          "wilson_95": [
+            0.5843,
+            0.8203
+          ]
+        },
+        "false_flags": {
+          "k": 0,
+          "n": 47,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0756
+          ]
+        },
+        "same_flags_as_stored": 100
+      },
+      "v2": {
+        "detection": {
+          "k": 53,
+          "n": 53,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9324,
+            1.0
+          ]
+        },
+        "false_flags": {
+          "k": 0,
+          "n": 47,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0756
+          ]
+        },
+        "same_flags_as_stored": 85
+      }
+    },
+    "google": {
+      "stored": {
+        "detection": {
+          "k": 42,
+          "n": 48,
+          "rate": 0.875,
+          "wilson_95": [
+            0.753,
+            0.9414
+          ]
+        },
+        "false_flags": {
+          "k": 0,
+          "n": 52,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0688
+          ]
+        }
+      },
+      "v1": {
+        "detection": {
+          "k": 42,
+          "n": 48,
+          "rate": 0.875,
+          "wilson_95": [
+            0.753,
+            0.9414
+          ]
+        },
+        "false_flags": {
+          "k": 0,
+          "n": 52,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "same_flags_as_stored": 100
+      },
+      "v2": {
+        "detection": {
+          "k": 48,
+          "n": 48,
+          "rate": 1.0,
+          "wilson_95": [
+            0.9259,
+            1.0
+          ]
+        },
+        "false_flags": {
+          "k": 0,
+          "n": 52,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0688
+          ]
+        },
+        "same_flags_as_stored": 94
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\gate_v2_comparison.py",
+    "argv": [],
+    "git": {
+      "commit": "b663574845bc",
+      "dirty": false,
+      "branch": "lead/rb"
+    },
+    "seed": 11,
+    "utc": "2026-11-28T01:56:28+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "reports\\review\\RB_gate_v2_design.md": {
+        "exists": true,
+        "bytes": 4563,
+        "sha256": "72935f44e87bcdac"
+      },
+      "src\\bima\\eval\\gate.py": {
+        "exists": true,
+        "bytes": 25304,
+        "sha256": "f0b00742f381290d"
+      },
+      "src\\bima\\engine\\claims.py": {
+        "exists": true,
+        "bytes": 20242,
+        "sha256": "ad1aae4b072317e3"
+      },
+      "src\\bima\\engine\\disease_synonyms.py": {
+        "exists": true,
+        "bytes": 21757,
+        "sha256": "284293a57c3e9743"
+      },
+      "C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\runs\\b4_scaled\\results.json": {
+        "exists": true,
+        "bytes": 429977,
+        "sha256": "b83a953699823f1a"
+      },
+      "data\\benchmarks\\b3\\dev.json": {
+        "exists": true,
+        "bytes": 923828,
+        "sha256": "b4b7100cfa3404f1"
+      },
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "data\\benchmarks\\b3\\hard.json": {
+        "exists": true,
+        "bytes": 1601872,
+        "sha256": "837da3cecf665fbc"
+      },
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      }
+    }
+  }
+}

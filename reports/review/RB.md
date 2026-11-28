@@ -13,6 +13,16 @@ dev/test/stress (they are 20 more seeds of that generator). The main point of
 B1 is correct, and the error-type run (B4) shows that the 704/704 result does
 not carry over to varied policies.
 
+**Second pass (28 Nov, lead's owner items).** (1) The zero-payout defect (P2)
+is fixed in the product gate (`b91aec1`); every committed v1 number is
+unchanged and the 300-claim false alarms go from 24 to 0. (2) A tighter gate
+v2 exists as `gate(..., version=2)`; it is not switched on. On these synthetic
+policies v2's interval collapses to the engine's payout, so it catches every
+error type and is, in effect, a recomputation of the engine. The paper edits
+below already include fix (1); v2 has its own subsection with a recommendation
+and text for both choices. New files: `results/gate_error_types_v1fix.json`,
+`results/gate_error_types_v2.json`, `results/gate_v2_comparison.json`.
+
 ## Response log
 
 | ID | Action | What was done | Evidence | Status |
@@ -23,6 +33,9 @@ not carry over to varied policies.
 | B4 | RUN + CHANGE | Design committed first (`ac95fd5`), then 20 structural error types applied to the 300 B3 test claims by mutating the engine's own inputs or its stage order (seed 20261128 for the two line-choice types), each wrong payout checked by the committed gate against the original policy and claim, reference = current engine (medical disease matching, ambulance rule; equals the frozen v1 key on 261/300). Stage-order re-implementation reproduces the engine on 270/270 admissible claims. Caught: paid repudiated claims 25/25, wrongful repudiations 246/246, prior SI use ignored 14/14. Missed: missed sub-limit 54/54, missed proportionate deduction 60/60, co-pay age condition ignored 17/17, co-pay before deductible 48/56, line missed 159/182. Full table under New evidence. Paper: new paragraph and appendix table in 7.4, a limitation. | `results/gate_error_types.json`; `scripts/gate_error_types.py`; `reports/review/RB_gate_error_types_design.md`; tests `tests/test_gate_error_types.py` (7 pass) | done |
 | E6 | DEFEND + CHANGE | The 176 are not from the 300: they are the payable claims of the 200-claim gate-study set; the other 24 are repudiated under the pre-existing-disease waiting period (Excl01) and have payout 0, which a percentage change cannot alter. The 300 test claims (current engine): 30 repudiated (Excl01 11, Excl02 10, Excl18 4, Excl04 2, two codes 3), 24 admissible with payout 0 (deductible ≥ balance), 246 payable. Frozen v1 keys: 49 at 0, 251 payable; v2_wait keys: 54 at 0, the same as today's engine; the 5 that moved (00059, 00093, 00097, 00365, 00597) are the claims the medical waiting-period reading re-keys. Gate on repudiation: exact check, `check_admissibility` must return no grounds or the payout must be 0, and the interval is not used; T03 25/25 and T04 246/246 caught. Text now says which claims were used. | `results/gate_interval_position.json` (summary.payable_0 = 24); `results/gate_error_types.json` (admissible 270, repudiated 30, payable_gt_0 246) | done |
 | X1 | CHANGE | Confirmed: +50% 161/176, +100% 171/176 (`gate_study.json`, reproduced today). The text "all at +50% and above" and the "≥ +50%" bar at 176/176 are wrong. Fixed text; Figure 7.5 spec below. | `results/gate_study.json` → perturbation; `results/gate_interval_position.json` → summary.caught | done (figure needs regenerating by whoever holds its source; not in repo) |
+| P2 fix (owner item 1) | CHANGE + RUN | Tests first (`bc1f8a6`), then the fix (`b91aec1`): the zero-payout check now accepts 0 when the policy has a deductible and the smallest payout any reading of the policy allows is at most Rs 0.02. `deduction_interval` (v1) is not touched. Re-runs: `scripts/run_gate_study.py --claims 200` gives the same n, false alarms, interval width and all eight perturbation rows as the committed `gate_study.json` (its metamorphic block differs only because 13 relations run since A0, against 9 in the file; not gate-related); `scripts/gate_soundness_sweep.py` gives an identical file apart from provenance (0/560, 0/4,000). Both committed files were restored, not overwritten. B4 stored drafts re-checked by the fixed gate: the same flag on 100/100 drafts for each generator, so B4-1 (38/53, 42/48) and B4-2 (0/47, 0/52) do not move. B3 test: false alarms 24 → **0/300** [0, 1.26%]; B3 dev, test, hard and B7 together 0/660 [0, 0.58%] (was 40/660). The 20 error types and the scalar block are identical to the pre-fix run, row for row. | `results/gate_error_types_v1fix.json`; `results/gate_v2_comparison.json` → controls, b4_stored_drafts; tests `tests/test_gate_v2.py` | done |
+| Gate v2 (owner item 2) | RUN + recommendation | Design amendment committed before the code and runs (`2c959d6`); tests first (`bc1f8a6`); `gate(..., version=2)` with `deduction_interval_v2` (`b91aec1`); v1 stays the default. v2 applies matched sub-limits (engine's medical matcher), a proportionate deduction the policy fixes, and a co-payment the claim decides, in **both** bounds (the lead's brief named D_hi for sub-limits; a missed sub-limit is an overpayment, so the matched cap must also be in D_lo to catch it). Result: interval within Rs 1 on 176/176 October claims and 246/246 payable test claims; missed sub-limit **54/54** caught (v1 0/54), missed proportionate deduction **60/60** (v1 0/60), all 20 error types 100%; B4 drafts 53/53 and 48/48 with 0/99 false flags; **0 false alarms on 7,220 controls** (v1: 1). Not switched; recommendation below. | `results/gate_v2_comparison.json`; `results/gate_error_types_v2.json`; `reports/review/RB_gate_v2_design.md` | done |
+| v1 ICU defect (found) | RUN + report | Building v2 exposed a second v1 soundness defect: v1 counts room excess on the room head only, so on an ICU stay where proportionate deduction does not apply its lower end misses the ICU excess and flags the engine's correct payout. 1 of the 2,000 fresh varied cases (B3-20261129-01479); 0 of the 660 benchmark cases; impossible on the October corpus (no ICU). Pinned by `test_known_v1_defect_icu_excess_without_proportionate_deduction`; v1 left unchanged so its results stay reproducible. | `results/gate_v2_comparison.json` → controls.fresh_varied_seed20261129 | reported; owner decision |
 | H6 | CHANGE | Cut both diary sentences (5.4, 7.4); folded into the B2 and 7.4 edits. | edits below | done |
 | H10 | CHANGE | Kept the line-item withdrawal once, in Table 7.4 (withdrawn findings); cut the sentence from 7.5. | edit below | done |
 
@@ -48,7 +61,7 @@ OLD:
 NEW:
 > The perturbation experiment used 200 synthetic claims from the first claim generator (seed 11), which pairs every bill with one policy template: a 10% co-payment, a room cap of 1% of the sum insured, proportionate deduction with stated exempt heads, and no sub-limit or deductible. These are separate from the 300 test claims of Section 7.2. Of the 200 claims, 24 are repudiated under the pre-existing-disease waiting period. Their payout is 0, which a percentage change cannot alter, and the gate checks them exactly: a repudiated claim must pay 0. The remaining 176 correct payouts were changed by −100%, −50%, −10% and −1%, giving 704 underpayments, and the gate flagged all 704. Overpayments were flagged on 105 of 176 claims at +1%, 109 at +10%, 161 at +50% and 171 at +100% (Figure 7.5). On this template the policy fixes every deduction that Eq. 3b treats as uncertain, so the lower end of the interval lies within Rs 0.66 of the correct payout on all 176 claims. The demo claim uses the same policy terms and behaves the same way: its interval is Rs 148,274.50 to Rs 212,850.50 and its correct payout is Rs 148,275. The gate raised no false alarm on the correct payouts of 560 and 4,000 further claims from the same generator and template (seven and twenty seeds, all claims distinct; Wilson 95% upper bounds 0.68% and 0.096%). These controls cover one policy template and five combinations of engine stages.
 >
-> Scalar perturbations do not resemble real errors, so we also applied 20 structural errors to the 300 test claims, whose policies vary (Appendix Table X; analysis plan committed before the run). Each error was applied to the engine's inputs or stage order, and the resulting payout was checked by the gate against the original policy and claim. The gate flagged every paid repudiated claim (25 of 25), every wrongful repudiation (246 of 246) and every payout that ignored earlier use of the sum insured (14 of 14). It flagged none of the 54 missed sub-limits, none of the 60 missed proportionate deductions and 8 of 56 payouts that applied the co-payment before the deductible. On these policies the median interval is 53% of the bill wide, and a −1% underpayment was flagged on 39 of 246 claims. The gate also flagged 24 of the 300 correct payouts (8.0%): in each, the deductible exceeds the balance, so the correct payout is 0, and the gate's zero-payout check does not yet allow for the deductible. It flagged none of the other 276. The gate is therefore a consistency check that is tight only where the policy fixes every deduction.
+> Scalar perturbations do not resemble real errors, so we also applied 20 structural errors to the 300 test claims, whose policies vary (Appendix Table X; analysis plan committed before the run). Each error was applied to the engine's inputs or stage order, and the resulting payout was checked by the gate against the original policy and claim. The gate flagged every paid repudiated claim (25 of 25), every wrongful repudiation (246 of 246) and every payout that ignored earlier use of the sum insured (14 of 14). It flagged none of the 54 missed sub-limits, none of the 60 missed proportionate deductions and 8 of 56 payouts that applied the co-payment before the deductible. On these policies the median interval is 53% of the bill wide, and a −1% underpayment was flagged on 39 of 246 claims. It flagged none of the 300 correct payouts. The gate is therefore a consistency check that is tight only where the policy fixes every deduction.
 
 **X1 · report page 19, Figure 7.5** (figure source is not in the repository; regenerate from `results/gate_interval_position.json` → `summary.caught.<pct>.all`)
 
@@ -71,6 +84,28 @@ OLD:
 
 NEW:
 > This agrees with documented position, verbosity and self-preference effects in LLM judges [9, 10].
+
+**Gate v2: recommendation and text for both choices**
+
+*Recommendation: keep v1 as the product gate and as the gate the paper reports; add the v2 result as one paragraph (Option A).* Reasons, from the data: (a) on every claim here the policy fixes each reading, so v2's interval is the engine's payout within Rs 0.50 (176/176 and 246/246); its 100% detection then measures agreement with the engine's own rules, the same circularity as A1, and makes viva question (3) true by construction; (b) v2 shares the engine's disease matcher, stage order and policy record, so it cannot catch an error in any of them; (c) v1's numbers are the ones the examiner has read, and with the P2 fix they stand with no false alarm on the 660 benchmark cases. v2 is the right tool for one job: comparing a third party's payout (an LLM draft or an insurer's letter) with the engine's under the readings the system adopts. If it is used, it should be labelled as a recomputation check, with v1's interval shown as the range the open policy readings allow.
+
+*Option A (recommended): v1 stays; add after the B4 paragraph of 7.4 (report page 18)*
+
+NEW (insert):
+> A tighter variant of the gate takes every deduction that the policy and the claim fix exactly as the engine does: sub-limits whose condition matches the diagnosis, proportionate deduction when the policy names its exempt heads, and a co-payment whose condition the claim decides. On these synthetic policies every such choice is fixed, so its interval reduces to the engine's payout, within the Rs 0.50 rounding allowance, on all 176 study claims and all 246 payable test claims. It then flags all 20 structural error types, including 54 of 54 missed sub-limits and 60 of 60 missed proportionate deductions, and 53 of 53 and 48 of 48 wrong drafts in Section 7.5, with no false alarm on 7,220 correct payouts. It achieves this by recomputing the engine's rules from the same policy record with the same disease matcher, so it cannot detect an error in those shared rules. We therefore report the interval gate as the design and treat the tighter variant as a recomputation check.
+
+*Option B (only if the owner switches the paper and product to v2)*
+
+Section 5.4, replace the B2 NEW text above from "The deductions do not commute" to the end of that paragraph with:
+> The deductions do not commute, so both bounds follow the engine's stage order. Let N be the non-payable items, E the room-rent excess, A the sum insured still available and d the deductible, and let S(x) apply to a balance x, in policy order, every sub-limit whose condition matches the diagnosis. Each deduction that the policy and the claim fix enters both bounds at its exact value. Two readings can stay open: the proportionate deduction, when the policy does not say whether it applies or which charges it exempts, and a co-payment whose condition the claim cannot decide. For these, R_lo = 0 and c_lo = 0 at the upper end, and R_hi (the largest proportionate deduction) and c_hi (the full rate) at the lower end:
+> B − D_lo = (1 − c_lo) · max(min(S(B − N − E − R_lo), A) − d, 0), (3a)
+> B − D_hi = (1 − c_hi) · max(min(S(B − N − E − R_hi), A) − d, 0). (3b)
+> Each end is widened by Rs 0.50 for rounding. When the policy fixes every reading, the interval reduces to the engine's payout, and the gate becomes a recomputation of the engine from the same policy record.
+
+Section 7.4, replace the first two sentences of the second B4 paragraph's results ("The gate flagged every paid repudiated claim … flagged on 39 of 246 claims.") with:
+> The gate flagged every one of the 20 error types on every claim where the error moved the payout (for example 54 of 54 missed sub-limits and 60 of 60 missed proportionate deductions), every scalar perturbation on the 176 study claims, and no correct payout among 7,220. On these synthetic policies its interval reduces to the engine's payout, so these results measure agreement with the engine's own rules.
+
+Section 7.4 first paragraph: "Overpayments were flagged on 105 of 176 claims at +1%, 109 at +10%, 161 at +50% and 171 at +100% (Figure 7.5)." becomes "Overpayments were flagged on all 176 claims at every magnitude (Figure 7.5)." and the sentences about the lower end and the 15.3% breach intervals are cut. Figure 7.5 then shows 176/176 for all eight bars. Section 7.5: "The gate flagged 38 of 53 wrong Anthropic drafts (71.7%) and 42 of 48 wrong Google drafts (87.5%)" becomes "The gate flagged 53 of 53 wrong Anthropic drafts and 48 of 48 wrong Google drafts", and Table 7.2's gate rows read Missed 0%, FA 0%. Under Option B, the stored B4 "After" columns would need recomputing; they are not recomputed here.
 
 **B4 · new appendix table (cited as Appendix Table X in 7.4)**
 
@@ -103,7 +138,7 @@ NEW:
 **B3 + B4 · report page 21, Section 9 Limitations, new item after item 3**
 
 NEW:
-> 4. The consistency gate's interval is tight only when the policy fixes every deduction. On the 300 varied test policies its median width is 53% of the bill, it missed most structural errors, and it flagged 24 correct payouts of 0 where the deductible exceeds the balance.
+> 4. The consistency gate's interval is tight only when the policy fixes every deduction. On the 300 varied test policies its median width is 53% of the bill and it missed most structural errors.
 
 (Renumber the following items.)
 
@@ -111,11 +146,39 @@ NEW:
 
 | Path | Provenance | Cost |
 |---|---|---|
-| `results/gate_error_types.json` | `scripts/gate_error_types.py`, commit `94abde38a4e2` (clean), seed 20261128, utc 2026-11-28T01:43:23Z; inputs `data/benchmarks/b3/test.json` 9208db34f26c436e, design 6d05c2a546001537, `gate.py` 930d96c923e40eaf, `claims.py` ad1aae4b072317e3, `disease_synonyms.py` 284293a57c3e9743 | $0 |
+| `results/gate_error_types.json` (v1 before the P2 fix; kept) | `scripts/gate_error_types.py`, commit `94abde38a4e2` (clean), seed 20261128, utc 2026-11-28T01:43:23Z; inputs `data/benchmarks/b3/test.json` 9208db34f26c436e, design 6d05c2a546001537, `gate.py` 930d96c923e40eaf, `claims.py` ad1aae4b072317e3, `disease_synonyms.py` 284293a57c3e9743 | $0 |
 | `results/gate_interval_position.json` | `scripts/gate_interval_position.py`, commit `510f78bf4202` (dirty only by this output file, which was untracked when written), seed 11; inputs `gate.py` 930d96c923e40eaf, `claims.py` ad1aae4b072317e3, `gate_study.json` 15236b9e7af44128, `gate_soundness.json` a6c3318c87cf4766, `prototype/scenarios.json` 06e15ab7783fc227 | $0 |
 | `reports/review/RB_gate_error_types_design.md` | committed `ac95fd5`, before the script existed | $0 |
+| `results/gate_error_types_v1fix.json` | same script `--version 1 --out …`, commit `356fed54f857` (clean), seed 20261128 | $0 |
+| `results/gate_error_types_v2.json` | same script `--version 2 --out …`, commit `356fed54f857` (clean), seed 20261128 | $0 |
+| `results/gate_v2_comparison.json` | `scripts/gate_v2_comparison.py`, commit `b663574845bc` (clean), seed 11 (fresh pool seed 20261129); inputs: design amendment, `gate.py`, `claims.py`, `disease_synonyms.py`, `runs/b4_scaled/results.json` (data checkout), the four benchmark sets | $0 |
+| `reports/review/RB_gate_v2_design.md` | committed `2c959d6`, before the code change and runs | $0 |
 
-**Error types on the 300 test claims** (miss rate with Wilson 95%; "n" = claims where the error moved the payout by more than Rs 1):
+**v1 (with the zero-payout fix) against v2, side by side** (Wilson 95%):
+
+| Measure | Claims | v1 | v2 |
+|---|---|---|---|
+| G1 underpayment −100/−50/−10/−1% | 176 × 4 | 704/704 | 704/704 |
+| G2 overpayment +1/+10/+50/+100% | 176 each | 105, 109, 161, 171 | 176, 176, 176, 176 ([97.9, 100] each) |
+| G3 false alarms, sweep A / sweep B | 560 / 4,000 | 0 / 0 | 0 / 0 |
+| G4 interval within Rs 1 | 176 | 105 | 176 |
+| G5 width, share of bill: median / max / room-breach median | 176 | 0.0000118 / 0.4281 / 0.1525 | 0.0000069 / 0.0000 / 0.0000 |
+| G7 equivalent: metamorphic payout mutants flagged (MR6, MR7, MR12, MR1, MR3, MR10) | 150 or 176 | 87/150, 105/176, 176/176, 161/176, 105/176, 176/176 | all |
+| G8 payout − lower end; upper end − payout (max, Rs) | 176 | 0.66; 209,722.13 | 0.51; 0.51 |
+| G9 false alarms, B3 test | 300 | 0 [0, 1.26%] (pre-fix 24) | 0 [0, 1.26%] |
+| G9 −1% flagged; median width, B3 test | 246 | 39/246; 52.7% | 246/246 [98.5, 100]; 0.0% |
+| G10 missed sub-limit (T09) caught | 54 | 0 (miss 100% [93.4, 100]) | 54 (miss 0% [0, 6.6]) |
+| G10 missed proportionate deduction (T07) caught | 60 | 0 (miss 100% [94.0, 100]) | 60 (miss 0% [0, 6.0]) |
+| G10 all other 18 types | per type | as in the table below | every claim caught (miss upper bounds 1.5% to 24.3%) |
+| False alarms, B3 dev / hard / B7 | 60 / 100 / 200 | 0 / 0 / 0 | 0 / 0 / 0 |
+| False alarms, fresh varied pool (seed 20261129) | 2,000 | 1 (0.05% [0.01, 0.28]; ICU defect) | 0 [0, 0.19%] |
+| False alarms, all controls | 7,220 | 1 [0, 0.08%] | 0 [0, 0.05%] |
+| B4-1 detection, Anthropic / Google drafts | 53 / 48 | 38 [58.4, 82.0] / 42 [75.3, 94.1] | 53 [93.2, 100] / 48 [92.6, 100] |
+| B4-2 false flags, Anthropic / Google drafts | 47 / 52 | 0 [0, 7.6] / 0 [0, 6.9] | 0 [0, 7.6] / 0 [0, 6.9] |
+
+v1 re-checking the stored B4 drafts gives the same flag as stored on 100/100 drafts per generator; v2 differs on 15 (Anthropic) and 6 (Google), all of them wrong drafts v1 missed. G7 note: `reports/03` §4.2 (HEADLINE G7) says each of the six mutants "passes the gate's bound checks"; on the 176 study claims v1 flags MR12 and MR10 payouts on 176/176 and MR1 on 161/176, so that wording does not hold on this corpus (the original measurement's claims were not recorded; not rechecked further).
+
+**Error types on the 300 test claims (v1; identical before and after the P2 fix)** (miss rate with Wilson 95%; "n" = claims where the error moved the payout by more than Rs 1):
 
 | ID | Error | n | Flagged | Miss rate | Direction |
 |---|---|---|---|---|---|
@@ -150,9 +213,11 @@ Note on T04 and T13: the zero-payout check that catches these is the same check 
 
 **Why were repudiated claims left out of the perturbation test? (E6)** A percentage change of a zero payout is still zero, so the 24 repudiated claims of the 200 could not be perturbed. The gate handles them with an exact rule: if the policy repudiates the claim, any non-zero payout is flagged. In the structural-error run it flagged all 25 paid repudiations and all 246 wrongful repudiations; its known defect is the reverse case, 24 correct zero payouts caused by a deductible.
 
-**Are the 4,000 controls independent? (B3)** They are 4,000 distinct claims (no repeats; 20 seeds × 200 from the first generator), so the 0.096% Wilson bound is correct for claims. They all use one policy template and exercise five combinations of engine stages, so the bound says nothing about other policies. On the 300 varied test policies the gate flagged 24 correct payouts, all one defect (deductible-zero), and none of the other 276.
+**Are the 4,000 controls independent? (B3)** They are 4,000 distinct claims (no repeats; 20 seeds × 200 from the first generator), so the 0.096% Wilson bound is correct for claims. They all use one policy template and exercise five combinations of engine stages, so the bound says nothing about other policies. On the 300 varied test policies the gate first flagged 24 correct payouts, all from one defect (a deductible that takes the payout to 0); that defect is now fixed and the count is 0/300. One other v1 defect (ICU excess when proportionate deduction does not apply) gave 1 false alarm in 2,000 fresh varied claims.
 
 **How does the gate do on realistic errors? (B4)** We applied 20 structural errors to the 300 test claims under a plan committed before the run. It catches errors that cross a hard rule (repudiation, sum-insured exhaustion) and misses errors inside the policy's uncertain band: every missed sub-limit (54/54) and missed proportionate deduction (60/60), and most stage-order errors. This is why the engine computes the payout and the gate only checks consistency.
+
+**Why not tighten the gate until it catches everything? (B4, gate v2)** We built that variant: it takes every deduction the policy fixes exactly as the engine does. On our synthetic policies its interval collapses to the engine's payout, it catches all 20 error types and every wrong LLM draft, and it raised no false alarm on 7,220 correct payouts (`results/gate_v2_comparison.json`). But at that point it is a second computation of the engine's rules from the same policy record and disease matcher, so its 100% says nothing beyond the engine's own correctness. We keep the interval gate as the reported design and use the tight variant only to compare someone else's payout with ours.
 
 ## Terminology
 
@@ -178,7 +243,13 @@ HEADLINE_NUMBERS, section "Engine and gate":
 
 PAPER_FACTS item 12, append: "The 176 are the payable claims of the 200 seed-11 claims of the first generator (one policy template), not the 300 B3 test claims; the other 24 are Excl01 repudiations. On the B3 test claims the gate is much looser (G9, G10)." Item 12, false alarms: add "0 of 4,000 are distinct claims of one template; on B3 test 24/300 (P2)".
 
-LIMITATIONS P2: add "On the B3 test set alone: 24 of 300 (`results/gate_error_types.json`)." New P3b: "On varied policies the gate misses structural errors inside the uncertain band: missed sub-limit 54/54, missed proportionate deduction 60/60, co-pay before deductible 48/56 (G10). D_hi takes the smallest sub-limit in the policy whatever the diagnosis, so the lower end is loose whenever a policy has sub-limits."
+* G9: mark "24/300" superseded by the P2 fix (`b91aec1`): **0/300** [0, 1.26%] (`results/gate_error_types_v1fix.json`); keep the pre-fix row with the reason.
+* New G11 | Gate v2 (not the product gate), `gate(..., version=2)`: interval within Rs 1 on 176/176 study and 246/246 payable test claims; all 20 error types caught (T09 54/54, T07 60/60); scalar 704/704 and 176/176 at every overpayment; B4 drafts 53/53, 48/48, false flags 0/99; false alarms 0/7,220 | as stated | Wilson in RB.md | current | `results/gate_v2_comparison.json`, `results/gate_error_types_v2.json` | `python scripts/gate_v2_comparison.py`; `python scripts/gate_error_types.py --version 2 --out results/gate_error_types_v2.json`
+* New G12 | v1 false alarms on 7,220 controls after the P2 fix: 1 (fresh varied pool, ICU defect) [0, 0.08%]; 0/660 benchmark cases | 7,220 | Wilson | current | `results/gate_v2_comparison.json` → controls | as G11
+* B4-1/B4-2: add "Re-checked 28 Nov with the P2-fixed gate: same flag on 200/200 stored drafts (`results/gate_v2_comparison.json`)."
+* G7: add "On the 176 study claims v1 flags MR12 and MR10 payout mutants 176/176 and MR1 161/176 (`results/gate_v2_comparison.json`), so 'passes the gate's bound checks' does not hold there."
+
+LIMITATIONS P2: replace with "**Fixed 28 Nov (`b91aec1`).** The zero-payout check now accepts 0 when the deductible absorbs the smallest possible balance: 0 of 660 benchmark cases flagged (was 40 of 660; 24 of 300 on B3 test)." New P2b: "**v1 misses the ICU excess when proportionate deduction does not apply** (`_room_excess` counts the room head only), so it can flag a correct ICU payout: 1 of 2,000 fresh varied cases, 0 of 660 benchmark cases, none possible on the October corpus. Pinned by a test; gate v2 does not have it." P3: add "Gate v2 (not the product gate) removes this looseness; see G11." New P3b: "On varied policies the gate misses structural errors inside the uncertain band: missed sub-limit 54/54, missed proportionate deduction 60/60, co-pay before deductible 48/56 (G10). D_hi takes the smallest sub-limit in the policy whatever the diagnosis, so the lower end is loose whenever a policy has sub-limits."
 
 REPORT_FOR_REVIEW: "B1 to B4, E6, X1, H6, H10 answered in `reports/review/RB.md`; new runs `results/gate_error_types.json`, `results/gate_interval_position.json` (no API, $0). The 704/704 underpayment result holds only on the one-template corpus; Figure 7.5's ≥ +50% bar must become +50% 161/176 and +100% 171/176."
 
@@ -186,7 +257,8 @@ PROGRESS: "28 Nov, RB: gate review evidence (B1 to B4, E6, X1): structural-error
 
 ## Blocked
 
-1. **Owner decision: fix the gate's zero-payout check for deductibles (P2).** `_has_live_covered_head` should return False when the deductible absorbs the balance. It would remove the 24 false alarms on the test set; the October corpus has no deductible, so G1 to G4 and B4-1/B4-2 would not move. Not done here because the task did not ask for a gate change. About 30 minutes with a test.
-2. **Owner decision: tighten D_hi and D_lo (P3).** Using only sub-limits that match the diagnosis (the engine's deterministic `condition_match`) and putting proportionate deduction in D_lo when the policy fixes it would narrow the varied-policy interval and should catch T07 and T09. This changes the gate's design and would need G1 to G10 re-run; say whether you want it before the viva or as future work.
+1. **Owner decision: Option A or B for gate v2** (recommendation: A, keep v1). Option B also needs the B4 "After" columns recomputed and Figure 7.5 redrawn.
+2. **Owner decision: fix the v1 ICU defect (P2b)?** A change to `_room_excess` (count the ICU head on ICU stays). No October-corpus number can move (no ICU stays there); the B3 error-type and width numbers for v1 might, and would be re-run. About 30 minutes with the pinned test turned around.
+(Done since the first pass: the P2 zero-payout fix, `b91aec1`; gate v2 as a separate mode.)
 3. **Figure 7.5 source.** The end-semester figure is not generated by any script in the repository (`scripts/make_paper_figures.py` writes the HTML paper's CSVs, not this figure). Whoever holds the figure file must redraw it with the eight bars above.
 4. Edits overlapping other owners (Abstract with H4; Discussion with H15; Conclusion; Limitations numbering with H16/A3/X3; 7.5 with C2/X14): the lead should merge them in one pass.
