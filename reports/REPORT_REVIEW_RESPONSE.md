@@ -34,7 +34,7 @@ Decisions applied throughout:
 - Reference [1] is deleted and every later citation number falls by one (P03, P106); every NEW line uses the final
   numbers.
 
-Placeholders filled by the lead (28 Nov): test count **[TESTS]**; release tag **v1.2**; **31** silent failures
+Placeholders filled by the lead (28 Nov): test count **3,662 (full sharded suite at 887b018, 0 failed, 2 skipped; ruff clean)**; release tag **v1.2**; **31** silent failures
 re-introduced and caught (one full `python scripts/verify_silent_bugs.py` run: 31 verified, 0 not, suite passing
 before and after); Phi-3.5-mini PAL on all 300 claims **2.0% [0.9, 4.3] (6/300; 7/300 on v3)**; B7 wrongful-deduction
 F1 with the letters re-priced in the wording order: **vision Gemini 2.5 Flash-Lite 0.723 [0.636, 0.801], OCR plus rules 0.600 [0.510, 0.693], vision Sonnet 5.5 0.759 [0.681, 0.826], equal to the medical-key values on every arm (N-B7-10)**.
@@ -128,7 +128,7 @@ One row per finding. "File" is the agent file under `reports/review/` with the f
 | X4 | CHANGE | See F2. | see F2 | Done | RF |
 | X5 | CHANGE | 4.1 and Ethics rewritten for the public release (with H2, H3, I3). P21, P86 | `results/b9_upload.json` | Done | RF |
 | X6 | CHANGE | 4.3 says ambulance is a separate engine rule; 36/300 test and 12/100 stress claims affected, reported with and without them. Merged with D5. P25, P57 | `results/engine_rule_impact.json` | Done | RA, RD |
-| X7 | CHANGE | Test count and bug reverts restated as "[TESTS]" and "31" (31 entries in `REVERTS`). P65 | lead; HEADLINE G8b, N-RA-7 | Done; lead fills [TESTS] and 31 | RA |
+| X7 | CHANGE | Test count and bug reverts restated as "3,662 (full sharded suite at 887b018, 0 failed, 2 skipped; ruff clean)" and "31" (31 entries in `REVERTS`). P65 | lead; HEADLINE G8b, N-RA-7 | Done; lead fills 3,662 (full sharded suite at 887b018, 0 failed, 2 skipped; ruff clean) and 31 | RA |
 | X8 | RUN + CHANGE | See E1. | see E1 | Done | RA |
 | X9 | CHANGE | See E7. | see E7 | Done | RA |
 | X10 | CHANGE | See E4. | see E4 | Done | RA |
@@ -626,8 +626,8 @@ NEW: For ten of the thirteen relations, a test confirms that the relation detect
 
 **P65 · page 18, Section 7.3 · E3, X7, J-term · RA (E3, X7), RJ (E55); lead · merged; final assembly**
 OLD: Re-introducing each known silent bug into the code was caught 23 of 23 times, and all 1,952 tests pass.
-NEW: Each of the 31 numbered silent failures (Section 7.8) was re-introduced into the code one at a time by a script, and the test suite caught all 31. All [TESTS] tests pass.
-Merge note: RA's text with RJ's term. The lead fills 31 from one full `python scripts/verify_silent_bugs.py` (31 entries in `REVERTS` since AV3 added entry 31, the gate's ICU-head defect) and [TESTS] from the final suite.
+NEW: Each of the 31 numbered silent failures (Section 7.8) was re-introduced into the code one at a time by a script, and the test suite caught all 31. All 3,662 (full sharded suite at 887b018, 0 failed, 2 skipped; ruff clean) tests pass.
+Merge note: RA's text with RJ's term. The lead fills 31 from one full `python scripts/verify_silent_bugs.py` (31 entries in `REVERTS` since AV3 added entry 31, the gate's ICU-head defect) and 3,662 (full sharded suite at 887b018, 0 failed, 2 skipped; ruff clean) from the final suite.
 
 **P66 · page 18, heading 7.4 · J-head, J-def · RJ (E56)**
 OLD: 7.4 Verification-Gate Evaluation
