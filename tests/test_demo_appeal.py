@@ -37,7 +37,7 @@ def appeal(server, request_body):  # noqa: F811
 def test_the_script_figures_and_the_claim_number(appeal):
     sheet = appeal["fact_sheet"]
     assert (sheet["engine_payable"], sheet["insurer_paid"], sheet["disputed"]) == \
-        (138400.0, 118260.0, 20140.0)
+        (140000.0, 118260.0, 21740.0)  # 28 Nov (AREG): lab spared by the wording, p. 3
     assert sheet["claim_id"] == "CL/2026/118822"
     assert "claim CL/2026/118822" in appeal["letter"]["text"]
 

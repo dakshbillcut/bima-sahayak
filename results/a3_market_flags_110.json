@@ -3,8 +3,8 @@
   "old_123_in_patient": {
     "population": "123 in-patient specs (file-name filter, TERM_FLAGS \u00a71)",
     "policies": 123,
-    "with_a_flag": 18,
-    "flags": 27,
+    "with_a_flag": 20,
+    "flags": 29,
     "by_term": {
       "co_pay": 2,
       "icu_cap": 4,
@@ -12,12 +12,13 @@
       "ped_wait": 5,
       "post_hosp_days": 5,
       "pre_hosp_days": 4,
+      "proportionate_scope": 2,
       "specified_wait": 1
     },
-    "share_with_a_flag": 0.1463,
+    "share_with_a_flag": 0.1626,
     "wilson_95": [
-      0.095,
-      0.219
+      0.108,
+      0.238
     ],
     "flagged_policies": {
       "aditya_birla_health__healthinsurance-assets-pdf-new-updated-pdf-Corona-__8c129bfc7b0c2613.json": [
@@ -75,6 +76,12 @@
       "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__cb42f5537482f39d.json": [
         "co_pay"
       ],
+      "niva_bupa__pages-doc-policy-wording-ReAssure-2-0-Policy-Wordi__bd00c98a432db2c3.json": [
+        "proportionate_scope"
+      ],
+      "star_health__CIS-FHO-Accident-Care-Policy-V-2-e899275903__67ada442f20928c8.json": [
+        "proportionate_scope"
+      ],
       "star_health__CIS-Senior-Citizens-Red-Carpet-Policy-V-4-4e26e34b__3d5d8c4624e7e261.json": [
         "co_pay"
       ],
@@ -88,8 +95,8 @@
   "new_110_standalone": {
     "population": "110 standalone hospitalisation specs (spec_product_lines.json category == hospitalisation, L6)",
     "policies": 110,
-    "with_a_flag": 16,
-    "flags": 24,
+    "with_a_flag": 18,
+    "flags": 26,
     "by_term": {
       "co_pay": 2,
       "icu_cap": 3,
@@ -97,12 +104,13 @@
       "ped_wait": 5,
       "post_hosp_days": 4,
       "pre_hosp_days": 3,
+      "proportionate_scope": 2,
       "specified_wait": 1
     },
-    "share_with_a_flag": 0.1455,
+    "share_with_a_flag": 0.1636,
     "wilson_95": [
-      0.092,
-      0.223
+      0.106,
+      0.244
     ],
     "flagged_policies": {
       "aditya_birla_health__healthinsurance-assets-pdf-new-updated-pdf-Corona-__8c129bfc7b0c2613.json": [
@@ -153,6 +161,12 @@
       "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__cb42f5537482f39d.json": [
         "co_pay"
       ],
+      "niva_bupa__pages-doc-policy-wording-ReAssure-2-0-Policy-Wordi__bd00c98a432db2c3.json": [
+        "proportionate_scope"
+      ],
+      "star_health__CIS-FHO-Accident-Care-Policy-V-2-e899275903__67ada442f20928c8.json": [
+        "proportionate_scope"
+      ],
       "star_health__CIS-Senior-Citizens-Red-Carpet-Policy-V-4-4e26e34b__3d5d8c4624e7e261.json": [
         "co_pay"
       ],
@@ -187,12 +201,12 @@
     "script": "scripts\\a3_market_on_110.py",
     "argv": [],
     "git": {
-      "commit": "4f6f4eeb68d6",
-      "dirty": false,
-      "branch": "lead/s1"
+      "commit": "9186c34d3554",
+      "dirty": true,
+      "branch": "lead/areg"
     },
     "seed": null,
-    "utc": "2026-11-28T01:43:48+00:00",
+    "utc": "2026-11-28T16:02:15+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

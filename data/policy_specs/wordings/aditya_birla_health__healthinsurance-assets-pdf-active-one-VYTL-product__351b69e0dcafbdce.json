@@ -47,6 +47,12 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "co_pay": {
   "value": null,
   "evidence": [],
@@ -87,6 +93,25 @@
    "extractor": "not stated in document"
   },
   "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "351b69e0dcafbdce",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "Hospitalization of the Insured Person. Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
    "value": null,
    "evidence": [],
    "confidence": 1.0,
