@@ -93,6 +93,7 @@ The map of every dropped id is released as `award_duplicates.jsonl`.
   * The `n_chars` field still counts the text before masking. Other 16-digit card numbers written without spaces are not masked.
 * Many awards state a medical condition, which is sensitive personal data under India's Digital Personal Data Protection Act, 2023.
 * The awards were published by the Council for Insurance Ombudsmen itself.
+* **Why names and contact details are kept.** The project owner decided (N3, 11 Nov 2026) to release the awards as the Council published them, with complainant names, phone numbers, addresses and email addresses, on the owner's decision and the academic supervisor's permission. No pseudonymisation was applied; only Aadhaar- and PAN-shaped numbers are masked. Whether a later version removes names and contact details is still open; the owner will decide it separately (28 Nov 2026).
 
 **Two rules, both by the owner's decision.** The dataset is released with
 names (N3, 11 Nov 2026). The Bima Sahayak app never shows award text without
@@ -107,7 +108,8 @@ See "Uses" and `docs/PERMISSIONS.md`.
   * 123 award-book PDFs, fetched live;
   * 346 PDFs of monthly releases and books, fetched from the Internet Archive (Wayback Machine) where the live link had gone.
 * **Collected:** 3 September 2026 (file times; no download log records times).
-* **Posture:** robots.txt checked first, rate-limited, no logins and no forms.
+* **How:** The award books were downloaded from the Council for Insurance Ombudsmen website (cioins.co.in) in September 2026, including books not linked from the monthly archive, which were found by trying file addresses that follow the site's naming pattern. The collector sent up to six requests in parallel with no delay and did not check robots.txt at the time. No logins and no forms were used.
+* **robots.txt:** A request for `https://www.cioins.co.in/robots.txt` on 28 November 2026 returned HTTP 404 (not found) with an empty body, so the site publishes no robots.txt file.
 * **Provenance:** every PDF is listed in `award_sources.csv` with its URL, archive URL and SHA-256 (469 PDFs; 469 matched to a recorded source).
 * Wayback capture dates are when the archive saw a file, not when this project fetched it.
 

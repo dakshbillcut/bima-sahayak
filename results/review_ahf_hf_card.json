@@ -1,0 +1,73 @@
+{
+  "repo": "dakshchpra12/bima-sahayak-ombudsman-awards",
+  "old_revision": "8f55e58cd373c7ae9292d37c6fe043fc0dcb7509",
+  "new_revision": "fb15e68daaf5eb6a01b5caeaf0c4751483b9232e",
+  "private": false,
+  "changed_files": [
+    "README.md"
+  ],
+  "readme": {
+    "logged_out_status": 200,
+    "bytes": 11342,
+    "sha256": "db93610db686ec5a811c6c634b76ba299142951863ecb2eca37e9e5e38763764",
+    "equals_card_from_datasheet": true
+  },
+  "files_on_hub": [
+    ".gitattributes",
+    "DATASHEET.md",
+    "MANIFEST.json",
+    "README.md",
+    "award_duplicates.jsonl",
+    "award_sources.csv",
+    "awards.duckdb",
+    "awards.jsonl",
+    "rebuild_award_corpus.py"
+  ],
+  "same_file_list_as_b9": true,
+  "api_logged_out_status": 200,
+  "stale_on_hub": {
+    "DATASHEET.md": "still the 8f55e58 text (old 'robots.txt checked first, rate-limited'); only README.md was updated, as the lead asked",
+    "MANIFEST.json": "its README.md sha256 is the 8f55e58 card's"
+  },
+  "robots_fetch": {
+    "url": "https://www.cioins.co.in/robots.txt",
+    "request_utc": "2026-11-28T15:24:31Z",
+    "server_date": "Sat, 28 Nov 2026 15:24:35 GMT",
+    "client": "curl, user agent 'Mozilla/5.0 (compatible; research-client)', one GET, no redirects",
+    "status": 404,
+    "body_bytes": 0,
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reading": "no robots.txt exists",
+    "earlier_fetch": "RF, 2026-11-28T01:40:44Z, 404 (reports/review/RF.md)"
+  },
+  "_provenance": {
+    "script": "scripts\\review_ahf_hf_card_record.py",
+    "argv": [],
+    "git": {
+      "commit": "ceaca93b370a",
+      "dirty": true,
+      "branch": "lead/ahf"
+    },
+    "seed": null,
+    "utc": "2026-11-28T15:27:33+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "docs\\AWARD_CORPUS_DATASHEET.md": {
+        "exists": true,
+        "bytes": 11126,
+        "sha256": "470d3cff6862aeac"
+      }
+    }
+  }
+}
