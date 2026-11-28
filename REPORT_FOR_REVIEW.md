@@ -103,9 +103,9 @@ adjudication, B6 on the adjudicated gold and the A1 v2 and v3 tests are filled i
     587 / 600 = 0.978 (N-A1-24); returned replies 1,699 / 1,699 pass the lock, fallback 1 / 1,699 (N-A1-26).
   * Fails: P6 field + Hindi 392 / 750 = **0.523** (template 0.432; N-A1-23); P8 abstention P 0.289, R 0.953,
     **F1 0.444** [0.360, 0.522] (TP 143, FP 351, FN 7; N-A1-25); P9 consistency 447 / 500 = **0.894**.
-  * The P6 drop is shared by the template (step 5 0.740 → v3 0.432; Haiku 0.975 → 0.523), so it points to the v3 field
-    items, and P8's false alarms are those items. **A post hoc audit is pending** (`reports/A1_advisor.md` 6.8). If it
-    finds gold errors, a fresh v4 set is needed before any new model claim.
+  * The P6 drop is shared by the template (step 5 0.740 → v3 0.432; Haiku 0.975 → 0.523), and P8's false alarms are the
+    same items. **Post hoc audit** (`reports/A1_advisor.md` 6.8): the post hoc audit (`reports/A1_advisor.md` 6.8) found the cause is the explainer's keyword router (it reaches the field for 109 of 250 v3 wordings; 108/109 and 327/327 right when it does), not the gold (6 of 142 template and 15 of 358 Haiku wrong rows); corrected gold moves no criterion past its bar.
+    Any new model claim needs a fresh v4 set (built with the generator's gold-doubt guard).
   * The lock before the lock: 2.2% of first attempts; the lock as a detector F1 0.625 (N-A1-26). $1.303 (N-A1-27).
 * **Owner's question:** does a typed "bill" mean the total including the room? The engine reads it as the treatment
   cost and adds days × room rent (`docs/LIMITATIONS.md`, advisor 14), **5 min**. The decision rules were
@@ -180,7 +180,7 @@ scored on the human test set: **186 clauses, adjudicated gold** (28 Nov; `result
 
 Done. Steps 1–3, the voice adaptation, step 5, the v2 test, the sex fill, the scenario route and the v3 test are
 all merged. **No orchestrator passed, so the template path ships** (step 5 N-A1-1, v2 N-A1-16, v3 N-A1-21: Haiku
-5.5 fails P6 0.523, P8 0.444, P9 0.894; the field-question drop is under audit). The evaluation numbers are in the A1
+5.5 fails P6 0.523, P8 0.444, P9 0.894; the field-question drop is the keyword router, per the post hoc audit). The evaluation numbers are in the A1
 entry above (N-A1-1 to N-A1-27) and in the F1 table (row 8). `A1_advisor` has $19.58 settled + $0.04 reserved of $40
 (`reports/SPEND_RECONCILIATION.md`, re-run on `lead/integ` `b6b8d31`; it was $17.13 at the item 7 reading).
 
@@ -314,7 +314,7 @@ Method, from `reports/F1_TABLE.md`:
 | 8 | A1 fact lock on planted faults | lock | per type (8) | 960 / 0 / 0 | 1.0 | 1.0 | **1.0** each (an upper bound on recall: clear faults only) | reply (120 × 8) | planted | N-A1-13 |
 | 8 | A1 v2 abstention, restated (scenario out of the negatives) | Haiku 5.5 | micro | 140 / 25 / 10 | | | **0.889** [0.826, 0.943]; as in step 5 0.737 | question (350 × 3) | written questions, synthetic | N-A1-18 |
 | 8 | A1 v2 fact lock on natural first attempts | fixed lock v. independent checker | micro; macro (amount, clause, language, period) | 50 / 10 / 14 | 0.833 | 0.781 | **0.806** [0.731, 0.879]; macro 0.796 | reply (1,194) | independent checker | N-A1-19 |
-| 8 | **A1 v3 abstention, restated (P8)** | Haiku 5.5 / template | micro | 143 / 351 / 7; 45 / 95 / 5 | 0.289; 0.321 | 0.953; 0.90 | **0.444** [0.360, 0.522]; 0.474 [0.380, 0.556]. As in step 5 (scenario among the negatives): 0.304 [0.236, 0.371] (143 / 648 / 7); template 0.367. Fails the 0.80 bar; the false alarms are field/Hindi items under audit | question (500 × 3; template × 1) | written questions, synthetic | N-A1-25 |
+| 8 | **A1 v3 abstention, restated (P8)** | Haiku 5.5 / template | micro | 143 / 351 / 7; 45 / 95 / 5 | 0.289; 0.321 | 0.953; 0.90 | **0.444** [0.360, 0.522]; 0.474 [0.380, 0.556]. As in step 5 (scenario among the negatives): 0.304 [0.236, 0.371] (143 / 648 / 7); template 0.367. Fails the 0.80 bar; the false alarms are field/Hindi items the keyword router misses (audit, 6.8) | question (500 × 3; template × 1) | written questions, synthetic | N-A1-25 |
 | 8 | A1 v3 intent routing in dialogues | router | micro | explain 19 / 0 / 0, profile 180 / 0 / 0 | 1.0 | 1.0 | **1.0** | turn (199) | generated dialogues, synthetic | `results/a1_v3_eval.json` |
 | 8 | A1 v3 fact lock on natural first attempts | lock v. independent checker | micro; macro (amount, clause, period; language 2 positives listed) | 25 / 17 / 13 | 0.595 | 0.658 | **0.625** [0.500, 0.737]; macro 0.594; planted 960 / 960 | reply (1,698) | independent checker | N-A1-26 |
 

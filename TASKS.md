@@ -41,7 +41,7 @@ they still say IN PROGRESS, this table is the current state.
 | Item | Owner of the work | Note |
 |---|---|---|
 | 2.6 A8 part 2: clean-unpack check of `dist/bima-laptop.zip`; the final tag | lead | — |
-| A1 v3 audit (`reports/A1_advisor.md` 6.8) | lead (another agent, post hoc) | why field + Hindi accuracy fell for the template too (0.740 → 0.432; Haiku 0.975 → 0.523): check the v3 field items and their gold. **If it finds gold errors, build a v4 set (pre-registered, fresh) before any new model claim**; v3's pre-registered result stands as measured |
+| ~~A1 v3 audit~~ **done 28 Nov** (`reports/A1_advisor.md` 6.8, `results/a1_v3_audit.json`) | lead | the drop is the explainer's keyword router (109 of 250 v3 wordings reach the field), not the gold (6/142 template, 15/358 Haiku wrong rows); verdict stands. **Next:** route by field (or widen the keywords), fix "ped" inside "capped", read every input of a typed scenario; then a fresh v4 set with `drop_doubtful=True`, pre-registered |
 | Owner decision: typed "bill" | owner, 5 min | does a typed "bill" mean the total including the room? The engine now adds days × room rent on top (LIMITATIONS advisor 14); the v3 engine figures were computed that way |
 | Owner decision: waiting-period list | owner, 5 min | match the specified-disease list medically (synonyms, e.g. cholelithiasis as calculus) rather than by keyword? It would re-key B3 test 5/300 (dev 1/60, hard 2/100, B7 0/200), all already `calculus`-flagged (N-C3-2) |
 | Owner decision: pushed history | owner, 5 min | rewrite pushed history to drop the Claude trailers (needs a force-push of `main`)? The owner rule of 28 Nov keeps new commits free of them |

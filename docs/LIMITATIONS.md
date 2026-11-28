@@ -395,11 +395,14 @@ only when a test shows it is gone.
    answers 392/750 = 0.523 v. 0.90), **P8** (abstention F1 0.444, P 0.289,
    R 0.953) and **P9** (consistency 447/500 = 0.894 v. 0.90). **So the model
    stays opt-in and the template is the default.** The field-question drop is
-   shared by the template (0.740 in step 5 → 0.432 on v3), which points to
-   the v3 field items or their gold rather than the model; it is **under a
-   post hoc audit** (A1_advisor 6.8, pending), and no claim about the model
-   on field questions should be made from v3 until it reports. If the audit
-   finds gold errors, a fresh v4 set is needed before any new model claim.
+   shared by the template (0.740 in step 5 → 0.432 on v3). The **post hoc
+   audit** (A1_advisor 6.8) traces it to the explainer's keyword router, which
+   reaches the field for only 109 of the 250 v3 wordings (108/109 template and
+   327/327 Haiku right when it does); gold errors are 6 of 142 template and 15
+   of 358 Haiku wrong rows, and correcting them moves no criterion past its
+   bar. So v2's 0.975 partly measured the keyword list's fit to the v2
+   wordings. Any new model claim needs a fresh v4 set (with the generator's
+   gold-doubt guard), pre-registered.
 11. **The explainer's typed path is keyword routing.** Field questions without
    the field's word fail on the template (PED waiting period 9 of 27,
    specified-disease 12 of 27 in step 5). In step 5 "buy" or "pregnancy" in an

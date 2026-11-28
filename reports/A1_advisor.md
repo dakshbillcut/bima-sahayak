@@ -678,10 +678,10 @@ The misses gather in a few fields (Haiku, over 3 samples):
 post-hospitalisation 7/81, specified-disease waiting 14/81, cumulative bonus
 18/75, initial waiting 24/75, pre-hospitalisation 30/81; the template has
 post-hospitalisation 0/27 and specified-disease waiting 0/27. The gold rule
-is the step-5 one, unchanged (the parse's one figure for the field). **A post
-hoc audit of the v3 field items follows in section 6.8 (pending).** Until it
-reports, P6, P8 and P9 stand as measured, and the decision above is the
-pre-registered one.
+is the step-5 one, unchanged (the parse's one figure for the field). **The post hoc
+audit in section 6.8 found the cause:** the keyword router reaches the field
+for 109 of the 250 v3 wordings (a product weakness), not the gold. P6, P8 and
+P9 stand as measured, and the decision above is the pre-registered one.
 
 **The lock before the lock** (independent checker, 1,698 Haiku first
 attempts): any violation **37 = 2.2%** [1.6, 3.0] (amount 14, clause 13,
