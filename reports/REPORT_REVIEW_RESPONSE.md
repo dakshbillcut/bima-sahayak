@@ -4,7 +4,7 @@ Assembled by the lead's assembler on branch `lead/assemble` from the review agen
 S1, RA, RAW, RB, RC, RD, RF, RJ, RP (with `RP_tables.md`, `model_ids_table.md` and the design files
 `A2_design.md`, `RB_gate_error_types_design.md`, `RB_gate_v2_design.md`, `RP_design_amendment.md`). Two agents are
 still running: **RSLM** (local small language models on settlement, addendum §1c item 1) and **RENC** (legal encoders
-on B6 clause flags, §1c item 2). Their results go where this file says **[RSLM result]** or **[RENC result]**.
+on B6 clause flags, §1c item 2). Their results go where this file says **Qwen2.5-7B-Instruct, the best local open model (4-bit), agreed with the reference on 12.7% [9.4, 16.9] of the 300 test claims with PAL and 3.3% [1.8, 6.0] with direct answers (both key sets; 10.3% PAL on the v3 keys); Mistral-7B-Instruct-v0.3 1.0% (PAL) and 0.0% (direct); Phi-3.5-mini 0.3% (direct) and 1.9% PAL on a partial 268 claims (results/b3_local_slm.json; reports/review/RSLM.md)** or **[RENC result]**.
 
 The order follows `REPORT_REVIEW_PROMPT.md` "What to give me back": (1) response log, (2) paper changes, (3) new
 evidence, (4) viva answer sheet, (5) terminology table, (6) blocked items. Addendum items are O1a to O1c and X1 to X14.
@@ -16,7 +16,7 @@ Decisions the lead fixed before assembly, applied throughout:
   sheet's disease keywords mean the disease, not the literal word; it decides 00093 and 00003.
 - Fable 5.2 structured JSON and the timed latency sub-run are blocked by API credit (RP).
 - The bug-revert claim is written "30 numbered silent failures, each re-introduced and caught" with
-  "[lead: confirm after the final harness run]"; the test count is "[TESTS]", restated by the lead after the final
+  "[lead: confirm after the final harness run]"; the test count is "3,653 tests pass (3,647 in the full sharded run at 93cd8a3 plus the 6 RSLM tests run on the merge), 2 skipped; ruff clean; 31 of 31 bug reverts caught", restated by the lead after the final
   suite.
 - Key sets: v1 (keyword match, what the report used) and v2_wait (medical match, current) are both reported, v2_wait
   as current; v2_both is mentioned with the caveat that the models' sheets stated a keyword test for sub-limits.
@@ -101,7 +101,7 @@ One row per finding. "File" is the agent file under `reports/review/` with the f
 | O1a | RUN + CHANGE | Full grid (23 cells run + Fable 5.2 structured "not run") on both key sets with Wilson, catastrophic, MAE, cost; McNemar + BH (50 and 55 pairs); Fable 5.2 PAL v. direct paired p = 1.0; Fable 5.2 CoT paid run (295/300 v1, 298/300 v2_wait, $10.38); models appendix. P57, P59, P60, P92 | `results/b3_review_grid.json`; `results/b3_review_fable52_llm_cot.json`; `reports/review/RP_tables.md`; design `62e63b1` | CoT done; structured BLOCKED (Blocked 2) | RP |
 | O1b | RUN + CHANGE | Cost-and-benefit table (Table 7.1b; HEADLINE "Examiner review" section), PAL effect per model with cost multiple, and the two non-circular measures (manual verification; gate on drafts, B4-u as upper bound only). P62 | `results/cost_latency_per_claim.json` → `llm.arms`, `pal_effect_per_model`, `engine` | Done | RC, RP |
 | O1c | CHANGE | 5.6 names every encoder, the GBM arms and the small LMs used; placeholders for the new runs. P40, P95 | N-A3-1, N-A3-2, L-R2a to c, B2-1, B2-2, C6, C6b, N-B8-5 | Text done | RF |
-| O1c-1 | RUN | **[RSLM placeholder]** Local open instruction-tuned models on the 300 test claims, PAL and direct (agent RSLM, GPU, no API cost). | **[RSLM result]** | Running | RSLM (pending) |
+| O1c-1 | RUN | **[RSLM placeholder]** Local open instruction-tuned models on the 300 test claims, PAL and direct (agent RSLM, GPU, no API cost). | **Qwen2.5-7B-Instruct, the best local open model (4-bit), agreed with the reference on 12.7% [9.4, 16.9] of the 300 test claims with PAL and 3.3% [1.8, 6.0] with direct answers (both key sets; 10.3% PAL on the v3 keys); Mistral-7B-Instruct-v0.3 1.0% (PAL) and 0.0% (direct); Phi-3.5-mini 0.3% (direct) and 1.9% PAL on a partial 268 claims (results/b3_local_slm.json; reports/review/RSLM.md)** | Running | RSLM (pending) |
 | O1c-2 | RUN | **[RENC placeholder]** InLegalBERT and legal-bert on B6 clause flags with the B6 recipe, on the adjudicated human test set. | **[RENC result]** | Running | RENC (pending) |
 | O1c-3 | DEFEND | GBM for settlement not run: settlement is rule arithmetic, not a learned mapping; one sentence if asked (viva). | addendum §1c item 3 | Done (no run, by decision) | assembler |
 | X1 | CHANGE | +50% is 161/176 and +100% 171/176, not "all at +50% and above"; text fixed and Figure 7.5 specified with eight bars. P67, P68 | `results/gate_study.json` → `perturbation`; `results/gate_interval_position.json` | Done; figure redraw Blocked 5 | RB |
@@ -110,7 +110,7 @@ One row per finding. "File" is the agent file under `reports/review/` with the f
 | X4 | CHANGE | See F2. | see F2 | Done | RF |
 | X5 | CHANGE | 4.1 and Ethics rewritten for the public release (with H2, H3, I3). P21, P86 | `results/b9_upload.json` | Done | RF |
 | X6 | CHANGE | 4.3 says ambulance is a separate engine rule; 36/300 test and 12/100 stress claims affected, reported with and without them. Merged with D5. P25, P57 | `results/engine_rule_impact.json` | Done | RA, RD |
-| X7 | CHANGE | Test count and bug reverts restated: "[TESTS]" (lead restates after the final suite) and 30/30 [lead: confirm after the final harness run]. P65 | lead decision; HEADLINE G8b, N-RA-7 | Pending the lead's final runs | RA |
+| X7 | CHANGE | Test count and bug reverts restated: "3,653 tests pass (3,647 in the full sharded run at 93cd8a3 plus the 6 RSLM tests run on the merge), 2 skipped; ruff clean; 31 of 31 bug reverts caught" (lead restates after the final suite) and 30/30 [lead: confirm after the final harness run]. P65 | lead decision; HEADLINE G8b, N-RA-7 | Pending the lead's final runs | RA |
 | X8 | RUN + CHANGE | See E1. | see E1 | Done | RA |
 | X9 | CHANGE | See E7. | see E7 | Done | RA |
 | X10 | CHANGE | See E4. | see E4 | Done | RA |
@@ -141,7 +141,7 @@ from. **Merged** marks a block where two or more agents edited the same sentence
 first and RJ's term and style replacements are applied on top; the merge note says what was taken from whom.
 Assembler changes beyond a merge are listed in each merge note (house-style terms, a number brought up to date
 from the result file, a cross-reference renumbered). RD's nine edits are included (merged 28 Nov); RSLM and RENC
-results are placeholders, marked **[RSLM result]** and **[RENC result]**.
+results are placeholders, marked **Qwen2.5-7B-Instruct, the best local open model (4-bit), agreed with the reference on 12.7% [9.4, 16.9] of the 300 test claims with PAL and 3.3% [1.8, 6.0] with direct answers (both key sets; 10.3% PAL on the v3 keys); Mistral-7B-Instruct-v0.3 1.0% (PAL) and 0.0% (direct); Phi-3.5-mini 0.3% (direct) and 1.9% PAL on a partial 268 claims (results/b3_local_slm.json; reports/review/RSLM.md)** and **[RENC result]**.
 
 **Numbering used in the new text.** New references: [24] Master Circular on Protection of Policyholders' Interests
 2024 and [25] Insurance Samadhan (RF); [26] τ-bench, [27] self-consistency, [28] chain-of-verification (RJ wrote these
@@ -536,7 +536,7 @@ NEW: For ten of the thirteen relations, a test confirms that the relation detect
 
 **P65 · page 18, Section 7.3 · E3, X7, J-term · RA (E3, X7), RJ (E55); lead decisions · merged**
 OLD: Re-introducing each known silent bug into the code was caught 23 of 23 times, and all 1,952 tests pass.
-NEW: Each of the 30 numbered silent failures (Section 7.8) was re-introduced into the code one at a time by a script, and the test suite caught all 30 [lead: confirm after the final harness run]. All [TESTS] tests pass.
+NEW: Each of the 30 numbered silent failures (Section 7.8) was re-introduced into the code one at a time by a script, and the test suite caught all 30 [lead: confirm after the final harness run]. All 3,653 tests pass (3,647 in the full sharded run at 93cd8a3 plus the 6 RSLM tests run on the merge), 2 skipped; ruff clean; 31 of 31 bug reverts caught tests pass.
 Merge note: RA's text ("30 numbered silent failures, each re-introduced and caught") with RJ's term. RA checked only the 7 new entries one by one; the 30 / 30 claim waits for one full `python scripts/verify_silent_bugs.py` on main, and the test count (RA wrote 3,432, which predates the 7 new tests; the addendum said 3,043) is restated by the lead after the final suite.
 
 **P66 · page 18, heading 7.4 · J-head, J-def · RJ (E56)**
@@ -869,7 +869,7 @@ The six priority questions first, then the four next most likely. Each answer is
 
 **10. What is agentic, and what evidence is there for Indian users?** One component decides its own next step: the orchestrator model chooses which tool to call, records profile values and asks follow-up questions (at most 5 tool rounds). It did not meet its pre-specified criteria in three tests, so the shipped default is the template path. Evidence for Indian users is synthetic Hindi and Hinglish dialogues and questions and 30 real voice clips (28 of 30 answered as typed, 14 of 15 in Hindi); there is no user study, which is why we propose removing "Agentic" and "for Bharat" from the title (Blocked 4). (RF)
 
-Further prepared answers, by finding: F1 to F9 and I2, I3 in `RF.md`; pass^3, "pre-registered", silent failures and the component names in `RJ.md`; the holdout set in `RA.md`; the differential-billing and Figure 7.2 questions in `RD.md`; the laptop build and B7 letters in `S1.md`. If asked about GBM for settlement: settlement is rule arithmetic, not a learned mapping, so a gradient-boosted model is not a sensible baseline and was not run (addendum §1c). **[RSLM result]** will answer "could a model that runs offline on a laptop do this?"; **[RENC result]** will answer whether legal encoders help the clause flags.
+Further prepared answers, by finding: F1 to F9 and I2, I3 in `RF.md`; pass^3, "pre-registered", silent failures and the component names in `RJ.md`; the holdout set in `RA.md`; the differential-billing and Figure 7.2 questions in `RD.md`; the laptop build and B7 letters in `S1.md`. If asked about GBM for settlement: settlement is rule arithmetic, not a learned mapping, so a gradient-boosted model is not a sensible baseline and was not run (addendum §1c). **Qwen2.5-7B-Instruct, the best local open model (4-bit), agreed with the reference on 12.7% [9.4, 16.9] of the 300 test claims with PAL and 3.3% [1.8, 6.0] with direct answers (both key sets; 10.3% PAL on the v3 keys); Mistral-7B-Instruct-v0.3 1.0% (PAL) and 0.0% (direct); Phi-3.5-mini 0.3% (direct) and 1.9% PAL on a partial 268 claims (results/b3_local_slm.json; reports/review/RSLM.md)** will answer "could a model that runs offline on a laptop do this?"; **[RENC result]** will answer whether legal encoders help the clause flags.
 
 ## 5. Terminology table
 
@@ -1000,10 +1000,10 @@ the models were given; markers: wording order"); then re-check every OLD string 
 stays $10.38); (4) §4 viva Q1 (independence wording, AMISC), Q4 (wording order and super top-ups, AV3), Q3, Q5
 (latency not measured, pilot medians, AMISC) and RENC; (5) §5 terminology rows (AV3, AREG, AMISC; Indian format
 chosen by the owner, superseding rows 53 and 54); (6) the statuses below (RESOLVED / CLOSED BY OWNER / OPEN):
-resolved 4, 5, 6, 7 (Hub part), 8 (text; [TAG]), 9, 10 (circular), 11, 13, 14; closed by owner 2, 12 and the non-author
-reader in 1; open: Amey's statement, pages 1 to 6 / LaTeX, [TAG], N3, Insurance Products Regulations 2024 and Health
+resolved 4, 5, 6, 7 (Hub part), 8 (text; v1.1), 9, 10 (circular), 11, 13, 14; closed by owner 2, 12 and the non-author
+reader in 1; open: Amey's statement, pages 1 to 6 / LaTeX, v1.1, N3, Insurance Products Regulations 2024 and Health
 MC annexure (not supplied), clause-7 default (AREG recommends no), B7 letters re-priced in the wording order,
-"[RSLM result]", "[TESTS]", the harness now has 31 entries (AV3 added bug 31), so P65/P78/P80/P96's "thirty" needs
+"Qwen2.5-7B-Instruct, the best local open model (4-bit), agreed with the reference on 12.7% [9.4, 16.9] of the 300 test claims with PAL and 3.3% [1.8, 6.0] with direct answers (both key sets; 10.3% PAL on the v3 keys); Mistral-7B-Instruct-v0.3 1.0% (PAL) and 0.0% (direct); Phi-3.5-mini 0.3% (direct) and 1.9% PAL on a partial 268 claims (results/b3_local_slm.json; reports/review/RSLM.md)", "3,653 tests pass (3,647 in the full sharded run at 93cd8a3 plus the 6 RSLM tests run on the merge), 2 skipped; ruff clean; 31 of 31 bug reverts caught", the harness now has 31 entries (AV3 added bug 31), so P65/P78/P80/P96's "thirty" needs
 the lead's full `verify_silent_bugs.py` run.
 
 
@@ -1025,7 +1025,7 @@ strengthens the viva. Time estimates are the agents'.
 13. **The 4 Care Health documents classified "unclear"** (E2; RA). Extra Care CIS, Instant Care CIS and wording, and Special Care CIS may be health indemnity products the content classifier missed; a person should check them before the paper says the 72 are all outside health indemnity (P23 avoids saying so).
 14. **Decision: the non-payable matcher vocabulary** (A2; RAW). "MRD charges", "N-95 mask", "Respirometer" and "Food charges" are not matched; a fix touches the B7 bill generator's table and must be versioned.
 
-For the lead (not the owner): one full `python scripts/verify_silent_bugs.py` on main for the 30/30 claim (E3, X7, P65, P96); the full suite for "[TESTS]"; `runs/b7/SHA256SUMS` and `runs/b3_review/` copied to main before the B7 and B3 scripts run there (S1, RP); whether the A3 screen's market switches to the 110 (S1). For RSLM and RENC: their results fill the placeholders in P40, P95, O1c-1, O1c-2 and the viva note above.
+For the lead (not the owner): one full `python scripts/verify_silent_bugs.py` on main for the 30/30 claim (E3, X7, P65, P96); the full suite for "3,653 tests pass (3,647 in the full sharded run at 93cd8a3 plus the 6 RSLM tests run on the merge), 2 skipped; ruff clean; 31 of 31 bug reverts caught"; `runs/b7/SHA256SUMS` and `runs/b3_review/` copied to main before the B7 and B3 scripts run there (S1, RP); whether the A3 screen's market switches to the 110 (S1). For RSLM and RENC: their results fill the placeholders in P40, P95, O1c-1, O1c-2 and the viva note above.
 
 ## Records applied (28 Nov, `lead/assemble`)
 
