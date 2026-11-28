@@ -1,9 +1,9 @@
 {
   "generated_by": "scripts/make_paper_data.py",
   "command": "python scripts/make_paper_data.py",
-  "generator_commit": "48f892acd6ef",
+  "generator_commit": "395fb737882f",
   "generator_tree_dirty": false,
-  "utc": "2026-11-27T23:43:30Z",
+  "utc": "2026-11-28T00:13:07Z",
   "tables": {
     "fig1_b3_ladder.csv": {
       "description": "Figure 1. B3 exact-rupee match on the 300 synthetic test claims, run 0, default effort; Wilson 95%. `rate_excl_flagged` drops the claims the post-hoc answer-key audit flagged.",
@@ -310,7 +310,7 @@
       ]
     },
     "b6_human_test_per_flag.csv": {
-      "description": "B6 on the human test set (183 clauses; gold: interim primary (reports/B6_dicey_terms.md \u00a71.1) and each annotator alone; annotators Daksh and Amey; cut 0.5). Per flag, with Wilson 95% intervals for precision and recall and a clause bootstrap for F1. Pre-registered macro-F1 over ambiguous, discretionary, hidden_limitation, undefined_term: shipped classifier 0.3024, Sonnet 5.5 zero-shot 0.3411. Superseded one-reader macro: 0.368.",
+      "description": "B6 on the human test set (186 clauses; gold: adjudicated primary (tools/term_review/adjudicated.csv; a cell left blank stays excluded) and each annotator alone; annotators Daksh and Amey; cut 0.5). Per flag, with Wilson 95% intervals for precision and recall and a clause bootstrap for F1. Pre-registered macro-F1 over ambiguous, discretionary, hidden_limitation, undefined_term: shipped classifier 0.3469, Sonnet 5.5 zero-shot 0.393. Superseded one-reader macro: 0.368.",
       "rows": 29,
       "columns": [
         "set",
@@ -335,11 +335,11 @@
       "sources": [
         {
           "file": "results/b6_gold_scores.json",
-          "sha256": "f45fcf3f6900a7a7ded55a3cdc074974b2187c44337e3e18469a763997289fc6",
-          "produced_at_commit": "fe7a46fbf218",
+          "sha256": "d2f8fe59134445fb4b9dfdf63f92ff382442c659b18ca3e101634b5f0fda19d5",
+          "produced_at_commit": "031223a92a87",
           "produced_from_dirty_tree": true,
           "produced_by": "scripts\\score_b6_on_gold.py",
-          "produced_utc": "2026-11-27T20:09:37+00:00"
+          "produced_utc": "2026-11-27T23:56:43+00:00"
         }
       ]
     },

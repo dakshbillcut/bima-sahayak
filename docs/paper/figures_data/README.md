@@ -84,7 +84,7 @@ Source: `results/a3_leakage_audit.json`.
 
 ## b6_human_test_per_flag.csv
 
-B6 on the human test set (183 clauses; gold: interim primary (reports/B6_dicey_terms.md §1.1) and each annotator alone; annotators Daksh and Amey; cut 0.5). Per flag, with Wilson 95% intervals for precision and recall and a clause bootstrap for F1. Pre-registered macro-F1 over ambiguous, discretionary, hidden_limitation, undefined_term: shipped classifier 0.3024, Sonnet 5.5 zero-shot 0.3411. Superseded one-reader macro: 0.368.
+B6 on the human test set (186 clauses; gold: adjudicated primary (tools/term_review/adjudicated.csv; a cell left blank stays excluded) and each annotator alone; annotators Daksh and Amey; cut 0.5). Per flag, with Wilson 95% intervals for precision and recall and a clause bootstrap for F1. Pre-registered macro-F1 over ambiguous, discretionary, hidden_limitation, undefined_term: shipped classifier 0.3469, Sonnet 5.5 zero-shot 0.393. Superseded one-reader macro: 0.368.
 
 Rows: 29. Columns: `set`, `arm`, `flag`, `clauses`, `positives`, `predicted`, `tp`, `fp`, `fn`, `precision`, `precision_ci_lo`, `precision_ci_hi`, `recall`, `recall_ci_lo`, `recall_ci_hi`, `f1`, `f1_ci_lo`, `f1_ci_hi`.
 
