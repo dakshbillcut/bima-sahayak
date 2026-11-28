@@ -42,10 +42,13 @@ from bima.runprov import write_json  # noqa: E402
 B3_PROMPT_COMMIT = "0f1b94f6a71906ec1cd6fa339456bcd3bc92f539"
 SETS = ROOT / "data" / "benchmarks" / "b3"
 KEYS = SETS / "keys_v2.json"
+#: Added 28 Nov after the runs: the main key from 28 Nov (wording order); holds v1/v2_* unchanged too.
+KEYS_V3 = SETS / "keys_v3.json"
 RUNS = ROOT / "runs" / "b3_local_slm"
 OUT = ROOT / "results" / "b3_local_slm.json"
 IMPACT = ROOT / "results" / "engine_rule_impact.json"
 READINGS = ("v1", "v2_wait", "v2_both")
+SCORE_READINGS = (*READINGS, "v3", "v3_both")
 STRATA = ("all", "easy", "medium", "hard")
 METHODS = ("llm_direct", "pal")
 VRAM_CAP_GB = 10.0
@@ -259,13 +262,22 @@ def generate(a) -> None:
 
 # ----------------------------------------------------------------------------- scoring
 
+@functools.cache
+def _score_keys() -> dict[str, dict]:
+    """Every reading by claim id, from keys_v3.json (whose v1/v2 columns equal keys_v2.json)."""
+    kv = json.loads(KEYS_V3.read_text(encoding="utf-8"))
+    return {cid: k for part in kv["keys"].values() for cid, k in part.items()}
+
+
 def _rows(path: Path, reading: str) -> list[dict]:
     out = []
     for line in path.read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
         base = {**r, "truth": None, "error": None, "thinking": 0, "visible_out": r["out"],
                 "cost": 0.0}
-        out.append(score_row(base, Decimal(r["keys"][reading])))
+        if reading in r["keys"] and r["keys"][reading] != _score_keys()[r["claim_id"]][reading]:
+            sys.exit(f"{r['claim_id']}: stored {reading} key differs from keys_v3.json")
+        out.append(score_row(base, Decimal(_score_keys()[r["claim_id"]][reading])))
     return out
 
 
@@ -297,7 +309,7 @@ def score(_a) -> None:
                   "parse_errors": sum(r["pred"] is None for r in raw),
                   "prompt_module_sha256": sorted({r["prompt_module_sha256"] for r in raw})}
         cell: dict = {"timing": timing}
-        for reading in READINGS:
+        for reading in SCORE_READINGS:
             rows = _rows(f, reading)
             cell[reading] = {s: an.cell([r for r in rows if s == "all" or r["stratum"] == s])
                              for s in STRATA}
@@ -313,7 +325,7 @@ def score(_a) -> None:
     for key in res["test"]:
         if not all(m in res["test"][key] for m in METHODS):
             continue
-        for reading in ("v1", "v2_wait"):
+        for reading in ("v1", "v2_wait", "v3"):
             ex = {m: {r["claim_id"]: r["exact"] for r in _rows(RUNS / key / f"test_{m}.jsonl",
                                                                  reading)} for m in METHODS}
             ids = sorted(ex["pal"].keys() & ex["llm_direct"].keys())
@@ -327,12 +339,12 @@ def score(_a) -> None:
             **row, "p_raw": round(corr.p_raw, 6), "p_bh": round(corr.p_adj, 6),
             "significant_bh": corr.significant, "family_size": len(pvals)}
     write_json(OUT, res, script=__file__, seed=0,
-               inputs=[SETS / "test.json", SETS / "dev.json", KEYS, IMPACT, *files])
+               inputs=[SETS / "test.json", SETS / "dev.json", KEYS, KEYS_V3, IMPACT, *files])
     for key, cells in res["test"].items():
         for m, c in cells.items():
             print(f"{key:10} {m:11} " + "  ".join(
                 f"{r}: {c[r]['all']['exact']}/{c[r]['all']['n']} {c[r]['all']['rate']:.3f} "
-                f"{c[r]['all']['ci']} cat {c[r]['all']['catastrophic']}" for r in ("v1", "v2_wait"))
+                f"{c[r]['all']['ci']} cat {c[r]['all']['catastrophic']}" for r in ("v1", "v2_wait", "v3"))
                 + f"  {c['timing']['seconds_per_claim']} s/claim")
 
 
