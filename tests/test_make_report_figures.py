@@ -101,3 +101,36 @@ def test_stage_order_follows_the_key_set():
     new = mrf.stage_rows("v3")[1]
     assert "Sum-insured" in old[1] and "Deductible" in old[2] and "Co-payment" in old[3]
     assert "Deductible" in new[1] and "Co-payment" in new[2] and "Sum-insured" in new[3]
+
+
+def test_default_run_follows_the_owners_split(tmp_path, capsys):
+    """Owner, 28 Nov: Figure 7.4 leads with v2_wait (the rules the models were given) with v3
+    beside it; Figure 5.2 draws the engine's order (v3); Figure 7.5 stays on the settled gate file
+    and the README says whether the v3 gate study gives the same counts."""
+    out = tmp_path / "figs"
+    mrf.main(["--out", str(out)])
+    assert sorted(p.name for p in out.iterdir() if p.is_file()) == mrf.expected_files()
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    assert "key set used for keyed figures: `v2_wait`" in readme
+    assert "Key set beside (markers in Figure 7.4): `v3`" in readme
+    assert "Stage order in Figure 5.2: key set `v3` (wording order" in readme
+    assert "results/b3_review_grid_v3.json -> grid.v3" in readme
+    assert "v2_wait (bars); v3 beside (markers)" in readme
+    assert "results/gate_interval_position_v1icu.json -> summary.caught" in readme
+    assert "Figure 7.5 check: results/gate_interval_position_v3.json (wording order) gives the " \
+           "same counts as results/gate_interval_position_v1icu.json" in readme
+    assert "NOTE" not in capsys.readouterr().out
+
+
+def test_beside_key_set_is_optional(tmp_path, capsys):
+    res = tmp_path / "results"
+    res.mkdir()
+    _copy_results(res)
+    main = mrf.load_b3("v2_wait", res)
+    assert mrf.resolve_beside("none", main, res, notes := []) is None and not notes
+    assert mrf.resolve_beside("v2_wait", main, res, notes) is None and not notes
+    assert mrf.resolve_beside("v1", main, res, notes).keyset == "v1" and not notes
+    # No v3 file in this results directory: the markers are left out, with a note.
+    assert mrf.resolve_beside("v3", main, res, notes) is None
+    assert len(notes) == 1 and "markers left out" in notes[0]
+    assert "NOTE: key set v3 requested beside the bars" in capsys.readouterr().out

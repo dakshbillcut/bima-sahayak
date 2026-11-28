@@ -16,17 +16,26 @@ Rules this script keeps:
 * One number format: Indian digit grouping (2,61,000) and "Rs" (owner, s. 4).
 * Plain academic style, readable in greyscale: the figures use black, white and
   greys, with hatching where two series sit side by side.
-* Key set (``--keys``): ``v3`` (wording order, the paper's main key set from
-  28 Nov 2026) is the default. While the v3 result files do not exist the
-  script says so and falls back to ``v2_wait`` for every keyed figure, so one
-  figure set never mixes key sets. ``v1`` and ``v2_wait`` can be drawn for the
-  appendix.
+* Key sets, split by section (owner, 28 Nov 2026, answering the lead). Section
+  7.2's model accuracy leads with ``v2_wait``, the reference answers under the
+  rules the models were given (the stored B3 prompts state the sum-insured cap
+  first), with ``v3`` (wording order) beside it. The engine, the gate and the
+  product use ``v3``. So by default Figure 7.4 draws ``--keys v2_wait`` as bars
+  with ``--beside v3`` as a marker on each bar, and Figure 5.2 draws the stage
+  order of ``--stage-keys v3`` (the engine's order). ``--beside none`` drops the
+  markers. If ``--keys v3`` is asked for and the v3 result files do not exist,
+  the script says so and falls back to ``v2_wait`` for every keyed figure, so
+  one figure set never mixes key sets; a missing ``--beside`` set is skipped
+  with a note.
+* Figure 7.5 stays on the gate source the review settled
+  (``gate_interval_position_v1icu.json``); when a v3 gate study exists, the
+  script compares the two and records in the README whether the counts differ.
 
 Offline, no API calls. Run:
 
-    python scripts/make_report_figures.py                 # v3, falls back to v2_wait
-    python scripts/make_report_figures.py --keys v2_wait  # appendix set
-    python scripts/make_report_figures.py --keys v1 --out <dir>
+    python scripts/make_report_figures.py                   # v2_wait bars, v3 beside
+    python scripts/make_report_figures.py --keys v3 --beside v2_wait
+    python scripts/make_report_figures.py --keys v1 --beside none --out <dir>
 """
 from __future__ import annotations
 
@@ -72,6 +81,11 @@ KEYSET_TEXT = {
           "sum-insured cap) with the medical match",
 }
 FALLBACK = "v2_wait"
+DEFAULT_KEYS = "v2_wait"   # Figure 7.4 bars (owner's split, 28 Nov)
+DEFAULT_BESIDE = "v3"      # Figure 7.4 markers
+DEFAULT_STAGE_KEYS = "v3"  # Figure 5.2: the engine's stage order since 28 Nov
+KEYSET_SHORT = {"v1": "keyword match, cap first", "v2_wait": "medical match, cap first",
+                "v3": "medical match, wording order"}
 
 # The two models behind the September 2026 OpenRouter runs (A1 scaled, B4 scaled).
 # The result files name only the provider; the model of each provider is recorded in
@@ -279,6 +293,19 @@ def resolve_keyset(requested: str, results: Path, grid_file: Path | None,
         return load_b3(FALLBACK, results)
 
 
+def resolve_beside(beside: str, main: B3Source, results: Path, notes: list[str]) -> B3Source | None:
+    """The key set drawn as markers in Figure 7.4, or None ('none', same as the bars, or absent)."""
+    if beside == "none" or beside == main.keyset:
+        return None
+    try:
+        return load_b3(beside, results)
+    except MissingKeySet as exc:
+        note = f"NOTE: key set {beside} requested beside the bars, but {exc}; markers left out."
+        print(note)
+        notes.append(note)
+        return None
+
+
 @dataclass
 class Figure:
     number: str
@@ -483,7 +510,7 @@ def stage_rows(keyset: str) -> list[list[str]]:
 
 
 def fig_5_2(out: Path, ctx) -> Figure:
-    keyset = ctx.b3.keyset
+    keyset = ctx.stage_keys
     order = ("wording order: deductible, co-payment, then sum-insured cap" if keyset == "v3"
              else "cap-first order: sum-insured cap, deductible, co-payment")
     rec = Figure("5.2", "fig_5_2_engine_stages", "The eight engine stages in fixed order",
@@ -693,8 +720,12 @@ def fig_7_4(out: Path, ctx) -> Figure:
                   f"{rel(b3.effort_file)} -> headline.{b3.effort_reading}.m3.<model>.<effort>."
                   f"{{rate, ci, n}} (direct answers)",
                   f"{rel(ctx.results / 'b3_review_grid.json')} -> grid.v1 (list of configurations "
-                  f"run; a cell absent there is 'not run')"],
-                 b3.keyset,
+                  f"run; a cell absent there is 'not run')"]
+                 + ([f"beside ({ctx.beside.keyset}, markers): {rel(ctx.beside.grid_file)} -> grid."
+                     f"{ctx.beside.grid_reading}; {rel(ctx.beside.effort_file)} -> headline."
+                     f"{ctx.beside.effort_reading}.m3"] if ctx.beside else []),
+                 b3.keyset + (f" (bars); {ctx.beside.keyset} beside (markers)" if ctx.beside
+                              else ""),
                  "P60 (axis 'Agreement within Rs 1 on 300 stratified claims (%)'; Wilson intervals; "
                  "the post hoc 11-key bar and the pass^3 bar dropped); owner s. 4 (full grid and "
                  "model names; Sonnet 5.5 effort bars kept in panel b)")
@@ -704,6 +735,9 @@ def fig_7_4(out: Path, ctx) -> Figure:
         "llm_structured": {"color": MID, "edgecolor": INK, "hatch": "...."},
         "pal": {"color": DARK, "edgecolor": INK},
     }
+    beside = ctx.beside
+    marker = {"marker": "D", "markersize": 3.2, "markerfacecolor": WHITE,
+              "markeredgecolor": INK, "markeredgewidth": 0.7, "linestyle": "none", "zorder": 5}
     effort_rows = []
     for m in sorted(effort, key=model_sort_key):
         efforts = effort[m]
@@ -711,7 +745,8 @@ def fig_7_4(out: Path, ctx) -> Figure:
             continue
         for e in sorted(efforts, key=lambda x: EFFORT_ORDER.index(x) if x in EFFORT_ORDER else 9):
             assert efforts[e]["n"] == 300
-            effort_rows.append((f"{model_name(m)}, {e} effort", efforts[e]))
+            other = beside.effort.get(m, {}).get(e) if beside else None
+            effort_rows.append((f"{model_name(m)}, {e} effort", efforts[e], other))
     bh = 0.19
     fig, (ax, bx) = plt.subplots(2, 1, figsize=(5.8, 7.6),
                                  gridspec_kw={"height_ratios": [len(models) * 4 * bh + 0.6,
@@ -730,23 +765,42 @@ def fig_7_4(out: Path, ctx) -> Figure:
             ax.barh(y, 100 * r, height=bh * 0.92, linewidth=0.5, **method_style[method])
             ax.errorbar(100 * r, y, xerr=[[100 * (r - lo)], [100 * (hi - r)]], fmt="none",
                         ecolor=INK, elinewidth=0.6, capsize=1.6, capthick=0.6)
-            ax.text(100 * hi + 1.0, y, f"{100 * r:.1f}", va="center", fontsize=FONT - 2)
+            label = f"{100 * r:.1f}"
+            if beside:
+                other = beside.grid[f"{m}|{method}"]
+                assert other["n"] == 300
+                ax.plot([100 * other["rate"]], [y], **marker)
+                label += f" ({100 * other['rate']:.1f})"
+            ax.text(100 * hi + 1.0, y, label, va="center", fontsize=FONT - 2)
     ax.set_yticks([ypos[m] for m in models], [model_name(m) for m in models])
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.6, len(models) - 0.4)
     hbar_axis_to_100(ax, "Agreement within Rs 1 on 300 stratified claims (%)")
-    ax.set_title("(a) Default effort, by model and method", loc="left", pad=20)
     handles = [Patch(linewidth=0.5, label=METHOD_LABEL[k], facecolor=method_style[k]["color"],
                      edgecolor=INK, hatch=method_style[k].get("hatch")) for k in METHOD_ORDER]
-    ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=4,
-              frameon=False, handlelength=1.6, columnspacing=1.2, borderaxespad=0.2)
+    leg = ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=4,
+                    frameon=False, handlelength=1.6, columnspacing=1.2, borderaxespad=0.2)
+    title_pad = 20
+    if beside:
+        ax.add_artist(leg)
+        key = plt.Line2D([], [], label=f"Bars: {KEYSET_SHORT[b3.keyset]}. Marker and value in "
+                                       f"brackets: {KEYSET_SHORT[beside.keyset]}", **marker)
+        ax.legend(handles=[key], loc="lower left", bbox_to_anchor=(0.0, 1.075), frameon=False,
+                  handlelength=1.0, borderaxespad=0.2)
+        title_pad = 34
+    ax.set_title("(a) Default effort, by model and method", loc="left", pad=title_pad)
     ys = list(range(len(effort_rows)))[::-1]
-    for y, (_label, v) in zip(ys, effort_rows, strict=True):
+    for y, (_label, v, other) in zip(ys, effort_rows, strict=True):
         r, (lo, hi) = v["rate"], v["ci"]
         bx.barh(y, 100 * r, height=0.6, linewidth=0.5, **method_style["llm_direct"])
         bx.errorbar(100 * r, y, xerr=[[100 * (r - lo)], [100 * (hi - r)]], fmt="none",
                     ecolor=INK, elinewidth=0.6, capsize=1.6, capthick=0.6)
-        bx.text(100 * hi + 1.0, y, f"{100 * r:.1f}", va="center", fontsize=FONT - 2)
+        label = f"{100 * r:.1f}"
+        if other is not None:
+            assert other["n"] == 300
+            bx.plot([100 * other["rate"]], [y], **marker)
+            label += f" ({100 * other['rate']:.1f})"
+        bx.text(100 * hi + 1.0, y, label, va="center", fontsize=FONT - 2)
     bx.set_yticks(ys, [r[0] for r in effort_rows])
     hbar_axis_to_100(bx, "Agreement within Rs 1 on 300 stratified claims (%)")
     bx.set_title("(b) Direct answers, by reasoning effort", loc="left")
@@ -772,7 +826,21 @@ def gate_file(ctx) -> tuple[Path, str]:
                 "settled on.")
         print(note)
         ctx.notes.append(note)
+    v3_files = sorted(p for p in ctx.results.glob("gate_interval_position*v3*.json"))
+    if v3_files and default.exists():
+        same = gate_counts(default) == gate_counts(v3_files[0])
+        ctx.notes.append(
+            f"Figure 7.5 check: {rel(v3_files[0])} (wording order) gives "
+            + ("the same counts as" if same else "DIFFERENT counts from")
+            + f" {rel(default)} (summary.caught.<pct>.all and summary.payable_gt_0); the figure "
+              f"uses {default.name}, the source the review settled.")
     return default, "fixed v1 gate (P2 and P2b fixes)"
+
+
+def gate_counts(path: Path) -> tuple:
+    d = load(path)["summary"]
+    return (d["payable_gt_0"],
+            tuple(sorted((p, v["all"]["caught"], v["all"]["n"]) for p, v in d["caught"].items())))
 
 
 def fig_7_5(out: Path, ctx) -> Figure:
@@ -889,10 +957,13 @@ def expected_files() -> list[str]:
 
 
 def write_readme(out: Path, recs: list[Figure], ctx, requested: str, argv: list[str]) -> Path:
-    inputs = sorted({ctx.results / "review_award_lines.json", ctx.results / "review_rd.json",
-                     ctx.results / "paper_tables.json", ctx.results / "b3_review_grid.json",
-                     ctx.b3.grid_file, ctx.b3.effort_file, ctx.used_gate_file, FIG_1_1_SOURCE,
-                     SCENARIOS})
+    inputs = {ctx.results / "review_award_lines.json", ctx.results / "review_rd.json",
+              ctx.results / "paper_tables.json", ctx.results / "b3_review_grid.json",
+              ctx.b3.grid_file, ctx.b3.effort_file, ctx.used_gate_file, FIG_1_1_SOURCE,
+              SCENARIOS}
+    if ctx.beside:
+        inputs |= {ctx.beside.grid_file, ctx.beside.effort_file}
+    inputs = sorted(inputs)
     prov = stamp(script=__file__, inputs=[p for p in inputs if p.exists()])
     git = prov["git"]
     lines = [
@@ -905,6 +976,14 @@ def write_readme(out: Path, recs: list[Figure], ctx, requested: str, argv: list[
         "- Command: `" + " ".join(["python scripts/make_report_figures.py", *argv]) + "`",
         f"- Key set requested: `{requested}`; key set used for keyed figures: `{ctx.b3.keyset}` "
         f"({KEYSET_TEXT[ctx.b3.keyset]})",
+        "- Key set beside (markers in Figure 7.4): "
+        + (f"`{ctx.beside.keyset}` ({KEYSET_TEXT[ctx.beside.keyset]})" if ctx.beside else "none"),
+        f"- Stage order in Figure 5.2: key set `{ctx.stage_keys}` "
+        + ("(wording order: deductible, co-payment, then the sum-insured cap; the engine's order)"
+           if ctx.stage_keys == "v3" else "(cap first: sum-insured cap, deductible, co-payment)"),
+        "- Split by section (owner, 28 Nov 2026): Section 7.2's model accuracy leads with v2_wait "
+        "(the rules the models were given) with v3 beside it; the engine, the gate and the product "
+        "use v3.",
         f"- Code: commit `{git.get('commit')}` (dirty: {git.get('dirty')}), branch `{git.get('branch')}`; "
         f"generated {prov['utc']}",
         "- Paper edits: `reports/REPORT_REVIEW_RESPONSE.md` section 2 (P03 to P74).",
@@ -941,6 +1020,8 @@ class Context:
     gate_file: Path | None
     notes: list[str]
     gate_choice: tuple[Path, str] | None = None
+    beside: B3Source | None = None
+    stage_keys: str = DEFAULT_STAGE_KEYS
 
     @property
     def used_gate_file(self) -> Path:
@@ -949,9 +1030,15 @@ class Context:
 
 def main(argv: list[str] | None = None) -> list[Path]:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--keys", choices=KEYSETS, default="v3",
-                    help="B3 key set for the keyed figures (default v3; falls back to v2_wait "
-                         "with a note while the v3 result files do not exist)")
+    ap.add_argument("--keys", choices=KEYSETS, default=DEFAULT_KEYS,
+                    help="B3 key set for the Figure 7.4 bars (default v2_wait, the owner's split; "
+                         "v3 falls back to v2_wait with a note while the v3 files do not exist)")
+    ap.add_argument("--beside", choices=(*KEYSETS, "none"), default=DEFAULT_BESIDE,
+                    help="B3 key set drawn as a marker beside each Figure 7.4 bar (default v3; "
+                         "'none' for no markers; skipped with a note if not found)")
+    ap.add_argument("--stage-keys", choices=KEYSETS, default=DEFAULT_STAGE_KEYS,
+                    help="key set whose stage order Figure 5.2 draws (default v3, the engine's "
+                         "order since 28 Nov)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     ap.add_argument("--grid-file", type=Path, default=None,
@@ -968,7 +1055,8 @@ def main(argv: list[str] | None = None) -> list[Path]:
     style()
     notes: list[str] = []
     b3 = resolve_keyset(args.keys, args.results_dir, args.grid_file, args.effort_file, notes)
-    ctx = Context(args.results_dir, b3, args.gate_file, notes)
+    ctx = Context(args.results_dir, b3, args.gate_file, notes, stage_keys=args.stage_keys)
+    ctx.beside = resolve_beside(args.beside, b3, args.results_dir, notes)
     ctx.gate_choice = gate_file(ctx)
     only = set(args.only.split(",")) if args.only else None
     recs = []
