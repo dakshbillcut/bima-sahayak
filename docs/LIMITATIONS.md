@@ -149,6 +149,31 @@ only when a test shows it is gone.
     removing three travel specs redrew 6 of 30 A2 users and 56 of 200 A4 cases;
     a re-run then mixes data changes with rule changes. The drawn `doc_id`s are
     not pinned in a case file (`reports/A0b_engine_rules.md` section 1).
+14. **The specified-disease waiting period (Excl02) and sub-limits are matched
+    by keyword, not medically** (C3 finding, 28 Nov 2026). The engine applies
+    the wait only when a word of the policy's list is a substring of the
+    diagnosis (`check_admissibility` in `src/bima/engine/claims.py`), and a
+    sub-limit only when its name is (step 5), so "Cholelithiasis" (gallstones)
+    is not "calculus". The hand-calc sheet prints the wait as a disease list
+    ("specific_disease 24 months (cataract, hernia, haemorrhoids, calculus,
+    ...)", `describe_policy` in `src/bima/models/deduction_a1.py`) without the
+    "applies when the diagnosis mentions" wording the sub-limit lines carry,
+    and Daksh and Amey adjudicated `B3-20261111-00093` (8 of 24 months served)
+    as **differ**: repudiated, 0.00, not the engine's 119,760.00 (both figures
+    re-done in Decimal outside the engine). Counted with an explicit synonym
+    table (`scripts/b3_waitlist_medical_impact.py`), the only generator
+    diagnosis affected is Cholelithiasis; a medical reading of the wait would
+    re-key **B3 dev 1 / 60, test 5 / 300, hard 2 / 100, B7 0 / 200** claims, all
+    to repudiation; a medical reading of sub-limits would move B3 2 / 4 / 1
+    (dev / test / hard) and B7 7 / 200 (computed, not
+    applied; `results/b3_waitlist_medical_impact.json`). Every B3 claim that
+    would move already carries the answer-key audit's `calculus` flag, so the
+    "excluding flagged" B3 scores are unaffected. Real wordings record
+    synonyms ('gallstone', 'cholecyst', ...; `SPECIFIED_VOCAB`), but the same
+    substring test means a diagnosis written "Cholelithiasis" is still missed.
+    **Owner decision open:** should the waiting-period disease list be matched
+    medically rather than by keyword? Engine behaviour and frozen keys are
+    unchanged until then.
 
 ### The appeal writer (A5)
 
@@ -463,7 +488,9 @@ names the file where the evidence is.
    of real claims.
 10. **Answer-key ambiguity was found after the main B3 run** (11/300 test
     claims: "calculus", accident carve-out). Results are reported with and
-    without them. The newest models' remaining errors sit mostly on these
+    without them. The C3 adjudication (28 Nov) took the
+    medical reading for the waiting period on one of the calculus claims
+    (Track A, My claim, item 14). The newest models' remaining errors sit mostly on these
     claims, so B3 no longer measures their arithmetic well.
 11. **Mixed ward + ICU stays are excluded.** The engine applies one limit to a
     whole stay (Track A, A0.3), so the correct answer on a mixed stay is open.
@@ -621,7 +648,12 @@ kits stay in the repository as future work.
     agreement (40 / 40, and each person 40 / 40 with the engine), but both
     people read the same sheet, so a rule the sheet states ambiguously
     (gallstones as "calculus", the ICU limit as the eligible rate; five claims
-    carry such a note) could be read the same wrong way by both. C3's key is
+    carry such a note) could be read the same wrong way by both. *Updated 28
+    Nov 2026:* the two settled the five notes together on the adjudication
+    page: 4 confirm, 1 differ (`B3-20261111-00093`, waiting period read as a
+    disease list; Track A, My claim, item 14), so the engine agrees with the
+    adjudicated answer on 39 / 40 (36 / 36 without the ambulance-rule claims;
+    `reports/B3_handcalc.md`). C3's key is
     frozen: four claims would get a different engine payable under the
     ambulance rule (L8b) and are flagged, not re-keyed (owner, 27 Nov);
     agreement is given on all 40 and on the 36 without them. C1, C2 and C7
