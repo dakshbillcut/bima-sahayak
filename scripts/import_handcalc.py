@@ -21,6 +21,11 @@ are the file names without ``results_``.
 never filled in from the kit's printed estimates (the hub converter of
 ``387f786`` did that, and its median minutes were estimates, not measurements).
 
+**Keys.** Agreement is reported against the frozen key (``payable`` in
+``data/benchmarks/b3/test.json``; v1, superseded 28 Nov 2026) and against the
+medical keys of ``data/benchmarks/b3/keys_v2.json`` (owner decision, 28 Nov
+2026: waiting-period list, and sub-limits too, matched by cited disease group).
+
 Provenance (lead prompt L2, the owner's statement of 26 Nov 2026) is printed on
 the report. Writes ``reports/B3_handcalc.md`` and ``results/b3_handcalc.json``.
 """
@@ -48,6 +53,12 @@ TOL = Decimal("1.00")
 AMBULANCE_AMBIGUITY = ("B3-20261111-00093", "B3-20261111-00199",
                        "B3-20261111-00214", "B3-20261111-00626")
 AMBIGUITY_LABEL = "ambulance-rule ambiguity"
+#: Version-2 keys (owner decision, 28 Nov 2026), beside the frozen ``payable``
+#: of ``data/benchmarks/b3/test.json``, which stays as v1 (superseded).
+KEYS_V2 = ROOT / "data" / "benchmarks" / "b3" / "keys_v2.json"
+DECISION = ("\"Match the waiting-period disease list (and sub-limits) medically, using a fixed, "
+            "cited synonym table, no LLM. Re-key the 5 test claims, keep the old keys and scores "
+            "as superseded, and report both.\"")
 _NONPAY = re.compile(r"non-payable\s+(?:removed\s+)?(?:rs\.?\s*)?([\d,]+(?:\.\d+)?)", re.IGNORECASE)
 PROVENANCE = (
     "Provenance (owner's statement, 26 Nov 2026, lead prompt L2): \"Amey (co-author) did his C3 "
@@ -199,7 +210,96 @@ def adjudicate_c3(path: Path, ids: list[str], test: dict, forms: dict, names: li
         "engine_v_adjudicated": {"n": len(settled), "agree": len(agree), "ci": ci(len(agree), len(settled)),
                                  "differ": [i for i in settled if i not in agree]},
         "engine_v_adjudicated_without_flagged": {"n": len(clean), "agree": len(clean_agree),
-                                                 "ci": ci(len(clean_agree), len(clean))}}
+                                                 "ci": ci(len(clean_agree), len(clean))},
+        "answers": {i: (f"{v:.2f}" if v is not None else None) for i, v in answer.items()}}
+
+
+def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict | None) -> dict:
+    """Each person and the adjudicated answer against the version-2 keys.
+
+    ``v2_wait``: the waiting-period list matched by cited disease group;
+    ``v2_both``: sub-limits too (the engine since 28 Nov 2026). Where the
+    adjudicated answer differs from a v2 key, the row says whether each
+    person's note states the v2 figure (the note text is searched for it,
+    written with thousands separators), so a verdict that confirmed the
+    keyword reading the sheet stated is not mistaken for an arithmetic error."""
+    doc = json.loads(KEYS_V2.read_text(encoding="utf-8"))
+    keys = doc["keys"]["test"]
+    out: dict = {"decision": DECISION, "date": "2026-11-28",
+                 "keys": {"file": KEYS_V2.relative_to(ROOT).as_posix(),
+                          "readings": doc["readings"]}}
+    notes = (adjudication or {}).get("verdicts", {})
+    for reading in ("v2_wait", "v2_both"):
+        key = {i: Decimal(keys[i][reading]) for i in ids}
+        cell: dict = {"moved_in_kit": [{"claim_id": i, "v1": keys[i]["v1"], reading: keys[i][reading]}
+                                       for i in ids if keys[i][reading] != keys[i]["v1"]],
+                      "checkers": {}}
+        for n in names:
+            answered = [i for i in ids if forms[n].get(i, {}).get("value") is not None]
+            agree = [i for i in answered if abs(forms[n][i]["value"] - key[i]) <= TOL]
+            cell["checkers"][n] = {"n": len(answered), "agree": len(agree),
+                                   "ci": ci(len(agree), len(answered)),
+                                   "differ": [i for i in answered if i not in agree]}
+        if adjudication:
+            ans = {i: Decimal(v) for i, v in adjudication["answers"].items() if v is not None}
+            agree = [i for i in ans if abs(ans[i] - key[i]) <= TOL]
+            clean = [i for i in ans if i not in AMBULANCE_AMBIGUITY]
+            differ = []
+            for i in ans:
+                if i in agree:
+                    continue
+                fig = f"{key[i]:,.2f}"
+                per = split_note(notes[i]["note"], names) if i in notes else {}
+                differ.append({"claim_id": i, "adjudicated": f"{ans[i]:.2f}",
+                               "verdict": notes.get(i, {}).get("verdict"),
+                               "engine_v1": keys[i]["v1"], f"engine_{reading}": keys[i][reading],
+                               "notes_state_v2_figure": {n: fig in t for n, t in per.items()}})
+            cell["engine_v_adjudicated"] = {
+                "n": len(ans), "agree": len(agree), "ci": ci(len(agree), len(ans)), "differ": differ}
+            cell["engine_v_adjudicated_without_flagged"] = {
+                "n": len(clean), "agree": sum(i in agree for i in clean),
+                "ci": ci(sum(i in agree for i in clean), len(clean))}
+        out[reading] = cell
+    return out
+
+
+def render_v2(v2: dict, names: list[str]) -> list[str]:
+    labels = {"v2_wait": "waiting-period list by cited disease group (sub-limits literal)",
+              "v2_both": "waiting periods and sub-limits by cited disease group (the engine now)"}
+    out = ["", "## Medical match (owner decision, 28 Nov 2026)", "",
+           f"Owner: {v2['decision']} The engine now matches the specified-disease list and sub-limit "
+           "names by a fixed table of ICD-10 (WHO 2019) disease groups "
+           "(`src/bima/engine/disease_synonyms.py`). The frozen key (v1) and every figure above "
+           f"against it are kept and marked **superseded**; the v2 keys are `{v2['keys']['file']}` "
+           "(`scripts/b3_rekey_medical.py`). The sheets the two people worked from are unchanged: "
+           "they stated the sub-limit as \"applies when the diagnosis mentions\" a word.", "",
+           "| Reading | Kit claims whose key moves | "
+           + " | ".join(f"{n.capitalize()} (submitted) v. engine" for n in names)
+           + " | Adjudicated v. engine | Without the ambulance-rule claims |",
+           "|---|---|" + "---|" * len(names) + "---|---|"]
+    for r in ("v2_wait", "v2_both"):
+        c = v2[r]
+        moved = ", ".join(f"`{m['claim_id']}` {m['v1']} → {m[r]}" for m in c["moved_in_kit"]) or "none"
+        row = [f"{r}: {labels[r]}", moved]
+        row += [f"{c['checkers'][n]['agree']} / {c['checkers'][n]['n']} {c['checkers'][n]['ci']}"
+                for n in names]
+        e, w = c.get("engine_v_adjudicated"), c.get("engine_v_adjudicated_without_flagged")
+        row += [f"**{e['agree']} / {e['n']}** {e['ci']}" if e else "n/a",
+                f"{w['agree']} / {w['n']} {w['ci']}" if w else "n/a"]
+        out.append("| " + " | ".join(row) + " |")
+    out.append("")
+    for r in ("v2_wait", "v2_both"):
+        for d in (v2[r].get("engine_v_adjudicated") or {}).get("differ", []):
+            said = ", ".join(f"{n.capitalize()} {'states' if v else 'does not state'} it"
+                             for n, v in d["notes_state_v2_figure"].items())
+            out.append(
+                f"- {r}: `{d['claim_id']}`: adjudicated {d['adjudicated']} ({d['verdict']}, the "
+                f"keyword reading the sheet stated) v. the engine's {d[f'engine_{r}']} (v1 "
+                f"{d['engine_v1']}). The adjudicated verdict is kept as recorded. Each note's "
+                f"figure under the medical reading: {said}. **A new disagreement for the two "
+                "people to settle**: whether the claim, re-read under the medical sub-limit, is "
+                f"{d[f'engine_{r}']}.")
+    return out
 
 
 def waitlist_finding() -> dict | None:
@@ -232,9 +332,11 @@ def render_finding(f: dict) -> list[str]:
     hc = f["hand_check_00093"]
     s, wp = hc["steps_keyword_reading"], hc["waiting_period"]
     sets = f["sets"]
-    out = ["", "## Finding: the specified-disease waiting period is matched by keyword (owner decision open)", "",
-           "Computed by `scripts/b3_waitlist_medical_impact.py` → `results/b3_waitlist_medical_impact.json`. "
-           "Nothing was changed in the engine or in any frozen key.", "",
+    out = ["", "## Finding (decided 28 Nov 2026): the specified-disease waiting period was matched by keyword", "",
+           "Computed, before the owner's decision, by `scripts/b3_waitlist_medical_impact.py` → "
+           "`results/b3_waitlist_medical_impact.json`, with the keyword engine and a draft synonym "
+           "table; kept as the record of that count. The decision and the re-keying are in "
+           "**Medical match** above.", "",
            "- **Engine:** `check_admissibility` (`src/bima/engine/claims.py`) applies Excl02 only when a "
            "word of the policy's `applies_to` list is a substring of the lower-cased diagnosis "
            "(`any(cond.lower() in diag for cond in wp.applies_to)`); sub-limits are matched the same way "
@@ -281,22 +383,23 @@ def render_finding(f: dict) -> list[str]:
             f"- Every B3 case that would move already carries the answer-key audit's `calculus` flag "
             f"(`results/b3_answer_key_audit.json`): {'yes' if flagged else 'no'}. So the B3 headline "
             "scores reported *excluding flagged cases* would not change; the all-case scores would be "
-            "re-keyed on the cases above (per-model effect not computed here: `runs/b3` is not in this "
-            "checkout).",
+            "re-keyed on the cases above (per-model effect, all three readings: "
+            "`results/b3_rescore_medical.json`, `scripts/rescore_b3_medical.py`).",
             f"- Hand-calc kit: the waiting-period reading moves {', '.join(kit_w) or 'none'} (engine v. "
             "adjudicated answer would become 40 / 40); the sub-limit reading would move "
             f"{', '.join(kit_s) or 'none'}, which the two people confirmed under the keyword test because "
             "the sub-limit line states it.",
             "- Product path: real wordings record synonyms for the list (`SPECIFIED_VOCAB` in "
-            "`src/bima/parsing/wording_spec.py`: 'gall bladder', 'gallstone', 'cholecyst', 'biliary'), "
-            "but the engine still tests them as substrings of the diagnosis, so a diagnosis written "
-            "'Cholelithiasis' is not caught there either; the A2 estimate matches the procedure name "
+            "`src/bima/parsing/wording_spec.py`: 'gall bladder', 'gallstone', 'cholecyst', 'biliary'); "
+            "until 28 Nov the engine tested them as substrings of the diagnosis, so a diagnosis written "
+            "'Cholelithiasis' was not caught there either (since 28 Nov each of these words covers "
+            "K80 Cholelithiasis by the cited table); the A2 estimate matches the procedure name "
             "(e.g. 'Laparoscopic cholecystectomy' contains 'cholecyst').",
-            "- **Owner decision:** should the waiting-period disease list be matched medically (an "
-            "explicit synonym table) rather than by keyword? If yes, the keys above move (and, if "
-            "sub-limits follow, the sub-limit column too); if no, the sheet's waiting-period line should "
-            "say \"applies when the diagnosis mentions\" as the sub-limit lines do, and 00093 stays "
-            "recorded as differ."]
+            "- **Decided (owner, 28 Nov 2026):** match medically, waiting periods and sub-limits, with "
+            "a fixed cited table (ICD-10 WHO 2019, `src/bima/engine/disease_synonyms.py`, which "
+            "replaces the draft table above); the engine now does, the keys above are re-keyed in "
+            "`data/benchmarks/b3/keys_v2.json`, and the sheet says both lines match by cited disease "
+            "group."]
     return out
 
 
@@ -389,6 +492,7 @@ def main() -> None:
         for i in ids if any("judgement" in forms[n].get(i, {}).get("notes", "").lower()
                             for n in names)]
     res["adjudication"] = adjudicate_c3(adj_path, ids, test, forms, names) if adj_path else None
+    res["v2"] = v2_scores(ids, forms, names, res["adjudication"]) if KEYS_V2.exists() else None
     finding = waitlist_finding() if adj_path else None
     res.update(kit="handcalc", replaces=REPLACES["handcalc"], fake_input=fake)
     write_json(results_dir(ROOT) / "b3_handcalc.json", res, script=__file__,
@@ -399,7 +503,7 @@ def main() -> None:
     lines = [f"# B3 / C3: engine v. {title} working by hand", "",
              f"{len(ids)} synthetic test claims (kit seed {kit['seed']}). "
              "Agreement = within Rs 1 of the engine. Synthetic bills only.", "", PROVENANCE, "",
-             "| Checker | Answered | Agree with engine (frozen key), all | Wilson 95% | "
+             "| Checker | Answered | Agree with engine (frozen key v1, superseded 28 Nov), all | Wilson 95% | "
              f"Without the {len(res['ambulance_rule_ambiguity'])} ambulance-rule claims | Wilson 95% | Minutes |",
              "|---|---|---|---|---|---|---|"]
     for n, c in res["checkers"].items():
@@ -424,7 +528,11 @@ def main() -> None:
                   f"the adjudicated answer on {e['agree']} of {e['n']}** (Wilson 95% {e['ci']}); "
                   f"without the ambulance-rule claims {w['agree']} of {w['n']} (Wilson 95% {w['ci']}). "
                   f"Differs: {', '.join(f'`{i}`' for i in e['differ']) or 'none'}. The table above is "
-                  "each person's submitted figure, before adjudication."]
+                  "each person's submitted figure, before adjudication. These figures are against "
+                  "the frozen key (v1, superseded 28 Nov 2026); against the medical keys see "
+                  "**Medical match** below."]
+    if res["v2"]:
+        lines += render_v2(res["v2"], names)
     lines += ["", "## Person v. person disagreements (to settle together)", ""]
     lines += [f"- `{d['claim_id']}` ({d['stratum']}): "
               + ", ".join(f"{n.capitalize()} {d[n]}" for n in names)

@@ -290,3 +290,41 @@ def test_handcalc_adjudication_confirm_and_differ(tmp_path):
     bad["c3"][change]["note"] = "Alice: So payable 0.00. Bob: So payable 10.00."
     adj.write_text(json.dumps(bad), encoding="utf-8")
     assert _run("import_handcalc.py", a, b, "--adjudication", adj, out=tmp_path / "out").returncode != 0
+
+
+def test_handcalc_scores_the_engine_on_the_v2_keys_too(tmp_path):
+    """Owner decision 28 Nov 2026: the frozen key (v1) stays as superseded, and the
+    engine is also scored on the medical keys (data/benchmarks/b3/keys_v2.json),
+    waiting period only and both. A person who wrote the frozen key on a claim
+    that moves disagrees with the v2 key; a note that states the v2 figure says so."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    keys = json.loads((ROOT / "data" / "benchmarks" / "b3" / "keys_v2.json")
+                      .read_text(encoding="utf-8"))["keys"]["test"]
+    ids = kit["claim_ids"]
+    wait_moved = [i for i in ids if keys[i]["v2_wait"] != keys[i]["v1"]]
+    both_moved = [i for i in ids if keys[i]["v2_both"] != keys[i]["v1"]]
+    assert wait_moved and set(wait_moved) < set(both_moved)
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    rows = [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids]
+    a = _write(tmp_path / "results_alice.csv", header, rows)
+    sub = next(i for i in both_moved if i not in wait_moved)
+    figure = f"{float(keys[sub]['v2_both']):,.2f}"
+    adj = tmp_path / "adj.json"
+    adj.write_text(json.dumps({"source": FAKE_MARK, "c3": {
+        sub: {"verdict": "confirm", "note": f"Alice: Keyword, as the sheet says. Medically {figure}."},
+        **{w: {"verdict": "differ", "note": "Alice: Listed as a disease. So payable 0.00."}
+           for w in wait_moved}}}), encoding="utf-8")
+    r = _run("import_handcalc.py", a, "--adjudication", adj, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    v2 = res["v2"]
+    assert v2["keys"]["file"] == "data/benchmarks/b3/keys_v2.json"
+    assert v2["v2_wait"]["checkers"]["alice"]["agree"] == len(ids) - len(wait_moved)
+    assert v2["v2_wait"]["engine_v_adjudicated"]["agree"] == len(ids)
+    e = v2["v2_both"]["engine_v_adjudicated"]
+    assert e["agree"] == len(ids) - 1 and [d["claim_id"] for d in e["differ"]] == [sub]
+    assert e["differ"][0]["notes_state_v2_figure"] == {"alice": True}
+    md = (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")
+    assert "## Medical match (owner decision, 28 Nov 2026)" in md and "superseded" in md

@@ -4,14 +4,25 @@
 
 Provenance (owner's statement, 26 Nov 2026, lead prompt L2): "Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script." Source: the record page "Bima Sahayak Hand Checks" (artifact 4pT9833wD9sJ1ZycruZdGJ) exports in `tools/handcalc/`; see `tools/AMEY_EXPORT_NOTE.md`.
 
-| Checker | Answered | Agree with engine (frozen key), all | Wilson 95% | Without the 4 ambulance-rule claims | Wilson 95% | Minutes |
+| Checker | Answered | Agree with engine (frozen key v1, superseded 28 Nov), all | Wilson 95% | Without the 4 ambulance-rule claims | Wilson 95% | Minutes |
 |---|---|---|---|---|---|---|
 | Daksh | 40 | 40 / 40 | [0.9124, 1.0] | 36 / 36 | [0.9036, 1.0] | not recorded |
 | Amey | 40 | 40 / 40 | [0.9124, 1.0] | 36 / 36 | [0.9036, 1.0] | not recorded |
 
 The two agree with each other (within Rs 1) on **40 of 40** (Wilson 95% [0.9124, 1.0]); on repudiated or not, 40 of 40.
 
-**After adjudication (28 Nov 2026; Daksh and Amey, adjudication page): the engine agrees with the adjudicated answer on 39 of 40** (Wilson 95% [0.8712, 0.9956]); without the ambulance-rule claims 36 of 36 (Wilson 95% [0.9036, 1.0]). Differs: `B3-20261111-00093`. The table above is each person's submitted figure, before adjudication.
+**After adjudication (28 Nov 2026; Daksh and Amey, adjudication page): the engine agrees with the adjudicated answer on 39 of 40** (Wilson 95% [0.8712, 0.9956]); without the ambulance-rule claims 36 of 36 (Wilson 95% [0.9036, 1.0]). Differs: `B3-20261111-00093`. The table above is each person's submitted figure, before adjudication. These figures are against the frozen key (v1, superseded 28 Nov 2026); against the medical keys see **Medical match** below.
+
+## Medical match (owner decision, 28 Nov 2026)
+
+Owner: "Match the waiting-period disease list (and sub-limits) medically, using a fixed, cited synonym table, no LLM. Re-key the 5 test claims, keep the old keys and scores as superseded, and report both." The engine now matches the specified-disease list and sub-limit names by a fixed table of ICD-10 (WHO 2019) disease groups (`src/bima/engine/disease_synonyms.py`). The frozen key (v1) and every figure above against it are kept and marked **superseded**; the v2 keys are `data/benchmarks/b3/keys_v2.json` (`scripts/b3_rekey_medical.py`). The sheets the two people worked from are unchanged: they stated the sub-limit as "applies when the diagnosis mentions" a word.
+
+| Reading | Kit claims whose key moves | Daksh (submitted) v. engine | Amey (submitted) v. engine | Adjudicated v. engine | Without the ambulance-rule claims |
+|---|---|---|---|---|---|
+| v2_wait: waiting-period list by cited disease group (sub-limits literal) | `B3-20261111-00093` 119760.00 → 0.00 | 39 / 40 [0.8712, 0.9956] | 39 / 40 [0.8712, 0.9956] | **40 / 40** [0.9124, 1.0] | 36 / 36 [0.9036, 1.0] |
+| v2_both: waiting periods and sub-limits by cited disease group (the engine now) | `B3-20261111-00003` 112900.00 → 45000.00, `B3-20261111-00093` 119760.00 → 0.00 | 38 / 40 [0.835, 0.9862] | 38 / 40 [0.835, 0.9862] | **39 / 40** [0.8712, 0.9956] | 35 / 36 [0.8583, 0.9951] |
+
+- v2_both: `B3-20261111-00003`: adjudicated 112900.00 (confirm, the keyword reading the sheet stated) v. the engine's 45000.00 (v1 112900.00). The adjudicated verdict is kept as recorded. Each note's figure under the medical reading: Daksh states it, Amey states it. **A new disagreement for the two people to settle**: whether the claim, re-read under the medical sub-limit, is 45000.00.
 
 ## Person v. person disagreements (to settle together)
 
@@ -78,9 +89,9 @@ Verdicts on the 5 judgement notes: **4 confirm, 1 differ**. Source: `tools/term_
   - Daksh: "The ICU limit (2% of SI = 20,000) is the eligible rate under rule 3 for both the ICU excess and rule 4's ratio, 20,000/25,000 = 0.8."
   - Amey: "Room and ICU limits are both 2% of SI = 20,000, so the eligible rate is 20,000 on either reading, and 25,000 exceeds it."
 
-## Finding: the specified-disease waiting period is matched by keyword (owner decision open)
+## Finding (decided 28 Nov 2026): the specified-disease waiting period was matched by keyword
 
-Computed by `scripts/b3_waitlist_medical_impact.py` → `results/b3_waitlist_medical_impact.json`. Nothing was changed in the engine or in any frozen key.
+Computed, before the owner's decision, by `scripts/b3_waitlist_medical_impact.py` → `results/b3_waitlist_medical_impact.json`, with the keyword engine and a draft synonym table; kept as the record of that count. The decision and the re-keying are in **Medical match** above.
 
 - **Engine:** `check_admissibility` (`src/bima/engine/claims.py`) applies Excl02 only when a word of the policy's `applies_to` list is a substring of the lower-cased diagnosis (`any(cond.lower() in diag for cond in wp.applies_to)`); sub-limits are matched the same way by name (step 5). **Sheet:** `describe_policy` (`src/bima/models/deduction_a1.py`) prints the list as "specific_disease 24 months (cataract, hernia, haemorrhoids, calculus, fibroid, osteoarthritis)", with no "applies when the diagnosis mentions" wording; the sub-limit lines carry that wording. So the sheet states a word test for sub-limits but not for the waiting period, and the two people read the waiting-period list as disease names.
 - **`B3-20261111-00093` both ways** (Decimal, from the stored bill and policy, not the engine; `hand_check_00093`). Keyword reading: 173250.00 - 3490.00 non-payable = 169760.00; room 6500.00 within the 10000.00 limit (no excess, no proportionate deduction); no sub-limit matches; sum insured available 1000000.00; less deductible 50000.00 = **119760.00**, the frozen key. Medical reading: 8 of 24 months served (2023-09-17 to 2024-05-17); 'Cholelithiasis' is in the listed group ['calculus'] (synonym ['cholelithiasis']), so Excl02 applies: **0.00**. (The frozen key pays the Rs 2,700.00 ambulance line; under today's engine (L8b) the keyword reading would pay 117,060.00.)
@@ -95,7 +106,7 @@ Computed by `scripts/b3_waitlist_medical_impact.py` → `results/b3_waitlist_med
 
 - Diagnoses affected: Cholelithiasis (the generator's 15 diagnoses; the others already contain a listed word or are in no listed group).
 - Waiting period alone would re-key: b3_dev B3-20261112-00031; b3_test B3-20261111-00059, B3-20261111-00093, B3-20261111-00097, B3-20261111-00365, B3-20261111-00597; b3_hard B3-20261113-01247, B3-20261113-05148; b7_cases none.
-- Every B3 case that would move already carries the answer-key audit's `calculus` flag (`results/b3_answer_key_audit.json`): yes. So the B3 headline scores reported *excluding flagged cases* would not change; the all-case scores would be re-keyed on the cases above (per-model effect not computed here: `runs/b3` is not in this checkout).
+- Every B3 case that would move already carries the answer-key audit's `calculus` flag (`results/b3_answer_key_audit.json`): yes. So the B3 headline scores reported *excluding flagged cases* would not change; the all-case scores would be re-keyed on the cases above (per-model effect, all three readings: `results/b3_rescore_medical.json`, `scripts/rescore_b3_medical.py`).
 - Hand-calc kit: the waiting-period reading moves B3-20261111-00093 (engine v. adjudicated answer would become 40 / 40); the sub-limit reading would move B3-20261111-00003, which the two people confirmed under the keyword test because the sub-limit line states it.
-- Product path: real wordings record synonyms for the list (`SPECIFIED_VOCAB` in `src/bima/parsing/wording_spec.py`: 'gall bladder', 'gallstone', 'cholecyst', 'biliary'), but the engine still tests them as substrings of the diagnosis, so a diagnosis written 'Cholelithiasis' is not caught there either; the A2 estimate matches the procedure name (e.g. 'Laparoscopic cholecystectomy' contains 'cholecyst').
-- **Owner decision:** should the waiting-period disease list be matched medically (an explicit synonym table) rather than by keyword? If yes, the keys above move (and, if sub-limits follow, the sub-limit column too); if no, the sheet's waiting-period line should say "applies when the diagnosis mentions" as the sub-limit lines do, and 00093 stays recorded as differ.
+- Product path: real wordings record synonyms for the list (`SPECIFIED_VOCAB` in `src/bima/parsing/wording_spec.py`: 'gall bladder', 'gallstone', 'cholecyst', 'biliary'); until 28 Nov the engine tested them as substrings of the diagnosis, so a diagnosis written 'Cholelithiasis' was not caught there either (since 28 Nov each of these words covers K80 Cholelithiasis by the cited table); the A2 estimate matches the procedure name (e.g. 'Laparoscopic cholecystectomy' contains 'cholecyst').
+- **Decided (owner, 28 Nov 2026):** match medically, waiting periods and sub-limits, with a fixed cited table (ICD-10 WHO 2019, `src/bima/engine/disease_synonyms.py`, which replaces the draft table above); the engine now does, the keys above are re-keyed in `data/benchmarks/b3/keys_v2.json`, and the sheet says both lines match by cited disease group.
