@@ -75,9 +75,8 @@ def test_an_explicit_parameter_beats_the_context():
 def test_an_unknown_order_is_rejected():
     with pytest.raises(ValueError):
         adjudicate(examiner_spec(), bill(12 * L), order="cap_last")
-    with pytest.raises(ValueError):
-        with stage_order("tpa"):
-            pass
+    with pytest.raises(ValueError), stage_order("tpa"):
+        pass
 
 
 def test_wording_order_takes_co_pay_before_the_cap():
