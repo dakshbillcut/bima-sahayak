@@ -182,11 +182,15 @@ def test_a1_ask_the_three_questions(_store):
 
 
 def test_a1_ask_what_would_i_pay(_store):
+    # The form sends the total bill, room included (owner decision 28 Nov):
+    # ₹2,32,000 is ₹2,00,000 of treatment and 4 days at ₹8,000.
     body = post("/api/assistant/scenario", {
-        "policy": CARE_HEART, "procedure_cost": 200000, "sum_insured": 500000,
+        "policy": CARE_HEART, "bill_total": 232000, "sum_insured": 500000,
         "days": 4, "room_rate": 8000, "today": "2026-11-27"})
     assert body["answer"]["text"].startswith(
-        "On a bill of ₹2,32,000, the policy would pay ₹2,20,000 and you would pay ₹12,000.")
+        "On a bill of ₹2,32,000 total, of which ₹32,000 room, the policy would pay ₹2,20,000 "
+        "and you would pay ₹12,000.")
+    assert body["result"]["bill_split"]["treatment"] == 200000
 
 
 # ------------------------------------------- A5 · step 2, the Ombudsman letter
@@ -219,7 +223,8 @@ SECTIONS = {
     "## W1 ·": set(),
     "## W4 ·": {"5,00,000"},
     "## A3 ·": set(),
-    "## A1 · Ask": {"2,00,000", "5,00,000", "8,000", "2,32,000", "2,20,000", "12,000"},
+    "## A1 · Ask": {"2,00,000", "5,00,000", "8,000", "2,32,000", "2,20,000", "12,000",
+                    "32,000"},
 }
 
 
