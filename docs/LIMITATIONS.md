@@ -656,6 +656,9 @@ names the file where the evidence is.
     (no API credit; no more paid calls).
 36. **4 Care Health documents stay unclassified** (Extra Care CIS, Instant
     Care CIS and wording, Special Care CIS; owner 28 Nov §5 item 6, AMISC).
+37. **Local open models were tested only at 3.8 to 7.6B parameters, 4-bit** (RSLM, 28 Nov):
+    Llama-3.1-8B-Instruct and Gemma-2-9B-it were not accessible (gated); the Phi-3.5-mini PAL cell
+    was partial (268/300) when RSLM stopped (`results/b3_local_slm.json`).
 
 ### Models and statistics
 

@@ -119,7 +119,26 @@ def test_default_run_follows_the_owners_split(tmp_path, capsys):
     assert "results/gate_interval_position_v1icu.json -> summary.caught" in readme
     assert "Figure 7.5 check: results/gate_interval_position_v3.json (wording order) gives the " \
            "same counts as results/gate_interval_position_v1icu.json" in readme
+    assert "results/b4_rescore_v3.json -> arms.<arm>.v3" in readme
     assert "NOTE" not in capsys.readouterr().out
+
+
+def test_figure_7_6_reads_the_v3_rescore_and_falls_back(tmp_path, capsys):
+    res = tmp_path / "results"
+    res.mkdir()
+    _copy_results(res)
+    ctx = mrf.Context(res, mrf.load_b3("v2_wait", res), None, notes := [])
+    path, summ, keypath, _ = mrf.b4_source(ctx)
+    assert path.name == "paper_tables.json" and len(notes) == 1
+    assert "NOTE: results/b4_rescore_v3.json not found" in capsys.readouterr().out
+    shutil.copy(ROOT / "results" / "b4_rescore_v3.json", res / "b4_rescore_v3.json")
+    ctx = mrf.Context(res, mrf.load_b3("v2_wait", res), None, [])
+    path, summ, keypath, _ = mrf.b4_source(ctx)
+    assert path.name == "b4_rescore_v3.json" and keypath == "arms.<arm>.v3"
+    gate = summ["anthropic/deterministic_gate"]
+    assert (gate["n_draft_wrong"], gate["flagged_wrong"], gate["false_alarms"]) == (55, 40, 0)
+    ctx.b4_keys = "v1"
+    assert mrf.b4_source(ctx)[0].name == "paper_tables.json"
 
 
 def test_beside_key_set_is_optional(tmp_path, capsys):
