@@ -149,31 +149,33 @@ only when a test shows it is gone.
     removing three travel specs redrew 6 of 30 A2 users and 56 of 200 A4 cases;
     a re-run then mixes data changes with rule changes. The drawn `doc_id`s are
     not pinned in a case file (`reports/A0b_engine_rules.md` section 1).
-14. **The specified-disease waiting period (Excl02) and sub-limits are matched
-    by keyword, not medically** (C3 finding, 28 Nov 2026). The engine applies
-    the wait only when a word of the policy's list is a substring of the
-    diagnosis (`check_admissibility` in `src/bima/engine/claims.py`), and a
-    sub-limit only when its name is (step 5), so "Cholelithiasis" (gallstones)
-    is not "calculus". The hand-calc sheet prints the wait as a disease list
-    ("specific_disease 24 months (cataract, hernia, haemorrhoids, calculus,
-    ...)", `describe_policy` in `src/bima/models/deduction_a1.py`) without the
-    "applies when the diagnosis mentions" wording the sub-limit lines carry,
-    and Daksh and Amey adjudicated `B3-20261111-00093` (8 of 24 months served)
-    as **differ**: repudiated, 0.00, not the engine's 119,760.00 (both figures
-    re-done in Decimal outside the engine). Counted with an explicit synonym
-    table (`scripts/b3_waitlist_medical_impact.py`), the only generator
-    diagnosis affected is Cholelithiasis; a medical reading of the wait would
-    re-key **B3 dev 1 / 60, test 5 / 300, hard 2 / 100, B7 0 / 200** claims, all
-    to repudiation; a medical reading of sub-limits would move B3 2 / 4 / 1
-    (dev / test / hard) and B7 7 / 200 (computed, not
-    applied; `results/b3_waitlist_medical_impact.json`). Every B3 claim that
-    would move already carries the answer-key audit's `calculus` flag, so the
-    "excluding flagged" B3 scores are unaffected. Real wordings record
-    synonyms ('gallstone', 'cholecyst', ...; `SPECIFIED_VOCAB`), but the same
-    substring test means a diagnosis written "Cholelithiasis" is still missed.
-    **Owner decision open:** should the waiting-period disease list be matched
-    medically rather than by keyword? Engine behaviour and frozen keys are
-    unchanged until then.
+14. ~~**The specified-disease waiting period (Excl02) and sub-limits are matched
+    by keyword, not medically**~~ **Decided 28 Nov 2026 (owner): "Match the
+    waiting-period disease list (and sub-limits) medically, using a fixed, cited
+    synonym table, no LLM."** Was (C3 finding, 28 Nov): the engine applied the
+    wait only when a word of the policy's list was a substring of the diagnosis,
+    and a sub-limit only when its name was, so "Cholelithiasis" (gallstones) was
+    not "calculus"; Daksh and Amey adjudicated `B3-20261111-00093` as differ
+    (0.00, not 119,760.00). **Now:** both match by a fixed table of ICD-10 (WHO
+    2019) disease groups (`src/bima/engine/disease_synonyms.py`: 34 groups, 81
+    terms, each cited to its code and verbatim WHO text, checked against the WHO
+    browser on 28 Nov; the literal word still matches); the B3 sheet says so.
+    Keys re-keyed beside the locked files (`keys_v2.json`; v1 kept as
+    superseded): B3 dev 1 / 60, test 5 / 300, hard 2 / 100, B7 0 / 200 by the
+    wait; with sub-limits 2 / 8 / 3 and 7 / 200. What remains: (a) **the table
+    is finite** (it covers the words the generators and the wording parser use;
+    a word outside it, or a diagnosis worded outside WHO's titles and inclusion
+    terms, still falls back to the literal test; procedures such as
+    hysterectomy have no ICD-10 disease group and stay literal; 16 candidate
+    terms were left out with reasons, `LEFT_OUT`); (b) **models were scored on
+    sheets that stated the sub-limit as a word test**, so the "both re-keyed"
+    B3 scores mark wrong a model that followed its sheet on 3 test and 1 hard
+    claims (HEADLINE N-B3-12; the fair reading is N-B3-11); (c) **C3 claim
+    `B3-20261111-00003`** moves 112,900.00 → 45,000.00 under the medical
+    sub-limit while the two people confirmed the keyword reading their sheet
+    stated: a new disagreement for them to settle (N-C3-1d); (d) B7's letters v2
+    were priced by the keyword engine and are not re-priced (7 of 200 now
+    disagree with the reference; N-B7-7).
 
 ### The appeal writer (A5)
 
@@ -524,7 +526,11 @@ names the file where the evidence is.
     claims: "calculus", accident carve-out). Results are reported with and
     without them. The C3 adjudication (28 Nov) took the
     medical reading for the waiting period on one of the calculus claims
-    (Track A, My claim, item 14). The newest models' remaining errors sit mostly on these
+    (Track A, My claim, item 14), and the owner then decided the medical match
+    (28 Nov): the calculus claims are re-keyed in `data/benchmarks/b3/keys_v2.json`
+    and every score is given on the frozen keys (superseded) and on the v2 keys
+    (HEADLINE N-B3-11 to N-B3-13). The accident carve-out flags are unchanged.
+    The newest models' remaining errors sit mostly on these
     claims, so B3 no longer measures their arithmetic well.
 11. **Mixed ward + ICU stays are excluded.** The engine applies one limit to a
     whole stay (Track A, A0.3), so the correct answer on a mixed stay is open.
