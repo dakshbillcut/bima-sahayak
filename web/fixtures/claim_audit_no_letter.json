@@ -65,16 +65,9 @@
         "description": "Lab investigations",
         "head": "investigation",
         "billed": 8000.0,
-        "deducted": 1600.0,
-        "payable_before_claim_level": 6400.0,
-        "reasons": [
-          {
-            "label": "Proportionate deduction",
-            "amount": 1600.0,
-            "clause_id": "proportionate_deduction",
-            "page": 3
-          }
-        ]
+        "deducted": 0.0,
+        "payable_before_claim_level": 8000.0,
+        "reasons": []
       },
       {
         "description": "Gloves",
@@ -102,17 +95,17 @@
     "eligible_icu_per_day": null
   },
   "claim_level": [],
-  "policy_should_pay": 138400.0,
-  "you_bear": 30100.0,
+  "policy_should_pay": 140000.0,
+  "you_bear": 28500.0,
   "outcome": "partially_payable",
   "repudiated": false,
   "grounds": [],
   "gate": {
     "flagged": false,
     "violations": [],
-    "p_lo": 134399.5,
+    "p_lo": 139999.5,
     "p_hi": 158000.5,
-    "relative_width": 0.1400652818991098
+    "relative_width": 0.10683086053412463
   },
   "flags": [
     {
@@ -124,9 +117,7 @@
     }
   ],
   "notes": [
-    "Rs 1,600 of the proportionate deduction above falls on your investigation (diagnostic) charges. Your policy as parsed does not say which heads are exempt, and this tool's default does not exempt investigations. IRDAI's 2020 norm on proportionate deductions (IRDAI/HLT/REG/CIR/151/06/2020) did not allow the cost of diagnostics to be scaled. If your policy's definition of associated medical expenses follows that norm, the policy should pay Rs 1,600 more than shown here. Read that definition in your wording.",
-    "policy does not state which heads are exempt from proportionate deduction; applied the common default (pharmacy, consumables, implants, ambulance). This assumption is worth checking, it is frequently the disputed point in ombudsman awards.",
-    "Whether the hospital follows differential billing by room category was not given. If it charges the same for these services in every room category, the Rs 19,600.00 proportionate deduction should not apply and the policy would pay up to that much more. Wordings that carry IRDAI's June 2020 norm say: \"Proportionate deduction shall not be applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category\" (e.g. Oriental ART & Surrogacy Policy, clause 5.13). Check your policy's proportionate deduction clause."
+    "Whether the hospital follows differential billing by room category was not given. If it charges the same for these services in every room category, the Rs 18,000.00 proportionate deduction should not apply and the policy would pay up to that much more. IRDAI's June 2020 norm says: \"Insurers shall ensure that proportionate deductions are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. This shall be clearly specified in the policy terms and conditions.\" (IRDAI/HLT/REG/CIR/151/06/2020, clause 6, p. 1). Wordings that carry it include the Oriental ART & Surrogacy Policy (clause 5.13, p. 16). The norm covers products filed from 1 October 2020 and renewals from 1 April 2021 (clause 8, p. 2); the 2024 Master Circular on Health Insurance Business lists the circular as superseded. Check your policy's proportionate deduction clause."
   ],
   "fields": [
     {

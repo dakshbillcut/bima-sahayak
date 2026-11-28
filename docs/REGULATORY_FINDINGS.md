@@ -16,6 +16,9 @@ so and does not guess at its content.
 | PPI MC 2024 | Master Circular on Protection of Policyholders' Interests (203 pp.) | IRDAI/PP&GR/CIR/MISC/117/9/2024, 5 Sep 2024 | `2356489207c4959e` |
 | PPI Regulations 2024 | IRDAI (Protection of Policyholders' Interests, Operations and Allied Matters of Insurers) Regulations, 2024 (Gazette, 32 pp.) | 22 Mar 2024 | `9223b941381edb53` |
 | "Product filing" file | `Guidelines_on_Product_Filing_in_Health_Insurance_Business.pdf` (110 pp.) | IRDA/HLT/REG/CIR/150/07/2016, 29 Jul 2016 | `f6c9745657f3901d` |
+| June 2020 norms (added 28 Nov 2026, review AREG) | "Modified Guidelines on Product filing in Health Insurance Business- Norms on Proportionate Deductions" (2 pp., 665,134 bytes), `Norms_on_Proportionate_Deductions_IRDAI-HLT-REG-CIR-151-06-2020.pdf`, downloaded by the owner through his browser from the URL in `src/bima/claims/writer.py` | IRDAI/HLT/REG/CIR/151/06/2020, 11 Jun 2020 | `8b786b22ae9d0526` |
+| IRDAI (Insurance Products) Regulations, 2024 | **not checked (not supplied)** | — | — |
+| Health MC 2024, English annexure volume | **not checked (not supplied)**; only the Hindi volume above is held | — | — |
 
 ## 1. Where the non-payable list lives now (L8(d))
 
@@ -157,8 +160,9 @@ differ.
 * **Even the 2020 guideline is superseded.** Health MC 2024, Annexure-6, item 2 (PDF p. 43) lists
   IRDAI/HLT/REG/CIR/194/07/2020 of 22.7.2020, the consolidated product-filing guidelines; item 19
   (p. 44) lists IRDAI/HLT/REG/CIR/151/06/2020 of 11.06.2020, the modified product-filing guidelines
-  whose clause 4 (as quoted in `bima.claims.writer.SOURCES`, retrieved 11 Nov 2026; not on disk)
-  kept "cost of diagnostics" out of associated medical expenses. The 2024 texts held set no rule on
+  whose clause 4 (as quoted in `bima.claims.writer.SOURCES`, retrieved 11 Nov 2026; on disk since
+  28 Nov, the quote matches the PDF word for word, §5a) kept "cost of diagnostics" out of
+  associated medical expenses. The 2024 texts held set no rule on
   which heads a proportionate deduction may touch. The Health MC 2024 uses "proportionate" only for
   premium refunds. The PPI MC 2024 requires a health policy to state "The sub-limits, Proportionate
   Deductions and the existence of Package rates if any, with cross reference to the concerned
@@ -173,7 +177,98 @@ differ.
   ambulance), and the range stays: the A4 audit states the rupees the default puts on investigation
   charges and what the policy would pay if its definition follows the 2020 norm
   (`bima.claims.audit._diagnostics_note`). What binds a claim is the policy's own definition of
-  associated medical expenses.
+  associated medical expenses. *Updated 28 Nov (review AREG), §5a:* the engine's own warning now
+  quotes clause 4 with its page and gives the payable with diagnostics spared as well, and the
+  parser reads the spared heads from a wording that carries the 2020 definition.
+
+## 5a. The June 2020 norms, now held (review AREG, 28 Nov 2026)
+
+`data/manual/irdai/regulations/Norms_on_Proportionate_Deductions_IRDAI-HLT-REG-CIR-151-06-2020.pdf`,
+2 pages, 665,134 bytes, SHA-256 `8b786b22ae9d0526a66a8748bb169240ad4eaf1dd6d7dd9279c146e0bbe938ec`
+(checked 28 Nov; gitignored, with `SOURCES.txt` and `MANIFEST.sha256` lines). Read in full from the
+text layer (PyMuPDF) and from the rendered pages. Ref. IRDAI/HLT/REG/CIR/151/06/2020, 11 June 2020,
+to the CEOs of all general and standalone health insurers, signed by the General Manager (Health).
+Clauses 1 and 2 add these norms to clause (4) of Chapter II of the 2016 product-filing guidelines
+(IRDA/HLT/REG/CIR/150/07/2016). Verbatim (each checked against the text layer by
+`scripts/review_areg_evidence.py`, `results/review_areg.json` → `circular`; quote marks as printed):
+
+* **Clause 3 (p. 1):** "Where as part of product design insurers propose proportionate deduction
+  of the 'associated medical expenses' when a policyholder chooses a higher room category than the
+  category that is eligible as per terms and conditions of the policy, insurers shall define
+  'associate medical expenses' in the terms and conditions of policy contract."
+* **Clause 4 (p. 1):** "The following expenses are not allowed to be part of the definition of
+  'associate medical expenses'. a. Cost of pharmacy and consumables; b. Cost of implants and
+  medical devices c. Cost of diagnostics"
+* **Clause 5 (p. 1):** "Insurers shall not recover any expenses towards proportionate deductions
+  other than the defined 'associate medical expenses' while processing claims."
+* **Clause 6 (p. 1):** "Insurers shall ensure that proportionate deductions are not applied in
+  respect of the hospitals which do not follow differential billing or for those expenses in
+  respect of which differential billing is not adopted based on the room category. This shall be
+  clearly specified in the policy terms and conditions."
+* **Clause 7 (p. 1):** "Insurers are not permitted to apply proportionate deduction for 'ICU
+  charges' as different categories of ICU are not there."
+* **Clause 8 (p. 2):** "The provisions of these guidelines shall be applicable to the Health
+  Insurance products filed as per Guidelines on Product Filing in Health Insurance Business on or
+  after 01st October, 2020. All policy contracts of the existing health insurance products that
+  are not in compliance with these guidelines shall be modified as and when they are due for
+  renewal from 01st April, 2021 onwards." (The text layer reads "01st" as "O 1st".)
+* **Clause 9 (p. 2):** "Insurer shall modify the policy wordings of the existing health insurance
+  products without any change in UIN to comply with these guidelines."
+
+**Status.** Health MC 2024, Annexure-6, item 19 (Hindi annexure volume, p. 44) lists the circular
+as superseded; the Health MC 2024 body held (English 17 pp., bilingual 30 pp.) does not restate it
+(RD's search, `reports/review/RD.md`: no "associate(d) medical expenses", "differential billing"
+or "proportionate deduction"). Whether the 2024 framework carries the norms elsewhere is **not
+checked**: the IRDAI (Insurance Products) Regulations, 2024 and the English annexure volume of the
+Health MC 2024 were **not supplied**. A policy wording that carries the clauses binds its own
+claims whatever the circular's status.
+
+**What the engine does with each clause (commits 06bfd93, 820c5ef; tests
+`tests/test_proportionate_norms_151.py`).**
+
+* **Clause 4, D2.** Default unchanged: when the policy record does not name the spared heads, the
+  engine spares pharmacy, consumables, implants and ambulance. The warning now quotes clause 4
+  with its page, gives the payable with diagnostics spared as well (as applied, and under clause 4)
+  and states clause 8 and the superseded listing. **Parser gap closed:** a wording that carries the
+  2020 definition in its negative form ("'Associated Medical Expenses' does not include cost of
+  pharmacy and consumables, cost of implants and medical devices and cost of diagnostics", or the
+  circular's own "shall not be part of 'associate medical expenses': a. ... b. ... c. ...") now
+  gives its spared heads, with page and quote: 20 of the 130 parsed documents (18 of the 110
+  standalone hospitalisation products), all four clause 4 heads in all 20 (quotes on their page in
+  20 / 20). Inclusive definitions ("shall include Room Rent, ... investigation and diagnostics ...")
+  list what is scaled and are not read as spared. RD's "30 of the 110" counted 5 documents the
+  parser does not read: three Niva Bupa wordings and Aditya Birla Diamond, whose definitions are
+  inclusive and put diagnostics among the scaled heads (so they do not carry the 2020 form), and
+  Oriental OSSSP, which spares the same four heads in other words ("this will not be applicable in
+  respect of Medicines/Pharmacy/ Drugs, Consumables, Medical Devices/ implants and Cost of
+  Diagnostics"), next to a "ratable proportion" clause that the parser's proportionate rule does
+  not match (a remaining gap). Standalone products whose wording carries the 2020 definition
+  (read), the ICU carve-out or the differential-billing clause: **25 of 110**; with OSSSP, 26
+  (`results/review_areg.json` → `wordings`). Of the 18 with spared heads read, 7 also have
+  `proportionate_deduction_applies` read as true; for the other 11 the parser does not find the
+  proportionate clause itself (six Care wordings and the five Aditya Birla Activ One wordings;
+  the reason was not investigated here), so the engine applies
+  no proportionate deduction for them at all (a remaining parser gap, generous to the
+  policyholder). The heads read are the four the wording names; ambulance, which the default
+  spares, is then scaled if billed (the wording's list is taken as complete).
+* **Clause 5.** No separate rule: the engine scales only heads outside the spared list, and a
+  head named as spared is never scaled.
+* **Clause 6, D3.** The claim input `hospital_differential_billing` (RD) is unchanged; the warning
+  now quotes IRDAI's clause 6 with its page, then the wordings that carry it.
+* **Clause 7.** The ICU charge itself is never scaled (it is capped at stage 3; engine, gate v1 and
+  gate v2 all leave the ICU head out of the scaled base; pinned by
+  `test_the_icu_charge_itself_is_never_scaled`). An ICU stay above the ICU cap does trigger the
+  deduction of the associated heads, because the engine reads the ICU cap as the stay's room cap.
+  New policy field `room_rent.proportionate_deduction_on_icu_stay`: False where the wording says
+  "Proportionate deductions are not applicable for ICU charges" (parser; 5 of 130 documents, 4 of
+  the 110), and then neither the engine nor gate v2 applies it to an ICU stay. When the record is
+  silent the engine keeps the deduction, as the Standardization MC 2020 standard product says
+  ("Room/ICU/ICCU", p. 121) and as every B3/B7 synthetic contract describes ("the ICU limit
+  applies"), and warns with clause 7 and the payable without it. If clause 7 were the default,
+  B3 test 16 / 300, dev 6 / 60, hard 8 / 100 and B7 12 / 200 keys would rise (identical in v1,
+  v2_wait and v2_both); the keys are not changed.
+* **Clause 8.** Every warning that quotes clauses 4, 6 or 7 states the filing and renewal dates
+  and the superseded listing.
 
 ## 6. A stay with both ward and ICU days
 
@@ -183,9 +278,10 @@ differ.
   Annexure 1, clause 4.1, Note 2, p. 121), and its CIS says "In case Room/ICU/ICCU rent exceeds the
   limits specified the claim shall be subject to the proportionate deduction" (p. 142). Neither
   says which ratio applies, or how two ratios combine, when one stay has both. The June 2020 norm
-  (151/06/2020 clause 7, "Insurers are not permitted to apply proportionate deduction for 'ICU
-  charges'", as quoted in `bima.claims.writer.SOURCES`; not on disk; superseded) would imply only
-  the ward ratio scales, but it conflicts with the standard product text above and is not in force.
+  (151/06/2020 clause 7, p. 1, "Insurers are not permitted to apply proportionate deduction for
+  'ICU charges' as different categories of ICU are not there"; on disk since 28 Nov, §5a; listed as
+  superseded in 2024) would imply only the ward ratio scales, but it conflicts with the standard
+  product text above. A wording that carries clause 7 is now applied as written (§5a).
 * **Decision: limitation recorded, behaviour unchanged.** The engine has one room rate and one
   limit per claim; with `icu_days > 0` it applies the ICU limit to the stated rate
   (`tests/test_engine_icu.py::test_a_mixed_stay_is_treated_as_all_icu__known_limitation`). A4

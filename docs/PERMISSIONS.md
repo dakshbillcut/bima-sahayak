@@ -113,8 +113,15 @@ Recorded because it constrains what the paper may claim about coverage:
   it, and comparison data obtained that way would not be releasable.
 - **No fabricated personal data** was submitted to any insurer or government
   form (rule 8).
-- **`robots.txt` positions were recorded before crawling** — see
-  `data/manifests/robots_positions.json` — rather than assumed.
+- **`robots.txt` positions were recorded before crawling the insurers' sites** — see
+  `data/manifests/robots_positions.json` — rather than assumed. This does not hold for
+  the Ombudsman award books (corrected 28 Nov 2026, owner's wording): The award books were
+  downloaded from the Council for Insurance Ombudsmen website (cioins.co.in) in September
+  2026, including books not linked from the monthly archive, which were found by trying file
+  addresses that follow the site's naming pattern. The collector sent up to six requests in
+  parallel with no delay and did not check robots.txt at the time. A request for
+  `https://www.cioins.co.in/robots.txt` on 28 November 2026 returned HTTP 404 (not found)
+  with an empty body, so the site publishes no robots.txt file.
 
 ---
 

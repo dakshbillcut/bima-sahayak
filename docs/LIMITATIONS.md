@@ -564,10 +564,13 @@ names the file where the evidence is.
 29. **8 of 80 sampled health award records merge several awards** (one holds
     104), so the K0 health count (3,254) counts records, not awards.
     Re-segmentation not done (review RAW, 28 Nov).
-30. **The CIO book probe** (`src/bima/acquisition/cio_probe.py`) ran 6 parallel
-    requests with no delay and no CIO robots entry was recorded;
-    `docs/AWARD_CORPUS_DATASHEET.md` "robots.txt checked first, rate-limited"
-    is not supported by the repository (today robots.txt is 404) (review RF).
+30. **The CIO book probe** (`src/bima/acquisition/cio_probe.py`) sent up to six
+    requests in parallel with no delay and did not check robots.txt at the time;
+    cioins.co.in has no robots.txt (404 on 28 Nov 2026). The datasheet's earlier
+    "robots.txt checked first, rate-limited" was wrong; it was replaced by the
+    owner's wording on 28 Nov 2026 in `docs/AWARD_CORPUS_DATASHEET.md` and on the
+    Hugging Face card, datasheet copy and manifest (revision `484d3b4`, HEADLINE
+    N-B9-3) (review RF, AHF).
 31. **The shipped BM25 index carries per-award term counts including name
     tokens** (R-I3) (review RF).
 

@@ -31,6 +31,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from ..schemas.build import absent, sourced
+from ..schemas.claim import ChargeHead
 from ..schemas.policy_spec import (
     ClaimsProcedure,
     CoPay,
@@ -601,6 +602,83 @@ def proportionate(doc: Document) -> tuple[Hit | None, Hit | None]:
     return applies, Hit(heads, page, _clean(tail))
 
 
+#: The 2020 definition of "associated medical expenses" in its negative form,
+#: which IRDAI/HLT/REG/CIR/151/06/2020 clause 4 required (p. 1): what the
+#: definition may not include is what a proportionate deduction spares. Two
+#: wordings of it occur in the corpus:
+#:   "'Associated Medical Expenses' does not include cost of pharmacy and
+#:   consumables, cost of implants and medical devices and cost of
+#:   diagnostics" (Aditya Birla, Star, Oriental), and
+#:   "The following expenses shall not be part of 'associate medical
+#:   expenses': a. Cost of pharmacy ..." (Care, after the circular's own words).
+#: An inclusive definition ("shall include Room Rent, ... investigation and
+#: diagnostics ...") lists what IS scaled and is not read here.
+AME_SPARED = re.compile(
+    r"(?is)(?:associated?\s+medical\s+expenses?\W{0,3}\s*(?:does|do|shall|will)\s+not\s+include"
+    r"|expenses\s+(?:shall|are|will)\s+not\s+(?:be\s+)?(?:allowed\s+to\s+be\s+)?part\s+of\s+"
+    r"(?:the\s+definition\s+of\s+)?\W{0,2}associated?\s+medical\s+expenses?\W{0,3})")
+#: Only the four clause-4 heads are read from the list, by narrow patterns,
+#: so a word in the next clause cannot add a head.
+AME_HEADS: dict[ChargeHead, re.Pattern[str]] = {
+    ChargeHead.PHARMACY: re.compile(r"(?i)pharmac|medicines|drugs"),
+    ChargeHead.CONSUMABLES: re.compile(r"(?i)consumable"),
+    ChargeHead.IMPLANT: re.compile(r"(?i)implant|medical\s+device"),
+    ChargeHead.INVESTIGATION: re.compile(r"(?i)diagnostics?\b"),
+}
+_AME_LIST_MARK = re.compile(r"\b[a-e]\.\s")
+_AME_LIST_END = re.compile(r"\.(?:\s|$)|\s\d{1,2}\.\s|•")
+#: The circular's own lettered items ("c. Cost of diagnostics"). In a
+#: two-column layout the text layer can move one away from its list (Care
+#: Senior Health Advantage, doc 02aa5177, p. 5), so for the circular form the
+#: lettered "Cost of" items on the same page are read too.
+_AME_LETTERED = re.compile(r"(?m)^\s*[a-e]\.\s*\n?\s*(Cost\s+of\s+[^\n;]{3,60})")
+
+#: IRDAI/HLT/REG/CIR/151/06/2020 clause 7 as wordings carry it: "Proportionate
+#: deductions are not applicable for ICU charges" (Aditya Birla), "proportionate
+#: deduction shall not be applied on ICU charges" (Oriental ART & Surrogacy).
+ICU_CARVE_OUT = re.compile(
+    r"(?is)proportionate\s+deductions?\s+(?:are|is|shall|will)\s+not\s+(?:be\s+)?"
+    r"appl(?:y|ied|icable)\s+(?:on|for|to|in\s+respect\s+of)\s+(?:the\s+)?"
+    r"(?:ICU|intensive\s+care)")
+
+
+def associated_expenses_spared(doc: Document) -> list[Hit]:
+    """Heads the wording's own definition keeps out of associated medical
+    expenses (the 2020 form). The first hit carries the heads and the page
+    and sentence that say so; any further hit is a lettered item of the same
+    list that the text layer placed elsewhere on the page (its own quote).
+    Every quote is a contiguous span of its page. Empty when not found."""
+    full = doc.full
+    for m, page, _ in doc.search_all(AME_SPARED):
+        p_lo, p_hi = doc.page_span(m.start())
+        raw = full[m.end(): min(m.end() + 220, p_hi)]
+        # Blank out "a. " markers at their own length, so that the list end
+        # found here is also the end of the list in the page text.
+        masked = _AME_LIST_MARK.sub(lambda x: " " * len(x.group(0)), raw)
+        end = _AME_LIST_END.search(masked)
+        listed = raw[: end.start()] if end else raw
+        extra: list[str] = []
+        if re.search(r"(?i)part\s+of", m.group(0)):
+            extra = [i for i in _AME_LETTERED.findall(full[p_lo:p_hi])
+                     if any(p.search(i) for p in AME_HEADS.values())
+                     and _clean(i) not in _clean(listed)]
+        text = " ".join([listed, *extra])
+        heads = [h.value for h, pat in AME_HEADS.items() if pat.search(text)]
+        if heads:
+            quote = _clean(full[max(m.start() - 40, p_lo): m.end() + len(listed)], 420)
+            return [Hit(heads, page, quote), *(Hit(None, page, _clean(i)) for i in extra)]
+    return []
+
+
+def icu_carve_out(doc: Document) -> Hit | None:
+    """False, with page and quote, where the wording carries clause 7."""
+    found = doc.search(ICU_CARVE_OUT, window=60)
+    if not found:
+        return None
+    _, page, quote = found
+    return Hit(False, page, quote)
+
+
 #: Anchors only: _days scans every number after the anchor and judges each by
 #: the direction words that follow it ("before"/"after") and by deadline words.
 PRE_HOSP = re.compile(r"(?i)pre[\s-]*hospitali[sz]ation")
@@ -1006,6 +1084,8 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
 
     normal, icu, category = room_limits(doc, notes)
     applies, exempt = proportionate(doc)
+    spared = associated_expenses_spared(doc)
+    icu_off = icu_carve_out(doc)
     cp, cp_note = co_pay(doc)
     ded, ded_note = deductible(doc)
     waits = waiting_periods(doc)
@@ -1113,10 +1193,22 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
         si_field = absent("not stated in document (usually on the prospectus or schedule)")
 
     uin = UIN.search(doc.full.upper())
-    exempt_field = (opt(exempt, "proportionate_exempt_heads") if exempt
-                    else absent("wording does not name heads exempt from "
-                                "proportionate deduction" if applies else
-                                "not stated in document"))
+    if spared:
+        # The wording's own definition (IRDAI 151/06/2020 clause 4 form) says
+        # what the deduction spares; it is preferred to heads read near the
+        # proportionate clause, which can pick up the ICU carve-out or a
+        # neighbouring sentence (Oriental ART read "doctor, icu" that way).
+        found.append("proportionate_exempt_heads")
+        exempt_field = _src(doc, spared[0], "associated_medical_expenses_definition")
+        exempt_field.evidence.extend(
+            Evidence(doc_id=doc.doc_id, page=h.page, quote=h.quote,
+                     clause_id="associated_medical_expenses_definition")
+            for h in spared[1:])
+    else:
+        exempt_field = (opt(exempt, "proportionate_exempt_heads") if exempt
+                        else absent("wording does not name heads exempt from "
+                                    "proportionate deduction" if applies else
+                                    "not stated in document"))
     spec = PolicySpec(
         insurer=insurer,
         product_name=product_name,
@@ -1135,6 +1227,7 @@ def build_spec(doc: Document, *, insurer: str, product_name: str | None = None,
             room_category=opt(category, "room_category"),
             proportionate_deduction_applies=opt(applies, "proportionate_deduction"),
             proportionate_deduction_excluded_heads=exempt_field,
+            proportionate_deduction_on_icu_stay=opt(icu_off, "proportionate_icu"),
         ),
         sub_limits=sub_field,
         pre_hospitalisation_days=opt(pre, "pre_hospitalisation_days"),

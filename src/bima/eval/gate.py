@@ -300,6 +300,13 @@ def _proportionate_v2(spec: PolicySpec, claim: ClaimInput, allowed: dict,
     exempt_known = exempt_f is not None and not exempt_f.is_missing
     if applies_known and not applies.value:
         return Decimal(0), Decimal(0)
+    # A wording that carries IRDAI 151/06/2020 clause 7 ("not applicable for
+    # ICU charges"): an ICU stay is not scaled, as in the engine. A silent
+    # record keeps the engine's deduction in both bounds, as before.
+    icu_f = getattr(rr, "proportionate_deduction_on_icu_stay", None)
+    if (claim.icu_days > 0 and icu_f is not None and not icu_f.is_missing
+            and icu_f.value is False):
+        return Decimal(0), Decimal(0)
 
     def cut(exempt: set[ChargeHead]) -> Decimal:
         base = sum((allowed.get(id(ln), ln.amount) for ln in claim.lines

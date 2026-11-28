@@ -20,11 +20,11 @@
     "executable": 130,
     "informative": 106,
     "engine_fields_found_distribution": {
-      "1": 55,
-      "2": 34,
-      "3": 15,
+      "1": 49,
+      "2": 31,
+      "3": 20,
       "0": 24,
-      "4": 2
+      "4": 6
     },
     "field_fill_rate": {
       "ayush": 0.777,
@@ -39,6 +39,7 @@
       "room_rent": 0.269,
       "ambulance": 0.246,
       "co_pay": 0.208,
+      "proportionate_exempt_heads": 0.154,
       "restoration": 0.131,
       "icu": 0.131,
       "sum_insured_options": 0.092,
@@ -49,9 +50,9 @@
       "entry_age_min": 0.085,
       "maternity_waiting_months": 0.069,
       "sub_limits": 0.054,
+      "proportionate_icu": 0.038,
       "maternity_sub_limit": 0.031,
-      "deductible": 0.023,
-      "proportionate_exempt_heads": 0.008
+      "deductible": 0.023
     },
     "by_insurer": {
       "aditya_birla_health": {
@@ -968,12 +969,14 @@
         "post_hospitalisation_days",
         "pre_hospitalisation_days",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "restoration",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "co_pay",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -1797,10 +1800,12 @@
         "day_care",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -2018,11 +2023,13 @@
         "day_care",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "room_rent",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
@@ -2470,11 +2477,13 @@
         "maternity_cover",
         "post_hospitalisation_days",
         "pre_hospitalisation_days",
+        "proportionate_exempt_heads",
         "room_category",
         "room_rent",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
@@ -2511,11 +2520,13 @@
         "maternity_cover",
         "post_hospitalisation_days",
         "pre_hospitalisation_days",
+        "proportionate_exempt_heads",
         "room_category",
         "room_rent",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
@@ -2709,12 +2720,14 @@
         "deductible",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "room_rent",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "deductible",
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
@@ -4061,10 +4074,12 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4128,10 +4143,12 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4195,10 +4212,12 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4262,10 +4281,12 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4345,11 +4366,14 @@
         "exclusions",
         "maternity_cover",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
+        "proportionate_icu",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4396,11 +4420,14 @@
         "maternity_cover",
         "maternity_waiting_months",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
+        "proportionate_icu",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4431,10 +4458,13 @@
         "exclusions",
         "maternity_cover",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
+        "proportionate_icu",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4469,12 +4499,15 @@
         "maternity_cover",
         "maternity_waiting_months",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
+        "proportionate_icu",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "co_pay",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -4550,10 +4583,12 @@
         "entry_age_min",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -5106,6 +5141,7 @@
         "pre_hospitalisation_days",
         "proportionate_deduction",
         "proportionate_exempt_heads",
+        "proportionate_icu",
         "room_rent",
         "waiting_periods"
       ],
@@ -5238,11 +5274,13 @@
         "maternity_cover",
         "pre_hospitalisation_days",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
@@ -5584,10 +5622,12 @@
         "exclusions",
         "maternity_cover",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -5650,11 +5690,13 @@
         "exclusions",
         "maternity_cover",
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "room_category",
         "waiting_periods"
       ],
       "engine_fields_found": [
         "proportionate_deduction",
+        "proportionate_exempt_heads",
         "waiting_periods"
       ],
       "executable": true,
@@ -5694,11 +5736,13 @@
         "day_care",
         "exclusions",
         "maternity_cover",
+        "proportionate_exempt_heads",
         "room_category",
         "room_rent",
         "waiting_periods"
       ],
       "engine_fields_found": [
+        "proportionate_exempt_heads",
         "room_rent",
         "waiting_periods"
       ],
@@ -5734,12 +5778,12 @@
     "script": "scripts\\parse_health_wordings.py",
     "argv": [],
     "git": {
-      "commit": "4aca1abff762",
+      "commit": "e38b9d9453b6",
       "dirty": true,
-      "branch": "lead/product"
+      "branch": "lead/areg"
     },
     "seed": null,
-    "utc": "2026-11-27T18:16:36+00:00",
+    "utc": "2026-11-28T15:43:44+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",

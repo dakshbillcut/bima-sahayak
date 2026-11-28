@@ -1,0 +1,24 @@
+{
+  "purpose": "Figure 1.1 of the end-semester report. Owner, OWNER_ANSWERS_28NOV.md section 4: keep only figures with a page in the repository; replace 53,184 with the CIO report's health figure (32,655, p. 40); give the page for 71% if the CIO report has it; drop 3.26 crore and 8% unless found in a document on disk.",
+  "document": {
+    "path": "data/raw/cio_awards/annualreports__AnnualReport2024-2025.pdf",
+    "title": "Council for Insurance Ombudsmen, Annual Report 2024-25",
+    "sha256": "d88e53dbca0e2a3d409653d65a41d0432fac4f4eaa67a711b907524ef9905d94",
+    "note": "Scanned; no text layer. Values read from the page image."
+  },
+  "boxes": [
+    {
+      "value": 32655,
+      "label": "health-insurance complaints\nreceived by the Insurance\nOmbudsmen, 2024-25",
+      "source_text": "Statement H2, Health Insurance, 'Received during the period', row Total",
+      "page": "report p. 40 (PDF p. 49)"
+    }
+  ],
+  "dropped": {
+    "3.26 crore health claims handled": "IRDAI Annual Report 2024-25 is not in the repository (reports/review/RF.md, I4)",
+    "8% rejected outright": "same source, not in the repository",
+    "53,184 complaints to the Ombudsman": "not in the CIO report; all lines received is 53,102 (Statement L1G1H1, p. 34) and health 32,655 (Statement H2, p. 40); the owner prefers the health figure",
+    "71% complaints decided for the policyholder": "not found in Statement H2 (p. 40); from its row Total, (recommendations 9,418 + awards for the complainant 6,129) / (those + awards for the insurer 4,898) is 76.0%, so 71% is not this ratio. Not drawn."
+  },
+  "read_by": "agent AFIG, 28 Nov 2026, from the page image of PDF p. 49; the same value as reports/review/RF.md (I4) and reports/HEADLINE_NUMBERS.md R-I4"
+}

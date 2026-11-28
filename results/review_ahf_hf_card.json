@@ -1,0 +1,102 @@
+{
+  "repo": "dakshchpra12/bima-sahayak-ombudsman-awards",
+  "release_revision": "8f55e58cd373c7ae9292d37c6fe043fc0dcb7509",
+  "card_revision": "fb15e68daaf5eb6a01b5caeaf0c4751483b9232e",
+  "new_revision": "484d3b4b6673636a2c4c5727d2c3262952d4e3f3",
+  "private": false,
+  "commits": [
+    "8f55e58: B9 release (squashed)",
+    "fb15e68: README.md corrected",
+    "484d3b4: DATASHEET.md and MANIFEST.json refreshed (owner's approval, 28 Nov)"
+  ],
+  "api_logged_out_status": 200,
+  "text_files": {
+    "README.md": {
+      "bytes": 11342,
+      "sha256": "db93610db686ec5a811c6c634b76ba299142951863ecb2eca37e9e5e38763764",
+      "equals_local_build": true,
+      "manifest_entry_matches": true
+    },
+    "DATASHEET.md": {
+      "bytes": 11126,
+      "sha256": "470d3cff6862aeacdf4e3194173583a8b4186bffbf91c7f77c2b77eb9e88d1e2",
+      "equals_local_build": true,
+      "manifest_entry_matches": true
+    },
+    "MANIFEST.json": {
+      "bytes": 2542,
+      "sha256": "2c9a6d4c7606909f78b17f1097cf6cc883f92fea76bb0c7541a67976a6c61757"
+    }
+  },
+  "data_files": {
+    "award_duplicates.jsonl": {
+      "sha256": "1fc3fb8767db771ffdf045c3cecf0812a8ee636ba9f4fbc32f1463f041ef5c0a",
+      "unchanged_since_fb15e68": true,
+      "matches_manifest": true
+    },
+    "award_sources.csv": {
+      "sha256": "6a51635e45380654a8cc5da5a42a2bea607ad2ffbf091c38b65400a27bc5f4f4",
+      "unchanged_since_fb15e68": true,
+      "matches_manifest": true
+    },
+    "awards.duckdb": {
+      "sha256": "5b85e6bced2bb1af65c6a4d8e8a2a01fc66398cbbb8e1cd7d1c0f5c089a0133e",
+      "unchanged_since_fb15e68": true,
+      "matches_manifest": true
+    },
+    "awards.jsonl": {
+      "sha256": "37cae7af5fccbff9f8a23734d2097b502f23b3509c59f8217d695c07e98df1e1",
+      "unchanged_since_fb15e68": true,
+      "matches_manifest": true
+    },
+    "rebuild_award_corpus.py": {
+      "sha256": "a065b2eaca2d196fd4aeee332bddd70c4509b3ea22325a88491625b672f4538e",
+      "unchanged_since_fb15e68": true,
+      "matches_manifest": true
+    }
+  },
+  "gitattributes_unchanged": true,
+  "same_file_list_as_fb15e68": true,
+  "all_checks_pass": true,
+  "robots_fetch": {
+    "url": "https://www.cioins.co.in/robots.txt",
+    "request_utc": "2026-11-28T15:24:31Z",
+    "server_date": "Sat, 28 Nov 2026 15:24:35 GMT",
+    "client": "curl, user agent 'Mozilla/5.0 (compatible; research-client)', one GET, no redirects",
+    "status": 404,
+    "body_bytes": 0,
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reading": "no robots.txt exists",
+    "earlier_fetch": "RF, 2026-11-28T01:40:44Z, 404 (reports/review/RF.md)"
+  },
+  "_provenance": {
+    "script": "scripts\\review_ahf_hf_card_record.py",
+    "argv": [],
+    "git": {
+      "commit": "974796b6fa52",
+      "dirty": true,
+      "branch": "lead/ahf"
+    },
+    "seed": null,
+    "utc": "2026-11-28T15:35:56+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "docs\\AWARD_CORPUS_DATASHEET.md": {
+        "exists": true,
+        "bytes": 11126,
+        "sha256": "470d3cff6862aeac"
+      }
+    }
+  }
+}
