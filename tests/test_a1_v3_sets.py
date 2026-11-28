@@ -67,7 +67,6 @@ def test_scenario_inputs_are_read_as_amounts_by_the_scorer():
 @pytest.mark.skipif(not s5.LINES.exists(), reason="needs the parsed policy specs")
 def test_v3_sets_regenerate_identically():
     import make_a1_v3_sets as v3
-
     from bima.engine.claims import stage_order
     d = v3.dialogues()
     # The locked set's engine figures were computed in the cap-first stage order
