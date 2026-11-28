@@ -1,0 +1,4224 @@
+{
+  "synthetic": true,
+  "corpus": "October generator (bima.synth.bills, version 1), seed 11, 200 claims, one policy template; the claims of report section 7.4",
+  "summary": {
+    "claims": 200,
+    "payable_gt_0": 176,
+    "payable_0": 24,
+    "false_alarms_on_engine_answer": 0,
+    "pinned": 105,
+    "wide": 71,
+    "room_breach": 72,
+    "truth_minus_p_lo_rupees": {
+      "min": "0.39000000000000000000",
+      "max": "0.66000000000000000000",
+      "equal_to_0_50": 117,
+      "within_rs1": 176
+    },
+    "p_hi_minus_truth_on_wide_share_of_payable_median": 0.2531,
+    "width_share_of_bill_median_wide": 0.1538,
+    "width_share_of_bill_median_breach": 0.1525,
+    "caught": {
+      "-100": {
+        "all": {
+          "n": 176,
+          "caught": 176,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0214
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 71,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0513
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 72,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0507
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "-50": {
+        "all": {
+          "n": 176,
+          "caught": 176,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0214
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 71,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0513
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 72,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0507
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "-10": {
+        "all": {
+          "n": 176,
+          "caught": 176,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0214
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 71,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0513
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 72,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0507
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "-1": {
+        "all": {
+          "n": 176,
+          "caught": 176,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0214
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 71,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0513
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 72,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0507
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "1": {
+        "all": {
+          "n": 176,
+          "caught": 105,
+          "miss_rate": 0.4034,
+          "miss_wilson_95": [
+            0.3337,
+            0.4772
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 0,
+          "miss_rate": 1.0,
+          "miss_wilson_95": [
+            0.9487,
+            1.0
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 1,
+          "miss_rate": 0.9861,
+          "miss_wilson_95": [
+            0.9254,
+            0.9975
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "10": {
+        "all": {
+          "n": 176,
+          "caught": 109,
+          "miss_rate": 0.3807,
+          "miss_wilson_95": [
+            0.3122,
+            0.4542
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 4,
+          "miss_rate": 0.9437,
+          "miss_wilson_95": [
+            0.8639,
+            0.9779
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 5,
+          "miss_rate": 0.9306,
+          "miss_wilson_95": [
+            0.8475,
+            0.97
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "50": {
+        "all": {
+          "n": 176,
+          "caught": 161,
+          "miss_rate": 0.0852,
+          "miss_wilson_95": [
+            0.0523,
+            0.1358
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 56,
+          "miss_rate": 0.2113,
+          "miss_wilson_95": [
+            0.1324,
+            0.3197
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 57,
+          "miss_rate": 0.2083,
+          "miss_wilson_95": [
+            0.1305,
+            0.3157
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      },
+      "100": {
+        "all": {
+          "n": 176,
+          "caught": 171,
+          "miss_rate": 0.0284,
+          "miss_wilson_95": [
+            0.0122,
+            0.0648
+          ]
+        },
+        "wide": {
+          "n": 71,
+          "caught": 66,
+          "miss_rate": 0.0704,
+          "miss_wilson_95": [
+            0.0305,
+            0.1545
+          ]
+        },
+        "room_breach": {
+          "n": 72,
+          "caught": 67,
+          "miss_rate": 0.0694,
+          "miss_wilson_95": [
+            0.03,
+            0.1525
+          ]
+        },
+        "pinned": {
+          "n": 105,
+          "caught": 105,
+          "miss_rate": 0.0,
+          "miss_wilson_95": [
+            0.0,
+            0.0353
+          ]
+        }
+      }
+    }
+  },
+  "reproduces_gate_study_json": {
+    "per_pct_file_vs_now": {
+      "-100": [
+        176,
+        176
+      ],
+      "-50": [
+        176,
+        176
+      ],
+      "-10": [
+        176,
+        176
+      ],
+      "-1": [
+        176,
+        176
+      ],
+      "1": [
+        105,
+        105
+      ],
+      "10": [
+        109,
+        109
+      ],
+      "50": [
+        161,
+        161
+      ],
+      "100": [
+        171,
+        171
+      ]
+    },
+    "all_equal": true
+  },
+  "demo_scenarios": [
+    {
+      "id": "room_upgrade",
+      "gross": "261000",
+      "payable": "148275.00",
+      "p_lo": "148274.50",
+      "p_hi": "212850.50",
+      "width_rupees": "64576.00",
+      "width_share_of_bill": 0.2474,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "id": "within_entitlement",
+      "gross": "241000",
+      "payable": "212850.00",
+      "p_lo": "212849.50",
+      "p_hi": "212850.50",
+      "width_rupees": "1.00",
+      "width_share_of_bill": 0.0,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "id": "ped_repudiation",
+      "gross": "71500",
+      "payable": "0",
+      "p_lo": "64349.50",
+      "p_hi": "64350.50",
+      "width_rupees": "1.00",
+      "width_share_of_bill": 0.0
+    },
+    {
+      "id": "icu_high_value",
+      "gross": "601800",
+      "payable": "427500.00",
+      "p_lo": "427499.50",
+      "p_hi": "427500.50",
+      "width_rupees": "1.00",
+      "width_share_of_bill": 0.0,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    }
+  ],
+  "controls": {
+    "A_seven_seeds_x80": {
+      "claims": 560,
+      "distinct_claims": 560,
+      "false_alarms": 0,
+      "policy_template": "one (scripts/demo_synthetic_bills.spec_for)",
+      "distinct_policies_by_sum_insured": 5,
+      "distinct_engine_stage_patterns": 5,
+      "stage_patterns": {
+        "co_pay,non_payable_items": 286,
+        "co_pay,non_payable_items,room_rent_cap,room_rent_proportionate": 207,
+        "repudiated": 58,
+        "co_pay,non_payable_items,sum_insured_cap": 8,
+        "co_pay,non_payable_items,room_rent_cap,room_rent_proportionate,sum_insured_cap": 1
+      },
+      "wilson_95_upper_on_distinct": 0.006813
+    },
+    "B_twenty_seeds_x200": {
+      "claims": 4000,
+      "distinct_claims": 4000,
+      "false_alarms": 0,
+      "policy_template": "one (scripts/demo_synthetic_bills.spec_for)",
+      "distinct_policies_by_sum_insured": 5,
+      "distinct_engine_stage_patterns": 5,
+      "stage_patterns": {
+        "co_pay,non_payable_items": 1944,
+        "co_pay,non_payable_items,room_rent_cap,room_rent_proportionate": 1601,
+        "repudiated": 377,
+        "co_pay,non_payable_items,sum_insured_cap": 62,
+        "co_pay,non_payable_items,room_rent_cap,room_rent_proportionate,sum_insured_cap": 16
+      },
+      "wilson_95_upper_on_distinct": 0.000959
+    },
+    "union_A_B": {
+      "distinct_claims": 4560,
+      "in_both_sweeps": 0,
+      "wilson_95_upper_if_0_alarms": 0.000842
+    },
+    "sweep_A_overlap_with_gate_study_200": 80
+  },
+  "per_claim": [
+    {
+      "claim_id": "SGR-202407-5557",
+      "gross": "142495",
+      "payable": "124582.50",
+      "p_lo": "124582.00",
+      "p_hi": "124583.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202502-1981",
+      "gross": "321900",
+      "payable": "248183.34",
+      "p_lo": "248182.8076923076923076923077",
+      "p_hi": "286218.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202501-3084",
+      "gross": "131485",
+      "payable": "115537.50",
+      "p_lo": "115537.00",
+      "p_hi": "115538.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202407-1990",
+      "gross": "115120",
+      "payable": "101439.00",
+      "p_lo": "101438.50",
+      "p_hi": "101439.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202506-8754",
+      "gross": "465290",
+      "payable": "417870.00",
+      "p_lo": "417869.50",
+      "p_hi": "417870.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202508-3778",
+      "gross": "83795",
+      "payable": "71230.50",
+      "p_lo": "71230.00",
+      "p_hi": "71231.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202408-5364",
+      "gross": "202230",
+      "payable": "136539.00",
+      "p_lo": "136538.50",
+      "p_hi": "158076.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202403-9235",
+      "gross": "123270",
+      "payable": "105138.00",
+      "p_lo": "105137.50",
+      "p_hi": "105138.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202411-3692",
+      "gross": "107830",
+      "payable": "91359.00",
+      "p_lo": "91358.50",
+      "p_hi": "91359.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202508-3121",
+      "gross": "127585",
+      "payable": "110452.50",
+      "p_lo": "110452.00",
+      "p_hi": "110453.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202404-3171",
+      "gross": "705840",
+      "payable": "408083.14",
+      "p_lo": "408082.50000000000000000000",
+      "p_hi": "546399.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202401-8570",
+      "gross": "341375",
+      "payable": "136495.91",
+      "p_lo": "136495.37500000000000000000",
+      "p_hi": "190742.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202402-6405",
+      "gross": "129805",
+      "payable": "114835.50",
+      "p_lo": "114835.00",
+      "p_hi": "114836.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202401-5236",
+      "gross": "175525",
+      "payable": "94090.54",
+      "p_lo": "94090.000000000000000000000",
+      "p_hi": "128885.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202503-1864",
+      "gross": "64815",
+      "payable": "52474.50",
+      "p_lo": "52474.00",
+      "p_hi": "52475.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202409-7831",
+      "gross": "105410",
+      "payable": "50224.50",
+      "p_lo": "50224.00",
+      "p_hi": "79785.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202501-8594",
+      "gross": "230240",
+      "payable": "101422.32",
+      "p_lo": "101421.8846153846153846153846",
+      "p_hi": "172908.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202410-4194",
+      "gross": "345485",
+      "payable": "178673.54",
+      "p_lo": "178673.00000000000000000000",
+      "p_hi": "222656.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202401-9088",
+      "gross": "115050",
+      "payable": "99108.00",
+      "p_lo": "99107.50",
+      "p_hi": "99108.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202408-7087",
+      "gross": "474270",
+      "payable": "364946.89",
+      "p_lo": "364946.50000000000000000000",
+      "p_hi": "415404.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202405-3581",
+      "gross": "202880",
+      "payable": "59701.53",
+      "p_lo": "59701.000000000000000000000",
+      "p_hi": "133821.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": false
+      }
+    },
+    {
+      "claim_id": "YAS-202405-8697",
+      "gross": "170680",
+      "payable": "120321.02",
+      "p_lo": "120320.50000000000000000000",
+      "p_hi": "134469.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202407-9681",
+      "gross": "84175",
+      "payable": "69835.50",
+      "p_lo": "69835.00",
+      "p_hi": "69836.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202410-6483",
+      "gross": "240905",
+      "payable": "123710.54",
+      "p_lo": "123710.00000000000000000000",
+      "p_hi": "168197.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202407-3371",
+      "gross": "259900",
+      "payable": "133265.04",
+      "p_lo": "133264.50000000000000000000",
+      "p_hi": "179361.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202410-2121",
+      "gross": "229035",
+      "payable": "200173.50",
+      "p_lo": "200173.00",
+      "p_hi": "200174.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202506-4383",
+      "gross": "86665",
+      "payable": "72364.50",
+      "p_lo": "72364.00",
+      "p_hi": "72365.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202406-4701",
+      "gross": "459225",
+      "payable": "270000.00",
+      "p_lo": "269999.50",
+      "p_hi": "270000.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202409-5337",
+      "gross": "55110",
+      "payable": "42489.00",
+      "p_lo": "42488.50",
+      "p_hi": "42489.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202504-6059",
+      "gross": "94875",
+      "payable": "82435.50",
+      "p_lo": "82435.00",
+      "p_hi": "82436.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202401-9467",
+      "gross": "131520",
+      "payable": "114291.00",
+      "p_lo": "114290.50",
+      "p_hi": "114291.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202508-8786",
+      "gross": "99815",
+      "payable": "86557.50",
+      "p_lo": "86557.00",
+      "p_hi": "86558.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202506-4407",
+      "gross": "179780",
+      "payable": "120771.00",
+      "p_lo": "120770.50",
+      "p_hi": "147258.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202501-3119",
+      "gross": "154220",
+      "payable": "134658.00",
+      "p_lo": "134657.50",
+      "p_hi": "134658.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202408-9889",
+      "gross": "165150",
+      "payable": "122201.97",
+      "p_lo": "122201.50000000000000000000",
+      "p_hi": "136503.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202405-3990",
+      "gross": "165490",
+      "payable": "143667.00",
+      "p_lo": "143666.50",
+      "p_hi": "143667.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202501-3426",
+      "gross": "152790",
+      "payable": "106514.33",
+      "p_lo": "106513.8076923076923076923077",
+      "p_hi": "128862.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202504-4062",
+      "gross": "51365",
+      "payable": "45499.50",
+      "p_lo": "45499.00",
+      "p_hi": "45500.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202506-5726",
+      "gross": "121615",
+      "payable": "103234.50",
+      "p_lo": "103234.00",
+      "p_hi": "103235.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202506-7137",
+      "gross": "243235",
+      "payable": "182093.21",
+      "p_lo": "182092.75000000000000000000",
+      "p_hi": "202667.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202508-2709",
+      "gross": "298360",
+      "payable": "56250.02",
+      "p_lo": "56249.500000000000000000000",
+      "p_hi": "103500.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202401-4572",
+      "gross": "414200",
+      "payable": "370026.00",
+      "p_lo": "370025.50",
+      "p_hi": "370026.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202406-5028",
+      "gross": "127225",
+      "payable": "112612.50",
+      "p_lo": "112612.00",
+      "p_hi": "112613.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202404-6386",
+      "gross": "281320",
+      "payable": "146328.06",
+      "p_lo": "146327.50000000000000000000",
+      "p_hi": "205920.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202409-4773",
+      "gross": "59360",
+      "payable": "30109.50",
+      "p_lo": "30109.00",
+      "p_hi": "41688.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202501-3554",
+      "gross": "126585",
+      "payable": "111415.50",
+      "p_lo": "111415.00",
+      "p_hi": "111416.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202505-5174",
+      "gross": "169905",
+      "payable": "147397.50",
+      "p_lo": "147397.00",
+      "p_hi": "147398.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202501-5765",
+      "gross": "74440",
+      "payable": "60786.00",
+      "p_lo": "60785.50",
+      "p_hi": "60786.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202409-9284",
+      "gross": "165170",
+      "payable": "83211.03",
+      "p_lo": "83210.500000000000000000000",
+      "p_hi": "115299.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202405-1523",
+      "gross": "80395",
+      "payable": "71455.50",
+      "p_lo": "71455.00",
+      "p_hi": "71456.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202502-6453",
+      "gross": "155635",
+      "payable": "80483.53",
+      "p_lo": "80483.000000000000000000000",
+      "p_hi": "109022.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202407-8796",
+      "gross": "95775",
+      "payable": "80617.50",
+      "p_lo": "80617.00",
+      "p_hi": "80618.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202406-3017",
+      "gross": "153200",
+      "payable": "66485.02",
+      "p_lo": "66484.57692307692307692307692",
+      "p_hi": "126999.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202404-4466",
+      "gross": "181045",
+      "payable": "93132.51",
+      "p_lo": "93132.00000000000000000000004",
+      "p_hi": "108311.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202412-6566",
+      "gross": "63820",
+      "payable": "53649.00",
+      "p_lo": "53648.50",
+      "p_hi": "53649.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202501-4841",
+      "gross": "138985",
+      "payable": "123430.50",
+      "p_lo": "123430.00",
+      "p_hi": "123431.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202505-7388",
+      "gross": "148555",
+      "payable": "132601.50",
+      "p_lo": "132601.00",
+      "p_hi": "132602.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202503-1436",
+      "gross": "463975",
+      "payable": "414373.50",
+      "p_lo": "414373.00",
+      "p_hi": "414374.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202403-1933",
+      "gross": "364685",
+      "payable": "326146.50",
+      "p_lo": "326146.00",
+      "p_hi": "326147.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202402-1896",
+      "gross": "420975",
+      "payable": "214557.63",
+      "p_lo": "214557.00000000000000000000",
+      "p_hi": "349304.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202505-9266",
+      "gross": "117315",
+      "payable": "77700.37",
+      "p_lo": "77699.875",
+      "p_hi": "94280.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202503-6320",
+      "gross": "188270",
+      "payable": "164682.00",
+      "p_lo": "164681.50",
+      "p_hi": "164682.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202501-9076",
+      "gross": "144000",
+      "payable": "128259.00",
+      "p_lo": "128258.50",
+      "p_hi": "128259.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202505-8278",
+      "gross": "189325",
+      "payable": "97047.54",
+      "p_lo": "97047.00000000000000000000004",
+      "p_hi": "135554.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202410-9467",
+      "gross": "117240",
+      "payable": "102573.00",
+      "p_lo": "102572.50",
+      "p_hi": "102573.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202504-4666",
+      "gross": "126950",
+      "payable": "111726.00",
+      "p_lo": "111725.50",
+      "p_hi": "111726.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202504-2967",
+      "gross": "93210",
+      "payable": "79245.00",
+      "p_lo": "79244.50",
+      "p_hi": "79245.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202404-4692",
+      "gross": "92750",
+      "payable": "81810.00",
+      "p_lo": "81809.50",
+      "p_hi": "81810.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202404-5797",
+      "gross": "158165",
+      "payable": "141187.50",
+      "p_lo": "141187.00",
+      "p_hi": "141188.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202507-5305",
+      "gross": "89350",
+      "payable": "74880.00",
+      "p_lo": "74879.50",
+      "p_hi": "74880.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202410-1585",
+      "gross": "224425",
+      "payable": "68347.35",
+      "p_lo": "68346.85",
+      "p_hi": "122279.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202403-4493",
+      "gross": "118880",
+      "payable": "103833.00",
+      "p_lo": "103832.50",
+      "p_hi": "103833.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202508-4415",
+      "gross": "91445",
+      "payable": "77584.50",
+      "p_lo": "77584.00",
+      "p_hi": "77585.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202505-5060",
+      "gross": "377265",
+      "payable": "336199.50",
+      "p_lo": "336199.00",
+      "p_hi": "336200.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202502-9022",
+      "gross": "188530",
+      "payable": "97240.03",
+      "p_lo": "97239.49999999999999999999996",
+      "p_hi": "130248.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202411-3022",
+      "gross": "100435",
+      "payable": "87322.50",
+      "p_lo": "87322.00",
+      "p_hi": "87323.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202411-6434",
+      "gross": "83505",
+      "payable": "46198.51",
+      "p_lo": "46198.000000000000000000000",
+      "p_hi": "57893.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202407-2488",
+      "gross": "164300",
+      "payable": "89074.03",
+      "p_lo": "89073.50000000000000000000001",
+      "p_hi": "124974.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202503-1248",
+      "gross": "381050",
+      "payable": "270000.00",
+      "p_lo": "269999.50",
+      "p_hi": "270000.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202411-5791",
+      "gross": "97900",
+      "payable": "66723.75",
+      "p_lo": "66723.25",
+      "p_hi": "81306.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202503-1467",
+      "gross": "200750",
+      "payable": "149413.47",
+      "p_lo": "149413.00000000000000000000",
+      "p_hi": "163494.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202404-4680",
+      "gross": "103415",
+      "payable": "92371.50",
+      "p_lo": "92371.00",
+      "p_hi": "92372.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202503-6727",
+      "gross": "117665",
+      "payable": "102001.50",
+      "p_lo": "102001.00",
+      "p_hi": "102002.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202403-8322",
+      "gross": "114420",
+      "payable": "81264.47",
+      "p_lo": "81263.96153846153846153846154",
+      "p_hi": "97101.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202504-1885",
+      "gross": "141095",
+      "payable": "123628.50",
+      "p_lo": "123628.00",
+      "p_hi": "123629.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202501-3037",
+      "gross": "129135",
+      "payable": "114034.50",
+      "p_lo": "114034.00",
+      "p_hi": "114035.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202408-5516",
+      "gross": "156885",
+      "payable": "136795.50",
+      "p_lo": "136795.00",
+      "p_hi": "136796.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202505-9432",
+      "gross": "72845",
+      "payable": "51136.62",
+      "p_lo": "51136.11538461538461538461539",
+      "p_hi": "62339.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202404-8355",
+      "gross": "172340",
+      "payable": "87917.03",
+      "p_lo": "87916.500000000000000000000",
+      "p_hi": "121941.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202412-9001",
+      "gross": "145765",
+      "payable": "125932.50",
+      "p_lo": "125932.00",
+      "p_hi": "125933.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202504-2395",
+      "gross": "485680",
+      "payable": "295879.50",
+      "p_lo": "295879.00",
+      "p_hi": "421632.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202504-6647",
+      "gross": "254970",
+      "payable": "192443.97",
+      "p_lo": "192443.50000000000000000000",
+      "p_hi": "209142.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202412-8660",
+      "gross": "154890",
+      "payable": "105243.75",
+      "p_lo": "105243.25",
+      "p_hi": "125082.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202508-9492",
+      "gross": "125085",
+      "payable": "106465.50",
+      "p_lo": "106465.00",
+      "p_hi": "106466.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202407-9997",
+      "gross": "110545",
+      "payable": "91786.50",
+      "p_lo": "91786.00",
+      "p_hi": "91787.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202504-6735",
+      "gross": "122465",
+      "payable": "86067.71",
+      "p_lo": "86067.19230769230769230769231",
+      "p_hi": "100427.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202501-1876",
+      "gross": "150720",
+      "payable": "132003.00",
+      "p_lo": "132002.50",
+      "p_hi": "132003.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202407-6343",
+      "gross": "132455",
+      "payable": "89177.62",
+      "p_lo": "89177.125",
+      "p_hi": "111875.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202411-2937",
+      "gross": "194635",
+      "payable": "144341.22",
+      "p_lo": "144340.75000000000000000000",
+      "p_hi": "160025.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202406-3471",
+      "gross": "420430",
+      "payable": "375498.00",
+      "p_lo": "375497.50",
+      "p_hi": "375498.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202505-6613",
+      "gross": "101570",
+      "payable": "89505.00",
+      "p_lo": "89504.50",
+      "p_hi": "89505.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202508-3548",
+      "gross": "150395",
+      "payable": "133510.50",
+      "p_lo": "133510.00",
+      "p_hi": "133511.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202404-3419",
+      "gross": "144430",
+      "payable": "44427.52",
+      "p_lo": "44427.000000000000000000000",
+      "p_hi": "93483.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": false
+      }
+    },
+    {
+      "claim_id": "YAS-202412-9438",
+      "gross": "114100",
+      "payable": "97182.00",
+      "p_lo": "97181.50",
+      "p_hi": "97182.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202503-1803",
+      "gross": "121255",
+      "payable": "103576.50",
+      "p_lo": "103576.00",
+      "p_hi": "103577.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202505-9371",
+      "gross": "165580",
+      "payable": "141534.00",
+      "p_lo": "141533.50",
+      "p_hi": "141534.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202407-6049",
+      "gross": "32380",
+      "payable": "24534.00",
+      "p_lo": "24533.50",
+      "p_hi": "24534.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202402-2392",
+      "gross": "120795",
+      "payable": "106204.50",
+      "p_lo": "106204.00",
+      "p_hi": "106205.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202410-4351",
+      "gross": "94605",
+      "payable": "83533.50",
+      "p_lo": "83533.00",
+      "p_hi": "83534.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202505-7344",
+      "gross": "116895",
+      "payable": "101110.50",
+      "p_lo": "101110.00",
+      "p_hi": "101111.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202503-1799",
+      "gross": "164950",
+      "payable": "114312.48",
+      "p_lo": "114311.9615384615384615384616",
+      "p_hi": "138762.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202502-8354",
+      "gross": "99965",
+      "payable": "85063.50",
+      "p_lo": "85063.00",
+      "p_hi": "85064.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202403-3397",
+      "gross": "208950",
+      "payable": "43218.03",
+      "p_lo": "43217.500000000000000000000",
+      "p_hi": "116793.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": false
+      }
+    },
+    {
+      "claim_id": "NAR-202401-8719",
+      "gross": "77745",
+      "payable": "65875.50",
+      "p_lo": "65875.00",
+      "p_hi": "65876.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202408-4708",
+      "gross": "257750",
+      "payable": "136772.05",
+      "p_lo": "136771.50000000000000000000",
+      "p_hi": "187020.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202507-3545",
+      "gross": "41995",
+      "payable": "30415.50",
+      "p_lo": "30415.00",
+      "p_hi": "30416.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202503-7891",
+      "gross": "111500",
+      "payable": "99270.00",
+      "p_lo": "99269.50",
+      "p_hi": "99270.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202409-1103",
+      "gross": "84905",
+      "payable": "72112.50",
+      "p_lo": "72112.00",
+      "p_hi": "72113.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202404-9839",
+      "gross": "178225",
+      "payable": "92315.54",
+      "p_lo": "92315.00000000000000000000002",
+      "p_hi": "128714.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202412-4212",
+      "gross": "148695",
+      "payable": "132763.50",
+      "p_lo": "132763.00",
+      "p_hi": "132764.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202411-1852",
+      "gross": "98325",
+      "payable": "87394.50",
+      "p_lo": "87394.00",
+      "p_hi": "87395.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202502-1868",
+      "gross": "77740",
+      "payable": "65124.00",
+      "p_lo": "65123.50",
+      "p_hi": "65124.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202402-3701",
+      "gross": "395890",
+      "payable": "270000.00",
+      "p_lo": "269999.50",
+      "p_hi": "270000.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202408-2892",
+      "gross": "228510",
+      "payable": "172480.45",
+      "p_lo": "172480.00000000000000000000",
+      "p_hi": "193221.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202408-1109",
+      "gross": "59700",
+      "payable": "37237.50",
+      "p_lo": "37237.00",
+      "p_hi": "44856.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202405-9109",
+      "gross": "572450",
+      "payable": "270000.00",
+      "p_lo": "269999.50",
+      "p_hi": "270000.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202404-8045",
+      "gross": "240540",
+      "payable": "161514.00",
+      "p_lo": "161513.50",
+      "p_hi": "190890.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202502-9950",
+      "gross": "138640",
+      "payable": "120357.00",
+      "p_lo": "120356.50",
+      "p_hi": "120357.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202503-9268",
+      "gross": "213255",
+      "payable": "188365.50",
+      "p_lo": "188365.00",
+      "p_hi": "188366.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202503-4669",
+      "gross": "580900",
+      "payable": "224060.37",
+      "p_lo": "224059.75000000000000000000",
+      "p_hi": "433782.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202504-8245",
+      "gross": "513710",
+      "payable": "457848.00",
+      "p_lo": "457847.50",
+      "p_hi": "457848.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202408-1212",
+      "gross": "514255",
+      "payable": "270000.00",
+      "p_lo": "269999.50",
+      "p_hi": "270000.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202503-6797",
+      "gross": "105495",
+      "payable": "73470.37",
+      "p_lo": "73469.875",
+      "p_hi": "79988.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202508-8630",
+      "gross": "583560",
+      "payable": "310278.14",
+      "p_lo": "310277.50000000000000000000",
+      "p_hi": "452646.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202503-5982",
+      "gross": "123980",
+      "payable": "107487.00",
+      "p_lo": "107486.50",
+      "p_hi": "107487.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202410-8065",
+      "gross": "415770",
+      "payable": "369909.00",
+      "p_lo": "369908.50",
+      "p_hi": "369909.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202404-3139",
+      "gross": "81970",
+      "payable": "66888.00",
+      "p_lo": "66887.50",
+      "p_hi": "66888.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202508-6614",
+      "gross": "153345",
+      "payable": "134914.50",
+      "p_lo": "134914.00",
+      "p_hi": "134915.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202410-5714",
+      "gross": "261845",
+      "payable": "194093.21",
+      "p_lo": "194092.75000000000000000000",
+      "p_hi": "215213.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202406-4727",
+      "gross": "82235",
+      "payable": "69844.50",
+      "p_lo": "69844.00",
+      "p_hi": "69845.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202402-6135",
+      "gross": "203020",
+      "payable": "151189.47",
+      "p_lo": "151189.00000000000000000000",
+      "p_hi": "166779.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202410-7766",
+      "gross": "168815",
+      "payable": "117876.48",
+      "p_lo": "117875.9615384615384615384616",
+      "p_hi": "143393.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202406-6106",
+      "gross": "136215",
+      "payable": "49946.85",
+      "p_lo": "49946.35",
+      "p_hi": "108257.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": false
+      }
+    },
+    {
+      "claim_id": "FOR-202501-5785",
+      "gross": "105080",
+      "payable": "90450.00",
+      "p_lo": "90449.50",
+      "p_hi": "90450.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202404-3680",
+      "gross": "390510",
+      "payable": "348210.00",
+      "p_lo": "348209.50",
+      "p_hi": "348210.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202502-2240",
+      "gross": "121325",
+      "payable": "107005.50",
+      "p_lo": "107005.00",
+      "p_hi": "107006.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202404-9732",
+      "gross": "436545",
+      "payable": "390370.50",
+      "p_lo": "390370.00",
+      "p_hi": "390371.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202401-9900",
+      "gross": "92755",
+      "payable": "80914.50",
+      "p_lo": "80914.00",
+      "p_hi": "80915.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202501-3371",
+      "gross": "121470",
+      "payable": "103941.00",
+      "p_lo": "103940.50",
+      "p_hi": "103941.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202504-3900",
+      "gross": "160910",
+      "payable": "48682.02",
+      "p_lo": "48681.500000000000000000000",
+      "p_hi": "93519.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202501-6835",
+      "gross": "93240",
+      "payable": "80685.00",
+      "p_lo": "80684.50",
+      "p_hi": "80685.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202507-5724",
+      "gross": "164245",
+      "payable": "113691.37",
+      "p_lo": "113690.875",
+      "p_hi": "135887.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202406-6809",
+      "gross": "419310",
+      "payable": "376560.00",
+      "p_lo": "376559.50",
+      "p_hi": "376560.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202506-9538",
+      "gross": "128535",
+      "payable": "93659.23",
+      "p_lo": "93658.74999999999999999999997",
+      "p_hi": "104792.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202506-1001",
+      "gross": "37460",
+      "payable": "29403.00",
+      "p_lo": "29402.50",
+      "p_hi": "29403.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202504-6747",
+      "gross": "37125",
+      "payable": "31774.50",
+      "p_lo": "31774.00",
+      "p_hi": "31775.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "FOR-202503-8754",
+      "gross": "173095",
+      "payable": "155056.50",
+      "p_lo": "155056.00",
+      "p_hi": "155057.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202508-7551",
+      "gross": "182790",
+      "payable": "54195.02",
+      "p_lo": "54194.500000000000000000000",
+      "p_hi": "114372.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": false
+      }
+    },
+    {
+      "claim_id": "MAX-202503-3031",
+      "gross": "166835",
+      "payable": "145282.50",
+      "p_lo": "145282.00",
+      "p_hi": "145283.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202507-5685",
+      "gross": "95660",
+      "payable": "83628.00",
+      "p_lo": "83627.50",
+      "p_hi": "83628.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202407-5457",
+      "gross": "535450",
+      "payable": "273649.16",
+      "p_lo": "273648.50000000000000000000",
+      "p_hi": "427725.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "LIL-202406-9811",
+      "gross": "44860",
+      "payable": "25123.00",
+      "p_lo": "25122.500000000000000000000",
+      "p_hi": "31491.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202506-5886",
+      "gross": "157875",
+      "payable": "84291.54",
+      "p_lo": "84291.00000000000000000000001",
+      "p_hi": "125366.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202405-3496",
+      "gross": "82330",
+      "payable": "70254.00",
+      "p_lo": "70253.50",
+      "p_hi": "70254.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202409-6073",
+      "gross": "125890",
+      "payable": "109575.00",
+      "p_lo": "109574.50",
+      "p_hi": "109575.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAX-202411-5186",
+      "gross": "134975",
+      "payable": "93915.02",
+      "p_lo": "93914.500000000000000000000",
+      "p_hi": "114881.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202505-4161",
+      "gross": "207565",
+      "payable": "80704.15",
+      "p_lo": "80703.625000000000000000000",
+      "p_hi": "124592.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": false,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "NAR-202507-4058",
+      "gross": "129175",
+      "payable": "109138.50",
+      "p_lo": "109138.00",
+      "p_hi": "109139.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202407-9837",
+      "gross": "89975",
+      "payable": "78691.50",
+      "p_lo": "78691.00",
+      "p_hi": "78692.00",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "YAS-202501-7722",
+      "gross": "130650",
+      "payable": "116568.00",
+      "p_lo": "116567.50",
+      "p_hi": "116568.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "KDA-202404-1016",
+      "gross": "154940",
+      "payable": "113222.97",
+      "p_lo": "113222.50000000000000000000",
+      "p_hi": "126126.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "MAN-202408-2267",
+      "gross": "145635",
+      "payable": "98746.87",
+      "p_lo": "98746.375",
+      "p_hi": "120389.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "RHC-202409-4960",
+      "gross": "334270",
+      "payable": "299709.00",
+      "p_lo": "299708.50",
+      "p_hi": "299709.50",
+      "room_breach": false,
+      "proportionate": false,
+      "pinned": true,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": true,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "SGR-202401-8293",
+      "gross": "121025",
+      "payable": "66561.52",
+      "p_lo": "66561.000000000000000000000",
+      "p_hi": "78116.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202412-6001",
+      "gross": "150700",
+      "payable": "113068.48",
+      "p_lo": "113068.00000000000000000000",
+      "p_hi": "118989.50",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": true,
+        "50": true,
+        "100": true
+      }
+    },
+    {
+      "claim_id": "APL-202402-6927",
+      "gross": "219465",
+      "payable": "165183.70",
+      "p_lo": "165183.25000000000000000000",
+      "p_hi": "186458.00",
+      "room_breach": true,
+      "proportionate": true,
+      "pinned": false,
+      "self_flag": false,
+      "caught": {
+        "-100": true,
+        "-50": true,
+        "-10": true,
+        "-1": true,
+        "1": false,
+        "10": false,
+        "50": true,
+        "100": true
+      }
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\gate_interval_position.py",
+    "argv": [
+      "--out",
+      "results/gate_interval_position_v1icu.json"
+    ],
+    "git": {
+      "commit": "28d0b99e0dad",
+      "dirty": true,
+      "branch": "lead/rb"
+    },
+    "seed": 11,
+    "utc": "2026-11-28T02:01:15+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "src\\bima\\eval\\gate.py": {
+        "exists": true,
+        "bytes": 25648,
+        "sha256": "d3ee3d889bdeb0d8"
+      },
+      "src\\bima\\engine\\claims.py": {
+        "exists": true,
+        "bytes": 20242,
+        "sha256": "ad1aae4b072317e3"
+      },
+      "results\\gate_study.json": {
+        "exists": true,
+        "bytes": 4833,
+        "sha256": "15236b9e7af44128"
+      },
+      "results\\gate_soundness.json": {
+        "exists": true,
+        "bytes": 4664,
+        "sha256": "a6c3318c87cf4766"
+      },
+      "prototype\\scenarios.json": {
+        "exists": true,
+        "bytes": 7312,
+        "sha256": "06e15ab7783fc227"
+      }
+    }
+  }
+}
