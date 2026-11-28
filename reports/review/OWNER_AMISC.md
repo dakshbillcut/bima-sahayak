@@ -80,12 +80,12 @@ NEW: "Not run: Opus 4.5 and Fable 5.2 at low effort on B3 (refused by the pre-se
 OLD: Figure 1.1 summarises the scale of the issue in 2024-25, based on the IRDAI and Insurance Ombudsman annual reports [1, 2].
 NEW: Figure 1.1 summarises health-insurance complaints to the Insurance Ombudsman in 2024-25, from the annual report of the Council for Insurance Ombudsmen [2].
 OLD (figure, four boxes): 3.26 crore health claims handled | 8% rejected outright | 53,184 complaints to the Ombudsman | 71% complaints decided for the policyholder
-NEW (figure, four boxes): 32,655 health-insurance complaints received | 29,156 complaints disposed of | 6,129 awards for the complainant | 4,898 awards for the insurer
+NEW (figure): one box, "32,655 health-insurance complaints received by the Insurance Ombudsmen, 2024-25", as AFIG drew it (`docs/paper/end_sem/figures/fig_1_1_health_complaints.png`, values in `docs/paper/end_sem/figures/sources/fig_1_1_cio_2024_25.json`). Optional, if the owner wants more than one box: three more values from the same total row of Statement H2, p. 40, each printed there: 29,156 complaints disposed of; 6,129 awards for the complainant; 4,898 awards for the insurer.
 OLD (caption): Figure 1.1: Health insurance claims and Ombudsman complaints in India, 2024-25.
 NEW (caption): Figure 1.1: Health-insurance complaints to the Insurance Ombudsman in India, 2024-25 (Council for Insurance Ombudsmen, Annual Report 2024-25, Statement H2, p. 40). All lines of insurance together, 53,102 complaints were received (Statement L1G1H1, p. 34).
 OLD (references): [1] Insurance Regulatory and Development Authority of India: Annual Report 2024-25.
 NEW (references): delete [1]; it is cited only here. Renumber the later references (every citation number falls by one), or, if the source cannot be renumbered, keep the numbering and tell the lead, who will restate the new references [24] to [28] accordingly.
-Note: what was kept and dropped, and why, is under "Figure 1.1 sources" (New evidence). The health figure (32,655, p. 40) is used, as the owner prefers, because the figure is about health insurance; 53,102 counts life and general insurance too and is given in the caption. All four values are printed in the total row of Statement H2 (no value is computed). This replaces RJ's P03 ("32.6 million"): the box is dropped. Figure drawn by AFIG (`scripts/make_report_figures.py`); the lead passes these four values on.
+Note: what was kept and dropped, and why, is under "Figure 1.1 sources" (New evidence). The health figure (32,655, p. 40) is used, as the owner prefers, because the figure is about health insurance; 53,102 counts life and general insurance too and is given in the caption. Every value is printed in the total row of Statement H2 (none is computed). This replaces RJ's P03 ("32.6 million"): the box is dropped. Figure drawn by AFIG (`scripts/make_report_figures.py`); the lead passes these four values on.
 
 **P91 (amends P91) · References [26] to [28] · J-cite**
 OLD (P91 NEW): [26] Yao, S., Shinn, N., Razavi, P., Narasimhan, K.: τ-bench: A benchmark for tool-agent-user interaction in real-world domains. arXiv:2406.12045 (2024).
@@ -136,7 +136,23 @@ NEW: AI assistance. The code and the experiments were built with Claude Code age
 | Wider timing search | scratchpad only (no file committed) | 1,806 JSON and JSONL files under `runs/` (both checkouts) and `results/` scanned for timing-named fields. Settlement-task hits: the pilot above; `results/model_ladder*.json` cell wall time (4 workers in parallel, so not per call); `runs/trackB_a1_scaled/*.rows.jsonl` `latency_ms` (every row equals the arm mean, so not per call). Other hits are B7 bill readers, encoders' training time, A1 assistant dialogues: not settlement | 0 |
 | A3 market on the 110 | `results/a3_market_flags_110.json` (S1, `4f6f4ee`), now the screen's population | tests `ce73307`, code `3f2704e` | 0 |
 | arXiv author lists | fetch log below | `curl` of the three abstract pages, 2-s gap, user agent without personal data; `citation_author` meta tags | 0 |
-| Figure 1.1 sources | [filled below] | | 0 |
+| Figure 1.1 sources | not committed (OCR text in the session scratchpad) | CIO Annual Report 2024-25 (`data/raw/cio_awards/annualreports__AnnualReport2024-2025.pdf`, sha256 d88e53dbca0e2a3d, scanned, no text layer): all 98 pages OCR'd locally (RapidOCR 1.4.4, installed in the scratchpad only, upright and rotated pages), plus a visual check of the preface (PDF p. 7), Statement L1G1H1 (p. 34) and Statement H2 (p. 40). Every other document on disk: text layer of 7,505 PDF and text files under the data checkout's `data/raw` and `data/manual`, the worktree's `data/manual`, `docs` and `reports`, and the main checkout's `docs`, searched for 3.26 crore, 32.6 million, 53,184, 71% beside favour/policyholder/complainant/award, and 8% beside reject/repudiat/denied/disallow. Results below | 0 |
+
+Figure 1.1 sources, what was found:
+- **53,184**: in no document on disk except the report itself and the review records. The CIO report gives
+  53,102 complaints received, all lines (Statement L1G1H1, report p. 34; also the preface, PDF p. 7: "received a
+  total of 53102 complaints out of which 48898 were disposed of") and 32,655 for health (Statement H2, p. 40).
+  The health figure is used.
+- **71%**: not in the CIO report (OCR of all 98 pages: no "71%"; the percentages printed are office-level shares,
+  the preface's 81%, 44%, 38%, 76% and 72%, and the like) and in no other document on disk. Shares that can be
+  computed from Statement H2 are not 71%: recommendations plus awards for the complainant over those plus awards
+  for the insurer, (9,418 + 6,129) / 20,445 = 76.0%; awards for the complainant over all awards, 6,129 / 11,027
+  = 55.6%. Dropped.
+- **3.26 crore** (or 32.6 million): in no document on disk except the report and the review records. Dropped.
+- **8% rejected**: no national figure on disk. The only "8%" beside a rejection word outside award texts are
+  single insurers' public disclosures (ManipalCigna, 2024-25: 25,035 claims repudiated, 8%; New India, 2023-24, TPA-wise table:
+  11,358, 8%), which are not a national health-claims figure; award texts use 8% as an interest rate. Dropped.
+- OCR can misread a digit, so "not found" in the scanned CIO report rests on OCR plus the three pages read by eye.
 
 arXiv fetch log (28 Nov 2026, UTC):
 ```
@@ -200,7 +216,9 @@ Rows for the lead to apply (the files are not edited here).
 - `docs/PAPER_FACTS.md`, front matter: title "Bima Sahayak: Policy-Grounded Computation and Verification for Indian
   Health-Insurance Claims"; AI-assistance statement P102; references [26] to [28] as P91 above (authors checked
   against arXiv 28 Nov).
-- `docs/PAPER_FACTS.md`, Figure 1.1: [filled below].
+- `docs/PAPER_FACTS.md`, Figure 1.1: "32,655 health-insurance complaints received by the Insurance Ombudsmen in
+  2024-25 (CIO Annual Report 2024-25, Statement H2, report p. 40; all lines 53,102, Statement L1G1H1, p. 34). The
+  report's 3.26 crore, 8%, 53,184 and 71% were dropped: none is in any document on disk (search of 28 Nov)."
 - `docs/LIMITATIONS.md`, Track A: "Non-payable matcher vocabulary: 'MRD charges', 'N-95 mask', 'Respirometer' and
   'Food charges' (IRDAI List I items) are not matched, so the engine pays them; no change (owner, 28 Nov, §5 item
   5), because the B7 bill generator draws from the same table. Source: `reports/A2_awards_engine_check.md`,
@@ -235,7 +253,10 @@ Rows for the lead to apply (the files are not edited here).
    latency not measured on B3, pilot timings quoted; grid and cost scripts re-run on what exists.
 3. Pages 1 to 6: **open (owner applies)**. P97, P98 kept as old → new; P100 corrected; AI statement P102 added.
 4. Title: **resolved** (P101).
-6. Figure 1.1 sources: [filled below].
+6. Figure 1.1 sources: **resolved**. 32,655 (health, p. 40) replaces 53,184; 53,102 (all lines, p. 34) goes in
+   the caption; 3.26 crore, 8% and 71% are dropped because no document on disk has them; reference [1] (IRDAI
+   Annual Report) is no longer cited. The IRDAI Annual Report 2024-25 is still not in the repository; if the owner
+   adds it, the claims figures can come back with their page.
 8. Repository availability: **resolved** (kept private, on request; cite "[TAG]", which the lead fills).
 9. References [26] to [28]: **resolved** (authors checked against arXiv; venues as the owner gives them).
 12. Second reader for the 80 awards: **closed by decision** (single annotator, stated in the paper).
