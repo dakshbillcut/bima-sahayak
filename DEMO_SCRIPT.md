@@ -432,15 +432,15 @@ and **I have checked these against the letter**, then **Check my claim**.
 
 Read the four figures across the top:
 
-> The bill is ₹1,68,500. The policy should pay ₹1,38,400. The insurer paid
-> ₹1,18,260. So ₹20,140 may be owed.
+> The bill is ₹1,68,500. The policy should pay ₹1,40,000. The insurer paid
+> ₹1,18,260. So ₹21,740 may be owed.
 
 Point at the deductions table, row by row:
 
 > Gloves, ₹500: consistent, they are on the regulator's non-payable list. Room
 > rent, ₹10,000: consistent, the room was ₹12,500 a day against a limit of
 > ₹10,000. The proportionate deduction is where it goes wrong: the policy
-> supports ₹19,600 and the insurer took ₹23,600, so ₹4,000 is not supported.
+> supports ₹18,000 and the insurer took ₹23,600, so ₹5,600 is not supported.
 > And a co-payment of ₹13,140, when neither the schedule nor the wording has a
 > co-pay at all.
 
@@ -450,11 +450,11 @@ Point at the **unclear** row:
 > the hospital's tariff, which we have not seen, and the screen names the
 > document that would settle it.
 
-Scroll to **Your bill, line by line** and point at the note about ₹1,600:
+Scroll to **Your bill, line by line** and point at the lab line:
 
-> One place where we are stricter on the patient than the regulator's 2020
-> norm: our default scales the lab charges, ₹1,600 here. The screen says so
-> and tells you which definition to read in your policy.
+> The lab charges are not scaled. This policy's own definition of associated
+> medical expenses leaves out pharmacy, implants and diagnostics, as the
+> regulator's 2020 norm asks, and the deduction row lists the heads it spared.
 
 Click **Prepare my claim pack**:
 
@@ -488,8 +488,8 @@ lines against the bill** and **Check my claim** (no insurer letter):
 Stay on **My claim** after **Check my claim**. In the red note ("2 deduction(s)
 are not supported"), click **Write the appeal letter**.
 
-> Nothing is typed again. The policy pays ₹1,38,400 on these terms; the insurer
-> paid ₹1,18,260; the shortfall is ₹20,140. Two deductions are disputed: ₹4,000
+> Nothing is typed again. The policy pays ₹1,40,000 on these terms; the insurer
+> paid ₹1,18,260; the shortfall is ₹21,740. Two deductions are disputed: ₹5,600
 > of the proportionate deduction, and a 10% co-pay this policy does not have.
 > The ones the policy does support are conceded, not disputed.
 

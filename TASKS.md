@@ -63,7 +63,7 @@ they still say IN PROGRESS, this table is the current state.
 | Non-payable matcher vocabulary | owner decision, then lead | "MRD charges" (List I "Medical records"), "N-95 mask" ("Mask"), "Respirometer" ("Spirometre"), "Food charges" are not matched; any change must be versioned: the B7 bill generator samples from this table (RAW) |
 | Engine rules the awards show missing | lead | waiting period on an enhanced sum insured; initial waiting period tested on onset date; sub-limits scoped by treatment (surgery versus chemotherapy); reasonable-and-customary limits (out of scope by design, say so) (RAW) |
 | Corpus: re-segment multi-award records | lead | GIC Mediclaim books (8/80 in the sample) (RAW) |
-| Datasheet "rate-limited" wording | owner decides (it is also the Hugging Face card) | replace with what the code did (RF) |
+| ~~Datasheet "rate-limited" wording~~ **done 28 Nov** | owner / AHF | replaced with the owner's wording in the datasheet, `docs/PERMISSIONS.md` and on the Hugging Face Hub (README at `fb15e68`; DATASHEET.md and MANIFEST.json at `484d3b4`, data files unchanged, read back logged out); cioins.co.in/robots.txt returned 404 on 28 Nov (N-B9-3) |
 | Owner's optional items | owner | REPORT_FOR_REVIEW, combined report, item 8 |
 
 ---

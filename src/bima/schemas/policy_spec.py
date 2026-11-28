@@ -118,6 +118,15 @@ class RoomRentRule(BaseModel):
             "settled amount by tens of thousands of rupees."
         ),
     )
+    #: Whether an ICU stay above the ICU cap scales the associated heads.
+    #: False where the wording carries IRDAI's June 2020 clause 7 ("Insurers
+    #: are not permitted to apply proportionate deduction for 'ICU charges'",
+    #: IRDAI/HLT/REG/CIR/151/06/2020, p. 1), e.g. "Proportionate deductions
+    #: are not applicable for ICU charges". Added 28 Nov 2026 (review AREG);
+    #: older specs load with it not stated, which keeps the engine's earlier
+    #: behaviour (and every stored benchmark key) and adds a warning.
+    proportionate_deduction_on_icu_stay: Sourced[bool | None] = Field(
+        default_factory=lambda: _not_stated())
 
 
 class CoPay(BaseModel):

@@ -47,6 +47,12 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "co_pay": {
   "value": null,
   "evidence": [],
@@ -114,15 +120,31 @@
   },
   "proportionate_deduction_excluded_heads": {
    "value": [
-    "doctor",
-    "icu"
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
    ],
    "evidence": [
     {
      "doc_id": "8bb4bb302e23536c",
      "page": 5,
-     "clause_id": "proportionate_exempt_heads",
-     "quote": "shall not be applied on ICU charges. Proportionate deduction shall be applied on the following Associated medical expenses:  Doctor’s fees / Consultant fees/RMO fees  Nursing expenses including administration charges/ transfusion charges/ injection charges  Surgeon fees / Asst Surgeon fees  Anes",
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "on to the difference in room rent. Such Associated medical expenses do not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": false,
+   "evidence": [
+    {
+     "doc_id": "8bb4bb302e23536c",
+     "page": 5,
+     "clause_id": "proportionate_icu",
+     "quote": "implants and medical devices and cost of diagnostics. Also, proportionate deduction shall not be applied on ICU charges. Proportionate deduction shall be applied on the f",
      "bbox": null
     }
    ],

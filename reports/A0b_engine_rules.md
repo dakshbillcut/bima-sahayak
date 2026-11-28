@@ -10,8 +10,8 @@ The regulatory reading behind each item is in `docs/REGULATORY_FINDINGS.md`.
 | L8(d) non-payable citation | Done: the 2024 text carries no list, so the 2020 citation stays, marked superseded |
 | L8(e) Annexure 30 in force | Done: no document held supersedes it; recorded in `claims/writer.py` and `api/preauth.py` |
 | L8(c) insurers' claim forms | Done: 3 insurers, field-by-field table |
-| L9 exempt heads | Not settled: the 2020 guideline (194/07/2020, supplied 27 Nov) has no rule on proportionate deduction, nor does the Health MC 2024; the Standardization MC 2020 spares only medicines and the June 2020 norm spared diagnostics; default unchanged, range kept (`docs/REGULATORY_FINDINGS.md` §5) |
-| Mixed ward + ICU | No primary-source rule found; limitation kept, behaviour unchanged |
+| L9 exempt heads | Not settled: the 2020 guideline (194/07/2020, supplied 27 Nov) has no rule on proportionate deduction, nor does the Health MC 2024; the Standardization MC 2020 spares only medicines and the June 2020 norm spared diagnostics; default unchanged, range kept (`docs/REGULATORY_FINDINGS.md` §5). *28 Nov (AREG):* the June 2020 circular is now held; its clause 4 is quoted with page in the engine warning, and the parser reads the spared heads from 20 wordings that carry the 2020 definition (§7 below) |
+| Mixed ward + ICU | No primary-source rule found; limitation kept, behaviour unchanged. *28 Nov (AREG):* clause 7 of the June 2020 circular (no proportionate deduction for ICU charges) is applied where the wording carries it; otherwise warned (§7) |
 
 ## 1. Re-runs on main after the Excl02 switch (1bce868)
 
@@ -130,3 +130,31 @@ investigations. A mixed ward-ICU stay is still priced on one rate and one limit.
 Full suite, ruff and `scripts/verify_silent_bugs.py`: see the branch's final report. The gate
 soundness sweep (`scripts/gate_soundness_sweep.py`) is unchanged: 0 false alarms in 560 and in
 4,000 (its generator bills no ambulance).
+
+## 7. The June 2020 norms, now held (review AREG, 28 Nov 2026)
+
+Branch `lead/areg`. The circular IRDAI/HLT/REG/CIR/151/06/2020 ("Norms on Proportionate
+Deductions", 11 June 2020, 2 pages, SHA-256 `8b786b22...e938ec`) was supplied by the owner on
+28 Nov. Its clauses 3 to 9, verbatim with pages, are in `docs/REGULATORY_FINDINGS.md` §5a; each
+quote is checked against the PDF's text layer by `tests/test_proportionate_norms_151.py` (skipped
+where the gitignored PDF is absent) and `scripts/review_areg_evidence.py`.
+
+| Clause | Text (abridged; full in §5a) | Engine before | Engine now |
+|---|---|---|---|
+| 4 (p. 1) | pharmacy and consumables, implants and medical devices, diagnostics may not be "associate medical expenses" | default spared heads pharmacy, consumables, implants, ambulance; warning without a source | default unchanged; warning quotes clause 4 with page, gives the payable with diagnostics spared as well, and states clause 8 and the superseded listing; the parser reads the spared heads of a wording's own 2020 definition (20 of 130 documents, 18 of the 110) |
+| 6 (p. 1) | no proportionate deduction where the hospital does not follow differential billing | input `hospital_differential_billing` (RD); quote from a policy wording | same input; the warning quotes IRDAI's clause 6 with page, then the wordings |
+| 7 (p. 1) | no proportionate deduction for "ICU charges" | ICU line never scaled; an ICU stay above its cap scales the associated heads | unchanged when the record is silent, with a warning quoting clause 7 and the payable without it; field `proportionate_deduction_on_icu_stay` (False where the wording carries clause 7: 5 of 130 documents, 4 of the 110) switches it off in the engine and gate v2 |
+| 8 (p. 2) | products filed from 1 Oct 2020; renewals from 1 Apr 2021 | — | stated in every warning that quotes clauses 4, 6 or 7 |
+
+**What moved.** No B3 or B7 key: the engine reproduces every stored key in v1, v2_wait and v2_both
+(B3 dev 60 / 60, test 300 / 300, hard 100 / 100, B7 200 / 200; `results/review_areg.json`). Every
+benchmark spec states its spared heads, so the clause 4 warning never fires on them. If clause 7
+were the default, B3 test 16 / 300, dev 6 / 60, hard 8 / 100 and B7 12 / 200 keys would rise
+(test: Rs 4,175 to Rs 1,00,009); this is a sensitivity, not applied. The re-parse of the 130
+wordings (commit 8c82b1c) moves: 85 of 26,000 standard-basket payouts (2 specs, Oriental ART and
+Star Net Plus; `results/spec_change_areg_28nov.json`); A3 market flags on the 110 from 16 to 18
+policies (24 to 26 flags; the "proportionate deduction on every head" term now flags ReAssure 2.0
+and Star Accident Care, because 7 of the market's policies now state spared heads;
+`results/a3_market_flags_110.json`); V1 fill rate of exempt heads on all 130 from 0.8% to 15.4%
+(`results/v1_step1_parse.json`); and the A4 "My claim" worked example (Star Net Plus) from
+Rs 1,38,400 to Rs 1,40,000 payable (investigation now spared under the wording's own definition).

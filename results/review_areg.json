@@ -1,0 +1,1827 @@
+{
+  "circular": {
+    "on_disk": true,
+    "path": "data/manual/irdai/regulations/Norms_on_Proportionate_Deductions_IRDAI-HLT-REG-CIR-151-06-2020.pdf",
+    "bytes": 665134,
+    "sha256": "8b786b22ae9d0526a66a8748bb169240ad4eaf1dd6d7dd9279c146e0bbe938ec",
+    "sha256_matches_owner": true,
+    "pages": 2,
+    "reference": "IRDAI/HLT/REG/CIR/151/06/2020",
+    "dated": "2020-06-11",
+    "title": "Modified Guidelines on Product filing in Health Insurance Business-Norms on Proportionate Deductions",
+    "clauses": {
+      "3": {
+        "page": 1,
+        "quote": "Where as part of product design insurers propose proportionate deduction of the 'associated medical expenses' when a policyholder chooses a higher room category than the category that is eligible as per terms and conditions of the policy, insurers shall define 'associate medical expenses' in the terms and conditions of policy contract.",
+        "found_on_page": true
+      },
+      "4": {
+        "page": 1,
+        "quote": "The following expenses are not allowed to be part of the definition of 'associate medical expenses'. a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+        "found_on_page": true
+      },
+      "5": {
+        "page": 1,
+        "quote": "Insurers shall not recover any expenses towards proportionate deductions other than the defined 'associate medical expenses' while processing claims.",
+        "found_on_page": true
+      },
+      "6": {
+        "page": 1,
+        "quote": "Insurers shall ensure that proportionate deductions are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. This shall be clearly specified in the policy terms and conditions.",
+        "found_on_page": true
+      },
+      "7": {
+        "page": 1,
+        "quote": "Insurers are not permitted to apply proportionate deduction for 'ICU charges' as different categories of ICU are not there.",
+        "found_on_page": true
+      },
+      "8": {
+        "page": 2,
+        "quote": "The provisions of these guidelines shall be applicable to the Health Insurance products filed as per Guidelines on Product Filing in Health Insurance Business on or after 01st October, 2020. All policy contracts of the existing health insurance products that are not in compliance with these guidelines shall be modified as and when they are due for renewal from 01st April, 2021 onwards.",
+        "found_on_page": true
+      },
+      "9": {
+        "page": 2,
+        "quote": "Insurer shall modify the policy wordings of the existing health insurance products without any change in UIN to comply with these guidelines.",
+        "found_on_page": true
+      }
+    }
+  },
+  "icu_clause_7": {
+    "b3_dev": {
+      "v1": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "icu_stays": 15,
+        "icu_stays_with_proportionate_deduction": 6,
+        "would_move": 6,
+        "sum_difference": "249525.74",
+        "min_difference": "15211.70",
+        "max_difference": "114626.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261112-00001",
+            "stratum": "easy",
+            "key": "86058.30",
+            "clause_7": "101270.00",
+            "difference": "15211.70"
+          },
+          {
+            "claim_id": "B3-20261112-00009",
+            "stratum": "easy",
+            "key": "365029.00",
+            "clause_7": "479655.00",
+            "difference": "114626.00"
+          },
+          {
+            "claim_id": "B3-20261112-00044",
+            "stratum": "medium",
+            "key": "130099.96",
+            "clause_7": "152120.00",
+            "difference": "22020.04"
+          },
+          {
+            "claim_id": "B3-20261112-00054",
+            "stratum": "medium",
+            "key": "95280.00",
+            "clause_7": "116856.00",
+            "difference": "21576.00"
+          },
+          {
+            "claim_id": "B3-20261112-00018",
+            "stratum": "hard",
+            "key": "11206.00",
+            "clause_7": "54412.00",
+            "difference": "43206.00"
+          },
+          {
+            "claim_id": "B3-20261112-00060",
+            "stratum": "hard",
+            "key": "107640.00",
+            "clause_7": "140526.00",
+            "difference": "32886.00"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "icu_stays": 15,
+        "icu_stays_with_proportionate_deduction": 6,
+        "would_move": 6,
+        "sum_difference": "249525.74",
+        "min_difference": "15211.70",
+        "max_difference": "114626.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261112-00001",
+            "stratum": "easy",
+            "key": "86058.30",
+            "clause_7": "101270.00",
+            "difference": "15211.70"
+          },
+          {
+            "claim_id": "B3-20261112-00009",
+            "stratum": "easy",
+            "key": "365029.00",
+            "clause_7": "479655.00",
+            "difference": "114626.00"
+          },
+          {
+            "claim_id": "B3-20261112-00044",
+            "stratum": "medium",
+            "key": "130099.96",
+            "clause_7": "152120.00",
+            "difference": "22020.04"
+          },
+          {
+            "claim_id": "B3-20261112-00054",
+            "stratum": "medium",
+            "key": "95280.00",
+            "clause_7": "116856.00",
+            "difference": "21576.00"
+          },
+          {
+            "claim_id": "B3-20261112-00018",
+            "stratum": "hard",
+            "key": "11206.00",
+            "clause_7": "54412.00",
+            "difference": "43206.00"
+          },
+          {
+            "claim_id": "B3-20261112-00060",
+            "stratum": "hard",
+            "key": "107640.00",
+            "clause_7": "140526.00",
+            "difference": "32886.00"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "icu_stays": 15,
+        "icu_stays_with_proportionate_deduction": 6,
+        "would_move": 6,
+        "sum_difference": "249525.74",
+        "min_difference": "15211.70",
+        "max_difference": "114626.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261112-00001",
+            "stratum": "easy",
+            "key": "86058.30",
+            "clause_7": "101270.00",
+            "difference": "15211.70"
+          },
+          {
+            "claim_id": "B3-20261112-00009",
+            "stratum": "easy",
+            "key": "365029.00",
+            "clause_7": "479655.00",
+            "difference": "114626.00"
+          },
+          {
+            "claim_id": "B3-20261112-00044",
+            "stratum": "medium",
+            "key": "130099.96",
+            "clause_7": "152120.00",
+            "difference": "22020.04"
+          },
+          {
+            "claim_id": "B3-20261112-00054",
+            "stratum": "medium",
+            "key": "95280.00",
+            "clause_7": "116856.00",
+            "difference": "21576.00"
+          },
+          {
+            "claim_id": "B3-20261112-00018",
+            "stratum": "hard",
+            "key": "11206.00",
+            "clause_7": "54412.00",
+            "difference": "43206.00"
+          },
+          {
+            "claim_id": "B3-20261112-00060",
+            "stratum": "hard",
+            "key": "107640.00",
+            "clause_7": "140526.00",
+            "difference": "32886.00"
+          }
+        ]
+      }
+    },
+    "b3_test": {
+      "v1": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "icu_stays": 77,
+        "icu_stays_with_proportionate_deduction": 21,
+        "would_move": 16,
+        "sum_difference": "613008.38",
+        "min_difference": "4175.00",
+        "max_difference": "100009.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261111-00008",
+            "stratum": "easy",
+            "key": "136638.00",
+            "clause_7": "187730.00",
+            "difference": "51092.00"
+          },
+          {
+            "claim_id": "B3-20261111-00033",
+            "stratum": "easy",
+            "key": "86404.00",
+            "clause_7": "144535.00",
+            "difference": "58131.00"
+          },
+          {
+            "claim_id": "B3-20261111-00049",
+            "stratum": "easy",
+            "key": "159078.75",
+            "clause_7": "179635.00",
+            "difference": "20556.25"
+          },
+          {
+            "claim_id": "B3-20261111-00069",
+            "stratum": "easy",
+            "key": "147031.00",
+            "clause_7": "178345.00",
+            "difference": "31314.00"
+          },
+          {
+            "claim_id": "B3-20261111-00105",
+            "stratum": "easy",
+            "key": "94638.00",
+            "clause_7": "135270.00",
+            "difference": "40632.00"
+          },
+          {
+            "claim_id": "B3-20261111-00128",
+            "stratum": "medium",
+            "key": "255795.75",
+            "clause_7": "275000.00",
+            "difference": "19204.25"
+          },
+          {
+            "claim_id": "B3-20261111-00156",
+            "stratum": "medium",
+            "key": "67087.12",
+            "clause_7": "72940.50",
+            "difference": "5853.38"
+          },
+          {
+            "claim_id": "B3-20261111-00239",
+            "stratum": "medium",
+            "key": "415036.00",
+            "clause_7": "515045.00",
+            "difference": "100009.00"
+          },
+          {
+            "claim_id": "B3-20261111-00274",
+            "stratum": "medium",
+            "key": "103259.97",
+            "clause_7": "118512.00",
+            "difference": "15252.03"
+          },
+          {
+            "claim_id": "B3-20261111-00332",
+            "stratum": "medium",
+            "key": "146311.20",
+            "clause_7": "160897.50",
+            "difference": "14586.30"
+          },
+          {
+            "claim_id": "B3-20261111-00342",
+            "stratum": "medium",
+            "key": "0.00",
+            "clause_7": "4175.00",
+            "difference": "4175.00"
+          },
+          {
+            "claim_id": "B3-20261111-00030",
+            "stratum": "hard",
+            "key": "49459.98",
+            "clause_7": "59352.00",
+            "difference": "9892.02"
+          },
+          {
+            "claim_id": "B3-20261111-00066",
+            "stratum": "hard",
+            "key": "145030.50",
+            "clause_7": "172089.00",
+            "difference": "27058.50"
+          },
+          {
+            "claim_id": "B3-20261111-00537",
+            "stratum": "hard",
+            "key": "0.00",
+            "clause_7": "63950.00",
+            "difference": "63950.00"
+          },
+          {
+            "claim_id": "B3-20261111-00619",
+            "stratum": "hard",
+            "key": "45465.48",
+            "clause_7": "97200.00",
+            "difference": "51734.52"
+          },
+          {
+            "claim_id": "B3-20261111-00802",
+            "stratum": "hard",
+            "key": "389298.37",
+            "clause_7": "488866.50",
+            "difference": "99568.13"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "icu_stays": 77,
+        "icu_stays_with_proportionate_deduction": 21,
+        "would_move": 16,
+        "sum_difference": "613008.38",
+        "min_difference": "4175.00",
+        "max_difference": "100009.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261111-00008",
+            "stratum": "easy",
+            "key": "136638.00",
+            "clause_7": "187730.00",
+            "difference": "51092.00"
+          },
+          {
+            "claim_id": "B3-20261111-00033",
+            "stratum": "easy",
+            "key": "86404.00",
+            "clause_7": "144535.00",
+            "difference": "58131.00"
+          },
+          {
+            "claim_id": "B3-20261111-00049",
+            "stratum": "easy",
+            "key": "159078.75",
+            "clause_7": "179635.00",
+            "difference": "20556.25"
+          },
+          {
+            "claim_id": "B3-20261111-00069",
+            "stratum": "easy",
+            "key": "147031.00",
+            "clause_7": "178345.00",
+            "difference": "31314.00"
+          },
+          {
+            "claim_id": "B3-20261111-00105",
+            "stratum": "easy",
+            "key": "94638.00",
+            "clause_7": "135270.00",
+            "difference": "40632.00"
+          },
+          {
+            "claim_id": "B3-20261111-00128",
+            "stratum": "medium",
+            "key": "255795.75",
+            "clause_7": "275000.00",
+            "difference": "19204.25"
+          },
+          {
+            "claim_id": "B3-20261111-00156",
+            "stratum": "medium",
+            "key": "67087.12",
+            "clause_7": "72940.50",
+            "difference": "5853.38"
+          },
+          {
+            "claim_id": "B3-20261111-00239",
+            "stratum": "medium",
+            "key": "415036.00",
+            "clause_7": "515045.00",
+            "difference": "100009.00"
+          },
+          {
+            "claim_id": "B3-20261111-00274",
+            "stratum": "medium",
+            "key": "103259.97",
+            "clause_7": "118512.00",
+            "difference": "15252.03"
+          },
+          {
+            "claim_id": "B3-20261111-00332",
+            "stratum": "medium",
+            "key": "146311.20",
+            "clause_7": "160897.50",
+            "difference": "14586.30"
+          },
+          {
+            "claim_id": "B3-20261111-00342",
+            "stratum": "medium",
+            "key": "0.00",
+            "clause_7": "4175.00",
+            "difference": "4175.00"
+          },
+          {
+            "claim_id": "B3-20261111-00030",
+            "stratum": "hard",
+            "key": "49459.98",
+            "clause_7": "59352.00",
+            "difference": "9892.02"
+          },
+          {
+            "claim_id": "B3-20261111-00066",
+            "stratum": "hard",
+            "key": "145030.50",
+            "clause_7": "172089.00",
+            "difference": "27058.50"
+          },
+          {
+            "claim_id": "B3-20261111-00537",
+            "stratum": "hard",
+            "key": "0.00",
+            "clause_7": "63950.00",
+            "difference": "63950.00"
+          },
+          {
+            "claim_id": "B3-20261111-00619",
+            "stratum": "hard",
+            "key": "45465.48",
+            "clause_7": "97200.00",
+            "difference": "51734.52"
+          },
+          {
+            "claim_id": "B3-20261111-00802",
+            "stratum": "hard",
+            "key": "389298.37",
+            "clause_7": "488866.50",
+            "difference": "99568.13"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "icu_stays": 77,
+        "icu_stays_with_proportionate_deduction": 21,
+        "would_move": 16,
+        "sum_difference": "613008.38",
+        "min_difference": "4175.00",
+        "max_difference": "100009.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261111-00008",
+            "stratum": "easy",
+            "key": "136638.00",
+            "clause_7": "187730.00",
+            "difference": "51092.00"
+          },
+          {
+            "claim_id": "B3-20261111-00033",
+            "stratum": "easy",
+            "key": "86404.00",
+            "clause_7": "144535.00",
+            "difference": "58131.00"
+          },
+          {
+            "claim_id": "B3-20261111-00049",
+            "stratum": "easy",
+            "key": "159078.75",
+            "clause_7": "179635.00",
+            "difference": "20556.25"
+          },
+          {
+            "claim_id": "B3-20261111-00069",
+            "stratum": "easy",
+            "key": "147031.00",
+            "clause_7": "178345.00",
+            "difference": "31314.00"
+          },
+          {
+            "claim_id": "B3-20261111-00105",
+            "stratum": "easy",
+            "key": "94638.00",
+            "clause_7": "135270.00",
+            "difference": "40632.00"
+          },
+          {
+            "claim_id": "B3-20261111-00128",
+            "stratum": "medium",
+            "key": "255795.75",
+            "clause_7": "275000.00",
+            "difference": "19204.25"
+          },
+          {
+            "claim_id": "B3-20261111-00156",
+            "stratum": "medium",
+            "key": "67087.12",
+            "clause_7": "72940.50",
+            "difference": "5853.38"
+          },
+          {
+            "claim_id": "B3-20261111-00239",
+            "stratum": "medium",
+            "key": "415036.00",
+            "clause_7": "515045.00",
+            "difference": "100009.00"
+          },
+          {
+            "claim_id": "B3-20261111-00274",
+            "stratum": "medium",
+            "key": "103259.97",
+            "clause_7": "118512.00",
+            "difference": "15252.03"
+          },
+          {
+            "claim_id": "B3-20261111-00332",
+            "stratum": "medium",
+            "key": "146311.20",
+            "clause_7": "160897.50",
+            "difference": "14586.30"
+          },
+          {
+            "claim_id": "B3-20261111-00342",
+            "stratum": "medium",
+            "key": "0.00",
+            "clause_7": "4175.00",
+            "difference": "4175.00"
+          },
+          {
+            "claim_id": "B3-20261111-00030",
+            "stratum": "hard",
+            "key": "49459.98",
+            "clause_7": "59352.00",
+            "difference": "9892.02"
+          },
+          {
+            "claim_id": "B3-20261111-00066",
+            "stratum": "hard",
+            "key": "145030.50",
+            "clause_7": "172089.00",
+            "difference": "27058.50"
+          },
+          {
+            "claim_id": "B3-20261111-00537",
+            "stratum": "hard",
+            "key": "0.00",
+            "clause_7": "63950.00",
+            "difference": "63950.00"
+          },
+          {
+            "claim_id": "B3-20261111-00619",
+            "stratum": "hard",
+            "key": "45465.48",
+            "clause_7": "97200.00",
+            "difference": "51734.52"
+          },
+          {
+            "claim_id": "B3-20261111-00802",
+            "stratum": "hard",
+            "key": "389298.37",
+            "clause_7": "488866.50",
+            "difference": "99568.13"
+          }
+        ]
+      }
+    },
+    "b3_hard": {
+      "v1": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "icu_stays": 31,
+        "icu_stays_with_proportionate_deduction": 15,
+        "would_move": 8,
+        "sum_difference": "450267.57",
+        "min_difference": "11502.77",
+        "max_difference": "131583.60",
+        "rows": [
+          {
+            "claim_id": "B3-20261113-00456",
+            "stratum": "hard",
+            "key": "120906.00",
+            "clause_7": "247500.00",
+            "difference": "126594.00"
+          },
+          {
+            "claim_id": "B3-20261113-01120",
+            "stratum": "hard",
+            "key": "29775.02",
+            "clause_7": "52312.50",
+            "difference": "22537.48"
+          },
+          {
+            "claim_id": "B3-20261113-01310",
+            "stratum": "hard",
+            "key": "206856.67",
+            "clause_7": "249484.50",
+            "difference": "42627.83"
+          },
+          {
+            "claim_id": "B3-20261113-02396",
+            "stratum": "hard",
+            "key": "115916.40",
+            "clause_7": "247500.00",
+            "difference": "131583.60"
+          },
+          {
+            "claim_id": "B3-20261113-03096",
+            "stratum": "hard",
+            "key": "2559.73",
+            "clause_7": "14062.50",
+            "difference": "11502.77"
+          },
+          {
+            "claim_id": "B3-20261113-04472",
+            "stratum": "hard",
+            "key": "76325.40",
+            "clause_7": "91638.00",
+            "difference": "15312.60"
+          },
+          {
+            "claim_id": "B3-20261113-05356",
+            "stratum": "hard",
+            "key": "365409.14",
+            "clause_7": "427500.00",
+            "difference": "62090.86"
+          },
+          {
+            "claim_id": "B3-20261113-05472",
+            "stratum": "hard",
+            "key": "58398.57",
+            "clause_7": "96417.00",
+            "difference": "38018.43"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "icu_stays": 31,
+        "icu_stays_with_proportionate_deduction": 15,
+        "would_move": 8,
+        "sum_difference": "450267.57",
+        "min_difference": "11502.77",
+        "max_difference": "131583.60",
+        "rows": [
+          {
+            "claim_id": "B3-20261113-00456",
+            "stratum": "hard",
+            "key": "120906.00",
+            "clause_7": "247500.00",
+            "difference": "126594.00"
+          },
+          {
+            "claim_id": "B3-20261113-01120",
+            "stratum": "hard",
+            "key": "29775.02",
+            "clause_7": "52312.50",
+            "difference": "22537.48"
+          },
+          {
+            "claim_id": "B3-20261113-01310",
+            "stratum": "hard",
+            "key": "206856.67",
+            "clause_7": "249484.50",
+            "difference": "42627.83"
+          },
+          {
+            "claim_id": "B3-20261113-02396",
+            "stratum": "hard",
+            "key": "115916.40",
+            "clause_7": "247500.00",
+            "difference": "131583.60"
+          },
+          {
+            "claim_id": "B3-20261113-03096",
+            "stratum": "hard",
+            "key": "2559.73",
+            "clause_7": "14062.50",
+            "difference": "11502.77"
+          },
+          {
+            "claim_id": "B3-20261113-04472",
+            "stratum": "hard",
+            "key": "76325.40",
+            "clause_7": "91638.00",
+            "difference": "15312.60"
+          },
+          {
+            "claim_id": "B3-20261113-05356",
+            "stratum": "hard",
+            "key": "365409.14",
+            "clause_7": "427500.00",
+            "difference": "62090.86"
+          },
+          {
+            "claim_id": "B3-20261113-05472",
+            "stratum": "hard",
+            "key": "58398.57",
+            "clause_7": "96417.00",
+            "difference": "38018.43"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "icu_stays": 31,
+        "icu_stays_with_proportionate_deduction": 15,
+        "would_move": 8,
+        "sum_difference": "450267.57",
+        "min_difference": "11502.77",
+        "max_difference": "131583.60",
+        "rows": [
+          {
+            "claim_id": "B3-20261113-00456",
+            "stratum": "hard",
+            "key": "120906.00",
+            "clause_7": "247500.00",
+            "difference": "126594.00"
+          },
+          {
+            "claim_id": "B3-20261113-01120",
+            "stratum": "hard",
+            "key": "29775.02",
+            "clause_7": "52312.50",
+            "difference": "22537.48"
+          },
+          {
+            "claim_id": "B3-20261113-01310",
+            "stratum": "hard",
+            "key": "206856.67",
+            "clause_7": "249484.50",
+            "difference": "42627.83"
+          },
+          {
+            "claim_id": "B3-20261113-02396",
+            "stratum": "hard",
+            "key": "115916.40",
+            "clause_7": "247500.00",
+            "difference": "131583.60"
+          },
+          {
+            "claim_id": "B3-20261113-03096",
+            "stratum": "hard",
+            "key": "2559.73",
+            "clause_7": "14062.50",
+            "difference": "11502.77"
+          },
+          {
+            "claim_id": "B3-20261113-04472",
+            "stratum": "hard",
+            "key": "76325.40",
+            "clause_7": "91638.00",
+            "difference": "15312.60"
+          },
+          {
+            "claim_id": "B3-20261113-05356",
+            "stratum": "hard",
+            "key": "365409.14",
+            "clause_7": "427500.00",
+            "difference": "62090.86"
+          },
+          {
+            "claim_id": "B3-20261113-05472",
+            "stratum": "hard",
+            "key": "58398.57",
+            "clause_7": "96417.00",
+            "difference": "38018.43"
+          }
+        ]
+      }
+    },
+    "b7_cases": {
+      "v1": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "icu_stays": 46,
+        "icu_stays_with_proportionate_deduction": 14,
+        "would_move": 12,
+        "sum_difference": "830929.42",
+        "min_difference": "13111.69",
+        "max_difference": "291308.80",
+        "rows": [
+          {
+            "claim_id": "B7-20261120-00007",
+            "stratum": "medium",
+            "key": "83587.20",
+            "clause_7": "161335.00",
+            "difference": "77747.80"
+          },
+          {
+            "claim_id": "B7-20261120-00008",
+            "stratum": "medium",
+            "key": "25028.31",
+            "clause_7": "38140.00",
+            "difference": "13111.69"
+          },
+          {
+            "claim_id": "B7-20261120-00052",
+            "stratum": "medium",
+            "key": "47875.50",
+            "clause_7": "61308.00",
+            "difference": "13432.50"
+          },
+          {
+            "claim_id": "B7-20261120-00075",
+            "stratum": "medium",
+            "key": "0.00",
+            "clause_7": "18840.00",
+            "difference": "18840.00"
+          },
+          {
+            "claim_id": "B7-20261120-00083",
+            "stratum": "medium",
+            "key": "16493.00",
+            "clause_7": "63470.00",
+            "difference": "46977.00"
+          },
+          {
+            "claim_id": "B7-20261120-00134",
+            "stratum": "hard",
+            "key": "41366.25",
+            "clause_7": "61155.00",
+            "difference": "19788.75"
+          },
+          {
+            "claim_id": "B7-20261120-00141",
+            "stratum": "medium",
+            "key": "58564.80",
+            "clause_7": "83196.00",
+            "difference": "24631.20"
+          },
+          {
+            "claim_id": "B7-20261120-00153",
+            "stratum": "medium",
+            "key": "100435.00",
+            "clause_7": "149810.00",
+            "difference": "49375.00"
+          },
+          {
+            "claim_id": "B7-20261120-00176",
+            "stratum": "medium",
+            "key": "328349.89",
+            "clause_7": "385020.00",
+            "difference": "56670.11"
+          },
+          {
+            "claim_id": "B7-20261120-00188",
+            "stratum": "medium",
+            "key": "28666.63",
+            "clause_7": "46520.00",
+            "difference": "17853.37"
+          },
+          {
+            "claim_id": "B7-20261120-00243",
+            "stratum": "easy",
+            "key": "158691.20",
+            "clause_7": "450000.00",
+            "difference": "291308.80"
+          },
+          {
+            "claim_id": "B7-20261120-00257",
+            "stratum": "hard",
+            "key": "120628.80",
+            "clause_7": "321822.00",
+            "difference": "201193.20"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "icu_stays": 46,
+        "icu_stays_with_proportionate_deduction": 14,
+        "would_move": 12,
+        "sum_difference": "830929.42",
+        "min_difference": "13111.69",
+        "max_difference": "291308.80",
+        "rows": [
+          {
+            "claim_id": "B7-20261120-00007",
+            "stratum": "medium",
+            "key": "83587.20",
+            "clause_7": "161335.00",
+            "difference": "77747.80"
+          },
+          {
+            "claim_id": "B7-20261120-00008",
+            "stratum": "medium",
+            "key": "25028.31",
+            "clause_7": "38140.00",
+            "difference": "13111.69"
+          },
+          {
+            "claim_id": "B7-20261120-00052",
+            "stratum": "medium",
+            "key": "47875.50",
+            "clause_7": "61308.00",
+            "difference": "13432.50"
+          },
+          {
+            "claim_id": "B7-20261120-00075",
+            "stratum": "medium",
+            "key": "0.00",
+            "clause_7": "18840.00",
+            "difference": "18840.00"
+          },
+          {
+            "claim_id": "B7-20261120-00083",
+            "stratum": "medium",
+            "key": "16493.00",
+            "clause_7": "63470.00",
+            "difference": "46977.00"
+          },
+          {
+            "claim_id": "B7-20261120-00134",
+            "stratum": "hard",
+            "key": "41366.25",
+            "clause_7": "61155.00",
+            "difference": "19788.75"
+          },
+          {
+            "claim_id": "B7-20261120-00141",
+            "stratum": "medium",
+            "key": "58564.80",
+            "clause_7": "83196.00",
+            "difference": "24631.20"
+          },
+          {
+            "claim_id": "B7-20261120-00153",
+            "stratum": "medium",
+            "key": "100435.00",
+            "clause_7": "149810.00",
+            "difference": "49375.00"
+          },
+          {
+            "claim_id": "B7-20261120-00176",
+            "stratum": "medium",
+            "key": "328349.89",
+            "clause_7": "385020.00",
+            "difference": "56670.11"
+          },
+          {
+            "claim_id": "B7-20261120-00188",
+            "stratum": "medium",
+            "key": "28666.63",
+            "clause_7": "46520.00",
+            "difference": "17853.37"
+          },
+          {
+            "claim_id": "B7-20261120-00243",
+            "stratum": "easy",
+            "key": "158691.20",
+            "clause_7": "450000.00",
+            "difference": "291308.80"
+          },
+          {
+            "claim_id": "B7-20261120-00257",
+            "stratum": "hard",
+            "key": "120628.80",
+            "clause_7": "321822.00",
+            "difference": "201193.20"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "icu_stays": 46,
+        "icu_stays_with_proportionate_deduction": 14,
+        "would_move": 12,
+        "sum_difference": "830929.42",
+        "min_difference": "13111.69",
+        "max_difference": "291308.80",
+        "rows": [
+          {
+            "claim_id": "B7-20261120-00007",
+            "stratum": "medium",
+            "key": "83587.20",
+            "clause_7": "161335.00",
+            "difference": "77747.80"
+          },
+          {
+            "claim_id": "B7-20261120-00008",
+            "stratum": "medium",
+            "key": "25028.31",
+            "clause_7": "38140.00",
+            "difference": "13111.69"
+          },
+          {
+            "claim_id": "B7-20261120-00052",
+            "stratum": "medium",
+            "key": "47875.50",
+            "clause_7": "61308.00",
+            "difference": "13432.50"
+          },
+          {
+            "claim_id": "B7-20261120-00075",
+            "stratum": "medium",
+            "key": "0.00",
+            "clause_7": "18840.00",
+            "difference": "18840.00"
+          },
+          {
+            "claim_id": "B7-20261120-00083",
+            "stratum": "medium",
+            "key": "16493.00",
+            "clause_7": "63470.00",
+            "difference": "46977.00"
+          },
+          {
+            "claim_id": "B7-20261120-00134",
+            "stratum": "hard",
+            "key": "41366.25",
+            "clause_7": "61155.00",
+            "difference": "19788.75"
+          },
+          {
+            "claim_id": "B7-20261120-00141",
+            "stratum": "medium",
+            "key": "58564.80",
+            "clause_7": "83196.00",
+            "difference": "24631.20"
+          },
+          {
+            "claim_id": "B7-20261120-00153",
+            "stratum": "medium",
+            "key": "100435.00",
+            "clause_7": "149810.00",
+            "difference": "49375.00"
+          },
+          {
+            "claim_id": "B7-20261120-00176",
+            "stratum": "medium",
+            "key": "328349.89",
+            "clause_7": "385020.00",
+            "difference": "56670.11"
+          },
+          {
+            "claim_id": "B7-20261120-00188",
+            "stratum": "medium",
+            "key": "28666.63",
+            "clause_7": "46520.00",
+            "difference": "17853.37"
+          },
+          {
+            "claim_id": "B7-20261120-00243",
+            "stratum": "easy",
+            "key": "158691.20",
+            "clause_7": "450000.00",
+            "difference": "291308.80"
+          },
+          {
+            "claim_id": "B7-20261120-00257",
+            "stratum": "hard",
+            "key": "120628.80",
+            "clause_7": "321822.00",
+            "difference": "201193.20"
+          }
+        ]
+      }
+    },
+    "note": "keys unchanged; would_move = payable under the reading minus the stored key"
+  },
+  "clause_4_default_heads": {
+    "b3_dev": {
+      "v1": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_wait": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_both": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      }
+    },
+    "b3_test": {
+      "v1": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_wait": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_both": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      }
+    },
+    "b3_hard": {
+      "v1": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_wait": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_both": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      }
+    },
+    "b7_cases": {
+      "v1": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_wait": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      },
+      "v2_both": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "proportionate_with_default_heads": 0,
+        "would_move": 0,
+        "sum_difference": "0.00",
+        "min_difference": "0.00",
+        "max_difference": "0.00",
+        "rows": []
+      }
+    },
+    "note": "keys unchanged; would_move = payable under the reading minus the stored key"
+  },
+  "wordings": {
+    "documents_changed_by_parser": 20,
+    "spared_heads_from_definition": {
+      "documents": 20,
+      "standalone_hospitalisation": 18,
+      "all_four_clause_4_heads": 20,
+      "with_proportionate_applies_true": 9,
+      "standalone_with_proportionate_applies_true": 7
+    },
+    "icu_carve_out": {
+      "documents": 5,
+      "standalone_hospitalisation": 4
+    },
+    "standalone_with_definition_or_icu_or_differential_billing": 25,
+    "rd_definition_hits_not_read_as_spared": [
+      {
+        "doc_id": "1faddea2d287db36",
+        "product": "Health Premia",
+        "category": "hospitalisation"
+      },
+      {
+        "doc_id": "4bce1a10ebf35729",
+        "product": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
+        "category": "hospitalisation"
+      },
+      {
+        "doc_id": "65fa88838c14c193",
+        "product": "Heartbeat",
+        "category": "hospitalisation"
+      },
+      {
+        "doc_id": "9dcb37dbebc9e6d6",
+        "product": "OSSSP",
+        "category": "hospitalisation"
+      },
+      {
+        "doc_id": "c0275f3ac44d7d1a",
+        "product": "Diamond",
+        "category": "hospitalisation"
+      }
+    ],
+    "rd_definition_hits_note": "RD's regex (any 'associated medical expenses' within 400 characters of pharmacy/consumable/implant/diagnostic) also matched inclusive definitions, which list diagnostics as scaled (Niva Bupa) or give no spared list; the parser reads only the negative 2020 form",
+    "quotes_checked_against_pdf": 20,
+    "quotes_on_their_page": 20,
+    "rows": [
+      {
+        "doc_id": "73ff738922e11968",
+        "insurer": "aditya_birla_health",
+        "product": "Activ One MAX",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "Hospitalization of the Insured Person. Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "83bc85d8b8c0b095",
+        "insurer": "aditya_birla_health",
+        "product": "Activ One NXT",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "Hospitalization of the Insured Person. Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "233881d6a4361174",
+        "insurer": "aditya_birla_health",
+        "product": "Activ One VIP Plus",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "Hospitalization of the Insured Person. Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "351b69e0dcafbdce",
+        "insurer": "aditya_birla_health",
+        "product": "Activ One VYTL",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "Hospitalization of the Insured Person. Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "d0eeff62adc29d61",
+        "insurer": "aditya_birla_health",
+        "product": "Group Activ Health",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 7,
+        "spared_heads_quote": "the Insured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+        "icu_carve_out_page": 12,
+        "icu_carve_out_quote": "lants and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges and \u2022 Proportionate deductions are not appl",
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "39e454dea561b744",
+        "insurer": "aditya_birla_health",
+        "product": "Activ Fit (Young Adult Product)",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 4,
+        "spared_heads_quote": "the Insured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+        "icu_carve_out_page": 6,
+        "icu_carve_out_quote": "to the Room Rent actually incurred. (iii) Proportionate deductions are not applicable for ICU charges. (iv) Such proportionate deductions, if any,",
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "d16a38a64b32a962",
+        "insurer": "aditya_birla_health",
+        "product": "Super Health Plus Top up",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "red Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+        "icu_carve_out_page": 5,
+        "icu_carve_out_quote": "medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges. \u2022 Proportionate deductions are not applied",
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "c9baf8e38cb5b530",
+        "insurer": "aditya_birla_health",
+        "product": "Activ Health",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 12,
+        "spared_heads_quote": "sured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+        "icu_carve_out_page": 12,
+        "icu_carve_out_quote": "and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges. \u2022 Such proportionate deductions, if any, will",
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "0d5808eb960a557b",
+        "insurer": "aditya_birla_health",
+        "product": "Activ One VIP",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "Hospitalization of the Insured Person. Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "2ed123866ffe89b0",
+        "insurer": "care_health",
+        "product": "Care Supreme",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 6,
+        "spared_heads_quote": "l Practitioner; Note: 1. The following expenses shall not be part of 'associate medical expenses': a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "9adc5eb689f0c9da",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 11,
+        "spared_heads_quote": "Note: 1. The following expenses shall not be part of \u2018associate medical expenses\u2019: a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "02aa51777a8769d0",
+        "insurer": "care_health",
+        "product": "Senior Health Advantage",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": true,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "Practitioner; 1. The following expenses shall not be part of 'associate medical expenses': b. Cost of implants and medical devices a. Cost of pharmacy and consumables; (a) Room, boarding, nursing and operation theatre expenses as charged by the Hospital where the Insured Person availed me",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "2ad1216c9c81bd7d",
+        "insurer": "care_health",
+        "product": "Senior Health Advantage",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": true,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "ctitioner; Note: 1. The following expenses shall not be part of 'associate medical expenses': a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "f7c50e9fa20abaf2",
+        "insurer": "care_health",
+        "product": "Supreme Enhance",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 6,
+        "spared_heads_quote": "Practitioner; Note: 1. The following expenses shall not be part of 'associate medical expenses': a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "a273ce33a0dd1cc5",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "proportionate_applies": null,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 11,
+        "spared_heads_quote": "r; Note: 1. The following expenses shall not be part of \u2018associate medical expenses\u2019: a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "8bb4bb302e23536c",
+        "insurer": "oriental",
+        "product": "Oriental ART & Surrogacy Policy",
+        "category": "narrow_hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": true,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "on to the difference in room rent. Such Associated medical expenses do not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+        "icu_carve_out_page": 5,
+        "icu_carve_out_quote": "implants and medical devices and cost of diagnostics. Also, proportionate deduction shall not be applied on ICU charges. Proportionate deduction shall be applied on the f",
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "12a4b013d4e975a8",
+        "insurer": "star_health",
+        "product": "Star Health Premier Insurance",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "n to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "a8c45d23cf55f1c0",
+        "insurer": "star_health",
+        "product": "Star Net Plus",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": true,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 3,
+        "spared_heads_quote": "on to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics Claims ratio: Claims ratio means the ratio of amounts paid (or outstanding) including claims cost, if any, to the premium",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "df840a17fa2f89b0",
+        "insurer": "star_health",
+        "product": "Star Group Health Insurance",
+        "category": "hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "on to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": false,
+        "quotes_on_their_page": true
+      },
+      {
+        "doc_id": "88228777c86faaa7",
+        "insurer": "star_health",
+        "product": "Star Group OPD Care",
+        "category": "not_hospitalisation",
+        "proportionate_applies": true,
+        "room_cap_in_wording": false,
+        "icu_cap_in_wording": false,
+        "spared_heads": [
+          "pharmacy",
+          "consumables",
+          "implant",
+          "investigation"
+        ],
+        "spared_heads_page": 5,
+        "spared_heads_quote": "on to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics",
+        "icu_carve_out_page": null,
+        "icu_carve_out_quote": null,
+        "differential_billing_clause": true,
+        "quotes_on_their_page": true
+      }
+    ]
+  },
+  "demo_icu_high_value": {
+    "record_silent": {
+      "payable": "427500.00",
+      "steps": [
+        [
+          "non_payable_items",
+          "4800.00"
+        ],
+        [
+          "room_rent_cap",
+          "10000.00"
+        ],
+        [
+          "room_rent_proportionate",
+          "26818.16"
+        ],
+        [
+          "sum_insured_cap",
+          "60181.84"
+        ],
+        [
+          "deductible",
+          "25000.00"
+        ],
+        [
+          "co_pay",
+          "47500.00"
+        ]
+      ],
+      "clause_7_warning": [
+        "This is an ICU stay. IRDAI's June 2020 norm says: \"Insurers are not permitted to apply proportionate deduction for 'ICU charges' as different categories of ICU are not there.\" (IRDAI/HLT/REG/CIR/151/06/2020, clause 7, p. 1). The policy record does not say whether its proportionate deduction applies to an ICU stay, so the engine applied it (Rs 26,818.16); without it this claim would pay the same, because a later stage absorbs the difference. The norm covers products filed from 1 October 2020 and renewals from 1 April 2021 (clause 8, p. 2); the 2024 Master Circular on Health Insurance Business lists the circular as superseded. Check your policy's room-rent clause for ICU."
+      ]
+    },
+    "wording_carve_out": {
+      "payable": "427500.00",
+      "steps": [
+        [
+          "non_payable_items",
+          "4800.00"
+        ],
+        [
+          "room_rent_cap",
+          "10000.00"
+        ],
+        [
+          "sum_insured_cap",
+          "87000.00"
+        ],
+        [
+          "deductible",
+          "25000.00"
+        ],
+        [
+          "co_pay",
+          "47500.00"
+        ]
+      ],
+      "clause_7_warning": [
+        "The policy says proportionate deduction does not apply to ICU charges (p. 1), as IRDAI's norm requires (\"Insurers are not permitted to apply proportionate deduction for 'ICU charges' as different categories of ICU are not there.\", IRDAI/HLT/REG/CIR/151/06/2020, clause 7, p. 1), so none was applied to this ICU stay (it would have been Rs 26,818.16); the ICU excess is still deducted."
+      ]
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\review_areg_evidence.py",
+    "argv": [],
+    "git": {
+      "commit": "9186c34d3554",
+      "dirty": false,
+      "branch": "lead/areg"
+    },
+    "seed": null,
+    "utc": "2026-11-28T16:02:10+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\manual\\irdai\\regulations\\Norms_on_Proportionate_Deductions_IRDAI-HLT-REG-CIR-151-06-2020.pdf": {
+        "exists": true,
+        "bytes": 665134,
+        "sha256": "8b786b22ae9d0526"
+      },
+      "results\\spec_product_lines.json": {
+        "exists": true,
+        "bytes": 54903,
+        "sha256": "57b585e85b804b4b"
+      },
+      "results\\v1_step1_parse.json": {
+        "exists": true,
+        "bytes": 246158,
+        "sha256": "a5869b6f00b91b7d"
+      },
+      "results\\review_rd.json": {
+        "exists": true,
+        "bytes": 136161,
+        "sha256": "9779f228836982b5"
+      },
+      "prototype\\scenarios.json": {
+        "exists": true,
+        "bytes": 7312,
+        "sha256": "06e15ab7783fc227"
+      },
+      "data\\benchmarks\\b3\\dev.json": {
+        "exists": true,
+        "bytes": 923828,
+        "sha256": "b4b7100cfa3404f1"
+      },
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "data\\benchmarks\\b3\\hard.json": {
+        "exists": true,
+        "bytes": 1601872,
+        "sha256": "837da3cecf665fbc"
+      },
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "data\\benchmarks\\b3\\keys_v2.json": {
+        "exists": true,
+        "bytes": 50417,
+        "sha256": "27cde50b2621498c"
+      },
+      "data\\benchmarks\\b7\\keys_v2.json": {
+        "exists": true,
+        "bytes": 22676,
+        "sha256": "7c6c9448a013503e"
+      }
+    }
+  }
+}

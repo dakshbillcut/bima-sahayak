@@ -47,6 +47,12 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "co_pay": {
   "value": null,
   "evidence": [],
@@ -87,10 +93,37 @@
    "extractor": "wording-regex"
   },
   "proportionate_deduction_excluded_heads": {
-   "value": null,
-   "evidence": [],
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "d16a38a64b32a962",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "red Person has been admitted. “Associated Medical Expenses” does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+     "bbox": null
+    }
+   ],
    "confidence": 1.0,
-   "extractor": "wording does not name heads exempt from proportionate deduction"
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": false,
+   "evidence": [
+    {
+     "doc_id": "d16a38a64b32a962",
+     "page": 5,
+     "clause_id": "proportionate_icu",
+     "quote": "medical devices and cost of diagnostics. • Proportionate deductions are not applicable for ICU charges. • Proportionate deductions are not applied",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
   }
  },
  "sub_limits": {
