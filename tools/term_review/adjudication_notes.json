@@ -209,5 +209,14 @@
    "verdict": "confirm",
    "note": "Daksh: The ICU limit (2% of SI = 20,000) is the eligible rate under rule 3 for both the ICU excess and rule 4's ratio, 20,000/25,000 = 0.8. Here the room limit is also 2% = 20,000, so the two readings coincide anyway. Recomputed: 202,515.00 - 3,740.00 = 198,775.00; ICU excess 5,000 x 4 = 20,000.00; proportionate on nursing, doctor, OT and investigation (81,035.00) x 0.2 = 16,207.00 (pharmacy and consumables exempt); 162,568.00; under the SI available of 582,000.00; no deductible; 10% co-pay = 146,311.20, the engine figure. Amey: Room and ICU limits are both 2% of SI = 20,000, so the eligible rate is 20,000 on either reading, and 25,000 exceeds it. Steps: 202,515.00 - 3,740.00 = 198,775.00; ICU excess 5,000 x 4 = 20,000.00; non-exempt heads (nursing, doctor, OT, investigations) 81,035.00 x 0.2 = 16,207.00; leaves 162,568.00; SI available 1,000,000 - 418,000 = 582,000 not reached; no deductible; 10% co-pay 16,256.80; payable 146,311.20, the engine figure."
   }
+ },
+ "c3_medical": {
+  "source": "owner, RUN_NEXT_28NOV.md item 1 (28 Nov 2026): \"Claim 00003 (C3, medical sub-limit): both authors' notes already give Rs 45,000. Treat that as confirmed unless you find a reason not to, and say so in the record.\" Recorded by the lead's subagent S1 on 28 Nov 2026; not entered on the adjudication page",
+  "B3-20261111-00003": {
+   "reading": "v2_both",
+   "payable": "45000.00",
+   "basis": "Both notes give 45,000.00 under the medical reading (Daksh: \"Under that reading the payable would be 45,000.00\"; Amey: \"If the sub-limit applied, the payable would be 70,000.00 - 25,000.00 = 45,000.00\"), and it is the engine's v2_both key (data/benchmarks/b3/keys_v2.json). No reason not to confirm was found: Cholelithiasis is in the calculus group (ICD-10 K80, src/bima/engine/disease_synonyms.py), and the figure is the Rs 70,000 calculus sub-limit less the Rs 25,000 deductible.",
+   "open": "Amey to check the one rule: the sheet's disease keywords mean the disease, not the literal word; it decides both 00093 and 00003."
+  }
  }
 }
