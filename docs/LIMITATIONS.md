@@ -212,7 +212,7 @@ only when a test shows it is gone.
     ICU stay above the ICU limit (as the 2020 standard product does); IRDAI 151/06/2020 clause 7 forbids
     this for products filed from Oct 2020. Applied where the wording carries it (5 documents); otherwise
     warned. Under clause 7, 16/300 B3 test keys would be higher. Making it the default is an open owner
-    decision (AREG recommends no).
+    decision (AREG recommends no). *Decided 28 Nov (owner): not applied; the warning stays.*
 20. **Non-payable matcher vocabulary** (owner 28 Nov §5 item 5, AMISC): 'MRD charges', 'N-95 mask',
     'Respirometer' and 'Food charges' (IRDAI List I items) are not matched, so the engine pays them; no
     change, because the B7 bill generator draws from the same table. Source:
@@ -651,6 +651,9 @@ names the file where the evidence is.
     (no API credit; no more paid calls).
 36. **4 Care Health documents stay unclassified** (Extra Care CIS, Instant
     Care CIS and wording, Special Care CIS; owner 28 Nov §5 item 6, AMISC).
+37. **Local open models were tested only at 3.8 to 7.6B parameters, 4-bit** (RSLM, 28 Nov):
+    Llama-3.1-8B-Instruct and Gemma-2-9B-it were not accessible (gated); the Phi-3.5-mini PAL cell
+    was partial (268/300) when RSLM stopped (`results/b3_local_slm.json`).
 
 ### Models and statistics
 
@@ -816,7 +819,7 @@ kits stay in the repository as future work.
     and none will be added. Neither author wrote engine code by hand (coding
     agents under the authors' direction), but the authors set the rules, so the
     check is independent of the engine's arithmetic and implementation, not of
-    its rule design. Amey's statement is pending (`docs/PERMISSIONS.md` §8).
+    its rule design. The owner's statement L2 is the record (`OWNER_NOTE_HANDCHECKS.md`).
 27. **The B6 classifier does not hold up on human labels, and no flag is precise enough to show as a
     flag** (updated 27 Nov, two annotators; `reports/B6_dicey_terms.md`). On the 183 human test clauses
     (Daksh and Amey, interim gold: clauses they agree on) the retrained classifier reaches macro-F1 0.36

@@ -881,7 +881,7 @@ HEADLINE section "Owner answers of 28 Nov 2026 applied". All synthetic; $0.
 - **Hand checks (owner §1, AMISC):** C3 and C4 are "manual, by the two authors working independently", without a
   model, then adjudicated; no assessor outside the project. Neither author wrote engine code by hand (coding agents
   under the authors' direction); the check is independent of the engine's arithmetic and implementation, not of its
-  rule design. Amey's statement: pending (`docs/PERMISSIONS.md` §8). A2 award classification: single annotator, a
+  rule design. Wording per `OWNER_NOTE_HANDCHECKS.md`: "both authors worked the items independently and by hand, then adjudicated their differences"; the owner's statement L2 is the record, and no further statement is needed. A2 award classification: single annotator, a
   coding agent (agent RAW); no kappa.
 - **Latency (AMISC):** LLM latency on the B3 runs not measured (batch); 22 Oct pilot medians per call 6.05 s Haiku 4.5,
   6.75 s Haiku 5.5, 7.55 s Sonnet 5.5, 10.8 s Opus 5.5 (`results/llm_latency_stored_runs.json`). Fable 5.2 structured
@@ -903,6 +903,8 @@ HEADLINE section "Owner answers of 28 Nov 2026 applied". All synthetic; $0.
 - **Figures (AFIG, final assembly):** `scripts/make_report_figures.py` draws all 12 figures, Indian grouping and "Rs";
   Figure 7.4 bars v2_wait with v3 markers, Figure 5.2 in the wording order (`docs/paper/end_sem/figures/README.md`).
 - **Number format (owner, 28 Nov):** Indian digit grouping and "Rs" in all new paper text, matching the figures.
+- **Owner decisions (28 Nov, later):** clause 7 of the June 2020 circular is not applied to records silent on ICU stays (warning kept); the corpus release stays as published for now (N3).
+- **Local open models (RSLM, O1c):** Qwen2.5-7B-Instruct (4-bit, greedy, same prompts) agreed on 12.7% [9.4, 16.9] of the 300 B3 test claims with PAL and 3.3% with direct answers (10.3% PAL in the current order); Mistral-7B-Instruct-v0.3 1.0% / 0.0%; Phi-3.5-mini 0.3% direct, PAL partial 5/268 (`results/b3_local_slm.json`).
 - **Care Health documents:** the 4 "unclear" Care documents stay unclassified (owner §5 item 6); P23 as written.
 - **Matcher vocabulary:** "MRD charges", "N-95 mask", "Respirometer", "Food charges" not matched; no change (owner §5
   item 5); stated as a limitation.

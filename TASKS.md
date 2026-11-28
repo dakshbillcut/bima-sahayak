@@ -56,17 +56,16 @@ they still say IN PROGRESS, this table is the current state.
 | ~~L9 text~~ | lead | Done (S1, `77f6167`) |
 | ~~B7 letters v2 re-pricing~~ | lead, before any new end-to-end B7 score | Done 28 Nov (S1; N-B7-8) |
 | A7 minimum-cover check | owner supplies the IRDAI Insurance Products Regulations 2024 PDF (5 min) | red flag "Cover v. regulatory minimum" stays "not checked" until then |
-| Examiner review: owner items | owner | `reports/REPORT_REVIEW_RESPONSE.md` section 6 (Amey's statement and the one rule; API credit; pages 1 to 6; title; figure sources; Fig 1.1 sources; repository availability; datasheet wording; three references; circular 151/06/2020; the 4 Care "unclear" documents) |
+| ~~Examiner review: owner items~~ **answered 28 Nov** (`OWNER_ANSWERS_28NOV.md`, `OWNER_NOTE_HANDCHECKS.md`; open remainder in the response's §6) | owner | `reports/REPORT_REVIEW_RESPONSE.md` section 6 (the one rule; API credit; pages 1 to 6; title; figure sources; Fig 1.1 sources; repository availability; datasheet wording; three references; circular 151/06/2020; the 4 Care "unclear" documents) |
 | Examiner review: final suite and full revert harness | lead | restate "[TESTS]" and confirm 30/30 (`python scripts/verify_silent_bugs.py`) in the paper text (P65, P96) and HEADLINE N-RA-7 |
 | Examiner review: RSLM result | lead/rslm | fill [RSLM result] in the response (P40, O1c-1, viva note); RENC is filled (N-B6-16) |
 | ~~Fable 5.2 structured JSON on B3, timed latency sub-run~~ **closed by the owner 28 Nov: not run (no API credit; no more paid calls)** | lead, after the owner adds API credit | `python scripts/run_b3_review.py --method llm_structured --measured-from review_fable52_llm_cot` (estimate $8.92), then `python scripts/b3_review_grid.py`; latency sub-run $2.25, runner not written (RP) |
 | ~~Owner: decide whether the wording order should become the default for all policies~~ **decided 28 Nov: yes** (AV3, keys_v3; Section 7.2 and C3 lead with v2_wait, owner's split) | owner | N-AV3-1 |
 | Re-price B7 letters v2 in the wording order (4 letters), then re-score B7 F1 | lead | AV3 Blocked 3; until then B7's v3 F1 is understated |
 | Optional: a B3 arm with the wording-order prompt (`system_for()`) | lead, if API credit returns | AV3 Blocked 2 |
-| Owner: make clause 7 (no proportionate deduction on ICU stays) the default for silent records? | owner | keys_v4: 16/300 test, 6/60 dev, 8/100 hard, 12/200 B7 move; AREG recommends no |
+| ~~Owner: make clause 7 (no proportionate deduction on ICU stays) the default for silent records?~~ **decided 28 Nov: no; warning kept** | owner | keys_v4: 16/300 test, 6/60 dev, 8/100 hard, 12/200 B7 move; AREG recommends no |
 | Parser: proportionate clause not found for 6 Care and 5 Activ One wordings; OSSSP spared-heads form; R6 compare re-run for exempt heads | lead | AREG |
-| Record Amey's statement on arrival (`docs/PERMISSIONS.md` §8) | lead | AMISC |
-| Replace [TAG] in P99 with the final tag | lead | AMISC |
+| Fill [TAG] (v1.2), [TESTS], [REVERTS], [PHI], [B7V3] in `reports/REPORT_REVIEW_RESPONSE.md` | lead | final assembly |
 | Unrelated failing test seen by AV3: `tests/test_a1_v3_gold_doubts.py::test_a_guarded_build_has_no_doubtful_item_and_v3_is_unchanged` | lead | check after `3acb0be` (AV3 Blocked 4) |
 | ~~Parser: read spared heads from the associated-medical-expenses definition~~ **done 28 Nov (AREG)** | lead | 20 of 130 documents (18 of 110) |
 | Optional: consumables-cover input | lead | 28 parsed documents offer one (RD) |
