@@ -12,10 +12,16 @@ engine's); one that does not is answered with every input named and the
 "What would I pay?" form pointed to (``scenario_needs``). ``result`` is null
 on every other route.
 
-``scenario``: the same policy plus ``procedure_cost``, ``sum_insured``,
-``days`` and an optional ``room_rate``, ``city_tier`` and ``today`` (the
-admission date, YYYY-MM-DD; default the clock). It runs the engine through
-A2's estimate, at the sum insured the user states.
+``scenario``: the same policy plus ``bill_total``, ``sum_insured``,
+``days`` and an optional ``room_rate`` and ``today`` (the admission date,
+YYYY-MM-DD; default the clock). It runs the engine through A2's estimate, at
+the sum insured the user states. ``bill_total`` is the expected total bill,
+room included (owner decision, 28 Nov 2026): the room is ``days`` x
+``room_rate`` (or the assumed rate, which the answer names), the rest is
+treatment, and the engine's bill is the total. A room of the whole bill or
+more is not computed (``answer.route`` "scenario_needs", ``result`` null).
+The older ``procedure_cost`` (treatment only, the room added on top, with an
+optional ``city_tier``) is still accepted in place of ``bill_total``; send one.
 
 Offline, the answer is the template (``source: "template"``). The model path
 (``source: "model"``) is added in A1 step 3 and falls back to this.
@@ -69,8 +75,12 @@ def scenario(payload: dict) -> dict:
     if payload.get("sum_insured") in (None, ""):
         raise BadRequest("sum_insured: your sum insured, from your policy schedule; "
                          "the policy wording does not state it")
-    if payload.get("procedure_cost") in (None, ""):
-        raise BadRequest("procedure_cost: the expected bill, in rupees")
+    total, cost = payload.get("bill_total"), payload.get("procedure_cost")
+    if total not in (None, "") and cost not in (None, ""):
+        raise BadRequest("bill_total: send the total bill (room included) or the older "
+                         "procedure_cost (treatment only), not both")
+    if total in (None, "") and cost in (None, ""):
+        raise BadRequest("bill_total: the expected total bill, room included, in rupees")
     try:
         days = int(payload.get("days", 4))
     except (TypeError, ValueError) as exc:
@@ -81,11 +91,13 @@ def scenario(payload: dict) -> dict:
     # `today` dates the admission (default: the clock), as the advisor routes
     # take it; the fixtures pass it so a re-run does not rewrite them.
     today = _date(payload["today"], "today") if payload.get("today") else None
+    bill = ({"bill_total": _dec(total, "bill_total")} if total not in (None, "") else
+            {"procedure_cost": _dec(cost, "procedure_cost"),
+             "city_tier": str(payload.get("city_tier") or "tier1")})
     result = tools.run_scenario(
-        spec, procedure_cost=_dec(payload["procedure_cost"], "procedure_cost"),
-        sum_insured=_dec(payload["sum_insured"], "sum_insured"), days=days,
+        spec, sum_insured=_dec(payload["sum_insured"], "sum_insured"), days=days,
         room_rate=None if room in (None, "") else _dec(room, "room_rate"),
-        city_tier=str(payload.get("city_tier") or "tier1"), admission_date=today)
+        admission_date=today, **bill)
     a = explain.scenario_answer(spec, result, _lang(payload) or "en")
     return {"policy": _policy_info(spec), "answer": a.as_dict(), "result": a.result,
             "disclaimer": DISCLAIMER}

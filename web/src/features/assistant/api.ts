@@ -58,7 +58,8 @@ export function ask(docId: string, question: string, lang: string): Promise<AskR
               fixtureFor(question));
 }
 
-export function scenario(docId: string, p: { procedure_cost: number; sum_insured: number;
+/** "What would I pay?": `bill_total` is the total, room included (28 Nov). */
+export function scenario(docId: string, p: { bill_total: number; sum_insured: number;
                                              days: number; room_rate?: number }
                          ): Promise<AskReply> {
   return post("/api/assistant/scenario", { policy: { doc_id: docId }, ...p },

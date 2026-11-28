@@ -65,7 +65,8 @@ def facts_in(text: str) -> Facts:
 MONEY_KEYS = frozenset({"bill", "policy_pays", "you_pay", "amount", "running_total",
                         "p_lo", "p_hi", "room_rate_per_day", "sum_insured", "bonus",
                         "already_paid_this_year", "available_before", "available_after",
-                        "eligible_room_per_day"})
+                        "eligible_room_per_day", "bill_total", "room_total", "treatment",
+                        "room_rate"})
 
 
 def facts_in_result(obj, key: str | None = None) -> Facts:
@@ -182,33 +183,87 @@ def define(term: str, *, exact: bool = False) -> ToolResult:
                       facts_in(hit.text), [cite])
 
 
-def run_scenario(spec: PolicySpec, *, procedure_cost: Decimal, sum_insured: Decimal,
-                 days: int = 4, room_rate: Decimal | None = None,
+#: Room labels when a typed total is split at a rate the user did not give.
+ASSUMED_ROOM_LABELS = {"entitlement": "Room at your entitlement (assumed)",
+                       "assumed": "Room at an assumed rate"}
+
+
+def run_scenario(spec: PolicySpec, *, procedure_cost: Decimal | None = None,
+                 sum_insured: Decimal, days: int = 4, room_rate: Decimal | None = None,
                  admission_date: date | None = None, city_tier: str = "tier1",
-                 procedure_name: str = "Planned procedure") -> ToolResult:
+                 procedure_name: str = "Planned procedure",
+                 bill_total: Decimal | None = None) -> ToolResult:
     """The engine, through A2's personal estimate, at a sum insured the user states.
 
     A wording's own sum insured is an assumption, so this tool refuses to run
     without one from the user.
+
+    ``bill_total`` is a typed bill, read as the total with the room included
+    (owner decision, 28 Nov 2026): the room is ``days`` x ``room_rate`` (or,
+    with no rate, the rate the estimate measures at: the policy's room
+    entitlement, else ``estimate.ASSUMED_ROOM_RATE``), the rest is treatment,
+    and the engine is given the treatment as its procedure cost, so its bill
+    is the total (to the rupee for a bill in hundreds; the bill's split into
+    heads is rounded per head). A room of the whole bill or more is not
+    computed: the result is ``ok`` False with ``room_exceeds_bill``. The city
+    tier scales schedule prices, not a typed bill, so it is tier 1 here.
+    ``procedure_cost`` (treatment only, the room added on top) is the older
+    input; give one of the two.
     """
-    from ..personal.estimate import Admission, NeedInput, estimate
+    from ..personal.estimate import Admission, NeedInput, estimate, reference_room_rate
     from ..personal.policy import PersonalPolicy, from_user
 
-    args = {"procedure_cost": str(procedure_cost), "sum_insured": str(sum_insured),
-            "days": days, "room_rate": None if room_rate is None else str(room_rate),
-            "city_tier": city_tier}
+    if (procedure_cost is None) == (bill_total is None):
+        raise ValueError("run_scenario: give bill_total or procedure_cost, not both")
     pp = PersonalPolicy(spec=spec, sum_insured=from_user(sum_insured))
+    when = admission_date or date.today()
+    split = None
+    rate, label = room_rate, "Your room"
+    if bill_total is not None:
+        city_tier = "tier1"
+        args = {"bill_total": str(bill_total), "sum_insured": str(sum_insured), "days": days,
+                "room_rate": None if room_rate is None else str(room_rate),
+                "city_tier": city_tier}
+        if not 1 <= days <= 60:
+            return ToolResult("run_scenario", args, False,
+                              {"need": "days: a whole number between 1 and 60"})
+        basis = "given"
+        if rate is None:
+            try:
+                rate, basis = reference_room_rate(
+                    pp, Admission(admission_date=when, days=days, city_tier=city_tier))
+            except NeedInput as need:
+                return ToolResult("run_scenario", args, False, {"need": str(need)})
+            label = ASSUMED_ROOM_LABELS[basis]
+        room_total = rate * days
+        if room_total >= bill_total:
+            return ToolResult("run_scenario", args, False, {
+                "need": ("bill_total: the room for the days comes to the whole bill or more; "
+                         "the bill is the total, room included"),
+                "room_exceeds_bill": True, "room_rate_assumed": room_rate is None})
+        procedure_cost = bill_total - room_total
+        args["procedure_cost"] = str(procedure_cost)
+        split = {"bill_total": float(bill_total), "days": days, "room_rate": float(rate),
+                 "room_rate_assumed": room_rate is None, "room_basis": basis,
+                 "room_total": float(room_total), "treatment": float(procedure_cost)}
+    else:
+        args = {"procedure_cost": str(procedure_cost), "sum_insured": str(sum_insured),
+                "days": days, "room_rate": None if room_rate is None else str(room_rate),
+                "city_tier": city_tier}
     adm = Admission(
-        admission_date=admission_date or date.today(), procedure_name=procedure_name,
+        admission_date=when, procedure_name=procedure_name,
         procedure_cost=procedure_cost, days=days, city_tier=city_tier,
-        room_rates=None if room_rate is None else (("Your room", room_rate),))
+        room_rates=None if rate is None else ((label, rate),))
     try:
         result = estimate(pp, adm)
     except NeedInput as need:
         return ToolResult("run_scenario", args, False, {"need": str(need)})
     facts = Facts(amounts={procedure_cost, sum_insured}, periods={(Decimal(days), "day")})
-    if room_rate is not None:
-        facts.amounts.add(room_rate)
+    if rate is not None:
+        facts.amounts.add(rate)
+    if split is not None:
+        result["bill_split"] = split
+        facts.amounts |= {bill_total, rate * days}
     facts = facts | facts_in_result(result)
     if spec.uin:
         facts.uins.add(spec.uin)

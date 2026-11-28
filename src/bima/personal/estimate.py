@@ -292,6 +292,16 @@ def _reference_rate(r: _Resolved, adm: Admission) -> tuple[str, Decimal, Decimal
     return opts[0]
 
 
+def reference_room_rate(pp: PersonalPolicy, adm: Admission) -> tuple[Decimal, str]:
+    """The room rate the estimate measures its assumptions at when the user
+    gave no rate, and why: ``"entitlement"`` (the policy's room cap at this
+    sum insured) or ``"assumed"`` (``ASSUMED_ROOM_RATE``: no cap was read).
+    Used to split a typed total bill (``assistant.tools.run_scenario``)."""
+    adm = replace(adm, room_rates=None)
+    _, rate, mult = _reference_rate(_resolve(pp, adm), adm)
+    return rate, ("entitlement" if mult is not None and mult == 1 else "assumed")
+
+
 # ------------------------------------------------------------------- flags
 
 

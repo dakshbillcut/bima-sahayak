@@ -9,7 +9,7 @@
     "question": "scenario",
     "lang": "en",
     "route": "scenario",
-    "text": "On a bill of \u20b92,32,000, the policy would pay \u20b92,20,000 and you would pay \u20b912,000.",
+    "text": "On a bill of \u20b92,32,000 total, of which \u20b932,000 room, the policy would pay \u20b92,20,000 and you would pay \u20b912,000.",
     "citations": [],
     "clauses": [],
     "facts": {
@@ -21,10 +21,11 @@
         "200000",
         "220000.0",
         "220000.5",
-        "232000.0",
+        "232000",
         "25000",
         "250000",
         "280000.0",
+        "32000",
         "5000.0",
         "500000",
         "8000"
@@ -54,11 +55,12 @@
       {
         "tool": "run_scenario",
         "args": {
-          "procedure_cost": "200000",
+          "bill_total": "232000",
           "sum_insured": "500000",
           "days": 4,
           "room_rate": "8000",
-          "city_tier": "tier1"
+          "city_tier": "tier1",
+          "procedure_cost": "200000"
         },
         "ok": true,
         "data": {
@@ -370,7 +372,16 @@
               "question": "Is this admission for a condition you declared as pre-existing?"
             }
           ],
-          "disclaimer": "An estimate, not a quotation. It applies your policy's clauses to an expected bill. The hospital's final bill and the insurer's assessment decide the real figure."
+          "disclaimer": "An estimate, not a quotation. It applies your policy's clauses to an expected bill. The hospital's final bill and the insurer's assessment decide the real figure.",
+          "bill_split": {
+            "bill_total": 232000.0,
+            "days": 4,
+            "room_rate": 8000.0,
+            "room_rate_assumed": false,
+            "room_basis": "given",
+            "room_total": 32000.0,
+            "treatment": 200000.0
+          }
         },
         "facts": {
           "amounts": [
@@ -381,10 +392,11 @@
             "200000",
             "220000.0",
             "220000.5",
-            "232000.0",
+            "232000",
             "25000",
             "250000",
             "280000.0",
+            "32000",
             "5000.0",
             "500000",
             "8000"
@@ -730,7 +742,16 @@
         "question": "Is this admission for a condition you declared as pre-existing?"
       }
     ],
-    "disclaimer": "An estimate, not a quotation. It applies your policy's clauses to an expected bill. The hospital's final bill and the insurer's assessment decide the real figure."
+    "disclaimer": "An estimate, not a quotation. It applies your policy's clauses to an expected bill. The hospital's final bill and the insurer's assessment decide the real figure.",
+    "bill_split": {
+      "bill_total": 232000.0,
+      "days": 4,
+      "room_rate": 8000.0,
+      "room_rate_assumed": false,
+      "room_basis": "given",
+      "room_total": 32000.0,
+      "treatment": 200000.0
+    }
   },
   "disclaimer": "Answers come from this policy's text as we parsed it, with the clause shown. Read the clause: the policy document and your schedule decide. This is not a recommendation by a licensed adviser."
 }

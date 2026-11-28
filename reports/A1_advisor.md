@@ -881,6 +881,65 @@ which is tested. On the 250 it flags 13 items:
 built with the guard on and with new wordings, and pre-registered before any
 call.
 
+### 6.9 A typed bill is the total: amendment B (28 Nov, after the v3 score)
+
+**Owner decision (28 Nov):** a typed "bill" is the total, room included. The room is
+days × room rent, the rest is treatment, and if the room comes to the whole bill or
+more the reply asks instead of computing. Until now the engine added the room on top
+of the typed figure (`docs/LIMITATIONS.md`, advisor item 14).
+
+**Product.** `tools.run_scenario(bill_total=...)` takes the room out of the total and
+gives the engine the rest as its procedure cost, so the engine's bill is the typed
+total. It matches to the rupee when the bill is in hundreds; the bill is split into
+heads with rounding per head, so other bills can be off by a rupee or two. Without a
+room rent, the rate is the one the estimate measures at: the policy's room entitlement
+at the user's sum insured, or ₹5,000 (`estimate.ASSUMED_ROOM_RATE`) when no cap was
+read. The reply says the rate was assumed and which of the two it is. Before this
+change the reply quoted the first room option (the general ward, half the
+entitlement). The reply now reads "On a bill of ₹X total, of which ₹Y room, the policy
+would pay ₹P and you would pay ₹U", or in Hindi "₹X के कुल बिल पर (जिसमें ₹Y कमरे का
+है) …". ₹Y is days × rate, and the fact lock allows it as a `run_scenario` fact. A
+room of the whole bill or more gives `scenario_needs`, naming the bill, the days and
+the room rent, with no figure. `/api/assistant/scenario` takes `bill_total`. The old
+`procedure_cost` (treatment only) is still accepted, and sending both is a 400. The
+"What would I pay?" form's field now reads "Total bill, room included (कुल बिल, कमरे
+समेत)". Orchestrator rule 8 says the typed bill is the total.
+
+**v3, post hoc (`reports/A1_v3_prereg.md` 5b, recorded after the score at 395fb73;
+`results/a1_v3_amendment_b.json`).** Synthetic items, n = 75 complete scenario items,
+one template sample:
+
+* Engine figures under the new reading: **75 of 75 change**, and **1 is now an ask**
+  (v3sx141: 7 days at ₹6,000 against a stated total of ₹35,000). The figures are in
+  `data/benchmarks/a1_v3/a1_scenario_engine_amendment_b.json`. The locked file is
+  unchanged.
+* Template on the new code, against the amendment-B figures. It computes 46/75 (the
+  old run computed 47/75; the difference is v3sx141, now asked). Under the
+  pre-registered `scenario_engine_correct`, **0/75** state the engine figure: every
+  computed reply now says "of which ₹Y room", and ₹Y is neither in the question nor
+  among the engine's bill, "policy pays" and "you pay". With ₹Y and the rate allowed
+  (both come from the question's days and rate), **46/75** state it. Under amendment
+  A's reading (asks, or states the engine figure), the template is right on **56/75**
+  with the room allowed (46 computed plus 10 asks) and 10/75 strict. The old template
+  run against the old figures scored 47/75 for stating the figure and 56/75 under
+  amendment A (`results/a1_v3_beside.json` on `lead/integ` gives the same 47/75).
+* **The template did not compute 29 of the 75, and 28 of those are question-reading
+  misses** (the same 28 as before; `read_inputs` was not changed on these locked
+  items). The 29th is v3sx141, which is asked by design. The 28:
+  * 10 "What's my share?" and 9 "How much comes out of my pocket?" are not detected
+    as scenarios. `scenario.SCENARIO` has "out of pocket" and "how much is my share"
+    but not "what's my share" or "out of *my* pocket", so these go to the fields
+    route. In the "pocket" wording, "a ₹6,000 room" would also not be read as a room
+    rent: there is no "a day" after it and no "room" before it.
+  * 9 Hindi "₹X के कवर में": the sum insured is not read, because `_SI_AFTER` allows
+    का/की but not के before कवर. These ask for the sum insured.
+
+  These bug classes are left for a later, new set. They are not fixed on the v3
+  items, which are a locked test set.
+* **The Haiku 5.5 replies were generated under the old reading and are not
+  re-scored.** The pre-registered v3 decision stands: Haiku 5.5 fails P6, P8 and P9,
+  none of which involves the scenario items.
+
 ## 4. Known gaps
 
 See `docs/LIMITATIONS.md`, "The advisor". In short: eligibility is mostly

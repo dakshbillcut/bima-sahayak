@@ -261,12 +261,14 @@ Click **Does it cover space travel?**
 > When nothing in the policy matches, it says the policy does not say. It
 > does not guess.
 
-Under **What would I pay?**, leave ₹2,00,000, ₹5,00,000, 4 days, ₹8,000 a day,
-and click **Work it out**:
+Under **What would I pay?**, leave ₹2,32,000 (the total bill, room included),
+₹5,00,000, 4 days, ₹8,000 a day, and click **Work it out**:
 
-> On a bill of ₹2,32,000, the policy would pay ₹2,20,000 and you would pay
-> ₹12,000: the engine's figure, with every deduction and its clause. The sum
-> insured is asked for, because a wording never states yours.
+> On a bill of ₹2,32,000 total, of which ₹32,000 room, the policy would pay
+> ₹2,20,000 and you would pay ₹12,000: the engine's figure, with every
+> deduction and its clause. The bill is the total: the room (4 days at ₹8,000)
+> comes out of it and the rest is treatment. The sum insured is asked for,
+> because a wording never states yours.
 
 **Voice (only with `BIMA_MODE=online`, `SARVAM_API_KEY` and `BIMA_SPEND_LEDGER`
 set; otherwise skip it).** Click **Speak**, say "मेरी पॉलिसी में रूम रेंट की

@@ -443,15 +443,25 @@ only when a test shows it is gone.
    (Sarvam `bulbul`) from template questions; the test is the same 30 clips,
    so one or two clips move any rate (24 → 27 is McNemar p = 0.25, not
    significant).
-14. **A typed "bill" is read as the treatment cost, and the room is added on
-   top** (28 Nov, the scenario route in item 11). The engine adds days × room
-   rent to the amount the user calls the bill, as the "What would I pay?" form
-   does: "my bill is ₹2,00,000 for 4 days in a ₹8,000 a day room" is computed
-   on a bill of ₹2,32,000 (fixture `assistant_ask_scenario.json`). The reply
-   says so ("₹2,00,000 as the treatment cost, with the room ... added"), but a
-   user who meant the total, room included, gets a payout on a larger bill
-   than theirs. **Owner decision pending:** should a typed "bill" mean the
-   total? The v3 test's engine figures were computed the same way.
+14. **A typed "bill" is the total, room included (decided by the owner, 28
+   Nov).** Until 28 Nov the engine added days × room rent on top of the amount
+   the user called the bill. "My bill is ₹2,00,000 for 4 days in a ₹8,000 a day
+   room" was computed on a bill of ₹2,32,000. Now the room (days × rate) comes
+   out of the typed total and the rest is priced as treatment, so the engine's
+   bill is the user's figure. The reply says "₹X total, of which ₹Y room". A
+   room of the whole bill or more is asked about, with no figure. The "What
+   would I pay?" form's field reads "Total bill, room included", and
+   `/api/assistant/scenario` takes `bill_total` (`reports/A1_advisor.md` 6.9).
+   What remains:
+   * Without a room rent, the room is assumed at the policy's entitlement, or
+     at ₹5,000 when no cap was read, and the reply says so. A user in a dearer
+     room gets a payout on the wrong split.
+   * The bill is split into heads with rounding per head, so a bill that is not
+     in hundreds can come out a rupee or two off the typed total.
+   * The v3 test (scored at 395fb73) used the old reading. Its figures under the
+     new reading are recorded after the score, as amendment B
+     (`reports/A1_v3_prereg.md` 5b). The Haiku replies are not re-scored, and
+     the decision does not change.
 
 ---
 

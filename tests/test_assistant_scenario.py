@@ -123,7 +123,9 @@ def _engine(spec, bill, si, days, room=None, lang="en"):
 def test_a_question_with_the_inputs_runs_the_engine(question, lang, bill, si, days, room):
     spec = _spec()
     a = explain.answer(spec, question, today=TODAY)
-    want = _engine(spec, bill, si, days, room, lang)
+    # The typed bill is the total, room included (owner decision 28 Nov): the
+    # known answer is the form given that total.
+    want = _total(spec, bill, si, days, room, lang)
     assert a.route == "scenario" and a.lang == lang
     assert a.lock["passed"], a.lock
     run = [c for c in a.tool_calls if c["tool"] == "run_scenario"]
@@ -172,7 +174,7 @@ def test_the_ask_route_returns_the_engine_result_for_a_typed_scenario():
                              "today": TODAY.isoformat()})
     assert status == 200, body
     assert body["answer"]["route"] == "scenario"
-    assert body["result"] == _engine(_spec(), 120000, 500000, 3)["result"]
+    assert body["result"] == _total(_spec(), 120000, 500000, 3)["result"]
     status, body = dispatch("POST", "/api/assistant/ask",
                             {"policy": {"doc_id": CARE_HEART},
                              "question": "What is the room rent limit?"})
@@ -184,7 +186,7 @@ def test_the_template_turn_gives_the_engine_answer_with_a_policy_selected():
     r = conv.turn({"message": q, "_spec": _spec()}, today=TODAY)
     assert r["intent"] == "explain" and r["answer"]["route"] == "scenario"
     assert r["reply"]["source"] == "template" and r["reply"]["lock"]["passed"]
-    opt = _engine(_spec(), 120000, 500000, 3)["result"]["options"][0]
+    opt = _total(_spec(), 120000, 500000, 3)["result"]["options"][0]
     assert conv.inr(opt["you_pay"]) in r["reply"]["text"]
     assert any(c["tool"] == "run_scenario" for c in r["tool_calls"])
     r = conv.turn({"message": "What would I pay for a 4-day stay at ₹8,000 a day?",
@@ -287,3 +289,150 @@ def test_a_payout_the_model_works_out_itself_is_caught(tmp_path):
     assert r["reply"]["fell_back"] and r["reply"]["lock"]["passed"]
     assert [v["kind"] for v in r["reply"]["model_violations"]][:1] == ["amount"]
     assert "What would I pay?" in r["reply"]["text"]
+
+
+# ------------------------------------- a typed bill is the total (28 Nov, amendment B)
+#
+# Owner decision, 28 Nov: "A typed 'bill' is the total, room included: room = days x room
+# rent, the rest is treatment; if the room comes to more than the bill, ask." The engine
+# is given the treatment (bill - days x rate) as its procedure cost, so its bill is the
+# typed total. Without a room rent the rate is the one the estimate measures at (the
+# policy's room entitlement, or the assumed rate when it has none), and the reply says it
+# was assumed.
+
+def _total(spec, total, si, days, room=None, lang="en"):
+    """The known answer: the scenario route, given the total bill."""
+    req = {"policy": {"doc_id": spec.doc_id}, "bill_total": total, "sum_insured": si,
+           "days": days, "today": TODAY.isoformat(), "lang": lang}
+    if room is not None:
+        req["room_rate"] = room
+    status, body = dispatch("POST", "/api/assistant/scenario", req)
+    assert status == 200, body
+    return body
+
+
+def test_a_typed_bill_is_the_total_with_the_room_inside_it():
+    spec = _spec()
+    q = ("My bill is ₹1,20,000 for 3 days in a ₹6,000 a day room and my sum insured is "
+         "₹5,00,000. How much will I pay?")
+    a = explain.answer(spec, q, today=TODAY)
+    assert a.route == "scenario" and a.lock["passed"], a.lock
+    run = next(c for c in a.tool_calls if c["tool"] == "run_scenario")
+    assert run["args"]["bill_total"] == "120000"
+    # The engine was given the treatment: the total less 3 days at ₹6,000.
+    assert run["args"]["procedure_cost"] == "102000"
+    opt = run["data"]["options"][0]
+    assert opt["bill"] == 120000 and opt["room_rate_per_day"] == 6000
+    split = run["data"]["bill_split"]
+    assert split == {"bill_total": 120000.0, "days": 3, "room_rate": 6000.0,
+                     "room_rate_assumed": False, "room_basis": "given",
+                     "room_total": 18000.0, "treatment": 102000.0}
+    assert a.text.startswith("On a bill of ₹1,20,000 total, of which ₹18,000 room, the "
+                             "policy would pay ")
+    assert conv.inr(opt["policy_pays"]) in a.text and conv.inr(opt["you_pay"]) in a.text
+    # The same figures as the form, given the same total.
+    want = _total(spec, 120000, 500000, 3, 6000)
+    assert run["data"] == want["result"]
+    assert a.text.startswith(want["answer"]["text"])
+    # And the same engine figures as the old treatment-cost input at ₹1,02,000.
+    old = _engine(spec, 102000, 500000, 3, 6000)["result"]["options"][0]
+    assert (old["bill"], old["policy_pays"], old["you_pay"]) == (
+        opt["bill"], opt["policy_pays"], opt["you_pay"])
+
+
+def test_without_a_room_rent_the_rate_is_assumed_and_the_reply_says_so():
+    spec = _spec()
+    q = "My bill is ₹1,20,000 for 3 days and my sum insured is ₹5,00,000. How much will I pay?"
+    a = explain.answer(spec, q, today=TODAY)
+    assert a.route == "scenario" and a.lock["passed"], a.lock
+    run = next(c for c in a.tool_calls if c["tool"] == "run_scenario")
+    split = run["data"]["bill_split"]
+    # Care Heart pays a room up to 1% of the sum insured a day: ₹5,000 at ₹5,00,000.
+    assert split["room_rate_assumed"] and split["room_basis"] == "entitlement"
+    assert split["room_rate"] == 5000.0 and split["room_total"] == 15000.0
+    assert run["data"]["options"][0]["bill"] == 120000
+    assert len(run["data"]["options"]) == 1
+    assert "₹1,20,000 total, of which ₹15,000 room" in a.text
+    assert "assumed ₹5,000 a day" in a.text and "room entitlement" in a.text
+
+
+def test_hindi_and_hinglish_replies_split_the_total_too():
+    spec = _spec()
+    a = explain.answer(spec, "मेरा बिल ₹2,00,000 का है, 4 दिन भर्ती, कमरा ₹6,000 प्रति दिन, "
+                             "बीमा राशि ₹5,00,000 है। मुझे कितना देना होगा?", today=TODAY)
+    assert a.route == "scenario" and a.lang == "hi" and a.lock["passed"], a.lock
+    assert a.text.startswith("₹2,00,000 के कुल बिल पर (जिसमें ₹24,000 कमरे का है) पॉलिसी ")
+    a = explain.answer(spec, "bill 1,50,000 rupaye ka hai, 5 din, sum insured 10 lakh hai, "
+                             "mujhe kitna dena padega?", today=TODAY)
+    assert a.route == "scenario" and a.lang == "hi" and a.lock["passed"], a.lock
+    # No room rent given: 1% of ₹10,00,000 a day for 5 days.
+    assert "₹1,50,000 के कुल बिल पर (जिसमें ₹50,000 कमरे का है)" in a.text
+    assert "मानी हुई" in a.text
+
+
+@pytest.mark.parametrize(("question", "lang"), [
+    ("My bill is ₹20,000 for 5 days in a ₹8,000 a day room and my sum insured is "
+     "₹5,00,000. How much will I pay?", "en"),
+    ("बिल ₹20,000 का है, 5 दिन भर्ती, कमरा ₹8,000 प्रति दिन, बीमा राशि ₹5,00,000 है। "
+     "मुझे कितना देना होगा?", "hi"),
+    ("bill 20,000 rupaye ka hai, 5 din, room 8,000 roz ka, sum insured 5 lakh hai, "
+     "mujhe kitna dena padega?", "hi"),
+    # No room rent: at the assumed ₹5,000 a day, 5 days are more than ₹20,000.
+    ("My bill is ₹20,000 for 5 days and my sum insured is ₹5,00,000. How much will I pay?",
+     "en"),
+])
+def test_a_room_larger_than_the_bill_is_asked_about_not_computed(question, lang):
+    a = explain.answer(_spec(), question, today=TODAY)
+    assert a.route == "scenario_needs" and a.lang == lang
+    assert a.lock["passed"], a.lock
+    assert a.needs == ["procedure_cost", "days", "room_rate"]
+    run = [c for c in a.tool_calls if c["tool"] == "run_scenario"]
+    assert len(run) == 1 and not run[0]["ok"] and run[0]["data"]["room_exceeds_bill"]
+    assert a.result is None
+    # It names the inputs and states no figure at all.
+    assert conv.text_facts(a.text).amounts == set()
+    if lang == "en":
+        assert "room included" in a.text and "room rent" in a.text and "days" in a.text
+    else:
+        assert "कमरे समेत" in a.text and "कमरे का किराया" in a.text
+    assert "What would I pay?" in a.text
+
+
+def test_the_form_route_takes_the_total_bill():
+    body = _total(_spec(), 232000, 500000, 4, 8000)
+    assert body["answer"]["route"] == "scenario" and body["answer"]["lock"]["passed"]
+    opt = body["result"]["options"][0]
+    assert opt["bill"] == 232000
+    assert body["answer"]["text"].startswith(
+        "On a bill of ₹2,32,000 total, of which ₹32,000 room, the policy would pay ")
+    hi = _total(_spec(), 232000, 500000, 4, 8000, lang="hi")
+    assert hi["answer"]["text"].startswith("₹2,32,000 के कुल बिल पर (जिसमें ₹32,000 कमरे का है)")
+    # Too small a total for the room: asked, not computed.
+    low = _total(_spec(), 20000, 500000, 4, 8000)
+    assert low["answer"]["route"] == "scenario_needs" and low["result"] is None
+    assert conv.text_facts(low["answer"]["text"]).amounts == set()
+
+
+def test_the_form_route_takes_one_bill_input_not_both():
+    base = {"policy": {"doc_id": CARE_HEART}, "sum_insured": 500000, "days": 4,
+            "today": TODAY.isoformat()}
+    status, body = dispatch("POST", "/api/assistant/scenario",
+                            {**base, "bill_total": 232000, "procedure_cost": 200000})
+    assert status == 400 and "bill_total" in body["error"]
+    status, body = dispatch("POST", "/api/assistant/scenario", base)
+    assert status == 400 and "bill_total" in body["error"]
+
+
+def test_the_prompt_says_the_bill_is_the_total():
+    rule = orch.SYSTEM[orch.SYSTEM.index("\n8. "):]
+    assert "total" in rule and "room included" in rule
+    assert "more than the bill" in rule
+
+
+def test_the_form_field_is_labelled_as_the_total_bill():
+    from pathlib import Path
+    web = Path(__file__).resolve().parents[1] / "web" / "src" / "features" / "assistant"
+    screen = (web / "AskScreen.tsx").read_text(encoding="utf-8")
+    assert "Total bill, room included" in screen and "कुल बिल, कमरे समेत" in screen
+    assert "bill_total" in screen and "procedure_cost" not in screen
+    assert "bill_total" in (web / "api.ts").read_text(encoding="utf-8")

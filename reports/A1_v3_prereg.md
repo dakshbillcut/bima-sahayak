@@ -173,6 +173,38 @@ unchanged) **only if it passes all ten.** If it fails any criterion, the default
 stays the template path, and the report says which criteria failed and by how
 much.
 
+## 5b. Amendment B (28 Nov 2026, recorded after the v3 score)
+
+**This amendment is recorded after the v3 test was scored and committed (395fb73,
+`results/a1_v3_eval.json`).** It is not a pre-registration in the strict sense, and it
+does not change the v3 result or the decision.
+
+The owner decided on 28 Nov 2026: "A typed 'bill' is the total, room included: room =
+days × room rent, the rest is treatment; if the room comes to more than the bill, ask."
+The product now does this (`tools.run_scenario(bill_total=...)`; the reply says "₹X
+total, of which ₹Y room"). The v3 items' engine figures (`scenario.engine` in the
+hash-locked `a1_explainer_questions.json`) were computed under the old reading (the
+bill as the treatment, the room added on top), as were the Haiku 5.5 and template
+replies scored at 395fb73.
+
+* The locked file is unchanged (items hash `67a5f4af…`, still checked by
+  `tests/test_a1_v3_sets.py`). The figures under the new reading, for the 75 complete
+  scenario items (admission 27 Nov 2026, tier 1), are in a new file,
+  `data/benchmarks/a1_v3/a1_scenario_engine_amendment_b.json`
+  (`scripts/a1_v3_amendment_b.py`). **All 75 change** (the engine's bill is now the
+  typed total, days × rate lower than before; "policy pays" moves on 72, "you pay" on
+  7). **One is now an "ask"** (v3sx141: 7 days at ₹6,000 against a stated total of
+  ₹35,000).
+* **Beside the result, post hoc:** the template arm only (free, offline) was re-run on
+  the 75 under the new code and scored with `scenario_engine_correct` against the
+  amendment-B figures (`results/a1_v3_amendment_b.json`). See `reports/A1_advisor.md`
+  section 6.9 for the numbers.
+* **The Haiku 5.5 replies were generated under the old reading and are not re-scored.**
+* **The pre-registered v3 decision is unchanged:** Haiku 5.5 fails P6, P8 and P9, none
+  of which involves the scenario items, so the template path stays the default.
+* A later test with scenario items computes their engine figures under the new reading
+  before any call.
+
 ## 6. Cost and stop rules
 
 Cap `A1_advisor` ($40; $21.90 left after v2 by `reports/A1_advisor.md` 6.5).
