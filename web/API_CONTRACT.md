@@ -67,6 +67,8 @@ Send `candidate` to check a settlement the engine did not produce — this is wh
 
 `non_payable` is **not** accepted from the caller. It is resolved from the IRDAI Annexure I table using the description text, so a caller cannot declare an excluded item payable.
 
+`claim.differential_billing` (optional): does the hospital charge more for associated services in a higher room category? `yes`, `no` or `unknown` (the default; any other value is a `400`). `unknown` keeps the proportionate deduction and adds a warning with the amount at stake; `no` applies no proportionate deduction (the room-rent excess is still deducted).
+
 ### Response
 
 ```
@@ -85,7 +87,9 @@ Send `candidate` to check a settlement the engine did not produce — this is wh
       because: string
       ... (list)
   repudiation_grounds: list
-  warnings: list
+  warnings:
+    string
+      ... (list)
   lines:
       description: string
       head: string

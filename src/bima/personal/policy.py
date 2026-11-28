@@ -33,6 +33,7 @@ from typing import Generic, Literal, TypeVar
 from pydantic import BaseModel, Field
 
 from .. import library
+from ..reference.cover_types import cover_type_for
 from ..schemas.policy_spec import CoPay, Limit, LimitBasis, Money, PolicySpec
 from ..schemas.provenance import Evidence, Sourced
 
@@ -187,6 +188,13 @@ def effective_spec(pp: PersonalPolicy) -> PolicySpec:
             value=Money(amount=pp.deductible.value),
             evidence=_evidence(pp.deductible, "Deductible"),
             extractor=pp.deductible.source)
+        # A top-up takes its deductible before the sum insured (review D1).
+        # Written only with a schedule deductible, so a spec with none stays
+        # equal to the base one.
+        if spec.cover_type.is_missing:
+            typed = cover_type_for(spec.doc_id)
+            if typed is not None:
+                spec.cover_type = typed
 
     if pp.co_pay_pct.given and pp.co_pay_pct.value > 0:
         # A co-pay printed on the schedule is one the customer chose; it
