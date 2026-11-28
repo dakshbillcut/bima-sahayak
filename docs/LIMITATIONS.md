@@ -641,6 +641,13 @@ kits stay in the repository as future work.
     0.80 rule on this set at all. The gold is interim until Daksh and Amey adjudicate 30 disagreements;
     the sample is stratified, so sample precision and recall are not library-wide figures. Superseded:
     the 26 Nov version (one reader, hub set, macro-F1 0.37).
+    **Updated 28 Nov (adjudicated gold; the interim figures above are superseded):** Daksh and Amey
+    settled 34 of the 36 disputed labels (2 left out of the gold). On the 186 test clauses the retrained
+    classifier reaches macro-F1 0.35 and micro 0.35 over the four flags that now have >= 5 positives
+    (`results/b6_gold_scores.json`, HEADLINE N-B6-8b); Claude's pre-labels 0.38, a Sonnet 5.5 zero-shot
+    0.39, Gemini 0.29, none distinguishable. Undefined-term precision is 0.19 to 0.30 across the model
+    arms at recall 0.68 to 0.95. Still no flag supported (N-B6-12b). Test positives 22, 7, 7 and 7
+    (undefined term, ambiguous, discretionary, hidden limitation), so per-flag intervals stay wide.
 28. **Eligibility facts are rarely in the wording** (27 Nov). Of the 110
     standalone hospitalisation wordings, 13 state an entry age and 11 a
     sum-insured menu; insurers put both in the prospectus or on the schedule.

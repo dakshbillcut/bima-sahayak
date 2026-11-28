@@ -47,7 +47,31 @@ kept, patience 2; seeds 0-4. ModernBERT-large best epoch 4 for every seed; InLeg
 seed; 151.2 GPU minutes on the RTX A4000; silver-dev macro-F1 per seed mean **0.827** (sd 0.006)
 (`results/b6_models_v2.json`; HEADLINE N-B6-13, N-B6-14).
 
-## Evaluation on human labels (27 Nov; two annotators, interim gold)
+## Evaluation on human labels, adjudicated gold (28 Nov)
+
+Daksh and Amey settled 34 of the 36 disputed labels (`tools/term_review/adjudicated.csv`; 2 left blank stay out of the
+gold for that flag; N-C4-6). `python scripts/run_b6_human_eval.py` → `results/b6_gold_scores.json`. Mean of the 5
+seeds at 0.50; F1 from counts with a 95% clause bootstrap (1,000); macro / weighted / micro over flags with >= 5
+positives, which on the test set are now all four shown flags (conflicting, 0 positives, listed separately).
+
+**Retrained model (shipped), human test set, 186 clauses (HEADLINE N-B6-8b, N-B6-9b):**
+
+| Flag | Test positives | TP | FP | FN | Precision | Recall | F1 [95%] |
+|---|---|---|---|---|---|---|---|
+| ambiguous | 7 | 4 | 25 | 3 | 0.14 | 0.57 | **0.22** [0.06, 0.40] |
+| discretionary | 7 | 5 | 5 | 2 | 0.50 | 0.71 | **0.59** [0.22, 0.82] |
+| undefined term | 22 | 20 | 64 | 2 | 0.24 | 0.91 | **0.38** [0.25, 0.49] |
+| hidden limitation | 7 | 2 | 11 | 5 | 0.15 | 0.29 | **0.20** [0.00, 0.42] |
+| conflicting | 0 | 0 | 0 | 0 | - | - | - |
+
+Macro-F1 **0.347** [0.229, 0.435], weighted 0.358 [0.268, 0.453], micro **0.346** [0.258, 0.426] (document-cluster macro
+[0.226, 0.453]). First training 0.348 / 0.361 / 0.350. Baselines (N-B6-11b): Sonnet 5.5 zero-shot 0.393, Claude
+Haiku pre-labels 0.384, Gemini Flash-Lite 0.288; rule D4 reaches hidden-limitation F1 0.27 (2/6/5), above the
+classifier's 0.20. No arm is distinguishable. Human dev (90 clauses, descriptive; N-B6-15): macro 0.596 over 3 flags,
+with ambiguous partly built in (8 of 12 dev positives are the item 3 phrase clauses). **Thresholds (N-B6-12b):** still
+none supported; only discretionary gets an out-of-fold prediction (1 of 3 correct).
+
+## Evaluation on human labels (27 Nov; two annotators, interim gold; superseded 28 Nov by the section above)
 
 Labels by Daksh and Amey, each made by hand (owner's statement, lead prompt L2), from the record page (L3). Kappa
 between them: ambiguous 0.888, discretionary 0.774, undefined term 0.748, hidden limitation 0.488, not a clause 0.893
