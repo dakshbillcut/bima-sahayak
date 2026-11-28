@@ -47,8 +47,9 @@ def test_caps_match_the_november_plan():
                    "demo_nov": Decimal("5"), "reserve_nov": Decimal("30")}
     assert sum(new.values()) == Decimal("200")
     # The owner's lead prompt (L10, L11) added $60 on top of the $200.
-    assert {"B2_frontier_arms": Decimal("40"), "A1_voice_adapt": Decimal("20")} == LEAD_CAPS
-    assert TOTAL_CAP == sum(CAPS.values()) == sum(LEGACY_CAPS.values()) + Decimal("260")
+    assert {"B2_frontier_arms": Decimal("40"), "A1_voice_adapt": Decimal("20"),
+            "R_review": Decimal("25")} == LEAD_CAPS
+    assert TOTAL_CAP == sum(CAPS.values()) == sum(LEGACY_CAPS.values()) + Decimal("285")
     assert {"reserve", "reserve_nov"} <= NEEDS_APPROVAL
 
 

@@ -109,13 +109,14 @@ NOVEMBER_CAPS: dict[str, Decimal] = {
 LEAD_CAPS: dict[str, Decimal] = {
     "B2_frontier_arms": Decimal("40"),  # L10: Sonnet 5.5 and Opus 5.5 prompted arms on the A3 v3 test
     "A1_voice_adapt": Decimal("20"),    # L11: synthetic speech of common questions, Whisper LoRA
+    "R_review": Decimal("25"),          # owner 28 Nov (RUN_NEXT_28NOV.md): examiner-review evidence runs
 }
 
 CAPS: dict[str, Decimal] = {**LEGACY_CAPS, **NOVEMBER_CAPS, **LEAD_CAPS}
 
 #: The sum of the caps. Also enforced on its own, so that adding a task to
 #: ``CAPS`` cannot raise total spend without someone changing this line too.
-TOTAL_CAP = sum(LEGACY_CAPS.values(), Decimal(0)) + Decimal("200") + Decimal("60")
+TOTAL_CAP = sum(LEGACY_CAPS.values(), Decimal(0)) + Decimal("200") + Decimal("60") + Decimal("25")
 
 #: Tasks that may only be charged with the owner's explicit approval
 #: (build plan §7: "spend from the reserve ... stop and ask").
