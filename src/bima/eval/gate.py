@@ -109,12 +109,16 @@ def _room_excess(spec: PolicySpec, claim: ClaimInput) -> tuple[Decimal, Decimal]
     if eligible is None or claim.room_rate_charged <= eligible:
         return Decimal(0), Decimal(1)
 
-    # The excess sits on the head the stay is charged under: room for a ward
-    # stay, ICU for an ICU stay (the engine's step 3). Counting the room head
-    # only missed the ICU excess (LIMITATIONS P2b, fixed 28 Nov 2026).
-    stay_head = ChargeHead.ICU if claim.icu_days > 0 else ChargeHead.ROOM
+    # The excess sits on the stay's charge: room for a ward stay, ICU for an
+    # ICU stay (the engine's step 3). Counting the room head only missed the
+    # ICU excess (LIMITATIONS P2b, fixed 28 Nov 2026). The engine deducts the
+    # excess whichever of the two heads the stay is billed under, so both
+    # count: an ICU stay billed as a "room" line was otherwise given no excess
+    # (demo icu_high_value; exposed when the wording order became the default,
+    # 28 Nov 2026).
     charged_room = sum((ln.amount for ln in claim.lines
-                        if not ln.is_non_payable and ln.head is stay_head),
+                        if not ln.is_non_payable
+                        and ln.head in (ChargeHead.ROOM, ChargeHead.ICU)),
                        Decimal(0))
     excess = (claim.room_rate_charged - eligible) * claim.room_days_charged
     excess = min(max(excess, Decimal(0)), charged_room)
