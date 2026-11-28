@@ -1,0 +1,2056 @@
+{
+  "finding": "A2 (examiner review): engine run on a seeded sample of real health Ombudsman awards",
+  "design": "reports/review/A2_design.md",
+  "seed": 20261128,
+  "tolerance_rupees": "1",
+  "reading_check": {
+    "sampled": 80,
+    "read": 80,
+    "missing": [],
+    "extra": [],
+    "wrong_stratum": [],
+    "quotes_checked": 384,
+    "quotes_not_found": []
+  },
+  "classes": {
+    "S1": {
+      "n": 30,
+      "counts": {
+        "b": 1,
+        "b_gate": 2,
+        "c1": 13,
+        "c2": 3,
+        "c3b": 5,
+        "c4": 2,
+        "c5": 1,
+        "c6": 3
+      },
+      "a_or_b": {
+        "k": 1,
+        "n": 30,
+        "p": 0.0333,
+        "wilson95": [
+          0.0059,
+          0.1667
+        ]
+      },
+      "a_b_or_gate": {
+        "k": 3,
+        "n": 30,
+        "p": 0.1,
+        "wilson95": [
+          0.0346,
+          0.2562
+        ]
+      },
+      "near_misses": 1
+    },
+    "S2": {
+      "n": 20,
+      "counts": {
+        "a": 4,
+        "b": 2,
+        "c1": 1,
+        "c2": 1,
+        "c3a": 4,
+        "c3b": 6,
+        "c4": 1,
+        "c6": 1
+      },
+      "a_or_b": {
+        "k": 6,
+        "n": 20,
+        "p": 0.3,
+        "wilson95": [
+          0.1455,
+          0.519
+        ]
+      },
+      "a_b_or_gate": {
+        "k": 6,
+        "n": 20,
+        "p": 0.3,
+        "wilson95": [
+          0.1455,
+          0.519
+        ]
+      },
+      "near_misses": 2
+    },
+    "S3": {
+      "n": 30,
+      "counts": {
+        "b": 4,
+        "c1": 3,
+        "c2": 1,
+        "c3a": 9,
+        "c3b": 8,
+        "c4": 1,
+        "c6": 4
+      },
+      "a_or_b": {
+        "k": 4,
+        "n": 30,
+        "p": 0.1333,
+        "wilson95": [
+          0.0531,
+          0.2968
+        ]
+      },
+      "a_b_or_gate": {
+        "k": 4,
+        "n": 30,
+        "p": 0.1333,
+        "wilson95": [
+          0.0531,
+          0.2968
+        ]
+      },
+      "near_misses": 3
+    },
+    "S2_S3_deduction_frame": {
+      "n": 50,
+      "counts": {
+        "a": 4,
+        "b": 6,
+        "c1": 4,
+        "c2": 2,
+        "c3a": 13,
+        "c3b": 14,
+        "c4": 2,
+        "c6": 5
+      },
+      "a_or_b": {
+        "k": 10,
+        "n": 50,
+        "p": 0.2,
+        "wilson95": [
+          0.1124,
+          0.3304
+        ]
+      },
+      "note": "S2 and S3 are both simple random samples from the deduction-mention frame minus earlier draws"
+    },
+    "all": {
+      "n": 80,
+      "counts": {
+        "a": 4,
+        "b": 7,
+        "b_gate": 2,
+        "c1": 17,
+        "c2": 5,
+        "c3a": 13,
+        "c3b": 19,
+        "c4": 4,
+        "c5": 1,
+        "c6": 8
+      },
+      "a_or_b": {
+        "k": 11,
+        "n": 80,
+        "p": 0.1375,
+        "wilson95": [
+          0.0785,
+          0.2297
+        ]
+      },
+      "multi_award_records": 8
+    }
+  },
+  "agreement": {
+    "money_runs": 11,
+    "engine_vs_insurer": {
+      "k": 5,
+      "n": 11,
+      "p": 0.4545,
+      "wilson95": [
+        0.2127,
+        0.7199
+      ]
+    },
+    "engine_vs_ombudsman": {
+      "k": 5,
+      "n": 11,
+      "p": 0.4545,
+      "wilson95": [
+        0.2127,
+        0.7199
+      ]
+    },
+    "insurer_vs_ombudsman": {
+      "k": 4,
+      "n": 11,
+      "p": 0.3636,
+      "wilson95": [
+        0.1517,
+        0.6462
+      ]
+    },
+    "gate_runs": 2,
+    "gate_vs_insurer": {
+      "k": 0,
+      "n": 2,
+      "p": 0.0,
+      "wilson95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "gate_vs_ombudsman": {
+      "k": 1,
+      "n": 2,
+      "p": 0.5,
+      "wilson95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "icici_items_vs_insurer": {
+      "k": 2,
+      "n": 8,
+      "p": 0.25,
+      "wilson95": [
+        0.0715,
+        0.5907
+      ]
+    },
+    "icici_items_vs_ombudsman": {
+      "k": 5,
+      "n": 8,
+      "p": 0.625,
+      "wilson95": [
+        0.3057,
+        0.8632
+      ]
+    }
+  },
+  "engine_runs": [
+    {
+      "award_id": "1ef5f2dbe7fb7cce",
+      "kind": "gate",
+      "primary": true,
+      "quantity": "admissible under the 30-day initial waiting period",
+      "spec_source": "award-stated (30 days entered as 1 month)",
+      "engine": "payable",
+      "insurer": "repudiated",
+      "ombudsman": "repudiated",
+      "agree_insurer": false,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": "engine rule difference: the engine tests the admission date (50 days after cover); clause 4.2 as applied tests when the illness was contracted (first consultation 20 days after cover)",
+      "driver_vs_ombudsman": "same as vs insurer",
+      "note": "The engine's month arithmetic gives 1 month from 14-08-2009 to 03-10-2009, so the 1-month initial wait has passed. A days-based test on the admission date gives the same answer (50 > 30)."
+    },
+    {
+      "award_id": "2745df10d85b1808",
+      "kind": "gate",
+      "primary": true,
+      "quantity": "admissible under the pre-existing-disease exclusion",
+      "spec_source": "award-stated (4-year PED limit as the award quotes clause 4.1)",
+      "engine": "payable",
+      "insurer": "repudiated",
+      "ombudsman": "payable",
+      "agree_insurer": false,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": "policy interpretation: the insurer read the disclosed-condition exclusion as permanent; the spec holds the 4-year limit the Ombudsman read in clause 4.1, so agreement with the Ombudsman is partly by construction",
+      "driver_vs_ombudsman": null,
+      "note": "Inception taken as 31-12-1997, the latest date consistent with 'first obtained in 1997'; any 1997 date gives more than 48 months."
+    },
+    {
+      "award_id": "982f48a4dfe25371",
+      "kind": "money",
+      "primary": true,
+      "quantity": "payable for two cataract surgeries",
+      "spec_source": "award-stated (insurer's circular cap; not in the 130-spec library)",
+      "engine": "48000.00",
+      "insurer": "48000",
+      "ombudsman": "48000",
+      "agree_insurer": true,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": null,
+      "driver_vs_ombudsman": null,
+      "note": "The per-eye split is not stated; an equal split was used. The engine gives 48,000 for any split in which each eye cost at least Rs 24,000. The dispute was the policy version (a circular applied irrespective of inception), which the engine cannot decide."
+    },
+    {
+      "award_id": "ba79110f577f472d",
+      "kind": "money",
+      "primary": true,
+      "quantity": "payable after the sum-insured cap",
+      "spec_source": "award-stated (old SI and bonus; New India Mediclaim not in library)",
+      "engine": "94500.00",
+      "insurer": "94500",
+      "ombudsman": "94500",
+      "agree_insurer": true,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": null,
+      "driver_vs_ombudsman": null,
+      "note": "Agreement holds only because the old SI was entered: the engine has no rule for a waiting period on an enhanced sum insured, which was the point in dispute.",
+      "engine_with_enhanced_si": "105000.00"
+    },
+    {
+      "award_id": "45c35870c9f023d5",
+      "kind": "money",
+      "primary": true,
+      "quantity": "payable after the sum-insured cap",
+      "spec_source": "award-stated (New India Mediclaim not in library)",
+      "engine": "60000.00",
+      "insurer": "65000",
+      "ombudsman": "65000",
+      "agree_insurer": false,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": "missing input: the stated rule (Rs 50,000 + 20% bonus = Rs 60,000) does not reproduce the insurer's Rs 65,000; the bonus basis that would (for example 30%, or a bonus on another SI) is not stated",
+      "driver_vs_ombudsman": "same as vs insurer (the Ombudsman upheld the insurer's figure)",
+      "note": "The claimed amount is taken as paid plus deducted (65,000 + 17,063), the award's own arithmetic."
+    },
+    {
+      "award_id": "1516747a96ffe2cf",
+      "kind": "money",
+      "primary": true,
+      "quantity": "room-rent excess deducted",
+      "spec_source": "award-stated (1% of SI per day; New India Mediclaim not in library)",
+      "engine": "15000.00",
+      "insurer": "15000",
+      "ombudsman": "0",
+      "agree_insurer": true,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": null,
+      "driver_vs_ombudsman": "fact finding: the Ombudsman held the room rent actually paid was below 1% of SI because of a hospital subsidy; with that fact as input the engine deducts nothing and pays the full claim",
+      "note": "Only the room step is compared: the other heads are not stated, so the proportionate deduction cannot be recomputed. Engine payable range under the billed rate: from the proportionate cut on every other head to none; the insurer's final total lies inside it.",
+      "engine_payable_with_ombudsman_fact": "55303.00",
+      "ombudsman_total": "55303",
+      "engine_payable_range_billed_rate": [
+        "22121.20",
+        "40303.00"
+      ],
+      "insurer_total": "39103"
+    },
+    {
+      "award_id": "5b115be5965d65ec",
+      "kind": "money",
+      "primary": true,
+      "quantity": "service-charge line deducted",
+      "spec_source": "none (single line)",
+      "engine": "0",
+      "insurer": "10346",
+      "ombudsman": "0",
+      "agree_insurer": false,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": "regulatory version and missing input: the 2007 award predates the IRDAI list; List I's item is 'service charges where nursing charge also charged', and the award does not say whether nursing was billed",
+      "driver_vs_ombudsman": null,
+      "note": "The engine pays the line because its lexical matcher finds no list item for 'Service Charges'; it never tests the List I condition. Agreement with the Ombudsman is for a different reason (the Forum's 'holistic view').",
+      "matcher_hit": null
+    },
+    {
+      "award_id": "41bf1168506165bf",
+      "kind": "money",
+      "primary": true,
+      "quantity": "room-rent excess deducted",
+      "spec_source": "library: SHAHLIP26046V092526 (name match, later version; SI set to the award's 4 lakh)",
+      "engine": "0",
+      "insurer": "99000",
+      "ombudsman": "99000",
+      "agree_insurer": false,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": "policy version: the library holds the current CIS (SHAHLIP26046V092526), which states no room-rent limit; the 2020-21 policy had Rs 5,000 a day for a Rs 4 lakh SI",
+      "driver_vs_ombudsman": "same as vs insurer (the Forum upheld the room limit)",
+      "note": "Primary run uses the library spec, as the design requires when the product name matches.",
+      "library_doc_id": "5527cb614c86736c",
+      "library_room_limit_stated": false,
+      "food_line_deducted_by_engine": "0",
+      "food_line_deducted_by_insurer_and_ombudsman": "5000",
+      "engine_payable_award_spec": "201279.00",
+      "ombudsman_total": "113065",
+      "outside_engine_rules": [
+        "Meropenem (medical necessity; Ombudsman allowed 23,160)",
+        "PPE kits (per-day rate; Ombudsman used the Tamil Nadu tariff)",
+        "investigations without break-up (20% cut, upheld)",
+        "hospital discount 279"
+      ]
+    },
+    {
+      "award_id": "41bf1168506165bf",
+      "kind": "money",
+      "primary": false,
+      "quantity": "room-rent excess deducted",
+      "spec_source": "award-stated (Rs 5,000 a day; proportionate deduction not stated, and none was applied by the insurer)",
+      "engine": "99000.00",
+      "insurer": "99000",
+      "ombudsman": "99000",
+      "agree_insurer": true,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": null,
+      "driver_vs_ombudsman": null,
+      "note": "Secondary run with the award's own room limit. Food (Rs 5,000) is a separate line: the engine's matcher does not treat 'Food charges' as non-payable; the insurer and the Forum treated it as boarding inside the room cap.",
+      "food_line_deducted_by_engine": "0",
+      "food_line_deducted_by_insurer_and_ombudsman": "5000",
+      "engine_payable_award_spec": "201279.00",
+      "ombudsman_total": "113065",
+      "outside_engine_rules": [
+        "Meropenem (medical necessity; Ombudsman allowed 23,160)",
+        "PPE kits (per-day rate; Ombudsman used the Tamil Nadu tariff)",
+        "investigations without break-up (20% cut, upheld)",
+        "hospital discount 279"
+      ]
+    },
+    {
+      "award_id": "6db76f579430a29c",
+      "kind": "money",
+      "primary": true,
+      "quantity": "total deducted from the claim (listed items and ambulance)",
+      "spec_source": "award-stated (ambulance benefit Rs 1,500; ICICI Lombard not in library)",
+      "engine": "3600.00",
+      "insurer": "31390",
+      "ombudsman": "4990",
+      "agree_insurer": false,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": "insurer practice the engine does not encode (GI Council Covid rates: infection control, DMO, PPE per day) plus three matcher misses",
+      "driver_vs_ombudsman": "input classification: the project's lexical matcher misses MRD charges, N-95 mask and Respirometer (List I 'Medical records', 'Mask', 'Spirometre'): Rs 1,390",
+      "note": "Items are marked non-payable only by bima.reference.non_payable.match.",
+      "per_item": [
+        {
+          "item": "Registration charges",
+          "matcher": "IRDAI list: Admission / registration charges",
+          "engine": "100",
+          "insurer": "100",
+          "ombudsman": "100",
+          "agree_insurer": true,
+          "agree_ombudsman": true
+        },
+        {
+          "item": "Medical Record Dept (MRD) charges",
+          "matcher": null,
+          "engine": "0",
+          "insurer": "500",
+          "ombudsman": "500",
+          "agree_insurer": false,
+          "agree_ombudsman": false
+        },
+        {
+          "item": "Infection control charges",
+          "matcher": null,
+          "engine": "0",
+          "insurer": "4000",
+          "ombudsman": "0",
+          "agree_insurer": false,
+          "agree_ombudsman": true
+        },
+        {
+          "item": "N-95 mask",
+          "matcher": null,
+          "engine": "0",
+          "insurer": "250",
+          "ombudsman": "250",
+          "agree_insurer": false,
+          "agree_ombudsman": false
+        },
+        {
+          "item": "Respirometer",
+          "matcher": null,
+          "engine": "0",
+          "insurer": "640",
+          "ombudsman": "640",
+          "agree_insurer": false,
+          "agree_ombudsman": false
+        },
+        {
+          "item": "PPE kit charges",
+          "matcher": null,
+          "engine": "0",
+          "insurer": "4900",
+          "ombudsman": "0",
+          "agree_insurer": false,
+          "agree_ombudsman": true
+        },
+        {
+          "item": "DMO charges",
+          "matcher": null,
+          "engine": "0",
+          "insurer": "17500",
+          "ombudsman": "0",
+          "agree_insurer": false,
+          "agree_ombudsman": true
+        },
+        {
+          "item": "Ambulance charges",
+          "matcher": "ambulance rule (policy benefit 1,500)",
+          "engine": "3500.00",
+          "insurer": "3500",
+          "ombudsman": "3500",
+          "agree_insurer": true,
+          "agree_ombudsman": true
+        }
+      ],
+      "engine_cut_with_list_i_by_reading": "4990.00"
+    },
+    {
+      "award_id": "7150f5a70a55b5f8",
+      "kind": "money",
+      "primary": true,
+      "quantity": "payable after the cancer cap",
+      "spec_source": "award-stated (cap entered as its Rs 2 lakh maximum; the SI is not stated)",
+      "engine": "249568.00",
+      "insurer": "200000",
+      "ombudsman": "249568",
+      "agree_insurer": false,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": "engine rule difference: the cap's scope turned on the treatment (surgery), and the claim input has no treatment field; the result follows how the sub-limit is named",
+      "driver_vs_ombudsman": null,
+      "note": "Sub-limit named 'cancer surgery', as the award describes clause 1.2. Named 'cancer', the same engine caps the claim at Rs 2,00,000 and agrees with the insurer instead.",
+      "engine_if_named_cancer": "200000.00"
+    },
+    {
+      "award_id": "7e38e771d28518f4",
+      "kind": "money",
+      "primary": true,
+      "quantity": "hospitalisation part payable under the hysterectomy cap",
+      "spec_source": "award-stated (UII Gold not in library)",
+      "engine": "20000.00",
+      "insurer": "20000",
+      "ombudsman": "30000",
+      "agree_insurer": true,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": null,
+      "driver_vs_ombudsman": "Ombudsman discretion: Rs 10,000 ex gratia because part of the surgery fell outside the cap and could not be separated",
+      "note": "Hospitalisation part taken as the claim less the pre/post amount paid (the split is not stated)."
+    },
+    {
+      "award_id": "27b33bcdf3568718",
+      "kind": "money",
+      "primary": true,
+      "quantity": "payable after the 10% co-pay",
+      "spec_source": "award-stated (Oriental Happy Family Floater 2015 not in library)",
+      "engine": "24000.30",
+      "insurer": "24000",
+      "ombudsman": "40000",
+      "agree_insurer": true,
+      "agree_ombudsman": false,
+      "driver_vs_insurer": null,
+      "driver_vs_ombudsman": "Ombudsman discretion and regulatory guidance: the Forum set aside the reasonable-and-customary cut and used a Rs 40,000 ceiling from IRDAI guidance; the policy has no cataract cap",
+      "note": "The co-pay is applied to the amount left after the insurer's cut (Rs 26,667), so only the co-pay is recomputed. With the Forum's ceiling entered as a sub-limit the engine gives 36,000: it caps before the co-pay, while the Forum applied the co-pay first (47,779 x 0.9 = 43,001 > 40,000).",
+      "engine_with_forum_ceiling_as_sub_limit": "36000.00"
+    },
+    {
+      "award_id": "2f1890ab7b7e8cf0",
+      "kind": "money",
+      "primary": true,
+      "quantity": "payable after the deductions and the 20% co-pay",
+      "spec_source": "award-stated (20% co-pay; UII policy not named)",
+      "engine": "35880.80",
+      "insurer": "32501",
+      "ombudsman": "35881",
+      "agree_insurer": false,
+      "agree_ombudsman": true,
+      "driver_vs_insurer": "missing input: the insurer's own computation of Rs 32,501 is not given in the award",
+      "driver_vs_ombudsman": null,
+      "note": "The room excess is entered as the stated amount (no rates or days); the engine decides the registration line with its matcher and applies the co-pay last."
+    }
+  ],
+  "awards": [
+    {
+      "award_id": "051ab117e8066ed3",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "non-disclosure and pre-existing disease; referred to a specialist (medical judgement)",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "referred",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 0,
+        "dates": 20,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "10764df6415ba060",
+      "stratum": "S1",
+      "cls": "c2",
+      "reason": "post-hospitalisation time limit and late claim (procedural); the engine has no post-hospitalisation window rule",
+      "insurer": "Max Bupa",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "138ce9ed0db1b414",
+      "stratum": "S1",
+      "cls": "c3b",
+      "reason": "near miss: the cataract sub-limit (10% of SI) and the SI are stated, but neither the claimed nor the paid amount is, so the deduction cannot be recomputed; the dispute is the policy version (10% or 25%)",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": true,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 3,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "1ee38af710cc531b",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "whether there was an active line of treatment (medical judgement); the amount was offered by the insurer, not computed",
+      "insurer": "United India",
+      "policy": "Individual Health Policy",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 2,
+        "dates": 2,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "1ef5f2dbe7fb7cce",
+      "stratum": "S1",
+      "cls": "b_gate",
+      "reason": "30-day initial waiting period; the cover date, onset date and admission date are stated",
+      "insurer": "Oriental",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 8,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "25169446b4c95458",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "whether heart disease is a complication of pre-existing diabetes (medical judgement); no amounts",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 1,
+        "dates": 12,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "2745df10d85b1808",
+      "stratum": "S1",
+      "cls": "b_gate",
+      "reason": "pre-existing-disease exclusion of 4 years from inception; first inception year, admission date and the disclosed condition are stated",
+      "insurer": "Oriental",
+      "policy": "mediclaim policy",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 4,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "3aea48bfc4710bbd",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "admission primarily for diagnosis (medical judgement); no amounts",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "46314b3f8c5c1023",
+      "stratum": "S1",
+      "cls": "c2",
+      "reason": "hospital outside the insurer's approved list (procedural)",
+      "insurer": "National",
+      "policy": "mediclaim policy",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 1,
+        "dates": 8,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "22,807 + 2,157 = 24,964"
+    },
+    {
+      "award_id": "484ab1ba80a8fddd",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "pre-existing hypertension (fact); no waiting period stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "53fb28b52fc1ade0",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "pre-existing disease inferred by the TPA without medical opinion (medical judgement); no amounts",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 5,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "709474b14d1d5ed7",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "non-disclosure and continuity of cover from another insurer (fact)",
+      "insurer": "Bajaj Allianz",
+      "policy": "Health Guard",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 10,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "70c333af51face38",
+      "stratum": "S1",
+      "cls": "c6",
+      "reason": "seven awards merged in one record; the first is a pre-existing-disease dispute settled at 50% of admissible expenses (c1 on its own)",
+      "insurer": "Oriental (first award)",
+      "policy": "Individual Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed_partly",
+      "regex": {
+        "rupee_figures": 34,
+        "percentages": 13,
+        "dates": 51,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "70cd8746561cf806",
+      "stratum": "S1",
+      "cls": "c3b",
+      "reason": "deduction under condition 3.13 and non-medical items; neither the rule nor the items are stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "28,093 - 3,150 = 24,943"
+    },
+    {
+      "award_id": "7b2b857272b9cbb0",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "non-disclosure of hypertension; whether the treated illness was pre-existing (medical judgement)",
+      "insurer": "Star Health",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 6,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "7c7aa14c50c0542f",
+      "stratum": "S1",
+      "cls": "c4",
+      "reason": "settled by mediation; no deduction or rule stated",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "settled",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "903bc52ecaf2f9ee",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "pre-existing disease decided on medical evidence (old fracture on MRI); the waiting period is not stated",
+      "insurer": "United India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 10,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "982f48a4dfe25371",
+      "stratum": "S1",
+      "cls": "b",
+      "reason": "cataract cap of Rs 24,000 per surgery; two surgeries in one claim; the per-eye split is not stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "9b7fd2cc419d3790",
+      "stratum": "S1",
+      "cls": "c4",
+      "reason": "settled by mediation (hospitalisation-required dispute); no figures to recompute",
+      "insurer": "United India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "settled",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "a79dd54a1e1cbad8",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "pre-existing renal calculus after a 79-day break in renewal (fact and continuity)",
+      "insurer": "Oriental",
+      "policy": "medi claim insurance policy",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "ae450322805ce202",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "fraud alleged by the insurer and not proved (fact)",
+      "insurer": "Reliance General",
+      "policy": "Health Wise Gold",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 1,
+        "dates": 10,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "bed6f02855326328",
+      "stratum": "S1",
+      "cls": "c3b",
+      "reason": "deduction under condition 2.3; the rule and the bill heads are not stated (the award refers to a settlement sheet not reproduced)",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "33,815 - 7,940 = 25,875"
+    },
+    {
+      "award_id": "cd0a72b565dee2ca",
+      "stratum": "S1",
+      "cls": "c3b",
+      "reason": "reasonable-and-customary cut later paid; the remaining Rs 1,600 of non-medical items is a lump with no items listed",
+      "insurer": "Star Health",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "16,350 = 12,050 + 2,700 + 1,600"
+    },
+    {
+      "award_id": "ce7d7e2765c34f56",
+      "stratum": "S1",
+      "cls": "c6",
+      "reason": "three awards merged in one record; the first is procedural (bills not yet submitted; c2 on its own)",
+      "insurer": "United India (first award)",
+      "policy": "medical insurance policy",
+      "near_miss": false,
+      "ruling": "directed_to_process",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 4,
+        "dates": 19,
+        "uin_strings": [],
+        "mentions_case_no": 3
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "d254e626c1ec8616",
+      "stratum": "S1",
+      "cls": "c2",
+      "reason": "late submission of the claim (procedural)",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 0,
+        "dates": 6,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "e158cde903b15fe4",
+      "stratum": "S1",
+      "cls": "c3b",
+      "reason": "deduction under clause 3.13 for undisclosed HT and DM; the clause's rule is not stated (8,041 is 15.2% of the claim, not a stated percent)",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "52,947 - 8,041 = 44,906"
+    },
+    {
+      "award_id": "e70b6135332169ac",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "whether the illness falls under a scheduled cardiac exclusion (medical judgement); no amounts",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "ed916f8dc0411373",
+      "stratum": "S1",
+      "cls": "c5",
+      "reason": "unconventional group policy; forum closed the file without a quantitative award",
+      "insurer": "Oriental",
+      "policy": "group policy",
+      "near_miss": false,
+      "ruling": "closed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "f15a3409643a5e3f",
+      "stratum": "S1",
+      "cls": "c6",
+      "reason": "several awards merged in one record (Hyderabad and Chandigarh centres); the first is a pre-existing-disease dispute (c1 on its own)",
+      "insurer": "United India (first award)",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 21,
+        "percentages": 2,
+        "dates": 74,
+        "uin_strings": [],
+        "mentions_case_no": 12
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "fbaba9f4e3c638ef",
+      "stratum": "S1",
+      "cls": "c1",
+      "reason": "first-year exclusion turned on a disputed break in renewal (fact); no dates or amounts",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "0256c6e033869e1b",
+      "stratum": "S2",
+      "cls": "c3b",
+      "reason": "near miss: the room entitlement (Rs 750 a day) is stated, but the days, the room rate charged and the bill heads are not; the stated figures do not add up (74,292 - 28,460 = 45,832; the award says deductions of 42,350)",
+      "insurer": "IFFCO Tokio",
+      "policy": "group policy",
+      "near_miss": true,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 11,
+        "percentages": 0,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "0d12b11d0c970d2c",
+      "stratum": "S2",
+      "cls": "c3b",
+      "reason": "the insurer paid 35% and gave no reason; no rule or heads to recompute",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 6,
+        "percentages": 4,
+        "dates": 2,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "3,28,903 - 1,11,983 = 2,16,920; the award directs 2,16,250 (Rs 670 less), not explained in the text"
+    },
+    {
+      "award_id": "0e32b39bd1dfd3f2",
+      "stratum": "S2",
+      "cls": "c2",
+      "reason": "deductions for consultation papers said to be missing (documents); the award's figures leave Rs 360 unexplained (10,091 - 3,166 = 6,925; awarded 6,565)",
+      "insurer": "Reliance General",
+      "policy": "mediclaim policy",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 5,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "1516747a96ffe2cf",
+      "stratum": "S2",
+      "cls": "b",
+      "reason": "room-rent cap isolable (SI, 1% limit, days and room charge stated); the other bill heads are not, so the proportionate deduction cannot be recomputed",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 14,
+        "percentages": 1,
+        "dates": 4,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "1b4d14ba40a90ab4",
+      "stratum": "S2",
+      "cls": "c3b",
+      "reason": "deductions under several clauses and an internal cash-payment instruction; no head amounts or rates stated",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "296f3ab7b364c1ed",
+      "stratum": "S2",
+      "cls": "c3b",
+      "reason": "near miss: 10% co-pay stated, but the amount of the other deduction (bills beyond 60 days) is not, so the co-pay base can only be back-solved from the insurer's own total",
+      "insurer": "Oriental",
+      "policy": null,
+      "near_miss": true,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 1,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "2c4446d2b1684c34",
+      "stratum": "S2",
+      "cls": "c3a",
+      "reason": "room and medicine charges cut as excessive (a reasonable-cost judgement); the claim total, rates and days are not stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "41bf1168506165bf",
+      "stratum": "S2",
+      "cls": "a",
+      "reason": "head-wise bill, room-rent limit, days and SI stated; the room-rent head is computable; the other disputed heads (Meropenem, PPE rate, investigation without break-up) rest on rules the engine does not encode",
+      "insurer": "Star Health",
+      "policy": "Family Health Optima Insurance Plan",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 39,
+        "percentages": 3,
+        "dates": 19,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "45c35870c9f023d5",
+      "stratum": "S2",
+      "cls": "a",
+      "reason": "sum-insured cap for a pre-existing condition at the pre-enhancement SI plus cumulative bonus, both stated; the claim is paid plus deducted",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 6,
+        "percentages": 1,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "46becee5eefb3bf8",
+      "stratum": "S2",
+      "cls": "c3b",
+      "reason": "deduction under clauses 2.3 and 2.4; rule and heads not stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "16,072 - 1,404 = 14,668"
+    },
+    {
+      "award_id": "5b115be5965d65ec",
+      "stratum": "S2",
+      "cls": "b",
+      "reason": "one disputed line (hospital service charge) with its amount; the engine decides it through its non-payable list",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 1,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "6db76f579430a29c",
+      "stratum": "S2",
+      "cls": "a",
+      "reason": "every disputed item is listed with its amount, and the ambulance benefit is stated",
+      "insurer": "ICICI Lombard",
+      "policy": "Health Insurance Policy (IH_1Adult_1Child_1Year)",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 43,
+        "percentages": 0,
+        "dates": 29,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "87a5f06d68be455c",
+      "stratum": "S2",
+      "cls": "c3b",
+      "reason": "deduction under clause 3.13 (rule not stated); the stated figures do not add up (71,729 - 27,783 = 43,946, the award says 43,345)",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "71,729 - 27,783 = 43,946, Rs 601 more than the stated 43,345"
+    },
+    {
+      "award_id": "8ac309eb07861dd8",
+      "stratum": "S2",
+      "cls": "c6",
+      "reason": "several awards merged in one record; the first is an exclusion-wording dispute (pilonidal abscess versus benign cyst; c1 on its own)",
+      "insurer": "Reliance General (first award)",
+      "policy": "mediclaim policy",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 14,
+        "percentages": 1,
+        "dates": 65,
+        "uin_strings": [],
+        "mentions_case_no": 2
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "ab1ff655edfdfc84",
+      "stratum": "S2",
+      "cls": "c4",
+      "reason": "settled by mediation (lens bill not produced); no figures",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "settled",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "b187ac8d6a2128d9",
+      "stratum": "S2",
+      "cls": "c3a",
+      "reason": "network (PPN) package rate applied; the engine has no package-rate rule",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "28,215 - 13,149 = 15,066"
+    },
+    {
+      "award_id": "ba79110f577f472d",
+      "stratum": "S2",
+      "cls": "a",
+      "reason": "sum-insured cap: old SI and cumulative bonus stated with the claim and the payment; the engine has no rule for a waiting period on an enhanced SI, so the old SI is entered as the SI (that choice is the dispute)",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "dbcc79c609b0a384",
+      "stratum": "S2",
+      "cls": "c3a",
+      "reason": "lens price cut as reasonable and customary (Rs 30,000 allowed of Rs 90,000); the engine has no reasonable-and-customary rule",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 5,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "edf9c833de3aa63e",
+      "stratum": "S2",
+      "cls": "c1",
+      "reason": "pre-existing Crohn's disease alleged on the insurer's medical opinion (medical judgement); the claim is admitted subject to deductions not computed in the award",
+      "insurer": "Star Health",
+      "policy": "Floater Health Policy",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 0,
+        "dates": 6,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "f5e7f6f0a4362d79",
+      "stratum": "S2",
+      "cls": "c3a",
+      "reason": "reasonable-and-customary cut; the engine has no such rule",
+      "insurer": "Star Health",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "closed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "1,20,594 - 37,335 = 83,259"
+    },
+    {
+      "award_id": "005d9ee9ab4d4b32",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "near miss: room charges restricted to 1% of the old SI under the 2007 terms (policy version); the claim total, room rate and days are not stated",
+      "insurer": "New India",
+      "policy": "Mediclaim 2007",
+      "near_miss": true,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 1,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "0f88fe1bb0fe1d33",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "near miss: the SI choice (3.5 or 4.5 lakh) drove a room-rent and proportionate deduction, but the room rate, days and heads are not stated",
+      "insurer": "United India",
+      "policy": "mediclaim policy",
+      "near_miss": true,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 14,
+        "percentages": 0,
+        "dates": 4,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "1f6aa8575a581871",
+      "stratum": "S3",
+      "cls": "c6",
+      "reason": "two awards merged in one record; the first is a pre-existing-disease rejection under a group policy without insurable interest (c1/c5 on its own)",
+      "insurer": "United India (first award)",
+      "policy": "group policy",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 1,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 2
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "22ee41b7c367ebc0",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "reasonable-and-necessary cut; no engine rule",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "25,230 - 3,655 = 21,575"
+    },
+    {
+      "award_id": "27b33bcdf3568718",
+      "stratum": "S3",
+      "cls": "b",
+      "reason": "10% co-pay isolable on the amount left after the insurer's reasonable-and-customary cut, both stated; the Ombudsman replaced the cut with a Rs 40,000 ceiling taken from IRDAI guidance",
+      "insurer": "Oriental",
+      "policy": "Happy Family Floater 2015 Plan Silver",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 20,
+        "percentages": 4,
+        "dates": 12,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "2ab717708473662b",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "deduction under clauses 4.2.21 and 4.2.22; rule not stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 0,
+        "dates": 2,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "2eca2fc87982db1b",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "reasonable-and-customary cut; no engine rule",
+      "insurer": "Oriental",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "2f1890ab7b7e8cf0",
+      "stratum": "S3",
+      "cls": "b",
+      "reason": "the award computes the payable itself: room excess (agreed amount), registration charge and a 20% co-pay; the room excess is entered as stated (no rates or days), the engine decides the registration line and applies the co-pay",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 10,
+        "percentages": 2,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "335272867f8509b3",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "reasonable-and-customary cut on surgery and OT charges; no amounts; no engine rule",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 4,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "41c3a56668c515f7",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "reasonable-and-customary cut under a head-office circular; no engine rule",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "5174bf1bf8de2f43",
+      "stratum": "S3",
+      "cls": "c6",
+      "reason": "104 awards merged in one record; the first is a pre-existing-disease and break-in-renewal dispute (c1 on its own)",
+      "insurer": "National (first award)",
+      "policy": "mediclaim policy",
+      "near_miss": false,
+      "ruling": "unknown",
+      "regex": {
+        "rupee_figures": 192,
+        "percentages": 43,
+        "dates": 464,
+        "uin_strings": [],
+        "mentions_case_no": 104
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "5ba259c96df72df2",
+      "stratum": "S3",
+      "cls": "c1",
+      "reason": "25% cut because the stay looked like out-patient treatment (judgement)",
+      "insurer": "Reliance General",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 2,
+        "percentages": 2,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "621cca04d1300b72",
+      "stratum": "S3",
+      "cls": "c6",
+      "reason": "two awards merged in one record; the first is a deduction under clauses 3.13 and 4.21 with the rule not stated (c3b on its own)",
+      "insurer": "New India (first award)",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 2
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "63ac79ef45170a3b",
+      "stratum": "S3",
+      "cls": "c1",
+      "reason": "complaint treated as suspicious (fact); the deduction clauses are not explained",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "63d42eb8d7900a1a",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "reasonable-and-customary cut; no amounts; no engine rule",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 0,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "6516440084a3ff56",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "deduction under clauses 3.12 and 4.16; rule not stated",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "64,018 - 13,724 = 50,294"
+    },
+    {
+      "award_id": "691ace4de46bcabf",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "reasonable-and-customary cut; no engine rule",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "96,120 - 60,300 = 35,820"
+    },
+    {
+      "award_id": "7150f5a70a55b5f8",
+      "stratum": "S3",
+      "cls": "b",
+      "reason": "cancer cap (70% of SI, at most Rs 2 lakh) applied to a radiotherapy and chemotherapy claim; whether the cap applies is the isolable question; the SI is not stated",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 5,
+        "percentages": 2,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "7ca2940852da1d1c",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "deduction under condition 3.12; rule not stated",
+      "insurer": "National",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "44,614 - 14,421 = 30,193"
+    },
+    {
+      "award_id": "7e38e771d28518f4",
+      "stratum": "S3",
+      "cls": "b",
+      "reason": "hysterectomy cap of 20% of SI with the SI stated; the split between the hospitalisation and pre/post parts is not stated (the pre/post payment is)",
+      "insurer": "United India",
+      "policy": "Individual Health Insurance Policy (Gold)",
+      "near_miss": false,
+      "ruling": "allowed_ex_gratia",
+      "regex": {
+        "rupee_figures": 8,
+        "percentages": 5,
+        "dates": 9,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "8e140e6de164756d",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "near miss: room rent allowed at 1% of the old SI (Rs 1,000 a day) instead of the enhanced SI (Rs 4,000 a day); the room rate charged and the days are not stated",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": true,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 12,
+        "percentages": 0,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "92f964a7b09af953",
+      "stratum": "S3",
+      "cls": "c1",
+      "reason": "recovery of an earlier claim paid in error under an exclusion endorsement; the dispute is whether the endorsement binds (contract fact)",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 8,
+        "percentages": 0,
+        "dates": 8,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "9950873321ae854a",
+      "stratum": "S3",
+      "cls": "c4",
+      "reason": "the unexplained deduction was paid before the hearing; no rule to recompute",
+      "insurer": "National",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "settled",
+      "regex": {
+        "rupee_figures": 4,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "9aa797499899f345",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "room and doctor charges cut under the 2007 terms applied to an older SI (policy version); no amounts stated",
+      "insurer": "New India",
+      "policy": "Mediclaim 2007",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "a02c75af701f1e9f",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "deductions for pre-hospitalisation beyond 15 days and doctor fees already paid at a negotiated cashless rate; the engine has neither rule; the stated items add to 15,728, the award says 17,528",
+      "insurer": "National",
+      "policy": "Paribar Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 11,
+        "percentages": 0,
+        "dates": 7,
+        "uin_strings": [],
+        "mentions_case_no": 0
+      },
+      "arithmetic": "650 + 11,100 + 2,800 + 878 + 300 = 15,728, Rs 1,800 less than the stated 17,528"
+    },
+    {
+      "award_id": "a11ef867e14c50f2",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "a 3-hour stay refused under a minimum-stay condition; the engine has no minimum-stay rule; paid as a special case",
+      "insurer": "New India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "allowed_special_case",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "a3b6d615796b0776",
+      "stratum": "S3",
+      "cls": "c6",
+      "reason": "seven awards merged in one record; the first is a network package-rate dispute (c3a on its own)",
+      "insurer": "United India (first award)",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 22,
+        "percentages": 1,
+        "dates": 10,
+        "uin_strings": [],
+        "mentions_case_no": 7
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "af18ef124fc18690",
+      "stratum": "S3",
+      "cls": "c3b",
+      "reason": "deduction under clauses 1.2(c) and 1.2(d); the rule and heads are not stated",
+      "insurer": "United India",
+      "policy": null,
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 3,
+        "percentages": 0,
+        "dates": 0,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": "53,054 - 28,017 = 25,037"
+    },
+    {
+      "award_id": "b65991203eee980a",
+      "stratum": "S3",
+      "cls": "c3a",
+      "reason": "doctor's fee paid in cash refused under an internal circular; the engine has no such rule",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "allowed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 3,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    },
+    {
+      "award_id": "f859efb7ecf15bf7",
+      "stratum": "S3",
+      "cls": "c2",
+      "reason": "bills not submitted, a doctor's home visit and medicines after the post-hospitalisation period (documents and time window); no split",
+      "insurer": "New India",
+      "policy": "Mediclaim",
+      "near_miss": false,
+      "ruling": "dismissed",
+      "regex": {
+        "rupee_figures": 1,
+        "percentages": 0,
+        "dates": 1,
+        "uin_strings": [],
+        "mentions_case_no": 1
+      },
+      "arithmetic": null
+    }
+  ],
+  "library_matches": {
+    "matched_by_name": [
+      "41bf1168506165bf: Star Family Health Optima (library version SHAHLIP26046V092526, later than the 2020-21 policy)"
+    ],
+    "uin_in_award_text": 0,
+    "insurer_has_any_library_spec": 14,
+    "library_insurers_in_sample": [
+      "Star Health",
+      "Oriental",
+      "Max Bupa"
+    ]
+  },
+  "notes": [
+    "Real award figures; no synthetic bill. No paid API call; no model used.",
+    "agreement = within Rs 1 for money runs; same outcome for gate runs.",
+    "Agreement with the Ombudsman is partly by construction where the spec holds the Ombudsman's reading of a clause (2745df10d85b1808)."
+  ],
+  "_provenance": {
+    "script": "scripts\\a2_awards_engine_check.py",
+    "argv": [],
+    "git": {
+      "commit": "8ef35161bb65",
+      "dirty": true,
+      "branch": "lead/rawards"
+    },
+    "seed": 20261128,
+    "utc": "2026-11-28T01:50:51+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      },
+      "data\\processed\\awards_recent.jsonl": {
+        "exists": true,
+        "bytes": 83942513,
+        "sha256": "a305f9ac4b954fda"
+      },
+      "results\\a2_award_sample.json": {
+        "exists": true,
+        "bytes": 3116,
+        "sha256": "cbc0ca0765c48c3f"
+      },
+      "data\\manual\\a2_awards\\extraction.json": {
+        "exists": true,
+        "bytes": 50018,
+        "sha256": "b948566b18544fe0"
+      },
+      "data\\policy_specs\\wordings\\star_health__CIS-Family-Health-Optima-Insurance-Plan-V-2-b5d9cd__5527cb614c86736c.json": {
+        "exists": true,
+        "bytes": 17506,
+        "sha256": "4fb61cd017c6b668"
+      }
+    }
+  }
+}
