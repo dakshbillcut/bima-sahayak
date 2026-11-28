@@ -43,9 +43,11 @@ they still say IN PROGRESS, this table is the current state.
 | 2.6 A8 part 2: clean-unpack check of `dist/bima-laptop.zip`; the final tag | lead | — |
 | ~~A1 v3 audit~~ **done 28 Nov** (`reports/A1_advisor.md` 6.8, `results/a1_v3_audit.json`) | lead | the drop is the explainer's keyword router (109 of 250 v3 wordings reach the field), not the gold (6/142 template, 15/358 Haiku wrong rows); verdict stands. **Next:** route by field (or widen the keywords), fix "ped" inside "capped", read every input of a typed scenario; then a fresh v4 set with `drop_doubtful=True`, pre-registered |
 | A1 next set (v4) | lead | scenario detection for "what's my share" and "out of my pocket"; Hindi के before कवर for the sum insured; "₹X room" with no "a day" as the room rent (found on v3 by amendment B's template run; **do not fix on the v3 items**). Then route explainer questions by field, fix "ped" in "capped", and build v4 with `drop_doubtful=True`, pre-registered |
-| Owner decision: typed "bill" | owner, 5 min | does a typed "bill" mean the total including the room? The engine now adds days × room rent on top (LIMITATIONS advisor 14); the v3 engine figures were computed that way |
-| Owner decision: waiting-period list | owner, 5 min | match the specified-disease list medically (synonyms, e.g. cholelithiasis as calculus) rather than by keyword? It would re-key B3 test 5/300 (dev 1/60, hard 2/100, B7 0/200), all already `calculus`-flagged (N-C3-2) |
-| Owner decision: pushed history | owner, 5 min | rewrite pushed history to drop the Claude trailers (needs a force-push of `main`)? The owner rule of 28 Nov keeps new commits free of them |
+| ~~Owner decision: typed "bill"~~ **decided and built 28 Nov** | owner / lead | the total, room included (`lead/bill`; amendment B, prereg §5b, recorded after the v3 score) |
+| ~~Owner decision: waiting-period list~~ **decided and built 28 Nov** | owner / lead | matched medically with the cited ICD-10 table, sub-limits too (`lead/medmatch`; N-B3-11..13, N-B7-7, N-C3-1d, E5b) |
+| Confirm C3 00003 under the medical sub-limit | owner and Amey, 2-5 min | payable 45,000.00, the figure both notes already give for this reading (`reports/B3_handcalc.md`) |
+| Re-price B7 letters v2 on today's engine | lead | 7 letters were priced by the keyword engine; deduction F1 -0.006 until then (N-B7-7) |
+| Rewrite pushed history to drop the Claude trailers | lead, after the final report (owner, 28 Nov) | force-push of `main`; every clone then needs a reset |
 | A3 market flags on the 110 (L6) | lead | population is still the 123 in-patient specs (N-A3T-1) |
 | L9 text | lead | `docs/REGULATORY_FINDINGS.md` §5 and `reports/A0b_engine_rules.md` still say only the 2016 guideline is held; the 2020 one is supplied (`PFG_2020_NOTE.md`: no rule); decision unchanged |
 | B7 letters v2 re-pricing | lead, before any new end-to-end B7 score | N-B7-6 |

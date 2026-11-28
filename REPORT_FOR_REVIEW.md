@@ -108,9 +108,8 @@ adjudication, B6 on the adjudicated gold and the A1 v2 and v3 tests are filled i
     Any new model claim needs a fresh v4 set (built with the generator's gold-doubt guard).
   * **Typed bill = total** (owner, 28 Nov) and **amendment B** (prereg §5b, recorded after the v3 score `395fb73`): all 75 complete scenario items' engine figures change, 1 becomes an ask. Template post hoc: 46/75 state the engine figure with the room figure allowed (0/75 strict), 56/75 correct under amendment A as before (old baseline 47/75, 56/75). Haiku not re-scored; the v3 decision is unchanged. The 28 template misses are question reading ("what's my share", "out of my pocket", "के कवर में"), left for a new set.
   * The lock before the lock: 2.2% of first attempts; the lock as a detector F1 0.625 (N-A1-26). $1.303 (N-A1-27).
-* **Owner's question:** does a typed "bill" mean the total including the room? The engine reads it as the treatment
-  cost and adds days × room rent (`docs/LIMITATIONS.md`, advisor 14), **5 min**. The decision rules were
-  pre-registered.
+* **Owner's decision (28 Nov):** a typed "bill" is the total, room included; built (`lead/bill`) and recorded as
+  amendment B after the v3 score (above). The decision rules were pre-registered.
 * **Limits:** `docs/LIMITATIONS.md`, "The advisor" (eligibility mostly not stated, premiums missing, ties at CGHS
   prices, a stated basket model, candidates are documents).
 
@@ -241,7 +240,7 @@ exceeded.**
 
 #### 8. What needs the owner, with the time each takes (report-back 8)
 
-1. *Done 28 Nov:* **C3/C4 adjudication with Amey** (34 of 36 C4 labels settled, N-C4-6; C3 4 confirm, 1 differ, N-C3-1c). New decisions it raised, each **about 5 min**: (i) does a typed "bill" in the A1 assistant mean the total including the room (LIMITATIONS advisor 14)? (ii) match the waiting-period disease list medically rather than by keyword (re-keys B3 test 5 / 300, all already `calculus`-flagged; N-C3-2)? (iii) rewrite the pushed history to drop the Claude trailers (needs a force-push)?
+1. *Done 28 Nov:* **C3/C4 adjudication with Amey** (34 of 36 C4 labels settled, N-C4-6; C3 4 confirm, 1 differ, N-C3-1c). The decisions it raised were taken on 28 Nov and are built: (i) a typed "bill" is the total, room included; (ii) waiting-period lists and sub-limits are matched medically with a cited ICD-10 table (N-B3-11..13, N-B7-7, N-C3-1d, E5b); (iii) the pushed history is rewritten after the final report. **Still open, 2-5 min:** the owner and Amey confirm C3 00003 at 45,000.00 under the medical sub-limit.
 2. Optional: read the 27 regenerated letters (N-C7-4; only deterministic checks so far), **about 80 min**.
 3. Optional: hand downloads for the scorecard (Care, Star and the others listed in `reports/W1_scorecard.md`), **about 20 min**.
 4. Optional: real benefit illustrations for A7 (none obtained; N-A7-2), **about 30 min**.
