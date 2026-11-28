@@ -106,6 +106,7 @@ adjudication, B6 on the adjudicated gold and the A1 v2 and v3 tests are filled i
   * The P6 drop is shared by the template (step 5 0.740 → v3 0.432; Haiku 0.975 → 0.523), and P8's false alarms are the
     same items. **Post hoc audit** (`reports/A1_advisor.md` 6.8): the post hoc audit (`reports/A1_advisor.md` 6.8) found the cause is the explainer's keyword router (it reaches the field for 109 of 250 v3 wordings; 108/109 and 327/327 right when it does), not the gold (6 of 142 template and 15 of 358 Haiku wrong rows); corrected gold moves no criterion past its bar.
     Any new model claim needs a fresh v4 set (built with the generator's gold-doubt guard).
+  * **Typed bill = total** (owner, 28 Nov) and **amendment B** (prereg §5b, recorded after the v3 score `395fb73`): all 75 complete scenario items' engine figures change, 1 becomes an ask. Template post hoc: 46/75 state the engine figure with the room figure allowed (0/75 strict), 56/75 correct under amendment A as before (old baseline 47/75, 56/75). Haiku not re-scored; the v3 decision is unchanged. The 28 template misses are question reading ("what's my share", "out of my pocket", "के कवर में"), left for a new set.
   * The lock before the lock: 2.2% of first attempts; the lock as a detector F1 0.625 (N-A1-26). $1.303 (N-A1-27).
 * **Owner's question:** does a typed "bill" mean the total including the room? The engine reads it as the treatment
   cost and adds days × room rent (`docs/LIMITATIONS.md`, advisor 14), **5 min**. The decision rules were
