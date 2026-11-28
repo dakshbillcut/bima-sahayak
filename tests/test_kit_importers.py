@@ -252,3 +252,41 @@ def test_handcalc_flags_the_four_ambulance_rule_claims(tmp_path):
     assert c["agree_with_engine"] == 40 and c["without_flagged"]["n"] == 36
     assert c["without_flagged"]["agree"] == 36
     assert "ambulance-rule ambiguity" in (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")
+
+
+def test_handcalc_adjudication_confirm_and_differ(tmp_path):
+    """C3 adjudication (28 Nov 2026): 'confirm' keeps the engine's figure, 'differ'
+    takes the payable both notes state; the engine is then scored against the
+    adjudicated answer, beside each person's submitted figure."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    ids = kit["claim_ids"]
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    rows = [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids]
+    a = _write(tmp_path / "results_alice.csv", header, rows)
+    b = _write(tmp_path / "results_bob.csv", header, rows)
+    keep, change = ids[0], ids[1]
+    adj = tmp_path / "adj.json"
+    adj.write_text(json.dumps({"source": FAKE_MARK, "c3": {
+        keep: {"verdict": "confirm", "note": "Alice: The sheet says so. More. Bob: Agreed here. More."},
+        change: {"verdict": "differ",
+                 "note": "Alice: Read it as listed. So payable 0.00, not the key. "
+                         "Bob: Same reading. Then the payable is 0.00."}}}), encoding="utf-8")
+    r = _run("import_handcalc.py", a, b, "--adjudication", adj, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    assert res["checkers"]["alice"]["agree_with_engine"] == len(ids)    # submitted figures unchanged
+    ad = res["adjudication"]
+    assert ad["counts"] == {"confirm": 1, "differ": 1}
+    assert ad["verdicts"][change]["adjudicated"] == "0.00"
+    assert ad["verdicts"][keep]["quote"] == {"alice": "The sheet says so.", "bob": "Agreed here."}
+    e = ad["engine_v_adjudicated"]
+    assert (e["n"], e["agree"], e["differ"]) == (len(ids), len(ids) - 1, [change])
+    md = (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")
+    assert "## Adjudication" in md and f"engine agrees with the adjudicated answer on {len(ids) - 1}" in md
+    # the two notes must state the same payable for a 'differ'
+    bad = json.loads(adj.read_text(encoding="utf-8"))
+    bad["c3"][change]["note"] = "Alice: So payable 0.00. Bob: So payable 10.00."
+    adj.write_text(json.dumps(bad), encoding="utf-8")
+    assert _run("import_handcalc.py", a, b, "--adjudication", adj, out=tmp_path / "out").returncode != 0

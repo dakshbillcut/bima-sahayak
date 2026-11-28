@@ -220,6 +220,94 @@
       }
     }
   ],
+  "adjudication": {
+    "date": "28 Nov 2026",
+    "provenance": "Daksh and Amey, adjudication page",
+    "source": "C4/C3 adjudication page (artifact database, collection 'decisions'), entered by Daksh and Amey; exported 28 Nov 2026",
+    "file": "tools/term_review/adjudication_notes.json",
+    "verdicts": {
+      "B3-20261111-00003": {
+        "verdict": "confirm",
+        "stratum": "easy",
+        "engine": "112900.00",
+        "adjudicated": "112900.00",
+        "quote": {
+          "daksh": "The sheet states the trigger as a literal keyword: 'Sub-limit for calculus ... (applies when the diagnosis mentions 'calculus')'.",
+          "amey": "The calculus sub-limit line says it 'applies when the diagnosis mentions 'calculus'', with the word in quotes, which is a word test."
+        },
+        "note": "Daksh: The sheet states the trigger as a literal keyword: 'Sub-limit for calculus ... (applies when the diagnosis mentions 'calculus')'. The diagnosis 'Cholelithiasis' does not contain that word, so step 5 applies no sub-limit. Recomputed with Decimal: 139,310.00 - 1,410.00 non-payable = 137,900.00, no room or proportionate deduction, under the 300,000.00 SI, less the 25,000.00 deductible = 112,900.00, the engine figure. Gallstones are medically calculi, so this result depends only on the sheet's quoted-keyword wording. If the project means a medical test, the sheet should say so. Under that reading the payable would be 45,000.00. Amey: The calculus sub-limit line says it 'applies when the diagnosis mentions 'calculus'', with the word in quotes, which is a word test. The diagnosis 'Cholelithiasis' does not contain it. Steps: 139,310.00 less non-payable 1,410.00 = 137,900.00; no room limit and no proportionate deduction; no sub-limit; SI 300,000 not reached; less deductible 25,000.00 = 112,900.00, the engine figure. If the sub-limit applied, the payable would be 70,000.00 - 25,000.00 = 45,000.00. The word test on this sheet does not support that."
+      },
+      "B3-20261111-00008": {
+        "verdict": "confirm",
+        "stratum": "easy",
+        "engine": "136638.00",
+        "adjudicated": "136638.00",
+        "quote": {
+          "daksh": "Rule 3 sets the eligible rate for ICU stays as the ICU limit ('ICU stays use the ICU limit'), and rule 4 uses that same 'eligible rate'.",
+          "amey": "The policy line says proportionate deduction applies 'If the room charged exceeds the eligible limit', rule 3 says 'ICU stays use the ICU limit', and the claim says 'the ICU limit applies'."
+        },
+        "note": "Daksh: Rule 3 sets the eligible rate for ICU stays as the ICU limit ('ICU stays use the ICU limit'), and rule 4 uses that same 'eligible rate'. The claim says 'the whole stay was in ICU; the ICU limit applies', and the policy line ties the ratio to the room charged (here the ICU) against its eligible limit. Rule 4 also names ICU among the heads it leaves out, which only makes sense if ICU stays can trigger it. So the ratio is 15,000/25,000. Recomputed: 233,520.00 - 5,790.00 = 227,730.00; ICU excess 10,000 x 4 = 40,000.00; proportionate 127,250.00 x 0.4 = 51,092.00 (rounding per line or on the total gives the same); payable 136,638.00, the engine figure. Under the room-limit-only reading (1% SI = 25,000, not breached) the payable would be 187,730.00. The sheet's words favour the engine. Amey: The policy line says proportionate deduction applies 'If the room charged exceeds the eligible limit', rule 3 says 'ICU stays use the ICU limit', and the claim says 'the ICU limit applies'. So the eligible rate for this all-ICU stay is 15,000, and 25,000 > 15,000 triggers rule 4 with ratio 15,000/25,000. The words 'room limit' in rule 4 are the one loose phrase, but the policy line and the claim line settle it. Steps: 233,520.00 - 5,790.00 = 227,730.00; ICU excess 10,000 x 4 = 40,000.00; proportionate 127,730.00 x 0.4 = 51,092.00; payable 136,638.00, the engine figure (Decimal, half-up). Reading only the 1% room limit (25,000, not exceeded) would give 187,730.00, but that reading ignores the policy's own 'eligible limit'."
+      },
+      "B3-20261111-00093": {
+        "verdict": "differ",
+        "stratum": "easy",
+        "engine": "119760.00",
+        "adjudicated": "0.00",
+        "quote": {
+          "daksh": "Unlike the sub-limit lines, the waiting-period line states no keyword test.",
+          "amey": "Unlike the sub-limit lines, the waiting-period line has no 'mentions' word test."
+        },
+        "note": "Daksh: Unlike the sub-limit lines, the waiting-period line states no keyword test. It reads 'specific_disease 24 months (cataract, hernia, haemorrhoids, calculus, fibroid, osteoarthritis)', a list of disease names, and 'calculus' there names the stone diseases. Cholelithiasis is gallstone disease, a calculus, and it was treated here by laparoscopic cholecystectomy. The keyword-only reading comes from the engine's code and from the wording of other sheet lines, not from this line. Under rule 1 the 24-month wait applies with only 8 months since inception (2023-09-17 to 2024-05-17), so the claim is repudiated: payable 0.00, against the engine's 119,760.00. My original note had flagged this alternative. I now judge it the right reading of this sheet. Amey: Unlike the sub-limit lines, the waiting-period line has no 'mentions' word test. It reads 'specific_disease 24 months (cataract, hernia, haemorrhoids, calculus, fibroid, osteoarthritis)', a list of diseases. Cholelithiasis is gallstone disease, stones (calculi) in the gallbladder, and the bill's laparoscopic cholecystectomy is its treatment, so under the sheet's own text it falls under 'calculus'. Only 8 of 24 months have elapsed, so rule 1 makes it inadmissible and the payable is 0.00. The engine's 119,760.00 (173,250.00 - 3,490.00 non-payable = 169,760.00; room 6,500 is within the 10,000 limit; less deductible 50,000.00) carries the keyword test from the sub-limit lines over to a line that does not state it. In our original notes we both assumed a keyword test here, and I no longer think the sheet supports that."
+      },
+      "B3-20261111-00311": {
+        "verdict": "confirm",
+        "stratum": "medium",
+        "engine": "0.00",
+        "adjudicated": "0.00",
+        "quote": {
+          "daksh": "Same reasoning as 00008: for an ICU stay rule 3's eligible rate is the ICU limit (8,000), and rule 4 uses that rate, so the ratio is 8,000/12,000.",
+          "amey": "On an all-ICU stay, the ICU limit (8,000) is the eligible rate (rule 3, 'the ICU limit applies'), so the ratio is 8,000/12,000."
+        },
+        "note": "Daksh: Same reasoning as 00008: for an ICU stay rule 3's eligible rate is the ICU limit (8,000), and rule 4 uses that rate, so the ratio is 8,000/12,000. Recomputed: 105,985.00 - 3,400.00 = 102,585.00; ICU excess 4,000 x 2 = 8,000.00; proportionate 78,585.00 x 1/3 = 26,195.00; 68,390.00; SI available 500,000 x 1.25 - 269,000 = 356,000.00 (no cap); less the 100,000.00 deductible = nil; co-pay on nil = 0.00. With the room limit (5,000) as the ratio base the result is also 0.00, so the payable is nil either way. Amey: On an all-ICU stay, the ICU limit (8,000) is the eligible rate (rule 3, 'the ICU limit applies'), so the ratio is 8,000/12,000. Here the 5,000 room limit is also exceeded, so rule 4 is triggered on any reading. Steps: 105,985.00 - 3,400.00 = 102,585.00; ICU excess 4,000 x 2 = 8,000.00; proportionate 78,585.00 x (1 - 2/3) = 26,195.00; leaves 68,390.00; SI available 625,000 - 269,000 = 356,000 not reached; deductible 100,000.00 brings it to 0.00, so co-pay does nothing. The payable is 0.00 under the ICU ratio, the 5,000 ratio, or no proportionate deduction at all."
+      },
+      "B3-20261111-00332": {
+        "verdict": "confirm",
+        "stratum": "medium",
+        "engine": "146311.20",
+        "adjudicated": "146311.20",
+        "quote": {
+          "daksh": "The ICU limit (2% of SI = 20,000) is the eligible rate under rule 3 for both the ICU excess and rule 4's ratio, 20,000/25,000 = 0.8.",
+          "amey": "Room and ICU limits are both 2% of SI = 20,000, so the eligible rate is 20,000 on either reading, and 25,000 exceeds it."
+        },
+        "note": "Daksh: The ICU limit (2% of SI = 20,000) is the eligible rate under rule 3 for both the ICU excess and rule 4's ratio, 20,000/25,000 = 0.8. Here the room limit is also 2% = 20,000, so the two readings coincide anyway. Recomputed: 202,515.00 - 3,740.00 = 198,775.00; ICU excess 5,000 x 4 = 20,000.00; proportionate on nursing, doctor, OT and investigation (81,035.00) x 0.2 = 16,207.00 (pharmacy and consumables exempt); 162,568.00; under the SI available of 582,000.00; no deductible; 10% co-pay = 146,311.20, the engine figure. Amey: Room and ICU limits are both 2% of SI = 20,000, so the eligible rate is 20,000 on either reading, and 25,000 exceeds it. Steps: 202,515.00 - 3,740.00 = 198,775.00; ICU excess 5,000 x 4 = 20,000.00; non-exempt heads (nursing, doctor, OT, investigations) 81,035.00 x 0.2 = 16,207.00; leaves 162,568.00; SI available 1,000,000 - 418,000 = 582,000 not reached; no deductible; 10% co-pay 16,256.80; payable 146,311.20, the engine figure."
+      }
+    },
+    "counts": {
+      "confirm": 4,
+      "differ": 1
+    },
+    "settled": 40,
+    "unsettled": [],
+    "engine_v_adjudicated": {
+      "n": 40,
+      "agree": 39,
+      "ci": [
+        0.8712,
+        0.9956
+      ],
+      "differ": [
+        "B3-20261111-00093"
+      ]
+    },
+    "engine_v_adjudicated_without_flagged": {
+      "n": 36,
+      "agree": 36,
+      "ci": [
+        0.9036,
+        1.0
+      ]
+    }
+  },
   "kit": "handcalc",
   "replaces": "B3's ground truth is the engine's own reading (LIMITATIONS 8)",
   "fake_input": false,
@@ -227,15 +315,17 @@
     "script": "scripts\\import_handcalc.py",
     "argv": [
       "tools/handcalc/results_daksh.csv",
-      "tools/handcalc/results_amey.csv"
+      "tools/handcalc/results_amey.csv",
+      "--adjudication",
+      "tools/term_review/adjudication_notes.json"
     ],
     "git": {
-      "commit": "fd407471fb5c",
-      "dirty": true,
-      "branch": "lead/handchecks"
+      "commit": "c4b0ec59d723",
+      "dirty": false,
+      "branch": "lead/c3rec"
     },
     "seed": null,
-    "utc": "2026-11-27T17:59:04+00:00",
+    "utc": "2026-11-28T00:01:20+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -263,6 +353,11 @@
         "exists": true,
         "bytes": 4604965,
         "sha256": "9208db34f26c436e"
+      },
+      "tools\\term_review\\adjudication_notes.json": {
+        "exists": true,
+        "bytes": 40517,
+        "sha256": "50de54970d93a931"
       }
     }
   }
