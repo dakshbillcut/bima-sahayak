@@ -18,6 +18,7 @@ No API calls. Synthetic bills only.
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import importlib.util
 import json
@@ -209,6 +210,9 @@ def b4() -> dict:
 
 def main() -> None:
     warnings.filterwarnings("ignore")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args()
     out = {"synthetic": True, "design": "reports/review/RB_gate_v2_design.md",
            "product_gate": "v1 (unchanged default); v2 is gate(..., version=2)",
            "october_corpus": {}, "controls": {}, "b4_stored_drafts": {}}
@@ -226,12 +230,12 @@ def main() -> None:
         if isinstance(b, dict):
             print(gen, {k: (v["detection"]["k"], v["detection"]["n"], v["false_flags"]["k"],
                             v["false_flags"]["n"]) for k, v in b.items()})
-    write_json(OUT, out, script=__file__, seed=11,
+    write_json(args.out, out, script=__file__, seed=11,
                inputs=[DESIGN, ROOT / "src" / "bima" / "eval" / "gate.py",
                        ROOT / "src" / "bima" / "engine" / "claims.py",
                        ROOT / "src" / "bima" / "engine" / "disease_synonyms.py", RUNS]
                + [ROOT / p for p in B3_SETS.values()])
-    print(f"-> {OUT}")
+    print(f"-> {args.out}")
 
 
 if __name__ == "__main__":

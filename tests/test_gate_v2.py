@@ -90,16 +90,37 @@ def test_v2_interval_contains_the_engine_answer_and_is_inside_v1():
             assert hi2 <= hi1 + Decimal("0.01")      # v2 allows at most v1's worst case
 
 
-def test_known_v1_defect_icu_excess_without_proportionate_deduction():
-    """v1 counts room excess on the room head only, so on an ICU stay where
-    proportionate deduction does not apply its lower end misses the ICU excess
-    and flags the engine's correct answer. Found 28 Nov 2026 while building v2;
-    v1 is left unchanged (its results stay reproducible) and v2 does not have it.
+def test_v1_counts_the_icu_excess_without_proportionate_deduction():
+    """Known-answer test for the fixed v1 defect (LIMITATIONS P2b, 28 Nov 2026).
+
+    v1 used to count room excess on the room head only, so on an ICU stay
+    where proportionate deduction does not apply its lower end missed the ICU
+    excess and flagged the engine's correct answer. Claim B3-77-00010: bill
+    Rs 463,125, ICU charged above its cap for 3 days, excess Rs 45,000,
+    deductible Rs 100,000, payable Rs 314,885.00.
     """
     c = next(c for c in generate_cases(120, seed=77) if c.claim.claim_id == "B3-77-00010")
     assert c.claim.icu_days > 0 and "room_rent_proportionate" not in c.stages
-    assert gate(c.spec, c.claim, c.payable).flagged
+    assert c.payable == Decimal("314885.00")
+    d_lo, d_hi = deduction_interval(c.spec, c.claim)
+    b = c.claim.gross_amount
+    # the ICU excess is certain, so it is in both bounds: the interval is pinned
+    assert b - d_hi <= c.payable <= b - d_lo
+    assert (b - d_lo) - (b - d_hi) <= Decimal("1.01")
+    assert not gate(c.spec, c.claim, c.payable).flagged
+    assert gate(c.spec, c.claim, c.payable + 45_000).flagged     # excess ignored
     assert not gate(c.spec, c.claim, c.payable, version=2).flagged
+
+
+def test_v1_icu_excess_is_not_counted_twice_with_proportionate_deduction():
+    for c in generate_cases(300, seed=77):
+        if c.claim.icu_days > 0 and "room_rent_proportionate" in c.stages:
+            d_lo, d_hi = deduction_interval(c.spec, c.claim)
+            b = c.claim.gross_amount
+            assert b - d_hi <= c.payable <= b - d_lo
+            assert not gate(c.spec, c.claim, c.payable).flagged
+            return
+    raise AssertionError("no ICU stay with proportionate deduction found")
 
 
 def test_v2_never_flags_on_the_october_corpus():

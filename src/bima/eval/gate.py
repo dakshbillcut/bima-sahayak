@@ -109,8 +109,12 @@ def _room_excess(spec: PolicySpec, claim: ClaimInput) -> tuple[Decimal, Decimal]
     if eligible is None or claim.room_rate_charged <= eligible:
         return Decimal(0), Decimal(1)
 
+    # The excess sits on the head the stay is charged under: room for a ward
+    # stay, ICU for an ICU stay (the engine's step 3). Counting the room head
+    # only missed the ICU excess (LIMITATIONS P2b, fixed 28 Nov 2026).
+    stay_head = ChargeHead.ICU if claim.icu_days > 0 else ChargeHead.ROOM
     charged_room = sum((ln.amount for ln in claim.lines
-                        if not ln.is_non_payable and ln.head is ChargeHead.ROOM),
+                        if not ln.is_non_payable and ln.head is stay_head),
                        Decimal(0))
     excess = (claim.room_rate_charged - eligible) * claim.room_days_charged
     excess = min(max(excess, Decimal(0)), charged_room)
@@ -216,7 +220,7 @@ def deduction_interval(spec: PolicySpec, claim: ClaimInput
             associated = sum(
                 (allowed.get(id(ln), ln.amount) for ln in claim.lines
                  if not ln.is_non_payable
-                 and ln.head is not ChargeHead.ROOM
+                 and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)  # excess above
                  and ln.head.value.lower() not in exempt),
                 Decimal(0))
             proportionate_max = (Decimal(1) - ratio) * associated
@@ -300,7 +304,7 @@ def _proportionate_v2(spec: PolicySpec, claim: ClaimInput, allowed: dict,
     def cut(exempt: set[ChargeHead]) -> Decimal:
         base = sum((allowed.get(id(ln), ln.amount) for ln in claim.lines
                     if not ln.is_non_payable and ln.head not in exempt
-                    and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)
+                    and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)  # excess above
                     and allowed.get(id(ln), ln.amount) > 0), Decimal(0))
         return base * (Decimal(1) - ratio)
 
