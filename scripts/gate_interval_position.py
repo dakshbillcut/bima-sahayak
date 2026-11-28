@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bima.api.adjudication import build_claim, build_policy  # noqa: E402
-from bima.engine.claims import adjudicate  # noqa: E402
+from bima.engine.claims import STAGE_ORDERS, WORDING, adjudicate, stage_order  # noqa: E402
 from bima.eval.gate import gate  # noqa: E402
 from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
@@ -177,48 +177,52 @@ def main() -> None:
     warnings.filterwarnings("ignore")
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--order", choices=STAGE_ORDERS, default=WORDING,
+                    help="engine and gate stage order; cap_first reproduces the "
+                         "files written before 28 Nov 2026")
     args = ap.parse_args()
-    rows, zero = position_rows()
-    summary = summarise(rows, zero)
-    study = json.loads((ROOT / "results" / "gate_study.json").read_text(encoding="utf-8"))
-    match = {str(r["perturbation_pct"]): (r["caught_new"], summary["caught"][str(
-        r["perturbation_pct"])]["all"]["caught"]) for r in study["perturbation"]}
-    out = {
-        "synthetic": True,
-        "corpus": "October generator (bima.synth.bills, version 1), seed 11, 200 claims, "
-                  "one policy template; the claims of report section 7.4",
-        "summary": summary,
-        "reproduces_gate_study_json": {
-            "per_pct_file_vs_now": match,
-            "all_equal": all(a == b for a, b in match.values())},
-        "demo_scenarios": demo_intervals(),
-        "controls": controls(),
-        "per_claim": [{**{k: (str(v) if isinstance(v, Decimal) else v) for k, v in r.items()
-                          if k != "caught"},
-                       "caught": {str(p): c for p, c in r["caught"].items()}} for r in rows],
-    }
-    s = out["summary"]
-    print(f"{s['claims']} claims, {s['payable_gt_0']} payable, {s['payable_0']} at 0; "
-          f"pinned {s['pinned']}, wide {s['wide']}, breach {s['room_breach']}")
-    print("P - p_lo (rupees):", s["truth_minus_p_lo_rupees"])
-    for pct in PCTS:
-        b = s["caught"][str(pct)]
-        print(f"{pct:+4}%  all {b['all']['caught']}/{b['all']['n']}  wide "
-              f"{b['wide']['caught']}/{b['wide']['n']}  breach "
-              f"{b['room_breach']['caught']}/{b['room_breach']['n']}")
-    print("matches gate_study.json:", out["reproduces_gate_study_json"]["all_equal"])
-    for d in out["demo_scenarios"]:
-        print(d)
-    for k, v in out["controls"].items():
-        print(k, {kk: vv for kk, vv in v.items() if kk != "stage_patterns"}
-              if isinstance(v, dict) else v)
-    write_json(args.out, out, script=__file__, seed=11,
-               inputs=[ROOT / "src" / "bima" / "eval" / "gate.py",
-                       ROOT / "src" / "bima" / "engine" / "claims.py",
-                       ROOT / "results" / "gate_study.json",
-                       ROOT / "results" / "gate_soundness.json",
-                       ROOT / "prototype" / "scenarios.json"])
-    print(f"-> {args.out}")
+    with stage_order(args.order):
+        rows, zero = position_rows()
+        summary = summarise(rows, zero)
+        study = json.loads((ROOT / "results" / "gate_study.json").read_text(encoding="utf-8"))
+        match = {str(r["perturbation_pct"]): (r["caught_new"], summary["caught"][str(
+            r["perturbation_pct"])]["all"]["caught"]) for r in study["perturbation"]}
+        out = {
+            "synthetic": True,
+            "corpus": "October generator (bima.synth.bills, version 1), seed 11, 200 claims, "
+                      "one policy template; the claims of report section 7.4",
+            "summary": summary,
+            "reproduces_gate_study_json": {
+                "per_pct_file_vs_now": match,
+                "all_equal": all(a == b for a, b in match.values())},
+            "demo_scenarios": demo_intervals(),
+            "controls": controls(),
+            "per_claim": [{**{k: (str(v) if isinstance(v, Decimal) else v) for k, v in r.items()
+                              if k != "caught"},
+                           "caught": {str(p): c for p, c in r["caught"].items()}} for r in rows],
+        }
+        s = out["summary"]
+        print(f"{s['claims']} claims, {s['payable_gt_0']} payable, {s['payable_0']} at 0; "
+              f"pinned {s['pinned']}, wide {s['wide']}, breach {s['room_breach']}")
+        print("P - p_lo (rupees):", s["truth_minus_p_lo_rupees"])
+        for pct in PCTS:
+            b = s["caught"][str(pct)]
+            print(f"{pct:+4}%  all {b['all']['caught']}/{b['all']['n']}  wide "
+                  f"{b['wide']['caught']}/{b['wide']['n']}  breach "
+                  f"{b['room_breach']['caught']}/{b['room_breach']['n']}")
+        print("matches gate_study.json:", out["reproduces_gate_study_json"]["all_equal"])
+        for d in out["demo_scenarios"]:
+            print(d)
+        for k, v in out["controls"].items():
+            print(k, {kk: vv for kk, vv in v.items() if kk != "stage_patterns"}
+                  if isinstance(v, dict) else v)
+        write_json(args.out, out, script=__file__, seed=11,
+                   inputs=[ROOT / "src" / "bima" / "eval" / "gate.py",
+                           ROOT / "src" / "bima" / "engine" / "claims.py",
+                           ROOT / "results" / "gate_study.json",
+                           ROOT / "results" / "gate_soundness.json",
+                           ROOT / "prototype" / "scenarios.json"])
+        print(f"-> {args.out}")
 
 
 if __name__ == "__main__":

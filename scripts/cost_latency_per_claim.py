@@ -26,7 +26,12 @@ called; everything is offline.
   as the keys were made), so the "100%" is shown, not assumed: it is agreement
   with its own reference.
 
-Output: ``results/cost_latency_per_claim.json``. Synthetic claims throughout.
+Output: ``results/cost_latency_per_claim.json``. ``--v3`` scores on the
+version-3 keys too (``data/benchmarks/b3/keys_v3.json``: the wording order,
+owner decision of 28 Nov 2026; readings v1, v2_wait, v3) and writes
+``results/cost_latency_per_claim_v3.json``; the engine's v1 and v2_wait
+agreement is computed in the cap-first order they were made in, v3 in the
+wording order. Synthetic claims throughout.
 """
 from __future__ import annotations
 
@@ -44,7 +49,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bima.engine.claims import adjudicate  # noqa: E402
+from bima.engine.claims import CAP_FIRST, WORDING, adjudicate, stage_order  # noqa: E402
 from bima.engine.disease_synonyms import matching  # noqa: E402
 from bima.eval.gate import gate  # noqa: E402
 from bima.eval.stats import mcnemar_correctness, wilson  # noqa: E402
@@ -54,6 +59,11 @@ from bima.schemas.policy_spec import PolicySpec  # noqa: E402
 
 TEST = ROOT / "data" / "benchmarks" / "b3" / "test.json"
 KEYS = ROOT / "data" / "benchmarks" / "b3" / "keys_v2.json"
+#: ``--v3``: the version-3 keys (wording order, owner 28 Nov 2026), beside v1 and v2_wait.
+KEYS_V3 = ROOT / "data" / "benchmarks" / "b3" / "keys_v3.json"
+OUT_V3 = ROOT / "results" / "cost_latency_per_claim_v3.json"
+#: reading -> (stage order, waiting-period match medical)
+ENGINE_READINGS = {"v1": (CAP_FIRST, False), "v2_wait": (CAP_FIRST, True), "v3": (WORDING, True)}
 RUNS = ROOT / "runs" / "b3"
 OUT = ROOT / "results" / "cost_latency_per_claim.json"
 REVIEW_RUNS = ROOT / "runs" / "b3_review"
@@ -164,15 +174,17 @@ def time_engine(cases: list[dict], repeats: int) -> dict:
     return res
 
 
-def engine_agreement(cases: list[dict], keys: dict[str, dict]) -> dict:
+def engine_agreement(cases: list[dict], keys: dict[str, dict],
+                     readings: tuple[str, ...] = ("v1", "v2_wait")) -> dict:
     rk = _module("b3_rekey_medical")
     out = {}
-    for reading, wait in (("v1", False), ("v2_wait", True)):
+    for reading in readings:
+        order, wait = ENGINE_READINGS[reading]
         agree = 0
         for c in cases:
             spec = rk.frozen(PolicySpec.model_validate(c["spec"]))
             claim = ClaimInput.model_validate(c["claim"])
-            with matching(waiting_period=wait, sub_limit=False):
+            with stage_order(order), matching(waiting_period=wait, sub_limit=False):
                 got = adjudicate(spec, claim).payable_amount
             agree += abs(got - Decimal(keys[c["claim_id"]][reading])) <= TOL
         out[reading] = {"n": len(cases), "exact": agree, "rate": round(agree / len(cases), 4),
@@ -183,7 +195,13 @@ def engine_agreement(cases: list[dict], keys: dict[str, dict]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repeats", type=int, default=10)
+    ap.add_argument("--v3", action="store_true",
+                    help="score on keys_v3 (v1, v2_wait, v3) and write results/"
+                         "cost_latency_per_claim_v3.json")
     a = ap.parse_args()
+    global KEYS, OUT, READINGS
+    if a.v3:
+        KEYS, OUT, READINGS = KEYS_V3, OUT_V3, ("v1", "v2_wait", "v3")
 
     cases = json.loads(TEST.read_text(encoding="utf-8"))
     keys = json.loads(KEYS.read_text(encoding="utf-8"))["keys"]["test"]
@@ -217,14 +235,18 @@ def main() -> None:
         for rd in READINGS:
             v[rd].pop("correct")
 
-    eng_agree = engine_agreement(cases, keys)
+    eng_agree = engine_agreement(cases, keys, READINGS)
     timing = time_engine(cases, a.repeats)
     out = {
         "synthetic": True,
         "question": "Review C3 and addendum 1b: cost and seconds per claim, engine v. each LLM arm",
         "set": {"file": "data/benchmarks/b3/test.json", "claims": len(cases)},
-        "readings": {"v1": "frozen keys (literal keyword; superseded 28 Nov 2026)",
-                     "v2_wait": "medical waiting-period keys (current)"},
+        "readings": ({"v1": "frozen keys (literal keyword; superseded 28 Nov 2026)",
+                      "v2_wait": "medical waiting-period keys (current)"} if not a.v3 else
+                     {"v1": "frozen keys (literal keyword, cap first; superseded 28 Nov 2026)",
+                      "v2_wait": "medical waiting-period keys, cap first (superseded 28 Nov 2026)",
+                      "v3": "wording order (deductible, co-pay, then the sum-insured cap) with the "
+                            "medical waiting-period match (current)"}),
         "engine": {
             "agreement_with_its_own_reference": eng_agree,
             "note": "The keys are the engine's own output, so this agreement is true by "

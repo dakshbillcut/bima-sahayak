@@ -69,6 +69,14 @@ SEED = 20261112
 N_CASES, N_DEV = 200, 60
 SPECS = ROOT / "data" / "policy_specs" / "wordings"
 OUT = ROOT / "results" / "a4_claims_eval.json"
+#: The order of the last three stages in ``settle()``: ``"wording"`` (deductible,
+#: then co-pay, then the sum-insured cap; the engine's default since the owner's
+#: decision of 28 Nov 2026) or ``"cap_first"`` (the order before it). This is the
+#: reference calculator's own setting, written here and not read from the
+#: engine; ``scripts/eval_a4_claims_order.py`` sets it and the product's order
+#: together to re-score in either order.
+ORDER = "wording"
+ORDERS = ("wording", "cap_first")
 PARTIAL = ROOT / "results" / "a4_claims_rows.partial.jsonl"
 D = Decimal
 DEFAULT_EXEMPT = {"pharmacy", "consumables", "implant", "ambulance"}
@@ -170,11 +178,12 @@ def listed_covers(word: str, diagnosis: str) -> bool:
     return False
 
 
-def settle(sj: dict, t: dict) -> dict:
+def settle(sj: dict, t: dict, order: str | None = None) -> dict:
     """The true settlement: ``{"pays", "repudiated", "steps": [(category, amount)]}``.
 
     ``t`` holds the generator's own lines as ``(description, head, amount,
-    non_payable)`` and the user's true values.
+    non_payable)`` and the user's true values. ``order`` (default ``ORDER``)
+    is ``"wording"`` or ``"cap_first"``.
     """
     diag = t["diagnosis"].lower()
     months = months_between(t["inception"], t["admission"])
@@ -231,9 +240,18 @@ def settle(sj: dict, t: dict) -> dict:
                 total = r2(lim)
 
     available = max(r2(si - t["paid"]), D(0))
-    if total > available:
-        steps.append(("sum_insured", r2(total - available)))
-        total = available
+    order = order or ORDER
+    if order not in ORDERS:
+        raise ValueError(f"unknown order {order!r}")
+
+    def si_cap(total: Decimal) -> Decimal:
+        if total > available:
+            steps.append(("sum_insured", r2(total - available)))
+            return available
+        return total
+
+    if order == "cap_first":
+        total = si_cap(total)
 
     ded = t["deductible"]
     if ded is None:
@@ -257,6 +275,10 @@ def settle(sj: dict, t: dict) -> dict:
         cut = r2(total * pct / 100)
         total = r2(total - cut)
         steps.append(("co_pay", cut))
+    if order == "wording":
+        # Deductible and co-pay on the admissible amount, then the balance sum
+        # insured caps what is left (the wordings' assessment order).
+        total = si_cap(total)
     return {"pays": max(total, D(0)), "repudiated": None, "steps": steps, "copay_pct": pct}
 
 
@@ -674,6 +696,7 @@ def main() -> None:
     out = {"design": {"seed": SEED, "cases": len(cases), "dev": N_DEV, "image_reader": args.reader,
                       "test": len(cases) - N_DEV, "readings": readings, "ocr": ocr_note,
                       "confirmation_step": "not simulated: lines used as read",
+                      "stage_order": ORDER,
                       "synthetic": "bills, people and settlement letters are synthetic"},
            "summary": {}, "rows": []}
     # OCR on 600 images takes longer than one uninterrupted run can be relied

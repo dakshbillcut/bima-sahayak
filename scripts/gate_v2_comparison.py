@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bima.engine.claims import adjudicate  # noqa: E402
+from bima.engine.claims import STAGE_ORDERS, WORDING, adjudicate, stage_order  # noqa: E402
 from bima.eval.gate import gate  # noqa: E402
 from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
@@ -212,30 +212,34 @@ def main() -> None:
     warnings.filterwarnings("ignore")
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--order", choices=STAGE_ORDERS, default=WORDING,
+                    help="engine and gate stage order; cap_first reproduces the "
+                         "files written before 28 Nov 2026")
     args = ap.parse_args()
-    out = {"synthetic": True, "design": "reports/review/RB_gate_v2_design.md",
-           "product_gate": "v1 (unchanged default); v2 is gate(..., version=2)",
-           "october_corpus": {}, "controls": {}, "b4_stored_drafts": {}}
-    for v in VERSIONS:
-        out["october_corpus"][f"v{v}"] = october(v)
-        o = out["october_corpus"][f"v{v}"]
-        print(f"v{v} October: payable {o['payable']}, FA {o['false_alarms']}, pinned "
-              f"{o['pinned_within_rs1']}, caught " +
-              ", ".join(f"{p}:{o['caught'][p]['all']['k']}" for p in o["caught"]))
-        print("   mutants", {k: f"{m['k']}/{m['n']}" for k, m in
-                             o["metamorphic_payout_mutants"].items()})
-    out["controls"] = controls()
-    out["b4_stored_drafts"] = b4()
-    for gen, b in out["b4_stored_drafts"].items():
-        if isinstance(b, dict):
-            print(gen, {k: (v["detection"]["k"], v["detection"]["n"], v["false_flags"]["k"],
-                            v["false_flags"]["n"]) for k, v in b.items()})
-    write_json(args.out, out, script=__file__, seed=11,
-               inputs=[DESIGN, ROOT / "src" / "bima" / "eval" / "gate.py",
-                       ROOT / "src" / "bima" / "engine" / "claims.py",
-                       ROOT / "src" / "bima" / "engine" / "disease_synonyms.py", RUNS]
-               + [ROOT / p for p in B3_SETS.values()])
-    print(f"-> {args.out}")
+    with stage_order(args.order):
+        out = {"synthetic": True, "design": "reports/review/RB_gate_v2_design.md",
+               "product_gate": "v1 (unchanged default); v2 is gate(..., version=2)",
+               "october_corpus": {}, "controls": {}, "b4_stored_drafts": {}}
+        for v in VERSIONS:
+            out["october_corpus"][f"v{v}"] = october(v)
+            o = out["october_corpus"][f"v{v}"]
+            print(f"v{v} October: payable {o['payable']}, FA {o['false_alarms']}, pinned "
+                  f"{o['pinned_within_rs1']}, caught " +
+                  ", ".join(f"{p}:{o['caught'][p]['all']['k']}" for p in o["caught"]))
+            print("   mutants", {k: f"{m['k']}/{m['n']}" for k, m in
+                                 o["metamorphic_payout_mutants"].items()})
+        out["controls"] = controls()
+        out["b4_stored_drafts"] = b4()
+        for gen, b in out["b4_stored_drafts"].items():
+            if isinstance(b, dict):
+                print(gen, {k: (v["detection"]["k"], v["detection"]["n"], v["false_flags"]["k"],
+                                v["false_flags"]["n"]) for k, v in b.items()})
+        write_json(args.out, out, script=__file__, seed=11,
+                   inputs=[DESIGN, ROOT / "src" / "bima" / "eval" / "gate.py",
+                           ROOT / "src" / "bima" / "engine" / "claims.py",
+                           ROOT / "src" / "bima" / "engine" / "disease_synonyms.py", RUNS]
+                   + [ROOT / p for p in B3_SETS.values()])
+        print(f"-> {args.out}")
 
 
 if __name__ == "__main__":

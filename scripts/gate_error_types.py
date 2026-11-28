@@ -14,6 +14,12 @@ unmutated answers and the section 7.4 scalar perturbations on the same claims.
     python scripts/gate_error_types.py     -> results/gate_error_types.json
     python scripts/gate_error_types.py --version 2 --out results/gate_error_types_v2.json
 
+``--order`` (default ``wording``, the engine's default since 28 Nov 2026) sets
+the stage order of the engine, the gate and the canonical order; ``--order
+cap_first`` reproduces the files written before. In the wording order T16 to
+T18 are the same mistakes relative to the new canonical order, and T21 is the
+old order itself.
+
 ``--version`` picks the gate (1, the product gate, or 2; see
 ``reports/review/RB_gate_v2_design.md``).
 
@@ -35,7 +41,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bima.engine.claims import adjudicate, check_admissibility  # noqa: E402
+from bima.engine.claims import (  # noqa: E402
+    STAGE_ORDERS,
+    WORDING,
+    adjudicate,
+    check_admissibility,
+    current_stage_order,
+    stage_order,
+)
 from bima.engine.disease_synonyms import condition_match  # noqa: E402
 from bima.engine.exclusions import line_exclusion_code  # noqa: E402
 from bima.eval.gate import gate  # noqa: E402
@@ -55,11 +68,33 @@ SCALAR = [-100, -50, -10, -1, 1, 10, 50, 100]
 
 #: Engine rule ids of stages 5 to 8; every other step belongs to stages 2 to 4.
 LATE = {"sub_limit", "sum_insured_cap", "deductible", "co_pay"}
-CANONICAL = ("sub_limit", "si_cap", "deductible", "co_pay")
-ORDERS = {
-    "T16": ("sub_limit", "si_cap", "co_pay", "deductible"),
-    "T17": ("sub_limit", "co_pay", "si_cap", "deductible"),
-    "T18": ("deductible", "sub_limit", "si_cap", "co_pay"),
+#: Stages 5 to 8 in the engine's order, per stage order (``bima.engine.claims``):
+#: the wording order (default since 28 Nov 2026) and the cap-first order the
+#: design of this script was written for (``--order cap_first`` reproduces it).
+CANONICAL_BY_ORDER = {
+    "cap_first": ("sub_limit", "si_cap", "deductible", "co_pay"),
+    "wording": ("sub_limit", "deductible", "co_pay", "si_cap"),
+}
+ORDERS_BY_ORDER = {
+    "cap_first": {
+        "T16": ("sub_limit", "si_cap", "co_pay", "deductible"),
+        "T17": ("sub_limit", "co_pay", "si_cap", "deductible"),
+        "T18": ("deductible", "sub_limit", "si_cap", "co_pay"),
+    },
+    # The same three mistakes relative to the wording order, plus the old order
+    # itself as a mistake (T21).
+    "wording": {
+        "T16": ("sub_limit", "co_pay", "deductible", "si_cap"),
+        "T17": ("sub_limit", "deductible", "si_cap", "co_pay"),
+        "T18": ("deductible", "sub_limit", "co_pay", "si_cap"),
+        "T21": ("sub_limit", "si_cap", "deductible", "co_pay"),
+    },
+}
+TYPE_LABELS_WORDING = {
+    "T17": "Stage order: sum-insured cap before co-payment",
+    "T18": "Stage order: deductible before sub-limit",
+    "T21": "Stage order: sum-insured cap before deductible and co-payment "
+           "(the engine's order before 28 Nov 2026)",
 }
 
 TYPES = {
@@ -84,6 +119,21 @@ TYPES = {
     "T19": "One payable bill line missed (seeded)",
     "T20": "One payable bill line counted twice (seeded)",
 }
+TYPES_CAP_FIRST = dict(TYPES)
+
+
+def configure(order: str) -> None:
+    """Set the canonical order, the order mutations and the type table for
+    ``order`` (``"wording"`` or ``"cap_first"``)."""
+    global CANONICAL, ORDERS, TYPES
+    CANONICAL = CANONICAL_BY_ORDER[order]
+    ORDERS = ORDERS_BY_ORDER[order]
+    TYPES = dict(TYPES_CAP_FIRST)
+    if order == "wording":
+        TYPES.update(TYPE_LABELS_WORDING)
+
+
+configure(WORDING)
 
 
 def r2(x: Decimal) -> Decimal:
@@ -392,6 +442,7 @@ def run(cases: list[dict], version: int = 1) -> dict:
     return {
         "synthetic": True,
         "gate_version": version,
+        "stage_order": current_stage_order(),
         "design": "reports/review/RB_gate_error_types_design.md",
         "reference": "current engine (medical disease matching, ambulance rule), not the frozen v1 key",
         "claims": len(prepared),
@@ -418,8 +469,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", type=int, choices=(1, 2), default=1)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--order", choices=STAGE_ORDERS, default=WORDING,
+                    help="engine and gate stage order (cap_first reproduces the files "
+                         "written before 28 Nov 2026)")
     args = ap.parse_args()
-    out = run(load_cases(), version=args.version)
+    configure(args.order)
+    with stage_order(args.order):
+        out = run(load_cases(), version=args.version)
     ctl = out["controls"]
     print(f"{out['claims']} claims; engine = frozen v1 key on "
           f"{out['engine_equals_frozen_v1_key']}; admissible {out['admissible']}; "
