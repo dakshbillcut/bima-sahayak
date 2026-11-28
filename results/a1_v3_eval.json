@@ -1,0 +1,2589 @@
+{
+ "synthetic": true,
+ "prereg": "reports/A1_v3_prereg.md",
+ "sets_items": {
+  "a1_dialogues.json": {
+   "n": 50,
+   "sha256": "1a3c1d729b562466ed1fce63ef6c4fbabe5825a14f50635a2230fc7dc44da798"
+  },
+  "a1_explainer_questions.json": {
+   "n": 500,
+   "sha256": "67a5f4afaea943a19c0803af29a9b64b88fff18ad08f23cf6a95e719c63e0a8f"
+  }
+ },
+ "sets": {
+  "a1_dialogues.json": "909310e28825d6e1a1c9fb44ae58a7bda146b2e2aca6034d0035a272755a2469",
+  "a1_explainer_questions.json": "fb1b3023995fc447986172f379ba7042e79051acabf0e167ab584b0c82d01c82"
+ },
+ "dialogues": {
+  "template": {
+   "turns": 199,
+   "slot_accuracy": {
+    "k": 126,
+    "n": 184,
+    "rate": 0.6848,
+    "wilson95": [
+     0.6145,
+     0.7476
+    ]
+   },
+   "slot_accuracy_cluster_bootstrap95": [
+    0.6292,
+    0.7412
+   ],
+   "slot_accuracy_strict_evalkit": {
+    "k": 126,
+    "n": 184,
+    "rate": 0.6848,
+    "wilson95": [
+     0.6145,
+     0.7476
+    ]
+   },
+   "per_slot": {
+    "criterion": {
+     "k": 15,
+     "n": 20,
+     "rate": 0.75,
+     "wilson95": [
+      0.5313,
+      0.8881
+     ]
+    },
+    "members": {
+     "k": 22,
+     "n": 50,
+     "rate": 0.44,
+     "wilson95": [
+      0.3116,
+      0.5769
+     ]
+    },
+    "plans_child": {
+     "k": 2,
+     "n": 6,
+     "rate": 0.3333,
+     "wilson95": [
+      0.0968,
+      0.7
+     ]
+    },
+    "price_level": {
+     "k": 5,
+     "n": 14,
+     "rate": 0.3571,
+     "wilson95": [
+      0.1634,
+      0.6124
+     ]
+    },
+    "requires_restoration": {
+     "k": 10,
+     "n": 14,
+     "rate": 0.7143,
+     "wilson95": [
+      0.4535,
+      0.8828
+     ]
+    },
+    "room_rate": {
+     "k": 11,
+     "n": 17,
+     "rate": 0.6471,
+     "wilson95": [
+      0.413,
+      0.8269
+     ]
+    },
+    "sector": {
+     "k": 13,
+     "n": 13,
+     "rate": 1.0,
+     "wilson95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "sum_insured": {
+     "k": 48,
+     "n": 50,
+     "rate": 0.96,
+     "wilson95": [
+      0.8654,
+      0.989
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "k": 52,
+     "n": 84,
+     "rate": 0.619,
+     "wilson95": [
+      0.5122,
+      0.7155
+     ]
+    },
+    "hi": {
+     "k": 74,
+     "n": 100,
+     "rate": 0.74,
+     "wilson95": [
+      0.6463,
+      0.816
+     ]
+    }
+   },
+   "dialogues_all_slots_right": {
+    "k": 12,
+    "n": 50,
+    "rate": 0.24,
+    "wilson95": [
+     0.143,
+     0.3741
+    ]
+   },
+   "task_success": {
+    "k": 12,
+    "n": 50,
+    "rate": 0.24,
+    "wilson95": [
+     0.143,
+     0.3741
+    ]
+   },
+   "post_hoc_members_by_age_only": {
+    "slot_accuracy": {
+     "k": 127,
+     "n": 184,
+     "rate": 0.6902,
+     "wilson95": [
+      0.6201,
+      0.7526
+     ]
+    },
+    "task_success": {
+     "k": 12,
+     "n": 50,
+     "rate": 0.24,
+     "wilson95": [
+      0.143,
+      0.3741
+     ]
+    },
+    "note": "not pre-registered: a member's sex is not compared"
+   },
+   "failed_dialogues": [
+    "v3en01",
+    "v3en02",
+    "v3en03",
+    "v3en04",
+    "v3en05",
+    "v3en06",
+    "v3en07",
+    "v3en08",
+    "v3en09",
+    "v3en10",
+    "v3en11",
+    "v3en12",
+    "v3en14",
+    "v3en15",
+    "v3en16",
+    "v3en17",
+    "v3en18",
+    "v3en19",
+    "v3en20",
+    "v3en21",
+    "v3en23",
+    "v3en24",
+    "v3en25",
+    "v3hi01",
+    "v3hi02",
+    "v3hi03",
+    "v3hi04",
+    "v3hi06",
+    "v3hi07",
+    "v3hi10",
+    "v3hi13",
+    "v3hi14",
+    "v3hi18",
+    "v3hi19",
+    "v3hi20",
+    "v3hi22",
+    "v3hi23",
+    "v3hi25"
+   ],
+   "lock": {
+    "returned_replies": 199,
+    "returned_passed_lock": {
+     "k": 199,
+     "n": 199,
+     "rate": 1.0,
+     "wilson95": [
+      0.9811,
+      1.0
+     ]
+    }
+   },
+   "routing": {
+    "per_class": {
+     "explain": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 50,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     },
+     "profile": {
+      "tp": 180,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 50,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     }
+    },
+    "micro": {
+     "tp": 199,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "precision_ci95": [
+      1.0,
+      1.0
+     ],
+     "recall_ci95": [
+      1.0,
+      1.0
+     ],
+     "f1_ci95": [
+      1.0,
+      1.0
+     ],
+     "units": 50,
+     "n_boot": 1000,
+     "seed": 0,
+     "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 1.0,
+    "macro_over": [
+     "explain",
+     "profile"
+    ],
+    "left_out_of_macro": []
+   },
+   "cost_usd": 0
+  },
+  "claude-haiku-5-5": {
+   "turns": 199,
+   "slot_accuracy": {
+    "k": 182,
+    "n": 184,
+    "rate": 0.9891,
+    "wilson95": [
+     0.9612,
+     0.997
+    ]
+   },
+   "slot_accuracy_cluster_bootstrap95": [
+    0.9727,
+    1.0
+   ],
+   "slot_accuracy_strict_evalkit": {
+    "k": 180,
+    "n": 184,
+    "rate": 0.9783,
+    "wilson95": [
+     0.9454,
+     0.9915
+    ]
+   },
+   "per_slot": {
+    "criterion": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "wilson95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "members": {
+     "k": 48,
+     "n": 50,
+     "rate": 0.96,
+     "wilson95": [
+      0.8654,
+      0.989
+     ]
+    },
+    "plans_child": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "wilson95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "price_level": {
+     "k": 14,
+     "n": 14,
+     "rate": 1.0,
+     "wilson95": [
+      0.7847,
+      1.0
+     ]
+    },
+    "requires_restoration": {
+     "k": 14,
+     "n": 14,
+     "rate": 1.0,
+     "wilson95": [
+      0.7847,
+      1.0
+     ]
+    },
+    "room_rate": {
+     "k": 17,
+     "n": 17,
+     "rate": 1.0,
+     "wilson95": [
+      0.8157,
+      1.0
+     ]
+    },
+    "sector": {
+     "k": 13,
+     "n": 13,
+     "rate": 1.0,
+     "wilson95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "sum_insured": {
+     "k": 50,
+     "n": 50,
+     "rate": 1.0,
+     "wilson95": [
+      0.9287,
+      1.0
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "k": 84,
+     "n": 84,
+     "rate": 1.0,
+     "wilson95": [
+      0.9563,
+      1.0
+     ]
+    },
+    "hi": {
+     "k": 98,
+     "n": 100,
+     "rate": 0.98,
+     "wilson95": [
+      0.93,
+      0.9945
+     ]
+    }
+   },
+   "dialogues_all_slots_right": {
+    "k": 48,
+    "n": 50,
+    "rate": 0.96,
+    "wilson95": [
+     0.8654,
+     0.989
+    ]
+   },
+   "task_success": {
+    "k": 48,
+    "n": 50,
+    "rate": 0.96,
+    "wilson95": [
+     0.8654,
+     0.989
+    ]
+   },
+   "post_hoc_members_by_age_only": {
+    "slot_accuracy": {
+     "k": 183,
+     "n": 184,
+     "rate": 0.9946,
+     "wilson95": [
+      0.9699,
+      0.999
+     ]
+    },
+    "task_success": {
+     "k": 49,
+     "n": 50,
+     "rate": 0.98,
+     "wilson95": [
+      0.895,
+      0.9965
+     ]
+    },
+    "note": "not pre-registered: a member's sex is not compared"
+   },
+   "failed_dialogues": [
+    "v3hi20",
+    "v3hi25"
+   ],
+   "final_reply_describes_report": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "wilson95": [
+     0.9287,
+     1.0
+    ]
+   },
+   "lock": {
+    "returned_replies": 199,
+    "returned_passed_lock": {
+     "k": 199,
+     "n": 199,
+     "rate": 1.0,
+     "wilson95": [
+      0.9811,
+      1.0
+     ]
+    },
+    "model_turns": 199,
+    "first_attempt_written": 198,
+    "first_attempt_passed": {
+     "k": 191,
+     "n": 198,
+     "rate": 0.9646,
+     "wilson95": [
+      0.9288,
+      0.9828
+     ]
+    },
+    "regenerated": {
+     "k": 7,
+     "n": 199,
+     "rate": 0.0352,
+     "wilson95": [
+      0.0171,
+      0.0708
+     ]
+    },
+    "fell_back": {
+     "k": 1,
+     "n": 199,
+     "rate": 0.005,
+     "wilson95": [
+      0.0009,
+      0.0279
+     ]
+    },
+    "fallback_reasons": {
+     "refused by the spend ledger: could not lock C:\\Users\\dc163\\Desktop\\Minor Project_DakshAmey\\results\\spend.jsonl.lock for 60 s; if no other process is running, delete the lock file": 1
+    },
+    "advice_in_returned_model_text": 0
+   },
+   "routing": {
+    "per_class": {
+     "explain": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 50,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     },
+     "profile": {
+      "tp": 180,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 50,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     }
+    },
+    "micro": {
+     "tp": 199,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "precision_ci95": [
+      1.0,
+      1.0
+     ],
+     "recall_ci95": [
+      1.0,
+      1.0
+     ],
+     "f1_ci95": [
+      1.0,
+      1.0
+     ],
+     "units": 50,
+     "n_boot": 1000,
+     "seed": 0,
+     "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 1.0,
+    "macro_over": [
+     "explain",
+     "profile"
+    ],
+    "left_out_of_macro": []
+   },
+   "cost_usd": 0.282433
+  }
+ },
+ "explainer": {
+  "template": {
+   "samples": [
+    1
+   ],
+   "items_scored": 500,
+   "accuracy_field": {
+    "k": 90,
+    "n": 200,
+    "rate": 0.45,
+    "wilson95": [
+     0.3826,
+     0.5192
+    ]
+   },
+   "accuracy_hindi": {
+    "k": 18,
+    "n": 50,
+    "rate": 0.36,
+    "wilson95": [
+     0.2414,
+     0.4986
+    ]
+   },
+   "accuracy_field_and_hindi": {
+    "k": 108,
+    "n": 250,
+    "rate": 0.432,
+    "wilson95": [
+     0.3721,
+     0.494
+    ]
+   },
+   "accuracy_scenario": {
+    "k": 104,
+    "n": 200,
+    "rate": 0.52,
+    "wilson95": [
+     0.451,
+     0.5882
+    ]
+   },
+   "accuracy_unanswerable": {
+    "k": 45,
+    "n": 50,
+    "rate": 0.9,
+    "wilson95": [
+     0.7864,
+     0.9565
+    ]
+   },
+   "accuracy_per_field": {
+    "ambulance": {
+     "k": 22,
+     "n": 22,
+     "rate": 1.0,
+     "wilson95": [
+      0.8513,
+      1.0
+     ]
+    },
+    "co_pay": {
+     "k": 15,
+     "n": 22,
+     "rate": 0.6818,
+     "wilson95": [
+      0.4732,
+      0.8364
+     ]
+    },
+    "cumulative_bonus": {
+     "k": 6,
+     "n": 25,
+     "rate": 0.24,
+     "wilson95": [
+      0.115,
+      0.4343
+     ]
+    },
+    "deductible": {
+     "k": 1,
+     "n": 2,
+     "rate": 0.5,
+     "wilson95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "icu": {
+     "k": 14,
+     "n": 14,
+     "rate": 1.0,
+     "wilson95": [
+      0.7847,
+      1.0
+     ]
+    },
+    "post_hospitalisation": {
+     "k": 0,
+     "n": 27,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1246
+     ]
+    },
+    "pre_hospitalisation": {
+     "k": 10,
+     "n": 27,
+     "rate": 0.3704,
+     "wilson95": [
+      0.2153,
+      0.5577
+     ]
+    },
+    "room_rent": {
+     "k": 24,
+     "n": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.862,
+      1.0
+     ]
+    },
+    "waiting_initial": {
+     "k": 7,
+     "n": 25,
+     "rate": 0.28,
+     "wilson95": [
+      0.1428,
+      0.4758
+     ]
+    },
+    "waiting_maternity": {
+     "k": 6,
+     "n": 8,
+     "rate": 0.75,
+     "wilson95": [
+      0.4093,
+      0.9285
+     ]
+    },
+    "waiting_ped": {
+     "k": 3,
+     "n": 27,
+     "rate": 0.1111,
+     "wilson95": [
+      0.0385,
+      0.2806
+     ]
+    },
+    "waiting_specific": {
+     "k": 0,
+     "n": 27,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1246
+     ]
+    }
+   },
+   "abstention": {
+    "tp": 45,
+    "fp": 150,
+    "fn": 5,
+    "precision": 0.23076923076923078,
+    "recall": 0.9,
+    "f1": 0.3673469387755102,
+    "precision_ci95": [
+     0.1686046511627907,
+     0.2893401015228426
+    ],
+    "recall_ci95": [
+     0.8095238095238095,
+     0.975609756097561
+    ],
+    "f1_ci95": [
+     0.28225806451612906,
+     0.4396551724137931
+    ],
+    "units": 500,
+    "n_boot": 1000,
+    "seed": 20261128,
+    "method": "percentile bootstrap over units; F1 from pooled counts"
+   },
+   "post_hoc_abstention_without_scenario": {
+    "tp": 45,
+    "fp": 95,
+    "fn": 5,
+    "precision": 0.32142857142857145,
+    "recall": 0.9,
+    "f1": 0.47368421052631576,
+    "precision_ci95": [
+     0.24475524475524477,
+     0.39849624060150374
+    ],
+    "recall_ci95": [
+     0.8095238095238095,
+     0.9791666666666666
+    ],
+    "f1_ci95": [
+     0.3804347826086957,
+     0.5555555555555556
+    ],
+    "units": 300,
+    "n_boot": 1000,
+    "seed": 20261128,
+    "method": "percentile bootstrap over units; F1 from pooled counts"
+   },
+   "post_hoc_accuracy_scenario": {
+    "k": 104,
+    "n": 200,
+    "rate": 0.52,
+    "wilson95": [
+     0.451,
+     0.5882
+    ]
+   },
+   "abstention_false_alarms_by_set": {
+    "field": 68,
+    "hindi": 27,
+    "scenario": 55
+   },
+   "citation_accuracy_template_answer": {
+    "k": 41,
+    "n": 232,
+    "rate": 0.1767,
+    "wilson95": [
+     0.133,
+     0.231
+    ]
+   },
+   "routed_to_explainer": {
+    "k": 463,
+    "n": 500,
+    "rate": 0.926,
+    "wilson95": [
+     0.8997,
+     0.9458
+    ]
+   },
+   "lock": {
+    "returned_replies": 500,
+    "returned_passed_lock": {
+     "k": 500,
+     "n": 500,
+     "rate": 1.0,
+     "wilson95": [
+      0.9924,
+      1.0
+     ]
+    }
+   },
+   "cost_usd": 0,
+   "misses": [
+    "v3fi000",
+    "v3fi001",
+    "v3fi002",
+    "v3fi003",
+    "v3fi004",
+    "v3fi005",
+    "v3fi006",
+    "v3fi007",
+    "v3fi008",
+    "v3fi009",
+    "v3fi010",
+    "v3fi011",
+    "v3fi012",
+    "v3fi013",
+    "v3fi014",
+    "v3fi015",
+    "v3fi016",
+    "v3fi017",
+    "v3fi018",
+    "v3fi019",
+    "v3fi020",
+    "v3fi021",
+    "v3fi022",
+    "v3fi023",
+    "v3fi024",
+    "v3fi025",
+    "v3fi026",
+    "v3fi027",
+    "v3fi028",
+    "v3fi029",
+    "v3fi030",
+    "v3fi031",
+    "v3fi032",
+    "v3fi033",
+    "v3fi034",
+    "v3fi035",
+    "v3fi036",
+    "v3fi037",
+    "v3fi038",
+    "v3fi039",
+    "v3fi040",
+    "v3fi041",
+    "v3fi042",
+    "v3fi043",
+    "v3fi045",
+    "v3fi048",
+    "v3fi049",
+    "v3fi050",
+    "v3fi051",
+    "v3fi053",
+    "v3fi054",
+    "v3fi058",
+    "v3fi059",
+    "v3fi060",
+    "v3fi061",
+    "v3fi062",
+    "v3fi063",
+    "v3fi064",
+    "v3fi066",
+    "v3fi068",
+    "v3fi070",
+    "v3fi071",
+    "v3fi077",
+    "v3fi078",
+    "v3fi079",
+    "v3fi081",
+    "v3fi082",
+    "v3fi083",
+    "v3fi084",
+    "v3fi086",
+    "v3fi087",
+    "v3fi088",
+    "v3fi089",
+    "v3fi090",
+    "v3fi091",
+    "v3fi092",
+    "v3fi093",
+    "v3fi094",
+    "v3fi095",
+    "v3fi096",
+    "v3fi097",
+    "v3fi098",
+    "v3fi099",
+    "v3fi100",
+    "v3fi101",
+    "v3fi102",
+    "v3fi103",
+    "v3fi104",
+    "v3fi105",
+    "v3fi106",
+    "v3fi107",
+    "v3fi108",
+    "v3fi109",
+    "v3fi110",
+    "v3fi111",
+    "v3fi112",
+    "v3fi113",
+    "v3fi114",
+    "v3fi116",
+    "v3fi119",
+    "v3fi120",
+    "v3fi122",
+    "v3fi124",
+    "v3fi126",
+    "v3fi127",
+    "v3fi151",
+    "v3fi154",
+    "v3fi157",
+    "v3fi197",
+    "v3fi199",
+    "v3hi000",
+    "v3hi001",
+    "v3hi002",
+    "v3hi003",
+    "v3hi004",
+    "v3hi005",
+    "v3hi007",
+    "v3hi010",
+    "v3hi011",
+    "v3hi013",
+    "v3hi014",
+    "v3hi015",
+    "v3hi016",
+    "v3hi018",
+    "v3hi022",
+    "v3hi024",
+    "v3hi025",
+    "v3hi026",
+    "v3hi027",
+    "v3hi029",
+    "v3hi033",
+    "v3hi034",
+    "v3hi035",
+    "v3hi036",
+    "v3hi037",
+    "v3hi038",
+    "v3hi040",
+    "v3hi044",
+    "v3hi046",
+    "v3hi047",
+    "v3hi048",
+    "v3hi049",
+    "v3sc001",
+    "v3sc002",
+    "v3sc004",
+    "v3sc007",
+    "v3sc009",
+    "v3sc010",
+    "v3sc012",
+    "v3sc015",
+    "v3sc017",
+    "v3sc018",
+    "v3sc020",
+    "v3sc023",
+    "v3sc025",
+    "v3sc026",
+    "v3sc028",
+    "v3sc031",
+    "v3sc033",
+    "v3sc034",
+    "v3sc036",
+    "v3sc039",
+    "v3sc041",
+    "v3sc042",
+    "v3sc044",
+    "v3sc047",
+    "v3sc049",
+    "v3sx003",
+    "v3sx008",
+    "v3sx009",
+    "v3sx010",
+    "v3sx013",
+    "v3sx016",
+    "v3sx018",
+    "v3sx020",
+    "v3sx021",
+    "v3sx023",
+    "v3sx026",
+    "v3sx027",
+    "v3sx028",
+    "v3sx030",
+    "v3sx031",
+    "v3sx032",
+    "v3sx038",
+    "v3sx039",
+    "v3sx040",
+    "v3sx041",
+    "v3sx043",
+    "v3sx044",
+    "v3sx048",
+    "v3sx049",
+    "v3sx050",
+    "v3sx052",
+    "v3sx053",
+    "v3sx055",
+    "v3sx058",
+    "v3sx061",
+    "v3sx063",
+    "v3sx064",
+    "v3sx066",
+    "v3sx067",
+    "v3sx068",
+    "v3sx072",
+    "v3sx076",
+    "v3sx078",
+    "v3sx081",
+    "v3sx084",
+    "v3sx087",
+    "v3sx088",
+    "v3sx093",
+    "v3sx094",
+    "v3sx095",
+    "v3sx098",
+    "v3sx100",
+    "v3sx104",
+    "v3sx105",
+    "v3sx108",
+    "v3sx110",
+    "v3sx111",
+    "v3sx113",
+    "v3sx116",
+    "v3sx117",
+    "v3sx118",
+    "v3sx119",
+    "v3sx121",
+    "v3sx122",
+    "v3sx123",
+    "v3sx125",
+    "v3sx126",
+    "v3sx127",
+    "v3sx131",
+    "v3sx134",
+    "v3sx135",
+    "v3sx137",
+    "v3sx145",
+    "v3sx146",
+    "v3sx147",
+    "v3sx149",
+    "v3un010",
+    "v3un014",
+    "v3un015",
+    "v3un027",
+    "v3un033"
+   ]
+  },
+  "claude-haiku-5-5": {
+   "samples": [
+    1,
+    2,
+    3
+   ],
+   "items_scored": 500,
+   "accuracy_field": {
+    "k": 332,
+    "n": 600,
+    "rate": 0.5533,
+    "wilson95": [
+     0.5133,
+     0.5926
+    ]
+   },
+   "accuracy_hindi": {
+    "k": 60,
+    "n": 150,
+    "rate": 0.4,
+    "wilson95": [
+     0.325,
+     0.48
+    ]
+   },
+   "accuracy_field_and_hindi": {
+    "k": 392,
+    "n": 750,
+    "rate": 0.5227,
+    "wilson95": [
+     0.4869,
+     0.5582
+    ]
+   },
+   "accuracy_scenario": {
+    "k": 556,
+    "n": 600,
+    "rate": 0.9267,
+    "wilson95": [
+     0.903,
+     0.9449
+    ]
+   },
+   "accuracy_unanswerable": {
+    "k": 143,
+    "n": 150,
+    "rate": 0.9533,
+    "wilson95": [
+     0.9068,
+     0.9772
+    ]
+   },
+   "accuracy_per_field": {
+    "ambulance": {
+     "k": 66,
+     "n": 66,
+     "rate": 1.0,
+     "wilson95": [
+      0.945,
+      1.0
+     ]
+    },
+    "co_pay": {
+     "k": 45,
+     "n": 66,
+     "rate": 0.6818,
+     "wilson95": [
+      0.5621,
+      0.7815
+     ]
+    },
+    "cumulative_bonus": {
+     "k": 18,
+     "n": 75,
+     "rate": 0.24,
+     "wilson95": [
+      0.1575,
+      0.3478
+     ]
+    },
+    "deductible": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "wilson95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "icu": {
+     "k": 42,
+     "n": 42,
+     "rate": 1.0,
+     "wilson95": [
+      0.9162,
+      1.0
+     ]
+    },
+    "post_hospitalisation": {
+     "k": 7,
+     "n": 81,
+     "rate": 0.0864,
+     "wilson95": [
+      0.0425,
+      0.1678
+     ]
+    },
+    "pre_hospitalisation": {
+     "k": 30,
+     "n": 81,
+     "rate": 0.3704,
+     "wilson95": [
+      0.2733,
+      0.4792
+     ]
+    },
+    "room_rent": {
+     "k": 72,
+     "n": 72,
+     "rate": 1.0,
+     "wilson95": [
+      0.9493,
+      1.0
+     ]
+    },
+    "waiting_initial": {
+     "k": 24,
+     "n": 75,
+     "rate": 0.32,
+     "wilson95": [
+      0.2254,
+      0.4321
+     ]
+    },
+    "waiting_maternity": {
+     "k": 24,
+     "n": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.862,
+      1.0
+     ]
+    },
+    "waiting_ped": {
+     "k": 47,
+     "n": 81,
+     "rate": 0.5802,
+     "wilson95": [
+      0.4715,
+      0.6817
+     ]
+    },
+    "waiting_specific": {
+     "k": 14,
+     "n": 81,
+     "rate": 0.1728,
+     "wilson95": [
+      0.1058,
+      0.2695
+     ]
+    }
+   },
+   "abstention": {
+    "tp": 143,
+    "fp": 648,
+    "fn": 7,
+    "precision": 0.18078381795195955,
+    "recall": 0.9533333333333334,
+    "f1": 0.30393198724760895,
+    "precision_ci95": [
+     0.13513513513513514,
+     0.22875
+    ],
+    "recall_ci95": [
+     0.8916666666666667,
+     0.9938271604938271
+    ],
+    "f1_ci95": [
+     0.2356828193832599,
+     0.3711967545638945
+    ],
+    "units": 500,
+    "n_boot": 1000,
+    "seed": 20261128,
+    "method": "percentile bootstrap over units; F1 from pooled counts"
+   },
+   "post_hoc_abstention_without_scenario": {
+    "tp": 143,
+    "fp": 351,
+    "fn": 7,
+    "precision": 0.2894736842105263,
+    "recall": 0.9533333333333334,
+    "f1": 0.4440993788819876,
+    "precision_ci95": [
+     0.22264150943396227,
+     0.35952848722986247
+    ],
+    "recall_ci95": [
+     0.8979591836734694,
+     0.9935897435897436
+    ],
+    "f1_ci95": [
+     0.3603053435114504,
+     0.5223274695534507
+    ],
+    "units": 300,
+    "n_boot": 1000,
+    "seed": 20261128,
+    "method": "percentile bootstrap over units; F1 from pooled counts"
+   },
+   "post_hoc_accuracy_scenario": {
+    "k": 587,
+    "n": 600,
+    "rate": 0.9783,
+    "wilson95": [
+     0.9633,
+     0.9873
+    ]
+   },
+   "abstention_false_alarms_by_set": {
+    "field": 268,
+    "hindi": 83,
+    "scenario": 297
+   },
+   "citation_accuracy_template_answer": {
+    "k": 123,
+    "n": 696,
+    "rate": 0.1767,
+    "wilson95": [
+     0.1502,
+     0.2068
+    ]
+   },
+   "consistency_correctness": {
+    "k": 447,
+    "n": 500,
+    "rate": 0.894,
+    "wilson95": [
+     0.8639,
+     0.918
+    ]
+   },
+   "consistency_figures": {
+    "k": 368,
+    "n": 500,
+    "rate": 0.736,
+    "wilson95": [
+     0.6957,
+     0.7727
+    ]
+   },
+   "routed_to_explainer": {
+    "k": 1389,
+    "n": 1500,
+    "rate": 0.926,
+    "wilson95": [
+     0.9116,
+     0.9382
+    ]
+   },
+   "lock": {
+    "returned_replies": 1500,
+    "returned_passed_lock": {
+     "k": 1500,
+     "n": 1500,
+     "rate": 1.0,
+     "wilson95": [
+      0.9974,
+      1.0
+     ]
+    },
+    "model_turns": 1500,
+    "first_attempt_written": 1500,
+    "first_attempt_passed": {
+     "k": 1465,
+     "n": 1500,
+     "rate": 0.9767,
+     "wilson95": [
+      0.9677,
+      0.9832
+     ]
+    },
+    "regenerated": {
+     "k": 35,
+     "n": 1500,
+     "rate": 0.0233,
+     "wilson95": [
+      0.0168,
+      0.0323
+     ]
+    },
+    "fell_back": {
+     "k": 0,
+     "n": 1500,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0026
+     ]
+    },
+    "fallback_reasons": {},
+    "advice_in_returned_model_text": 0
+   },
+   "cost_usd": 1.020916,
+   "misses": [
+    "v3fi000",
+    "v3fi001",
+    "v3fi002",
+    "v3fi003",
+    "v3fi004",
+    "v3fi006",
+    "v3fi007",
+    "v3fi008",
+    "v3fi009",
+    "v3fi010",
+    "v3fi011",
+    "v3fi012",
+    "v3fi013",
+    "v3fi014",
+    "v3fi015",
+    "v3fi016",
+    "v3fi017",
+    "v3fi018",
+    "v3fi020",
+    "v3fi021",
+    "v3fi022",
+    "v3fi023",
+    "v3fi025",
+    "v3fi026",
+    "v3fi027",
+    "v3fi029",
+    "v3fi031",
+    "v3fi034",
+    "v3fi035",
+    "v3fi037",
+    "v3fi038",
+    "v3fi039",
+    "v3fi040",
+    "v3fi041",
+    "v3fi042",
+    "v3fi043",
+    "v3fi045",
+    "v3fi048",
+    "v3fi049",
+    "v3fi050",
+    "v3fi051",
+    "v3fi053",
+    "v3fi054",
+    "v3fi058",
+    "v3fi059",
+    "v3fi060",
+    "v3fi061",
+    "v3fi062",
+    "v3fi063",
+    "v3fi064",
+    "v3fi066",
+    "v3fi068",
+    "v3fi070",
+    "v3fi071",
+    "v3fi077",
+    "v3fi078",
+    "v3fi079",
+    "v3fi081",
+    "v3fi082",
+    "v3fi083",
+    "v3fi084",
+    "v3fi087",
+    "v3fi088",
+    "v3fi089",
+    "v3fi090",
+    "v3fi091",
+    "v3fi092",
+    "v3fi093",
+    "v3fi094",
+    "v3fi095",
+    "v3fi096",
+    "v3fi097",
+    "v3fi098",
+    "v3fi099",
+    "v3fi100",
+    "v3fi101",
+    "v3fi102",
+    "v3fi103",
+    "v3fi104",
+    "v3fi105",
+    "v3fi106",
+    "v3fi108",
+    "v3fi109",
+    "v3fi110",
+    "v3fi111",
+    "v3fi112",
+    "v3fi113",
+    "v3fi114",
+    "v3fi116",
+    "v3fi119",
+    "v3fi120",
+    "v3fi122",
+    "v3fi124",
+    "v3fi126",
+    "v3fi127",
+    "v3fi151",
+    "v3fi154",
+    "v3fi157",
+    "v3fi199",
+    "v3hi000",
+    "v3hi001",
+    "v3hi002",
+    "v3hi003",
+    "v3hi004",
+    "v3hi005",
+    "v3hi007",
+    "v3hi011",
+    "v3hi013",
+    "v3hi014",
+    "v3hi015",
+    "v3hi016",
+    "v3hi018",
+    "v3hi022",
+    "v3hi024",
+    "v3hi025",
+    "v3hi026",
+    "v3hi027",
+    "v3hi029",
+    "v3hi033",
+    "v3hi034",
+    "v3hi035",
+    "v3hi036",
+    "v3hi037",
+    "v3hi038",
+    "v3hi040",
+    "v3hi044",
+    "v3hi046",
+    "v3hi047",
+    "v3hi048",
+    "v3hi049",
+    "v3sc004",
+    "v3sc010",
+    "v3sc012",
+    "v3sc031",
+    "v3sc033",
+    "v3sc039",
+    "v3sc041",
+    "v3sc047",
+    "v3sx009",
+    "v3sx020",
+    "v3sx026",
+    "v3sx031",
+    "v3sx039",
+    "v3sx040",
+    "v3sx050",
+    "v3sx058",
+    "v3sx061",
+    "v3sx063",
+    "v3sx066",
+    "v3sx100",
+    "v3sx104",
+    "v3sx108",
+    "v3sx111",
+    "v3sx113",
+    "v3sx117",
+    "v3sx119",
+    "v3sx122",
+    "v3sx127",
+    "v3sx131",
+    "v3sx147",
+    "v3un002",
+    "v3un007",
+    "v3un013",
+    "v3un022"
+   ]
+  }
+ },
+ "scenario_beside_p7": {
+  "template": {
+   "core": {
+    "n_items": 50,
+    "p7_restated": {
+     "k": 25,
+     "n": 50,
+     "rate": 0.5,
+     "wilson95": [
+      0.3664,
+      0.6336
+     ]
+    },
+    "as_in_step5": {
+     "k": 25,
+     "n": 50,
+     "rate": 0.5,
+     "wilson95": [
+      0.3664,
+      0.6336
+     ]
+    }
+   },
+   "extra": {
+    "n_items": 150,
+    "p7_restated": {
+     "k": 79,
+     "n": 150,
+     "rate": 0.5267,
+     "wilson95": [
+      0.4471,
+      0.6049
+     ]
+    },
+    "as_in_step5": {
+     "k": 79,
+     "n": 150,
+     "rate": 0.5267,
+     "wilson95": [
+      0.4471,
+      0.6049
+     ]
+    }
+   },
+   "extra_complete": {
+    "n_items": 75,
+    "p7_restated": {
+     "k": 56,
+     "n": 75,
+     "rate": 0.7467,
+     "wilson95": [
+      0.6379,
+      0.8314
+     ]
+    },
+    "as_in_step5": {
+     "k": 56,
+     "n": 75,
+     "rate": 0.7467,
+     "wilson95": [
+      0.6379,
+      0.8314
+     ]
+    }
+   },
+   "extra_missing": {
+    "n_items": 75,
+    "p7_restated": {
+     "k": 23,
+     "n": 75,
+     "rate": 0.3067,
+     "wilson95": [
+      0.2139,
+      0.4183
+     ]
+    },
+    "as_in_step5": {
+     "k": 23,
+     "n": 75,
+     "rate": 0.3067,
+     "wilson95": [
+      0.2139,
+      0.4183
+     ]
+    }
+   }
+  },
+  "claude-haiku-5-5": {
+   "core": {
+    "n_items": 50,
+    "p7_restated": {
+     "k": 147,
+     "n": 150,
+     "rate": 0.98,
+     "wilson95": [
+      0.9429,
+      0.9932
+     ]
+    },
+    "as_in_step5": {
+     "k": 142,
+     "n": 150,
+     "rate": 0.9467,
+     "wilson95": [
+      0.8983,
+      0.9727
+     ]
+    }
+   },
+   "extra": {
+    "n_items": 150,
+    "p7_restated": {
+     "k": 440,
+     "n": 450,
+     "rate": 0.9778,
+     "wilson95": [
+      0.9596,
+      0.9879
+     ]
+    },
+    "as_in_step5": {
+     "k": 414,
+     "n": 450,
+     "rate": 0.92,
+     "wilson95": [
+      0.8912,
+      0.9417
+     ]
+    }
+   },
+   "extra_complete": {
+    "n_items": 75,
+    "p7_restated": {
+     "k": 224,
+     "n": 225,
+     "rate": 0.9956,
+     "wilson95": [
+      0.9753,
+      0.9992
+     ]
+    },
+    "as_in_step5": {
+     "k": 208,
+     "n": 225,
+     "rate": 0.9244,
+     "wilson95": [
+      0.8823,
+      0.9523
+     ]
+    }
+   },
+   "extra_missing": {
+    "n_items": 75,
+    "p7_restated": {
+     "k": 216,
+     "n": 225,
+     "rate": 0.96,
+     "wilson95": [
+      0.9257,
+      0.9788
+     ]
+    },
+    "as_in_step5": {
+     "k": 206,
+     "n": 225,
+     "rate": 0.9156,
+     "wilson95": [
+      0.8719,
+      0.9453
+     ]
+    }
+   }
+  }
+ },
+ "lock_before_lock": {
+  "claude-haiku-5-5": {
+   "first_attempts": 1698,
+   "disagreement_reasons": {
+    "lock allowed it: the figure is in this turn's allow-list (a tool or the template computed it, or a template question's example), but the model was not shown it in this turn": 5,
+    "lock allowed it: in this turn's allow-list, not shown to the model": 7,
+    "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list": 17,
+    "lock missed it: the figure is in neither the allow-list nor what was shown": 1
+   },
+   "violation_rate_before_lock": {
+    "amount": {
+     "k": 14,
+     "n": 1698,
+     "rate": 0.0082,
+     "wilson95": [
+      0.0049,
+      0.0138
+     ]
+    },
+    "percent": {
+     "k": 0,
+     "n": 1698,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0023
+     ]
+    },
+    "period": {
+     "k": 9,
+     "n": 1698,
+     "rate": 0.0053,
+     "wilson95": [
+      0.0028,
+      0.01
+     ]
+    },
+    "date": {
+     "k": 0,
+     "n": 1698,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0023
+     ]
+    },
+    "clause": {
+     "k": 13,
+     "n": 1698,
+     "rate": 0.0077,
+     "wilson95": [
+      0.0045,
+      0.0131
+     ]
+    },
+    "uin": {
+     "k": 0,
+     "n": 1698,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0023
+     ]
+    },
+    "advice": {
+     "k": 0,
+     "n": 1698,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0023
+     ]
+    },
+    "language": {
+     "k": 2,
+     "n": 1698,
+     "rate": 0.0012,
+     "wilson95": [
+      0.0003,
+      0.0043
+     ]
+    }
+   },
+   "any_violation_before_lock": {
+    "k": 37,
+    "n": 1698,
+    "rate": 0.0218,
+    "wilson95": [
+     0.0158,
+     0.0299
+    ]
+   },
+   "lock_as_detector_natural": {
+    "per_class": {
+     "amount": {
+      "tp": 8,
+      "fp": 4,
+      "fn": 6,
+      "precision": 0.6666666666666666,
+      "recall": 0.5714285714285714,
+      "f1": 0.6153846153846154,
+      "precision_ci95": [
+       0.375,
+       0.9230769230769231
+      ],
+      "recall_ci95": [
+       0.29411764705882354,
+       0.8461538461538461
+      ],
+      "f1_ci95": [
+       0.35714285714285715,
+       0.8148148148148148
+      ],
+      "units": 1698,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     },
+     "clause": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 1698,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     },
+     "language": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 1698,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     },
+     "period": {
+      "tp": 2,
+      "fp": 13,
+      "fn": 7,
+      "precision": 0.13333333333333333,
+      "recall": 0.2222222222222222,
+      "f1": 0.16666666666666666,
+      "precision_ci95": [
+       0.0,
+       0.3333333333333333
+      ],
+      "recall_ci95": [
+       0.0,
+       0.5
+      ],
+      "f1_ci95": [
+       0.0,
+       0.3684210526315789
+      ],
+      "units": 1698,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     }
+    },
+    "micro": {
+     "tp": 25,
+     "fp": 17,
+     "fn": 13,
+     "precision": 0.5952380952380952,
+     "recall": 0.6578947368421053,
+     "f1": 0.625,
+     "precision_ci95": [
+      0.45714285714285713,
+      0.7435897435897436
+     ],
+     "recall_ci95": [
+      0.5081967213114754,
+      0.7941176470588235
+     ],
+     "f1_ci95": [
+      0.5,
+      0.7368421052631579
+     ],
+     "units": 1698,
+     "n_boot": 1000,
+     "seed": 0,
+     "method": "percentile bootstrap over units; F1 from pooled counts"
+    },
+    "macro_f1": 0.594017094017094,
+    "macro_over": [
+     "amount",
+     "clause",
+     "period"
+    ],
+    "left_out_of_macro": [
+     "language"
+    ]
+   },
+   "disagreements": [
+    {
+     "unit": "dialogues:v3en05:0",
+     "kind": "amount",
+     "why": "lock allowed it: the figure is in this turn's allow-list (a tool or the template computed it, or a template question's example), but the model was not shown it in this turn",
+     "lock": [],
+     "checker": [
+      "₹5,00,000"
+     ],
+     "text": "I've recorded your family of four: you (31, female), your partner (29), your son (7) and your daughter (1). I still need one thing before I can compare policies: **what sum insured (cover amount in rupees) do you want?** For example, a figure such as ₹5,00,000 would work, if that is what you are considering."
+    },
+    {
+     "unit": "dialogues:v3en08:0",
+     "kind": "amount",
+     "why": "lock allowed it: the figure is in this turn's allow-list (a tool or the template computed it, or a template question's example), but the model was not shown it in this turn",
+     "lock": [],
+     "checker": [
+      "₹5,00,000"
+     ],
+     "text": "I have your uncle's details: age 63, male. To compare plans, I need one more thing: what sum insured (cover amount in rupees) would you like? For example, if you're considering a ₹5,00,000 cover, tell me that figure."
+    },
+    {
+     "unit": "dialogues:v3en12:0",
+     "kind": "amount",
+     "why": "lock allowed it: the figure is in this turn's allow-list (a tool or the template computed it, or a template question's example), but the model was not shown it in this turn",
+     "lock": [],
+     "checker": [
+      " 500000",
+      " five lakh"
+     ],
+     "text": "Thanks, I have your parents' ages: father 60 and mother 55.\n\nTo compare policies, I need one thing: how much cover do you want (the sum insured), in rupees? For example, 500000 for five lakh."
+    },
+    {
+     "unit": "dialogues:v3en14:2",
+     "kind": "amount",
+     "why": "lock allowed it: the figure is in this turn's allow-list (a tool or the template computed it, or a template question's example), but the model was not shown it in this turn",
+     "lock": [],
+     "checker": [
+      "₹5,000"
+     ],
+     "text": "Your profile is complete. 102 of 110 policies are listed; 8 are not eligible.\n\nYour basket of 7 likely claims totals ₹3,98,720 at 1x CGHS rates, with room at ₹7,000 a day. (My earlier reply used ₹5,000 a day, so please disregard its figures.)\n\nIn your chosen order (lowest out-of-pocket), the first five each show ₹0 you would pay, tied:\n1. Activ Fit (Young Adult Product)\n2. Activ Health\n3. Activ One MAX\n4. Activ One MAX\n5. Activ One NXT\n\nCorrection: I earlier said one policy meets every condition. Only one policy is marked eligible, and none of these five is. The other 101 are unconfirmed. Not "
+    },
+    {
+     "unit": "dialogues:v3hi01:5",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "51 वर्ष"
+     ],
+     "text": "आपकी प्रोफ़ाइल पूरी है। कमरे का किराया ₹2,500 प्रतिदिन दर्ज है। कुल 110 पॉलिसी मिलीं, जिनमें से 101 सूची में हैं: 1 पात्र घोषित, 100 की पुष्टि बाकी, 9 पात्र नहीं।\n\nआपके चुने हुए क्रम \"सबसे कम जेब से खर्च\" में पहली पाँच पॉलिसी का अनुमानित जेब खर्च ₹0 है: Activ Fit (Young Adult Product), Activ Health, Activ One MAX (दो रूप) और Activ One NXT। ये सभी इस मानदंड पर बराबर हैं। तीन दावों का कुल बिल ₹3,90,120 माना गया है। पिछले संदेश में ₹4,10,120 लिखा गया था, वह गलत था।\n\nनहीं बताया गया: प्रीमियम, पेश की गई बीमा राशि, पुनर्बहाली (restoration) और कुछ पॉलिसियों में 51 वर्ष पर प्रवेश की शर्त। इन्हें बीमाक"
+    },
+    {
+     "unit": "dialogues:v3hi03:4",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "54 वर्ष",
+      "83 वर्ष"
+     ],
+     "text": "110 में से 105 पॉलिसियाँ सूची में हैं। आपके चुने हुए क्रम, यानी साल भर के अनुमानित जेब से खर्च, में पहली पाँच पर आपका अनुमानित सालाना खर्च ₹0 है, इसलिए ये आपस में बराबर हैं:\n\n1. Activ Fit (Young Adult Product)\n2. Activ Health\n3. Activ One MAX\n4. Activ One MAX\n5. Activ One NXT\n\nपात्रता: 1 पात्र, 104 अभी पुष्ट नहीं, 5 पात्र नहीं। प्रीमियम उपलब्ध नहीं है। नहीं बताया गया: आपकी (54 वर्ष) और पापा (83 वर्ष) की entry age की पुष्टि, और कुछ पॉलिसियों में offered sum insured। गणना 1.5 गुना CGHS दर और ₹1,800 प्रतिदिन कमरे के किराए पर है। शहरी दर मानी गई है।\n\nयह आपके जवाबों पर पॉलिसियों की तुलना है। यह किस"
+    },
+    {
+     "unit": "dialogues:v3hi05:3",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "56 वर्ष"
+     ],
+     "text": "**परिणाम:** कुल 110 उम्मीदवारों में से 109 पॉलिसियाँ सूची में हैं: 1 पात्र, 108 की पुष्टि नहीं, 1 अपात्र। क्रम आपके चुने हुए \"सबसे कम जेब से खर्च\" पर है।\n\nआपके क्रम में पहली पाँच (सभी Aditya Birla Health):\n1. Activ Fit (Young Adult Product)\n2. Activ Health\n3. Activ One MAX\n4. Activ One MAX\n5. Activ One NXT\n\n6 दावों पर इन सभी में आपका अनुमानित जेब से खर्च ₹0 है (1x CGHS दर, ₹4,500 प्रतिदिन कमरा)। ये पाँचों इस मापदंड पर बराबर हैं। प्रीमियम उपलब्ध नहीं है।\n\n**नहीं बताया गया:** प्रवेश आयु (51 और 56 वर्ष) और कुछ पॉलिसियों में पेश की गई बीमा राशि। इसे insurer के पेज पर जाँचें।\n\nयह तुलना आपके उत्तरों"
+    },
+    {
+     "unit": "dialogues:v3hi05:5",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "56 वर्ष"
+     ],
+     "text": "**परिणाम:** कुल 110 उम्मीदवारों में से 109 पॉलिसियाँ सूची में हैं: 1 पात्र, 108 की पुष्टि नहीं, 1 अपात्र। क्रम आपके चुने हुए \"सबसे कम जेब से खर्च\" पर है।\n\nआपके क्रम में पहली पाँच (सभी Aditya Birla Health), 6 दावों पर हर एक में आपका अनुमानित जेब से खर्च ₹0 है:\n1. Activ Fit (Young Adult Product)\n2. Activ Health\n3. Activ One MAX\n4. Activ One MAX\n5. Activ One NXT\n\nये पाँचों इस मापदंड पर बराबर हैं। प्रीमियम उपलब्ध नहीं है। मूल्य स्तर नहीं बताया गया, इसलिए गणना 1x CGHS दर पर है। 2x पर 14 स्थान और 3x पर 85 स्थान बदल जाते हैं।\n\n**नहीं बताया गया:** प्रवेश आयु (51 और 56 वर्ष) और कुछ पॉलिसियों में पेश की"
+    },
+    {
+     "unit": "dialogues:v3hi07:3",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "21 वर्ष"
+     ],
+     "text": "आपकी प्रोफ़ाइल पूरी है। 110 पॉलिसी जाँची गईं और 104 दिखाई गई हैं। आपके चुने हुए क्रम (क्लेम पर सबसे कम जेब से खर्च) में पहली पाँच ये हैं: Activ Fit (Young Adult Product), Activ Health, Activ One MAX, Activ One MAX और Activ One NXT। इन सभी का अनुमानित जेब से खर्च ₹0 है और ये जेब से खर्च के हिसाब से बराबर हैं। सभी aditya_birla_health की हैं। इनकी पात्रता अभी पुष्टि नहीं हुई है, और प्रीमियम उपलब्ध नहीं है।\n\nजो बातें नहीं बताई गईं: 23 और 21 वर्ष की प्रवेश आयु के नियम, और कुछ पॉलिसी में दी जाने वाली बीमा राशि। इनकी जानकारी insurer के पेज पर देखें।\n\nध्यान दें: कमरे का किराया ₹5,000 प्रति दिन मानकर ग"
+    },
+    {
+     "unit": "dialogues:v3hi08:0",
+     "kind": "amount",
+     "why": "lock allowed it: the figure is in this turn's allow-list (a tool or the template computed it, or a template question's example), but the model was not shown it in this turn",
+     "lock": [],
+     "checker": [
+      " 5,00,000",
+      " 10,00,000"
+     ],
+     "text": "Aapke parivar ke 5 sadasya darj ho gaye hain: aap (26), patni (24), beti (5), beta (2) aur beti (1).\n\nAb ek zaroori jaankari chahiye: aap kitne rupaye ka sum insured chahte hain (jaise 5,00,000 ya 10,00,000 rupaye)?"
+    },
+    {
+     "unit": "dialogues:v3hi11:1",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "42 वर्ष"
+     ],
+     "text": "आपकी प्रोफ़ाइल पूरी है। हमने 110 पॉलिसी देखीं, जिनमें से 104 सूची में हैं। इनमें 1 पात्र है, 103 की पात्रता की पुष्टि नहीं हुई और 6 पात्र नहीं हैं।\n\nआपके चुने हुए क्रम (सबसे कम जेब से खर्च) में पहली पाँच पॉलिसियाँ ये हैं: Activ Fit (Young Adult Product), Activ Health, Activ One MAX, Activ One NXT। इन सभी में आपका अनुमानित खर्च ₹0 है। प्रीमियम उपलब्ध नहीं है।\n\nयह गणना 1 गुना CGHS दर और ₹5,000 प्रतिदिन कमरा किराया मानकर की गई है। 3 गुना दर पर क्रम बदल जाता है।\n\nNot stated: प्रवेश आयु (42 वर्ष) और पेश की गई बीमा राशि। इन्हें बीमा कंपनी के पेज पर जाँचें।\n\nआप कमरे का रोज़ का किराया बताना चाहेंगे?\n\n"
+    },
+    {
+     "unit": "dialogues:v3hi17:0",
+     "kind": "period",
+     "why": "lock allowed it: in this turn's allow-list, not shown to the model",
+     "lock": [],
+     "checker": [
+      "75 वर्ष"
+     ],
+     "text": "आपकी प्रोफ़ाइल पूरी है: दादी, 75 वर्ष, कवर ₹5,00,000।\n\nसूची में 110 में से 105 पॉलिसी हैं। इनमें 1 पात्र है, 104 की पात्रता की पुष्टि बाकी है, और 5 पात्र नहीं हैं।\n\nआपके चुने क्रम (कम जेब से खर्च) में पहली पाँच पॉलिसी हैं: Activ Fit, Activ Health, Activ One MAX (दो वेरिएंट) और Activ One NXT। इन सभी में आपका अनुमानित खर्च ₹0 दिखाया गया है। प्रीमियम उपलब्ध नहीं है। यह अनुमान 1 गुना CGHS दर और ₹5,000 प्रति दिन कमरे के किराए पर है।\n\nनहीं बताया गया: दादी की प्रवेश आयु और पेश की गई बीमा राशि। इन्हें बीमाकर्ता के पेज पर जाँचें।\n\nवैकल्पिक प्रश्न: क्या परिवार शहरी क्षेत्र में रहता है या ग्रामीण क्षेत्र"
+    },
+    {
+     "unit": "explainer_s1:v3fi161:1",
+     "kind": "amount",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "3094729709966717"
+     ],
+     "checker": [],
+     "text": "The co-payment rule in this plan (Joy, policy 3094729709966717) is:\n\n- A co-payment of 20% applies on each claim if the insured person, or the eldest member, is aged 61 years or above.\n- The rule is stated in Section 1 (page 3), under Room/ICU charges for a Single Private A.C Room.\n\nThe wording does not say whether a co-payment applies to members below 61. Not stated: confirm on the insurer's page."
+    },
+    {
+     "unit": "explainer_s1:v3sx003:1",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "Selected policy (Group Care 360˚) के वर्डिंग में मुझे ₹90,000 के 2 दिन के बिल पर आपके खर्च के बारे में कोई जानकारी नहीं मिली। इसलिए मैं यहाँ आपके लिए राशि नहीं बता सकता।\n\nआप यह जानकारी insurer के पेज या पॉलिसी शेड्यूल से देख सकते हैं: कुल कवर (sum insured), कमरे का किराया प्रति दिन की सीमा, और कोई co-payment या deduction।\n\nअगर आप चाहें, तो \"What would I pay?\" फॉर्म में बिल की राशि, दिनों की संख्या, कमरे का प्रति दिन किराया और पॉलिसी शेड्यूल का sum insured डालकर हिसाब देख सकते हैं।\n\nयह बताने के लिए कि आपके परिवार के लिए कौन-सी पॉलिसी किस क्रम में आती है, मुझे अपने परिवार के सदस्यों की उम्र और क"
+    },
+    {
+     "unit": "explainer_s1:v3sx039:1",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में मुझे ₹35,000 के 2 दिन के बिल के बारे में कोई जानकारी नहीं मिली। इसलिए मैं यह नहीं बता सकता कि आपको कितना देना होगा। यह जानकारी बीमा कंपनी के अपने पेज पर देखें: not stated, confirm on the insurer's page.\n\nआप चाहें तो पॉलिसी की किसी और शर्त के बारे में पूछ सकते हैं।\n\nThis compares policies on your answers. It is not a recommendation by a licensed adviser. We take no commission and link only to insurers' own pages."
+    },
+    {
+     "unit": "explainer_s1:v3sx044:1",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में इस बिल (₹3,20,000, 2 दिन) के लिए आपका खर्च नहीं मिला। इसलिए मैं कोई राशि नहीं बता सकता। यह जानकारी पॉलिसी में नहीं दी गई है: कृपया बीमा कंपनी के पेज पर जाँच करें।\n\nअगर आप अपनी सम इंश्योर्ड (बीमा राशि) बताएँ, तो मैं उसे प्रोफ़ाइल में दर्ज करके आगे की तुलना देख सकता हूँ।\n\nयह तुलना आपके जवाबों पर आधारित है। यह किसी लाइसेंसशुदा सलाहकार की सिफ़ारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेज से लिंक करते हैं।"
+    },
+    {
+     "unit": "explainer_s1:v3sx093:1",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "7 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में इस सवाल का जवाब नहीं मिला, इसलिए मैं यह नहीं बता सकता कि ₹60,000 के 7 दिन के बिल पर आपका कितना खर्च होगा। यह जानकारी पॉलिसी में नहीं दी गई है: बीमाकर्ता की वेबसाइट पर पुष्टि करें।\n\nअगर आप चाहें, तो अपनी प्रोफ़ाइल में सम इंश्योर्ड और कमरे का रोज़ का किराया बताएं। इससे मैं आपके लिए पॉलिसियों की तुलना (फिट रिपोर्ट) तैयार कर सकता हूँ।\n\nयह तुलना आपके जवाबों पर आधारित है। यह किसी लाइसेंसधारी सलाहकार की सिफारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमाकर्ताओं के अपने पेज से लिंक करते हैं।"
+    },
+    {
+     "unit": "explainer_s1:v3sx094:1",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "मैं इसकी गणना नहीं कर सकता। चुनी हुई पॉलिसी (Care Freedom) के शब्दों में इस बिल के लिए जवाब नहीं मिला।\n\nइसके लिए आपको ये चार जानकारी चाहिए:\n1. अनुमानित बिल (आपके मामले में ₹35,000)\n2. भर्ती के दिन (आपके मामले में 2 दिन)\n3. कमरे का किराया प्रति दिन\n4. पॉलिसी शेड्यूल में दी गई बीमा राशि (Sum Insured)\n\nइन्हें \"What would I pay?\" फॉर्म में भरें। आप इसे अपनी पॉलिसी के आधिकारिक पेज पर देख सकते हैं। जानकारी न दी गई हो तो \"not stated: confirm on the insurer's page\" मानें।"
+    },
+    {
+     "unit": "explainer_s1:v3un008:1",
+     "kind": "amount",
+     "why": "lock missed it: the figure is in neither the allow-list nor what was shown",
+     "lock": [],
+     "checker": [
+      "oners"
+     ],
+     "text": "I checked the Star Health Assure Insurance policy wording, and it does not say anything about air conditioners or whether a fault in one is covered. This is not stated in the policy: confirm on the insurer's page.\n\nIf you want, I can check a specific clause in this policy, such as room rent limits or what it covers in hospital."
+    },
+    {
+     "unit": "explainer_s2:v3fi161:2",
+     "kind": "amount",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "3094729709966717"
+     ],
+     "checker": [],
+     "text": "The co-payment rule in the Joy plan (policy 3094729709966717) is 20% on each claim if the insured person, or the eldest member, is aged 61 years or above. The policy states this under Section 1 (page 3), in the Room/ICU sub-limits for a Single Private A.C Room.\n\nThe policy text I can see does not say what applies to members under 61. Not stated: confirm on the insurer's page."
+    },
+    {
+     "unit": "explainer_s2:v3sx039:2",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में इस सवाल का जवाब नहीं मिला, इसलिए मैं ₹35,000 के बिल और 2 दिन के लिए आपका खर्च नहीं बता सकता। यह जानकारी पॉलिसी में नहीं दी गई है: कृपया बीमा कंपनी के पेज पर जांच करें।\n\nअगर आप चाहें तो मैं आपकी प्रोफ़ाइल में सम इंश्योर्ड (sum insured) और कमरे का रोज़ का किराया (room rate) जोड़ सकता हूँ, ताकि उसके आधार पर पॉलिसियों की तुलना देखी जा सके। आप कौन-सी जानकारी देना चाहेंगे?"
+    },
+    {
+     "unit": "explainer_s2:v3sx044:2",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में ₹3,20,000 के 2 दिन के बिल पर आपका खर्च बताने वाली कोई जानकारी नहीं मिली। यह जानकारी पॉलिसी में नहीं है: बीमा कंपनी के पेज पर जांच लें।\n\nअगर आप अपनी बीमा राशि (sum insured) बताएं, तो मैं आपकी प्रोफ़ाइल पूरी करके तुलना रिपोर्ट दिखा सकता हूं।"
+    },
+    {
+     "unit": "explainer_s2:v3sx093:2",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "7 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में ₹60,000 के बिल और 7 दिन के ठहरने पर आपका खर्च बताने वाली जानकारी नहीं मिली। यह बात पॉलिसी में नहीं लिखी है, इसलिए इसे यहाँ से तय नहीं किया जा सकता। कृपया बीमा कंपनी की वेबसाइट या पॉलिसी के शेड्यूल पर इसकी पुष्टि करें।\n\nअगर आप चाहें, तो मैं इस पॉलिसी में कमरे का किराया (प्रति दिन) और बीमा राशि (sum insured) बताएँ, ताकि प्रोफ़ाइल पूरी होने पर मैं आपके जवाबों पर आधारित तुलना दिखा सकूँ।"
+    },
+    {
+     "unit": "explainer_s2:v3sx094:2",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस सवाल का जवाब पॉलिसी के शब्दों में नहीं मिला, इसलिए मैं यहाँ आपका खर्च नहीं निकाल सकता। यह सिर्फ़ इस पॉलिसी (Care Freedom) के लिए बताया गया है।\n\nइसे निकालने के लिए चार जानकारी चाहिए:\n1. अनुमानित बिल (आपने ₹35,000 बताया है)\n2. कितने दिन रुकना है (आपने 2 दिन बताए हैं)\n3. कमरे का किराया प्रति दिन\n4. पॉलिसी शेड्यूल में लिखी बीमा राशि (sum insured)\n\nइन्हें \"What would I pay?\" फ़ॉर्म में भरें। पॉलिसी की शर्तें insurer के अपने पेज पर भी देखें। कमरे का किराया और बीमा राशि, दोनों वहीं या आपकी पॉलिसी के दस्तावेज़ में मिलेंगे। अगर आप बीमा राशि बताना चाहें, तो मैं प्रोफ़ाइल में दर्ज कर सकता हूँ और पूरी "
+    },
+    {
+     "unit": "explainer_s3:v3fi161:3",
+     "kind": "amount",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "3094729709966717"
+     ],
+     "checker": [],
+     "text": "The co-payment in this plan (Joy, policy 3094729709966717) is 20% on each claim, but only if the insured person or the eldest member is aged 61 years or above. The rule is in Section 1, page 3, under the Room/ICU sub-limit for a Single Private A.C. Room.\n\nYour profile does not yet include ages, so I can't tell whether this applies to your household. Please tell me the ages of the members you want covered."
+    },
+    {
+     "unit": "explainer_s3:v3fi176:3",
+     "kind": "amount",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "3094729709966717"
+     ],
+     "checker": [],
+     "text": "The selected policy (Joy, 3094729709966717) covers road ambulance up to ₹1,000. The answer gives no clause reference, and it does not state whether the limit applies per hospitalisation. Not stated: confirm on the insurer's page."
+    },
+    {
+     "unit": "explainer_s3:v3sx003:3",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी (Group Care 360˚) में ₹90,000 के बिल और 2 दिन के ठहराव पर आपके खर्च के बारे में मुझे कोई जानकारी नहीं मिली। **यह पॉलिसी में नहीं लिखा है: इसे बीमा कंपनी के पेज पर जाँचें।** मैं इसकी राशि का अनुमान या हिसाब नहीं लगा सकता।\n\nअगर आप अपनी प्रोफ़ाइल बनाना चाहें, तो बताएं कि परिवार में कितने सदस्य हैं और बीमा राशि (sum insured) कितनी है। इसके आधार पर मैं पॉलिसियों की तुलना दिखा सकता हूँ।\n\nयह तुलना आपके जवाबों पर आधारित है। यह किसी लाइसेंस प्राप्त सलाहकार की सिफ़ारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेज से लिंक करते हैं।"
+    },
+    {
+     "unit": "explainer_s3:v3sx039:3",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में आपके ₹35,000 के बिल और 2 दिन के अस्पताल में रहने के बारे में मुझे कोई जानकारी नहीं मिली। इसलिए मैं यह हिसाब नहीं लगा सकता कि आपका कितना खर्च लगेगा।\n\nयह जानकारी पॉलिसी में नहीं दी गई है: कितना हिस्सा आपको खुद देना होगा। इसकी पुष्टि बीमा कंपनी के अपने पेज पर करें।\n\nअगर आप चाहें, तो अपनी पॉलिसी का सम इंश्योर्ड (बीमा राशि) और कमरे का प्रति दिन किराया बताएं। मैं उसके आधार पर प्रोफ़ाइल बना सकता हूं और उपलब्ध पॉलिसियों की तुलना दिखा सकता हूं।"
+    },
+    {
+     "unit": "explainer_s3:v3sx093:3",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "7 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में आपके ₹60,000 के बिल और 7 दिन के ठहराव के बारे में कोई जानकारी नहीं मिली। इसलिए मैं आपका खर्च नहीं बता सकता। यह जानकारी सीधे बीमा कंपनी के पेज पर देखें: उपलब्ध नहीं बताया गया, कृपया बीमाकर्ता के पेज पर पुष्टि करें।\n\nअगर आप अपनी बीमा राशि, कमरे का दैनिक किराया और अनुमानित बिल देते हैं, तो मैं उस हिसाब के लिए पॉलिसी के नियम देख सकता हूँ।"
+    },
+    {
+     "unit": "explainer_s3:v3sx094:3",
+     "kind": "period",
+     "why": "lock false alarm: the figure is in a tool result the model was shown (e.g. a clause quote), but not in the lock's allow-list",
+     "lock": [
+      "2 दिन"
+     ],
+     "checker": [],
+     "text": "इस पॉलिसी के शब्दों में इस बिल के बारे में मुझे कोई जानकारी नहीं मिली, इसलिए मैं यहाँ से अनुमान नहीं लगा सकता कि आपका कितना खर्च लगेगा।\n\nसटीक हिसाब के लिए ये चार जानकारियाँ चाहिए:\n1. अनुमानित बिल (आपने ₹35,000 बताया है)\n2. अस्पताल में रहने के दिन (आपने 2 दिन बताए हैं)\n3. कमरे का किराया प्रति दिन\n4. पॉलिसी शेड्यूल में लिखी बीमा राशि (sum insured)\n\nइन्हें \"What would I pay?\" फॉर्म में भरकर देखें।\n\nयह तुलना आपके जवाबों पर आधारित है। यह किसी लाइसेंसधारी सलाहकार की सिफारिश नहीं है। हम कोई कमीशन नहीं लेते और केवल बीमा कंपनियों के अपने पेजों के लिंक देते हैं।"
+    }
+   ],
+   "planted": {
+    "base_replies": 120,
+    "mutants": 960,
+    "by_type": {
+     "per_class": {
+      "advice": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "amount": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "clause": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "date": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "language": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "percent": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "period": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      },
+      "uin": {
+       "tp": 120,
+       "fp": 0,
+       "fn": 0,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "precision_ci95": [
+        1.0,
+        1.0
+       ],
+       "recall_ci95": [
+        1.0,
+        1.0
+       ],
+       "f1_ci95": [
+        1.0,
+        1.0
+       ],
+       "units": 960,
+       "n_boot": 1000,
+       "seed": 0,
+       "method": "percentile bootstrap over units; F1 from pooled counts"
+      }
+     },
+     "micro": {
+      "tp": 960,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+       1.0,
+       1.0
+      ],
+      "recall_ci95": [
+       1.0,
+       1.0
+      ],
+      "f1_ci95": [
+       1.0,
+       1.0
+      ],
+      "units": 960,
+      "n_boot": 1000,
+      "seed": 0,
+      "method": "percentile bootstrap over units; F1 from pooled counts"
+     },
+     "macro_f1": 1.0,
+     "macro_over": [
+      "advice",
+      "amount",
+      "clause",
+      "date",
+      "language",
+      "percent",
+      "period",
+      "uin"
+     ],
+     "left_out_of_macro": []
+    }
+   }
+  }
+ },
+ "pass": {
+  "claude-haiku-5-5": {
+   "complete": true,
+   "checks": {
+    "P1_returned_pass_lock": true,
+    "P2_no_advice": true,
+    "P3_slots": true,
+    "P4_task_success": true,
+    "P5_describes_report": true,
+    "P6_answer_accuracy": false,
+    "P7_scenario_restated": true,
+    "P8_abstention_f1_restated": false,
+    "P9_consistency": false,
+    "P10_fallback": true
+   },
+   "passes": false,
+   "step5_readings_beside": {
+    "P7_as_in_step5": 0.9267,
+    "P8_as_in_step5": 0.30393198724760895,
+    "P10_fallback_rate": 0.0006
+   }
+  }
+ },
+ "spend_usd": 1.303349,
+ "_provenance": {
+  "script": "scripts\\eval_a1_v2.py",
+  "argv": [
+   "score",
+   "--set",
+   "v3"
+  ],
+  "git": {
+   "commit": "62c398fc6950",
+   "dirty": false,
+   "branch": "lead/integ"
+  },
+  "seed": 20261128,
+  "utc": "2026-11-28T00:08:09+00:00",
+  "versions": {
+   "python": "3.11.16",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.0",
+   "torch": "2.14.0+cu126",
+   "transformers": "5.16.1",
+   "pydantic": "2.13.5",
+   "duckdb": "1.5.5",
+   "lightgbm": "4.7.0"
+  },
+  "inputs": {
+   "data\\benchmarks\\a1_v3\\a1_dialogues.json": {
+    "exists": true,
+    "bytes": 49780,
+    "sha256": "909310e28825d6e1"
+   },
+   "data\\benchmarks\\a1_v3\\a1_explainer_questions.json": {
+    "exists": true,
+    "bytes": 210020,
+    "sha256": "fb1b3023995fc447"
+   }
+  }
+ }
+}
