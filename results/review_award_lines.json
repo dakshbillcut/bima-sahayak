@@ -1,0 +1,74 @@
+{
+  "per_file": {
+    "awards.jsonl": {
+      "fire": 57,
+      "health": 3141,
+      "life": 3261,
+      "misc": 308
+    },
+    "awards_recent.jsonl": {
+      "health": 113,
+      "life": 8180,
+      "misc": 200,
+      "motor": 40,
+      "unknown": 5
+    }
+  },
+  "total": {
+    "fire": 57,
+    "health": 3254,
+    "life": 11441,
+    "misc": 508,
+    "motor": 40,
+    "unknown": 5
+  },
+  "distinct_awards": 15305,
+  "other_split": {
+    "fire": 57,
+    "misc": 508,
+    "motor": 40,
+    "unknown": 5
+  },
+  "other_total": 610,
+  "reproduces": "results/award_dedup.json after.by_line (health, life, other)",
+  "_provenance": {
+    "script": "scripts\\review_award_lines.py",
+    "argv": [],
+    "git": {
+      "commit": "458b9fce55cc",
+      "dirty": true,
+      "branch": "lead/ra"
+    },
+    "seed": null,
+    "utc": "2026-11-28T01:43:42+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      },
+      "data\\processed\\awards_recent.jsonl": {
+        "exists": true,
+        "bytes": 83942513,
+        "sha256": "a305f9ac4b954fda"
+      },
+      "results\\award_dedup.json": {
+        "exists": true,
+        "bytes": 2842,
+        "sha256": "b4df83f27a1502e5"
+      }
+    }
+  }
+}
