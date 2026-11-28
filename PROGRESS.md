@@ -61,6 +61,31 @@ Commits on `lead/integ` after `109f2ee` (`git log --oneline 109f2ee..395fb73`). 
 
 **Open after this:** the A1 v4 follow-ups (TASKS); Amey to check the one rule (disease keywords mean the disease), which decides 00093 and 00003; rewriting pushed history to drop the Claude trailers (owner: after the final report). The typed-bill and medical-match decisions are built (above), and the v3 audit is done (A1_advisor 6.8).
 
+### 28 Nov owner answers (final assembly, `lead/final`)
+
+The owner answered section 6 of the review response and the lead's questions (`OWNER_ANSWERS_28NOV.md`; key sets split
+by section, 28 Nov). Agents applied them in worktrees and were merged into `lead/integ` (`3acb0be`): **AV3** (wording
+order as the engine's default for every policy; keys_v3 for B3 and B7, 18/5/20/5 moved, = RD's sensitivity; every
+stored run re-scored on v3 at $0; gate ICU-head defect found and fixed, silent-bug entry 31), **AREG** (June 2020
+circular held and quoted with pages; engine warnings cite clauses 4, 6, 7; ICU-stay carve-out field; parser reads
+spared heads from 20 wordings; A3 on the 110 16 → 18; demo claim Rs 1,38,400 → Rs 1,40,000), **AMISC** (hand-check
+wording and the independence statement; A2 awards single-annotator, a coding agent; Fable 5.2 structured "not run (no
+API credit)"; LLM latency not measured, pilot medians quoted; title, Figure 1.1, AI statement, references [26] to [28]
+checked against arXiv; A3 market on the 110, `3f2704e`), **AFIG** (`scripts/make_report_figures.py`, 12 figures,
+Indian grouping), **AHF** (datasheet, Hub `484d3b4`, robots.txt 404, Ethics), **RENC** (InLegalBERT 0.283, legal-bert
+0.264, ModernBERT-large 0.347 macro-F1 on the B6 human test; $0; weights deleted).
+
+The final assembler (`lead/final`): applied the **owner's split** (Section 7.2 model accuracy and C3 lead with v2_wait,
+v3 beside with the 282-unmoved figure; engine, gate, A2/A4/A6, Section 7.5 and the product on v3; v1 and the other
+readings in Table A.4), **Indian number format** in all new paper text, the records rows of all six files (HEADLINE
+section "Owner answers of 28 Nov 2026 applied"; PAPER_FACTS §20e; LIMITATIONS Track A 19 to 21, Track B 36 and
+updates), redrew Figures 7.4 (v2_wait bars, v3 markers) and 5.2 (wording order) with a new `--beside` /
+`--stage-keys` option (Figure 7.5 unchanged: the v3 gate study gives the same counts), and updated
+`reports/REPORT_REVIEW_RESPONSE.md` §1 to §6. Paid spend in the review round stays $10.38. Open: Amey's statement,
+pages 1 to 6 / LaTeX, [TAG], "[TESTS]" and the 30/30 → 31/31 harness confirmation, [RSLM result], N3, the Insurance
+Products Regulations 2024 and Health MC annexure (not supplied), the clause-7 default decision (AREG recommends no),
+B7 letters re-priced in the wording order.
+
 ### 28 Nov: examiner review (`reports/REPORT_REVIEW_RESPONSE.md`, `lead/assemble`)
 
 The examiner's findings (A1 to J) and the owner's addendum (O1a to O1c, X1 to X14) were answered by review agents in

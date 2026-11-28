@@ -92,7 +92,11 @@ only when a test shows it is gone.
    (review RD):* the June 2020 circular's own text (151/06/2020) is still not
    on disk; the 2024 bodies held do not restate it (28 Nov search: no
    'associate(d) medical expenses', 'differential billing' or 'proportionate
-   deduction').
+   deduction'). *Updated 28 Nov (AREG):* the circular is now held
+   (`data/manual/irdai/regulations/Norms_on_Proportionate_Deductions_IRDAI-HLT-REG-CIR-151-06-2020.pdf`) and
+   quoted with pages (clauses 4 to 7 p. 1, clause 8 p. 2); the warning quotes clause 4 and gives the payable
+   with diagnostics spared. Default unchanged. Not checked (not supplied): IRDAI (Insurance Products)
+   Regulations 2024; Health MC 2024 English annexure.
 6. ~~**ICU charges are paid as billed.** ICU days are not checked against the
    ICU limit, and a bill with room lines at more than one rate uses the
    highest for every room day.~~ *Superseded 27 Nov (lead/product):* the ICU
@@ -186,7 +190,12 @@ only when a test shows it is gone.
     top-ups take the deductible and co-pay before the cap; other policies keep
     cap-first and are warned. 30 of 30 readable wording order clauses are
     deductible-first, so cap-first may under-pay ordinary policies whose cap
-    binds (18 of 300 B3 test claims would move).
+    binds (18 of 300 B3 test claims would move). *Superseded 28 Nov (owner §5.1, AV3):* the stage order
+    follows the wordings that state one (deductible, co-payment, then the sum-insured cap) for every policy;
+    the cap-first order of the earlier keys is kept as `stage_order("cap_first")`. No IRDAI document
+    prescribes an order. The B3 language-model runs and the C3 kit were given the cap-first order, so on the
+    18 order-moved test claims v3 scores them wrong for following their instructions; Section 7.2 and C3
+    therefore lead with v2_wait and give v3 and the 282 unmoved claims beside (owner's split, 28 Nov).
 16. **Differential billing is a claim input** (default unknown: deduction kept,
     amount stated) (review RD).
 17. **No input for a consumables / claim-shield cover** (List I, or I-IV): the
@@ -194,7 +203,22 @@ only when a test shows it is gone.
     cover (review RD).
 18. **Parser: spared heads not read** for any of the 30 standalone products
     whose wording defines associated medical expenses; two deductible misreads
-    (Care Supreme Enhance wording, Care CIS overseas note) (review RD).
+    (Care Supreme Enhance wording, Care CIS overseas note) (review RD). *Superseded 28 Nov (AREG):* spared
+    heads are now read for the 20 documents with the 2020 definition; not read for Oriental OSSSP's 'not
+    applicable in respect of Medicines/...' form; for 11 of the 18 standalone ones the proportionate clause
+    itself is not found (6 Care, 5 Aditya Birla Activ One), so no proportionate deduction is applied for them;
+    a list read from a wording is taken as complete, so ambulance is scaled under those 20.
+19. **ICU stays** (AREG, 28 Nov): with a silent policy record the engine scales the associated charges of an
+    ICU stay above the ICU limit (as the 2020 standard product does); IRDAI 151/06/2020 clause 7 forbids
+    this for products filed from Oct 2020. Applied where the wording carries it (5 documents); otherwise
+    warned. Under clause 7, 16/300 B3 test keys would be higher. Making it the default is an open owner
+    decision (AREG recommends no).
+20. **Non-payable matcher vocabulary** (owner 28 Nov §5 item 5, AMISC): 'MRD charges', 'N-95 mask',
+    'Respirometer' and 'Food charges' (IRDAI List I items) are not matched, so the engine pays them; no
+    change, because the B7 bill generator draws from the same table. Source:
+    `reports/A2_awards_engine_check.md`, `reports/review/RAW.md`.
+21. **B7 letters v2 were priced cap first** and are not re-priced in the wording order (4 letters
+    inconsistent with v3; B7's v3 wrongful-deduction F1 is understated until they are) (AV3).
 
 ### The appeal writer (A5)
 
@@ -609,16 +633,24 @@ names the file where the evidence is.
     recompute one deduction; none states a UIN; most concern 2005 to 2014
     public-sector Mediclaim versions not in the library; and Ombudsman figures
     include discretion (ex gratia, tariff ceilings). Engine agreement on the
-    11: insurer 5, Ombudsman 5 (reports/A2_awards_engine_check.md).
+    11: insurer 5, Ombudsman 5 (reports/A2_awards_engine_check.md). The
+    classification of the 80 awards is single-annotator (a coding agent, agent
+    RAW); no kappa (owner 28 Nov §1, AMISC).
 33. **Language-model latency was not measured** (review RC). The B3 runs used
     the asynchronous Message Batches API, which records no per-request timing,
     so the latency comparison in Table 7.1b is the engine's measured time
     against 'not recorded'. Costs are batch prices (half the standard price)
     computed from token counts and the price table in
-    `bima.llm.anthropic_direct`, not from an invoice.
+    `bima.llm.anthropic_direct`, not from an invoice. *Updated 28 Nov (AMISC):*
+    the only stored per-call timings are the 22 Oct pilot's (3 claims, standard
+    API): medians 6 to 11 s per call; the timed sub-run was not run (no API
+    credit; owner, no more paid calls) (`results/llm_latency_stored_runs.json`).
 34. **Fable 5.2 structured JSON was not run on B3** (API credit exhausted on
     28 Nov; estimate $8.92 to $11.49). LLM seconds per claim are not recorded
-    for B3 (Message Batches) (review RP).
+    for B3 (Message Batches) (review RP). *Closed by the owner 28 Nov:* not run
+    (no API credit; no more paid calls).
+36. **4 Care Health documents stay unclassified** (Extra Care CIS, Instant
+    Care CIS and wording, Special Care CIS; owner 28 Nov §5 item 6, AMISC).
 
 ### Models and statistics
 
@@ -754,7 +786,8 @@ kits stay in the repository as future work.
     (`reports/L6_library_restated.md`). The 110 is still agent-judged. A3's
     market flags are restated on the 110 in `results/a3_market_flags_110.json`
     (16 / 110); the screen still uses the 123. B6's clause counts were not
-    restated.
+    restated. *Done 28 Nov (AMISC, `3f2704e`):* the screen's market is the 110;
+    after AREG's re-parse 18 of 110 [0.106, 0.244], 26 flags.
 26. **Hand checks: two people for C3 and C4, one for C1, C2 and C7 (owner's
     statement, 26 Nov 2026, lead prompt L2; replaces the 25 Nov line that the
     owner did every check alone).** "Amey (co-author) did his C3 and C4
@@ -778,6 +811,12 @@ kits stay in the repository as future work.
     reported (the hub import's median minutes were the kit's printed
     estimates and are withdrawn). The regenerated C7 letters (after the two
     fault fixes) have been checked only deterministically, not re-read.
+    *Updated 28 Nov (owner §1, AMISC):* manual verification (C3, C4) is by the
+    two authors only, working independently; no assessor outside the project,
+    and none will be added. Neither author wrote engine code by hand (coding
+    agents under the authors' direction), but the authors set the rules, so the
+    check is independent of the engine's arithmetic and implementation, not of
+    its rule design. Amey's statement is pending (`docs/PERMISSIONS.md` §8).
 27. **The B6 classifier does not hold up on human labels, and no flag is precise enough to show as a
     flag** (updated 27 Nov, two annotators; `reports/B6_dicey_terms.md`). On the 183 human test clauses
     (Daksh and Amey, interim gold: clauses they agree on) the retrained classifier reaches macro-F1 0.36

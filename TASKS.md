@@ -36,6 +36,9 @@ they still say IN PROGRESS, this table is the current state.
 | B6 re-run on the adjudicated gold (28 Nov) | lead/b6adj (`c3afbef`) | retrained classifier macro-F1 0.347, micro 0.346; pre-labels 0.384, Sonnet 5.5 zero-shot 0.393; no flag supported, A3 unchanged (N-B6-8b, N-B6-11b, N-B6-12b) |
 | A1 fixes and the v3 test (28 Nov) | lead/a1fix, lead/a1-sex, lead/a1-scen, lead/a1-v3sets, `48f892a`, `395fb73` | v2: Haiku 5.5 fails P3, P4, P7 (N-A1-16); sex fill and scenario route; v3 (pre-registered, amendment A): passes P1–P5, P7, P10, fails P6 0.523, P8 0.444, P9 0.894; template stays the default (N-A1-21..27); $1.30 |
 | Examiner review (28 Nov) | lead/s1, lead/ra, lead/rawards, lead/rb, lead/rc, lead/rd, lead/rf, lead/rj, lead/rpaid; lead/assemble | 88-row response log, 101 paper-edit blocks, viva sheet, records (`reports/REPORT_REVIEW_RESPONSE.md`); Fable 5.2 CoT $10.38 |
+| Owner answers of 28 Nov applied | lead/av3, lead/areg, lead/amisc, lead/afig, lead/ahf, lead/renc; lead/final | wording order default and keys_v3 (N-AV3-1..7); circular 151/06/2020 (N-AREG-1..4); hand-check wording, A2 single annotator, latency, title, Figure 1.1, AI statement, references (AMISC); figures script, redrawn on the owner's split (7.4 v2_wait + v3, 5.2 wording order); Hub `484d3b4`; legal encoders (N-B6-16, 17); response §1 to §6 updated |
+| Report figures script (owner s. 4) | lead/afig; lead/final | `scripts/make_report_figures.py`, 12 figures in `docs/paper/end_sem/figures/`, Indian grouping; `--beside`, `--stage-keys` for the owner's split |
+| A3 market on the 110 | lead/amisc (`ce73307`, `3f2704e`) | the screen's market is the 110; 18 of 110 after the AREG re-parse |
 
 ### Open
 
@@ -49,18 +52,25 @@ they still say IN PROGRESS, this table is the current state.
 | ~~Confirm C3 00003 under the medical sub-limit~~ | owner and Amey, 2-5 min | Done 28 Nov: confirmed at 45,000.00 per the owner (N-C3-1e). Left: Amey to check the one rule (2 min) |
 | ~~Re-price B7 letters v2 on today's engine~~ | lead | Done 28 Nov (S1; N-B7-8) |
 | Rewrite pushed history to drop the Claude trailers | lead, after the final report (owner, 28 Nov) | force-push of `main`; every clone then needs a reset |
-| A3 market flags on the 110 (L6) | lead | Restated (S1; `results/a3_market_flags_110.json`); switching the screen's population to the 110 is open (lead decision; `tests/test_terms_market.py` pins 123) |
+| ~~A3 market flags on the 110 (L6)~~ **done 28 Nov** | lead | AMISC (`3f2704e`): the screen's market is the 110; 18 of 110 after the AREG re-parse |
 | ~~L9 text~~ | lead | Done (S1, `77f6167`) |
 | ~~B7 letters v2 re-pricing~~ | lead, before any new end-to-end B7 score | Done 28 Nov (S1; N-B7-8) |
 | A7 minimum-cover check | owner supplies the IRDAI Insurance Products Regulations 2024 PDF (5 min) | red flag "Cover v. regulatory minimum" stays "not checked" until then |
 | Examiner review: owner items | owner | `reports/REPORT_REVIEW_RESPONSE.md` section 6 (Amey's statement and the one rule; API credit; pages 1 to 6; title; figure sources; Fig 1.1 sources; repository availability; datasheet wording; three references; circular 151/06/2020; the 4 Care "unclear" documents) |
 | Examiner review: final suite and full revert harness | lead | restate "[TESTS]" and confirm 30/30 (`python scripts/verify_silent_bugs.py`) in the paper text (P65, P96) and HEADLINE N-RA-7 |
-| Examiner review: RSLM and RENC results | lead/rslm, lead/renc | fill [RSLM result] and [RENC result] in the response (P40, P95, O1c-1, O1c-2) |
-| Fable 5.2 structured JSON on B3, timed latency sub-run | lead, after the owner adds API credit | `python scripts/run_b3_review.py --method llm_structured --measured-from review_fable52_llm_cot` (estimate $8.92), then `python scripts/b3_review_grid.py`; latency sub-run $2.25, runner not written (RP) |
-| Owner: decide whether the wording order (deductible and co-pay before the cap) should become the default for all policies | owner | if yes, B3/B7 keys_v3 (18/300 test keys move) (RD) |
-| Parser: read spared heads from the associated-medical-expenses definition | lead | 30 products (RD) |
+| Examiner review: RSLM result | lead/rslm | fill [RSLM result] in the response (P40, O1c-1, viva note); RENC is filled (N-B6-16) |
+| ~~Fable 5.2 structured JSON on B3, timed latency sub-run~~ **closed by the owner 28 Nov: not run (no API credit; no more paid calls)** | lead, after the owner adds API credit | `python scripts/run_b3_review.py --method llm_structured --measured-from review_fable52_llm_cot` (estimate $8.92), then `python scripts/b3_review_grid.py`; latency sub-run $2.25, runner not written (RP) |
+| ~~Owner: decide whether the wording order should become the default for all policies~~ **decided 28 Nov: yes** (AV3, keys_v3; Section 7.2 and C3 lead with v2_wait, owner's split) | owner | N-AV3-1 |
+| Re-price B7 letters v2 in the wording order (4 letters), then re-score B7 F1 | lead | AV3 Blocked 3; until then B7's v3 F1 is understated |
+| Optional: a B3 arm with the wording-order prompt (`system_for()`) | lead, if API credit returns | AV3 Blocked 2 |
+| Owner: make clause 7 (no proportionate deduction on ICU stays) the default for silent records? | owner | keys_v4: 16/300 test, 6/60 dev, 8/100 hard, 12/200 B7 move; AREG recommends no |
+| Parser: proportionate clause not found for 6 Care and 5 Activ One wordings; OSSSP spared-heads form; R6 compare re-run for exempt heads | lead | AREG |
+| Record Amey's statement on arrival (`docs/PERMISSIONS.md` §8) | lead | AMISC |
+| Replace [TAG] in P99 with the final tag | lead | AMISC |
+| Unrelated failing test seen by AV3: `tests/test_a1_v3_gold_doubts.py::test_a_guarded_build_has_no_doubtful_item_and_v3_is_unchanged` | lead | check after `3acb0be` (AV3 Blocked 4) |
+| ~~Parser: read spared heads from the associated-medical-expenses definition~~ **done 28 Nov (AREG)** | lead | 20 of 130 documents (18 of 110) |
 | Optional: consumables-cover input | lead | 28 parsed documents offer one (RD) |
-| Non-payable matcher vocabulary | owner decision, then lead | "MRD charges" (List I "Medical records"), "N-95 mask" ("Mask"), "Respirometer" ("Spirometre"), "Food charges" are not matched; any change must be versioned: the B7 bill generator samples from this table (RAW) |
+| ~~Non-payable matcher vocabulary~~ **closed by the owner 28 Nov: no change; limitation recorded** | owner decision, then lead | "MRD charges" (List I "Medical records"), "N-95 mask" ("Mask"), "Respirometer" ("Spirometre"), "Food charges" are not matched; any change must be versioned: the B7 bill generator samples from this table (RAW) |
 | Engine rules the awards show missing | lead | waiting period on an enhanced sum insured; initial waiting period tested on onset date; sub-limits scoped by treatment (surgery versus chemotherapy); reasonable-and-customary limits (out of scope by design, say so) (RAW) |
 | Corpus: re-segment multi-award records | lead | GIC Mediclaim books (8/80 in the sample) (RAW) |
 | ~~Datasheet "rate-limited" wording~~ **done 28 Nov** | owner / AHF | replaced with the owner's wording in the datasheet, `docs/PERMISSIONS.md` and on the Hugging Face Hub (README at `fb15e68`; DATASHEET.md and MANIFEST.json at `484d3b4`, data files unchanged, read back logged out); cioins.co.in/robots.txt returned 404 on 28 Nov (N-B9-3) |

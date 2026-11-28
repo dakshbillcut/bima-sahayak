@@ -780,7 +780,7 @@ FP 0, FN 6.
   and kinds, and 145 of 146 Annexure-A items, match; List I "Ambulance" is
   missing (with Track A). The `verified` column in the CSVs was not changed.
 
-- **Paper terminology and house style (28 Nov review, `reports/review/RJ.md`).** Rs without a full stop, international grouping (Rs 148,275; 32.6 million, not 3.26 crore); 'agreement within Rs 1' (never 'exact'); pass^3 = fraction of claims correct in all three independent runs (pass^k, τ-bench); policy specification / consistency gate / fact lock defined once; model names: Fable 5.2, Opus 5.5, Sonnet 5.5, Sonnet 4.6, Haiku 5.5, Haiku 4.5, Gemini 2.5 Flash-Lite (B4 drafts and judges and the Sep 150-claim study are Haiku 4.5 and Gemini 2.5 Flash-Lite).
+- **Paper terminology and house style (28 Nov review, `reports/review/RJ.md`).** *Number format superseded 28 Nov by the owner: Indian digit grouping and "Rs" in the text and the figures (Rs 2,61,000; Rs 1,48,275); RJ's edits that turned Indian grouping into international are dropped (§20e).* Rs without a full stop, ~~international grouping (Rs 148,275; 32.6 million, not 3.26 crore)~~; 'agreement within Rs 1' (never 'exact'); pass^3 = fraction of claims correct in all three independent runs (pass^k, τ-bench); policy specification / consistency gate / fact lock defined once; model names: Fable 5.2, Opus 5.5, Sonnet 5.5, Sonnet 4.6, Haiku 5.5, Haiku 4.5, Gemini 2.5 Flash-Lite (B4 drafts and judges and the Sep 150-claim study are Haiku 4.5 and Gemini 2.5 Flash-Lite).
 
 ### 20. Added on 16 November 2026 (Track B)
 
@@ -837,7 +837,7 @@ section "Track A product evaluations, November" (and A6's own section).
 | A5 Appeal | 450 model letters: 0 / 450 delivered with a violation, 12,163 / 12,163 figures traced; first-draft real errors Haiku 1 / 150, Sonnet 0, Opus 0 (owner's reading); C7 read 16 / 30 fine, 8 wrong argument, 6 wrong fact, both recurring faults fixed (0 in 27 regenerated letters, deterministic check); live model Haiku 5.5 at $0.0016 a letter; fact-lock F1 0.997; claim number F1 1.000 (synthetic) | 450; 30; 46 | N-A5-1, N-C7-1..4, N-A5L-1, N-A5-FL, N-A5-CN |
 | A1 voice | 30 real clips (15 en, 15 hi): Sarvam 24 / 30 → **28 / 30** [0.79, 0.98] after the number-word fix; Whisper large-v3 20 → 24 / 30; voice adaptation (whisper-medium + LoRA on synthetic speech of common questions): script WER 0.191 → 0.058 (−0.133 [−0.207, −0.067]), 24 → 27 / 30, gain all on Hindi; still behind Sarvam + normaliser (28 / 30, WER 0.029), which stays the product path | 30 clips | N-A1V-1, N-A1-15, N-V-1..N-V-6 |
 | A1 advisor | eligibility on the merged facts: 94 / 100 synthetic profiles have one policy meeting every condition; premiums for 0 of 110 candidates; pilot 18 / 18 replies passed the lock. **Step 5 (synthetic, pre-registered):** neither orchestrator (Haiku 5.5, Sonnet 5.5) passes P1-P10, so the template stays the default; shortlist out-of-pocket 100 / 100 v. an independent script; "not eligible" F1 0.975; slot accuracy template 0.659, Haiku 0.970, Sonnet 0.964; explainer accuracy 0.740 / 0.975 / 0.979; violation rate before the lock 4.4% / 3.6%; the lock on natural first attempts F1 0.280 (332 false alarms on quoted clause figures), on planted faults 960 / 960; $16.87. **v2 (after the prompt fix):** Haiku 5.5 fails P3 (slots 0.914), P4 (38 / 50) and P7 (112 / 150). **v3 (after the sex fill and the scenario route; current decision):** Haiku 5.5 passes P1-P5, P7 and P10 (slots 0.989, task success 48 / 50, report described 50 / 50, scenario 0.978) and fails P6 (field + Hindi 0.523; template 0.432), P8 (abstention F1 0.444, P 0.289, R 0.953) and P9 (consistency 0.894), so the template stays the default and the model is opt-in; the P6 drop is shared by the template, and the post hoc audit traces it to the keyword router (109/250 v3 wordings reach the field), not the gold; $1.30 | 100 profiles; 50 dialogues; 350 × 3 questions (v2 350 × 3; v3 500 × 3) | N-A1-P1, N-A1-P2, N-A1-1..N-A1-14, N-A1-16..N-A1-27 |
-| A3 Terms to watch | market flags on 18 of 123 in-patient policies (27 flags); **on the 110 (L6): 16 of 110 (24 flags)**, no flag on the 110 moves; dicey-wording flags: 0 shown as flags, every kind "possible" and provisional (no human-CV threshold supported) | 123 | N-A3T-1, N-A3T-2, N-B6-12 |
+| A3 Terms to watch | market flags on 18 of 123 in-patient policies (27 flags); ~~on the 110 (L6): 16 of 110 (24 flags)~~ **current (28 Nov, AREG re-parse; the screen's market is the 110 since `3f2704e`): 18 of 110 [0.106, 0.244], 26 flags; 20 of 123, 29 flags**, no flag on a shared spec moves; dicey-wording flags: 0 shown as flags, every kind "possible" and provisional (no human-CV threshold supported) | 123 | N-A3T-1, N-A3T-2, N-B6-12 |
 | A6 My policies | 100 / 100 synthetic households and 411 / 411 basket claims exact against an independent calculator; upload reader F1 1.00 on its own layouts, 0.36 (health) and 0.46 (life) on wordings it was not written for | 100 | N-A6-1, N-A6-2 |
 | A7 ULIP true cost | IRR v. Excel 14 / 14 within 1e-7; parser round trip 126 / 126 synthetic illustrations; no real benefit illustration obtained | 14; 126 | N-A7-1..3; `reports/A7_ulip.md` |
 
@@ -845,8 +845,67 @@ section "Track A product evaluations, November" (and A6's own section).
 
 - A2 (28 Nov): of 80 sampled health awards, 11 allow the disputed deduction to be recomputed (1/30 corpus-wide, 10/50 deduction-mention). Engine agrees within Rs 1 with the insurer 5/11 and the Ombudsman 5/11. Classes: fact/medical 17, amounts without rule 19, rule not in engine 13, procedural/settled/closed 10, merged records 8, gate only 2. No UIN in any award. Source: results/a2_awards_engine_check.json. (RAW)
 - D1 to D5 numbers used in the paper edits, each from `results/review_rd.json`: Rs 212,850 with differential billing "no"; Rs 169,250 / Rs 148,275 / Rs 20,975 (Fig 7.2 variant); 30 of 32 order clauses readable, deductible first in 30/30; 18 of 300 test keys under the wording order; 146 = 68 + 37 + 23 + 18 Annexure I items; 24 of 110 standalone products offer a consumables cover; 8 top-up specs (`data/reference/cover_types.csv`). (RD)
-- New references for the paper: [24] Master Circular on Protection of Policyholders' Interests 2024, Ref. IRDAI/PP&GR/CIR/MISC/117/9/2024, 5 Sep 2024, p. 135, local copy; [25] insurancesamadhan.com home page, accessed 2026-11-28T01:40:53Z (RF); [26] τ-bench, [27] self-consistency, [28] chain-of-verification, to be verified by the owner (RJ; RJ numbered them [24] to [26]).
+- *Superseded by §20e (final reference list after [1] is deleted).* New references for the paper: [24] Master Circular on Protection of Policyholders' Interests 2024, Ref. IRDAI/PP&GR/CIR/MISC/117/9/2024, 5 Sep 2024, p. 135, local copy; [25] insurancesamadhan.com home page, accessed 2026-11-28T01:40:53Z (RF); [26] τ-bench, [27] self-consistency, [28] chain-of-verification, to be verified by the owner (RJ; RJ numbered them [24] to [26]).
 - Correction for Section 5.6: the demo's precedents are BM25, not RRF (RF, F1).
+
+### 20e. Added on 28 November 2026: owner answers applied (final assembly, `lead/final`)
+
+Sources: `reports/review/OWNER_AV3.md`, `OWNER_AREG.md`, `OWNER_AMISC.md`, `OWNER_AFIG.md`, `OWNER_AHF.md`, `RENC.md`;
+HEADLINE section "Owner answers of 28 Nov 2026 applied". All synthetic; $0.
+
+- **Key sets, split by section (owner, 28 Nov, answering the lead).** Section 7.2 model accuracy (text, Table 7.1,
+  Table 7.1b, Figure 7.4) and the C3 manual check lead with **v2_wait**, because the stored B3 prompts and the C3 kit
+  gave the sum-insured cap first; **v3** (wording order) is given beside, with the 282-unmoved-claim figure (every arm
+  identical on the 282). The engine (Section 5.3, Figure 5.2), the gate (7.4, Table A.3), A2/A4/A6, Section 7.5 and
+  the product use **v3**. v1, v2_both and v3_both go in Table A.4.
+- **Wording order (v3)** (`results/b3_rekey_order.json`): keys higher on B3 test 18/300 (+Rs 3,900 to +Rs 1,00,000),
+  dev 5/60, hard 20/100, B7 5/200. B3 on v3 (`results/b3_review_grid_v3.json`, `results/b3_rescore_v3.json`): Fable
+  5.2 93.7% [90.3, 95.9] direct, 93.3% CoT, 93.3% PAL; Opus 5.5 PAL 92.0% [88.4, 94.6]; on the 282 unmoved claims
+  99.6% / 99.3% / 99.3% / 97.9% (= v2_wait); 944 of 1,080 stored answers on order-moved claims give the cap-first key, 6
+  the wording key; 48 of 55 McNemar pairs significant (as v2_wait); pass^3 Opus 5.5 PAL hard 86% [77.9, 91.5]; stress
+  highest 79%. Sonnet 5.5 direct 91.7 / 71.3 / 66.7% by effort (`results/review_b3_stats_v3.json`).
+- **C3 on v3**: 37 of 40 [80.1, 97.4] (`results/b3_handcalc_v3.json`); 00345, 00817, 00847 differ because both authors
+  followed the kit's cap-first order. Main C3 figure stays v2_wait 40/40.
+- **Gate and Section 7.5 on v3**: 84 of 105 incorrect drafts flagged, 0 of 95 correct; 72.7% [59.8, 82.7] (Haiku 4.5
+  drafts), 88.0% [76.2, 94.4] (Gemini 2.5 Flash-Lite); CoVe false alarms 22% to 34%; Gemini judge −26 / −28 points
+  (`results/b4_rescore_v3.json`). Structural errors T21 2/18, T07 0/62, T14 10/10 (`results/gate_error_types_v3.json`).
+  October-generator gate study unchanged (704/704; 105/109/161/171 of 176; `results/gate_interval_position_v3.json`
+  gives the same counts as `_v1icu.json`, which Figure 7.5 keeps). Examiner's top-up case Rs 7,00,000 on any policy;
+  demo icu_high_value Rs 4,81,663.66.
+- **June 2020 circular** (IRDAI/HLT/REG/CIR/151/06/2020, held, `results/review_areg.json`): clause 4 (associated
+  medical expenses exclude pharmacy and consumables, implants and devices, diagnostics), 6 (differential billing) and
+  7 (ICU charges) on p. 1, clause 8 (products filed from 1 Oct 2020, renewals from 1 Apr 2021) on p. 2; reference [28]
+  in the final numbering (AREG's [29]). Spared heads read from 20 of 130 wordings (18 of 110); ICU carve-out in 5
+  documents; 17 of 110 carry the differential-billing clause (RD); 16 of 300 test answers would be higher under clause
+  7 (not applied); gate interval Rs 1,48,274.50 to Rs 2,12,850.50.
+- **Hand checks (owner §1, AMISC):** C3 and C4 are "manual, by the two authors working independently", without a
+  model, then adjudicated; no assessor outside the project. Neither author wrote engine code by hand (coding agents
+  under the authors' direction); the check is independent of the engine's arithmetic and implementation, not of its
+  rule design. Amey's statement: pending (`docs/PERMISSIONS.md` §8). A2 award classification: single annotator, a
+  coding agent (agent RAW); no kappa.
+- **Latency (AMISC):** LLM latency on the B3 runs not measured (batch); 22 Oct pilot medians per call 6.05 s Haiku 4.5,
+  6.75 s Haiku 5.5, 7.55 s Sonnet 5.5, 10.8 s Opus 5.5 (`results/llm_latency_stored_runs.json`). Fable 5.2 structured
+  JSON: not run (no API credit).
+- **Front matter (owner §4, AMISC):** title "Bima Sahayak: Policy-Grounded Computation and Verification for Indian
+  Health-Insurance Claims"; AI-assistance statement (P102); repository private, available on request, tag "[TAG]".
+- **Figure 1.1:** 32,655 health-insurance complaints received by the Insurance Ombudsmen in 2024-25 (CIO Annual Report
+  2024-25, Statement H2, report p. 40; all lines 53,102, Statement L1G1H1, p. 34). The report's 3.26 crore, 8%, 53,184
+  and 71% were dropped: none is in any document on disk (search of 28 Nov). Reference [1] (IRDAI Annual Report) is
+  deleted and every later citation number falls by one.
+- **Final reference numbers (after deleting [1]):** [23] Master Circular on Protection of Policyholders' Interests
+  2024; [24] Insurance Samadhan; [25] τ-bench (Yao, Shinn, Razavi, Narasimhan; ICLR 2025; arXiv:2406.12045); [26]
+  self-consistency (Wang et al.; ICLR 2023; arXiv:2203.11171); [27] chain-of-verification (Dhuliawala et al.; Findings
+  of ACL 2024; 2024.findings-acl.212; arXiv:2309.11495); [28] IRDAI 151/06/2020. Author lists checked against arXiv
+  on 28 Nov (AMISC).
+- **RENC (O1c):** legal encoders with the B6 recipe scored macro-F1 0.283 (InLegalBERT) and 0.264 (Legal-BERT) on the
+  186 human test clauses, against 0.347 for the shipped ModernBERT-large; neither found any of 7 hidden-limitation
+  positives (N-B6-16).
+- **Figures (AFIG, final assembly):** `scripts/make_report_figures.py` draws all 12 figures, Indian grouping and "Rs";
+  Figure 7.4 bars v2_wait with v3 markers, Figure 5.2 in the wording order (`docs/paper/end_sem/figures/README.md`).
+- **Number format (owner, 28 Nov):** Indian digit grouping and "Rs" in all new paper text, matching the figures.
+- **Care Health documents:** the 4 "unclear" Care documents stay unclassified (owner §5 item 6); P23 as written.
+- **Matcher vocabulary:** "MRD charges", "N-95 mask", "Respirometer", "Food charges" not matched; no change (owner §5
+  item 5); stated as a limitation.
 
 ### 21. Added on 18 November 2026 (Track B): R6 silver PolicySpecs and the spec product-line check
 
