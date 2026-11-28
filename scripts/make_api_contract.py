@@ -652,6 +652,14 @@ def render() -> str:
                 "resolved from the IRDAI Annexure I table using the description "
                 "text, so a caller cannot declare an excluded item payable.",
                 "",
+                "`claim.differential_billing` (optional): does the hospital "
+                "charge more for associated services in a higher room "
+                "category? `yes`, `no` or `unknown` (the default; any other "
+                "value is a `400`). `unknown` keeps the proportionate "
+                "deduction and adds a warning with the amount at stake; `no` "
+                "applies no proportionate deduction (the room-rent excess is "
+                "still deducted).",
+                "",
             ]
 
         fixture_name = {"/api/health": "health", "/api/scenarios": "scenarios",
