@@ -40,8 +40,8 @@ def test_hand_check_hub_guideline_copy_matches_the_guideline():
 
 
 def test_hub_guideline_drops_only_the_opening_note():
-    from pathlib import Path
     import sys
+    from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
     from build_handcheck_hub import hub_guideline
