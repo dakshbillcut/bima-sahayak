@@ -299,15 +299,34 @@ def test_a_stored_spec_without_the_icu_field_loads_as_not_stated():
     assert again.room_rent.proportionate_deduction_on_icu_stay.is_missing
 
 
-def test_the_icu_worked_example_says_when_a_later_stage_absorbs_the_difference():
-    """prototype/scenarios.json "icu_high_value": the sum-insured cap binds, so
-    the Rs 26,818.16 deduction does not change the Rs 427,500 payable."""
+def _icu_high_value():
     import json
-
-    from bima.api.adjudication import run
-    s = next(x for x in json.loads((ROOT / "prototype" / "scenarios.json").read_text(
+    return next(x for x in json.loads((ROOT / "prototype" / "scenarios.json").read_text(
         encoding="utf-8")) if x["id"] == "icu_high_value")
-    out = run({"policy": s["policy"], "claim": s["claim"]})
+
+
+def test_the_icu_worked_example_says_when_a_later_stage_absorbs_the_difference():
+    """prototype/scenarios.json "icu_high_value" in the cap-first order: the
+    sum-insured cap binds, so the Rs 26,818.16 deduction does not change the
+    Rs 427,500 payable. (The wording order is the default since the owner's
+    decision of 28 Nov; the next test covers it.)"""
+    from bima.api.adjudication import run
+    from bima.engine.claims import stage_order
+    s = _icu_high_value()
+    with stage_order("cap_first"):
+        out = run({"policy": s["policy"], "claim": s["claim"]})
     assert out["payable"] == 427500.0
     warn = [w for w in out["warnings"] if "clause 7" in w]
     assert len(warn) == 1 and "26,818.16" in warn[0] and "would pay the same" in warn[0]
+
+
+def test_the_icu_worked_example_in_the_wording_order_states_both_payables():
+    """The same claim in the default wording order: the deduction now changes the
+    payable, and the clause 7 warning gives the figure without it."""
+    from bima.api.adjudication import run
+    s = _icu_high_value()
+    out = run({"policy": s["policy"], "claim": s["claim"]})
+    assert out["payable"] == 481663.66
+    warn = [w for w in out["warnings"] if "clause 7" in w]
+    assert len(warn) == 1 and "26,818.16" in warn[0]
+    assert "500,000.00 instead of Rs 481,663.66" in warn[0]

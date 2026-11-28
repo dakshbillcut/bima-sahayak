@@ -67,8 +67,13 @@ def test_scenario_inputs_are_read_as_amounts_by_the_scorer():
 @pytest.mark.skipif(not s5.LINES.exists(), reason="needs the parsed policy specs")
 def test_v3_sets_regenerate_identically():
     import make_a1_v3_sets as v3
+
+    from bima.engine.claims import stage_order
     d = v3.dialogues()
-    body = v3.build()
+    # The locked set's engine figures were computed in the cap-first stage order
+    # (the default until the owner's wording-order decision of 28 Nov).
+    with stage_order("cap_first"):
+        body = v3.build()
     v3.check_new(body["items"], d["dialogues"])
     assert s5.sha256(d["dialogues"]) == runner.V3_SHA["a1_dialogues.json"]
     assert s5.sha256(body["items"]) == runner.V3_SHA["a1_explainer_questions.json"]
