@@ -12,8 +12,8 @@
       "ambiguous": {
         "threshold": null,
         "threshold_all_labelled_rule": null,
-        "labelled": 268,
-        "positives": 17,
+        "labelled": 275,
+        "positives": 19,
         "oof_predicted": 0,
         "oof_precision": null,
         "oof_precision_ci": null,
@@ -25,21 +25,27 @@
       "discretionary": {
         "threshold": null,
         "threshold_all_labelled_rule": null,
-        "labelled": 268,
-        "positives": 9,
-        "oof_predicted": 0,
-        "oof_precision": null,
-        "oof_precision_ci": null,
-        "oof_precision_weighted": null,
-        "oof_precision_weighted_ci": null,
-        "oof_recall": 0.0,
+        "labelled": 275,
+        "positives": 12,
+        "oof_predicted": 3,
+        "oof_precision": 0.3333,
+        "oof_precision_ci": [
+          0.0,
+          1.0
+        ],
+        "oof_precision_weighted": 0.1337,
+        "oof_precision_weighted_ci": [
+          0.0,
+          1.0
+        ],
+        "oof_recall": 0.0833,
         "supported": false
       },
       "undefined_term": {
         "threshold": null,
         "threshold_all_labelled_rule": null,
-        "labelled": 259,
-        "positives": 22,
+        "labelled": 276,
+        "positives": 34,
         "oof_predicted": 0,
         "oof_precision": null,
         "oof_precision_ci": null,
@@ -51,8 +57,8 @@
       "hidden_limitation": {
         "threshold": null,
         "threshold_all_labelled_rule": null,
-        "labelled": 266,
-        "positives": 4,
+        "labelled": 276,
+        "positives": 9,
         "oof_predicted": 0,
         "oof_precision": null,
         "oof_precision_ci": null,
@@ -65,8 +71,8 @@
   },
   "flags": {
     "ambiguous": {
-      "labelled": 268,
-      "positives": 17,
+      "labelled": 275,
+      "positives": 19,
       "chosen": null,
       "supported": false,
       "basis": "human_cv",
@@ -78,21 +84,27 @@
       "oof_predicted": 0
     },
     "discretionary": {
-      "labelled": 268,
-      "positives": 9,
+      "labelled": 275,
+      "positives": 12,
       "chosen": null,
       "supported": false,
       "basis": "human_cv",
       "threshold_all_labelled": null,
-      "oof_precision": null,
-      "oof_precision_ci": null,
-      "oof_precision_weighted": null,
-      "oof_precision_weighted_ci": null,
-      "oof_predicted": 0
+      "oof_precision": 0.3333,
+      "oof_precision_ci": [
+        0.0,
+        1.0
+      ],
+      "oof_precision_weighted": 0.1337,
+      "oof_precision_weighted_ci": [
+        0.0,
+        1.0
+      ],
+      "oof_predicted": 3
     },
     "undefined_term": {
-      "labelled": 259,
-      "positives": 22,
+      "labelled": 276,
+      "positives": 34,
       "chosen": null,
       "supported": false,
       "basis": "human_cv",
@@ -104,8 +116,8 @@
       "oof_predicted": 0
     },
     "hidden_limitation": {
-      "labelled": 266,
-      "positives": 4,
+      "labelled": 276,
+      "positives": 9,
       "chosen": null,
       "supported": false,
       "basis": "human_cv",
@@ -122,12 +134,12 @@
     "script": "scripts\\build_term_flags.py",
     "argv": [],
     "git": {
-      "commit": "fe7a46fbf218",
+      "commit": "031223a92a87",
       "dirty": true,
-      "branch": "lead/b6"
+      "branch": "lead/b6adj"
     },
     "seed": null,
-    "utc": "2026-11-27T20:09:38+00:00",
+    "utc": "2026-11-27T23:56:44+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -143,8 +155,8 @@
     "inputs": {
       "results\\a3_clause_probs.json": {
         "exists": true,
-        "bytes": 1379639,
-        "sha256": "1f7d253557a758f1"
+        "bytes": 1290274,
+        "sha256": "647c57c87f87df14"
       },
       "data\\benchmarks\\b6\\silver_dev.json": {
         "exists": true,
@@ -153,8 +165,8 @@
       },
       "configs\\term_flags.json": {
         "exists": true,
-        "bytes": 2208,
-        "sha256": "ab12723c54cf082b"
+        "bytes": 2276,
+        "sha256": "47e4c1d68c4e05d6"
       }
     }
   }
