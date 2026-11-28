@@ -203,3 +203,24 @@ the record:
 3. Is the intended release the corpus itself, or only derived artefacts
    (counts, PolicySpecs, model weights, code)? The second is far easier to
    clear and may be all the paper needs.
+
+---
+
+## 8. Authors' statements on the manual checks (C3, C4)
+
+Owner's answer of 28 Nov 2026 (`OWNER_ANSWERS_28NOV.md` §1). The C3 manual settlement checks (40
+claims) and the C4 clause labels (300 clauses) were done by the two authors, Daksh Chopra and Amey
+Gautam, each on his own, by hand, without a model. Amey entered his answers while logged in to
+Daksh's claude.ai account (decision L2). There is no reader outside the project, and none will be
+added. Until Amey's statement arrives, the paper and the records describe the checks as "manual, by
+the two authors working independently".
+
+| Statement | Status | Text | Where to record it on arrival |
+|---|---|---|---|
+| Amey Gautam: C3 and C4 answers are his, made by hand without a model; entered from Daksh's account; Daksh did not see or change them before submission; disagreements settled together; the C3 rule (a sheet's disease keywords mean the disease, so cholelithiasis falls under "calculus") | **Pending** (28 Nov 2026) | draft in `tools/AMEY_STATEMENT_DRAFT.md`, to be sent from Amey's own email | (1) save the email as a PDF or `.eml` under `data/manual/permissions/` (gitignored, like the professor's proof) and add one line here: date received, sender address domain only, SHA-256 of the saved file, and any wording Amey changed from the draft; (2) mark this row "Received" with the date; (3) the lead updates the C3 and C4 rows in `reports/HEADLINE_NUMBERS.md` and `docs/PAPER_FACTS.md` and Blocked item 1 of `reports/REPORT_REVIEW_RESPONSE.md` §6 |
+
+What the statement can and cannot support. It supports "the two authors worked independently and
+without a model". It does not make the check independent of the engine's rules: neither author
+wrote engine code by hand (the code was written by coding agents under the authors' direction),
+but the authors set the rules the engine follows. The manual check is therefore independent of
+the engine's arithmetic and implementation, and not of its rule design. This stays a limitation.
