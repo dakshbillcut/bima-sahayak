@@ -36,3 +36,13 @@ def test_nil_you_pay_needs_the_policy_figure():
 def test_hindi_lakh_format():
     q = "₹15,00,000 के कवर में ₹2,40,000 का बिल (7 दिन, कमरा ₹6,000 प्रति दिन) — मेरी जेब से कितना जाएगा?"
     assert sc.scenario_engine_correct("₹2,82,000 के बिल पर पॉलिसी ₹2,50,000 देगी, आपको ₹32,000 देने होंगे।", q, ENG)
+
+
+def test_strict_slot_accuracy_takes_a_member_with_no_sex_beside_one_with():
+    """v3 has members whose sex is not stated beside members of the same age whose sex is."""
+    from bima.advisor.evalkit import slot_accuracy
+    want = {"members": [{"age": 30, "sex": "female"}, {"age": 30, "sex": None}]}
+    same = {"members": {"value": [{"age": 30, "sex": None}, {"age": 30, "sex": "female"}]}}
+    diff = {"members": {"value": [{"age": 30, "sex": "male"}, {"age": 30, "sex": None}]}}
+    assert slot_accuracy(want, same) == {"members": True}
+    assert slot_accuracy(want, diff) == {"members": False}
