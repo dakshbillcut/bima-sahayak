@@ -25,6 +25,15 @@ This script changes no engine behaviour and no frozen key. It
    both). Nothing is written back.
 
 Synthetic bills and synthetic policies throughout.
+
+**Superseded as the rule, 28 Nov 2026.** The owner decided the medical reading
+("Match the waiting-period disease list (and sub-limits) medically, using a
+fixed, cited synonym table, no LLM"); the engine now matches by the cited
+table in ``bima.engine.disease_synonyms``. This script is the record of the
+draft count made before that decision: it runs the engine in the superseded
+keyword mode (``matching(waiting_period=False, sub_limit=False)``) so that it
+still reproduces ``results/b3_waitlist_medical_impact.json``. The re-keying
+itself is ``scripts/b3_rekey_medical.py``.
 """
 from __future__ import annotations
 
@@ -39,6 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bima.engine.claims import adjudicate  # noqa: E402
+from bima.engine.disease_synonyms import matching  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.schemas.claim import ClaimInput  # noqa: E402
 from bima.schemas.policy_spec import PolicySpec, SubLimit  # noqa: E402
@@ -263,4 +273,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with matching(waiting_period=False, sub_limit=False):     # the engine before 28 Nov
+        main()
