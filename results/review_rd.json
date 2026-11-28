@@ -1,0 +1,2572 @@
+{
+  "synthetic_bills": true,
+  "d1_examiner_case": {
+    "inputs": {
+      "sum_insured": "1000000",
+      "deductible": "500000",
+      "bill": "1200000",
+      "co_pay": "none",
+      "note": "one admissible line, no room or sub-limit step"
+    },
+    "absent (as every stored spec)": {
+      "payable": "500000.00",
+      "steps": [
+        [
+          "sum_insured_cap",
+          "200000.00",
+          "1000000.00"
+        ],
+        [
+          "deductible",
+          "500000.00",
+          "500000.00"
+        ]
+      ],
+      "warnings": [
+        "The sum-insured cap was applied before the deductible, the engine's fixed order for an ordinary policy. Policy wordings that state an assessment order, and top-up products, apply them first and deduct the result from the sum insured; in that order this claim would pay Rs 700,000.00. Check your policy's claim-assessment clause."
+      ]
+    },
+    "indemnity": {
+      "payable": "500000.00",
+      "steps": [
+        [
+          "sum_insured_cap",
+          "200000.00",
+          "1000000.00"
+        ],
+        [
+          "deductible",
+          "500000.00",
+          "500000.00"
+        ]
+      ],
+      "warnings": [
+        "The sum-insured cap was applied before the deductible, the engine's fixed order for an ordinary policy. Policy wordings that state an assessment order, and top-up products, apply them first and deduct the result from the sum insured; in that order this claim would pay Rs 700,000.00. Check your policy's claim-assessment clause."
+      ]
+    },
+    "top_up": {
+      "payable": "700000.00",
+      "steps": [
+        [
+          "deductible",
+          "500000.00",
+          "700000.00"
+        ]
+      ],
+      "warnings": []
+    },
+    "super_top_up": {
+      "payable": "700000.00",
+      "steps": [
+        [
+          "deductible",
+          "500000.00",
+          "700000.00"
+        ]
+      ],
+      "warnings": []
+    }
+  },
+  "d1_assessment_orders": {
+    "pattern": "assessed by (?:Us|the Company) in the following progressive order",
+    "documents": 32,
+    "standalone_hospitalisation": 32,
+    "insurers": {
+      "care_health": 13,
+      "niva_bupa": 19
+    },
+    "with_sum_insured_step_in_text": 30,
+    "deductible_before_sum_insured": 30,
+    "co_pay_before_sum_insured": 28,
+    "deductible_after_sum_insured": 0,
+    "rows": [
+      {
+        "doc_id": "c7129fd19a356f30",
+        "insurer": "care_health",
+        "product": "Care Heart",
+        "category": "hospitalisation",
+        "page": 30,
+        "clause_id": "c7129fd19a35:c32.p4",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a Room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in a c c o r d a n c e w i t h C l a u s e 3.1.1(iii) (a). (ii) If any sub-limits on Room Rent/Category for Medical Expenses are applicable as specified in the Policy Schedule, the Company's liability to make payment shall be limited to the extent of the applicable sub-limit for that Medical Expense. (iii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible Similarly, if 'Deductible per claim' is applicable, the Company's liability to make payment shall commence only once the 'Deductible per claim' limit is exceeded. (iv) Co-payment (if applicable) shall be applicable on the admissible claim amount p a y a b l e b y t h e Company (v) The balance amount, if any, subject to the applicability of sub-limits on Expenses in accordance with Clause 3.1.1 (iii) (c ), the Company's liability to make payment shall be limited to such extent as applicable and shall be the Claim payable. c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured; (ii) No Claims Bonus (if applicable); (iii) Automatic Recharge (if appl"
+      },
+      {
+        "doc_id": "a8d3fe2acd658891",
+        "insurer": "care_health",
+        "product": "Care Plus",
+        "category": "hospitalisation",
+        "page": 26,
+        "clause_id": "a8d3fe2acd65:c8.p3",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If any sub-limits on Room Rent/Category for Medical Expenses are applicable as specified in the Policy Schedule, the Company\u2019s liability to make payment shall be limited to the extent of the applicable sub-limit for that Medical Expense (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company\u2019s liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured; (ii) Inflation Shield; (iii) Cumulative Bonus; (iv) Unlimited Automatic"
+      },
+      {
+        "doc_id": "2ed123866ffe89b0",
+        "insurer": "care_health",
+        "product": "Care Supreme",
+        "category": "hospitalisation",
+        "page": 29,
+        "clause_id": "2ed123866ffe:c92.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the a p p l i c a b l e l i m i t s i n accordance with Clause 3.1.1(ix) and 3.2.2. (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. (iv) The balance amount, if any, subject to the applicability of sub-limits, Company's liability to make payment shall be limited to such extent as applicable and shall be the Claim payable c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured; (ii) Plus benefit , as applicable (iii) Cumulative Bonus (iv) Cumulativ"
+      },
+      {
+        "doc_id": "9adc5eb689f0c9da",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "page": 73,
+        "clause_id": "9adc5eb689f0:c151.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(ix) and 3.2.16. (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company\u2019s liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. (iv) The balance amount, if any, subject to the applicability of sub- limits, Company\u2019s liability to make payment shall be limited to such extent as applicable and shall be the Claim payable c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured (ii) Plus benefit , as applicable (iii) Loyalty Boost, as applicable (iv"
+      },
+      {
+        "doc_id": "72dc49b74c063a75",
+        "insurer": "care_health",
+        "product": "Group Care",
+        "category": "hospitalisation",
+        "page": 7,
+        "clause_id": "72dc49b74c06:c66.p7",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": i. If a room accommodation has been opted for where the rent or category is higher than the eligible limit for that Insured Member under the Policy, then, the Insured Member shall bear the ratable proportion of the Medical Expenses (including surcharge or taxes thereon) as specified in the Policy Schedule in the proportion of the Room Rent actually incurred less Room Rent limit and divided by Room Rent actually incurred. ii. If any sub-limits on Medical Expenses are applicable as specified in the Policy Schedule, Our liability to make payment shall be limited to the extent of the applicable sub-limit for that Medical Expense. iii. Co-payments and Deductibles, if any, shall be applicable on the amount payable by Us after applying Clause 6.1.5.(a)(I), (ii). (b) The Claim amount assessed in Clause 6.1.5(a) above would be deducted from the Sum Insured. 6.1.6 Payment Terms (a) This Policy covers only medical treatment taken entirely within India. (b) All payments under this Policy"
+      },
+      {
+        "doc_id": "25b83dc373e9eabd",
+        "insurer": "care_health",
+        "product": "Group Care 360\u02da",
+        "category": "hospitalisation",
+        "page": 49,
+        "clause_id": "25b83dc373e9:c26.p40",
+        "sum_insured_step_found": false,
+        "deductible_before_sum_insured": false,
+        "co_pay_before_sum_insured": false,
+        "excerpt": ": (i) If a room accommodation has been opted for where the rent or category is higher than the eligible limit for that Insured Member under the Policy, then, the Insured Member shall bear the ratable proportion of the Associate Medical Expenses (including surcharge or taxes thereon) in the proportion of the room rent actually incurred less room rent limit and divided by room rent actually incurred. 2. Original investigation test reports, indoor case papers and medical documents as specified under the respective Critical Illness, Covered Surgical Procedure or Covered Medical Event. (iii) Co-pay"
+      },
+      {
+        "doc_id": "63e1172bbb1a8131",
+        "insurer": "care_health",
+        "product": "Group Global Care",
+        "category": "hospitalisation",
+        "page": 28,
+        "clause_id": "63e1172bbb1a:c104.p9",
+        "sum_insured_step_found": false,
+        "deductible_before_sum_insured": false,
+        "co_pay_before_sum_insured": false,
+        "excerpt": ": (i) If a room accommodation has been opted for where the rent or category is higher than the eligible limit for that Insured Member under the Policy, then, the Insured Member shall bear the ratable proportion of the Associate Medical Expenses (including surcharge or taxes thereon) in the proportion of the room rent actually incurred less room rent limit and divided by room rent actually incurred. (ii) If any sub-limits on Medical Expenses are applicable as specified in the Certificate of Insurance, the Company's liability to make payment shall be limited to the extent of the applicable sub-l"
+      },
+      {
+        "doc_id": "02aa51777a8769d0",
+        "insurer": "care_health",
+        "product": "Senior Health Advantage",
+        "category": "hospitalisation",
+        "page": 27,
+        "clause_id": "02aa51777a87:c4.p2",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": - The Company will accept bills/invoices which are made in the Insured Person's name only. (i) If a room accommodation has been opted for where the Room Rent or Room (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(viii) (a). (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (e) The Premium for the policy will remain the same for the policy period mentioned in t"
+      },
+      {
+        "doc_id": "2ad1216c9c81bd7d",
+        "insurer": "care_health",
+        "product": "Senior Health Advantage",
+        "category": "hospitalisation",
+        "page": 27,
+        "clause_id": "2ad1216c9c81:c4.p4",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(viii) (a). (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. (iv) The balance amount, if any, subject to the applicability of sub-limits, Company's liability to make payment shall be limited to such extent as applicable and shall be the Claim payable c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured; (ii) Additional Sum Insured for Accidental Hospitalization / Additional"
+      },
+      {
+        "doc_id": "a52f33cc10034bfe",
+        "insurer": "care_health",
+        "product": "Super Mediclaim",
+        "category": "hospitalisation",
+        "page": 28,
+        "clause_id": "a52f33cc1003:c2.p4",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a Room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(iii) (a). (ii) If any sub-limits on Room Rent/Category for Medical Expenses are applicable as specified in the Policy Schedule, the Company's liability to make payment shall be limited to the extent of the applicable sub-limit for that Medical Expense. (iii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible .Similarly, if 'Deductible per claim' is applicable, the Company's liability to make payment shall commence only once the 'Deductible per claim' limit is exceeded. (iv) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured; (ii) No Claims Bonus (if applicable); (iii) Additional Sum Insured for "
+      },
+      {
+        "doc_id": "f7c50e9fa20abaf2",
+        "insurer": "care_health",
+        "product": "Supreme Enhance",
+        "category": "hospitalisation",
+        "page": 27,
+        "clause_id": "f7c50e9fa20a:c73.p4",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": false,
+        "excerpt": ": (i) If a room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(IX). (ii) The Deductible shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) The balance amount, if any, subject to the applicability of sub- limits, Company's liability to make payment shall be limited to such extent as applicable and shall be the Claim payable b. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured (ii) Cumulative Bonus (iii) Unlimited Automatic Recharge Plan B All admi"
+      },
+      {
+        "doc_id": "28c0b6b96e4dc26e",
+        "insurer": "care_health",
+        "product": "Ultimate Joy",
+        "category": "hospitalisation",
+        "page": 75,
+        "clause_id": "28c0b6b96e4d:c165.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(iii) and 3.2.4. (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company\u2019s liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. (iv) The balance amount, if any, subject to the applicability of sub-limits, Company\u2019s liability to make payment shall be limited to such extent as applicable and shall be the Claim payable. c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured; (ii) Inflation Shield (if applicable); (iii) Cumulative Bonus; (iv) Inf"
+      },
+      {
+        "doc_id": "1faddea2d287db36",
+        "insurer": "niva_bupa",
+        "product": "Health Premia",
+        "category": "hospitalisation",
+        "page": 23,
+        "clause_id": "1faddea2d287:c65.p10",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. g. The claim amount assessed in Section 8.4 f above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Policy Schedule. 8.5 Delay in Claim Intimation or Claim Documentatio"
+      },
+      {
+        "doc_id": "65fa88838c14c193",
+        "insurer": "niva_bupa",
+        "product": "Heartbeat",
+        "category": "hospitalisation",
+        "page": 18,
+        "clause_id": "65fa88838c14:c63.p10",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. g. The claim amount assessed in Section 8.4 f above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Policy Schedule. 8.5 Delay in Claim Intimation or Claim Documentatio"
+      },
+      {
+        "doc_id": "4bce1a10ebf35729",
+        "insurer": "niva_bupa",
+        "product": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
+        "category": "hospitalisation",
+        "page": 8,
+        "clause_id": "4bce1a10ebf3:c28.p9",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- If a room has been opted in a Hospital for which the Room Rent or room category is higher than the eligible limit as applicable for that Insured Person as specified in the Schedule of Insurance Certificate, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 2.1c. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all claims payable or paid exceeds the Deductible. iii. Co-payment (if applicable) shall be applicable on the amount payable by Us as specified in the Schedule of Insurance Certificate. f. The claim amount assessed in Section 9.4 e above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Schedule of Insurance Certificate. 9.5 Delay in Claim Intimation: If"
+      },
+      {
+        "doc_id": "160fcfe89745cdb3",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 11,
+        "clause_id": "160fcfe89745:c42.p10",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. The claim amount assessed in Section 7.4 d above would be deducted from the amount / sub-limit mentioned against each benefit or treatment as per terms and conditions and Sum Insured as specified in the Policy Schedule"
+      },
+      {
+        "doc_id": "d3730667111a0c9e",
+        "insurer": "niva_bupa",
+        "product": "GoActive",
+        "category": "hospitalisation",
+        "page": 23,
+        "clause_id": "d3730667111a:c23.p25",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1c. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Policy Schedule shall be applicable on the amount payable by Us. e. The claim amount assessed above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Policy Schedule. The re-\ufb01ll amount will be applied only once the Base "
+      },
+      {
+        "doc_id": "052681bab2688ccb",
+        "insurer": "niva_bupa",
+        "product": "Health Companion",
+        "category": "hospitalisation",
+        "page": 16,
+        "clause_id": "052681bab268:c14.p23",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1c. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate shall be applicable on the amount payable by Us. e. The claim amount assessed above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate. The re-\ufb01ll amount will be applied on"
+      },
+      {
+        "doc_id": "b286733a0907e98c",
+        "insurer": "niva_bupa",
+        "product": "Health Companion",
+        "category": "hospitalisation",
+        "page": 16,
+        "clause_id": "b286733a0907:c14.p23",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1c. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate shall be applicable on the amount payable by Us. e. The claim amount assessed above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate. The re-\ufb01ll amount will be applied on"
+      },
+      {
+        "doc_id": "4cac748cb130ac53",
+        "insurer": "niva_bupa",
+        "product": "Health Premia",
+        "category": "hospitalisation",
+        "page": 55,
+        "clause_id": "4cac748cb130:c111.p18",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. f. The claim amount assessed in Section 6.2.15.4.e above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Policy Schedule. 6.2.15.5 Delay in Claim Intimation or Claim Documen"
+      },
+      {
+        "doc_id": "15126ef2694a65ce",
+        "insurer": "niva_bupa",
+        "product": "Health Premia",
+        "category": "hospitalisation",
+        "page": 53,
+        "clause_id": "15126ef2694a:c153.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. f. The claim amount assessed in Section 6.2.15.4.e above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Policy Schedule. 6.2.15.5. Delay in Claim Intimation or Claim Docume"
+      },
+      {
+        "doc_id": "d6663ee769bc5edd",
+        "insurer": "niva_bupa",
+        "product": "Health Premia",
+        "category": "hospitalisation",
+        "page": 54,
+        "clause_id": "d6663ee769bc:c164.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Policy Schedule shall be applicable on the amount payable by Us. g. The claim amount assessed in Section 6.2.15.4 f above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Policy Schedule. 6.2.15.5 Delay in Claim Intimation or Claim Documenta"
+      },
+      {
+        "doc_id": "be42ae78d6ae4433",
+        "insurer": "niva_bupa",
+        "product": "Health Recharge",
+        "category": "hospitalisation",
+        "page": 21,
+        "clause_id": "be42ae78d6ae:c28.p26",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": false,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. f. The claim amount assessed above would be deducted from the amount / sub-limit mentioned against each benefit or treatment as per terms and conditions and Sum Insured as specified in the Policy Schedule"
+      },
+      {
+        "doc_id": "b54af2ed017bbeda",
+        "insurer": "niva_bupa",
+        "product": "Heart Beat",
+        "category": "hospitalisation",
+        "page": 42,
+        "clause_id": "b54af2ed017b:c141.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. f. The claim amount assessed in Section 6.2.16.4 e above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Policy Schedule. 6.2.16.5. Delay in Claim Intimation or Claim Docume"
+      },
+      {
+        "doc_id": "32629c317b812672",
+        "insurer": "niva_bupa",
+        "product": "Heartbeat",
+        "category": "hospitalisation",
+        "page": 42,
+        "clause_id": "32629c317b81:c141.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. f. The claim amount assessed in Section 6.2.16.4 e above would be deducted from the amount mentioned against each benefit and Sum Insured as specified in the Policy Schedule. 6.2.16.5. Delay in Claim Intimation or Claim Docume"
+      },
+      {
+        "doc_id": "10c99ba09f666f6d",
+        "insurer": "niva_bupa",
+        "product": "Heartbeat",
+        "category": "hospitalisation",
+        "page": 46,
+        "clause_id": "10c99ba09f66:c158.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1. ii. The Deductible (if applicable) shall be applied to claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the amount of eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Policy Schedule shall be applicable on the amount payable by Us. f. The claim amount assessed in Section 6.2.16.4 f above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Policy Schedule. 6.2.16.5 Delay in Claim Intimation or Claim Documenta"
+      },
+      {
+        "doc_id": "80df62fbb625ac0f",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 24,
+        "clause_id": "80df62fbb625:c132.p2",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 4.1. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. e. The claim amount assessed in Section 7.4 d above would be deducted from the amount / sub-limit mentioned against each benefit or treatment as per terms and conditions and Sum Insured as specified in the Policy Schedule"
+      },
+      {
+        "doc_id": "e15000a42b5605d9",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 17,
+        "clause_id": "e15000a42b56:c139.p2",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 4.1. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. e. The claim amount assessed in Section 7.4 d above would be deducted from the amount / sub-limit mentioned against each benefit or treatment as per terms and conditions and Sum Insured as specified in the Policy Schedule"
+      },
+      {
+        "doc_id": "fa31237705cf9f6a",
+        "insurer": "niva_bupa",
+        "product": "Health Companion",
+        "category": "hospitalisation",
+        "page": 16,
+        "clause_id": "fa31237705cf:c14.p23",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1c. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate shall be applicable on the amount payable by Us. e. The claim amount assessed above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Schedule of Insurance Certi\ufb01cate. The re-\ufb01ll amount will be applied on"
+      },
+      {
+        "doc_id": "5af2c7d73d1da155",
+        "insurer": "niva_bupa",
+        "product": "GoActive",
+        "category": "hospitalisation",
+        "page": 23,
+        "clause_id": "5af2c7d73d1d:c23.p25",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as speci\ufb01ed in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 3.1c. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as speci\ufb01ed in the Policy Schedule shall be applicable on the amount payable by Us. e. The claim amount assessed above would be deducted from the amount mentioned against each bene\ufb01t and Sum Insured as speci\ufb01ed in the Policy Schedule. The re-\ufb01ll amount will be applied only once the Base "
+      },
+      {
+        "doc_id": "366e08afe7e9b712",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 30,
+        "clause_id": "366e08afe7e9:c76.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ":- i. If a room has been opted in a Hospital for which the room category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then the Associated Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Section 4.1. ii. The Deductible (if applicable) shall be applied to the aggregate of all claims that are either paid or payable under this Policy. Our liability to make payment shall commence only once the aggregate amount of all eligible claims as per policy terms and conditions exceeds the Deductible limit within the same Policy Year. iii. Co-payment (if applicable) as specified in the Policy Schedule shall be applicable on the amount payable by Us. e. The claim amount assessed in Section 7.4 d above would be deducted from the amount / sub-limit mentioned against each benefit or treatment as per terms and conditions and Sum Insured as specified in the Policy Schedule"
+      },
+      {
+        "doc_id": "a273ce33a0dd1cc5",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "page": 95,
+        "clause_id": "a273ce33a0dd:c188.p1",
+        "sum_insured_step_found": true,
+        "deductible_before_sum_insured": true,
+        "co_pay_before_sum_insured": true,
+        "excerpt": ": (i) If a room accommodation has been opted for where the Room Rent or Room Category is higher than the eligible limit as applicable for that Insured Person as specified in the Policy Schedule, then, the Associate Medical Expenses payable shall be pro-rated as per the applicable limits in accordance with Clause 3.1.1(ix) and 3.2.24. (ii) The Deductible (if applicable) shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company\u2019s liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (iii) Co-payment (if applicable) shall be applicable on the admissible claim amount payable by the Company. (iv) The balance amount, if any, subject to the applicability of sub-limits, Company\u2019s liability to make payment shall be limited to such extent as applicable and shall be the Claim payable c. The Claim amount assessed in Clause 6.1.6 (b) above would be deducted from the following amounts in the following progressive order: (i) Sum Insured (ii) Plus benefit , as applicable (iii) Loyalty Boost, as applicable (iv"
+      }
+    ]
+  },
+  "d1_top_up_products": [
+    {
+      "doc_id": "d16a38a64b32a962",
+      "insurer": "aditya_birla_health",
+      "product": "Super Health Plus Top up",
+      "source_kind": "wording",
+      "category": "hospitalisation",
+      "uin": "ADIHLIP21061V022021",
+      "spec_deductible": null,
+      "aggregate_cue": [
+        17,
+        "30. Deductible What is covered The Deductible speci\ufb01ed in the Policy Schedule shall be applicable in each Policy Year on the aggregate of all admissible claims in that Policy Year. Such Deductible amount will be applied on each Policy Year on the aggregate of all admissible claims in that Policy Year. Conditions The Deductible shall not ap"
+      ],
+      "per_claim_cue": null,
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    },
+    {
+      "doc_id": "f957c1f3b420bff8",
+      "insurer": "care_health",
+      "product": "Enhance",
+      "source_kind": "cis",
+      "category": "hospitalisation",
+      "uin": "RHIHLIP21372V022021",
+      "spec_deductible": null,
+      "aggregate_cue": null,
+      "per_claim_cue": null,
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    },
+    {
+      "doc_id": "38bd2217455cd9c3",
+      "insurer": "care_health",
+      "product": "Supreme Enhance",
+      "source_kind": "cis",
+      "category": "hospitalisation",
+      "uin": "CHIHLIP25036V012425",
+      "spec_deductible": null,
+      "aggregate_cue": null,
+      "per_claim_cue": null,
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    },
+    {
+      "doc_id": "f7c50e9fa20abaf2",
+      "insurer": "care_health",
+      "product": "Supreme Enhance",
+      "source_kind": "wording",
+      "category": "hospitalisation",
+      "uin": "CHIHLIP25036V012425",
+      "spec_deductible": {
+        "amount": "5000",
+        "currency": "INR"
+      },
+      "aggregate_cue": [
+        27,
+        "icable limits in accordance with Clause 3.1.1(IX). (ii) The Deductible shall be applied to the aggregate of all Claims that are either paid or payable under this Policy. The Company's liability to make payment shall commence only once the aggregate amount of all Claims payable or paid exceed the Deductible. (i"
+      ],
+      "per_claim_cue": [
+        8,
+        "f all admissible claims in a Policy year under Plan A while Deductible will be applicable on per claim basis of all admissible claims in a Policy year under Plan B. 3. Child would be migrated to separate Policy of Company and treated as adult upon attaining age of 25 years or above at the time of renewal, u"
+      ],
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    },
+    {
+      "doc_id": "be42ae78d6ae4433",
+      "insurer": "niva_bupa",
+      "product": "Health Recharge",
+      "source_kind": "wording",
+      "category": "hospitalisation",
+      "uin": "NBHHLIP22156V032122",
+      "spec_deductible": null,
+      "aggregate_cue": [
+        18,
+        "ou unless as specified below under Section 5.1. 5.1. Annual Aggregate Deductible The Insured Person shall bear on his/her own account an amount equal to the Deductible specified in the Policy Schedule for all admissible claim amounts We assess to be payable by Us in respect of al"
+      ],
+      "per_claim_cue": null,
+      "named_as_top_up": false,
+      "has_super_top_up_words": true
+    },
+    {
+      "doc_id": "dee7ad7164961f85",
+      "insurer": "star_health",
+      "product": "Star Super Surplus Floater",
+      "source_kind": "cis",
+      "category": "hospitalisation",
+      "uin": "SHAHLIP22034V062122",
+      "spec_deductible": null,
+      "aggregate_cue": null,
+      "per_claim_cue": null,
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    },
+    {
+      "doc_id": "b81e13bcce9f0663",
+      "insurer": "star_health",
+      "product": "Super Surplus Insurance",
+      "source_kind": "cis",
+      "category": "hospitalisation",
+      "uin": "SHAHLIP22035V062122",
+      "spec_deductible": null,
+      "aggregate_cue": null,
+      "per_claim_cue": null,
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    },
+    {
+      "doc_id": "fbc8c317cd97b77f",
+      "insurer": "star_health",
+      "product": "Gorup Top Up",
+      "source_kind": "cis",
+      "category": "hospitalisation",
+      "uin": "SHAHLGP21567V012021",
+      "spec_deductible": null,
+      "aggregate_cue": null,
+      "per_claim_cue": [
+        1,
+        "ill pay to the Insured Person/s the amount of such expenses in excess of the deductible per hospitalization mentioned in the schedule as are reasonably and necessarily incurred under the following heads but not exceeding the sum insured in aggregate in any one period stated in the schedule hereto C Gold Pl"
+      ],
+      "named_as_top_up": true,
+      "has_super_top_up_words": false
+    }
+  ],
+  "d1_order_sensitivity_b3_b7": {
+    "b3_dev": {
+      "v1": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "keys_with_key": 60,
+        "would_move": 5,
+        "sum_difference": "168483.74",
+        "max_difference": "60502.21",
+        "min_difference": "808.53",
+        "rows": [
+          {
+            "claim_id": "B3-20261112-00100",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "97108.53",
+            "difference": "808.53"
+          },
+          {
+            "claim_id": "B3-20261112-00108",
+            "stratum": "hard",
+            "key": "267200.00",
+            "deductible_and_co_pay_first": "327702.21",
+            "difference": "60502.21"
+          },
+          {
+            "claim_id": "B3-20261112-00113",
+            "stratum": "hard",
+            "key": "192800.00",
+            "deductible_and_co_pay_first": "241000.00",
+            "difference": "48200.00"
+          },
+          {
+            "claim_id": "B3-20261112-00114",
+            "stratum": "hard",
+            "key": "4000.00",
+            "deductible_and_co_pay_first": "51228.00",
+            "difference": "47228.00"
+          },
+          {
+            "claim_id": "B3-20261112-00137",
+            "stratum": "hard",
+            "key": "61000.00",
+            "deductible_and_co_pay_first": "72745.00",
+            "difference": "11745.00"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "keys_with_key": 60,
+        "would_move": 5,
+        "sum_difference": "168483.74",
+        "max_difference": "60502.21",
+        "min_difference": "808.53",
+        "rows": [
+          {
+            "claim_id": "B3-20261112-00100",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "97108.53",
+            "difference": "808.53"
+          },
+          {
+            "claim_id": "B3-20261112-00108",
+            "stratum": "hard",
+            "key": "267200.00",
+            "deductible_and_co_pay_first": "327702.21",
+            "difference": "60502.21"
+          },
+          {
+            "claim_id": "B3-20261112-00113",
+            "stratum": "hard",
+            "key": "192800.00",
+            "deductible_and_co_pay_first": "241000.00",
+            "difference": "48200.00"
+          },
+          {
+            "claim_id": "B3-20261112-00114",
+            "stratum": "hard",
+            "key": "4000.00",
+            "deductible_and_co_pay_first": "51228.00",
+            "difference": "47228.00"
+          },
+          {
+            "claim_id": "B3-20261112-00137",
+            "stratum": "hard",
+            "key": "61000.00",
+            "deductible_and_co_pay_first": "72745.00",
+            "difference": "11745.00"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 60,
+        "engine_equals_stored_key": 60,
+        "keys_with_key": 60,
+        "would_move": 5,
+        "sum_difference": "168483.74",
+        "max_difference": "60502.21",
+        "min_difference": "808.53",
+        "rows": [
+          {
+            "claim_id": "B3-20261112-00100",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "97108.53",
+            "difference": "808.53"
+          },
+          {
+            "claim_id": "B3-20261112-00108",
+            "stratum": "hard",
+            "key": "267200.00",
+            "deductible_and_co_pay_first": "327702.21",
+            "difference": "60502.21"
+          },
+          {
+            "claim_id": "B3-20261112-00113",
+            "stratum": "hard",
+            "key": "192800.00",
+            "deductible_and_co_pay_first": "241000.00",
+            "difference": "48200.00"
+          },
+          {
+            "claim_id": "B3-20261112-00114",
+            "stratum": "hard",
+            "key": "4000.00",
+            "deductible_and_co_pay_first": "51228.00",
+            "difference": "47228.00"
+          },
+          {
+            "claim_id": "B3-20261112-00137",
+            "stratum": "hard",
+            "key": "61000.00",
+            "deductible_and_co_pay_first": "72745.00",
+            "difference": "11745.00"
+          }
+        ]
+      }
+    },
+    "b3_test": {
+      "v1": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "keys_with_key": 300,
+        "would_move": 18,
+        "sum_difference": "506671.75",
+        "max_difference": "100000.00",
+        "min_difference": "3900.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261111-00038",
+            "stratum": "medium",
+            "key": "183000.00",
+            "deductible_and_co_pay_first": "199330.00",
+            "difference": "16330.00"
+          },
+          {
+            "claim_id": "B3-20261111-00231",
+            "stratum": "medium",
+            "key": "86400.00",
+            "deductible_and_co_pay_first": "96000.00",
+            "difference": "9600.00"
+          },
+          {
+            "claim_id": "B3-20261111-00285",
+            "stratum": "medium",
+            "key": "102600.00",
+            "deductible_and_co_pay_first": "114000.00",
+            "difference": "11400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00315",
+            "stratum": "medium",
+            "key": "149600.00",
+            "deductible_and_co_pay_first": "187000.00",
+            "difference": "37400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00180",
+            "stratum": "hard",
+            "key": "208800.00",
+            "deductible_and_co_pay_first": "228804.75",
+            "difference": "20004.75"
+          },
+          {
+            "claim_id": "B3-20261111-00212",
+            "stratum": "hard",
+            "key": "49600.00",
+            "deductible_and_co_pay_first": "62000.00",
+            "difference": "12400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00318",
+            "stratum": "hard",
+            "key": "63200.00",
+            "deductible_and_co_pay_first": "79000.00",
+            "difference": "15800.00"
+          },
+          {
+            "claim_id": "B3-20261111-00322",
+            "stratum": "hard",
+            "key": "350000.00",
+            "deductible_and_co_pay_first": "406045.00",
+            "difference": "56045.00"
+          },
+          {
+            "claim_id": "B3-20261111-00345",
+            "stratum": "hard",
+            "key": "427500.00",
+            "deductible_and_co_pay_first": "445689.00",
+            "difference": "18189.00"
+          },
+          {
+            "claim_id": "B3-20261111-00364",
+            "stratum": "hard",
+            "key": "293000.00",
+            "deductible_and_co_pay_first": "343000.00",
+            "difference": "50000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00440",
+            "stratum": "hard",
+            "key": "247200.00",
+            "deductible_and_co_pay_first": "286624.00",
+            "difference": "39424.00"
+          },
+          {
+            "claim_id": "B3-20261111-00532",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "103270.50",
+            "difference": "6970.50"
+          },
+          {
+            "claim_id": "B3-20261111-00670",
+            "stratum": "hard",
+            "key": "224000.00",
+            "deductible_and_co_pay_first": "269280.00",
+            "difference": "45280.00"
+          },
+          {
+            "claim_id": "B3-20261111-00704",
+            "stratum": "hard",
+            "key": "51000.00",
+            "deductible_and_co_pay_first": "76000.00",
+            "difference": "25000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00740",
+            "stratum": "hard",
+            "key": "230000.00",
+            "deductible_and_co_pay_first": "330000.00",
+            "difference": "100000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00778",
+            "stratum": "hard",
+            "key": "35100.00",
+            "deductible_and_co_pay_first": "39000.00",
+            "difference": "3900.00"
+          },
+          {
+            "claim_id": "B3-20261111-00817",
+            "stratum": "hard",
+            "key": "427500.00",
+            "deductible_and_co_pay_first": "455728.50",
+            "difference": "28228.50"
+          },
+          {
+            "claim_id": "B3-20261111-00847",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "107000.00",
+            "difference": "10700.00"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "keys_with_key": 300,
+        "would_move": 18,
+        "sum_difference": "506671.75",
+        "max_difference": "100000.00",
+        "min_difference": "3900.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261111-00038",
+            "stratum": "medium",
+            "key": "183000.00",
+            "deductible_and_co_pay_first": "199330.00",
+            "difference": "16330.00"
+          },
+          {
+            "claim_id": "B3-20261111-00231",
+            "stratum": "medium",
+            "key": "86400.00",
+            "deductible_and_co_pay_first": "96000.00",
+            "difference": "9600.00"
+          },
+          {
+            "claim_id": "B3-20261111-00285",
+            "stratum": "medium",
+            "key": "102600.00",
+            "deductible_and_co_pay_first": "114000.00",
+            "difference": "11400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00315",
+            "stratum": "medium",
+            "key": "149600.00",
+            "deductible_and_co_pay_first": "187000.00",
+            "difference": "37400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00180",
+            "stratum": "hard",
+            "key": "208800.00",
+            "deductible_and_co_pay_first": "228804.75",
+            "difference": "20004.75"
+          },
+          {
+            "claim_id": "B3-20261111-00212",
+            "stratum": "hard",
+            "key": "49600.00",
+            "deductible_and_co_pay_first": "62000.00",
+            "difference": "12400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00318",
+            "stratum": "hard",
+            "key": "63200.00",
+            "deductible_and_co_pay_first": "79000.00",
+            "difference": "15800.00"
+          },
+          {
+            "claim_id": "B3-20261111-00322",
+            "stratum": "hard",
+            "key": "350000.00",
+            "deductible_and_co_pay_first": "406045.00",
+            "difference": "56045.00"
+          },
+          {
+            "claim_id": "B3-20261111-00345",
+            "stratum": "hard",
+            "key": "427500.00",
+            "deductible_and_co_pay_first": "445689.00",
+            "difference": "18189.00"
+          },
+          {
+            "claim_id": "B3-20261111-00364",
+            "stratum": "hard",
+            "key": "293000.00",
+            "deductible_and_co_pay_first": "343000.00",
+            "difference": "50000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00440",
+            "stratum": "hard",
+            "key": "247200.00",
+            "deductible_and_co_pay_first": "286624.00",
+            "difference": "39424.00"
+          },
+          {
+            "claim_id": "B3-20261111-00532",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "103270.50",
+            "difference": "6970.50"
+          },
+          {
+            "claim_id": "B3-20261111-00670",
+            "stratum": "hard",
+            "key": "224000.00",
+            "deductible_and_co_pay_first": "269280.00",
+            "difference": "45280.00"
+          },
+          {
+            "claim_id": "B3-20261111-00704",
+            "stratum": "hard",
+            "key": "51000.00",
+            "deductible_and_co_pay_first": "76000.00",
+            "difference": "25000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00740",
+            "stratum": "hard",
+            "key": "230000.00",
+            "deductible_and_co_pay_first": "330000.00",
+            "difference": "100000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00778",
+            "stratum": "hard",
+            "key": "35100.00",
+            "deductible_and_co_pay_first": "39000.00",
+            "difference": "3900.00"
+          },
+          {
+            "claim_id": "B3-20261111-00817",
+            "stratum": "hard",
+            "key": "427500.00",
+            "deductible_and_co_pay_first": "455728.50",
+            "difference": "28228.50"
+          },
+          {
+            "claim_id": "B3-20261111-00847",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "107000.00",
+            "difference": "10700.00"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 300,
+        "engine_equals_stored_key": 300,
+        "keys_with_key": 300,
+        "would_move": 18,
+        "sum_difference": "506671.75",
+        "max_difference": "100000.00",
+        "min_difference": "3900.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261111-00038",
+            "stratum": "medium",
+            "key": "183000.00",
+            "deductible_and_co_pay_first": "199330.00",
+            "difference": "16330.00"
+          },
+          {
+            "claim_id": "B3-20261111-00231",
+            "stratum": "medium",
+            "key": "86400.00",
+            "deductible_and_co_pay_first": "96000.00",
+            "difference": "9600.00"
+          },
+          {
+            "claim_id": "B3-20261111-00285",
+            "stratum": "medium",
+            "key": "102600.00",
+            "deductible_and_co_pay_first": "114000.00",
+            "difference": "11400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00315",
+            "stratum": "medium",
+            "key": "149600.00",
+            "deductible_and_co_pay_first": "187000.00",
+            "difference": "37400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00180",
+            "stratum": "hard",
+            "key": "208800.00",
+            "deductible_and_co_pay_first": "228804.75",
+            "difference": "20004.75"
+          },
+          {
+            "claim_id": "B3-20261111-00212",
+            "stratum": "hard",
+            "key": "49600.00",
+            "deductible_and_co_pay_first": "62000.00",
+            "difference": "12400.00"
+          },
+          {
+            "claim_id": "B3-20261111-00318",
+            "stratum": "hard",
+            "key": "63200.00",
+            "deductible_and_co_pay_first": "79000.00",
+            "difference": "15800.00"
+          },
+          {
+            "claim_id": "B3-20261111-00322",
+            "stratum": "hard",
+            "key": "350000.00",
+            "deductible_and_co_pay_first": "406045.00",
+            "difference": "56045.00"
+          },
+          {
+            "claim_id": "B3-20261111-00345",
+            "stratum": "hard",
+            "key": "427500.00",
+            "deductible_and_co_pay_first": "445689.00",
+            "difference": "18189.00"
+          },
+          {
+            "claim_id": "B3-20261111-00364",
+            "stratum": "hard",
+            "key": "293000.00",
+            "deductible_and_co_pay_first": "343000.00",
+            "difference": "50000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00440",
+            "stratum": "hard",
+            "key": "247200.00",
+            "deductible_and_co_pay_first": "286624.00",
+            "difference": "39424.00"
+          },
+          {
+            "claim_id": "B3-20261111-00532",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "103270.50",
+            "difference": "6970.50"
+          },
+          {
+            "claim_id": "B3-20261111-00670",
+            "stratum": "hard",
+            "key": "224000.00",
+            "deductible_and_co_pay_first": "269280.00",
+            "difference": "45280.00"
+          },
+          {
+            "claim_id": "B3-20261111-00704",
+            "stratum": "hard",
+            "key": "51000.00",
+            "deductible_and_co_pay_first": "76000.00",
+            "difference": "25000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00740",
+            "stratum": "hard",
+            "key": "230000.00",
+            "deductible_and_co_pay_first": "330000.00",
+            "difference": "100000.00"
+          },
+          {
+            "claim_id": "B3-20261111-00778",
+            "stratum": "hard",
+            "key": "35100.00",
+            "deductible_and_co_pay_first": "39000.00",
+            "difference": "3900.00"
+          },
+          {
+            "claim_id": "B3-20261111-00817",
+            "stratum": "hard",
+            "key": "427500.00",
+            "deductible_and_co_pay_first": "455728.50",
+            "difference": "28228.50"
+          },
+          {
+            "claim_id": "B3-20261111-00847",
+            "stratum": "hard",
+            "key": "96300.00",
+            "deductible_and_co_pay_first": "107000.00",
+            "difference": "10700.00"
+          }
+        ]
+      }
+    },
+    "b3_hard": {
+      "v1": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "keys_with_key": 100,
+        "would_move": 20,
+        "sum_difference": "883257.02",
+        "max_difference": "102800.00",
+        "min_difference": "54.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261113-00891",
+            "stratum": "hard",
+            "key": "31200.00",
+            "deductible_and_co_pay_first": "39000.00",
+            "difference": "7800.00"
+          },
+          {
+            "claim_id": "B3-20261113-01140",
+            "stratum": "hard",
+            "key": "375300.00",
+            "deductible_and_co_pay_first": "375354.00",
+            "difference": "54.00"
+          },
+          {
+            "claim_id": "B3-20261113-01283",
+            "stratum": "hard",
+            "key": "25200.00",
+            "deductible_and_co_pay_first": "128000.00",
+            "difference": "102800.00"
+          },
+          {
+            "claim_id": "B3-20261113-01671",
+            "stratum": "hard",
+            "key": "220000.00",
+            "deductible_and_co_pay_first": "295935.00",
+            "difference": "75935.00"
+          },
+          {
+            "claim_id": "B3-20261113-01756",
+            "stratum": "hard",
+            "key": "53600.00",
+            "deductible_and_co_pay_first": "76544.02",
+            "difference": "22944.02"
+          },
+          {
+            "claim_id": "B3-20261113-01893",
+            "stratum": "hard",
+            "key": "278000.00",
+            "deductible_and_co_pay_first": "328000.00",
+            "difference": "50000.00"
+          },
+          {
+            "claim_id": "B3-20261113-02846",
+            "stratum": "hard",
+            "key": "130500.00",
+            "deductible_and_co_pay_first": "145000.00",
+            "difference": "14500.00"
+          },
+          {
+            "claim_id": "B3-20261113-03213",
+            "stratum": "hard",
+            "key": "34000.00",
+            "deductible_and_co_pay_first": "134000.00",
+            "difference": "100000.00"
+          },
+          {
+            "claim_id": "B3-20261113-03313",
+            "stratum": "hard",
+            "key": "405000.00",
+            "deductible_and_co_pay_first": "453987.00",
+            "difference": "48987.00"
+          },
+          {
+            "claim_id": "B3-20261113-03741",
+            "stratum": "hard",
+            "key": "34200.00",
+            "deductible_and_co_pay_first": "63000.00",
+            "difference": "28800.00"
+          },
+          {
+            "claim_id": "B3-20261113-03892",
+            "stratum": "hard",
+            "key": "81000.00",
+            "deductible_and_co_pay_first": "102996.00",
+            "difference": "21996.00"
+          },
+          {
+            "claim_id": "B3-20261113-04453",
+            "stratum": "hard",
+            "key": "60300.00",
+            "deductible_and_co_pay_first": "81139.50",
+            "difference": "20839.50"
+          },
+          {
+            "claim_id": "B3-20261113-04528",
+            "stratum": "hard",
+            "key": "247500.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "52500.00"
+          },
+          {
+            "claim_id": "B3-20261113-04688",
+            "stratum": "hard",
+            "key": "360000.00",
+            "deductible_and_co_pay_first": "384152.00",
+            "difference": "24152.00"
+          },
+          {
+            "claim_id": "B3-20261113-04881",
+            "stratum": "hard",
+            "key": "36000.00",
+            "deductible_and_co_pay_first": "65000.00",
+            "difference": "29000.00"
+          },
+          {
+            "claim_id": "B3-20261113-04920",
+            "stratum": "hard",
+            "key": "413100.00",
+            "deductible_and_co_pay_first": "450000.00",
+            "difference": "36900.00"
+          },
+          {
+            "claim_id": "B3-20261113-05436",
+            "stratum": "hard",
+            "key": "29700.00",
+            "deductible_and_co_pay_first": "90000.00",
+            "difference": "60300.00"
+          },
+          {
+            "claim_id": "B3-20261113-05677",
+            "stratum": "hard",
+            "key": "244800.00",
+            "deductible_and_co_pay_first": "306000.00",
+            "difference": "61200.00"
+          },
+          {
+            "claim_id": "B3-20261113-06185",
+            "stratum": "hard",
+            "key": "270000.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "30000.00"
+          },
+          {
+            "claim_id": "B3-20261113-06388",
+            "stratum": "hard",
+            "key": "252900.00",
+            "deductible_and_co_pay_first": "347449.50",
+            "difference": "94549.50"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "keys_with_key": 100,
+        "would_move": 20,
+        "sum_difference": "883257.02",
+        "max_difference": "102800.00",
+        "min_difference": "54.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261113-00891",
+            "stratum": "hard",
+            "key": "31200.00",
+            "deductible_and_co_pay_first": "39000.00",
+            "difference": "7800.00"
+          },
+          {
+            "claim_id": "B3-20261113-01140",
+            "stratum": "hard",
+            "key": "375300.00",
+            "deductible_and_co_pay_first": "375354.00",
+            "difference": "54.00"
+          },
+          {
+            "claim_id": "B3-20261113-01283",
+            "stratum": "hard",
+            "key": "25200.00",
+            "deductible_and_co_pay_first": "128000.00",
+            "difference": "102800.00"
+          },
+          {
+            "claim_id": "B3-20261113-01671",
+            "stratum": "hard",
+            "key": "220000.00",
+            "deductible_and_co_pay_first": "295935.00",
+            "difference": "75935.00"
+          },
+          {
+            "claim_id": "B3-20261113-01756",
+            "stratum": "hard",
+            "key": "53600.00",
+            "deductible_and_co_pay_first": "76544.02",
+            "difference": "22944.02"
+          },
+          {
+            "claim_id": "B3-20261113-01893",
+            "stratum": "hard",
+            "key": "278000.00",
+            "deductible_and_co_pay_first": "328000.00",
+            "difference": "50000.00"
+          },
+          {
+            "claim_id": "B3-20261113-02846",
+            "stratum": "hard",
+            "key": "130500.00",
+            "deductible_and_co_pay_first": "145000.00",
+            "difference": "14500.00"
+          },
+          {
+            "claim_id": "B3-20261113-03213",
+            "stratum": "hard",
+            "key": "34000.00",
+            "deductible_and_co_pay_first": "134000.00",
+            "difference": "100000.00"
+          },
+          {
+            "claim_id": "B3-20261113-03313",
+            "stratum": "hard",
+            "key": "405000.00",
+            "deductible_and_co_pay_first": "453987.00",
+            "difference": "48987.00"
+          },
+          {
+            "claim_id": "B3-20261113-03741",
+            "stratum": "hard",
+            "key": "34200.00",
+            "deductible_and_co_pay_first": "63000.00",
+            "difference": "28800.00"
+          },
+          {
+            "claim_id": "B3-20261113-03892",
+            "stratum": "hard",
+            "key": "81000.00",
+            "deductible_and_co_pay_first": "102996.00",
+            "difference": "21996.00"
+          },
+          {
+            "claim_id": "B3-20261113-04453",
+            "stratum": "hard",
+            "key": "60300.00",
+            "deductible_and_co_pay_first": "81139.50",
+            "difference": "20839.50"
+          },
+          {
+            "claim_id": "B3-20261113-04528",
+            "stratum": "hard",
+            "key": "247500.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "52500.00"
+          },
+          {
+            "claim_id": "B3-20261113-04688",
+            "stratum": "hard",
+            "key": "360000.00",
+            "deductible_and_co_pay_first": "384152.00",
+            "difference": "24152.00"
+          },
+          {
+            "claim_id": "B3-20261113-04881",
+            "stratum": "hard",
+            "key": "36000.00",
+            "deductible_and_co_pay_first": "65000.00",
+            "difference": "29000.00"
+          },
+          {
+            "claim_id": "B3-20261113-04920",
+            "stratum": "hard",
+            "key": "413100.00",
+            "deductible_and_co_pay_first": "450000.00",
+            "difference": "36900.00"
+          },
+          {
+            "claim_id": "B3-20261113-05436",
+            "stratum": "hard",
+            "key": "29700.00",
+            "deductible_and_co_pay_first": "90000.00",
+            "difference": "60300.00"
+          },
+          {
+            "claim_id": "B3-20261113-05677",
+            "stratum": "hard",
+            "key": "244800.00",
+            "deductible_and_co_pay_first": "306000.00",
+            "difference": "61200.00"
+          },
+          {
+            "claim_id": "B3-20261113-06185",
+            "stratum": "hard",
+            "key": "270000.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "30000.00"
+          },
+          {
+            "claim_id": "B3-20261113-06388",
+            "stratum": "hard",
+            "key": "252900.00",
+            "deductible_and_co_pay_first": "347449.50",
+            "difference": "94549.50"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 100,
+        "engine_equals_stored_key": 100,
+        "keys_with_key": 100,
+        "would_move": 20,
+        "sum_difference": "883257.02",
+        "max_difference": "102800.00",
+        "min_difference": "54.00",
+        "rows": [
+          {
+            "claim_id": "B3-20261113-00891",
+            "stratum": "hard",
+            "key": "31200.00",
+            "deductible_and_co_pay_first": "39000.00",
+            "difference": "7800.00"
+          },
+          {
+            "claim_id": "B3-20261113-01140",
+            "stratum": "hard",
+            "key": "375300.00",
+            "deductible_and_co_pay_first": "375354.00",
+            "difference": "54.00"
+          },
+          {
+            "claim_id": "B3-20261113-01283",
+            "stratum": "hard",
+            "key": "25200.00",
+            "deductible_and_co_pay_first": "128000.00",
+            "difference": "102800.00"
+          },
+          {
+            "claim_id": "B3-20261113-01671",
+            "stratum": "hard",
+            "key": "220000.00",
+            "deductible_and_co_pay_first": "295935.00",
+            "difference": "75935.00"
+          },
+          {
+            "claim_id": "B3-20261113-01756",
+            "stratum": "hard",
+            "key": "53600.00",
+            "deductible_and_co_pay_first": "76544.02",
+            "difference": "22944.02"
+          },
+          {
+            "claim_id": "B3-20261113-01893",
+            "stratum": "hard",
+            "key": "278000.00",
+            "deductible_and_co_pay_first": "328000.00",
+            "difference": "50000.00"
+          },
+          {
+            "claim_id": "B3-20261113-02846",
+            "stratum": "hard",
+            "key": "130500.00",
+            "deductible_and_co_pay_first": "145000.00",
+            "difference": "14500.00"
+          },
+          {
+            "claim_id": "B3-20261113-03213",
+            "stratum": "hard",
+            "key": "34000.00",
+            "deductible_and_co_pay_first": "134000.00",
+            "difference": "100000.00"
+          },
+          {
+            "claim_id": "B3-20261113-03313",
+            "stratum": "hard",
+            "key": "405000.00",
+            "deductible_and_co_pay_first": "453987.00",
+            "difference": "48987.00"
+          },
+          {
+            "claim_id": "B3-20261113-03741",
+            "stratum": "hard",
+            "key": "34200.00",
+            "deductible_and_co_pay_first": "63000.00",
+            "difference": "28800.00"
+          },
+          {
+            "claim_id": "B3-20261113-03892",
+            "stratum": "hard",
+            "key": "81000.00",
+            "deductible_and_co_pay_first": "102996.00",
+            "difference": "21996.00"
+          },
+          {
+            "claim_id": "B3-20261113-04453",
+            "stratum": "hard",
+            "key": "60300.00",
+            "deductible_and_co_pay_first": "81139.50",
+            "difference": "20839.50"
+          },
+          {
+            "claim_id": "B3-20261113-04528",
+            "stratum": "hard",
+            "key": "247500.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "52500.00"
+          },
+          {
+            "claim_id": "B3-20261113-04688",
+            "stratum": "hard",
+            "key": "360000.00",
+            "deductible_and_co_pay_first": "384152.00",
+            "difference": "24152.00"
+          },
+          {
+            "claim_id": "B3-20261113-04881",
+            "stratum": "hard",
+            "key": "36000.00",
+            "deductible_and_co_pay_first": "65000.00",
+            "difference": "29000.00"
+          },
+          {
+            "claim_id": "B3-20261113-04920",
+            "stratum": "hard",
+            "key": "413100.00",
+            "deductible_and_co_pay_first": "450000.00",
+            "difference": "36900.00"
+          },
+          {
+            "claim_id": "B3-20261113-05436",
+            "stratum": "hard",
+            "key": "29700.00",
+            "deductible_and_co_pay_first": "90000.00",
+            "difference": "60300.00"
+          },
+          {
+            "claim_id": "B3-20261113-05677",
+            "stratum": "hard",
+            "key": "244800.00",
+            "deductible_and_co_pay_first": "306000.00",
+            "difference": "61200.00"
+          },
+          {
+            "claim_id": "B3-20261113-06185",
+            "stratum": "hard",
+            "key": "270000.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "30000.00"
+          },
+          {
+            "claim_id": "B3-20261113-06388",
+            "stratum": "hard",
+            "key": "252900.00",
+            "deductible_and_co_pay_first": "347449.50",
+            "difference": "94549.50"
+          }
+        ]
+      }
+    },
+    "b7_cases": {
+      "v1": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "keys_with_key": 200,
+        "would_move": 5,
+        "sum_difference": "121325.00",
+        "max_difference": "60000.00",
+        "min_difference": "729.00",
+        "rows": [
+          {
+            "claim_id": "B7-20261120-00020",
+            "stratum": "medium",
+            "key": "265500.00",
+            "deductible_and_co_pay_first": "266229.00",
+            "difference": "729.00"
+          },
+          {
+            "claim_id": "B7-20261120-00124",
+            "stratum": "medium",
+            "key": "240000.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "60000.00"
+          },
+          {
+            "claim_id": "B7-20261120-00151",
+            "stratum": "hard",
+            "key": "172800.00",
+            "deductible_and_co_pay_first": "192000.00",
+            "difference": "19200.00"
+          },
+          {
+            "claim_id": "B7-20261120-00158",
+            "stratum": "hard",
+            "key": "100000.00",
+            "deductible_and_co_pay_first": "125000.00",
+            "difference": "25000.00"
+          },
+          {
+            "claim_id": "B7-20261120-00170",
+            "stratum": "medium",
+            "key": "0.00",
+            "deductible_and_co_pay_first": "16396.00",
+            "difference": "16396.00"
+          }
+        ]
+      },
+      "v2_wait": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "keys_with_key": 200,
+        "would_move": 5,
+        "sum_difference": "121325.00",
+        "max_difference": "60000.00",
+        "min_difference": "729.00",
+        "rows": [
+          {
+            "claim_id": "B7-20261120-00020",
+            "stratum": "medium",
+            "key": "265500.00",
+            "deductible_and_co_pay_first": "266229.00",
+            "difference": "729.00"
+          },
+          {
+            "claim_id": "B7-20261120-00124",
+            "stratum": "medium",
+            "key": "240000.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "60000.00"
+          },
+          {
+            "claim_id": "B7-20261120-00151",
+            "stratum": "hard",
+            "key": "172800.00",
+            "deductible_and_co_pay_first": "192000.00",
+            "difference": "19200.00"
+          },
+          {
+            "claim_id": "B7-20261120-00158",
+            "stratum": "hard",
+            "key": "100000.00",
+            "deductible_and_co_pay_first": "125000.00",
+            "difference": "25000.00"
+          },
+          {
+            "claim_id": "B7-20261120-00170",
+            "stratum": "medium",
+            "key": "0.00",
+            "deductible_and_co_pay_first": "16396.00",
+            "difference": "16396.00"
+          }
+        ]
+      },
+      "v2_both": {
+        "claims": 200,
+        "engine_equals_stored_key": 200,
+        "keys_with_key": 200,
+        "would_move": 5,
+        "sum_difference": "121325.00",
+        "max_difference": "60000.00",
+        "min_difference": "729.00",
+        "rows": [
+          {
+            "claim_id": "B7-20261120-00020",
+            "stratum": "medium",
+            "key": "265500.00",
+            "deductible_and_co_pay_first": "266229.00",
+            "difference": "729.00"
+          },
+          {
+            "claim_id": "B7-20261120-00124",
+            "stratum": "medium",
+            "key": "240000.00",
+            "deductible_and_co_pay_first": "300000.00",
+            "difference": "60000.00"
+          },
+          {
+            "claim_id": "B7-20261120-00151",
+            "stratum": "hard",
+            "key": "172800.00",
+            "deductible_and_co_pay_first": "192000.00",
+            "difference": "19200.00"
+          },
+          {
+            "claim_id": "B7-20261120-00158",
+            "stratum": "hard",
+            "key": "100000.00",
+            "deductible_and_co_pay_first": "125000.00",
+            "difference": "25000.00"
+          },
+          {
+            "claim_id": "B7-20261120-00170",
+            "stratum": "medium",
+            "key": "0.00",
+            "deductible_and_co_pay_first": "16396.00",
+            "difference": "16396.00"
+          }
+        ]
+      }
+    },
+    "note": "would_move = payable with the deductible and co-pay applied before the sum-insured cap (cover_type top_up) minus the stored key; keys unchanged"
+  },
+  "d2_d3_policy_wording_carve_outs": {
+    "differential_billing": {
+      "documents": 19,
+      "standalone_hospitalisation": 17,
+      "insurers": {
+        "care_health": 13,
+        "aditya_birla_health": 4,
+        "oriental": 1,
+        "star_health": 1
+      },
+      "rows": [
+        {
+          "doc_id": "c7129fd19a356f30",
+          "insurer": "care_health",
+          "product": "Care Heart",
+          "category": "hospitalisation",
+          "page": 2,
+          "clause_id": "c7129fd19a35:c4.p22",
+          "excerpt": "Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 2.2.30 Activities of Daily Living are (a) Washing: the ability to wash in the bath or shower(including getting into and out of the bath or show"
+        },
+        {
+          "doc_id": "a8d3fe2acd658891",
+          "insurer": "care_health",
+          "product": "Care Plus",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "a8d3fe2acd65:c1.p24",
+          "excerpt": " expenses as charged by the Hospital where the Insured Person availed medical treatment; (b) Fees charged by surgeon, anesthetist, Medical Practitioner; Note: Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 3. Benefits Covered Under The Policy: General Conditions Applicable To All The Benefits And Optional Benefits 1. Benefits / Optional Benefits ("
+        },
+        {
+          "doc_id": "2ed123866ffe89b0",
+          "insurer": "care_health",
+          "product": "Care Supreme",
+          "category": "hospitalisation",
+          "page": 6,
+          "clause_id": "2ed123866ffe:c40.p1",
+          "excerpt": "nses shall not be part of 'associate medical expenses': a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics 2. Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 2.2.3. Ambulance means a vehicle (Road/Air) operated by a licensed/ authorized service provider and equipped for the transport and paramedical "
+        },
+        {
+          "doc_id": "9adc5eb689f0c9da",
+          "insurer": "care_health",
+          "product": "Ultimate Care",
+          "category": "hospitalisation",
+          "page": 11,
+          "clause_id": "9adc5eb689f0:c54",
+          "excerpt": "nses shall not be part of \u2018associate medical expenses\u2019: a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics 2. Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category."
+        },
+        {
+          "doc_id": "72dc49b74c063a75",
+          "insurer": "care_health",
+          "product": "Group Care",
+          "category": "hospitalisation",
+          "page": 4,
+          "clause_id": "72dc49b74c06:c57.p1",
+          "excerpt": " expenses as charged by the Hospital where the Insured Person availed medical treatment; (b) Fees charged by surgeon, anesthetist, Medical Practitioner; Note: Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 3. Scope of Cover Benefit - Hospitalization Expenses If an Insured Member is diagnosed with an Illness or suffers an Injury during the Cover Pe"
+        },
+        {
+          "doc_id": "25b83dc373e9eabd",
+          "insurer": "care_health",
+          "product": "Group Care 360\u02da",
+          "category": "hospitalisation",
+          "page": 10,
+          "clause_id": "25b83dc373e9:c2.p22",
+          "excerpt": " or remuneration by an Insurance Company, for the purposes of providing health services. (b) Fees charged by surgeon, anesthetist, Medical Practitioner; Note: Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 'Outside India': The following definitions are redefined: (a) has qualified nursing staff under its employment round the clock; 1.2.56 Hospital"
+        },
+        {
+          "doc_id": "63e1172bbb1a8131",
+          "insurer": "care_health",
+          "product": "Group Global Care",
+          "category": "hospitalisation",
+          "page": 11,
+          "clause_id": "63e1172bbb1a:c80",
+          "excerpt": " expenses as charged by the Hospital where the Insured Member availed medical treatment; (b) Fees charged by surgeon, anesthetist, Medical Practitioner; Note: Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category 'Outside India': The following definitions are redefined:"
+        },
+        {
+          "doc_id": "02aa51777a8769d0",
+          "insurer": "care_health",
+          "product": "Senior Health Advantage",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "02aa51777a87:c2.p4",
+          "excerpt": "Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. c. Cost of diagnostics 2.2.4. Ambulance means a vehicle (Road/Air) operated by a licensed/ authorized service provider and equipped for the tra"
+        },
+        {
+          "doc_id": "2ad1216c9c81bd7d",
+          "insurer": "care_health",
+          "product": "Senior Health Advantage",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "2ad1216c9c81:c2.p4",
+          "excerpt": "Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 2.2.4. Ambulance means a vehicle (Road/Air) operated by a licensed/ authorized service provider and equipped for the transport and paramedical "
+        },
+        {
+          "doc_id": "a52f33cc10034bfe",
+          "insurer": "care_health",
+          "product": "Super Mediclaim",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "a52f33cc1003:c1.p39",
+          "excerpt": " expenses as charged by the Hospital where the Insured Person availed medical treatment; (b) Fees charged by surgeon, anesthetist, Medical Practitioner; Note: Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 2.2.32 Installment:"
+        },
+        {
+          "doc_id": "f7c50e9fa20abaf2",
+          "insurer": "care_health",
+          "product": "Supreme Enhance",
+          "category": "hospitalisation",
+          "page": 6,
+          "clause_id": "f7c50e9fa20a:c40.p1",
+          "excerpt": "nses shall not be part of 'associate medical expenses': a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics 2. Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 2.2.3. Ambulance means a vehicle (Road/Air) operated by a licensed/ authorized service provider and equipped for the transport and paramedical "
+        },
+        {
+          "doc_id": "28c0b6b96e4dc26e",
+          "insurer": "care_health",
+          "product": "Ultimate Joy",
+          "category": "hospitalisation",
+          "page": 11,
+          "clause_id": "28c0b6b96e4d:c53",
+          "excerpt": " expenses as charged by the Hospital where the Insured Person availed medical treatment; (b) Fees charged by surgeon, anesthetist, Medical Practitioner; Note: Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category."
+        },
+        {
+          "doc_id": "d0eeff62adc29d61",
+          "insurer": "aditya_birla_health",
+          "product": "Group Activ Health",
+          "category": "hospitalisation",
+          "page": 10,
+          "clause_id": "d0eeff62adc2:c15.p7",
+          "excerpt": "t of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges and \u2022 Proportionate deductions are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. 1.2 Day Care Treatment We will cover the Medical Expenses incurred on the Insured Person\u2019s Day Care Treatment during the Policy Period followin"
+        },
+        {
+          "doc_id": "39e454dea561b744",
+          "insurer": "aditya_birla_health",
+          "product": "Activ Fit (Young Adult Product)",
+          "category": "hospitalisation",
+          "page": 6,
+          "clause_id": "39e454dea561:c77.p4",
+          "excerpt": "Rent of the entitled room category to the Room Rent actually incurred. (iii) Proportionate deductions are not applicable for ICU charges. (iv) Such proportionate deductions, if any, will not be applied in respect of the Hospitals which do not follow differential billing, or for those Associated Medical Expenses in respect of which differential billing is not adopted based on the room category. (b). Daily Cash Bene\ufb01t (Shared Accommodation) Section C. Bene\ufb01ts Covered Under the Policy pay the daily cash bene\ufb01t speci\ufb01e"
+        },
+        {
+          "doc_id": "d16a38a64b32a962",
+          "insurer": "aditya_birla_health",
+          "product": "Super Health Plus Top up",
+          "category": "hospitalisation",
+          "page": 4,
+          "clause_id": "d16a38a64b32:c63.p3",
+          "excerpt": "cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges. \u2022 Proportionate deductions are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. (b) Pre \u2013 hospitalization Medical Expenses:"
+        },
+        {
+          "doc_id": "c9baf8e38cb5b530",
+          "insurer": "aditya_birla_health",
+          "product": "Activ Health",
+          "category": "hospitalisation",
+          "page": 10,
+          "clause_id": "c9baf8e38cb5:c7.p7",
+          "excerpt": "nd consumables, cost of implants and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges. \u2022 Such proportionate deductions, if any, will not be applied in respect of the Hospitals which do not follow differential billing, or for those Associated Medical Expenses in respect of which differential billing is not adopted based on the room category. Sub-limits For Platinum - Essential Plan, treatment-wise sub-limits will apply as below, these limits are applicable per Po"
+        },
+        {
+          "doc_id": "8bb4bb302e23536c",
+          "insurer": "oriental",
+          "product": "Oriental ART & Surrogacy Policy",
+          "category": "narrow_hospitalisation",
+          "page": 16,
+          "clause_id": "8bb4bb302e23:c27",
+          "excerpt": "medical expenses will be considered in proportion to the eligible room rent / room category (eligibility as per policy terms) or actuals, whichever is less. Proportionate deduction shall not be applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category."
+        },
+        {
+          "doc_id": "88228777c86faaa7",
+          "insurer": "star_health",
+          "product": "Star Group OPD Care",
+          "category": "not_hospitalisation",
+          "page": 1,
+          "clause_id": "88228777c86f:c1.p25",
+          "excerpt": "Proportionate deductions are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room rent. b) ICU Charges, Surgeon, Anesthetist, Medical Practitioner, Consultants, Specialist Fees. c) Anesthesia, blood, oxygen, operation theatre charges, "
+        },
+        {
+          "doc_id": "a273ce33a0dd1cc5",
+          "insurer": "care_health",
+          "product": "Ultimate Care",
+          "category": "hospitalisation",
+          "page": 11,
+          "clause_id": "a273ce33a0dd:c54",
+          "excerpt": "nses shall not be part of \u2018associate medical expenses\u2019: a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics 2. Associate Medical Expenses are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category."
+        }
+      ]
+    },
+    "associated_medical_expenses_excludes": {
+      "documents": 19,
+      "standalone_hospitalisation": 17,
+      "insurers": {
+        "star_health": 4,
+        "niva_bupa": 3,
+        "aditya_birla_health": 10,
+        "oriental": 2
+      },
+      "rows": [
+        {
+          "doc_id": "12a4b013d4e975a8",
+          "insurer": "star_health",
+          "product": "Star Health Premier Insurance",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "12a4b013d4e9:c22.p1",
+          "excerpt": "vided by the Hospital / Nursing Home If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics. II(1) Cataract:"
+        },
+        {
+          "doc_id": "1faddea2d287db36",
+          "insurer": "niva_bupa",
+          "product": "Health Premia",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "1faddea2d287:c2.p2",
+          "excerpt": "e Policy Schedule, then We shall be liable to pay only a pro-rated portion of the total Associated Medical Expenses (including surcharge or taxes thereon) as per the following formula: (eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses Associated Medical Expenses shall include Room Rent, nursing charges for Hospitalization as an Inpatient excluding private nursing charges, Medical Practitioners\u2019 fees excluding any charges or fees for Standby Services, investigation and diagnostics procedures directly related to the current admission, operation theatre charges, ICU Charges. We will pay the visiting fees or consultation charges for any Medical Practitioner visiting the Insured Person only if: i. The Medical Practitioner\u2019s trea"
+        },
+        {
+          "doc_id": "65fa88838c14c193",
+          "insurer": "niva_bupa",
+          "product": "Heartbeat",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "65fa88838c14:c4.p2",
+          "excerpt": "e Policy Schedule, then We shall be liable to pay only a pro-rated portion of the total Associated Medical Expenses (including surcharge or taxes thereon) as per the following formula: (Eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses Associated Medical Expenses shall include Room Rent, nursing charges for Hospitalization as an Inpatient excluding private nursing charges, Medical Practitioners\u2019 fees excluding any charges or fees for Standby Services, investigation and diagnostics procedures directly related to the current admission, operation theatre charges, ICU Charges. We will pay the visiting fees or consultation charges for any Medical Practitioner visiting the Insured Person only if: i. The Medical Practitioner\u2019s trea"
+        },
+        {
+          "doc_id": "4bce1a10ebf35729",
+          "insurer": "niva_bupa",
+          "product": "content__dam__maxbupa__PDF__Heart-Beat__policy wording",
+          "category": "hospitalisation",
+          "page": 13,
+          "clause_id": "4bce1a10ebf3:c49",
+          "excerpt": "12.5 Associated Medical Expenses shall include Room Rent, nursing charges for Hospitalization as an Inpatient excluding private nursing charges, Medical Practitioners\u2019 fees excluding any charges or fees for Standby Services, investigation and diagnostics procedures directly related to the current admission, operation theatre charges and Intensive Care Unit charges."
+        },
+        {
+          "doc_id": "73ff738922e11968",
+          "insurer": "aditya_birla_health",
+          "product": "Activ One MAX",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "73ff738922e1:c35.p2",
+          "excerpt": "Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics. 7. Alzheimer\u2019s Disease: We will be covering the Unequivocal diagnosis of Alzheimer\u2019s disease (presenile dementia) before age 60 that has to be con\ufb01rmed by a consultant physician of bacterial meningitis that must be proven on analysis of the cerebr"
+        },
+        {
+          "doc_id": "83bc85d8b8c0b095",
+          "insurer": "aditya_birla_health",
+          "product": "Activ One NXT",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "83bc85d8b8c0:c35.p2",
+          "excerpt": "Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics. 7. Alzheimer\u2019s Disease: We will be covering the Unequivocal diagnosis of Alzheimer\u2019s disease (presenile dementia) before age 60 that has to be con\ufb01rmed by a consultant physician of bacterial meningitis that must be proven on analysis of the cerebr"
+        },
+        {
+          "doc_id": "233881d6a4361174",
+          "insurer": "aditya_birla_health",
+          "product": "Activ One VIP Plus",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "233881d6a436:c35.p2",
+          "excerpt": "Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics. 7. Alzheimer\u2019s Disease: We will be covering the Unequivocal diagnosis of Alzheimer\u2019s disease (presenile dementia) before age 60 that has to be con\ufb01rmed by a consultant physician of bacterial meningitis that must be proven on analysis of the cerebr"
+        },
+        {
+          "doc_id": "351b69e0dcafbdce",
+          "insurer": "aditya_birla_health",
+          "product": "Activ One VYTL",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "351b69e0dcaf:c35.p2",
+          "excerpt": "Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics. 7. Alzheimer\u2019s Disease: We will be covering the Unequivocal diagnosis of Alzheimer\u2019s disease (presenile dementia) before age 60 that has to be con\ufb01rmed by a consultant physician of bacterial meningitis that must be proven on analysis of the cerebr"
+        },
+        {
+          "doc_id": "d0eeff62adc29d61",
+          "insurer": "aditya_birla_health",
+          "product": "Group Activ Health",
+          "category": "hospitalisation",
+          "page": 4,
+          "clause_id": "d0eeff62adc2:c11.p11",
+          "excerpt": "nnexure to this Policy. 51. Associated Medical Expenses shall include Room Rent, Quali\ufb01ed Nurses\u2019 charges, Medical Practitioners\u2019 fees including surgeon/ anaesthetist/ specialist, within the same Hospital where the Insured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics 52. Bene\ufb01t means any bene\ufb01t shown in the Policy. 53. Certi\ufb01cate of Insurance means the certi\ufb01cate We issue to the Insured Person con\ufb01rming the Insured Person\u2019s cover under the Policy. 54. Critical Illness 1. PARKINSON\u2019S DISEASE The unequivocal diag"
+        },
+        {
+          "doc_id": "39e454dea561b744",
+          "insurer": "aditya_birla_health",
+          "product": "Activ Fit (Young Adult Product)",
+          "category": "hospitalisation",
+          "page": 4,
+          "clause_id": "39e454dea561:c53",
+          "excerpt": "52. Associated Medical Expenses Shall include the applicable nursing charges, operation theatre charges, fees of Medical Practitioner including surgeon/ anesthetist/ specialist within the same Hospital where the Insured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics."
+        },
+        {
+          "doc_id": "d16a38a64b32a962",
+          "insurer": "aditya_birla_health",
+          "product": "Super Health Plus Top up",
+          "category": "hospitalisation",
+          "page": 4,
+          "clause_id": "d16a38a64b32:c63.p3",
+          "excerpt": "ction \u201cAssociated Medical Expenses\u201d shall include - Room Rent, nursing charges, operation theatre charges, fees of Medical Practitioner including surgeon/ anaesthetist/ specialist within the same Hospital where the Insured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges. \u2022 Proportionate deductions are not applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not ad"
+        },
+        {
+          "doc_id": "c9baf8e38cb5b530",
+          "insurer": "aditya_birla_health",
+          "product": "Activ Health",
+          "category": "hospitalisation",
+          "page": 10,
+          "clause_id": "c9baf8e38cb5:c7.p7",
+          "excerpt": "t \u201cAssociated Medical Expenses\u201d shall include the applicable nursing charges, operation theatre charges, fees of Medical Practitioner including surgeon / anaesthetist / specialist within the same Hospital where the Insured Person has been admitted. \u201cAssociated Medical Expenses\u201d does not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics. \u2022 Proportionate deductions are not applicable for ICU charges. \u2022 Such proportionate deductions, if any, will not be applied in respect of the Hospitals which do not follow differential billing, or for those Associated Medical Expenses in respect o"
+        },
+        {
+          "doc_id": "c0275f3ac44d7d1a",
+          "insurer": "aditya_birla_health",
+          "product": "Diamond",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "c0275f3ac44d:c1.p3",
+          "excerpt": "e proportion of the total Associated Medical Expenses (including surcharge or taxes thereon) in the proportion of the difference between the Room Rent of the entitled room category to the Room Rent actually incurred. For the purpose of this Section \u201cAssociated Medical Expenses\u201d shall include - Room Rent, nursing charges, operation theatre charges, fees of Medical Practitioner/surgeon/ anaesthetist/ specialist and diagnostic tests conducted within the same Hospital where the Insured Person has been admitted. 3) If the Insured Person is admitted in an ICU category/limit that is higher or where the charges are higher than those specified in the Policy Schedule / Product B"
+        },
+        {
+          "doc_id": "0d5808eb960a557b",
+          "insurer": "aditya_birla_health",
+          "product": "Activ One VIP",
+          "category": "hospitalisation",
+          "page": 5,
+          "clause_id": "0d5808eb960a:c35.p2",
+          "excerpt": "Associated Medical Expenses does not include cost of pharmacy and consumables, cost of implants and medical devices, and cost of diagnostics. 7. Alzheimer\u2019s Disease: We will be covering the Unequivocal diagnosis of Alzheimer\u2019s disease (presenile dementia) before age 60 that has to be con\ufb01rmed by a consultant physician of bacterial meningitis that must be proven on analysis of the cerebr"
+        },
+        {
+          "doc_id": "9dcb37dbebc9e6d6",
+          "insurer": "oriental",
+          "product": "OSSSP",
+          "category": "hospitalisation",
+          "page": 50,
+          "clause_id": "9dcb37dbebc9:c228",
+          "excerpt": " in a room where the room category or the Room Rent incurred is higher than the eligibility as specified in the Policy Schedule/ Certificate of Insurance, then the Policyholder/ Insured Person shall bear a ratable proportion of the total & specified Associated Medical Expenses (including surcharge or taxes thereon) in the proportion of the difference between the Room Rent of the entitled room category/eligible Room Rent to the Room Rent actually incurred However, this will not be applicable in respect of Medicines/Pharmacy/ Drugs, Consumables, Medical Devices/ implants and Cost of Diagnostics"
+        },
+        {
+          "doc_id": "8bb4bb302e23536c",
+          "insurer": "oriental",
+          "product": "Oriental ART & Surrogacy Policy",
+          "category": "narrow_hospitalisation",
+          "page": 1,
+          "clause_id": "8bb4bb302e23:c2.p10",
+          "excerpt": "ng treatment in a hospital. If the insured person chooses a higher room category above the eligibility defined in the policy, then proportionate deduction will apply on the Associated medical expenses in addition to the difference in room rent. Such Associated medical expenses do not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics. Also, proportionate deduction shall not be applied on ICU charges."
+        },
+        {
+          "doc_id": "a8c45d23cf55f1c0",
+          "insurer": "star_health",
+          "product": "Star Net Plus",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "a8c45d23cf55:c1.p7",
+          "excerpt": " treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics Claims ratio: Claims ratio means the ratio of amounts paid (or outstanding) including claims cost, if any, to the premium paid Company: Company means Star Health and Allied Insurance Company Limited Diagnosis:"
+        },
+        {
+          "doc_id": "df840a17fa2f89b0",
+          "insurer": "star_health",
+          "product": "Star Group Health Insurance",
+          "category": "hospitalisation",
+          "page": 1,
+          "clause_id": "df840a17fa2f:c1.p14",
+          "excerpt": " treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics. Basic Sum Insured: Basic Sum Insured wherever it appears shall mean the amount of insurance for which the premium has been paid. Where coverage is on individual basis / family floater basis the sum insured is the amount shown against each individu"
+        },
+        {
+          "doc_id": "88228777c86faaa7",
+          "insurer": "star_health",
+          "product": "Star Group OPD Care",
+          "category": "not_hospitalisation",
+          "page": 1,
+          "clause_id": "88228777c86f:c1.p13",
+          "excerpt": " treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics. Certificate of Insurance means that portion of the Policy which sets out personal details of Insured Person, the type and plan of insurance cover in force, the Policy duration and sum insured etc any Annexure or Endorsement to it, shall also be a "
+        }
+      ]
+    },
+    "either": {
+      "documents": 32,
+      "standalone_hospitalisation": 30
+    }
+  },
+  "d2_d3_d4_demo_claim": {
+    "differential_billing": {
+      "yes": {
+        "payable": 148275.0,
+        "steps": [
+          [
+            "non_payable_items",
+            4500.0
+          ],
+          [
+            "room_rent_cap",
+            20000.0
+          ],
+          [
+            "room_rent_proportionate",
+            71750.0
+          ],
+          [
+            "co_pay",
+            16475.0
+          ]
+        ],
+        "gate": [
+          148274.5,
+          212850.5
+        ]
+      },
+      "unknown": {
+        "payable": 148275.0,
+        "steps": [
+          [
+            "non_payable_items",
+            4500.0
+          ],
+          [
+            "room_rent_cap",
+            20000.0
+          ],
+          [
+            "room_rent_proportionate",
+            71750.0
+          ],
+          [
+            "co_pay",
+            16475.0
+          ]
+        ],
+        "gate": [
+          148274.5,
+          212850.5
+        ]
+      },
+      "no": {
+        "payable": 212850.0,
+        "steps": [
+          [
+            "non_payable_items",
+            4500.0
+          ],
+          [
+            "room_rent_cap",
+            20000.0
+          ],
+          [
+            "co_pay",
+            23650.0
+          ]
+        ],
+        "gate": [
+          148274.5,
+          212850.5
+        ]
+      }
+    },
+    "diagnostics_also_spared": {
+      "payable": 157500.0,
+      "steps": [
+        [
+          "non_payable_items",
+          4500.0
+        ],
+        [
+          "room_rent_cap",
+          20000.0
+        ],
+        [
+          "room_rent_proportionate",
+          61500.0
+        ],
+        [
+          "co_pay",
+          17500.0
+        ]
+      ]
+    },
+    "fig_7_2": {
+      "room_ratio": 0.5,
+      "scaled_heads": [
+        "doctor",
+        "investigation",
+        "nursing",
+        "ot"
+      ],
+      "variants": {
+        "above_cap_as_billed": {
+          "billed": 261000.0,
+          "insurer_pays": 148275.0,
+          "policyholder_pays": 112725.0
+        },
+        "eligible_room_same_associated_charges": {
+          "billed": 241000.0,
+          "insurer_pays": 212850.0,
+          "policyholder_pays": 28150.0
+        },
+        "eligible_room_associated_charges_scaled_by_room_ratio": {
+          "billed": 169250.0,
+          "insurer_pays": 148275.0,
+          "policyholder_pays": 20975.0
+        }
+      }
+    }
+  },
+  "d5_annexure_counts": {
+    "repo_table": {
+      "list_i_not_payable": 67,
+      "list_ii_part_of_room_charge": 37,
+      "list_iii_part_of_procedure": 23,
+      "list_iv_part_of_treatment": 18
+    },
+    "repo_total": 145,
+    "circular_counted_from_text": {
+      "list_i_optional_items": 68,
+      "list_ii_subsumed_into_room_charges": 37,
+      "list_iii_subsumed_into_procedure_charges": 23,
+      "list_iv_subsumed_into_costs_of_treatment": 18
+    },
+    "circular_total": 146,
+    "circular": "IRDAI/HLT/REG/CIR/193/07/2020, Section 1, Annexure I, pp. 26-31 of 155",
+    "missing_from_table": "List I item 67, AMBULANCE (p. 28); applied by bima.engine.ambulance",
+    "list_i_heading": "LIST - I: Items that may be offered as optional items - Items specified in the list are the Optional Items to which Insurers may offer coverage (p. 26)",
+    "lists_ii_iv_heading": "Where the costs are to be subsumed into the room charges specified in List - II or procedure charges specified in List III or costs of treatment (including costs of diagnostics) specified in List IV, all claims shall be settled in accordance to the terms and conditions of the policy contract (p. 28)"
+  },
+  "d5_consumables_covers": {
+    "pattern": "Claim Shield|Claim Safeguard|Claim Guard|Consumables Cover|Coverage for Non-?\\s?medical Items|will cover non-payable items|non-payable items (?:are |as mentioned [^.]{0,60})?covered",
+    "documents": 28,
+    "standalone_hospitalisation": 24,
+    "add_on": 4,
+    "insurers": {
+      "star_health": 8,
+      "care_health": 9,
+      "niva_bupa": 11
+    },
+    "engine_input": "none: List I-IV lines are always deducted",
+    "rows": [
+      {
+        "doc_id": "31a00d0ec8e49011",
+        "insurer": "star_health",
+        "product": "Smart Health Pro",
+        "category": "hospitalisation",
+        "page": 3,
+        "excerpt": "18. Coverage for Non-medical Items: Items as per List I will become payable If there is an admissible claim under the policy for inpatient / day care treatment. III(4)"
+      },
+      {
+        "doc_id": "cfd68b19911fba89",
+        "insurer": "star_health",
+        "product": "Star Extra Protect Add On Cover",
+        "category": "add_on",
+        "page": 1,
+        "excerpt": "ite room) Above 20,00,000/- (as per base policy) Any Room C Section \u2013 I (1) 2. \u0007Claim Guard (Consumables Cover): If there is an admissible claim under the Base Policy, then the expenses towards the items mentioned will become payable C Section \u2013 I (2) 3. \u0007Enhanced Limit for Modern Treatment"
+      },
+      {
+        "doc_id": "fdb48e0556c84d28",
+        "insurer": "star_health",
+        "product": "Star Flexi",
+        "category": "add_on",
+        "page": 1,
+        "excerpt": "Canada through Our overseas travel assistance partner on cashless basis. C (19) Consumables Cover: Items as per List 1 (68 items) shall be covered up to Base Policy Sum Insured. C (20) Consumables Cover - Comprehensive: Items as per List I, II, III, and IV shall be covered up to Base Policy Sum I"
+      },
+      {
+        "doc_id": "9b577e1226bbfde5",
+        "insurer": "star_health",
+        "product": "Star Health Assure Insurance",
+        "category": "hospitalisation",
+        "page": 5,
+        "excerpt": "27. Coverage for Non-medical Items (Consumables): If there is an admissible claim under the policy, the Items specified in the policy as per List I will become payable. B(27) 28. \u0007Treatment in Valuable Service Providers Network: In th"
+      },
+      {
+        "doc_id": "12a4b013d4e975a8",
+        "insurer": "star_health",
+        "product": "Star Health Premier Insurance",
+        "category": "hospitalisation",
+        "page": 1,
+        "excerpt": "ses incurred on treatment of cataract is covered upto specified limits II(5) 4. Coverage for Non-medical Items: If there is an admissible claim under the policy, then Items as per List I will be become payable specified in the policy II(6) CUSTOMER INFORMATION SHEET / KNOW YOUR POLICY This document provides k"
+      },
+      {
+        "doc_id": "5cc0527f00713c97",
+        "insurer": "star_health",
+        "product": "Star Women Care Insurance",
+        "category": "hospitalisation",
+        "page": 1,
+        "excerpt": "e mother in the hospital II(2) 3. All Day Care Procedures are covered II(5) 4. \u0007Coverage for Non-medical Items: If there is an admissible claim under the policy, specified Non \u2013 medical Items will become payable II(6) Refer Policy Schedule attached with this document Refer Policy Schedule attached with this d"
+      },
+      {
+        "doc_id": "2e00f24e049bf6df",
+        "insurer": "star_health",
+        "product": "Super Star",
+        "category": "hospitalisation",
+        "page": 1,
+        "excerpt": "ils, please refer the Policy Schedule. Smart Network III(1) Quick Shield III(2) Coverage for Non-medical Items (Consumables) III(3) Future Shield III(4) Maternity Expenses III(5) Women Care III(6) High-end diagnostics III(7) Policy Coverage (What the policy covers) Personal Accident Cover III(8) Annual Health"
+      },
+      {
+        "doc_id": "73dcde9a4aaa4727",
+        "insurer": "star_health",
+        "product": "Young Star Extra Protect Add On Cover V2",
+        "category": "add_on",
+        "page": 1,
+        "excerpt": "he category of suite room) Above 20,00,000/- (as per base policy) Any Room C(1) Claim Guard (Coverage for Non-medical Items (Consumables)) : If there is an admissible claim under the Base Policy, then the expenses towards the items mentioned will become payable C(2) Enhanced Limit for Moder"
+      },
+      {
+        "doc_id": "066cee9ae50de800",
+        "insurer": "care_health",
+        "product": "Care Advanced",
+        "category": "add_on",
+        "page": 2,
+        "excerpt": "1. Claim Shield+ List of items (list I, II, III and IV under Annexure I ) excluded under Base Policy shall be covered up to applicable Base Policy Sum Insured"
+      },
+      {
+        "doc_id": "0ee0258712855b18",
+        "insurer": "care_health",
+        "product": "Care Supreme",
+        "category": "hospitalisation",
+        "page": 5,
+        "excerpt": "17. Claim Shield: Specified non-payable items covered are covered up to Sum Insured."
+      },
+      {
+        "doc_id": "2ed123866ffe89b0",
+        "insurer": "care_health",
+        "product": "Care Supreme",
+        "category": "hospitalisation",
+        "page": 8,
+        "excerpt": "le on the Benefits namely under Hospitalization Expenses, Road Ambulance Cover, Claim Shield, Plus, Benefit and Air Ambulance Cover. 4. The Co-payment proportion ( If opted ) shall be borne by the Insured Person on each Claim which will be applicable on Benefits namely Hospitalization Expens"
+      },
+      {
+        "doc_id": "34cb88caaf8847a7",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "page": 1,
+        "excerpt": "can be utilized once during entire Policy Period for a single claim. 3.2.10 11. Claim Shield: Specified non-payable items are covered up to Sum Insured. 3.2.11 12. Inflation Shield: Sum Insured shall increase on cumulative basis at each renewal on the basis of inflation rate in previous year"
+      },
+      {
+        "doc_id": "9adc5eb689f0c9da",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "page": 15,
+        "excerpt": "matic Recharge, Loyalty Boost, Unlimited Bonus, Infinity Bonus, Unlimited Care, Claim Shield, Inflation Shield, Tenure Multiplier, Plus Benefit. 5. The Co-payment proportion (If opted) shall be borne by the Insured Person on each Claim which will be applicable on Benefits namely Hospitalizat"
+      },
+      {
+        "doc_id": "b6d9630a263af9f1",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "page": 1,
+        "excerpt": "31st day of Policy start date after serving Initial wait period of 30 days. 11. Claim Shield: Specified non-payable items are covered up to Sum Insured. 3.2.11 12. Inflation Shield: Sum Insured shall increase on cumulative basis at each renewal on the basis of inflation rate in previous year"
+      },
+      {
+        "doc_id": "1665b0351ab8635e",
+        "insurer": "care_health",
+        "product": "Ultimate Joy",
+        "category": "hospitalisation",
+        "page": 1,
+        "excerpt": "continuous renewal of Policy. Note: Shall not reduce in case of claim. 3.2.5 6. Claim Shield: Specified non-payable items as mentioned in list I in Annexure I to Policy wordings are covered up to Sum Insured. 3.2.6 7. Claim Shield+: Specified non-payable items as mentioned in list I, II, III"
+      },
+      {
+        "doc_id": "28c0b6b96e4dc26e",
+        "insurer": "care_health",
+        "product": "Ultimate Joy",
+        "category": "hospitalisation",
+        "page": 16,
+        "excerpt": "rge, AYUSH Treatments, Cumulative Bonus and Optional Benefits \u2013 Infinity Bonus, Claim Shield, Claim Shield+, Tenure Multiplier, Inflation Shield. 6. Deductible Option (if opted) is applicable on the Benefits namely Hospitalization Expenses, Pre Hospitalization Medical Expenses and Post Hospi"
+      },
+      {
+        "doc_id": "160fcfe89745cdb3",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 6,
+        "excerpt": "l for a minimum period of 48 hours continuously. 4.3 Safeguard What is covered: Claim Safeguard:"
+      },
+      {
+        "doc_id": "ecb9091c62ef48f5",
+        "insurer": "niva_bupa",
+        "product": "Aspire",
+        "category": "hospitalisation",
+        "page": 12,
+        "excerpt": "4.1.20.1.1. Claim Safeguard: We will cover non-payable items mentioned in \u2018List I \u2013 Expenses not covered\u2019 of Annexure I\u2019. Clause 2.1.37 for Reasonable and Customary Charges will still apply."
+      },
+      {
+        "doc_id": "80df62fbb625ac0f",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 16,
+        "excerpt": "5.3. Safeguard What is covered: a. Claim Safeguard: If We have accepted a Hospitalization claim under Section 4, then the items which are not payable as per List I \u2013 \u2018Expenses not covered\u2019 under Annexure II related to that particular claim will becom"
+      },
+      {
+        "doc_id": "ea422d346f408aef",
+        "insurer": "niva_bupa",
+        "product": "ReAssure 2.0",
+        "category": "hospitalisation",
+        "page": 9,
+        "excerpt": "4.17.1. Claim Safeguard+: We will cover non-payable items mentioned in \u2018List I,II,III,IV of Annexure I\u2019. Clause 2.1.36 for Reasonable and Customary Charges will still apply."
+      },
+      {
+        "doc_id": "f187fca7e07842df",
+        "insurer": "niva_bupa",
+        "product": "ReAssure 2.0",
+        "category": "hospitalisation",
+        "page": 9,
+        "excerpt": "4.16.1. Claim Safeguard+: We will cover non-payable items mentioned in \u2018List I,II,III,IV of Annexure I\u2019. Clause 2.1.33 for Reasonable and Customary Charges will still apply."
+      },
+      {
+        "doc_id": "e15000a42b5605d9",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 12,
+        "excerpt": "5.3. Safeguard What is covered: Claim Safeguard: If We have accepted a Hospitalization claim under Section 4, then the items which are not payable as per List I \u2013 \u2018Expenses not covered\u2019 under Annexure II related to that particular claim will becom"
+      },
+      {
+        "doc_id": "e970f2d6593535b5",
+        "insurer": "niva_bupa",
+        "product": "Aspire",
+        "category": "hospitalisation",
+        "page": 15,
+        "excerpt": "4.1.20. Safeguard 4.1.20.1.1. \u0007Claim Safeguard: We will cover non-payable items mentioned in \u2018List I \u2013 Expenses not covered\u2019 of Annexure I\u2019. Clause 2.1.37 for Reasonable and Customary Charges will still apply."
+      },
+      {
+        "doc_id": "bd00c98a432db2c3",
+        "insurer": "niva_bupa",
+        "product": "ReAssure 2.0",
+        "category": "hospitalisation",
+        "page": 13,
+        "excerpt": "4.16. Safeguard 4.16.1. Claim Safeguard: We will cover non-payable items mentioned in \u2018List I \u2013 Expenses not covered\u2019 of Annexure I\u2019. Clause 2.1.37 for Reasonable and Customary Charges will still apply. 4.16.2. Booster+ Safeguard: Booster+"
+      },
+      {
+        "doc_id": "366e08afe7e9b712",
+        "insurer": "niva_bupa",
+        "product": "ReAssure",
+        "category": "hospitalisation",
+        "page": 20,
+        "excerpt": "5.3. Safeguard a. Claim Safeguard: If We have accepted a Hospitalization claim under Section 4, then the items which are not payable as per List I \u2013 \u2018Expenses not covered\u2019 under Annexure II related to that particular claim will becom"
+      },
+      {
+        "doc_id": "e33a168ae932ad5b",
+        "insurer": "niva_bupa",
+        "product": "ReAssure 3.0",
+        "category": "hospitalisation",
+        "page": 17,
+        "excerpt": "4.17. Claim Safeguard+ We will cover non-payable items mentioned in \u2018List I, II, III, IV of Annexure I. Clause 2.1.37 for Reasonable and Customary Charges will still apply."
+      },
+      {
+        "doc_id": "c8a55619e1003300",
+        "insurer": "niva_bupa",
+        "product": "RISE",
+        "category": "hospitalisation",
+        "page": 9,
+        "excerpt": "4.2.3. Safeguard a. Claim Safeguard: Items in mentioned in Annexure 1 in \u2018List I \u2013 Expenses not covered\u2019 of non-payable items will be covered. However, the charges for the same must be Reasonable and Customary Charges (Clause 2.1.34) w"
+      },
+      {
+        "doc_id": "a273ce33a0dd1cc5",
+        "insurer": "care_health",
+        "product": "Ultimate Care",
+        "category": "hospitalisation",
+        "page": 19,
+        "excerpt": "enefits \u2013 Infinity Bonus, Unlimited Automatic Recharge Booster, Unlimited Care, Claim Shield, Inflation Shield, Tenure Multiplier, Plus Benefit, Cancer Care 5. The Co-payment proportion (If opted) shall be borne by the Insured Person on each Claim which will be applicable on Benefits namely "
+      }
+    ]
+  },
+  "cost_usd": 0,
+  "_provenance": {
+    "script": "scripts\\review_rd_evidence.py",
+    "argv": [],
+    "git": {
+      "commit": "f8cd9b035121",
+      "dirty": false,
+      "branch": "lead/rd"
+    },
+    "seed": null,
+    "utc": "2026-11-28T02:07:27+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\spec_product_lines.json": {
+        "exists": true,
+        "bytes": 54903,
+        "sha256": "57b585e85b804b4b"
+      },
+      "data\\processed\\clauses\\health_clauses.jsonl": {
+        "exists": true,
+        "bytes": 16468696,
+        "sha256": "a313b6043c48271d"
+      },
+      "prototype\\scenarios.json": {
+        "exists": true,
+        "bytes": 7312,
+        "sha256": "06e15ab7783fc227"
+      },
+      "data\\reference\\irdai_non_payable_items.csv": {
+        "exists": true,
+        "bytes": 8559,
+        "sha256": "c7ea49c3b20e6091"
+      },
+      "data\\benchmarks\\b3\\dev.json": {
+        "exists": true,
+        "bytes": 923828,
+        "sha256": "b4b7100cfa3404f1"
+      },
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "data\\benchmarks\\b3\\hard.json": {
+        "exists": true,
+        "bytes": 1601872,
+        "sha256": "837da3cecf665fbc"
+      },
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "data\\benchmarks\\b3\\keys_v2.json": {
+        "exists": true,
+        "bytes": 50417,
+        "sha256": "27cde50b2621498c"
+      },
+      "data\\benchmarks\\b7\\keys_v2.json": {
+        "exists": true,
+        "bytes": 22676,
+        "sha256": "7c6c9448a013503e"
+      }
+    }
+  }
+}
