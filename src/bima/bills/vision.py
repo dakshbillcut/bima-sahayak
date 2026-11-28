@@ -107,7 +107,7 @@ def parse_reply(text: str) -> tuple[list[dict], Decimal | None, str]:
 
 
 def has_key() -> bool:
-    from ..models.llm import load_key
+    from ..models.keyfile import load_key
     try:
         return bool(load_key())
     except RuntimeError:

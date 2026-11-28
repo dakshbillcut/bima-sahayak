@@ -335,7 +335,7 @@ The owner's laptop was not available to measure, so these are from the lab PC
 | `/api/adjudicate`, 17-line bill | under 100 ms |
 | Built frontend | 314 kB (90 kB gzipped), 28 Nov |
 | Install size, `requirements-demo.txt` | about 18 MB (15 MB, plus 3.4 MB for uharfbuzz since 27 Nov: the letter PDF with ₹ and Hindi) |
-| `bima-laptop.zip` contents | about 8 MB compressed, 421 files (a scratch build of 28 Nov; the data every screen reads, no models) |
+| `bima-laptop.zip` contents | about 8 MB compressed, 432 files (the A8 part 2 build of 28 Nov; the data every screen reads, no models). Checked by a clean unpack into a fresh venv with only `requirements-demo.txt`: the doctor says "The demo will run", `scripts/verify_bundle.py` passes, and every recorded endpoint answers (`tests/test_demo_minimal_install.py`) |
 
 The trained models (step 6b) add 442 MB on disk; the RAM they take while a
 model panel is open was not measured. The claim screen — the main demo — does

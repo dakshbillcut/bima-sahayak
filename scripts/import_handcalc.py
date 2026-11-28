@@ -211,7 +211,40 @@ def adjudicate_c3(path: Path, ids: list[str], test: dict, forms: dict, names: li
                                  "differ": [i for i in settled if i not in agree]},
         "engine_v_adjudicated_without_flagged": {"n": len(clean), "agree": len(clean_agree),
                                                  "ci": ci(len(clean_agree), len(clean))},
-        "answers": {i: (f"{v:.2f}" if v is not None else None) for i, v in answer.items()}}
+        "answers": {i: (f"{v:.2f}" if v is not None else None) for i, v in answer.items()},
+        "medical_confirmations": medical_confirmations(doc, verdicts, names),
+        "medical_confirmations_source": (doc.get("c3_medical") or {}).get("source")}
+
+
+def medical_confirmations(doc: dict, verdicts: dict, names: list[str]) -> dict:
+    """The owner's confirmations of a figure under one medical reading (``c3_medical``).
+
+    RUN_NEXT_28NOV item 1: a claim the two people confirmed under the keyword
+    sub-limit the sheet stated is confirmed at the medical figure, for that
+    reading only, because both notes already give it. Each entry must name a
+    v2 reading, equal the v2 key there, and be stated in every person's note;
+    otherwise the import stops. The page verdict stays the answer for v1."""
+    block = doc.get("c3_medical") or {}
+    keys = json.loads(KEYS_V2.read_text(encoding="utf-8"))["keys"]["test"] if block else {}
+    out = {}
+    for cid, c in block.items():
+        if cid == "source":
+            continue
+        if cid not in verdicts:
+            sys.exit(f"c3_medical names {cid}, which has no adjudication verdict")
+        if c.get("reading") not in ("v2_wait", "v2_both"):
+            sys.exit(f"{cid}: c3_medical reading must be v2_wait or v2_both")
+        value = Decimal(c["payable"])
+        if abs(value - Decimal(keys[cid][c["reading"]])) > TOL:
+            sys.exit(f"{cid}: confirmed {value} is not the {c['reading']} key {keys[cid][c['reading']]}")
+        fig = f"{value:,.2f}"
+        per = split_note(verdicts[cid]["note"], names)
+        if set(per) != set(names) or not all(fig in t for t in per.values()):
+            sys.exit(f"{cid}: every person's note must state {fig} to confirm it")
+        out[cid] = {"reading": c["reading"], "payable": f"{value:.2f}", "basis": c.get("basis", ""),
+                    "open": c.get("open", ""), "page_verdict": verdicts[cid]["verdict"],
+                    "page_answer": verdicts[cid]["adjudicated"]}
+    return out
 
 
 def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict | None) -> dict:
@@ -242,6 +275,15 @@ def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict 
                                    "differ": [i for i in answered if i not in agree]}
         if adjudication:
             ans = {i: Decimal(v) for i, v in adjudication["answers"].items() if v is not None}
+            confirmed = []
+            for i, c in (adjudication.get("medical_confirmations") or {}).items():
+                if c["reading"] == reading and i in ans:
+                    ans[i] = Decimal(c["payable"])
+                    confirmed.append({"claim_id": i, "confirmed": c["payable"],
+                                      "page_verdict": c["page_verdict"],
+                                      "page_answer": c["page_answer"], "basis": c["basis"],
+                                      "source": adjudication.get("medical_confirmations_source"),
+                                      "open": c["open"]})
             agree = [i for i in ans if abs(ans[i] - key[i]) <= TOL]
             clean = [i for i in ans if i not in AMBULANCE_AMBIGUITY]
             differ = []
@@ -258,7 +300,8 @@ def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict 
                                           "lead, 28 Nov 2026); the recorded verdict stands until "
                                           "they do")})
             cell["engine_v_adjudicated"] = {
-                "n": len(ans), "agree": len(agree), "ci": ci(len(agree), len(ans)), "differ": differ}
+                "n": len(ans), "agree": len(agree), "ci": ci(len(agree), len(ans)), "differ": differ,
+                "confirmed": confirmed}
             cell["engine_v_adjudicated_without_flagged"] = {
                 "n": len(clean), "agree": sum(i in agree for i in clean),
                 "ci": ci(sum(i in agree for i in clean), len(clean))}
@@ -304,6 +347,12 @@ def render_v2(v2: dict, names: list[str]) -> list[str]:
                 f"{d[f'engine_{r}']}"
                 + (" (both notes already give that figure)" if d["notes_state_v2_figure"]
                    and all(d["notes_state_v2_figure"].values()) else "") + ".")
+        for c in (v2[r].get("engine_v_adjudicated") or {}).get("confirmed", []):
+            out.append(
+                f"- {r}: `{c['claim_id']}`: **confirmed at {Decimal(c['confirmed']):,.2f} under the "
+                f"medical reading** ({c['source']}). {c['basis']} The adjudication page's verdict "
+                f"({c['page_verdict']}, {Decimal(c['page_answer']):,.2f}) stays the answer under "
+                f"the keyword reading the sheet stated. Open: {c['open']}")
     return out
 
 

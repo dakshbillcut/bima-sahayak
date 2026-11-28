@@ -328,3 +328,57 @@ def test_handcalc_scores_the_engine_on_the_v2_keys_too(tmp_path):
     assert e["differ"][0]["notes_state_v2_figure"] == {"alice": True}
     md = (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")
     assert "## Medical match (owner decision, 28 Nov 2026)" in md and "superseded" in md
+
+
+def test_handcalc_owner_confirms_the_medical_figure_for_one_reading(tmp_path):
+    """RUN_NEXT_28NOV item 1: a claim the two people confirmed under the keyword
+    sub-limit is confirmed at the medical figure for the v2_both reading only,
+    when both notes already give that figure. The page verdict stays for v1."""
+    kit = _kit("handcalc")
+    test = {c["claim_id"]: c for c in json.loads(
+        (ROOT / "data" / "benchmarks" / "b3" / "test.json").read_text(encoding="utf-8"))}
+    keys = json.loads((ROOT / "data" / "benchmarks" / "b3" / "keys_v2.json")
+                      .read_text(encoding="utf-8"))["keys"]["test"]
+    ids = kit["claim_ids"]
+    wait_moved = [i for i in ids if keys[i]["v2_wait"] != keys[i]["v1"]]
+    sub = next(i for i in ids if keys[i]["v2_both"] != keys[i]["v1"] and i not in wait_moved)
+    figure = f"{float(keys[sub]['v2_both']):,.2f}"
+    header = ["claim_id", "final_payable_rupees", "minutes", "repudiated", "notes"]
+    rows = [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids]
+    a = _write(tmp_path / "results_alice.csv", header, rows)
+    b = _write(tmp_path / "results_bob.csv", header, rows)
+    open_item = "Alice to check the one rule."
+
+    def write_adj(payable: str, bob_note: str) -> Path:
+        adj = tmp_path / "adj.json"
+        adj.write_text(json.dumps({"source": FAKE_MARK, "c3": {
+            sub: {"verdict": "confirm",
+                  "note": f"Alice: Keyword, as the sheet says. Medically {figure}. Bob: {bob_note}"},
+            **{w: {"verdict": "differ", "note": "Alice: Listed. So payable 0.00. "
+                                                "Bob: Listed. So payable 0.00."}
+               for w in wait_moved}},
+            "c3_medical": {"source": FAKE_MARK, sub: {
+                "reading": "v2_both", "payable": payable, "basis": "both notes give it",
+                "open": open_item}}}), encoding="utf-8")
+        return adj
+
+    adj = write_adj(keys[sub]["v2_both"], f"Word test. If it applied, {figure}.")
+    r = _run("import_handcalc.py", a, b, "--adjudication", adj, out=tmp_path / "out")
+    assert r.returncode == 0, r.stderr
+    res = json.loads((tmp_path / "out" / "b3_handcalc.json").read_text(encoding="utf-8"))
+    ad = res["adjudication"]
+    assert ad["answers"][sub] == f"{float(test[sub]['payable']):.2f}"     # v1: the page verdict
+    assert ad["medical_confirmations"][sub]["payable"] == keys[sub]["v2_both"]
+    e = res["v2"]["v2_both"]["engine_v_adjudicated"]
+    assert (e["agree"], e["n"], e["differ"]) == (len(ids), len(ids), [])
+    assert [c["claim_id"] for c in e["confirmed"]] == [sub]
+    assert res["v2"]["v2_wait"]["engine_v_adjudicated"]["agree"] == len(ids)
+    md = (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")
+    assert "confirmed at" in md and open_item in md and "Listed for the owner" not in md
+    # the confirmed figure must be the v2 key, and both notes must state it
+    adj = write_adj("1.00", f"Word test. If it applied, {figure}.")
+    assert _run("import_handcalc.py", a, b, "--adjudication", adj,
+                out=tmp_path / "out").returncode != 0
+    adj = write_adj(keys[sub]["v2_both"], "Word test, nothing more.")
+    assert _run("import_handcalc.py", a, b, "--adjudication", adj,
+                out=tmp_path / "out").returncode != 0

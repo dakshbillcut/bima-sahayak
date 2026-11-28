@@ -58,3 +58,31 @@ def test_the_doctor_survives_a_console_that_cannot_print_the_rupee_sign():
     assert b"Traceback" not in out.stderr, out.stderr.decode("cp1252", "replace")[-800:]
     assert out.returncode in (0, 1)
     assert b"the engine computes the demo claim" in out.stdout
+
+
+def test_the_openrouter_key_check_does_not_need_httpx(monkeypatch):
+    """A8 part 2 (clean unpack, 28 Nov): in a fresh venv with only
+    requirements-demo.txt, the doctor crashed with ModuleNotFoundError: httpx.
+    Its key check imported bima.models.llm, which imports the HTTP client at
+    module level, only to read one environment variable."""
+    import sys
+    monkeypatch.setitem(sys.modules, "httpx", None)
+    monkeypatch.delitem(sys.modules, "bima.models.llm", raising=False)
+    from bima.bills import vision
+    monkeypatch.setenv("OPENROUTER_API_KEY", "not-a-real-key")
+    assert vision.has_key() is True
+
+
+def test_the_doctor_runs_with_only_the_demo_requirements():
+    """The same crash end to end: the doctor run with httpx unimportable."""
+    import os
+    import sys
+    doctor = ROOT / "scripts" / "doctor.py"
+    code = ("import runpy, sys; sys.modules['httpx'] = None; "
+            f"sys.argv = [{str(doctor)!r}]; runpy.run_path({str(doctor)!r}, run_name='__main__')")
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "BIMA_MODE": "offline"}
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env,
+                         capture_output=True, timeout=300)
+    assert b"Traceback" not in out.stderr, out.stderr.decode("utf-8", "replace")[-800:]
+    assert out.returncode in (0, 1)
+    assert b"the engine computes the demo claim" in out.stdout

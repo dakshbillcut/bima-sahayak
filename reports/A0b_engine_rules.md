@@ -111,7 +111,17 @@ reshapes section E; Aditya Birla's text has no pre/post-hospitalisation period f
 
 ## 5. L9 and mixed stays
 
-Not settled; see `docs/REGULATORY_FINDINGS.md` §5 and §6. The engine default stays pharmacy,
+Not settled; see `docs/REGULATORY_FINDINGS.md` §5 and §6.
+
+The 2020 guideline (IRDAI/HLT/REG/CIR/194/07/2020, 22 July 2020, 123 pp., SHA-256
+`0f6d30de...cb0ee20`, in `data/manual/irdai/regulations/`) contains no rule on which heads a
+proportionate deduction may touch: the word "proportionate" does not occur in it (PyMuPDF text of
+every page, re-checked 28 Nov). Its only room or ICU cost-sharing text is the CIS template,
+Schedule 2, item 6 "LossSharing" (p. 44): "Expenses exceeding the following Sub-limits" / "Room /
+ICU charges beyond ----------". "Room rent" is only item 39 of the standard-definitions checklist
+(Annexure 7, FORM IRDAI-HLT-CLC, part VIII B (i), p. 107).
+
+The engine default stays pharmacy,
 consumables, implants, ambulance; the A4 audit keeps stating the rupees the default puts on
 investigations. A mixed ward-ICU stay is still priced on one rate and one limit.
 

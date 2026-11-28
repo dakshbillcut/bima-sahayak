@@ -1,0 +1,625 @@
+{
+  "synthetic": true,
+  "letters_file": "data/benchmarks/b7/letters_v2_medical.json",
+  "letters_sha256": "f0a1dd987011a871ee1e8876ad56a3677417bc2c4ce93afbd5a69e30c8228202",
+  "locked_letters_sha256": "a56ea8290a64372f69ecf9615c428e7705744b8bf1564de41a06ac78175d2ac3",
+  "keyword_reprice_reproduces_locked": "200 / 200",
+  "letters_changed_by_medical_match": [
+    "B7-20261120-00034",
+    "B7-20261120-00145",
+    "B7-20261120-00179",
+    "B7-20261120-00201",
+    "B7-20261120-00212",
+    "B7-20261120-00221",
+    "B7-20261120-00254"
+  ],
+  "letters_consistent_with_reference_v2_both": {
+    "k": 200,
+    "n": 200
+  },
+  "summary_old": {
+    "letters": 200,
+    "clean": 114,
+    "injections": {
+      "payable_marked_non_payable": 34,
+      "arithmetic": 32,
+      "consumables_excluded": 24,
+      "proportionate_scope": 3,
+      "copay_on_gross": 8
+    },
+    "wrongful_deductions": 69
+  },
+  "summary_new": {
+    "letters": 200,
+    "clean": 114,
+    "injections": {
+      "payable_marked_non_payable": 34,
+      "arithmetic": 32,
+      "consumables_excluded": 24,
+      "proportionate_scope": 3,
+      "copay_on_gross": 8
+    },
+    "wrongful_deductions": 69
+  },
+  "semantics": "frozen keys (ambulance as before L8(b)); medical match (v2_both)",
+  "runs_sha256": {
+    "ocr_llm_flashlite.rows.jsonl": "ef7aaab57610a2f4ca501e56c8385297ebb244a61098102859908430c6e86d8f",
+    "ocr_llm_haiku55.rows.jsonl": "393b85b945adcc566b072524c1ddd829e91fa17ed10a5b40cda0a0cc8fad52e6",
+    "ocr_rules.no_text.rows.jsonl": "aa62d9277d6d873e648f9ea1a283d26fc33c4628e64bc91f9c4eaed4b6e678f8",
+    "ocr_rules.rows.jsonl": "d43345bb33768dd4769f1465c9681c8351a6e003f11a53d536165592b804d554",
+    "ocr_rules.v1_partial.rows.jsonl": "7a1e38b56dff9c38625f8fe417bf35da6d4e8de25c9171a01e96417016cac347",
+    "truth.rows.jsonl": "3999f1f0836d1c3c58bb58853931a26697d85a4109da87fe6c6a8da5ad665b2f",
+    "truth_classified.rows.jsonl": "867e737274375dfb485e60f55cf94d8f572e4390774c0ab4b810e6de1a8d19f4",
+    "vision_flashlite.rows.jsonl": "487230764c38759e46e5f28585366aae9e1251ae330396587966708a68f14433",
+    "vision_haiku55.rows.jsonl": "84848cb21d891240792bed951db381abbe83c193b9ff51970db23a0e497d7c0e",
+    "vision_sonnet55.rows.jsonl": "e09fc292a0c92e2af6149d715b8a88f17b0f886b24f4a5614b56c2e978bc99a2"
+  },
+  "arms": {
+    "ocr_rules": {
+      "stored": {
+        "old_letters_v2_both": {
+          "payable_exact": 242,
+          "wrongful": {
+            "tp": 104,
+            "fp": 40,
+            "fn": 103,
+            "f1": 0.5926,
+            "f1_ci": [
+              0.4914,
+              0.6894
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 232,
+          "wrongful": {
+            "tp": 104,
+            "fp": 37,
+            "fn": 103,
+            "f1": 0.5977,
+            "f1_ci": [
+              0.4957,
+              0.6943
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 242,
+          "n": 600,
+          "wrongful": {
+            "tp": 104,
+            "fp": 37,
+            "fn": 103,
+            "f1": 0.5977,
+            "f1_ci": [
+              0.4957,
+              0.6943
+            ]
+          }
+        }
+      },
+      "current": {
+        "old_letters_v2_both": {
+          "payable_exact": 448,
+          "wrongful": {
+            "tp": 114,
+            "fp": 62,
+            "fn": 93,
+            "f1": 0.5953,
+            "f1_ci": [
+              0.5058,
+              0.6864
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 444,
+          "wrongful": {
+            "tp": 114,
+            "fp": 59,
+            "fn": 93,
+            "f1": 0.6,
+            "f1_ci": [
+              0.5098,
+              0.6933
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 448,
+          "n": 600,
+          "wrongful": {
+            "tp": 114,
+            "fp": 59,
+            "fn": 93,
+            "f1": 0.6,
+            "f1_ci": [
+              0.5098,
+              0.6933
+            ]
+          }
+        }
+      }
+    },
+    "ocr_llm_haiku55": {
+      "stored": {
+        "old_letters_v2_both": {
+          "payable_exact": 472,
+          "wrongful": {
+            "tp": 113,
+            "fp": 34,
+            "fn": 94,
+            "f1": 0.6384,
+            "f1_ci": [
+              0.5489,
+              0.7208
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 469,
+          "wrongful": {
+            "tp": 113,
+            "fp": 31,
+            "fn": 94,
+            "f1": 0.6439,
+            "f1_ci": [
+              0.5569,
+              0.7259
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 472,
+          "n": 600,
+          "wrongful": {
+            "tp": 113,
+            "fp": 31,
+            "fn": 94,
+            "f1": 0.6439,
+            "f1_ci": [
+              0.5569,
+              0.7259
+            ]
+          }
+        }
+      },
+      "current": {
+        "old_letters_v2_both": {
+          "payable_exact": 479,
+          "wrongful": {
+            "tp": 114,
+            "fp": 28,
+            "fn": 93,
+            "f1": 0.6533,
+            "f1_ci": [
+              0.5654,
+              0.7358
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 476,
+          "wrongful": {
+            "tp": 114,
+            "fp": 25,
+            "fn": 93,
+            "f1": 0.659,
+            "f1_ci": [
+              0.5705,
+              0.74
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 479,
+          "n": 600,
+          "wrongful": {
+            "tp": 114,
+            "fp": 25,
+            "fn": 93,
+            "f1": 0.659,
+            "f1_ci": [
+              0.5705,
+              0.74
+            ]
+          }
+        }
+      }
+    },
+    "ocr_llm_flashlite": {
+      "stored": {
+        "old_letters_v2_both": {
+          "payable_exact": 468,
+          "wrongful": {
+            "tp": 113,
+            "fp": 36,
+            "fn": 94,
+            "f1": 0.6348,
+            "f1_ci": [
+              0.5454,
+              0.7202
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 465,
+          "wrongful": {
+            "tp": 113,
+            "fp": 33,
+            "fn": 94,
+            "f1": 0.6402,
+            "f1_ci": [
+              0.5521,
+              0.7242
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 468,
+          "n": 600,
+          "wrongful": {
+            "tp": 113,
+            "fp": 33,
+            "fn": 94,
+            "f1": 0.6402,
+            "f1_ci": [
+              0.5521,
+              0.7242
+            ]
+          }
+        }
+      },
+      "current": {
+        "old_letters_v2_both": {
+          "payable_exact": 475,
+          "wrongful": {
+            "tp": 114,
+            "fp": 30,
+            "fn": 93,
+            "f1": 0.6496,
+            "f1_ci": [
+              0.5597,
+              0.7353
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 472,
+          "wrongful": {
+            "tp": 114,
+            "fp": 27,
+            "fn": 93,
+            "f1": 0.6552,
+            "f1_ci": [
+              0.5657,
+              0.7411
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 475,
+          "n": 600,
+          "wrongful": {
+            "tp": 114,
+            "fp": 27,
+            "fn": 93,
+            "f1": 0.6552,
+            "f1_ci": [
+              0.5657,
+              0.7411
+            ]
+          }
+        }
+      }
+    },
+    "vision_haiku55": {
+      "stored": {
+        "old_letters_v2_both": {
+          "payable_exact": 466,
+          "wrongful": {
+            "tp": 128,
+            "fp": 34,
+            "fn": 79,
+            "f1": 0.6938,
+            "f1_ci": [
+              0.6106,
+              0.7673
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 462,
+          "wrongful": {
+            "tp": 128,
+            "fp": 31,
+            "fn": 79,
+            "f1": 0.6995,
+            "f1_ci": [
+              0.6164,
+              0.7721
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 466,
+          "n": 600,
+          "wrongful": {
+            "tp": 128,
+            "fp": 32,
+            "fn": 79,
+            "f1": 0.6975,
+            "f1_ci": [
+              0.6144,
+              0.7697
+            ]
+          }
+        }
+      },
+      "current": {
+        "old_letters_v2_both": {
+          "payable_exact": 466,
+          "wrongful": {
+            "tp": 128,
+            "fp": 34,
+            "fn": 79,
+            "f1": 0.6938,
+            "f1_ci": [
+              0.6106,
+              0.7673
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 462,
+          "wrongful": {
+            "tp": 128,
+            "fp": 31,
+            "fn": 79,
+            "f1": 0.6995,
+            "f1_ci": [
+              0.6164,
+              0.7721
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 466,
+          "n": 600,
+          "wrongful": {
+            "tp": 128,
+            "fp": 32,
+            "fn": 79,
+            "f1": 0.6975,
+            "f1_ci": [
+              0.6144,
+              0.7697
+            ]
+          }
+        }
+      }
+    },
+    "vision_flashlite": {
+      "stored": {
+        "old_letters_v2_both": {
+          "payable_exact": 474,
+          "wrongful": {
+            "tp": 128,
+            "fp": 24,
+            "fn": 77,
+            "f1": 0.7171,
+            "f1_ci": [
+              0.6295,
+              0.7962
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 471,
+          "wrongful": {
+            "tp": 128,
+            "fp": 21,
+            "fn": 77,
+            "f1": 0.7232,
+            "f1_ci": [
+              0.6355,
+              0.801
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 474,
+          "n": 600,
+          "wrongful": {
+            "tp": 128,
+            "fp": 21,
+            "fn": 77,
+            "f1": 0.7232,
+            "f1_ci": [
+              0.6355,
+              0.801
+            ]
+          }
+        }
+      },
+      "current": {
+        "old_letters_v2_both": {
+          "payable_exact": 474,
+          "wrongful": {
+            "tp": 128,
+            "fp": 24,
+            "fn": 77,
+            "f1": 0.7171,
+            "f1_ci": [
+              0.6295,
+              0.7962
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 471,
+          "wrongful": {
+            "tp": 128,
+            "fp": 21,
+            "fn": 77,
+            "f1": 0.7232,
+            "f1_ci": [
+              0.6355,
+              0.801
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 474,
+          "n": 600,
+          "wrongful": {
+            "tp": 128,
+            "fp": 21,
+            "fn": 77,
+            "f1": 0.7232,
+            "f1_ci": [
+              0.6355,
+              0.801
+            ]
+          }
+        }
+      }
+    },
+    "vision_sonnet55": {
+      "stored": {
+        "old_letters_v2_both": {
+          "payable_exact": 162,
+          "wrongful": {
+            "tp": 44,
+            "fp": 4,
+            "fn": 25,
+            "f1": 0.7521,
+            "f1_ci": [
+              0.6733,
+              0.8214
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 161,
+          "wrongful": {
+            "tp": 44,
+            "fp": 3,
+            "fn": 25,
+            "f1": 0.7586,
+            "f1_ci": [
+              0.6813,
+              0.8257
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 162,
+          "n": 200,
+          "wrongful": {
+            "tp": 44,
+            "fp": 3,
+            "fn": 25,
+            "f1": 0.7586,
+            "f1_ci": [
+              0.6813,
+              0.8257
+            ]
+          }
+        }
+      },
+      "current": {
+        "old_letters_v2_both": {
+          "payable_exact": 162,
+          "wrongful": {
+            "tp": 44,
+            "fp": 4,
+            "fn": 25,
+            "f1": 0.7521,
+            "f1_ci": [
+              0.6733,
+              0.8214
+            ]
+          }
+        },
+        "v1_keyword_old_letters": {
+          "payable_exact": 161,
+          "wrongful": {
+            "tp": 44,
+            "fp": 3,
+            "fn": 25,
+            "f1": 0.7586,
+            "f1_ci": [
+              0.6813,
+              0.8257
+            ]
+          }
+        },
+        "new_letters_v2_both": {
+          "payable_exact": 162,
+          "n": 200,
+          "wrongful": {
+            "tp": 44,
+            "fp": 3,
+            "fn": 25,
+            "f1": 0.7586,
+            "f1_ci": [
+              0.6813,
+              0.8257
+            ]
+          }
+        }
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\reprice_b7_letters.py",
+    "argv": [],
+    "git": {
+      "commit": "7daddbe61726",
+      "dirty": false,
+      "branch": "lead/s1"
+    },
+    "seed": 20261127,
+    "utc": "2026-11-28T01:49:08+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "data\\benchmarks\\b7\\letters_v2.json": {
+        "exists": true,
+        "bytes": 133241,
+        "sha256": "a56ea8290a64372f"
+      },
+      "data\\benchmarks\\b7\\letters_v2_medical.json": {
+        "exists": true,
+        "bytes": 134321,
+        "sha256": "f0a1dd987011a871"
+      },
+      "results\\b7_rescore_medical.json": {
+        "exists": true,
+        "bytes": 30295,
+        "sha256": "65d4e9b4767e364a"
+      },
+      "runs\\b7\\SHA256SUMS": {
+        "exists": true,
+        "bytes": 924,
+        "sha256": "17b974167b5519cd"
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "rule": "docs/TERM_FLAGS.md \u00a71: worse than >= 75% of the policies that state the term (configs/term_flags.json market_worse_than_pct); same code, two populations",
+  "old_123_in_patient": {
+    "population": "123 in-patient specs (file-name filter, TERM_FLAGS \u00a71)",
+    "policies": 123,
+    "with_a_flag": 18,
+    "flags": 27,
+    "by_term": {
+      "co_pay": 2,
+      "icu_cap": 4,
+      "initial_wait": 6,
+      "ped_wait": 5,
+      "post_hosp_days": 5,
+      "pre_hosp_days": 4,
+      "specified_wait": 1
+    },
+    "share_with_a_flag": 0.1463,
+    "wilson_95": [
+      0.095,
+      0.219
+    ],
+    "flagged_policies": {
+      "aditya_birla_health__healthinsurance-assets-pdf-new-updated-pdf-Corona-__8c129bfc7b0c2613.json": [
+        "post_hosp_days",
+        "pre_hosp_days"
+      ],
+      "care_health__cms-public-uploads-download-center-domestic-staff-__dbccb1db5b93e966.json": [
+        "icu_cap",
+        "pre_hosp_days"
+      ],
+      "care_health__cms-public-uploads-download-center-en-ultimate-car__34cb88caaf8847a7.json": [
+        "icu_cap"
+      ],
+      "care_health__cms-public-uploads-download-center-protect-plus-cu__2c21db03e0bae8e8.json": [
+        "post_hosp_days"
+      ],
+      "care_health__cms-public-uploads-download-center-senior-health-a__02aa51777a8769d0.json": [
+        "icu_cap"
+      ],
+      "care_health__cms-public-uploads-download-center-senior-health-a__1e869a85ef88dfcd.json": [
+        "post_hosp_days"
+      ],
+      "care_health__cms-public-uploads-download-center-super-mediclaim__a52f33cc10034bfe.json": [
+        "initial_wait"
+      ],
+      "care_health__cms-public-uploads-download-center-ultimate-care-c__b6d9630a263af9f1.json": [
+        "icu_cap"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-corona-kavach-CoronaKavac__d36e7caf8a702cc5.json": [
+        "post_hosp_days",
+        "pre_hosp_days"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-health-premia-Health-prem__15126ef2694a65ce.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-health-premia-Health-Prem__4cac748cb130ac53.json": [
+        "initial_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-health-premia-NB-Health-P__d6663ee769bc5edd.json": [
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-Health-Recharge-Health-Re__be42ae78d6ae4433.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__32629c317b812672.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__b54af2ed017bbeda.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__cb42f5537482f39d.json": [
+        "co_pay"
+      ],
+      "star_health__CIS-Senior-Citizens-Red-Carpet-Policy-V-4-4e26e34b__3d5d8c4624e7e261.json": [
+        "co_pay"
+      ],
+      "star_health__CIS-Star-Special-Care-Platinum-82f19f7717__1e9ee1f49ca3fc52.json": [
+        "post_hosp_days",
+        "pre_hosp_days",
+        "specified_wait"
+      ]
+    }
+  },
+  "new_110_standalone": {
+    "population": "110 standalone hospitalisation specs (spec_product_lines.json category == hospitalisation, L6)",
+    "policies": 110,
+    "with_a_flag": 16,
+    "flags": 24,
+    "by_term": {
+      "co_pay": 2,
+      "icu_cap": 3,
+      "initial_wait": 6,
+      "ped_wait": 5,
+      "post_hosp_days": 4,
+      "pre_hosp_days": 3,
+      "specified_wait": 1
+    },
+    "share_with_a_flag": 0.1455,
+    "wilson_95": [
+      0.092,
+      0.223
+    ],
+    "flagged_policies": {
+      "aditya_birla_health__healthinsurance-assets-pdf-new-updated-pdf-Corona-__8c129bfc7b0c2613.json": [
+        "post_hosp_days",
+        "pre_hosp_days"
+      ],
+      "care_health__cms-public-uploads-download-center-en-ultimate-car__34cb88caaf8847a7.json": [
+        "icu_cap"
+      ],
+      "care_health__cms-public-uploads-download-center-senior-health-a__02aa51777a8769d0.json": [
+        "icu_cap"
+      ],
+      "care_health__cms-public-uploads-download-center-senior-health-a__1e869a85ef88dfcd.json": [
+        "post_hosp_days"
+      ],
+      "care_health__cms-public-uploads-download-center-super-mediclaim__a52f33cc10034bfe.json": [
+        "initial_wait"
+      ],
+      "care_health__cms-public-uploads-download-center-ultimate-care-c__b6d9630a263af9f1.json": [
+        "icu_cap"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-Health-Recharge-Health-Re__be42ae78d6ae4433.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__32629c317b812672.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-Heart-Beat-Heartbeat-Poli__b54af2ed017bbeda.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-corona-kavach-CoronaKavac__d36e7caf8a702cc5.json": [
+        "post_hosp_days",
+        "pre_hosp_days"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-health-premia-Health-Prem__4cac748cb130ac53.json": [
+        "initial_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-health-premia-Health-prem__15126ef2694a65ce.json": [
+        "initial_wait",
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-health-premia-NB-Health-P__d6663ee769bc5edd.json": [
+        "ped_wait"
+      ],
+      "niva_bupa__content-dam-nivabupa-PDF-senior-first-Senior-First__cb42f5537482f39d.json": [
+        "co_pay"
+      ],
+      "star_health__CIS-Senior-Citizens-Red-Carpet-Policy-V-4-4e26e34b__3d5d8c4624e7e261.json": [
+        "co_pay"
+      ],
+      "star_health__CIS-Star-Special-Care-Platinum-82f19f7717__1e9ee1f49ca3fc52.json": [
+        "post_hosp_days",
+        "pre_hosp_days",
+        "specified_wait"
+      ]
+    }
+  },
+  "overlap": {
+    "in_both": 110,
+    "only_in_123": [
+      "care_health__cms-public-uploads-download-center-care-advanced-c__066cee9ae50de800.json",
+      "care_health__cms-public-uploads-download-center-domestic-staff-__dbccb1db5b93e966.json",
+      "care_health__cms-public-uploads-download-center-extra-care-poli__3f4fd41ebeb9a709.json",
+      "care_health__cms-public-uploads-download-center-group-secure-po__4c5439cf92ec43d6.json",
+      "care_health__cms-public-uploads-download-center-protect-plus-cu__2c21db03e0bae8e8.json",
+      "care_health__cms-public-uploads-download-center-secure-policy-t__a4735bee7caea6dc.json",
+      "oriental__Policy-Wording-fd7f1f93a8__8bb4bb302e23536c.json",
+      "oriental__Policy-Wordings-9748ec0ecc__2d6e5c42a7a2faff.json",
+      "oriental__Policy-wording-a80c607cfc__536230f4b66c7bbb.json",
+      "star_health__CIS-Star-Extra-Protect-Add-on-Cover-V-2-2f6e6f32eb__cfd68b19911fba89.json",
+      "star_health__CIS-Star-Flexi-V-1-14-05-25-c166912509__fdb48e0556c84d28.json",
+      "star_health__CIS-Young-Star-Extra-Protect-Add-on-Cover-V2-63c3b__73dcde9a4aaa4727.json",
+      "star_health__Policy-Wordings-Ayushman-Bharat-07c26be508__82236849f8cd171b.json"
+    ],
+    "only_in_110": [],
+    "flags_changed_on_shared_specs": {}
+  },
+  "_provenance": {
+    "script": "scripts\\a3_market_on_110.py",
+    "argv": [],
+    "git": {
+      "commit": "4f6f4eeb68d6",
+      "dirty": false,
+      "branch": "lead/s1"
+    },
+    "seed": null,
+    "utc": "2026-11-28T01:43:48+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\spec_product_lines.json": {
+        "exists": true,
+        "bytes": 54903,
+        "sha256": "57b585e85b804b4b"
+      },
+      "configs\\term_flags.json": {
+        "exists": true,
+        "bytes": 2276,
+        "sha256": "47e4c1d68c4e05d6"
+      }
+    }
+  }
+}

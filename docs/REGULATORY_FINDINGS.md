@@ -126,9 +126,9 @@ differ.
 
 ## 5. Are investigations spared from proportionate deduction? (L9)
 
-* **The file on disk is not the 2020 guideline.** `Guidelines_on_Product_Filing_in_Health_Insurance_Business.pdf`
+* **The older file on disk is the 2016 guideline.** `Guidelines_on_Product_Filing_in_Health_Insurance_Business.pdf`
   is IRDA/HLT/REG/CIR/150/07/2016 of 29 July 2016 (cover page and p. 2), not
-  IRDAI/HLT/REG/CIR/194/07/2020 of 22 July 2020. It does not mention proportionate deduction; its
+  IRDAI/HLT/REG/CIR/194/07/2020 of 22 July 2020 (which is now on disk too; next bullet). It does not mention proportionate deduction; its
   only uses of "Room / ICU" and "ICU charges" are a CIS line about cost-sharing beyond room/ICU
   sub-limits (p. 35) and definition headings (pp. 97-98).
 * **The 2020 guideline itself, now supplied (27 Nov 2026), does not settle it either.**
@@ -139,6 +139,21 @@ differ.
   list of heads spared from a proportionate deduction. A second search of the Health MC 2024
   (29 May 2024 text, 30 pp.) for "differential billing", "room category", "proportionate" and
   "associated medical expenses" finds only "refund proportionate premium" (p. 21).
+* **The line on the 2020 guideline (re-checked 28 Nov, S1).** IRDAI/HLT/REG/CIR/194/07/2020 of
+  22 July 2020 contains no rule on which heads a proportionate deduction may touch. The word
+  "proportionate" does not occur in its 123 pages (PyMuPDF text of every page; "proportion" occurs
+  twice, as "the bonus proportion would reduce by x%" in Schedule 2, CIS item 8, p. 45, and
+  "Expected proportions of business to be procured by each channel" in Annexure 1, item 6.2,
+  p. 58). The only room or ICU cost-sharing text is the CIS template, Schedule 2 ("Customer
+  Information Sheet"), item 6 "LossSharing" (p. 44), three nested bullets: "In case of a claim,
+  this policy requires you to share the following costs:" / "Expenses exceeding the following
+  Sub-limits" / "Room / ICU charges beyond ----------". "Room rent" appears once, as item 39 of the standard-definitions checklist in
+  Annexure 7 (FORM IRDAI-HLT-CLC), part VIII "Policy Document", B (i) "Whether Standard
+  Definitions are provided as per the definitions provided in circular on Guidelines on
+  Standardization in Health Insurance and other circulars issued from time to time" (pp. 105-107).
+  "Pharmacy", "implant", "associated medical" and "same proportion" do not occur; "diagnostic" and
+  "investigation" occur once each, in the CIS exclusion "Any hospital admission primarily for
+  investigation diagnostic purpose" (Schedule 2, item 3, p. 43).
 * **Even the 2020 guideline is superseded.** Health MC 2024, Annexure-6, item 2 (PDF p. 43) lists
   IRDAI/HLT/REG/CIR/194/07/2020 of 22.7.2020, the consolidated product-filing guidelines; item 19
   (p. 44) lists IRDAI/HLT/REG/CIR/151/06/2020 of 11.06.2020, the modified product-filing guidelines
