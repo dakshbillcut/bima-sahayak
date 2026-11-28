@@ -26,7 +26,7 @@ wording below stays.
 | I4 | RUN + CHANGE | Figure 1.1 restricted to figures with a page in a repository document. See "Figure 1.1 sources" under New evidence | P03 below | Done |
 | I5, J-decl / J-ack | CHANGE | P97, P98 kept as old → new (pages 1 to 6 not supplied); P99 kept (private, on request) with the tag as "[TAG]"; AI-assistance statement added; P100 corrected for who wrote the code | P97 to P100, new P102 | Text done; owner applies to pages 1 to 6 |
 | J-cite | RUN (look-up) + CHANGE | Author lists of [26] to [28] checked against the arXiv abstract pages (citation_author tags, fetched 28 Nov, 2-s gap): all three match the owner's lists exactly. Venues and years as the owner gives them | P91 below; fetch log under New evidence | Done |
-| RN1-A3 / §6 lead item | RUN + CHANGE | Terms to watch and the advisor report now compare against the 110 standalone hospitalisation specs (owner, §5 item 2). Tests first (`ce73307`), code (`3f2704e`); fixtures regenerated offline (`terms.json` population 110); API contract unchanged. 16 of 110 policies flagged [0.092, 0.223] (was 18 of 123); no flag moves on a shared spec; the worked example (Star Net Plus) still has none | `src/bima/terms/market.py` `population_files`; `results/a3_market_flags_110.json`; `docs/TERM_FLAGS.md` §1 amendment | Done |
+| RN1-A3 / §6 lead item | RUN + CHANGE | Terms to watch and the advisor report now compare against the 110 standalone hospitalisation specs (owner, §5 item 2). Tests first (`ce73307`), code (`3f2704e`); fixtures regenerated offline (`terms.json` population 110); API contract unchanged. After merging `lead/integ` (`57895f2`; AREG's re-parse `8c82b1c`, wording-read spared heads), `scripts/a3_market_on_110.py`, the fixtures and the contract were re-run: all reproduce the merged files exactly (provenance only, not committed). Current: 18 of 110 policies flagged [0.106, 0.244], 26 flags (on the 123: 20, 29 flags [0.108, 0.238]); superseded: 16 of 110 [0.092, 0.223], 24 flags, and 18 of 123, 27 flags (before the re-parse). No flag moves on a shared spec; the worked example (Star Net Plus) still has none | `src/bima/terms/market.py` `population_files`; `results/a3_market_flags_110.json`; `docs/TERM_FLAGS.md` §1 amendment | Done |
 | E2 | DEFEND | The 4 Care Health documents stay "unclassified" (owner, §5 item 6). P23 stays as written ("21 documents with no clear health or hospitalisation terms, 4 of them from a health insurer") | P23 unchanged | Done (by decision) |
 
 ## Paper edits
@@ -182,9 +182,10 @@ was no second annotator, so there is no agreement figure; the paper says so.
 Rows for the lead to apply (the files are not edited here).
 
 - `reports/HEADLINE_NUMBERS.md`, A3 Terms row (N-A3T-1 or the A3 market row): add "Since 28 Nov the screen's market
-  is the 110 standalone hospitalisation specs (owner, `OWNER_ANSWERS_28NOV.md` §5 item 2): 16 of 110 flagged
-  [0.092, 0.223], 24 flags; was 18 of 123 [0.095, 0.219], 27 flags; no flag moves on a shared spec.
-  `results/a3_market_flags_110.json`; code `3f2704e`."
+  is the 110 standalone hospitalisation specs (owner, `OWNER_ANSWERS_28NOV.md` §5 item 2): 18 of 110 flagged
+  [0.106, 0.244], 26 flags, on the specs re-parsed by AREG (`8c82b1c`); on the 123, 20 [0.108, 0.238], 29 flags.
+  Superseded (before the re-parse): 16 of 110 [0.092, 0.223], 24 flags; 18 of 123 [0.095, 0.219], 27 flags.
+  No flag moves on a shared spec. `results/a3_market_flags_110.json`; code `3f2704e`."
 - `reports/HEADLINE_NUMBERS.md`, new row N-C3-lat: "LLM latency on settlement (examiner C3): not measured on the B3
   runs (Message Batches; 0 of 11 row files store a time). Stored per-call timings exist only for the 22 Oct pilot
   (standard API, 3 claims, n = 12 per model): median 6.05 s Haiku 4.5, 6.75 s Haiku 5.5, 7.55 s Sonnet 5.5, 10.8 s
