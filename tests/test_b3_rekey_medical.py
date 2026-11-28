@@ -75,3 +75,19 @@ def test_rescore_row_by_hand():
     assert near["exact"] and not near["catastrophic"]
     none = rescore.rescore_row({**row, "pred": None}, Decimal("5.00"))
     assert not none["exact"] and none["catastrophic"] and none["abs_err"] is None
+
+
+def test_b7_keys_and_rescore_agree():
+    kv2 = json.loads((ROOT / "data" / "benchmarks" / "b7" / "keys_v2.json").read_text(encoding="utf-8"))
+    lock = json.loads((ROOT / "results" / "b7_benchmark.json").read_text(encoding="utf-8"))["sha256"]
+    path = ROOT / "data" / "benchmarks" / "b7" / "cases.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == lock == kv2["supersedes"]["b7_cases"]["sha256"]
+    moved = sorted(k for k, v in kv2["keys"]["cases"].items() if v["v2_both"] != v["v1"])
+    assert len(moved) == 7
+    assert all(v["v2_wait"] == v["v1"] for v in kv2["keys"]["cases"].values())
+    res = json.loads((ROOT / "results" / "b7_rescore_medical.json").read_text(encoding="utf-8"))
+    assert res["moved_cases"] == moved
+    for arm in res["arms"].values():
+        for mode in arm.values():
+            assert mode["v1"]["reproduces"].startswith("results/b7_rescore_after_wordjoin_all.json")
+            assert mode["v2_wait"]["payable_exact"] == mode["v1"]["payable_exact"]
