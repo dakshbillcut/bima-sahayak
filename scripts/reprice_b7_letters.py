@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from bima.claims.audit import _claim_lines  # noqa: E402
+from bima.engine.claims import CAP_FIRST, stage_order  # noqa: E402
 from bima.engine.disease_synonyms import matching  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.schemas.claim import ClaimInput  # noqa: E402
@@ -73,11 +74,20 @@ def _json(x):
     return str(x) if not isinstance(x, (str, int, float, bool, type(None))) else x
 
 
-def reprice(cases: list[dict], *, medical: bool) -> dict[str, dict]:
+def reprice(cases: list[dict], *, medical: bool, sub_limit: bool | None = None,
+            order: str = CAP_FIRST) -> dict[str, dict]:
     """Letters for these cases, priced as build_b7_letters_v2.py prices them,
-    with frozen ambulance semantics, keyword or medical match."""
+    with frozen ambulance semantics, keyword or medical match.
+
+    ``sub_limit`` (default: as ``medical``) sets the sub-limit match on its own,
+    for the v3 reading (waiting periods medical, sub-limits literal). ``order``
+    is the engine's stage order; the default, cap first, is the order the
+    locked letters and ``letters_v2_medical.json`` were priced in (the engine's
+    default became the wording order on 28 Nov 2026;
+    ``scripts/reprice_b7_letters_v3.py`` prices in it)."""
     letters = {}
-    with matching(waiting_period=medical, sub_limit=medical):
+    sub = medical if sub_limit is None else sub_limit
+    with stage_order(order), matching(waiting_period=medical, sub_limit=sub):
         for case in cases:
             spec = _EX.FrozenKeySpec.model_validate(case["spec"])
             claim = ClaimInput.model_validate(case["claim"])
@@ -127,7 +137,7 @@ def main() -> None:
     by_id = {c["claim_id"]: c for c in cases}
     old = json.loads(OLD_SCORES.read_text(encoding="utf-8"))["arms"]
 
-    with matching(waiting_period=True, sub_limit=True):
+    with stage_order(CAP_FIRST), matching(waiting_period=True, sub_limit=True):
         consistent = []
         for k, case in by_id.items():
             claim = ClaimInput.model_validate(case["claim"])
@@ -138,7 +148,7 @@ def main() -> None:
     arms: dict = {}
     for arm in resc.ARMS:
         for mode in ("stored", "current"):
-            with matching(waiting_period=True, sub_limit=True):
+            with stage_order(CAP_FIRST), matching(waiting_period=True, sub_limit=True):
                 res = resc.score(b7, heads, by_id, medical, arm, mode, frozen)
             res.pop("refs")
             res.pop("_exact")
