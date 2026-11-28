@@ -110,6 +110,20 @@ class ClaimInput(BaseModel):
 
     # prior utilisation in the policy year
     sum_insured_already_used: Decimal = Field(Decimal(0), ge=0)
+    #: Super top-up only: admissible amounts of earlier claims this policy year
+    #: that already count against the aggregate deductible.
+    deductible_already_met: Decimal = Field(Decimal(0), ge=0)
+
+    # ---- the hospital's billing (review finding D3, 28 Nov 2026) ----------
+    #: Whether the hospital charges more for associated services in a higher
+    #: room category. None means unknown: the proportionate deduction is kept
+    #: (the cautious figure) and the amount at stake is stated. False: no
+    #: proportionate deduction, as wordings carrying IRDAI's June 2020 norm say
+    #: of "hospitals which do not follow differential billing".
+    hospital_differential_billing: bool | None = None
+    #: Heads the hospital bills at one rate whatever the room ("expenses in
+    #: respect of which differential billing is not adopted"): never scaled.
+    heads_not_differentially_billed: list[ChargeHead] = Field(default_factory=list)
 
     @property
     def length_of_stay_days(self) -> int:

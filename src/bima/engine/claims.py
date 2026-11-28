@@ -26,6 +26,21 @@ is stated once, here, and tested.
     7.  deductible               flat amount borne by the insured
     8.  co-pay                   percentage of what remains
 
+The order is a modelling choice: no IRDAI document held on disk prescribes
+one (searched 28 Nov 2026; ``reports/review/RD.md``). Two departures follow
+the policy wordings themselves:
+
+* **Top-up and super top-up** products (``PolicySpec.cover_type``) take steps
+  7 and 8 before step 6, the order their wordings state, and a super top-up's
+  deductible is on the aggregate of the policy year
+  (``ClaimInput.deductible_already_met``). An ordinary policy keeps 6-7-8 and
+  is warned, with the alternative figure, whenever the cap binds and a
+  deductible or co-pay applies, because the Care and Niva Bupa wordings that
+  state an assessment order put the deductible and co-pay first.
+* **Differential billing** (``ClaimInput.hospital_differential_billing``):
+  step 4 is skipped when the hospital does not charge by room category, and
+  heads it bills at one rate are never scaled.
+
 Every quantisation is to two decimal places, ROUND_HALF_UP, because that is
 what insurers do and matching them exactly is the metric.
 """
@@ -78,6 +93,42 @@ NON_PAYABLE_SOURCE = {
             "Standardization+of+Health+Insurance+Products.pdf/"
             "40548736-71a8-1b76-e28d-0df899407e1e"),
 }
+
+
+#: The differential-billing carve-out, as the policy wordings in the corpus
+#: carry it (19 of the 130 parsed documents, 17 of the 110 standalone
+#: hospitalisation products; ``results/review_rd.json``). IRDAI's own text of
+#: the June 2020 norm (IRDAI/HLT/REG/CIR/151/06/2020) is not held on disk and
+#: is listed as superseded in Annexure-6 of the 2024 Master Circular, so the
+#: quote is the wording's, and what binds a claim is the policy's own wording.
+DIFFERENTIAL_BILLING_NORM = (
+    "Wordings that carry IRDAI's June 2020 norm say: \"Proportionate deduction "
+    "shall not be applied in respect of the hospitals which do not follow "
+    "differential billing or for those expenses in respect of which "
+    "differential billing is not adopted based on the room category\" (e.g. "
+    "Oriental ART & Surrogacy Policy, clause 5.13). Check your policy's "
+    "proportionate deduction clause.")
+
+
+def _co_pay_applies(spec: PolicySpec, claim: ClaimInput) -> bool:
+    """Whether the policy's co-pay rule fires for this claim (age, zone)."""
+    cop = spec.co_pay
+    if cop is None or cop.is_missing or cop.value.percent <= 0:
+        return False
+    rule = cop.value
+    if rule.applies_when.startswith("age_above") and rule.age_threshold is not None:
+        return claim.insured_age is not None and claim.insured_age > rule.age_threshold
+    if rule.applies_when == "zone_mismatch":
+        zone_field = spec.zone
+        policy_zone = (zone_field.value
+                       if zone_field is not None and not zone_field.is_missing else None)
+        return bool(policy_zone and claim.zone and policy_zone != claim.zone)
+    return True
+
+
+def _cover_type(spec: PolicySpec) -> str | None:
+    field = getattr(spec, "cover_type", None)
+    return None if field is None or field.is_missing else field.value
 
 
 def r2(value: Decimal) -> Decimal:
@@ -331,23 +382,43 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
                     warnings.append(f"unrecognised exempt charge head in policy: {name!r}")
 
         # Room and ICU are already capped at step 3, so scaling them again
-        # would double-count.
+        # would double-count. Heads the hospital bills at one rate in every
+        # room category are not scaled either (``DIFFERENTIAL_BILLING_NORM``).
+        flat = set(claim.heads_not_differentially_billed)
         scalable = [
             ln for ln in payable_lines
             if ln.head not in exempt and ln.head not in (ChargeHead.ROOM, ChargeHead.ICU)
+            and ln.head not in flat
             and allowed_amount.get(id(ln), ln.amount) > 0
         ]
         base = sum((allowed_amount.get(id(ln), ln.amount) for ln in scalable), Decimal(0))
-        prop_cut = base * (Decimal(1) - room_ratio)
+        prop_cut = r2(base * (Decimal(1) - room_ratio))
         p_clause, p_page = _first_evidence(prop)
-        trail.deduct(
-            "room_rent_proportionate", "Proportionate deduction", prop_cut,
-            f"Associated charges scaled by {room_ratio:.4f} "
-            f"(entitled rate / charged rate) across "
-            f"{', '.join(sorted({ln.head.value for ln in scalable})) or 'no heads'}; "
-            f"exempt: {', '.join(sorted(h.value for h in exempt)) or 'none'}",
-            p_clause, p_page,
-        )
+        if claim.hospital_differential_billing is False:
+            if prop_cut > 0:
+                warnings.append(
+                    f"The hospital does not follow differential billing by room "
+                    f"category, so no proportionate deduction was applied (it "
+                    f"would have been Rs {prop_cut:,.2f}); the room-rent excess "
+                    f"is still deducted. {DIFFERENTIAL_BILLING_NORM}")
+        else:
+            trail.deduct(
+                "room_rent_proportionate", "Proportionate deduction", prop_cut,
+                f"Associated charges scaled by {room_ratio:.4f} "
+                f"(entitled rate / charged rate) across "
+                f"{', '.join(sorted({ln.head.value for ln in scalable})) or 'no heads'}; "
+                f"exempt: {', '.join(sorted(h.value for h in exempt)) or 'none'}"
+                + (f"; billed at one rate in every room, not scaled: "
+                   f"{', '.join(sorted(h.value for h in flat))}" if flat else ""),
+                p_clause, p_page,
+            )
+            if claim.hospital_differential_billing is None and prop_cut > 0:
+                warnings.append(
+                    f"Whether the hospital follows differential billing by room "
+                    f"category was not given. If it charges the same for these "
+                    f"services in every room category, the Rs {prop_cut:,.2f} "
+                    f"proportionate deduction should not apply and the policy "
+                    f"would pay up to that much more. {DIFFERENTIAL_BILLING_NORM}")
 
     # ---- 5. sub-limits ----------------------------------------------------
     si_value = _sum_insured(spec)
@@ -370,7 +441,18 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
 
     admissible = trail.total
 
-    # ---- 6. sum insured cap -----------------------------------------------
+    # ---- 6-8. sum insured cap, deductible, co-pay -------------------------
+    # Indemnity (and an absent cover type): cap, then deductible, then co-pay,
+    # the engine's original order, unchanged so that no benchmark key moves.
+    # Top-up and super top-up: deductible, then co-pay, then the cap, the
+    # order their wordings state ("Our liability to make payment shall
+    # commence only once the aggregate amount of all eligible claims ...
+    # exceeds the Deductible", Niva Bupa Health Recharge, p. 21).
+    cover_type = _cover_type(spec)
+    topup = cover_type in ("top_up", "super_top_up")
+
+    available: Decimal | None = None
+    bonus_pct = Decimal(0)
     if si_value is not None and si_value > 0:
         bonus_field = spec.cumulative_bonus_pct
         bonus_pct = (
@@ -380,6 +462,21 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
         )
         available = si_value * (Decimal(1) + bonus_pct / Decimal(100)) - claim.sum_insured_already_used
         available = max(r2(available), Decimal(0))
+
+    ded = spec.deductible
+    ded_amount = (ded.value.amount
+                  if ded is not None and not ded.is_missing and ded.value.amount > 0
+                  else Decimal(0))
+    ded_left = ded_amount
+    if cover_type == "super_top_up":
+        ded_left = max(ded_amount - claim.deductible_already_met, Decimal(0))
+    copay_on = _co_pay_applies(spec, claim)
+    cop = spec.co_pay
+
+    def sum_insured_cap() -> bool:
+        if available is None:
+            warnings.append("sum insured not extracted; no sum-insured cap applied")
+            return False
         if trail.total > available:
             si_clause, si_page = _first_evidence(spec.sum_insured)
             trail.deduct(
@@ -389,45 +486,62 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
                 f"already utilised {claim.sum_insured_already_used:,.2f})",
                 si_clause, si_page,
             )
-    else:
-        warnings.append("sum insured not extracted; no sum-insured cap applied")
+            return True
+        return False
 
-    # ---- 7. deductible ----------------------------------------------------
-    ded = spec.deductible
-    if ded is not None and not ded.is_missing and ded.value.amount > 0:
-        cut = min(ded.value.amount, trail.total)
+    def deductible() -> None:
+        if ded_left <= 0:
+            return
+        cut = min(ded_left, trail.total)
         d_clause, d_page = _first_evidence(ded)
+        if cover_type == "super_top_up":
+            how = (f"Aggregate deductible of {ded_amount:,.2f} for the policy year, "
+                   f"{claim.deductible_already_met:,.2f} already met by earlier "
+                   f"claims; the rest is borne by the insured before the sum insured")
+        elif cover_type == "top_up":
+            how = (f"Deductible of {ded_amount:,.2f} per claim, borne by the insured "
+                   f"before the sum insured")
+        else:
+            how = f"Policy deductible of {ded_amount:,.2f} borne by the insured"
+        trail.deduct("deductible", "Deductible", cut, how, d_clause, d_page)
+
+    def co_pay() -> None:
+        if not copay_on:
+            return
+        rule = cop.value
+        cut = trail.total * rule.percent / Decimal(100)
+        c_clause, c_page = _first_evidence(cop)
         trail.deduct(
-            "deductible", "Deductible", cut,
-            f"Policy deductible of {ded.value.amount:,.2f} borne by the insured",
-            d_clause, d_page,
+            "co_pay", f"Co-pay ({rule.percent}%)", cut,
+            f"{rule.percent}% co-payment applied on the balance "
+            f"({rule.applies_when})",
+            c_clause, c_page,
         )
 
-    # ---- 8. co-pay --------------------------------------------------------
-    cop = spec.co_pay
-    if cop is not None and not cop.is_missing and cop.value.percent > 0:
-        rule = cop.value
-        applies = True
-        if rule.applies_when.startswith("age_above") and rule.age_threshold is not None:
-            applies = claim.insured_age is not None and claim.insured_age > rule.age_threshold
-        elif rule.applies_when == "zone_mismatch":
-            zone_field = spec.zone
-            policy_zone = (
-                zone_field.value
-                if zone_field is not None and not zone_field.is_missing
-                else None
-            )
-            applies = bool(policy_zone and claim.zone and policy_zone != claim.zone)
-
-        if applies:
-            cut = trail.total * rule.percent / Decimal(100)
-            c_clause, c_page = _first_evidence(cop)
-            trail.deduct(
-                "co_pay", f"Co-pay ({rule.percent}%)", cut,
-                f"{rule.percent}% co-payment applied on the balance "
-                f"({rule.applies_when})",
-                c_clause, c_page,
-            )
+    if topup:
+        deductible()
+        co_pay()
+        sum_insured_cap()
+    else:
+        capped = sum_insured_cap()
+        deductible()
+        co_pay()
+        if capped and (ded_amount > 0 or copay_on):
+            # Wordings that state an assessment order apply the deductible
+            # and co-pay first and deduct the result from the sum insured.
+            alt = max(r2(admissible) - ded_amount, Decimal(0))
+            if copay_on:
+                alt = r2(alt - r2(alt * cop.value.percent / Decimal(100)))
+            alt = min(alt, available)
+            if alt != max(trail.total, Decimal(0)):
+                warnings.append(
+                    f"The sum-insured cap was applied before the "
+                    f"{'deductible and co-payment' if ded_amount > 0 and copay_on else 'deductible' if ded_amount > 0 else 'co-payment'}"
+                    f", the engine's fixed order for an ordinary policy. Policy "
+                    f"wordings that state an assessment order, and top-up "
+                    f"products, apply them first and deduct the result from the "
+                    f"sum insured; in that order this claim would pay "
+                    f"Rs {alt:,.2f}. Check your policy's claim-assessment clause.")
 
     payable = max(trail.total, Decimal(0))
     if payable == gross:

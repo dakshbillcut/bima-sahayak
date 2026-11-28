@@ -212,6 +212,17 @@ class SumInsuredOptions(BaseModel):
 #: plan the buyer chooses, or excluded (IRDAI Excl18 with no maternity benefit).
 MaternityCover = Literal["base", "optional", "excluded"]
 
+#: What the deductible is a threshold of. ``indemnity``: an ordinary policy,
+#: whose deductible the engine applies after the sum-insured cap (its original
+#: order, kept so that no benchmark key moves). ``top_up``: the insurer pays
+#: the part of each claim (or hospitalisation) above the deductible, up to the
+#: sum insured. ``super_top_up``: the same, with the deductible on the
+#: aggregate of admissible claims in the policy year. For both top-up kinds the
+#: deductible and the co-payment come before the sum insured, as the corpus's
+#: top-up wordings state (Niva Bupa Health Recharge, p. 21; Care Supreme
+#: Enhance, p. 27; Aditya Birla Super Health Plus Top Up, p. 17).
+CoverType = Literal["indemnity", "top_up", "super_top_up"]
+
 
 def _not_stated() -> Sourced:
     return Sourced(value=None, evidence=[], confidence=1.0, extractor="not stated in document")
@@ -254,6 +265,9 @@ class PolicySpec(BaseModel):
                                         extractor="not stated in document"))
     restoration_available: Sourced[bool | None]
     deductible: Sourced[Money | None]
+    #: Top-up or super top-up (see ``CoverType``). Added 28 Nov 2026; older
+    #: specs load with it absent, which the engine treats as indemnity.
+    cover_type: Sourced[CoverType | None] = Field(default_factory=_not_stated)
     co_pay: Sourced[CoPay | None]
 
     # ---- hospitalisation limits -----------------------------------------

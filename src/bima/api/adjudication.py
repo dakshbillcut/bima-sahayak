@@ -35,6 +35,11 @@ HEADS = {h.value: h for h in ChargeHead}
 #: Heads the standard proportionate-deduction carve-out exempts.
 EXEMPTIBLE = ("pharmacy", "consumables", "implant")
 
+#: Does the hospital charge more for associated services in a higher room
+#: category? "unknown" (the default) keeps the proportionate deduction and
+#: states the amount at stake; "no" drops it (review finding D3).
+DIFFERENTIAL_BILLING = {"yes": True, "no": False, "unknown": None}
+
 
 class BadRequest(ValueError):
     """Input the caller can fix, reported as 400 with the field named."""
@@ -185,6 +190,12 @@ def build_claim(c: dict) -> ClaimInput:
         raise BadRequest("admission_date: cannot precede policy_inception")
 
     stay = max((discharge - admission).days, 1)
+    billing = c.get("differential_billing")
+    if billing in (None, ""):
+        billing = "unknown"
+    if billing not in DIFFERENTIAL_BILLING:
+        raise BadRequest(f"differential_billing: {billing!r} is not one of "
+                         f"{sorted(DIFFERENTIAL_BILLING)}")
     return ClaimInput(
         claim_id=str(c.get("claim_id") or "DEMO-0001"),
         policy_inception=inception,
@@ -197,6 +208,7 @@ def build_claim(c: dict) -> ClaimInput:
         room_rate_charged=_dec(c.get("room_charged_per_day", 0),
                                "room_charged_per_day"),
         lines=lines,
+        hospital_differential_billing=DIFFERENTIAL_BILLING[billing],
     )
 
 
