@@ -88,6 +88,28 @@ def _load(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def not_published_gaps(not_published_source: dict | None) -> dict:
+    """What each card says about figures no insurer publishes, with its source.
+
+    Silent bug 25: the cards said cashless approval time is "not published by
+    IRDAI or insurers", but the extractor's own scope note says no source
+    states that; each gap now says only what its source supports.
+    """
+    np_src = not_published_source or {}
+    primary = np_src.get("primary") or {}
+    return {
+        "claim_rejection_reasons": {
+            "status": "not collected insurer-wise by IRDAI",
+            "source": ({k: primary.get(k) for k in ("house", "question", "date_as_printed",
+                                                     "url", "quote")}
+                       if primary else "source not yet recorded")},
+        "cashless_approval_time": {
+            "status": "not found in the NL forms or other disclosures read; no official "
+                      "statement found that it is unpublished",
+            "source": np_src.get("scope_note") or "not recorded"},
+    }
+
+
 def main() -> None:
     awards, dropped = load_awards(AWARD_FILES)
     award_part = metrics(awards)
@@ -163,19 +185,7 @@ def main() -> None:
             if ent and ent.name in cards:
                 cards[ent.name]["clarity"] = value
 
-    np_src = not_published_source or {}
-    primary = np_src.get("primary") or {}
-    gaps = {
-        "claim_rejection_reasons": {
-            "status": "not collected insurer-wise by IRDAI",
-            "source": ({k: primary.get(k) for k in ("house", "question", "date_as_printed",
-                                                     "url", "quote")}
-                       if primary else "source not yet recorded")},
-        "cashless_approval_time": {
-            "status": "not found in the NL forms or other disclosures read; no official "
-                      "statement found that it is unpublished",
-            "source": np_src.get("scope_note") or "not recorded"},
-    }
+    gaps = not_published_gaps(not_published_source)
     for card in cards.values():
         card["not_published"] = gaps
 
