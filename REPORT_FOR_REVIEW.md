@@ -127,7 +127,21 @@ terminology, blocked items); each agent's file is in `reports/review/`. One line
 * J (terminology and writing): 89 exact OLD → NEW edits in `reports/review/RJ.md` (86-row terminology table). The Declaration and Acknowledgement pages are not in the supplied PDF; the owner applies E84 to E86 from the examiner's quotes. (RJ)
 * D1 to D5 (RD): no source for the stage order (a modelling choice); typed top-ups now deductible-first (examiner's case Rs 700,000); differential billing is a claim input (demo Rs 212,850 with "no"); Fig 7.2 variant Rs 148,275 / Rs 20,975; Annexure I has 146 items, consumables rider not handled; no key or headline moved (`results/review_rd.json`).
 * C1 to C4, O1b, X14, H4, H7 to H9 (RC) and O1a, G2 (RP, Fable 5.2 CoT $10.38; structured arm refused for lack of API credit).
-* RSLM and RENC (addendum §1c items 1 and 2): running; placeholders in the response.
+* RSLM and RENC (addendum §1c items 1 and 2): running; placeholders in the response. *(RENC filled 28 Nov, see L3.)*
+
+### Report L3: 28 November 2026 (owner answers applied; final assembly)
+
+The owner answered section 6 of the response (`OWNER_ANSWERS_28NOV.md`) and split the key sets by section: Section
+7.2 model accuracy and the C3 manual check lead with v2_wait (the rules the models and authors were given), with v3
+(wording order) beside and the 282-unmoved-claim figure; the engine, the gate, A2/A4/A6, Section 7.5 and the product
+use v3. Indian digit grouping and "Rs" in all new paper text. One line per agent:
+
+* AV3: wording order is the engine's default for every policy; keys_v3 for B3 and B7 (18/5/20/5 moved, = RD); every stored run re-scored at $0 (v3: Fable 5.2 direct 93.7%, 281/282 on the unmoved claims; C3 37/40; gate on drafts 84/105, 0/95); gate ICU-head defect fixed (bug 31) (`reports/review/OWNER_AV3.md`).
+* AREG: June 2020 circular held; clauses 4, 6, 7 (p. 1) and 8 (p. 2) quoted in the engine warnings and the paper ([28]); ICU-stay carve-out; spared heads read from 20 wordings; no key moved; clause-7 default left to the owner (recommend no) (`reports/review/OWNER_AREG.md`).
+* AMISC: hand checks "manual, by the two authors working independently", independence limited to arithmetic and implementation; A2 classification single-annotator (a coding agent); Fable 5.2 structured "not run (no API credit)"; LLM latency not measured, pilot medians 6 to 11 s; title, Figure 1.1 (32,655 health, p. 40), AI statement, references checked; A3 market on the 110 (18 of 110) (`reports/review/OWNER_AMISC.md`).
+* AFIG: `scripts/make_report_figures.py` draws all 12 figures (Indian grouping); redrawn in the final assembly on the owner's split (Figure 7.4 v2_wait bars with v3 markers; Figure 5.2 wording order; Figure 7.5 unchanged) (`reports/review/OWNER_AFIG.md`).
+* AHF (owner 5.3, 5.4): datasheet, Hub card, datasheet copy and manifest carry the owner's collection wording; cioins.co.in robots.txt 404 (28 Nov); why names are kept; Ethics P86 and P99 at revision 484d3b4; $0.
+* Review O1c (RENC, 28 Nov): InLegalBERT and legal-bert retrained with the B6 item 3 recipe and scored beside ModernBERT-large on the adjudicated human test set: 0.283 / 0.264 / 0.347 macro-F1; ModernBERT-large stays (`results/b6_legal_encoders.json`, `reports/review/RENC.md`).
 
 ### Combined report: the whole project, 28 November 2026
 
