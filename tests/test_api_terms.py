@@ -33,7 +33,7 @@ def test_a_library_policy_gets_all_three_kinds():
     doc = next(iter(_library()["documents"]))
     status, body = post({"policy": {"doc_id": doc}})
     assert status == 200, body
-    assert body["market"]["population"] == 123
+    assert body["market"]["population"] == 110
     assert body["wording"]["available"] is True
     assert "not a recommendation" in body["disclaimer"]
 

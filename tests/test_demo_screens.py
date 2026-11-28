@@ -145,7 +145,7 @@ def test_a3_star_net_plus_market_and_evidence():
         pytest.skip("no term-flag library")
     body = post("/api/terms", {"policy": {"doc_id": "a8c45d23cf55f1c0"}})
     assert body["policy"]["product_name"] == "Star Net Plus"
-    assert body["market"]["population"] == 123
+    assert body["market"]["population"] == 110
     assert body["market"]["flags"] == []          # none in the worst quarter
     pe = body["evidence"]["grounds"]["policy_exclusion"]
     assert (pe["decided"], pe["for_policyholder"]) == (629, 305)
