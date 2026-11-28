@@ -347,7 +347,7 @@ def test_handcalc_owner_confirms_the_medical_figure_for_one_reading(tmp_path):
     rows = [[i, test[i]["payable"], "", "no", FAKE_MARK] for i in ids]
     a = _write(tmp_path / "results_alice.csv", header, rows)
     b = _write(tmp_path / "results_bob.csv", header, rows)
-    open_item = "Alice to check the one rule."
+    rule = "Settled: the sheet's disease keywords mean the disease."
 
     def write_adj(payable: str, bob_note: str) -> Path:
         adj = tmp_path / "adj.json"
@@ -359,7 +359,7 @@ def test_handcalc_owner_confirms_the_medical_figure_for_one_reading(tmp_path):
                for w in wait_moved}},
             "c3_medical": {"source": FAKE_MARK, sub: {
                 "reading": "v2_both", "payable": payable, "basis": "both notes give it",
-                "open": open_item}}}), encoding="utf-8")
+                "rule": rule}}}), encoding="utf-8")
         return adj
 
     adj = write_adj(keys[sub]["v2_both"], f"Word test. If it applied, {figure}.")
@@ -374,7 +374,7 @@ def test_handcalc_owner_confirms_the_medical_figure_for_one_reading(tmp_path):
     assert [c["claim_id"] for c in e["confirmed"]] == [sub]
     assert res["v2"]["v2_wait"]["engine_v_adjudicated"]["agree"] == len(ids)
     md = (tmp_path / "out" / "B3_handcalc.md").read_text(encoding="utf-8")
-    assert "confirmed at" in md and open_item in md and "Listed for the owner" not in md
+    assert "confirmed at" in md and rule in md and "Listed for the two authors" not in md
     # the confirmed figure must be the v2 key, and both notes must state it
     adj = write_adj("1.00", f"Word test. If it applied, {figure}.")
     assert _run("import_handcalc.py", a, b, "--adjudication", adj,
