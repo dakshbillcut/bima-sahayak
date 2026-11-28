@@ -45,3 +45,22 @@ def test_every_engine_term_present_in_a_case_is_stated():
         for w in c.spec.waiting_periods.value:
             if w.applies_to:
                 assert ", ".join(w.applies_to) in text
+
+
+def test_sheet_says_lists_and_sub_limits_match_by_cited_disease_group():
+    """Owner decision 28 Nov 2026: the sheet states the medical match, with the
+    ICD-10 citations, instead of "applies when the diagnosis mentions"."""
+    seen_sub = seen_wait = False
+    for c in generate_cases(300, seed=2):
+        text = describe_policy(c.spec)
+        assert "the diagnosis mentions" not in text
+        for sub in c.spec.sub_limits.value:
+            if sub.name == "calculus":
+                seen_sub = True
+                line = next(ln for ln in text.splitlines() if ln.startswith("Sub-limit for calculus"))
+                assert "cited disease group, not only by the literal word" in line and "K80 Cholelithiasis" in line
+                assert "cholelithiasis" in line
+        if any(w.applies_to for w in c.spec.waiting_periods.value):
+            seen_wait = True
+            assert "not only by the literal word" in text and "N20 Calculus of kidney and ureter" in text
+    assert seen_sub and seen_wait

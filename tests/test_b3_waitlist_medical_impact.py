@@ -67,3 +67,5 @@ def test_medical_spec_is_a_copy_and_the_engine_is_unchanged():
         assert adjudicate(spec, claim).payable_amount == Decimal("117060.00")  # L8b, keyword
         assert adjudicate(med, claim).payable_amount == 0
         assert adjudicate(med, claim).outcome.value == "repudiated"
+    # The engine's own medical reading agrees with the draft's on this claim.
+    assert adjudicate(spec, claim).payable_amount == 0

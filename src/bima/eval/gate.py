@@ -34,6 +34,7 @@ from decimal import Decimal
 
 from ..engine.ambulance import ruling as ambulance_ruling
 from ..engine.claims import check_admissibility
+from ..engine.disease_synonyms import condition_match
 from ..schemas.claim import ChargeHead, ClaimInput
 from ..schemas.policy_spec import LimitBasis, PolicySpec
 
@@ -257,9 +258,8 @@ def _has_live_covered_head(spec: PolicySpec, claim: ClaimInput) -> bool:
         si = (spec.sum_insured.value.amount
               if spec.sum_insured is not None and not spec.sum_insured.is_missing
               else None)
-        diag = (claim.diagnosis or "").lower()
         for sub in spec.sub_limits.value:
-            if sub.name.lower() in diag:
+            if condition_match(sub.name, claim.diagnosis, "sub_limit") is not None:
                 cap = sub.limit.resolve(si, claim.gross_amount)
                 if cap is not None and cap <= 0:
                     return False
