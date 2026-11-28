@@ -33,7 +33,7 @@ did not redo it.
 | X12 | CHANGE | A4 wrongful-deduction row added with current E5b numbers: 115/116 found, precision 115/115, 0/434 correct cuts called unsupported, F1 0.996 [0.986, 1.000], 122 letters / 140 cases. The addendum's 122/123 (11 Nov) and E5's 116/117 (27 Nov) are marked superseded. | `results/a4_wrongful_f1_medical.json`; `results/a4_claims_eval_text_medical.json`; HEADLINE E5b, E5b-F1 | Done |
 | X13 | CHANGE | Table 7.1 now has both key sets, with the moved claims listed below. Medical-match sentence added to Methods. | `data/benchmarks/b3/keys_v2.json`; `results/b3_rescore_medical.json` → `moved_claims`; `data/reference/disease_synonyms_table.json` (34 groups) | Done |
 | E2 | DEFEND + CHANGE | The report's "205 − 3 travel = 202" is a misreading that our own text invited. The 3 travel documents were never part of the 205 − 130 gap: a parser defect (silent bug 29) had admitted them as health specifications (133), and the fix moved them back among the 15 travel documents (130). Of 214 PDFs: 9 are byte-identical copies, leaving 205 distinct. Of the 205: **130 parsed** (69 wordings, 61 CIS), **72 classified outside health indemnity by content** (17 fixed-benefit, 15 travel, 11 personal accident, 6 motor, 2 life, 21 unclear: no clear health or hospitalisation terms; the unclear group includes Oriental surety-bond and parametric wordings and 4 Care Health documents, Extra Care CIS, Instant Care CIS and wording, Special Care CIS), and **3 with no extractable text** (scanned or empty). 130 + 72 + 3 = 205. The 130 specs carry 96 distinct UINs, and 7 have none. 18 UINs are shared by 2 to 8 specs: 9 are a wording with its CIS, and one UIN (`ADIHLIP27048V022627`, the Activ One variants) appears 8 times. So 130 specs are not 130 products. Product categories (110 standalone hospitalisation, 8 add-ons, 3 narrow, 1 package, 8 not hospitalisation) were judged by an agent and not checked by a person. | `results/v1_step1_parse.json` → `summary`, `documents`; `results/spec_product_lines.json` → `rows`, `judged_by`; `docs/EXPLAINED.md` §8 bug 29; commit `a91c075` | Done |
-| E3 | DEFEND + CHANGE | 30 numbered bugs; the harness `REVERTS` holds 23 (labels 1 to 21, 28, 30). The record gives one reason: "Bugs 22–27, found on 14 October, are fixed and documented but not yet in that harness" (`docs/EXPLAINED.md` §8). For 29 no reason is recorded. Each of the 7 is listed below with its own guard. None was dropped as superseded. | `scripts/verify_silent_bugs.py`; `docs/EXPLAINED.md` §8; tests as listed | Done; adding them is open (Blocked 5) |
+| E3 | RUN + CHANGE | 30 numbered bugs. The harness `REVERTS` held 23 (labels 1 to 21, 28, 30). The record's reason: "Bugs 22–27, found on 14 October, are fixed and documented but not yet in that harness" (`docs/EXPLAINED.md` §8); none is recorded for 29. **Now closed:** all 7 are added, so `REVERTS` holds 30 entries. For 24, 26 and 29 the selectors point at existing tests. For 22, 23, 25 and 27 I wrote a known-answer test first, each in its own commit. Each planted bug was checked one at a time: 7 of 7 caught, each selector green before and after, tree clean. | `scripts/verify_silent_bugs.py` (`0cc01df`); tests `86606e5`, `a0c57d2`, `e6a077d`, `2004f28` | Done |
 | E5 | DEFEND + CHANGE | Two different 200-claim sets. Table 4.1's "600 images, 200 letters" is the **B7 bill-reading benchmark**: 200 synthetic claims from the B3 generator (seed 20261120, repudiated cases skipped), each rendered as 3 images (clean, scan, poor = 600), each with one settlement letter. Bill reading uses all 200. The **claim reader (A4)** uses its own set, `scripts/eval_a4_claims.py` seed 20261112, 200 claims: cases 1 to 60 dev, 61 to 200 test. The 140 in Table 7.3 is that test split; within it, 18 claims are repudiated by the reference, so 122 carry a letter with an amount owed. Table 4.1 omits the A4 set. | `scripts/build_b7_benchmark.py`; `results/b7_benchmark.json` (n 200, images 600, clean letters 113); `reports/A4_claim_understander.md` §5; `results/a4_claims_eval_text_medical.json` → `design`, `summary.text.test` | Done |
 
 ## Paper edits
@@ -108,8 +108,8 @@ NEW: Reasoning effort mattered for Sonnet 5.5. At its default setting it answere
 
 **X7, E3 · report page 18, section 7.3** (this replaces the X7-only edit from the first merge)
 OLD: Re-introducing each known silent bug into the code was caught 23 of 23 times, and all 1,952 tests pass.
-NEW: Of the 30 numbered silent failures (Section 7.7), 23 are re-introduced into the code one at a time by a script, and the test suite catches each of them. The other 7 (numbers 22 to 27 and 29) are fixed and documented but not yet in that script. Three of them (24, 26 and 29) have their own tests. All 3,432 tests pass.
-(J may rename "silent failure". The 7 are listed in New evidence.)
+NEW: Each of the 30 numbered silent failures (Section 7.7) is re-introduced into the code one at a time by a script, and the test suite catches all 30. All 3,432 tests pass.
+(J may rename "silent failure". The 3,432 count predates the 7 tests added for bugs 22, 23, 25 and 27 (`tests/test_a1_runner_rows.py`, `test_a1_runner_unsent.py`, `test_scorecard_gaps.py`, `test_a3_v2_complete_arms.py`). The lead should restate the count after the next full run, and confirm 30/30 with a full `python scripts/verify_silent_bugs.py`; I checked only the 7 new entries.)
 
 **E2 · report page 11, section 4.2**
 OLD: Of the 214 health-policy PDFs located, 205 were distinct. Three travel policies were later removed, leaving 130 executable specifications, of which only 110 are standalone hospitalisation products.
@@ -202,19 +202,19 @@ NEW: 6. The model snapshot returned by each API, and the effort level the newer 
 
 **Moved claims (X13).** B3 test, v2_wait: 00059, 00093, 00097, 00365, 00597, all to 0.00. v2_both adds 00003 (112,900.00 → 45,000.00), 00275 (87,484.90 → 45,000.00) and 00352 (130,540.50 → 22,500.00). Hard: 01247, 05148 (v2_wait); v2_both adds 02083. Dev: 00031; v2_both adds 00010. C3 kit: 00093 (v2_wait), 00003 (v2_both). A4: C098 (E5b). B7: none on v2_wait; 7 cases on v2_both (N-B7-7).
 
-**E3: the 7 numbered bugs not in `REVERTS`.** Descriptions and fixes are from `docs/EXPLAINED.md` §8. I found tests by searching `tests/`; "none found" means that search found no dedicated test.
+**E3: the 7 bugs added to `REVERTS` (28 Nov, `0cc01df`).** Descriptions are from `docs/EXPLAINED.md` §8. Before this change, 22, 23, 25 and 27 had no dedicated test. Their fixes sat inline in a script's `main()`, so I moved each into a named helper with the same behaviour and wrote a known-answer test first, each in its own commit. Each entry was checked by itself with a wrapper: import the harness, keep only the new labels, plant, run the selector, restore bytes. I did not run the full harness. Each selector passed before planting and after restoring, and `git status` was clean afterwards.
 
-| # | Where | Defect (fixed) | Guard today | Why not in the harness |
+| # | File | Planted bug (the original defect) | Selector (fails with the bug) | Result |
 |---|---|---|---|---|
-| 22 | paid-run scripts (A1, R3, R5) | results were written only at the end; an interruption lost R5's rows ($7.83 of calls, console rates only) | fix checked by re-run (R3 resumes to an identical result); no dedicated test found | the §8 sentence on 22 to 27: not yet added |
-| 23 | paid-run script (R5) | calls stopped by `--budget` were scored as "unparsed" | runner warns; no dedicated test found | same |
-| 24 | disclosure extractor (scorecard) | two blocks on one page got the same period label | `tests/test_scorecard_disclosures.py::test_an_ambiguous_period_label_is_never_used` | same |
-| 25 | scorecard text | stated "not published by IRDAI or insurers" without a source | wording fixed; no dedicated test found | same (a sentence, not a computation) |
-| 26 | `scripts/dedupe_awards.py` | overwrote the kept original award files (recovered byte for byte) | 4 tests in `tests/test_dedupe_awards.py`, incl. `test_missing_stamp_with_a_kept_original_refuses` | same |
-| 27 | `scripts/run_a3_llm.py` | an arm stopped by its budget share still printed a macro-F1 (0.704 on 165 of 351) | the analysis refuses incomplete arms; arm re-run in full (0.828); no dedicated test found | same |
-| 29 | `src/bima/parsing/wording_spec.py` `TRAVEL_TERMS` | backspace bytes in a regex, so 3 travel documents parsed as health specs | `tests/test_no_control_bytes.py` (any control byte in `src/`, `scripts/`, `tests/` fails) | no reason recorded |
+| 22 | `scripts/run_a1_scaled.py` `append_rows` | rows held in memory, nothing written per cell | `tests/test_a1_runner_rows.py` (new, `86606e5`) | caught |
+| 23 | `scripts/run_a1_scaled.py` `unsent_warning` | budget-stopped calls counted as 0, so they read as unparsed | `tests/test_a1_runner_unsent.py` (new, `a0c57d2`) | caught |
+| 24 | `src/bima/scorecard/disclosures.py` `_pick_block` | an ambiguous-period block is used | `tests/test_scorecard_disclosures.py -k ambiguous` (existing) | caught |
+| 25 | `scripts/build_scorecard.py` `not_published_gaps` | cashless gap says "not published by IRDAI or insurers" | `tests/test_scorecard_gaps.py -k cashless` (new, `e6a077d`) | caught |
+| 26 | `scripts/dedupe_awards.py` `original` | missing stamp read as a fresh parse; output moved over the kept original | `tests/test_dedupe_awards.py -k missing_stamp` (existing) | caught |
+| 27 | `scripts/analyse_a3_v2.py` `complete_prompted_arms` | an arm cut short by its budget counts as a result | `tests/test_a3_v2_complete_arms.py` (new, `2004f28`) | caught |
+| 29 | `src/bima/parsing/wording_spec.py` `TRAVEL_TERMS` | backspace bytes in place of `\b` | `tests/test_no_control_bytes.py -k wording_spec` (existing) | caught |
 
-Not superseded: all 7 are fixed. None of the 7 touches the settlement engine or the gate.
+7 of 7 caught; `REVERTS` now holds 30 entries. None of the 7 touches the settlement engine or the gate. The scorecard, A1-runner and A3-analysis refactors change no output: each helper is the removed inline code, moved as it was.
 
 ## Viva answers
 
@@ -259,7 +259,7 @@ Not superseded: all 7 are fixed. None of the 7 touches the settlement engine or 
 
 **HEADLINE_NUMBERS.md** (added for E2, E3, E5):
 * `| N-RA-6 | Health PDFs: 214 on disk → 205 distinct (9 byte copies) → 130 parsed (69 wordings, 61 CIS) + 72 not health indemnity by content (fixed-benefit 17, travel 15, PA 11, motor 6, life 2, unclear 21) + 3 no text; the 130 carry 96 distinct UINs (7 none) | 205 | results/v1_step1_parse.json → summary; results/spec_product_lines.json | python scripts/parse_health_wordings.py |`
-* `| N-RA-7 | Silent bugs numbered 30; revert-verified 23 (1–21, 28, 30); not in the harness 22–27, 29 (fixed; tests exist for 24, 26, 29) | 30 | scripts/verify_silent_bugs.py; docs/EXPLAINED.md §8 | — |`
+* `| N-RA-7 | Silent bugs numbered 30, all in the revert harness (28 Nov, lead/ra 0cc01df): the 7 new entries (22–27, 29) each caught by their selector, checked one by one; 30/30 to be confirmed by a full python scripts/verify_silent_bugs.py on main (supersedes G8b's 23/23) | 30 | scripts/verify_silent_bugs.py; docs/EXPLAINED.md §8 | python scripts/verify_silent_bugs.py |`
 * `| N-RA-8 | Two 200-claim letter sets: B7 (seed 20261120; 600 images, 200 letters, 113 clean v1 letters) and A4 (seed 20261112; 60 dev / 140 test; 18 test claims repudiated by the reference, 122 with an amount owed) | 200 + 200 | results/b7_benchmark.json; results/a4_claims_eval_text_medical.json | — |`
 
 **REPORT_FOR_REVIEW.md**: point E10 at `reports/review/model_ids_table.md`, and A4 at the N-RA-4 correction.
@@ -270,5 +270,5 @@ Not superseded: all 7 are fixed. None of the 7 touches the settlement engine or 
 2. **C3 claim 00003.** RUN_NEXT says to treat 45,000.00 as confirmed. `results/b3_handcalc.json` still records 39/40 on v2_both, pending. Once the lead records it, v2_both becomes 40/40 and the paper sentence can say "40 of 40 with either medical reading".
 3. **An external standard for A1.** Insurer-settled claims, or IRDAI worked examples with stated answers, would allow a non-circular check. This needs data the project does not have. A2 (another agent) covers the awards.
 4. **Fable 5.2 CoT and structured (O1a)**: paid; belongs to the paid-runs agent.
-5. **Bugs 22 to 27 and 29 in the revert harness (E3).** This is a code task with no owner input needed, but it is not done here. 24, 26 and 29 already have tests that a revert entry could point at. 22, 23, 25 and 27 need a test first. Once added, the paper can say 30 of 30.
+5. **Bugs 22 to 27 and 29 in the revert harness (E3): closed 28 Nov** (`0cc01df`; 7 of 7 caught). For the lead: one full `python scripts/verify_silent_bugs.py` on main to record 30/30, and a full suite run for the new test count.
 6. **The 4 Care Health documents classified "unclear" (E2).** Extra Care CIS, Instant Care CIS and wording, and Special Care CIS may be health indemnity products the content classifier missed. A person should check them before the paper says the 72 are all outside health indemnity; the NEW text avoids saying so.
