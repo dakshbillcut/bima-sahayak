@@ -38,12 +38,15 @@ def test_known_values_come_through():
 
 
 def test_b6_human_test_table_reads_the_two_annotator_gold():
-    # Values as published in reports/HEADLINE_NUMBERS.md N-B6-9 (shipped classifier, interim gold, test set).
+    # Values as published in reports/HEADLINE_NUMBERS.md N-B6-9b (shipped classifier, adjudicated gold of the
+    # two annotators, test set; results/b6_gold_scores.json). The interim-gold values (N-B6-9) are superseded.
     rows = {(r["arm"], r["flag"]): r for r in mpd.b6_human_test()[0]}
     amb = rows[("classifier", "ambiguous")]
-    assert (amb["tp"], amb["fp"], amb["fn"], amb["clauses"]) == (4, 24, 2, 180)
+    assert (amb["tp"], amb["fp"], amb["fn"], amb["clauses"]) == (4, 25, 3, 185)
     disc = rows[("classifier", "discretionary")]
-    assert (disc["tp"], disc["fp"], disc["fn"]) == (4, 5, 1)
+    assert (disc["tp"], disc["fp"], disc["fn"], disc["clauses"]) == (5, 5, 2, 186)
+    hid = rows[("classifier", "hidden_limitation")]
+    assert (hid["tp"], hid["fp"], hid["fn"]) == (2, 11, 5)
     assert ("rule_D1", "undefined_term") in rows and ("rule_D1", "ambiguous") not in rows
 
 
