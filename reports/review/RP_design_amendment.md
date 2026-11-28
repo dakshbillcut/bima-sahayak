@@ -84,3 +84,27 @@ stop and can reach the $25 cap, so both arms together do not fit.
   Fable 5.2 PAL v. Fable 5.2 direct is one of these (no new calls). With the new arms, all six
   pairs of Fable 5.2's four methods (BH across the six).
 * No "best" label: a difference is described as a difference only where the paired test supports it.
+
+## Outcome of the paid runs (added after them)
+
+* **CoT ran** (`msgbatch_019qbrvMrXk2woCNFQ1Lj3uv`, 300 calls, 0 errors): $10.3801, below its
+  estimate ($11.68 to $13.54); measured Fable 5.2 / Opus 5.5 output ratio 0.9979. Input tokens
+  463,508, equal to Opus 5.5's CoT input on the same prompts, as expected.
+* **Structured passed the stop rule** (`10.38 + 8.92 = 19.30 <= 20.00`, with `r = 0.9979`) **but did
+  not run**: the batch submission was refused with HTTP 400, "Your credit balance is too low to
+  access the Anthropic API". Nothing was billed; the $8.92 reservation was cancelled in the ledger.
+  A later free token-count request got the same answer. Running it needs the owner to add API
+  credit; the estimate stays $8.92 (measured ratio) to $11.49 (pre-registered upper).
+
+## Addendum (lead's request, 28 Nov): timed sub-run, standard API. Not run
+
+Lead: if at least $6 remains under the $20 stop, time 30 seeded test claims through the standard
+(non-batch) API, in this order, stopping when the margin would drop below $2: Fable 5.2 direct,
+Opus 5.5 PAL, Sonnet 5.5 direct, Haiku 5.5 structured, Haiku 4.5 PAL; same prompts and settings;
+median and p90 wall-clock seconds per claim and cost at standard prices.
+
+Estimate (standard price = 2 x the measured batch cost per claim, x 30 claims): Fable 5.2 direct
+$0.81, Opus 5.5 PAL $0.92, Sonnet 5.5 direct $0.26, Haiku 5.5 structured $0.04, Haiku 4.5 PAL
+$0.21; **$2.25 in all**, against a margin of $9.62 ($20 - $10.38). The budget allows it, but the API
+account has no credit, so it was **not run**. Seconds per LLM claim stay "not recorded" for B3
+(Message Batches give no per-request latency).
