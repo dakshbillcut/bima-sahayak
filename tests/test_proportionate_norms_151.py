@@ -119,7 +119,7 @@ def test_an_icu_stay_on_a_silent_policy_keeps_the_deduction_and_quotes_clause_7(
     warn = [w for w in r.warnings if "clause 7" in w]
     assert len(warn) == 1, r.warnings
     assert "p. 1" in warn[0] and "151/06/2020" in warn[0]
-    assert "Rs 120,000.00" in warn[0] and "Rs 19,999.98" in warn[0]
+    assert "Rs 120,000.00 instead of Rs 100,000.02" in warn[0] and "Rs 19,999.98" in warn[0]
     assert "clause 8" in warn[0] and "superseded" in warn[0]
 
 
@@ -182,7 +182,7 @@ def test_unstated_spared_heads_keep_the_default_and_give_the_clause_4_figure():
     warn = [w for w in r.warnings if "exempt from proportionate" in w]
     assert len(warn) == 1
     assert "clause 4, p. 1" in warn[0] and "Cost of diagnostics" in warn[0]
-    assert "Rs 80,000.00" in warn[0]
+    assert "Rs 80,000.00 instead of Rs 75,000.00" in warn[0]
     assert "clause 8" in warn[0] and "superseded" in warn[0]
 
 
@@ -297,3 +297,17 @@ def test_a_stored_spec_without_the_icu_field_loads_as_not_stated():
     data["room_rent"].pop("proportionate_deduction_on_icu_stay", None)
     again = type(spec).model_validate(data)
     assert again.room_rent.proportionate_deduction_on_icu_stay.is_missing
+
+
+def test_the_icu_worked_example_says_when_a_later_stage_absorbs_the_difference():
+    """prototype/scenarios.json "icu_high_value": the sum-insured cap binds, so
+    the Rs 26,818.16 deduction does not change the Rs 427,500 payable."""
+    import json
+
+    from bima.api.adjudication import run
+    s = next(x for x in json.loads((ROOT / "prototype" / "scenarios.json").read_text(
+        encoding="utf-8")) if x["id"] == "icu_high_value")
+    out = run({"policy": s["policy"], "claim": s["claim"]})
+    assert out["payable"] == 427500.0
+    warn = [w for w in out["warnings"] if "clause 7" in w]
+    assert len(warn) == 1 and "26,818.16" in warn[0] and "would pay the same" in warn[0]
