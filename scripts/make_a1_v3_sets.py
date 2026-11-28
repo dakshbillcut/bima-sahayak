@@ -304,6 +304,82 @@ def check_new(items: list[dict], rows: list[dict]) -> dict:
     return out
 
 
+# ------------------------------------------------------------- gold doubts
+#
+# Added 28 Nov, after the v3 run, by the post hoc audit
+# (``scripts/audit_a1_v3_fields.py``, ``reports/A1_advisor.md`` 6.8). The v3
+# sets were built without it and are hash-locked; ``build()`` applies it only
+# with ``drop_doubtful=True``, which a new (v4) set must use.
+
+#: Conditions a waiting_specific wording names, and the words in the policy's
+#: specified-disease list (``applies_to``) that hold each.
+NAMED_CONDITIONS = {
+    "gallbladder": ("gall", "cholecyst", "biliary"),
+    "पित्ताशय": ("gall", "cholecyst", "biliary"),
+    "joint replacement": ("joint replacement", "arthroplasty", "osteoarthritis", "arthrosis"),
+    "घुटने": ("joint replacement", "knee", "arthroplasty", "osteoarthritis", "arthrosis"),
+}
+#: Words that make several figures in one cited clause plan-dependent.
+_PLAN_WORDS = re.compile(r"\b(?:plan|option|zone|variant)\b", re.I)
+_WAIT_KIND = {"waiting_initial": "initial", "waiting_ped": "ped",
+              "waiting_specific": "specific_disease", "waiting_maternity": "maternity"}
+_NODE = {"room_rent": ("room_rent", "normal_room"), "icu": ("room_rent", "icu"),
+         "co_pay": ("co_pay",), "deductible": ("deductible",),
+         "pre_hospitalisation": ("pre_hospitalisation_days",),
+         "post_hospitalisation": ("post_hospitalisation_days",),
+         "cumulative_bonus": ("cumulative_bonus_rate_pct",),
+         "ambulance": ("ambulance_benefit",)}
+_FIG_KIND = {"amount": "amount", "percent": "percent", "period_months": "period",
+             "period_days": "period"}
+
+
+def gold_quotes(spec: dict, key: str) -> list[dict]:
+    """The spec's evidence quotes for ``key``'s gold (``s5.gold_figure``)."""
+    if key in _WAIT_KIND:
+        node = spec.get("waiting_periods") or {}
+        ws = [w for w in node.get("value") or [] if w.get("kind") == _WAIT_KIND[key]]
+        codes = {w.get("exclusion_code") for w in ws}
+        evs = [e for e in node.get("evidence") or [] if e.get("clause_id") in codes]             or node.get("evidence") or []
+        if key == "waiting_maternity" and not ws:
+            evs = (spec.get("maternity_waiting_months") or {}).get("evidence") or []
+    else:
+        node = spec
+        for part in _NODE[key]:
+            node = (node or {}).get(part) or {}
+        evs = node.get("evidence") or []
+    return [{"page": e.get("page"), "quote": e.get("quote") or ""} for e in evs
+            if isinstance(e, dict) and not str(e.get("doc_id", "")).startswith("assumption:")]
+
+
+def gold_doubts(spec: dict, key: str, gold: dict, question: str | None = None) -> list[str]:
+    """Reasons the gold may not be the one figure the question asks for:
+
+    * ``plan_dependent``: the cited clause states two or more figures of the
+      gold's kind beside a plan/option/zone/variant word ("60 days for the
+      PREMIUM Plan, 90 days for the ELITE Plan"), and the gold takes one;
+    * ``condition_not_listed`` / ``condition_list_not_read``: the question
+      names a condition (gallbladder, joint replacement) that the policy's
+      specified-disease list does not hold, or the list was not read.
+    """
+    from a1_step5_scoring import figures
+    out = []
+    text = " || ".join(q["quote"] for q in gold_quotes(spec, key))
+    kind = _FIG_KIND[gold["kind"]]
+    if len({f.value for f in figures(text) if f.kind == kind}) > 1 and _PLAN_WORDS.search(text):
+        out.append("plan_dependent")
+    if question and key == "waiting_specific":
+        low = question.lower()
+        named = [words for name, words in NAMED_CONDITIONS.items() if name in low]
+        listed = " ".join(a.lower() for w in (spec.get("waiting_periods") or {}).get(
+            "value") or [] if w.get("kind") == "specific_disease"
+            for a in w.get("applies_to") or [])
+        if named and not listed:
+            out.append("condition_list_not_read")
+        elif any(not any(w in listed for w in words) for words in named):
+            out.append("condition_not_listed")
+    return out
+
+
 # ------------------------------------------------------------------ build
 
 def _lang(q: str) -> str:
@@ -348,9 +424,13 @@ def engine_record(doc_id: str, inputs: dict) -> dict:
     return rec
 
 
-def build() -> dict:
+def build(drop_doubtful: bool = False) -> dict:
     """v2's draw (``make_a1_v2_sets.build``) with this module's wordings and seed,
-    pairs used by neither step 5 nor v2 taken first, and the 150 extra scenarios."""
+    pairs used by neither step 5 nor v2 taken first, and the 150 extra scenarios.
+
+    ``drop_doubtful`` (off for v3, whose sets are hash-locked; on for any new
+    set): leave out pairs whose gold is plan-dependent, and pick a wording that
+    names a condition only where the policy's list holds it (``gold_doubts``)."""
     prev = [x for p in OLD_Q for x in json.loads(p.read_text(encoding="utf-8"))["items"]]
     old_pairs = {(x["doc_id"], x["field"]) for x in prev if x.get("field")}
     rnd = random.Random(SEED)
@@ -361,8 +441,15 @@ def build() -> dict:
     for key in QUOTA:
         for c in cands:
             fig, pages = s5.gold_figure(specs[c["doc_id"]], key)
-            if fig is not None:
+            if fig is not None and not (drop_doubtful and gold_doubts(
+                    specs[c["doc_id"]], key, fig)):
                 pairs.setdefault(key, []).append((c["doc_id"], fig, pages))
+
+    def wording(options, doc, key, fig):
+        if drop_doubtful:
+            options = [q for q in options if not gold_doubts(specs[doc], key, fig, q)]
+            assert options, (doc, key)
+        return rnd.choice(options)
 
     def fresh_first(pool, key):
         rnd.shuffle(pool)
@@ -379,7 +466,7 @@ def build() -> dict:
     for key, n in QUOTA.items():
         for doc, fig, pages in fresh_first(list(pairs.get(key, [])), key)[:n]:
             used.add((doc, key))
-            add("field", i, doc, rnd.choice(EN[key]), "en", field=key, gold=fig,
+            add("field", i, doc, wording(EN[key], doc, key, fig), "en", field=key, gold=fig,
                 gold_pages=pages)
             i += 1
     assert i == 200, i
@@ -391,7 +478,7 @@ def build() -> dict:
         for key in QUOTA:
             if j < 50 and by_key.get(key):
                 doc, fig, pages = by_key[key].pop()
-                q = rnd.choice(HI[key])
+                q = wording(HI[key], doc, key, fig)
                 add("hindi", j, doc, q, _lang(q), field=key, gold=fig, gold_pages=pages)
                 j += 1
                 progressed = True
