@@ -27,6 +27,9 @@ Rules this script keeps:
   the script says so and falls back to ``v2_wait`` for every keyed figure, so
   one figure set never mixes key sets; a missing ``--beside`` set is skipped
   with a note.
+* Figure 7.6 (Section 7.5, the gate on LLM drafts) is on the gate side of the
+  split: by default it reads ``results/b4_rescore_v3.json`` (reference answers
+  re-keyed by the wording order); ``--b4-keys v1`` draws the September summaries.
 * Figure 7.5 stays on the gate source the review settled
   (``gate_interval_position_v1icu.json``); when a v3 gate study exists, the
   script compares the two and records in the README whether the counts differ.
@@ -889,17 +892,36 @@ B4_ROWS = (
     # (arm in B4_scaled.summaries, label template); {D} is the draft model, {J} the judge model.
     ("google/deterministic_gate", "Gate ({D} drafts)"),
     ("anthropic/deterministic_gate", "Gate ({D} drafts)"),
-    ("google/self_consistency", "Self-consistency"),
-    ("anthropic/chain_of_verification", "Chain-of-verification"),
-    ("anthropic/llm_judge@anthropic", "Judge: {J}"),
+    ("google/self_consistency", "Self-consistency ({D} drafts)"),
+    ("anthropic/chain_of_verification", "Chain-of-verification ({D} drafts)"),
+    ("anthropic/llm_judge@anthropic", "Judge: {J} ({D} drafts)"),
     ("anthropic/llm_judge@google", "Judge: {J} ({D} drafts)"),
     ("google/llm_judge@google", "Judge: {J} ({D} drafts)"),
 )
 
 
-def fig_7_6(out: Path, ctx) -> Figure:
+def b4_source(ctx) -> tuple[Path, dict, str, str]:
+    """Figure 7.6's values: Section 7.5 is on the gate side of the owner's split, so its reference
+    answers follow the engine's order (v3, ``results/b4_rescore_v3.json``); ``--b4-keys v1`` draws
+    the September summaries (``paper_tables.json``)."""
+    rescore = ctx.results / "b4_rescore_v3.json"
+    if ctx.b4_keys == "v3" and rescore.exists():
+        arms = load(rescore)["arms"]
+        summ = {arm: arms[arm]["v3"] for arm, _ in B4_ROWS}
+        return (rescore, summ, "arms.<arm>.v3", "v3 (reference re-keyed by the engine's wording order; "
+                "2 of 100 claims move)")
+    if ctx.b4_keys == "v3":
+        note = "NOTE: results/b4_rescore_v3.json not found; Figure 7.6 drawn on the September summaries."
+        print(note)
+        ctx.notes.append(note)
     path = ctx.results / "paper_tables.json"
     summ = {s["arm"]: s for s in load(path)["B4_scaled"]["summaries"]}
+    return (path, summ, "B4_scaled.summaries[arm]",
+            "v1 (September 2026 B4 run, its own reference answers)")
+
+
+def fig_7_6(out: Path, ctx) -> Figure:
+    path, summ, keypath, keyset = b4_source(ctx)
     rows = []
     for arm, tmpl in B4_ROWS:
         drafts, _, rest = arm.partition("/")
@@ -907,11 +929,11 @@ def fig_7_6(out: Path, ctx) -> Figure:
         label = tmpl.format(D=PROVIDER_MODEL[drafts], J=PROVIDER_MODEL.get(judge, ""))
         rows.append((label, summ[arm]))
     rec = Figure("7.6", "fig_7_6_checkers", "Effect and error rates of the verification methods",
-                 [f"{rel(path)} -> B4_scaled.summaries[arm].{{exact_before, exact_after, "
+                 [f"{rel(path)} -> {keypath}.{{exact_before, exact_after, "
                   f"miss_rate, false_alarm_rate}} for arms {', '.join(a for a, _ in B4_ROWS)} "
-                  f"(copy of runs/b4_scaled/results.json -> summaries, which is gitignored)",
+                  f"(drafts from runs/b4_scaled/results.json, which is gitignored)",
                   f"provider -> model: {PROVIDER_MODEL_SOURCE}"],
-                 "not applicable (September 2026 B4 run, its own reference answers)",
+                 keyset,
                  "P74 (labels name the models; new bar for the Gemini 2.5 Flash-Lite judge on its "
                  "own drafts; panel b axis 'Share of drafts (%)'; both axes capped at 100%); P73 row")
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.6, 3.5), sharey=True,
@@ -1022,6 +1044,7 @@ class Context:
     gate_choice: tuple[Path, str] | None = None
     beside: B3Source | None = None
     stage_keys: str = DEFAULT_STAGE_KEYS
+    b4_keys: str = "v3"
 
     @property
     def used_gate_file(self) -> Path:
@@ -1036,6 +1059,9 @@ def main(argv: list[str] | None = None) -> list[Path]:
     ap.add_argument("--beside", choices=(*KEYSETS, "none"), default=DEFAULT_BESIDE,
                     help="B3 key set drawn as a marker beside each Figure 7.4 bar (default v3; "
                          "'none' for no markers; skipped with a note if not found)")
+    ap.add_argument("--b4-keys", choices=("v1", "v3"), default="v3",
+                    help="reference answers for Figure 7.6 (default v3: Section 7.5 is on the gate "
+                         "side of the owner's split; v1 draws the September summaries)")
     ap.add_argument("--stage-keys", choices=KEYSETS, default=DEFAULT_STAGE_KEYS,
                     help="key set whose stage order Figure 5.2 draws (default v3, the engine's "
                          "order since 28 Nov)")
@@ -1055,7 +1081,8 @@ def main(argv: list[str] | None = None) -> list[Path]:
     style()
     notes: list[str] = []
     b3 = resolve_keyset(args.keys, args.results_dir, args.grid_file, args.effort_file, notes)
-    ctx = Context(args.results_dir, b3, args.gate_file, notes, stage_keys=args.stage_keys)
+    ctx = Context(args.results_dir, b3, args.gate_file, notes, stage_keys=args.stage_keys,
+                  b4_keys=args.b4_keys)
     ctx.beside = resolve_beside(args.beside, b3, args.results_dir, notes)
     ctx.gate_choice = gate_file(ctx)
     only = set(args.only.split(",")) if args.only else None
