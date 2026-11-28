@@ -5,8 +5,9 @@ the core claim worked, but the doctor crashed (httpx) and the appeal letter
 returned a server error (pymupdf, imported at module level by the award
 parser only to open PDFs). LAPTOP_SETUP calls both packages optional.
 
-The check runs scripts/make_fixtures.py, which calls every endpoint the UI
-fixtures record and asserts each returns 200, in a subprocess whose imports
+The check runs scripts/make_fixtures.py and scripts/make_porting_fixtures.py,
+which call every endpoint the UI fixtures record and assert each returns 200,
+in a subprocess whose imports
 are limited to the standard library, the demo requirements and bima itself.
 The fixtures go to a temporary folder, never to web/fixtures.
 """
@@ -42,12 +43,16 @@ def write(name, body):
     (g["OUT"] / (name + ".json")).write_text(json.dumps(body), encoding="utf-8")
 g["write"] = write
 mod["main"]()
+porting = runpy.run_path({porting!r}, run_name="fixtures")
+porting["main"].__globals__["FIXTURES"] = Path({out!r})
+porting["main"]()
 """
 
 
 def test_every_fixture_endpoint_answers_with_only_the_demo_requirements(tmp_path):
     code = GUARD.format(packages=DEMO_PACKAGES, src=str(ROOT / "src"),
                         script=str(ROOT / "scripts" / "make_fixtures.py"),
+                        porting=str(ROOT / "scripts" / "make_porting_fixtures.py"),
                         out=str(tmp_path))
     env = {k: v for k, v in os.environ.items()
            if k not in {"ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY",
