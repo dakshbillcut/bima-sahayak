@@ -1,0 +1,216 @@
+{
+  "synthetic_claims": true,
+  "specs": 130,
+  "claims": 200,
+  "seed": 11,
+  "pairs": 26000,
+  "moved_wait": 179,
+  "newly_repudiated_wait": 179,
+  "moved_both": 179,
+  "moved_by_diagnosis": {
+    "Cholelithiasis": 179
+  },
+  "cited_terms_used": {
+    "gall bladder <- cholelithiasis (K80)": 179,
+    "gallstone <- cholelithiasis (K80)": 179,
+    "cholecyst <- cholelithiasis (K80)": 179,
+    "biliary <- cholelithiasis (K80)": 179
+  },
+  "cited_terms_note": "a moved pair counts once for each listed word that matched it",
+  "examples": [
+    {
+      "spec": "care_health__cms-public-uploads-download-center-care-plus-polic__a8d3fe2acd658891.json",
+      "claim": "MAN-202508-8786",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "91175.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-care-plus-polic__a8d3fe2acd658891.json",
+      "claim": "FOR-202506-5726",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "114705.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-care-plus-polic__a8d3fe2acd658891.json",
+      "claim": "MAX-202508-4415",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "84645.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-care-plus-polic__a8d3fe2acd658891.json",
+      "claim": "MAX-202406-6106",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "124285.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-en-ultimate-car__9adc5eb689f0c9da.json",
+      "claim": "MAN-202508-8786",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "89175.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-en-ultimate-car__9adc5eb689f0c9da.json",
+      "claim": "FOR-202506-5726",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "113705.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-en-ultimate-car__9adc5eb689f0c9da.json",
+      "claim": "MAX-202508-4415",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "84645.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-en-ultimate-car__9adc5eb689f0c9da.json",
+      "claim": "MAX-202406-6106",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "120285.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-group-care-poli__72dc49b74c063a75.json",
+      "claim": "MAN-202508-8786",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "96175.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    },
+    {
+      "spec": "care_health__cms-public-uploads-download-center-group-care-poli__72dc49b74c063a75.json",
+      "claim": "FOR-202506-5726",
+      "diagnosis": "Cholelithiasis",
+      "keyword": [
+        "114705.00",
+        false
+      ],
+      "wait": [
+        "0",
+        true
+      ],
+      "both": [
+        "0",
+        true
+      ]
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\medical_match_library_impact.py",
+    "argv": [],
+    "git": {
+      "commit": "fcfcdebc467a",
+      "dirty": true,
+      "branch": "lead/medmatch"
+    },
+    "seed": 11,
+    "utc": "2026-11-28T00:56:01+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}
