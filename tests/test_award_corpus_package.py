@@ -36,6 +36,30 @@ def test_datasheet_has_a_takedown_contact():
     assert "dc163@snu.edu.in" in sheet
 
 
+
+OWNER_COLLECTION_TEXT = (
+    "The award books were downloaded from the Council for Insurance Ombudsmen website "
+    "(cioins.co.in) in September 2026, including books not linked from the monthly archive, "
+    "which were found by trying file addresses that follow the site's naming pattern. The "
+    "collector sent up to six requests in parallel with no delay and did not check robots.txt "
+    "at the time.")
+
+
+def test_datasheet_states_how_the_books_were_collected_in_the_owners_words():
+    """Owner, 28 Nov 2026 (item 5.3): the old "robots.txt checked first, rate-limited" was
+    not supported by the probe code (six parallel requests, no delay, no robots entry)."""
+    sheet = (ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md").read_text(encoding="utf-8")
+    assert "robots.txt checked first" not in sheet
+    assert "rate-limited" not in sheet
+    assert OWNER_COLLECTION_TEXT in sheet
+    assert "https://www.cioins.co.in/robots.txt` on 28 November 2026 returned HTTP 404" in sheet
+
+
+def test_datasheet_says_what_personal_data_the_release_keeps_and_why():
+    sheet = (ROOT / "docs" / "AWARD_CORPUS_DATASHEET.md").read_text(encoding="utf-8")
+    assert "names, phone numbers, addresses and email addresses" in sheet
+    assert "(N3, 11 Nov 2026)" in sheet and "No pseudonymisation was applied" in sheet
+
 AADHAAR_TOKEN = "[AADHAAR-SHAPED NUMBER REMOVED]"
 PAN_TOKEN = "[PAN-SHAPED STRING REMOVED]"
 
