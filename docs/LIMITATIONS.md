@@ -347,7 +347,10 @@ only when a test shows it is gone.
    delivery claim for that member in the basket and the NSS **all-persons**
    admission rate in the expected cost a year. It was designed on the v2
    failures (v2 is now a development set); its effect on the orchestrator is
-   measured only on the v3 test (`reports/A1_advisor.md` 6.6-6.7).
+   measured only on the v3 test (`reports/A1_advisor.md` 6.6-6.7): with Haiku
+   5.5, 182 of 184 slots (0.989) and 48 of 50 dialogues (HEADLINE N-A1-22);
+   offline, 126 of 184 (0.685) and 12 of 50, so the default template path
+   still misses a third of the slots (synthetic generated dialogues).
    The profile is always shown and editable.
 8. **The fact lock checks figures, not meaning.** It refuses amounts, dates,
    periods, percentages, clauses and UINs no tool produced, and a short list of
@@ -386,7 +389,17 @@ only when a test shows it is gone.
    word; a scenario rule in the prompt) were found on the v2 set and need a
    fresh test. *Both made 28 Nov* (items 7 and 11; orchestrator rule 8); the
    fresh pre-registered v3 test (`reports/A1_v3_prereg.md`, with amendment A)
-   is their only measurement; result in `reports/A1_advisor.md` 6.7.
+   is their only measurement. **v3 result (28 Nov, synthetic; `reports/A1_advisor.md`
+   6.7, HEADLINE N-A1-21..27):** the fixes worked (slots 0.989, task success
+   48/50, typed scenarios 0.978), but Haiku 5.5 **fails P6** (field + Hindi
+   answers 392/750 = 0.523 v. 0.90), **P8** (abstention F1 0.444, P 0.289,
+   R 0.953) and **P9** (consistency 447/500 = 0.894 v. 0.90). **So the model
+   stays opt-in and the template is the default.** The field-question drop is
+   shared by the template (0.740 in step 5 → 0.432 on v3), which points to
+   the v3 field items or their gold rather than the model; it is **under a
+   post hoc audit** (A1_advisor 6.8, pending), and no claim about the model
+   on field questions should be made from v3 until it reports. If the audit
+   finds gold errors, a fresh v4 set is needed before any new model claim.
 11. **The explainer's typed path is keyword routing.** Field questions without
    the field's word fail on the template (PED waiting period 9 of 27,
    specified-disease 12 of 27 in step 5). In step 5 "buy" or "pregnancy" in an

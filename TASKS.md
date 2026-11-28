@@ -9,7 +9,7 @@ are checked at the start of every work block.
 ## Lead (one agent from 27 Nov 2026, `AGENT_LEAD_PROMPT.md`)
 
 The lead prompt's queue, closed or open as of 28 Nov (B10 records refresh on `lead/records`, rebased on
-`lead/integ` `126212d`). Numbers are HEADLINE rows. The Track A and Track B sections below are history; where
+`lead/integ` `126212d`; brought up to `395fb73` later on 28 Nov). Numbers are HEADLINE rows. The Track A and Track B sections below are history; where
 they still say IN PROGRESS, this table is the current state.
 
 ### Done
@@ -31,14 +31,20 @@ they still say IN PROGRESS, this table is the current state.
 | 2.7 parked items | lead/paper, lead/records | every `PARKING_LOT.md` item has a status; item 6 fixed in B10 |
 | Section 3 voice | lead/voice (`b708d0e`) | pre-registered; adaptation helps whisper-medium (WER 0.191 → 0.058, 24 → 27/30, Hindi) but Sarvam + normaliser (28/30, WER 0.029) stays the product path (N-V-1..6); $4.77 of $20 |
 | Section 5 F1 items 1–7 | lead/f1, lead/b6, lead/appeal-ui | every F1 in REPORT_FOR_REVIEW, combined report, "F1 table" |
+| C4 adjudication (28 Nov) | `031223a` (owner and Amey, adjudication page) | 34 of 36 disputed labels settled, 2 left out of the gold (N-C4-6); test positives 7 / 7 / 22 / 7 (N-C4-3b) |
+| C3 judgement notes (28 Nov) | `031223a`, lead/c3rec (`c3d1ae2`) | 4 confirm, 1 differ (00093); engine v. adjudicated 39/40, 36/36 without the ambulance-rule claims (N-C3-1c); waiting-period keyword finding computed, not applied (N-C3-2) |
+| B6 re-run on the adjudicated gold (28 Nov) | lead/b6adj (`c3afbef`) | retrained classifier macro-F1 0.347, micro 0.346; pre-labels 0.384, Sonnet 5.5 zero-shot 0.393; no flag supported, A3 unchanged (N-B6-8b, N-B6-11b, N-B6-12b) |
+| A1 fixes and the v3 test (28 Nov) | lead/a1fix, lead/a1-sex, lead/a1-scen, lead/a1-v3sets, `48f892a`, `395fb73` | v2: Haiku 5.5 fails P3, P4, P7 (N-A1-16); sex fill and scenario route; v3 (pre-registered, amendment A): passes P1–P5, P7, P10, fails P6 0.523, P8 0.444, P9 0.894; template stays the default (N-A1-21..27); $1.30 |
 
 ### Open
 
 | Item | Owner of the work | Note |
 |---|---|---|
 | 2.6 A8 part 2: clean-unpack check of `dist/bima-laptop.zip`; the final tag | lead | — |
-| A1 model path | lead, later | the P5 prompt fix needs fresh dialogues (the step-5 set is spent) |
-| C3/C4 adjudication | owner and Amey | 30 clauses, 45–60 min; 5 C3 judgement notes, 10 min; then re-run `scripts/run_b6_human_eval.py` on the adjudicated gold |
+| A1 v3 audit (`reports/A1_advisor.md` 6.8) | lead (another agent, post hoc) | why field + Hindi accuracy fell for the template too (0.740 → 0.432; Haiku 0.975 → 0.523): check the v3 field items and their gold. **If it finds gold errors, build a v4 set (pre-registered, fresh) before any new model claim**; v3's pre-registered result stands as measured |
+| Owner decision: typed "bill" | owner, 5 min | does a typed "bill" mean the total including the room? The engine now adds days × room rent on top (LIMITATIONS advisor 14); the v3 engine figures were computed that way |
+| Owner decision: waiting-period list | owner, 5 min | match the specified-disease list medically (synonyms, e.g. cholelithiasis as calculus) rather than by keyword? It would re-key B3 test 5/300 (dev 1/60, hard 2/100, B7 0/200), all already `calculus`-flagged (N-C3-2) |
+| Owner decision: pushed history | owner, 5 min | rewrite pushed history to drop the Claude trailers (needs a force-push of `main`)? The owner rule of 28 Nov keeps new commits free of them |
 | A3 market flags on the 110 (L6) | lead | population is still the 123 in-patient specs (N-A3T-1) |
 | L9 text | lead | `docs/REGULATORY_FINDINGS.md` §5 and `reports/A0b_engine_rules.md` still say only the 2016 guideline is held; the 2020 one is supplied (`PFG_2020_NOTE.md`: no rule); decision unchanged |
 | B7 letters v2 re-pricing | lead, before any new end-to-end B7 score | N-B7-6 |
