@@ -42,6 +42,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from bima.engine.claims import CAP_FIRST, stage_order  # noqa: E402
 from bima.engine.disease_synonyms import matching  # noqa: E402
 from bima.eval.f1 import f1_report  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
@@ -191,4 +192,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # v1 and v2 are cap-first (the engine's order before 28 Nov 2026); the
+    # wording-order re-score is scripts/rescore_b7_v3.py.
+    with stage_order(CAP_FIRST):
+        main()

@@ -18,6 +18,10 @@ version-2 keys beside them (``keys_v2.json`` in each folder), in two readings:
 * ``v2_both``: waiting periods and sub-limits by disease group (the engine
   now).
 
+Both readings use the engine's stage order of before 28 Nov 2026 (the
+sum-insured cap before the deductible and co-pay, ``stage_order("cap_first")``);
+the wording-order keys are ``keys_v3.json`` (``scripts/b3_rekey_order.py``).
+
 **Only the medical match moves a key.** Every key is computed with frozen-key
 semantics: the case's policy gets an unlimited ambulance benefit, which is the
 engine's behaviour before L8(b) on these synthetic policies (none states an
@@ -43,7 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bima.engine.claims import adjudicate  # noqa: E402
+from bima.engine.claims import CAP_FIRST, adjudicate, stage_order  # noqa: E402
 from bima.engine.disease_synonyms import matching  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.schemas.build import sourced  # noqa: E402
@@ -85,11 +89,20 @@ def rs(v: Decimal) -> str:
 
 
 def payable(spec, claim, *, wait: bool, sub: bool) -> Decimal:
-    with matching(waiting_period=wait, sub_limit=sub):
+    """The frozen-key semantics: cap-first stage order, the given match."""
+    with stage_order(CAP_FIRST), matching(waiting_period=wait, sub_limit=sub):
         return adjudicate(spec, claim).payable_amount
 
 
 def rekey(cases: list[dict]) -> tuple[dict, list[dict], list[str]]:
+    """Version-2 keys are cap-first by definition (the engine's order before
+    28 Nov 2026); the wording-order keys are ``keys_v3.json``
+    (``scripts/b3_rekey_order.py``)."""
+    with stage_order(CAP_FIRST):
+        return _rekey(cases)
+
+
+def _rekey(cases: list[dict]) -> tuple[dict, list[dict], list[str]]:
     keys, moved, mismatch = {}, [], []
     for c in cases:
         spec = PolicySpec.model_validate(c["spec"])

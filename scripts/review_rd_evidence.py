@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
 from bima.api.adjudication import run as run_api  # noqa: E402
-from bima.engine.claims import adjudicate  # noqa: E402
+from bima.engine.claims import CAP_FIRST, adjudicate, stage_order  # noqa: E402
 from bima.engine.disease_synonyms import matching  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
 from bima.schemas.build import sourced  # noqa: E402
@@ -348,4 +348,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # RD's evidence describes the engine as RD left it (cap first for an
+    # ordinary policy); the wording order became the default afterwards
+    # (owner, 28 Nov 2026; scripts/b3_rekey_order.py).
+    with stage_order(CAP_FIRST):
+        main()
