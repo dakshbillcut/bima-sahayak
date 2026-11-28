@@ -68,9 +68,15 @@ def test_a_guarded_build_has_no_doubtful_item_and_v3_is_unchanged():
     assert len(field) == 250
     assert not [x["id"] for x in field if v3.gold_doubts(
         s5.load(x["doc_id"]), x["field"], x["gold"], x["question"])]
-    # the default build is still the hash-locked v3 set
+    # the default build is still the hash-locked v3 set. The set's engine figures
+    # were computed in the stage order of the time (sum-insured cap first); since
+    # the owner's wording-order decision of 28 Nov that order must be asked for.
+    # Under the wording order one complete scenario item (v3sx129) would differ.
     import eval_a1_v2 as runner
-    assert s5.sha256(v3.build()["items"]) == runner.V3_SHA["a1_explainer_questions.json"]
+    from bima.engine.claims import stage_order
+    with stage_order("cap_first"):
+        items = v3.build()["items"]
+    assert s5.sha256(items) == runner.V3_SHA["a1_explainer_questions.json"]
 
 
 def test_audit_scorer_form_check_ignores_section_numbers():
