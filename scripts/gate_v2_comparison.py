@@ -33,7 +33,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bima.engine.claims import STAGE_ORDERS, WORDING, adjudicate, stage_order  # noqa: E402
+from bima.engine.claims import (  # noqa: E402
+    CAP_FIRST,
+    STAGE_ORDERS,
+    WORDING,
+    adjudicate,
+    current_stage_order,
+    stage_order,
+)
 from bima.eval.gate import gate  # noqa: E402
 from bima.eval.stats import wilson  # noqa: E402
 from bima.runprov import write_json  # noqa: E402
@@ -188,8 +195,20 @@ def b4() -> dict:
     for gen in ("anthropic", "google"):
         rows = data["checks"][f"{gen}/deterministic_gate"]
         assert [r["claim_id"] for r in rows] == [c.claim_id for _, c in cases], "case order"
+        # The stored truth is the cap-first engine of the B4 run. In the wording
+        # order (owner, 28 Nov 2026) it is re-keyed by the order alone: the
+        # stored truth plus the difference the order makes on that claim.
+        truth = [r["truth"] for r in rows]
+        moved = []
+        if current_stage_order() == WORDING:
+            for i, (spec, claim) in enumerate(cases):
+                shift = (adjudicate(spec, claim, order=WORDING).payable_amount
+                         - adjudicate(spec, claim, order=CAP_FIRST).payable_amount)
+                if shift:
+                    truth[i] = float(Decimal(str(truth[i])) + shift)
+                    moved.append(rows[i]["claim_id"])
         wrong = [i for i, r in enumerate(rows)
-                 if r["draft"] is None or abs(r["draft"] - r["truth"]) > 1.0]
+                 if r["draft"] is None or abs(r["draft"] - truth[i]) > 1.0]
         right = [i for i in range(len(rows)) if i not in wrong]
         block = {"stored": {"detection": _frac(sum(rows[i]["flagged"] for i in wrong), len(wrong)),
                             "false_flags": _frac(sum(rows[i]["flagged"] for i in right),
@@ -204,6 +223,8 @@ def b4() -> dict:
                 "false_flags": _frac(sum(flags[i] for i in right), len(right)),
                 "same_flags_as_stored": sum(f == r["flagged"] for f, r in zip(flags, rows,
                                                                             strict=True))}
+        if current_stage_order() == WORDING:
+            block["truth_moved_by_order"] = moved
         out[gen] = block
     return out
 
@@ -233,7 +254,8 @@ def main() -> None:
         for gen, b in out["b4_stored_drafts"].items():
             if isinstance(b, dict):
                 print(gen, {k: (v["detection"]["k"], v["detection"]["n"], v["false_flags"]["k"],
-                                v["false_flags"]["n"]) for k, v in b.items()})
+                                v["false_flags"]["n"]) for k, v in b.items()
+                           if isinstance(v, dict)})
         write_json(args.out, out, script=__file__, seed=11,
                    inputs=[DESIGN, ROOT / "src" / "bima" / "eval" / "gate.py",
                            ROOT / "src" / "bima" / "engine" / "claims.py",
