@@ -66,6 +66,12 @@
   "confidence": 1.0,
   "extractor": "wording-regex"
  },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "co_pay": {
   "value": null,
   "evidence": [],
@@ -119,6 +125,25 @@
    "extractor": "not stated in document"
   },
   "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "f7c50e9fa20abaf2",
+     "page": 6,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "Practitioner; Note: 1. The following expenses shall not be part of 'associate medical expenses': a. Cost of pharmacy and consumables; b. Cost of implants and medical devices c. Cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
    "value": null,
    "evidence": [],
    "confidence": 1.0,

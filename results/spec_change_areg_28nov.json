@@ -1,0 +1,57 @@
+{
+  "basket": "generate_corpus(200, seed=11)",
+  "pairs": 26000,
+  "counts": {
+    "specs": 130,
+    "specs_changed": 2,
+    "specs_changed_by_bonus": 0,
+    "specs_changed_by_list": 0,
+    "claims_any": 85,
+    "claims_bonus": 0,
+    "claims_disease_list": 0,
+    "claims_repudiated_now": 0
+  },
+  "per_spec": {
+    "oriental__Policy-Wording-fd7f1f93a8__8bb4bb302e23536c.json": {
+      "any": 44,
+      "bonus": 0,
+      "disease_list": 0,
+      "repudiated_now": 0
+    },
+    "star_health__Policy-Wordings-Star-Net-Plus-1c55f132fa__a8c45d23cf55f1c0.json": {
+      "any": 41,
+      "bonus": 0,
+      "disease_list": 0,
+      "repudiated_now": 0
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\measure_spec_change.py",
+    "argv": [
+      "C:/Users/dc163/AppData/Local/Temp/claude/a2fc0177b28dc437/2a1b20f6-6734-4adf-affc-5ec6fa5192dc/scratchpad/specs_old/data/policy_specs/wordings",
+      "data/policy_specs/wordings",
+      "--out",
+      "results/spec_change_areg_28nov.json"
+    ],
+    "git": {
+      "commit": "06bfd936e523",
+      "dirty": true,
+      "branch": "lead/areg"
+    },
+    "seed": null,
+    "utc": "2026-11-28T15:46:49+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {}
+  }
+}

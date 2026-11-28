@@ -47,6 +47,12 @@
   "confidence": 1.0,
   "extractor": "not stated in document"
  },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
  "co_pay": {
   "value": null,
   "evidence": [],
@@ -95,10 +101,29 @@
    "extractor": "wording-regex"
   },
   "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "88228777c86faaa7",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "on to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
    "value": null,
    "evidence": [],
    "confidence": 1.0,
-   "extractor": "wording does not name heads exempt from proportionate deduction"
+   "extractor": "not stated in document"
   }
  },
  "sub_limits": {
