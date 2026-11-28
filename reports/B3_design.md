@@ -169,3 +169,23 @@ skipped and reported:
 2. Sonnet 4.6 (4 methods), Fable 5.2 (direct, PAL), Opus 4.5 (**direct and PAL only**, reduced from 4 methods), Fable 5.2 low effort (`reserve_nov`).
 
 `runs/b3_chain2.sh` runs them in that order.
+
+### Amendment, 28 Nov 2026 (examiner review, before any call): Fable 5.2 CoT and structured on test
+
+Full text: `reports/review/RP_design_amendment.md`. Two new arms on the 300-claim test, one run
+each, default effort, same requests as every other arm, charged to `R_review` ($25, the lead's stop
+at $20): Fable 5.2 chain-of-thought (estimate $11.68 to $13.54) and structured JSON ($9.97 to
+$11.49), from Opus 5.5's tokens on the same prompts times the Fable 5.2 / Opus 5.5 output ratio
+measured on direct (1.150) and PAL (1.368). Together ($21.65 to $25.03) they exceed the $20 stop,
+so CoT runs first and structured runs only if the committed spend plus its estimate, re-made with
+the ratio measured on the CoT arm, stays within $20.
+
+* **Sheet:** the keyword sheet the other arms saw (`prompt_for(..., sheet="keyword_b3")`,
+  byte-identical to git `3b15a9f` over all 1,200 test prompts; pinned in `tests/test_describe_b3.py`).
+* **Keys:** frozen. The runner (`scripts/run_b3_review.py`) checks that the frozen-key semantics of
+  `scripts/b3_rekey_medical.py` reproduce all 300 keys in place of `run_b3.load`'s check against
+  today's engine (which moves 39 test keys: 36 ambulance, 8 medical, 5 both). Scored on v1, v2_wait
+  and v2_both by `scripts/b3_review_grid.py`.
+* **Tests:** the published 50-pair McNemar family is reproduced unchanged; the family with the new
+  arms is reported separately; PAL v. direct within each model (BH over six), Fable 5.2 PAL v.
+  direct among them; all six method pairs within Fable 5.2 if both arms run.

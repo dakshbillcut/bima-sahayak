@@ -46,8 +46,19 @@ EXACT_TOLERANCE = Decimal("1.00")
 CATASTROPHIC_THRESHOLD = Decimal("0.10")
 
 
-def describe_policy(spec: PolicySpec) -> str:
+#: Policy sheets ``describe_policy`` can render. ``medical`` (the default since
+#: 28 Nov 2026) says the specified-disease list and sub-limits match by cited
+#: ICD-10 disease group. ``keyword_b3`` is the sheet every B3 run of 11-12 Nov
+#: 2026 saw (sub-limits "apply when the diagnosis mentions" their word; no
+#: matching rule for the list), kept so that a new arm on the frozen B3 sets
+#: sees the same prompt as the arms it is compared with.
+SHEETS = ("medical", "keyword_b3")
+
+
+def describe_policy(spec: PolicySpec, sheet: str = "medical") -> str:
     """Render the policy as the facts a human adjudicator would need."""
+    if sheet not in SHEETS:
+        raise ValueError(f"unknown policy sheet {sheet!r}; one of {SHEETS}")
     lines = [f"Policy: {spec.product_name} ({spec.insurer})"]
 
     def val(sourced, fmt=str):
@@ -105,7 +116,8 @@ def describe_policy(spec: PolicySpec) -> str:
         cap = (f"{lim.percent}% of sum insured" if lim.basis.value == "pct_sum_insured"
                else f"Rs {lim.amount:,.0f}" if lim.basis.value == "absolute" else "no limit")
         note = sheet_note(sub.name)
-        match = (f"applies when the diagnosis contains '{sub.name}' or is in its cited disease "
+        match = (f"applies when the diagnosis mentions '{sub.name}'" if sheet == "keyword_b3" else
+                 f"applies when the diagnosis contains '{sub.name}' or is in its cited disease "
                  f"group, not only by the literal word: {note.split(': ', 1)[1]}" if note else
                  f"applies when the diagnosis contains '{sub.name}'; it names no ICD-10 "
                  f"disease group")
@@ -119,7 +131,7 @@ def describe_policy(spec: PolicySpec) -> str:
             + (f" ({', '.join(w.applies_to)})" if w.applies_to else "") for w in waits))
         listed = list(dict.fromkeys(c for w in waits for c in w.applies_to))
         notes = [n for n in map(sheet_note, listed) if n]
-        if listed:
+        if listed and sheet == "medical":
             lines.append(
                 "Specified-disease list: a listed condition applies when the diagnosis contains "
                 "the listed word or is in its cited disease group (ICD-10, WHO 2019), not only "
@@ -603,11 +615,11 @@ def summarise(method: str, results: list[MethodResult]) -> A1Summary:
 
 
 def prompt_for(method: str, spec: PolicySpec, claim: ClaimInput,
-               variant: int = 0) -> str:
-    """The rendered prompt for one method and one paraphrase."""
+               variant: int = 0, sheet: str = "medical") -> str:
+    """The rendered prompt for one method and one paraphrase (``sheet``: see SHEETS)."""
     variants = PROMPT_VARIANTS[method]
     template = variants[variant % len(variants)]
-    return template.format(policy=describe_policy(spec),
+    return template.format(policy=describe_policy(spec, sheet),
                            claim=describe_claim(claim))
 
 

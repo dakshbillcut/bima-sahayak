@@ -56,7 +56,15 @@ TEST = ROOT / "data" / "benchmarks" / "b3" / "test.json"
 KEYS = ROOT / "data" / "benchmarks" / "b3" / "keys_v2.json"
 RUNS = ROOT / "runs" / "b3"
 OUT = ROOT / "results" / "cost_latency_per_claim.json"
-LABELS = ("main", "others", "others_sonnet46", "reserve_fable52", "m2_low", "m3_high", "m3_medium")
+REVIEW_RUNS = ROOT / "runs" / "b3_review"
+LABELS = ("main", "others", "others_sonnet46", "reserve_fable52", "m2_low", "m3_high", "m3_medium",
+          # examiner review (scripts/run_b3_review.py, reports/review/RP_design_amendment.md)
+          "review_fable52_llm_cot")
+
+
+def rows_path(lab: str) -> Path:
+    """``runs/b3/<label>``, or ``runs/b3_review/<label>`` for the review arms."""
+    return (REVIEW_RUNS if lab.startswith("review_") else RUNS) / lab / "rows.jsonl"
 READINGS = ("v1", "v2_wait")
 TOL = Decimal("1.00")
 #: ECB euro reference rates via the Frankfurter API, fetched 28 Nov 2026:
@@ -182,7 +190,7 @@ def main() -> None:
     ids = {c["claim_id"] for c in cases}
     cells: dict[str, list[dict]] = {}
     for lab in LABELS:
-        for line in (RUNS / lab / "rows.jsonl").read_text(encoding="utf-8").splitlines():
+        for line in rows_path(lab).read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
             if r["run"] == 0 and r["claim_id"] in ids:
                 cells.setdefault(f"{r['model']}|{r['method']}|{r['effort']}", []).append(r)
@@ -236,11 +244,11 @@ def main() -> None:
             "cost_basis": "Message Batches price, 50% of the standard per-token price, from token "
                           "counts and the price table in bima.llm.anthropic_direct; a standard "
                           "(interactive) request would cost twice this",
-            "runs": {lab: f"runs/b3/{lab}/rows.jsonl" for lab in LABELS},
+            "runs": {lab: str(rows_path(lab).relative_to(ROOT)).replace("\\", "/") for lab in LABELS},
         },
         "inr": {"inr_per_usd": INR_PER_USD, "source": RATE_SOURCE},
     }
-    inputs = [TEST, KEYS, *(RUNS / lab / "rows.jsonl" for lab in LABELS)]
+    inputs = [TEST, KEYS, *(rows_path(lab) for lab in LABELS)]
     write_json(OUT, out, script=__file__, inputs=inputs)
     t = timing["engine_only"]["mean_seconds_per_claim_median_of_repeats"]
     e = timing["parse_engine_and_gate"]["mean_seconds_per_claim_median_of_repeats"]

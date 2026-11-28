@@ -1,0 +1,154 @@
+{
+  "design": [
+    "reports/review/RP_design_amendment.md",
+    "reports/B3_design.md"
+  ],
+  "set": "test",
+  "methods": [
+    "llm_cot"
+  ],
+  "models": [
+    "claude-fable-5-2"
+  ],
+  "runs": 1,
+  "effort": "default",
+  "sheet": "keyword_b3",
+  "ledger_task": "R_review",
+  "batch_id": "msgbatch_019qbrvMrXk2woCNFQ1Lj3uv",
+  "calls": 300,
+  "api_errors": 0,
+  "cost_usd": 10.3801,
+  "cost_per_claim_usd": 0.0346,
+  "estimate_usd": [
+    11.6788,
+    13.5396
+  ],
+  "estimate_rule": "pre-registered upper (Fable/Opus output ratio on PAL)",
+  "batch_wall_seconds": 130.00982,
+  "batch_wall_seconds_per_claim": 0.43,
+  "latency_note": "Message Batches report no per-request latency; the wall time is the batch's turnaround (created to ended), not seconds of model time per claim",
+  "fable_over_opus_output_ratio": 0.9979,
+  "truth": "frozen keys (v1); v2_wait / v2_both in results/b3_review_grid.json",
+  "synthetic": true,
+  "cells": [
+    {
+      "model": "claude-fable-5-2",
+      "effort": "default",
+      "method": "llm_cot",
+      "runs": 1,
+      "temperature_pinned": false,
+      "strata": {
+        "all": {
+          "n_rows": 300,
+          "claims": 300,
+          "exact": 295,
+          "rate": 0.9833,
+          "ci": [
+            0.9616,
+            0.9929
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 5,
+          "unparsed": 0,
+          "mae_rupees": 2334.02,
+          "tokens_in": 463508,
+          "tokens_out": 426305,
+          "thinking": 160879,
+          "cost_usd": 10.3801
+        },
+        "easy": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 97,
+          "rate": 0.97,
+          "ci": [
+            0.9155,
+            0.9897
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 3,
+          "unparsed": 0,
+          "mae_rupees": 4269.8,
+          "tokens_in": 151250,
+          "tokens_out": 132721,
+          "thinking": 51075,
+          "cost_usd": 3.2594
+        },
+        "medium": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1387.31,
+          "tokens_in": 155029,
+          "tokens_out": 146661,
+          "thinking": 54499,
+          "cost_usd": 3.5533
+        },
+        "hard": {
+          "n_rows": 100,
+          "claims": 100,
+          "exact": 99,
+          "rate": 0.99,
+          "ci": [
+            0.9455,
+            0.9982
+          ],
+          "pass_all_runs": null,
+          "catastrophic": 1,
+          "unparsed": 0,
+          "mae_rupees": 1344.94,
+          "tokens_in": 157229,
+          "tokens_out": 146923,
+          "thinking": 55305,
+          "cost_usd": 3.5674
+        }
+      }
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\run_b3_review.py",
+    "argv": [
+      "--method",
+      "llm_cot"
+    ],
+    "git": {
+      "commit": "62e63b170b6f",
+      "dirty": true,
+      "branch": "lead/rpaid"
+    },
+    "seed": null,
+    "utc": "2026-11-28T01:46:15+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "runs\\b3_review\\review_fable52_llm_cot\\rows.jsonl": {
+        "exists": true,
+        "bytes": 243850,
+        "sha256": "64bd89de9002609d"
+      }
+    }
+  }
+}

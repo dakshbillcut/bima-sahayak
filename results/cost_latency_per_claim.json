@@ -27,26 +27,26 @@
     "note": "The keys are the engine's own output, so this agreement is true by construction; it is a check on the stored keys, not evidence of correctness.",
     "timing": {
       "engine_only": {
-        "repeats": 30,
+        "repeats": 10,
         "claims": 300,
-        "mean_seconds_per_claim_median_of_repeats": 9.897333322442137e-05,
-        "mean_seconds_per_claim_min_of_repeats": 8.424433370237239e-05,
-        "mean_seconds_per_claim_max_of_repeats": 0.00026917733329658705,
-        "per_claim_median_seconds": 9.60750021476997e-05,
-        "per_claim_p95_seconds": 0.0001313499997195322,
-        "per_claim_max_seconds": 0.00015590000111842528,
-        "total_seconds_for_300_median_of_repeats": 0.02969199996732641
+        "mean_seconds_per_claim_median_of_repeats": 8.242899993395743e-05,
+        "mean_seconds_per_claim_min_of_repeats": 8.077933314780239e-05,
+        "mean_seconds_per_claim_max_of_repeats": 8.926399998017587e-05,
+        "per_claim_median_seconds": 8.215000343625434e-05,
+        "per_claim_p95_seconds": 0.00011439999798312783,
+        "per_claim_max_seconds": 0.00013479999688570388,
+        "total_seconds_for_300_median_of_repeats": 0.02472869998018723
       },
       "parse_engine_and_gate": {
-        "repeats": 30,
+        "repeats": 10,
         "claims": 300,
-        "mean_seconds_per_claim_median_of_repeats": 0.0006282414998592383,
-        "mean_seconds_per_claim_min_of_repeats": 0.0005820916668017162,
-        "mean_seconds_per_claim_max_of_repeats": 0.0007764599997850989,
-        "per_claim_median_seconds": 0.0005949500045971945,
-        "per_claim_p95_seconds": 0.0007349000006797723,
-        "per_claim_max_seconds": 0.0008099000006041024,
-        "total_seconds_for_300_median_of_repeats": 0.18847244995777146
+        "mean_seconds_per_claim_median_of_repeats": 0.0002474126667705908,
+        "mean_seconds_per_claim_min_of_repeats": 0.00023249533316023493,
+        "mean_seconds_per_claim_max_of_repeats": 0.00035455600009299816,
+        "per_claim_median_seconds": 0.00024119999943650328,
+        "per_claim_p95_seconds": 0.00030079999851295725,
+        "per_claim_max_seconds": 0.00035059999936493114,
+        "total_seconds_for_300_median_of_repeats": 0.07422380003117723
       }
     },
     "timing_machine": {
@@ -61,6 +61,44 @@
   },
   "llm": {
     "arms": {
+      "claude-fable-5-2|llm_cot|default": {
+        "v1": {
+          "n": 300,
+          "exact": 295,
+          "rate": 0.9833,
+          "ci": [
+            0.9616,
+            0.9929
+          ],
+          "gap_to_engine_points": 1.7,
+          "catastrophic": 5,
+          "unparsed": 0,
+          "mae_rupees": 2334.02,
+          "cost_usd": 10.3801,
+          "cost_per_claim_usd": 0.0346,
+          "input_tokens_per_claim": 1545.0,
+          "output_tokens_per_claim": 1421.0,
+          "thinking_tokens_per_claim": 536.3
+        },
+        "v2_wait": {
+          "n": 300,
+          "exact": 298,
+          "rate": 0.9933,
+          "ci": [
+            0.976,
+            0.9982
+          ],
+          "gap_to_engine_points": 0.7,
+          "catastrophic": 2,
+          "unparsed": 0,
+          "mae_rupees": 559.74,
+          "cost_usd": 10.3801,
+          "cost_per_claim_usd": 0.0346,
+          "input_tokens_per_claim": 1545.0,
+          "output_tokens_per_claim": 1421.0,
+          "thinking_tokens_per_claim": 536.3
+        }
+      },
       "claude-fable-5-2|llm_direct|default": {
         "v1": {
           "n": 300,
@@ -1219,7 +1257,8 @@
       "reserve_fable52": "runs/b3/reserve_fable52/rows.jsonl",
       "m2_low": "runs/b3/m2_low/rows.jsonl",
       "m3_high": "runs/b3/m3_high/rows.jsonl",
-      "m3_medium": "runs/b3/m3_medium/rows.jsonl"
+      "m3_medium": "runs/b3/m3_medium/rows.jsonl",
+      "review_fable52_llm_cot": "runs/b3_review/review_fable52_llm_cot/rows.jsonl"
     }
   },
   "inr": {
@@ -1228,17 +1267,14 @@
   },
   "_provenance": {
     "script": "scripts\\cost_latency_per_claim.py",
-    "argv": [
-      "--repeats",
-      "30"
-    ],
+    "argv": [],
     "git": {
-      "commit": "eefd3db340a4",
+      "commit": "b3384402349f",
       "dirty": true,
-      "branch": "lead/rc"
+      "branch": "lead/rpaid"
     },
     "seed": null,
-    "utc": "2026-11-28T01:39:18+00:00",
+    "utc": "2026-11-28T01:48:35+00:00",
     "versions": {
       "python": "3.11.16",
       "platform": "Windows-10-10.0.26200-SP0",
@@ -1296,6 +1332,11 @@
         "exists": true,
         "bytes": 244156,
         "sha256": "239b69d2c78df15d"
+      },
+      "runs\\b3_review\\review_fable52_llm_cot\\rows.jsonl": {
+        "exists": true,
+        "bytes": 243850,
+        "sha256": "64bd89de9002609d"
       }
     }
   }
