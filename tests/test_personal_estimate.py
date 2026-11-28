@@ -89,22 +89,24 @@ def test_the_schedule_values_drive_the_estimate():
 
     Available: 7,50,000 + 75,000 - 7,00,000 = 1,25,000.
     At 7,500 a day: bill 30,000 + 1,50,000 = 1,80,000.
-    Sum insured cap removes 55,000 -> 1,25,000; co-pay 10% removes 12,500.
-    Policy pays 1,12,500; you pay 67,500. Nothing is left afterwards."""
+    Wording order (the engine's default since the owner's decision of 28 Nov
+    2026): co-pay 10% removes 18,000 -> 1,62,000; the sum insured cap removes
+    37,000 -> 1,25,000. Policy pays 1,25,000; you pay 55,000. Nothing is left
+    afterwards. (Cap first, the order before 28 Nov, gave 1,12,500.)"""
     pp = to_personal(base_spec(), parse_schedule([PAGE_1, PAGE_2]))
     pp.claims_paid_this_year = from_user(Decimal("700000"))
     result = estimate(pp, adm(for_declared_condition=False, member_age=41))
     assert result["eligible_room_per_day"] == 7500.0
     o = by_room(result)["At your entitlement"]
-    assert (o["bill"], o["policy_pays"], o["you_pay"]) == (180000.0, 112500.0, 67500.0)
+    assert (o["bill"], o["policy_pays"], o["you_pay"]) == (180000.0, 125000.0, 55000.0)
     assert [(s["rule"], s["amount"]) for s in o["steps"]] == [
-        ("sum_insured_cap", 55000.0), ("co_pay", 12500.0)]
+        ("co_pay", 18000.0), ("sum_insured_cap", 37000.0)]
     # the deductions cite the schedule, not the wording
     assert o["steps"][0]["clause_id"] == "Schedule"
     assert result["sum_insured"] == {
         "sum_insured": 750000.0, "bonus": 75000.0,
         "already_paid_this_year": 700000.0, "available_before": 125000.0,
-        "available_after": 12500.0, "at_room": "At your entitlement"}
+        "available_after": 0.0, "at_room": "At your entitlement"}
     assert result["assumptions"] == []
     assert result["still_to_ask"] == []
 
