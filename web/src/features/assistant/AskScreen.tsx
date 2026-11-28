@@ -10,6 +10,13 @@ const STT_LANG: Record<string, string> = { auto: "unknown", en: "en-IN", hi: "hi
 
 const EXAMPLE: LibraryHit = { doc_id: "c7129fd19a356f30", uin: null, insurer: "care_health",
                               product_name: "Care Heart" };
+/** The "What would I pay?" fields, in English and Hindi. */
+const SCN_LABELS: Record<"bill_total" | "sum_insured" | "days" | "room_rate", string> = {
+  bill_total: "Total bill, room included (कुल बिल, कमरे समेत)",
+  sum_insured: "Sum insured (बीमा राशि)",
+  days: "Days in hospital (अस्पताल में दिन)",
+  room_rate: "Room rent per day, optional (प्रति दिन कमरे का किराया, वैकल्पिक)",
+};
 const SAMPLES = ["What is the room rent limit?", "What are the waiting periods?",
                  "प्रतीक्षा अवधि कितनी है?", "What does co-payment mean?",
                  "Does it cover space travel?"];
@@ -23,7 +30,9 @@ export function AskScreen() {
   const [reply, setReply] = useState<AskReply | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [scn, setScn] = useState({ procedure_cost: "200000", sum_insured: "500000",
+  // The bill is the total, room included (owner decision, 28 Nov): the engine takes the
+  // room (days x room rent) out of it and prices the rest as treatment.
+  const [scn, setScn] = useState({ bill_total: "232000", sum_insured: "500000",
                                    days: "4", room_rate: "8000" });
   // Voice: on only when the server says so; otherwise the reason is shown.
   const [voiceOn, setVoiceOn] = useState(false);
@@ -97,7 +106,7 @@ export function AskScreen() {
     setBusy(true); setError(null);
     try {
       setReply(await scenario(policy.doc_id, {
-        procedure_cost: Number(scn.procedure_cost), sum_insured: Number(scn.sum_insured),
+        bill_total: Number(scn.bill_total), sum_insured: Number(scn.sum_insured),
         days: Number(scn.days), room_rate: scn.room_rate ? Number(scn.room_rate) : undefined }));
     } catch (e) { setError(String((e as Error).message ?? e)); }
     finally { setBusy(false); }
@@ -143,10 +152,13 @@ export function AskScreen() {
             <button key={s} className="scn" onClick={() => { setQuestion(s); void run(s); }}>{s}</button>
           ))}</div>
           <h3>What would I pay?</h3>
-          <p className="sub">Your sum insured is on your policy schedule; the wording does not state it.</p>
+          <p className="sub">The bill is the total, room included: the room is the days times the
+            room rent, the rest is treatment. Without a room rent, an assumed rate is used and
+            named. Your sum insured is on your policy schedule; the wording does not state it.
+            (बिल का मतलब कुल बिल है, कमरे समेत।)</p>
           <div className="scenarios">
-            {(["procedure_cost", "sum_insured", "days", "room_rate"] as const).map((k) => (
-              <label key={k}>{k.replace("_", " ")}{" "}
+            {(["bill_total", "sum_insured", "days", "room_rate"] as const).map((k) => (
+              <label key={k}>{SCN_LABELS[k]}{" "}
                 <input type="number" value={scn[k]}
                        onChange={(e) => setScn({ ...scn, [k]: e.target.value })} /></label>))}
             <button className="scn" disabled={busy} onClick={runScenario}>Work it out</button>

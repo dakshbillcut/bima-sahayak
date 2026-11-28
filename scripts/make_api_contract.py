@@ -380,7 +380,8 @@ DESCRIPTIONS = {
         "`answer.abstained` true means the policy says nothing we could find. "
         "`answer.route` is `fields`, `define`, `search`, `scenario` or `scenario_needs`. "
         "A typed \"what would I pay\" question that gives the bill, the days and the sum "
-        "insured runs the engine as `/api/assistant/scenario` does (`scenario`, dated by "
+        "insured runs the engine as `/api/assistant/scenario` does with `bill_total` (the "
+        "typed bill is the total, room included; `scenario`, dated by "
         "`today`, default the clock): `result` is that route's `result`, null on every "
         "other route. Otherwise (`scenario_needs`) the reply names all four inputs and "
         "points to the \"What would I pay?\" form, and `answer.needs[]` lists the ones "
@@ -388,9 +389,18 @@ DESCRIPTIONS = {
         "`answer.source` is `template` offline. Show `disclaimer`."),
     ("POST", "/api/assistant/scenario"): (
         "A1. What the policy would pay on a bill, at the user's own sum insured: "
-        "`policy` plus `procedure_cost`, `sum_insured` (required: the wording does not "
-        "state it), `days`, optional `room_rate`, `city_tier` and `today` (the "
-        "admission date, default the clock). `result` is the "
+        "`policy` plus `bill_total`, `sum_insured` (required: the wording does not "
+        "state it), `days`, optional `room_rate` and `today` (the admission date, "
+        "default the clock). `bill_total` is the expected total bill, room included "
+        "(owner decision, 28 Nov 2026): the room is `days` x `room_rate` (without one, "
+        "the policy's room entitlement, else an assumed rate, named in the answer), the "
+        "rest is treatment, and the engine's bill is the total; `result.bill_split` "
+        "gives `bill_total`, `days`, `room_rate`, `room_rate_assumed`, `room_basis`, "
+        "`room_total` and `treatment`. A room of the whole bill or more is not computed: "
+        "`answer.route` is `scenario_needs`, `answer.needs` names the bill, the days and "
+        "the room rent, and `result` is null. The older `procedure_cost` (treatment "
+        "only, the room added on top, with an optional `city_tier`) is still accepted in "
+        "place of `bill_total`; sending both is a 400. `result` is the "
         "`/api/mypolicy/estimate` response (engine steps with clauses, gate interval); "
         "`answer` is as in `/api/assistant/ask`."),
     ("POST", "/api/claim/pack"): (

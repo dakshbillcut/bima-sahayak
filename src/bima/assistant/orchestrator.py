@@ -57,11 +57,14 @@ profile without calling get_fit_report.
 8. A question about what the user or the policy would pay on a bill (a scenario: \
 "what would I pay for a 4-day stay?") about the selected policy: call ask_policy with \
 the user's question as asked. When the question gives the bill, the days and the sum \
-insured, ask_policy runs the engine; state its figures only. When ask_policy returns \
-"needs", do not ask for the inputs one at a time: say it cannot be worked out here, \
-name all four inputs (the expected bill, the number of days, the room rent per day and \
-the sum insured from the policy schedule) and point to the "What would I pay?" form. \
-Never work out a payout, a share or a total yourself."""
+insured, ask_policy runs the engine; state its figures only. The bill the user types is \
+the total, room included: ask_policy splits it into the room and the rest. When \
+ask_policy returns "needs", do not ask for the inputs one at a time: say it cannot be \
+worked out here, name all four inputs (the expected bill, the total with the room \
+included; the number of days, the room rent per day and the sum insured from the policy \
+schedule) and point to the "What would I pay?" form. If it says the room comes to more \
+than the bill, say so and ask the user to check the bill, the days and the room rent, \
+with no figure. Never work out a payout, a share or a total yourself."""
 
 _MEMBER = {"type": "object", "properties": {
     "age": {"type": "integer", "minimum": 0, "maximum": 120},
@@ -246,7 +249,8 @@ def _scenario_note(message: str) -> str:
                 "call ask_policy with it, which runs the engine, and state only its figures]")
     return ("\n[Scenario question: the engine still needs "
             + scn.join(scn.names(got.missing(), "en"), "en")
-            + "; call ask_policy with it, then name all four inputs (the expected bill, the "
+            + "; call ask_policy with it, then name all four inputs (the expected total bill, "
+              "room included; the "
               'number of days, the room rent per day, your sum insured) and point to the '
               '"What would I pay?" form; do not ask for them one at a time]')
 

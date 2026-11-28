@@ -62,8 +62,10 @@ def assistant_requests() -> dict[str, tuple[str, dict]]:
             "policy": ASSISTANT_POLICY, "today": ADVISOR_TODAY,
             "question": "My bill is ₹2,00,000 for 4 days in a ₹8,000 a day room and my sum "
                         "insured is ₹5,00,000. How much will I pay?"}),
+        # The form sends the total bill, room included (owner decision 28 Nov):
+        # ₹2,32,000 is ₹2,00,000 of treatment and 4 days at ₹8,000.
         "assistant_scenario": ("/api/assistant/scenario", {
-            "policy": ASSISTANT_POLICY, "procedure_cost": 200000, "sum_insured": 500000,
+            "policy": ASSISTANT_POLICY, "bill_total": 232000, "sum_insured": 500000,
             # Dated, or each run rewrites the fixture with the clock's date.
             "days": 4, "room_rate": 8000, "today": ADVISOR_TODAY}),
     }

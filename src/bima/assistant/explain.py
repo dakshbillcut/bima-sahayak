@@ -26,6 +26,13 @@ the reply states its figures; otherwise the reply names all four inputs (bill,
 days, room rent, sum insured) and points to the "What would I pay?" form. A
 question with field keywords and no scenario figure ("how much will I pay for
 the room?") still goes to the fields.
+
+The typed bill is the total, room included (owner decision, 28 Nov 2026): the
+room is the days times the room rent (the question's, or the rate the estimate
+measures at, which the reply says was assumed), the rest is treatment, and the
+reply says "₹X total, of which ₹Y room" before the engine's figures. When the
+room comes to the whole bill or more, nothing is computed: the reply says so,
+names the bill, the days and the room rent to check, and states no figure.
 """
 from __future__ import annotations
 
@@ -159,10 +166,11 @@ _CLAUSES_INTRO = {
     "hi": "इस बारे में पॉलिसी यह कहती है:",
 }
 _SCENARIO_NEEDS = {
-    "en": ("To work out what you would pay, the engine needs four things: the expected bill, "
-           "the number of days in hospital, the room rent per day and your sum insured (from "
+    "en": ("To work out what you would pay, the engine needs four things: the expected bill "
+           "(the total, room included), the number of days in hospital, the room rent per day and your sum insured (from "
            "your policy schedule; the wording does not state it)."),
-    "hi": ("आपको कितना देना होगा, यह निकालने के लिए चार बातें चाहिए: अनुमानित बिल, अस्पताल में "
+    "hi": ("आपको कितना देना होगा, यह निकालने के लिए चार बातें चाहिए: अनुमानित बिल (कुल बिल, "
+           "कमरे समेत), अस्पताल में "
            "दिनों की संख्या, प्रति दिन कमरे का किराया और आपकी बीमा राशि (पॉलिसी शेड्यूल से; "
            "पॉलिसी के शब्दों में यह नहीं होती)।"),
 }
@@ -170,6 +178,28 @@ _SCENARIO_MISSING = {
     "en": "Your question does not give {missing}, so we cannot work it out here.",
     "hi": "आपके सवाल में {missing} नहीं है, इसलिए यहाँ हिसाब नहीं हो सकता।",
 }
+#: The room for the days is the whole typed bill or more (28 Nov): asked, not
+#: computed. No figure: the user checks their own.
+_ROOM_EXCEEDS = {
+    "en": ("The room rent for the days you gave comes to the whole bill or more, so we cannot "
+           "work it out: the bill here is the total, room included. Please check the total "
+           "bill, the number of days in hospital and the room rent per day."),
+    "hi": ("आपके बताए दिनों का कमरे का किराया पूरे बिल के बराबर या उससे ज़्यादा बनता है, इसलिए "
+           "हिसाब नहीं हो सकता: यहाँ बिल का मतलब कुल बिल है, कमरे समेत। कृपया कुल बिल, अस्पताल में "
+           "दिनों की संख्या और प्रति दिन कमरे का किराया जाँच लीजिए।"),
+}
+_ROOM_EXCEEDS_ASSUMED = {
+    "en": ("Your question does not give the room rent, and at the rate we would assume, the "
+           "room for those days comes to the whole bill or more, so we cannot work it out: "
+           "the bill here is the total, room included. Please give the room rent per day, "
+           "and check the total bill and the number of days in hospital."),
+    "hi": ("आपके सवाल में कमरे का किराया नहीं है, और मानी हुई दर पर उन दिनों का कमरा पूरे बिल के "
+           "बराबर या उससे ज़्यादा बनता है, इसलिए हिसाब नहीं हो सकता: यहाँ बिल का मतलब कुल बिल है, "
+           "कमरे समेत। कृपया प्रति दिन कमरे का किराया बताइए, और कुल बिल व अस्पताल में दिनों की "
+           "संख्या जाँच लीजिए।"),
+}
+#: What a room that exceeds the bill asks the user to check (scenario.INPUTS keys).
+ROOM_EXCEEDS_NEEDS = ["procedure_cost", "days", "room_rate"]
 _SCENARIO_FORM = {
     "en": ('Enter them in the "What would I pay?" form, and the engine shows what the policy '
            "pays and what you pay, step by step, with the clauses."),
@@ -260,14 +290,19 @@ def _scenario(spec, question, lang, inputs: scn.Inputs, calls, facts, today) -> 
     calls.append(tools.ToolResult("read_scenario_inputs", inputs.as_dict(), True,
                                   {"missing": inputs.missing(), "ready": inputs.ready()}))
     if inputs.ready():
+        # The typed bill is the total, room included (28 Nov).
         result = tools.run_scenario(
-            spec, procedure_cost=inputs.procedure_cost, sum_insured=inputs.sum_insured,
+            spec, bill_total=inputs.procedure_cost, sum_insured=inputs.sum_insured,
             days=inputs.days, room_rate=inputs.room_rate, admission_date=today)
         calls.append(result)
         if result.ok:
-            sentences = [_scenario_text(result, lang), _scenario_used(inputs, lang)]
+            sentences = [_scenario_text(result, lang), _scenario_used(inputs, result, lang)]
             return _finish(spec, question, lang, "scenario", sentences, calls, [], facts,
                            result=result.data)
+        if result.data.get("room_exceeds_bill"):
+            return _finish(spec, question, lang, "scenario_needs",
+                           _room_exceeds(result, lang), calls, [], facts,
+                           needs=list(ROOM_EXCEEDS_NEEDS))
         sentences = [result.data["need"]]
         return _finish(spec, question, lang, "scenario_needs", sentences, calls, [], facts,
                        needs=[result.data["need"].split(":")[0]])
@@ -281,23 +316,39 @@ def _scenario(spec, question, lang, inputs: scn.Inputs, calls, facts, today) -> 
                    needs=missing)
 
 
-def _scenario_used(inputs: scn.Inputs, lang: str) -> str:
+def _room_exceeds(result: tools.ToolResult, lang: str) -> list[str]:
+    text = (_ROOM_EXCEEDS_ASSUMED if result.data.get("room_rate_assumed") else _ROOM_EXCEEDS)
+    return [text[lang], _SCENARIO_FORM[lang]]
+
+
+_BASIS = {
+    "en": {"entitlement": "your policy's room entitlement at this sum insured",
+           "assumed": "the rate we assume when a policy states no room limit"},
+    "hi": {"entitlement": "जो इस बीमा राशि पर आपकी पॉलिसी की कमरे की पात्रता है",
+           "assumed": "जो पॉलिसी में कमरे की कोई सीमा न होने पर मानी जाती है"},
+}
+
+
+def _scenario_used(inputs: scn.Inputs, result: tools.ToolResult, lang: str) -> str:
     """What the engine was given, so the user can check we read the question
-    right. Every figure here is the user's. The engine adds the room for the
-    days to the cost given (as the form does), so the bill above can be larger."""
+    right. The bill is the user's total, room included (28 Nov); the room rate
+    is the user's, or the assumed one, said to be assumed."""
     from ..personal.estimate import inr
-    cost, si, days = inr(inputs.procedure_cost), inr(inputs.sum_insured), inputs.days
+    split = result.data["bill_split"]
+    total, si, days = inr(inputs.procedure_cost), inr(inputs.sum_insured), inputs.days
+    rate = inr(_rupees(split["room_rate"]))
     if lang == "hi":
-        room = (f"₹{inr(inputs.room_rate)} प्रति दिन" if inputs.room_rate is not None
-                else "एक मानी हुई दर पर (कमरे का किराया सवाल में नहीं था)")
-        return (f"आपके सवाल से: इलाज का खर्च ₹{cost}, उसमें {days} दिन का कमरा {room} जोड़ा "
-                f"गया, बीमा राशि ₹{si}। \"What would I pay?\" फ़ॉर्म में इन्हें बदलकर हर कदम "
-                "देख सकते हैं।")
-    room = (f"₹{inr(inputs.room_rate)} a day" if inputs.room_rate is not None
-            else "an assumed rate (the room rent was not in your question)")
-    return (f"From your question: ₹{cost} as the treatment cost, with the room for {days} "
-            f"days at {room} added, and a sum insured of ₹{si}. The \"What would I pay?\" "
-            "form shows each step and lets you change them.")
+        room = (f"{days} दिन का कमरा ₹{rate} प्रति दिन" if not split["room_rate_assumed"] else
+                f"कमरे का किराया सवाल में नहीं था, इसलिए {days} दिन का कमरा मानी हुई दर ₹{rate} "
+                f"प्रति दिन पर लिया गया, {_BASIS['hi'][split['room_basis']]}")
+        return (f"आपके सवाल से: कुल बिल ₹{total}, कमरे समेत ({room}; बाकी इलाज का खर्च), बीमा "
+                f"राशि ₹{si}। \"What would I pay?\" फ़ॉर्म में इन्हें बदलकर हर कदम देख सकते हैं।")
+    room = (f"the room is {days} days at ₹{rate} a day" if not split["room_rate_assumed"] else
+            f"the room rent was not in your question, so the room is {days} days at an "
+            f"assumed ₹{rate} a day, {_BASIS['en'][split['room_basis']]}")
+    return (f"From your question: a total bill of ₹{total}, room included ({room}; the rest "
+            f"is treatment), and a sum insured of ₹{si}. The \"What would I pay?\" form "
+            "shows each step and lets you change them.")
 
 
 def _finish(spec, question, lang, route, sentences, calls, clauses, facts, *,
@@ -335,6 +386,9 @@ __all__ = ["Answer", "answer", "language", "route_fields", "fields"]
 def scenario_answer(spec: PolicySpec, result: tools.ToolResult, lang: str = "en") -> Answer:
     """The template sentence for a ``run_scenario`` result."""
     question = "scenario"
+    if not result.ok and result.data.get("room_exceeds_bill"):
+        return _finish(spec, question, lang, "scenario_needs", _room_exceeds(result, lang),
+                       [result], [], Facts(), needs=list(ROOM_EXCEEDS_NEEDS))
     if not result.ok:
         return _finish(spec, question, lang, "scenario_needs", [result.data["need"]],
                        [result], [], Facts(), needs=[result.data["need"].split(":")[0]])
@@ -343,11 +397,21 @@ def scenario_answer(spec: PolicySpec, result: tools.ToolResult, lang: str = "en"
 
 
 def _scenario_text(result: tools.ToolResult, lang: str) -> str:
-    """The engine's figures in one sentence (the scenario form's answer)."""
+    """The engine's figures in one sentence (the scenario form's answer). A
+    typed total (``bill_split``, 28 Nov) is said as "₹X total, of which ₹Y room"."""
     from ..personal.estimate import inr
     opt = result.data["options"][0]
     bill, pays, you = (_rupees(opt[k]) for k in ("bill", "policy_pays", "you_pay"))
-    if lang == "hi":
+    split = result.data.get("bill_split")
+    if split is not None:
+        room = inr(_rupees(split["room_total"]))
+        if lang == "hi":
+            text = (f"₹{inr(bill)} के कुल बिल पर (जिसमें ₹{room} कमरे का है) पॉलिसी "
+                    f"₹{inr(pays)} देगी और आपको ₹{inr(you)} देने होंगे।")
+        else:
+            text = (f"On a bill of ₹{inr(bill)} total, of which ₹{room} room, the policy "
+                    f"would pay ₹{inr(pays)} and you would pay ₹{inr(you)}.")
+    elif lang == "hi":
         text = (f"₹{inr(bill)} के बिल पर पॉलिसी ₹{inr(pays)} देगी और आपको "
                 f"₹{inr(you)} देने होंगे।")
     else:
