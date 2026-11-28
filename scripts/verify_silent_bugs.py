@@ -293,6 +293,16 @@ REVERTS = [
         'TRAVEL_TERMS = re.compile(r"(?i)\x08travel|\x08trip\x08|overseas|passport|baggage")',
         "tests/test_no_control_bytes.py -k wording_spec",
     ),
+    (
+        "31. The gate gave an ICU stay billed on the room head no room excess, so "
+        "it flagged the engine's own payout on the demo claim icu_high_value once "
+        "the wording order removed the sum-insured cap that hid it (AV3, 28 Nov)",
+        "src/bima/eval/gate.py",
+        "                        and ln.head in (ChargeHead.ROOM, ChargeHead.ICU)),",
+        "                        and ln.head is (ChargeHead.ICU if claim.icu_days > 0 "
+        "else ChargeHead.ROOM)),",
+        "tests/test_gate_icu_on_room_head.py",
+    ),
 ]
 
 
