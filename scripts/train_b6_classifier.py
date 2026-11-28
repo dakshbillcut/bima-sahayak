@@ -36,6 +36,7 @@ DATA = ROOT / "data" / "benchmarks" / "b6"
 RUNS = ROOT / "runs" / "b6_model"
 MODELS = ROOT / "models" / "b6"
 BASES = {"InLegalBERT": "law-ai/InLegalBERT", "ModernBERT-large": "answerdotai/ModernBERT-large"}
+REVISIONS: dict[str, str] = {}   # arm -> pinned Hugging Face commit; unset arms load the default branch
 LR, BATCH, ACCUM, MAX_LEN, MAX_EPOCHS, PATIENCE = 2e-5, 8, 2, 512, 4, 2
 
 
@@ -68,9 +69,11 @@ def train_one(name: str, seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
     torch.cuda.reset_peak_memory_stats()
     dev_ = torch.device("cuda")
-    tok = AutoTokenizer.from_pretrained(BASES[name])
+    rev = REVISIONS.get(name)
+    tok = AutoTokenizer.from_pretrained(BASES[name], revision=rev)
     model = AutoModelForSequenceClassification.from_pretrained(
-        BASES[name], num_labels=len(FLAGS), problem_type="multi_label_classification").to(dev_)
+        BASES[name], revision=rev, num_labels=len(FLAGS),
+        problem_type="multi_label_classification").to(dev_)
 
     def enc(rows, with_labels=True):
         e = tok([r["text"] for r in rows], truncation=True, max_length=MAX_LEN,
@@ -144,7 +147,7 @@ def train_one(name: str, seed: int) -> None:
     sha = hashlib.sha256((save / "model.safetensors").read_bytes()).hexdigest()
     gold_probs = predict(gd)
     write_json(record, {
-        "model": BASES[name], "arm": name, "seed": seed, "lr": LR, "batch": BATCH * ACCUM,
+        "model": BASES[name], **({"revision": rev} if rev else {}), "arm": name, "seed": seed, "lr": LR, "batch": BATCH * ACCUM,
         "max_len": MAX_LEN, "best_epoch": best_epoch, "best_silver_dev_macro_f1": round(best, 4),
         "curve": curve, "train_seconds": round(secs, 1), "device": torch.cuda.get_device_name(0),
         "peak_gpu_mem_mb": round(torch.cuda.max_memory_allocated() / 2**20, 1),
