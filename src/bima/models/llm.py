@@ -16,7 +16,6 @@ handles a full wording for a fraction of a cent.
 from __future__ import annotations
 
 import json
-import os
 import re
 import threading
 import time
@@ -26,6 +25,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import httpx
+
+from .keyfile import load_key  # noqa: F401 - re-exported; httpx-free for the doctor
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE_URL = "https://openrouter.ai/api/v1"
@@ -88,22 +89,6 @@ def resolve_provider_models(client_probe=None) -> dict[str, str]:
 
     return {name: model for name, model in PROVIDERS.items()
             if model in available}
-
-
-def load_key() -> str:
-    """Read the key from the environment, falling back to .env."""
-    key = os.environ.get("OPENROUTER_API_KEY")
-    if key:
-        return key.strip()
-    env_path = ROOT / ".env"
-    if env_path.exists():
-        for line in env_path.read_text(encoding="utf-8").splitlines():
-            if line.strip().startswith("#") or "=" not in line:
-                continue
-            name, _, value = line.partition("=")
-            if name.strip() == "OPENROUTER_API_KEY" and value.strip():
-                return value.strip()
-    raise RuntimeError("OPENROUTER_API_KEY not set; see docs/API_KEYS.md")
 
 
 @dataclass
