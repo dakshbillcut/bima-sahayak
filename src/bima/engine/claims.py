@@ -148,6 +148,16 @@ def _with_room_rule(spec: PolicySpec, field_name: str, value, clause: str,
     return spec.model_copy(update={"room_rent": room})
 
 
+def _both_readings(spec: PolicySpec, claim: ClaimInput, field_name: str, as_applied,
+                   alternative, clause: str, quote: str) -> tuple[Decimal, Decimal]:
+    """(payable as applied, payable under the IRDAI clause's reading).
+
+    The first figure states the engine's own choice explicitly, which gives
+    the same arithmetic without the warning, so neither call recurses."""
+    return tuple(adjudicate(_with_room_rule(spec, field_name, v, clause, quote),
+                            claim).payable_amount for v in (as_applied, alternative))
+
+
 def _icu_rule(spec: PolicySpec) -> bool | None:
     """The wording's answer to clause 7, or None when the record is silent."""
     field = getattr(spec.room_rent, "proportionate_deduction_on_icu_stay", None)
@@ -443,12 +453,15 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
         if default_heads:
             note = ""
             if not skipped and any(ln.head is ChargeHead.INVESTIGATION for ln in scalable):
-                alt = adjudicate(_with_room_rule(
-                    spec, "proportionate_deduction_excluded_heads",
+                cur, alt = _both_readings(
+                    spec, claim, "proportionate_deduction_excluded_heads",
+                    sorted(h.value for h in exempt),
                     sorted(h.value for h in exempt | {ChargeHead.INVESTIGATION}),
-                    "clause 4", IRDAI_151_CLAUSE_4), claim).payable_amount
+                    "clause 4", IRDAI_151_CLAUSE_4)
                 note = (f" With diagnostics spared as well, this claim would pay "
-                        f"Rs {alt:,.2f}.")
+                        f"Rs {alt:,.2f} instead of Rs {cur:,.2f}." if alt != cur else
+                        " Sparing diagnostics as well would not change what this "
+                        "claim pays, because a later stage absorbs the difference.")
             warnings.append(
                 f"The policy record does not say which heads are exempt from "
                 f"proportionate deduction, so the engine spared pharmacy, "
@@ -494,17 +507,20 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
                     f"proportionate deduction should not apply and the policy "
                     f"would pay up to that much more. {DIFFERENTIAL_BILLING_NORM}")
             if claim.icu_days > 0 and icu_rule is None and prop_cut > 0:
-                alt = adjudicate(_with_room_rule(
-                    spec, "proportionate_deduction_on_icu_stay", False,
-                    "clause 7", IRDAI_151_CLAUSE_7), claim).payable_amount
+                cur, alt = _both_readings(
+                    spec, claim, "proportionate_deduction_on_icu_stay", True, False,
+                    "clause 7", IRDAI_151_CLAUSE_7)
+                effect = (f"without it this claim would pay Rs {alt:,.2f} instead "
+                          f"of Rs {cur:,.2f}" if alt != cur else
+                          "without it this claim would pay the same, because a "
+                          "later stage absorbs the difference")
                 warnings.append(
                     f"This is an ICU stay. IRDAI's June 2020 norm says: \""
                     f"{IRDAI_151_CLAUSE_7}\" ({IRDAI_151}, clause 7, p. 1). The "
                     f"policy record does not say whether its proportionate "
                     f"deduction applies to an ICU stay, so the engine applied it "
-                    f"(Rs {prop_cut:,.2f}); without it this claim would pay "
-                    f"Rs {alt:,.2f}. {IRDAI_151_STATUS} Check your policy's "
-                    f"room-rent clause for ICU.")
+                    f"(Rs {prop_cut:,.2f}); {effect}. {IRDAI_151_STATUS} Check "
+                    f"your policy's room-rent clause for ICU.")
 
     # ---- 5. sub-limits ----------------------------------------------------
     si_value = _sum_insured(spec)
