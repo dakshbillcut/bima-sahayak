@@ -216,6 +216,30 @@ positives (both found) and stays out of the macro. Dev: 42/0/0. File
 positive in the data, the bootstrap cannot widen the precision side, so the
 interval is narrower than it should be.
 
+**With the owner's medical match (28 Nov 2026; HEADLINE E5b, E5b-F1).** The
+owner decided: "Match the waiting-period disease list (and sub-limits)
+medically, using a fixed, cited synonym table, no LLM." The engine now does
+(`src/bima/engine/disease_synonyms.py`, ICD-10 WHO 2019 citations). The
+reference calculator here stays independent of the engine's code: it reads
+the published table as data (`data/reference/disease_synonyms_table.json`, the
+rule's specification, as a wording is a policy's) and matches on its own
+(`listed_covers`: the literal word as a substring, as before, or a cited term
+on word boundaries, either case, optional plural). Re-run the same way
+(`python scripts/eval_a4_claims.py`, text reading;
+`results/a4_claims_eval_text_medical.json`): policy-should-pay exact
+**140 / 140**; wrongful found **115 / 116**, precision 115 / 115, correct cuts
+flagged 0 / 434, owed exact 122 / 122, truth repudiates 18. F1 230 / 231 =
+**0.996 [0.986, 1.000]** (deductible 16/0/0, the rest as above; macro 0.996;
+`results/a4_wrongful_f1_medical.json`). The figures above (E5, E5-F1) are the
+keyword reading, **superseded**; today's code in the keyword mode reproduces
+every one of their counts. One case moves: **C098** (Star Net Plus,
+SHAHLGP21267V022021, whose 24-month list names "gallstone"; Cholelithiasis,
+inside the wait) is repudiated by truth and product alike, 0.00, so its letter
+(3 items, one a wrongful deductible) is not generated; known-answer test in
+`tests/test_eval_a4.py`. (C149 and C181 also pay differently from the 27 Nov
+file, exact both ways: the Care co-pay parser fixes since then.) The one miss
+is still C152.
+
 **Can the evaluation fail?** `tests/test_eval_a4.py` breaks the product five
 ways on the dev set and requires the matching measure to move: a line under
 the wrong head, the total read as a charge, co-pay deductions unrecognised,
