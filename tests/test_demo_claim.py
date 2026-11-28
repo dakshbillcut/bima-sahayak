@@ -2,18 +2,25 @@
 
 Hand-computed from ``prototype/claim_demo.json``. The bill and the insurer's
 letter are invented; the policy is the parsed Star Net Plus wording (room 2%
-of sum insured a day, proportionate deduction, exempt heads not stated so the
-engine's default applies). Sum insured 5,00,000: room limit 10,000 a day.
+of sum insured a day, proportionate deduction). Sum insured 5,00,000: room
+limit 10,000 a day.
+
+Changed 28 Nov 2026 (review AREG): the wording's own definition, "Such
+associated medical expenses do not include Cost of pharmacy and consumables,
+Cost of implants and medical devices and Cost of diagnostics" (Star Net Plus,
+p. 3; IRDAI/HLT/REG/CIR/151/06/2020 clause 4), is now read by the parser, so
+the lab charges are spared. Until then the parser missed it and the engine's
+default scaled them (1,600), which these figures pinned.
 
     bill            50,000 + 60,000 + 30,000 + 20,000 + 8,000 + 500   = 1,68,500
     gloves          -500 (IRDAI Annexure I)                             1,68,000
     room excess     (12,500 - 10,000) x 4 = -10,000                     1,58,000
-    proportionate   ratio 0.8; (60,000 + 30,000 + 8,000) x 0.2 = -19,600
-    policy should pay                                                   1,38,400
+    proportionate   ratio 0.8; (60,000 + 30,000) x 0.2 = -18,000 (lab 8,000 spared)
+    policy should pay                                                   1,40,000
 
     the insurer:    500 + 10,000 + 23,600 + 3,000 + 13,140 = 50,240; paid 1,18,260
-    may be owed     1,38,400 - 1,18,260                                =   20,140
-    not supported   proportionate 23,600 - 19,600 = 4,000; co-pay 13,140 (none in the policy)
+    may be owed     1,40,000 - 1,18,260                                =   21,740
+    not supported   proportionate 23,600 - 18,000 = 5,600; co-pay 13,140 (none in the policy)
     unclear         "reasonable and customary" 3,000
 """
 from __future__ import annotations
@@ -48,11 +55,11 @@ def test_the_bill_reads_and_reconciles():
 
 def test_what_the_policy_should_pay_and_why():
     body = run("claim_audit_no_letter")
-    assert (body["bill"]["gross"], body["policy_should_pay"]) == (168500.0, 138400.0)
+    assert (body["bill"]["gross"], body["policy_should_pay"]) == (168500.0, 140000.0)
     rows = {r["description"]: r["deducted"] for r in body["bill"]["lines"]}
     assert rows == {"Room rent (Single AC)": 10000.0, "Surgeon fees": 12000.0,
                     "OT charges": 6000.0, "Pharmacy and medicines": 0.0,
-                    "Lab investigations": 1600.0, "Gloves": 500.0}
+                    "Lab investigations": 0.0, "Gloves": 500.0}
     assert body["claim_level"] == [] and body["comparison"] is None
     assert body["bill"]["eligible_room_per_day"] == 10000.0
 
@@ -70,18 +77,19 @@ def test_the_three_verdicts_and_the_amount_owed():
     assert verdicts == {
         "Gloves": ("consistent", 0.0),
         "Room rent excess over eligibility": ("consistent", 0.0),
-        "Proportionate deduction": ("not_supported", 4000.0),
+        "Proportionate deduction": ("not_supported", 5600.0),
         "Reasonable and customary deduction": ("unclear", 0.0),
         "Co-payment 10%": ("not_supported", 13140.0)}
-    assert c["amount_you_may_be_owed"] == 20140.0
-    assert (c["not_supported_total"], c["unclear_total"]) == (17140.0, 3000.0)
-    assert c["owed_range"]["low"] <= 20140.0 <= c["owed_range"]["high"]
+    assert c["amount_you_may_be_owed"] == 21740.0
+    assert (c["not_supported_total"], c["unclear_total"]) == (18740.0, 3000.0)
+    assert c["owed_range"]["low"] <= 21740.0 <= c["owed_range"]["high"]
 
 
-def test_the_diagnostics_note_states_what_is_at_stake():
+def test_the_wording_spares_diagnostics_so_no_diagnostics_note():
+    """Was: the note stated Rs 1,600 at stake under the engine's default. The
+    wording names its spared heads (p. 3), so there is no default to warn on."""
     body = run("claim_audit")
-    [note] = [n for n in body["notes"] if "investigation (diagnostic)" in n]
-    assert "Rs 1,600" in note
+    assert not [n for n in body["notes"] if "investigation (diagnostic)" in n]
     assert body["regulatory_notes"][0]["reference"] == "IRDAI/HLT/REG/CIR/151/06/2020"
     assert [d["label"] for d in body["disputed_items"]] == [
         "Proportionate deduction", "Co-payment 10%"]
@@ -102,7 +110,7 @@ def test_every_figure_in_the_demo_script_section_is_one_of_these():
     text = (ROOT / "DEMO_SCRIPT.md").read_text(encoding="utf-8")
     section = text[text.index("## A4 ·"):]
     section = section[:section.index("\n## ", 5)] if "\n## " in section[5:] else section
-    allowed = {"1,68,500", "1,38,400", "1,18,260", "20,140", "10,000", "12,500", "19,600",
-               "23,600", "4,000", "13,140", "3,000", "500", "1,600", "5,00,000"}
+    allowed = {"1,68,500", "1,40,000", "1,18,260", "21,740", "10,000", "12,500", "18,000",
+               "23,600", "5,600", "13,140", "3,000", "500", "5,00,000"}
     quoted = {q.rstrip(",") for q in re.findall(r"₹(\d[\d,]*)", section)}
     assert quoted <= allowed, f"unasserted figures in the script: {quoted - allowed}"
