@@ -325,7 +325,16 @@ is on the Hugging Face dataset
 so the earlier private, unmasked revisions `ccfc864` and `a30e564` can't be
 fetched; their LFS files were deleted). Every file's SHA-256 matches
 `results/b9_package.json`, and a logged-out request reached the page, the API
-entry and all 9 files (`results/b9_upload.json`). Licence: "No licence granted;
+entry and all 9 files (`results/b9_upload.json`). On 28 Nov 2026 the card, the
+datasheet copy and the manifest were corrected in two Hub commits (`fb15e68`
+README.md; `484d3b4` DATASHEET.md and MANIFEST.json; current revision
+**`484d3b4`**, HEADLINE N-B9-3, `results/review_ahf_hf_card.json`); the data
+files are unchanged. The corrected text, in the owner's words: the award books
+were downloaded from cioins.co.in in September 2026, including books not linked
+from the monthly archive, found by trying file addresses that follow the site's
+naming pattern; the collector sent up to six requests in parallel with no delay
+and did not check robots.txt at the time. cioins.co.in has no robots.txt (404 on
+28 Nov 2026). Licence: "No licence granted;
 research use only" (owner, 28 Nov). Phone numbers (2,386 records by pattern),
 address blocks (5,838) and emails (392) are published as they are (owner's
 decision). Aadhaar-shaped 4-4-4 digit groups are masked: 37 occurrences in 24
