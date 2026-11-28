@@ -1,0 +1,95 @@
+{
+  "seed": 20261128,
+  "frame_health": 3254,
+  "frame_deduction_mention": 581,
+  "deduction_regex": "room\\s*-?\\s*rent|proportionat|co-?\\s*pay|sub-?\\s*limit|capping|customary|non-?\\s*payable|deduct",
+  "S1_corpus_srs": [
+    "903bc52ecaf2f9ee",
+    "25169446b4c95458",
+    "ed916f8dc0411373",
+    "fbaba9f4e3c638ef",
+    "1ee38af710cc531b",
+    "051ab117e8066ed3",
+    "cd0a72b565dee2ca",
+    "7c7aa14c50c0542f",
+    "7b2b857272b9cbb0",
+    "70c333af51face38",
+    "ae450322805ce202",
+    "e158cde903b15fe4",
+    "138ce9ed0db1b414",
+    "484ab1ba80a8fddd",
+    "f15a3409643a5e3f",
+    "709474b14d1d5ed7",
+    "1ef5f2dbe7fb7cce",
+    "ce7d7e2765c34f56",
+    "9b7fd2cc419d3790",
+    "3aea48bfc4710bbd",
+    "982f48a4dfe25371",
+    "53fb28b52fc1ade0",
+    "70cd8746561cf806",
+    "e70b6135332169ac",
+    "bed6f02855326328",
+    "10764df6415ba060",
+    "a79dd54a1e1cbad8",
+    "2745df10d85b1808",
+    "46314b3f8c5c1023",
+    "d254e626c1ec8616"
+  ],
+  "S2_deduction_srs": [
+    "0d12b11d0c970d2c",
+    "ba79110f577f472d",
+    "87a5f06d68be455c",
+    "45c35870c9f023d5",
+    "1516747a96ffe2cf",
+    "b187ac8d6a2128d9",
+    "8ac309eb07861dd8",
+    "46becee5eefb3bf8",
+    "5b115be5965d65ec",
+    "0e32b39bd1dfd3f2",
+    "296f3ab7b364c1ed",
+    "dbcc79c609b0a384",
+    "41bf1168506165bf",
+    "1b4d14ba40a90ab4",
+    "6db76f579430a29c",
+    "ab1ff655edfdfc84",
+    "f5e7f6f0a4362d79",
+    "edf9c833de3aa63e",
+    "2c4446d2b1684c34",
+    "0256c6e033869e1b"
+  ],
+  "_provenance": {
+    "script": "scripts\\a2_draw_award_sample.py",
+    "argv": [],
+    "git": {
+      "commit": "67974352892b",
+      "dirty": false,
+      "branch": "lead/rawards"
+    },
+    "seed": 20261128,
+    "utc": "2026-11-28T01:36:36+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\processed\\awards.jsonl": {
+        "exists": true,
+        "bytes": 39929672,
+        "sha256": "ec1a909cc828aad9"
+      },
+      "data\\processed\\awards_recent.jsonl": {
+        "exists": true,
+        "bytes": 83942513,
+        "sha256": "a305f9ac4b954fda"
+      }
+    }
+  }
+}
