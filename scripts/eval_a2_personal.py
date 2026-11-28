@@ -79,6 +79,13 @@ ITEMS = [("Surgeon fees", "doctor", 25000, 90000),
 # ------------------------------------------------- the independent calculator
 
 
+#: Order of the last three stages in ``expected()``: ``"wording"`` (deductible,
+#: then co-pay, then the sum-insured cap; the engine's default since the owner's
+#: decision of 28 Nov 2026) or ``"cap_first"`` (the order before). This script's
+#: own setting; ``scripts/eval_reference_order.py`` sets it with the product's.
+ORDER = "wording"
+
+
 def r2(x: Decimal) -> Decimal:
     return x.quantize(D("0.01"), rounding=ROUND_HALF_UP)
 
@@ -153,9 +160,15 @@ def expected(sj: dict, t: dict, rate: Decimal) -> tuple[Decimal, list[str]]:
                 total = r2(lim)
 
     available = max(r2(si + t["bonus"] - t["paid"]), D(0))
-    if total > available:
-        work.append(f"sum insured: {available:,.2f} available")
-        total = available
+
+    def si_cap(total: Decimal) -> Decimal:
+        if total > available:
+            work.append(f"sum insured: {available:,.2f} available")
+            return available
+        return total
+
+    if ORDER == "cap_first":
+        total = si_cap(total)
 
     if t["deductible"] is not None:
         ded = t["deductible"]
@@ -180,6 +193,8 @@ def expected(sj: dict, t: dict, rate: Decimal) -> tuple[Decimal, list[str]]:
         cut = r2(total * pct / 100)
         total = r2(total - cut)
         work.append(f"co-pay {pct}% -{cut:,.2f}")
+    if ORDER == "wording":
+        total = si_cap(total)
     work.append(f"policy pays {max(total, D(0)):,.2f}")
     return max(total, D(0)), work
 

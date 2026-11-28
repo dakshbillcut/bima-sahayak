@@ -20,7 +20,7 @@ imports nothing from ``bima.portfolio``, ``bima.advisor`` or
   ``BILL_SHAPE``, restated here as numbers);
 * a **typed** policy is settled by this script's own arithmetic (room excess,
   proportionate deduction with the default exempt heads, sum insured,
-  deductible, co-pay, in A2's documented order), never by the engine;
+  deductible, co-pay, in the order ``ORDER`` names), never by the engine;
 * a **library** policy is settled by calling ``bima.engine.claims.adjudicate``
   on a claim this script builds itself (A2's ``effective_spec`` writes the sum
   insured over the wording), the way A1's independent script uses the engine;
@@ -84,6 +84,13 @@ DEFAULT_EXEMPT = {"pharmacy", "consumables", "implant", "ambulance"}
 PER_YEAR = {"annual": 1, "half_yearly": 2, "quarterly": 4, "monthly": 12}
 GRACE = {"monthly": 15, "quarterly": 30, "half_yearly": 30, "annual": 30}
 DEPENDANT = ("child", "son", "daughter", "dependent child")
+
+
+#: Order of the last three stages in ``typed_pays()``: ``"wording"`` (deductible,
+#: co-pay, then the sum-insured cap; the engine's default since 28 Nov 2026) or
+#: ``"cap_first"``. This script's own setting for its own arithmetic;
+#: ``scripts/eval_reference_order.py`` sets it with the engine's.
+ORDER = "wording"
 
 
 def r2(x: Decimal) -> Decimal:
@@ -154,13 +161,16 @@ def typed_pays(p: dict, c: dict, used: Decimal = ZERO) -> Decimal:
                        D(0))
             total = r2(total - r2(base * (1 - ratio)))
     available = max(si - used, D(0))
-    total = min(total, available)
+    if ORDER == "cap_first":
+        total = min(total, available)
     ded = D(str(t.get("deductible") or 0))
     if ded > 0:
         total = r2(total - min(ded, total))
     pct = D(str(t.get("co_pay_pct") or 0))
     if pct > 0:
         total = r2(total - r2(total * pct / 100))
+    if ORDER == "wording":
+        total = min(total, available)
     return max(total, D(0))
 
 
