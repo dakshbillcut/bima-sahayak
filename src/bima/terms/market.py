@@ -24,6 +24,7 @@ from ..schemas.policy_spec import LimitBasis, PolicySpec
 ROOT = Path(__file__).resolve().parents[3]
 SPECS = ROOT / "data" / "policy_specs" / "wordings"
 CONFIG = ROOT / "configs" / "term_flags.json"
+PRODUCT_LINES = ROOT / "results" / "spec_product_lines.json"
 
 #: Parsed documents that are not in-patient indemnity products (travel,
 #: personal accident, outpatient-only, surrogacy), from
@@ -222,11 +223,24 @@ def _is_inpatient(path: Path) -> bool:
     return not any(p.lower() in path.name.lower() for p in NOT_INPATIENT)
 
 
+def population_files(lines_path: Path = PRODUCT_LINES) -> list[str]:
+    """Spec file names of the market: the 110 standalone hospitalisation specs.
+
+    Owner decision of 28 Nov 2026 (OWNER_ANSWERS_28NOV.md §5 item 2, restating
+    L6): the rows of ``results/spec_product_lines.json`` with ``category ==
+    "hospitalisation"``. Until then the market was the 123 in-patient specs
+    of the file-name filter (``_is_inpatient``, docs/TERM_FLAGS.md §1); on the
+    110 specs the two share, no flag changes (results/a3_market_flags_110.json).
+    """
+    rows = json.loads(Path(lines_path).read_text(encoding="utf-8"))["rows"]
+    return sorted(r["spec"] for r in rows if r.get("category") == "hospitalisation")
+
+
 @lru_cache(maxsize=1)
 def load_population() -> tuple[PolicySpec, ...]:
-    """The 123 in-patient indemnity specs (docs/TERM_FLAGS.md §1)."""
-    return tuple(PolicySpec.model_validate_json(p.read_text(encoding="utf-8"))
-                 for p in sorted(SPECS.glob("*.json")) if _is_inpatient(p))
+    """The 110 standalone hospitalisation specs (``population_files``)."""
+    return tuple(PolicySpec.model_validate_json((SPECS / name).read_text(encoding="utf-8"))
+                 for name in population_files())
 
 
 def config() -> dict:

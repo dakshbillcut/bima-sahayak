@@ -1,0 +1,363 @@
+{
+  "question": "LLM seconds per claim on settlement, from stored run records (no new call)",
+  "b3_rows": {
+    "files": {
+      "runs/b3/hard_repeats/rows.jsonl": {
+        "rows": 2400,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/m2_low/rows.jsonl": {
+        "rows": 900,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/m3_high/rows.jsonl": {
+        "rows": 300,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/m3_medium/rows.jsonl": {
+        "rows": 300,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/main/rows.jsonl": {
+        "rows": 3600,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/others/rows.jsonl": {
+        "rows": 1200,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/others_sonnet46/rows.jsonl": {
+        "rows": 1200,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/pilot/rows.jsonl": {
+        "rows": 252,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/reserve_fable52/rows.jsonl": {
+        "rows": 600,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3/stress/rows.jsonl": {
+        "rows": 1200,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      },
+      "runs/b3_review/review_fable52_llm_cot/rows.jsonl": {
+        "rows": 300,
+        "rows_with_timing": 0,
+        "timing_fields": []
+      }
+    },
+    "any_timing": false,
+    "note": "B3 test runs went through the Message Batches API; no row stores a time"
+  },
+  "b3_review_batch_turnaround": {
+    "run": "Fable 5.2 chain-of-thought, 300 test claims, 28 Nov 2026",
+    "batch_wall_seconds": 130.00982,
+    "batch_wall_seconds_per_claim": 0.43,
+    "note": "Message Batches report no per-request latency; the wall time is the batch's turnaround (created to ended), not seconds of model time per claim"
+  },
+  "pilot_22_oct": {
+    "source": "results/pilot_claude_models.json (scripts/pilot_claude_models.py, git 4e6911cc1121, 2026-10-22T09:34:50+00:00)",
+    "design": "standard API, 3 throwaway claims (seed 777001, not the B3 test set), 6 requests in parallel, each call timed with time.perf_counter; Fable 5.1, not 5.2",
+    "per_model": {
+      "claude-haiku-4-5": {
+        "b4_draft": {
+          "n": 3,
+          "median": 6.7,
+          "min": 6.5,
+          "max": 7.1
+        },
+        "llm_cot": {
+          "n": 3,
+          "median": 6.4,
+          "min": 5.7,
+          "max": 6.9
+        },
+        "llm_direct": {
+          "n": 3,
+          "median": 1.3,
+          "min": 1.0,
+          "max": 1.3
+        },
+        "llm_structured": {
+          "n": 3,
+          "median": 5.2,
+          "min": 4.9,
+          "max": 7.5
+        },
+        "pal": {
+          "n": 3,
+          "median": 9.7,
+          "min": 9.7,
+          "max": 10.6
+        },
+        "all_settlement_methods": {
+          "n": 12,
+          "median": 6.05,
+          "min": 1.0,
+          "max": 10.6
+        }
+      },
+      "claude-haiku-5-5": {
+        "b4_draft": {
+          "n": 3,
+          "median": 6.2,
+          "min": 6.1,
+          "max": 8.6
+        },
+        "llm_cot": {
+          "n": 3,
+          "median": 7.8,
+          "min": 7.1,
+          "max": 8.2
+        },
+        "llm_direct": {
+          "n": 3,
+          "median": 4.2,
+          "min": 3.4,
+          "max": 4.4
+        },
+        "llm_structured": {
+          "n": 3,
+          "median": 6.0,
+          "min": 3.9,
+          "max": 6.4
+        },
+        "pal": {
+          "n": 3,
+          "median": 8.8,
+          "min": 7.3,
+          "max": 9.4
+        },
+        "all_settlement_methods": {
+          "n": 12,
+          "median": 6.75,
+          "min": 3.4,
+          "max": 9.4
+        }
+      },
+      "claude-sonnet-5-5": {
+        "b4_draft": {
+          "n": 3,
+          "median": 8.4,
+          "min": 7.4,
+          "max": 12.0
+        },
+        "llm_cot": {
+          "n": 3,
+          "median": 9.2,
+          "min": 8.1,
+          "max": 9.4
+        },
+        "llm_direct": {
+          "n": 3,
+          "median": 4.1,
+          "min": 3.7,
+          "max": 5.3
+        },
+        "llm_structured": {
+          "n": 3,
+          "median": 7.2,
+          "min": 6.1,
+          "max": 8.5
+        },
+        "pal": {
+          "n": 3,
+          "median": 7.9,
+          "min": 6.3,
+          "max": 8.9
+        },
+        "all_settlement_methods": {
+          "n": 12,
+          "median": 7.55,
+          "min": 3.7,
+          "max": 9.4
+        }
+      },
+      "claude-opus-5-5": {
+        "b4_draft": {
+          "n": 3,
+          "median": 14.6,
+          "min": 12.7,
+          "max": 15.8
+        },
+        "llm_cot": {
+          "n": 3,
+          "median": 12.2,
+          "min": 11.4,
+          "max": 13.4
+        },
+        "llm_direct": {
+          "n": 3,
+          "median": 4.5,
+          "min": 4.5,
+          "max": 4.7
+        },
+        "llm_structured": {
+          "n": 3,
+          "median": 10.4,
+          "min": 8.7,
+          "max": 10.9
+        },
+        "pal": {
+          "n": 3,
+          "median": 12.3,
+          "min": 10.7,
+          "max": 12.9
+        },
+        "all_settlement_methods": {
+          "n": 12,
+          "median": 10.8,
+          "min": 4.5,
+          "max": 13.4
+        }
+      },
+      "claude-fable-5-1": {
+        "b4_draft": {
+          "n": 3,
+          "median": 13.4,
+          "min": 12.4,
+          "max": 19.3
+        },
+        "llm_cot": {
+          "n": 3,
+          "median": 11.9,
+          "min": 11.8,
+          "max": 13.2
+        },
+        "llm_direct": {
+          "n": 3,
+          "median": 3.4,
+          "min": 3.3,
+          "max": 4.9
+        },
+        "llm_structured": {
+          "n": 3,
+          "median": 7.9,
+          "min": 7.1,
+          "max": 10.4
+        },
+        "pal": {
+          "n": 3,
+          "median": 10.1,
+          "min": 9.8,
+          "max": 11.8
+        },
+        "all_settlement_methods": {
+          "n": 12,
+          "median": 9.95,
+          "min": 3.3,
+          "max": 13.2
+        }
+      }
+    },
+    "all_models_settlement_methods": {
+      "n": 60,
+      "median": 7.65,
+      "min": 1.0,
+      "max": 13.4
+    }
+  },
+  "conclusion": "LLM latency was not measured on the B3 runs. The only per-call timings on the settlement task are the 22 Oct pilot's (n = 3 per model and method, standard API, older claims and prompts).",
+  "_provenance": {
+    "script": "scripts\\llm_latency_stored_runs.py",
+    "argv": [],
+    "git": {
+      "commit": "684e12ceda64",
+      "dirty": true,
+      "branch": "lead/amisc"
+    },
+    "seed": null,
+    "utc": "2026-11-28T15:36:34+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\pilot_claude_models.json": {
+        "exists": true,
+        "bytes": 23062,
+        "sha256": "bc4f43eecba06d7e"
+      },
+      "results\\b3_review_fable52_llm_cot.json": {
+        "exists": true,
+        "bytes": 3796,
+        "sha256": "01e1d29ba06fe6c0"
+      },
+      "runs\\b3\\hard_repeats\\rows.jsonl": {
+        "exists": true,
+        "bytes": 1731322,
+        "sha256": "df110c8251104d49"
+      },
+      "runs\\b3\\m2_low\\rows.jsonl": {
+        "exists": true,
+        "bytes": 490638,
+        "sha256": "c86ead5c52711592"
+      },
+      "runs\\b3\\m3_high\\rows.jsonl": {
+        "exists": true,
+        "bytes": 125960,
+        "sha256": "c7e48f4d98798e14"
+      },
+      "runs\\b3\\m3_medium\\rows.jsonl": {
+        "exists": true,
+        "bytes": 244156,
+        "sha256": "239b69d2c78df15d"
+      },
+      "runs\\b3\\main\\rows.jsonl": {
+        "exists": true,
+        "bytes": 2595574,
+        "sha256": "74485d066241f6f1"
+      },
+      "runs\\b3\\others\\rows.jsonl": {
+        "exists": true,
+        "bytes": 873297,
+        "sha256": "d3d2b0da4691adc3"
+      },
+      "runs\\b3\\others_sonnet46\\rows.jsonl": {
+        "exists": true,
+        "bytes": 992453,
+        "sha256": "d5a501be46d785e9"
+      },
+      "runs\\b3\\pilot\\rows.jsonl": {
+        "exists": true,
+        "bytes": 181841,
+        "sha256": "c0714067a7d49592"
+      },
+      "runs\\b3\\reserve_fable52\\rows.jsonl": {
+        "exists": true,
+        "bytes": 370524,
+        "sha256": "aa7d0d58df2b0110"
+      },
+      "runs\\b3\\stress\\rows.jsonl": {
+        "exists": true,
+        "bytes": 866638,
+        "sha256": "54045bd3ec68feca"
+      },
+      "runs\\b3_review\\review_fable52_llm_cot\\rows.jsonl": {
+        "exists": true,
+        "bytes": 243850,
+        "sha256": "64bd89de9002609d"
+      }
+    }
+  }
+}

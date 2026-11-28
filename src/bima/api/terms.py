@@ -3,7 +3,8 @@
 Request: ``{"policy": {"doc_id": ...}}`` (or ``uin``, or a whole ``spec`` for a
 wording the user uploaded). Response, three kinds of flag (docs/TERM_FLAGS.md):
 
-* ``market``: unfavourable terms against the 123 parsed in-patient policies,
+* ``market``: unfavourable terms against the 110 parsed standalone hospitalisation
+  policies (owner decision of 28 Nov; ``bima.terms.market.population_files``),
   computed now, deterministically, for any policy;
 * ``wording``: B6's dicey-wording flags, precomputed for library documents
   (``data/term_flags/library.json``). Thresholds come from the two people's

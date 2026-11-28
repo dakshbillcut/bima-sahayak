@@ -17,6 +17,14 @@ set is the policies **that state the term**; its size N is shown with every
 flag. A policy that does not state a term is never flagged on it, and the view
 says "not stated" instead.
 
+**Amendment, 28 Nov 2026 (owner decision, `OWNER_ANSWERS_28NOV.md` §5 item 2).** The population
+is now the **110** standalone hospitalisation specs, the rows of `results/spec_product_lines.json`
+with `category == "hospitalisation"` (L6), read by `bima.terms.market.population_files`. The
+rule is unchanged. The 110 are a subset of the 123; on the 110 they share, no flag changes, and
+18 of 110 policies carry a flag [0.106, 0.244] against 20 of 123 on the same specs, after the
+re-parse of 28 Nov (`8c82b1c`); before it, 16 of 110 and 18 of 123
+(`results/a3_market_flags_110.json`, `scripts/a3_market_on_110.py`).
+
 **Rule.** A numeric term is flagged when the policy's value is **worse than at
 least 75% of the N policies that state it** (strictly worse; ties are not
 worse). The flag reads "worse than X% of the N policies we have that state

@@ -66,9 +66,15 @@ needs_specs = pytest.mark.skipif(not SPECS, reason="no parsed specs on disk")
 
 
 @needs_specs
-def test_the_comparison_population_is_123_in_patient_indemnity_policies():
+def test_the_comparison_population_is_the_110_standalone_hospitalisation_specs():
+    """Owner decision of 28 Nov (OWNER_ANSWERS_28NOV.md §5 item 2): the market is the 110
+    specs that results/spec_product_lines.json files under category "hospitalisation" (L6),
+    not the 123 in-patient specs of the file-name filter (docs/TERM_FLAGS.md §1)."""
+    lines = json.loads((ROOT / "results" / "spec_product_lines.json").read_text(encoding="utf-8"))
+    want = sorted(r["spec"] for r in lines["rows"] if r.get("category") == "hospitalisation")
     specs = mk.load_population()
-    assert len(specs) == 123
+    assert len(specs) == 110
+    assert sorted(mk.population_files()) == want
 
 
 @needs_specs
