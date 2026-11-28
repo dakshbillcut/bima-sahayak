@@ -234,6 +234,22 @@ def tables(out: dict) -> str:
         L.append(f"| {m} | {meth}{star} | {_pct(a)} | {a['catastrophic']} | {a['mae_rupees']:,.0f} "
                  f"| {_pct(b)} | {b['catastrophic']} | {b['mae_rupees']:,.0f} | {c['rate']:.3f} "
                  f"| {a['cost_per_claim_usd']:.4f} |")
+    L += ["", "## Proposed Table 7.1 (paper format: percent, Rs with international grouping)", "",
+          "| Model | Method | Keyword reading (v1) [95% CI] | Disease-group reading (v2) [95% CI] "
+          "| Catastrophic errors (v2) | Mean absolute error, Rs (v2) | Cost per claim, US$ |",
+          "|---|---|---|---|---|---|---|"]
+
+    def pc(c: dict) -> str:
+        return f"{100 * c['rate']:.1f}% [{100 * c['ci'][0]:.1f}, {100 * c['ci'][1]:.1f}]"
+    for mk in MODELS:
+        for kk in METHODS:
+            k = f"{mk}|{kk}"
+            if k not in g2:
+                L.append(f"| {MODELS[mk]} | {METHODS[kk]} | not run | not run | | | |")
+                continue
+            a, b = g1[k], g2[k]
+            L.append(f"| {MODELS[mk]} | {METHODS[kk]}{'*' if k in new else ''} | {pc(a)} | {pc(b)} "
+                     f"| {b['catastrophic']} | {b['mae_rupees']:,.0f} | {a['cost_per_claim_usd']:.4f} |")
     L += ["", "## Without the 36 ambulance-rule-ambiguous claims (n 264)", "",
           "| Model | Method | v1 [95% CI] | v2_wait [95% CI] | v2_wait catastrophic |", "|---|---|---|---|---|"]
     for k in order:
