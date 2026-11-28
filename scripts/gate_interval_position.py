@@ -17,6 +17,7 @@ No API calls. Synthetic bills only.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -174,6 +175,9 @@ def controls() -> dict:
 
 def main() -> None:
     warnings.filterwarnings("ignore")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args()
     rows, zero = position_rows()
     summary = summarise(rows, zero)
     study = json.loads((ROOT / "results" / "gate_study.json").read_text(encoding="utf-8"))
@@ -208,13 +212,13 @@ def main() -> None:
     for k, v in out["controls"].items():
         print(k, {kk: vv for kk, vv in v.items() if kk != "stage_patterns"}
               if isinstance(v, dict) else v)
-    write_json(OUT, out, script=__file__, seed=11,
+    write_json(args.out, out, script=__file__, seed=11,
                inputs=[ROOT / "src" / "bima" / "eval" / "gate.py",
                        ROOT / "src" / "bima" / "engine" / "claims.py",
                        ROOT / "results" / "gate_study.json",
                        ROOT / "results" / "gate_soundness.json",
                        ROOT / "prototype" / "scenarios.json"])
-    print(f"-> {OUT}")
+    print(f"-> {args.out}")
 
 
 if __name__ == "__main__":
