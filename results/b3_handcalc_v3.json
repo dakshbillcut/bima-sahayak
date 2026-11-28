@@ -1,0 +1,352 @@
+{
+  "synthetic": true,
+  "reference": "the two authors' adjudicated figures",
+  "provenance": "Provenance (owner's statement, 26 Nov 2026, lead prompt L2): \"Amey (co-author) did his C3 and C4 annotations himself, while logged in to my (Daksh's) claude.ai account. There is no issue with this. All annotation, mine and Amey's, was done manually and then uploaded through a script.\" Source: the record page \"Bima Sahayak Hand Checks\" (artifact 4pT9833wD9sJ1ZycruZdGJ) exports in `tools/handcalc/`; see `tools/AMEY_EXPORT_NOTE.md`.",
+  "kit_order": "sum-insured cap, then deductible, then co-payment (scripts/build_handcalc_kit.py, 'Rule order')",
+  "keys": {
+    "file": "data/benchmarks/b3/keys_v3.json",
+    "readings": {
+      "v1": "cap first; literal keyword match (the frozen key; superseded 28 Nov 2026)",
+      "v2_wait": "cap first; waiting-period list by cited disease group, sub-limits literal (superseded by v3 on 28 Nov 2026)",
+      "v2_both": "cap first; waiting periods and sub-limits by cited disease group",
+      "v3": "wording order (deductible, then co-payment, then the sum-insured cap); waiting-period list by cited disease group, sub-limits literal (the main key from 28 Nov 2026)",
+      "v3_both": "wording order; waiting periods and sub-limits by cited disease group"
+    }
+  },
+  "claims": 40,
+  "readings": {
+    "v1": {
+      "engine_v_adjudicated": {
+        "n": 40,
+        "agree": 39,
+        "ci": [
+          0.8712,
+          0.9956
+        ],
+        "differ": [
+          "B3-20261111-00093"
+        ]
+      },
+      "engine_v_adjudicated_without_flagged": {
+        "n": 36,
+        "agree": 36,
+        "ci": [
+          0.9036,
+          1.0
+        ]
+      },
+      "checkers": {
+        "daksh": {
+          "n": 40,
+          "agree": 40,
+          "ci": [
+            0.9124,
+            1.0
+          ],
+          "differ": []
+        },
+        "amey": {
+          "n": 40,
+          "agree": 40,
+          "ci": [
+            0.9124,
+            1.0
+          ],
+          "differ": []
+        }
+      }
+    },
+    "v2_wait": {
+      "engine_v_adjudicated": {
+        "n": 40,
+        "agree": 40,
+        "ci": [
+          0.9124,
+          1.0
+        ],
+        "differ": []
+      },
+      "engine_v_adjudicated_without_flagged": {
+        "n": 36,
+        "agree": 36,
+        "ci": [
+          0.9036,
+          1.0
+        ]
+      },
+      "checkers": {
+        "daksh": {
+          "n": 40,
+          "agree": 39,
+          "ci": [
+            0.8712,
+            0.9956
+          ],
+          "differ": [
+            "B3-20261111-00093"
+          ]
+        },
+        "amey": {
+          "n": 40,
+          "agree": 39,
+          "ci": [
+            0.8712,
+            0.9956
+          ],
+          "differ": [
+            "B3-20261111-00093"
+          ]
+        }
+      }
+    },
+    "v2_both": {
+      "engine_v_adjudicated": {
+        "n": 40,
+        "agree": 40,
+        "ci": [
+          0.9124,
+          1.0
+        ],
+        "differ": []
+      },
+      "engine_v_adjudicated_without_flagged": {
+        "n": 36,
+        "agree": 36,
+        "ci": [
+          0.9036,
+          1.0
+        ]
+      },
+      "checkers": {
+        "daksh": {
+          "n": 40,
+          "agree": 38,
+          "ci": [
+            0.835,
+            0.9862
+          ],
+          "differ": [
+            "B3-20261111-00003",
+            "B3-20261111-00093"
+          ]
+        },
+        "amey": {
+          "n": 40,
+          "agree": 38,
+          "ci": [
+            0.835,
+            0.9862
+          ],
+          "differ": [
+            "B3-20261111-00003",
+            "B3-20261111-00093"
+          ]
+        }
+      }
+    },
+    "v3": {
+      "engine_v_adjudicated": {
+        "n": 40,
+        "agree": 37,
+        "ci": [
+          0.8014,
+          0.9742
+        ],
+        "differ": [
+          "B3-20261111-00345",
+          "B3-20261111-00817",
+          "B3-20261111-00847"
+        ]
+      },
+      "engine_v_adjudicated_without_flagged": {
+        "n": 36,
+        "agree": 33,
+        "ci": [
+          0.7817,
+          0.9713
+        ]
+      },
+      "checkers": {
+        "daksh": {
+          "n": 40,
+          "agree": 36,
+          "ci": [
+            0.7695,
+            0.9604
+          ],
+          "differ": [
+            "B3-20261111-00093",
+            "B3-20261111-00345",
+            "B3-20261111-00817",
+            "B3-20261111-00847"
+          ]
+        },
+        "amey": {
+          "n": 40,
+          "agree": 36,
+          "ci": [
+            0.7695,
+            0.9604
+          ],
+          "differ": [
+            "B3-20261111-00093",
+            "B3-20261111-00345",
+            "B3-20261111-00817",
+            "B3-20261111-00847"
+          ]
+        }
+      }
+    },
+    "v3_both": {
+      "engine_v_adjudicated": {
+        "n": 40,
+        "agree": 37,
+        "ci": [
+          0.8014,
+          0.9742
+        ],
+        "differ": [
+          "B3-20261111-00345",
+          "B3-20261111-00817",
+          "B3-20261111-00847"
+        ]
+      },
+      "engine_v_adjudicated_without_flagged": {
+        "n": 36,
+        "agree": 33,
+        "ci": [
+          0.7817,
+          0.9713
+        ]
+      },
+      "checkers": {
+        "daksh": {
+          "n": 40,
+          "agree": 35,
+          "ci": [
+            0.7389,
+            0.9454
+          ],
+          "differ": [
+            "B3-20261111-00003",
+            "B3-20261111-00093",
+            "B3-20261111-00345",
+            "B3-20261111-00817",
+            "B3-20261111-00847"
+          ]
+        },
+        "amey": {
+          "n": 40,
+          "agree": 35,
+          "ci": [
+            0.7389,
+            0.9454
+          ],
+          "differ": [
+            "B3-20261111-00003",
+            "B3-20261111-00093",
+            "B3-20261111-00345",
+            "B3-20261111-00817",
+            "B3-20261111-00847"
+          ]
+        }
+      }
+    }
+  },
+  "reproduces": [
+    "v1",
+    "v2_wait",
+    "v2_both"
+  ],
+  "order_moved_in_kit": [
+    {
+      "claim_id": "B3-20261111-00345",
+      "stratum": "hard",
+      "v2_wait": "427500.00",
+      "v3": "445689.00",
+      "adjudicated": "427500.00",
+      "daksh": "427500.00",
+      "amey": "427500.00",
+      "notes": {
+        "daksh": "gross 525670.00; non-payable removed 5460.00 -> 520210.00; room 6500/day within eligible no limit: no room excess; SI cap: 500000.00 x (1+0%) - used 0 = 500000.00 caps 520210.00 -> 500000.00; deductible 25000.00 -> 475000.00; co-pay 10% (age 41) -> 427500.00",
+        "amey": "Bill 525,670.00 less non-payable 5,460.00; room within limit; after steps 2-4: 520,210.00; SI cap 500,000.00 HIT; deductible 25,000.00; co-pay 10%."
+      }
+    },
+    {
+      "claim_id": "B3-20261111-00817",
+      "stratum": "hard",
+      "v2_wait": "427500.00",
+      "v3": "455728.50",
+      "adjudicated": "427500.00",
+      "daksh": "427500.00",
+      "amey": "427500.00",
+      "notes": {
+        "daksh": "gross 536095.00; non-payable removed 4730.00 -> 531365.00; room 2000/day within eligible 4000.00: no room excess; proportionate clause applies but limit not breached: none; SI cap: 500000.00 x (1+0%) - used 0 = 500000.00 caps 531365.00 -> 500000.00; deductible 25000.00 -> 475000.00; co-pay 10% (age 69) -> 427500.00 | Age 69, co-pay 'always'.",
+        "amey": "Bill 536,095.00 less non-payable 4,730.00; room within limit; after steps 2-4: 531,365.00; SI cap 500,000.00 HIT; deductible 25,000.00; co-pay 10%."
+      }
+    },
+    {
+      "claim_id": "B3-20261111-00847",
+      "stratum": "hard",
+      "v2_wait": "96300.00",
+      "v3": "107000.00",
+      "adjudicated": "96300.00",
+      "daksh": "96300.00",
+      "amey": "96300.00",
+      "notes": {
+        "daksh": "gross 263825.00; non-payable removed 4210.00 -> 259615.00; room 18000/day vs eligible 5000.00/day x 6 days: excess 78000.00 deducted -> 181615.00; SI cap: 1500000.00 x (1+0%) - used 1393000 = 107000.00 caps 181615.00 -> 107000.00; co-pay 10% (age 77) -> 96300.00 | Accident claim; fibroid, but this sheet has no specific-disease wait and no fibroid sub-limit.",
+        "amey": "Bill 263,825.00 less non-payable 4,210.00; room/ICU excess (18,000.00-5,000.00) x 6 = 78,000.00; no proportionate clause; after steps 2-4: 181,615.00; SI cap 107,000.00 HIT; co-pay 10%. Accident flag irrelevant; fibroid has no specific-disease wait on this sheet and no fibroid sub-limit."
+      }
+    }
+  ],
+  "_provenance": {
+    "script": "scripts\\handcalc_v3.py",
+    "argv": [],
+    "git": {
+      "commit": "4532f1f0a2e2",
+      "dirty": true,
+      "branch": "lead/av3"
+    },
+    "seed": null,
+    "utc": "2026-11-28T16:00:18+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "tools\\handcalc\\results_daksh.csv": {
+        "exists": true,
+        "bytes": 15188,
+        "sha256": "2b14e686a2423ecf"
+      },
+      "tools\\handcalc\\results_amey.csv": {
+        "exists": true,
+        "bytes": 11137,
+        "sha256": "014af54a8eba802a"
+      },
+      "tools\\term_review\\adjudication_notes.json": {
+        "exists": true,
+        "bytes": 41581,
+        "sha256": "89d685c49031c97f"
+      },
+      "data\\benchmarks\\b3\\keys_v3.json": {
+        "exists": true,
+        "bytes": 73459,
+        "sha256": "4390a99b31411d39"
+      },
+      "results\\b3_handcalc.json": {
+        "exists": true,
+        "bytes": 29114,
+        "sha256": "87175786c6787e9c"
+      }
+    }
+  }
+}

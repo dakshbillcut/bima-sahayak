@@ -1,0 +1,618 @@
+{
+  "synthetic": true,
+  "gate_version": 2,
+  "stage_order": "wording",
+  "design": "reports/review/RB_gate_error_types_design.md",
+  "reference": "current engine (medical disease matching, ambulance rule), not the frozen v1 key",
+  "claims": 300,
+  "engine_equals_frozen_v1_key": 243,
+  "admissible": 270,
+  "repudiated": 30,
+  "payable_gt_0": 246,
+  "stage_order_reimplementation_reproduces_engine": "270/270",
+  "seed_line_choice": 20261128,
+  "controls": {
+    "claims": 300,
+    "false_alarms": 0,
+    "rate": 0.0,
+    "wilson_95": [
+      0.0,
+      0.0126
+    ],
+    "by_check": {},
+    "zero_payable_admissible_claims": 24,
+    "flagged_claim_ids": [],
+    "excluding_zero_payable_admissible": {
+      "claims": 276,
+      "false_alarms": 0,
+      "wilson_95": [
+        0.0,
+        0.0137
+      ]
+    }
+  },
+  "error_types": {
+    "T01": {
+      "error": "Wrong room category: treated as within entitlement (no room limit)",
+      "applies": 300,
+      "no_change": 192,
+      "n": 108,
+      "caught": 108,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0343
+      ],
+      "over": 108,
+      "under": 0,
+      "median_rel_error": 0.381,
+      "caught_by": {
+        "upper_bound": 108
+      },
+      "first_missed": []
+    },
+    "T02": {
+      "error": "Wrong room category: ward and ICU limits swapped",
+      "applies": 300,
+      "no_change": 183,
+      "n": 117,
+      "caught": 117,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0318
+      ],
+      "over": 77,
+      "under": 40,
+      "median_rel_error": 0.3753,
+      "caught_by": {
+        "lower_bound": 39,
+        "upper_bound": 77,
+        "zero_floor": 1
+      },
+      "first_missed": []
+    },
+    "T03": {
+      "error": "Missed exclusion or waiting period (repudiated claim paid)",
+      "applies": 30,
+      "no_change": 5,
+      "n": 25,
+      "caught": 25,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.1332
+      ],
+      "over": 25,
+      "under": 0,
+      "median_rel_error": null,
+      "caught_by": {
+        "repudiation": 25
+      },
+      "first_missed": []
+    },
+    "T04": {
+      "error": "Wrongful repudiation (admissible claim paid 0)",
+      "applies": 246,
+      "no_change": 0,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ],
+      "over": 0,
+      "under": 246,
+      "median_rel_error": 1.0,
+      "caught_by": {
+        "zero_floor": 246
+      },
+      "first_missed": []
+    },
+    "T05": {
+      "error": "Missed line-level policy exclusion (Excl14 supplements paid)",
+      "applies": 106,
+      "no_change": 33,
+      "n": 73,
+      "caught": 73,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.05
+      ],
+      "over": 73,
+      "under": 0,
+      "median_rel_error": 0.0114,
+      "caught_by": {
+        "upper_bound": 73
+      },
+      "first_missed": []
+    },
+    "T06": {
+      "error": "Non-payable (IRDAI list) items paid",
+      "applies": 300,
+      "no_change": 108,
+      "n": 192,
+      "caught": 192,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0196
+      ],
+      "over": 192,
+      "under": 0,
+      "median_rel_error": 0.0246,
+      "caught_by": {
+        "upper_bound": 192
+      },
+      "first_missed": []
+    },
+    "T07": {
+      "error": "Missed proportionate deduction",
+      "applies": 150,
+      "no_change": 88,
+      "n": 62,
+      "caught": 62,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0583
+      ],
+      "over": 62,
+      "under": 0,
+      "median_rel_error": 0.5314,
+      "caught_by": {
+        "upper_bound": 62
+      },
+      "first_missed": []
+    },
+    "T08": {
+      "error": "Proportionate deduction applied to exempt heads",
+      "applies": 222,
+      "no_change": 175,
+      "n": 47,
+      "caught": 47,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0756
+      ],
+      "over": 0,
+      "under": 47,
+      "median_rel_error": 0.0643,
+      "caught_by": {
+        "lower_bound": 47
+      },
+      "first_missed": []
+    },
+    "T09": {
+      "error": "Missed sub-limit",
+      "applies": 295,
+      "no_change": 241,
+      "n": 54,
+      "caught": 54,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0664
+      ],
+      "over": 54,
+      "under": 0,
+      "median_rel_error": 1.3586,
+      "caught_by": {
+        "upper_bound": 54
+      },
+      "first_missed": []
+    },
+    "T10": {
+      "error": "Missed co-payment",
+      "applies": 161,
+      "no_change": 43,
+      "n": 118,
+      "caught": 118,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0315
+      ],
+      "over": 118,
+      "under": 0,
+      "median_rel_error": 0.1111,
+      "caught_by": {
+        "upper_bound": 118
+      },
+      "first_missed": []
+    },
+    "T11": {
+      "error": "Age condition on co-payment ignored (applied to everyone)",
+      "applies": 36,
+      "no_change": 19,
+      "n": 17,
+      "caught": 17,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.1843
+      ],
+      "over": 0,
+      "under": 17,
+      "median_rel_error": 0.1,
+      "caught_by": {
+        "lower_bound": 17
+      },
+      "first_missed": []
+    },
+    "T12": {
+      "error": "Missed deductible",
+      "applies": 151,
+      "no_change": 19,
+      "n": 132,
+      "caught": 132,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0283
+      ],
+      "over": 132,
+      "under": 0,
+      "median_rel_error": 0.3986,
+      "caught_by": {
+        "upper_bound": 132
+      },
+      "first_missed": []
+    },
+    "T13": {
+      "error": "Deductible applied twice",
+      "applies": 151,
+      "no_change": 42,
+      "n": 109,
+      "caught": 109,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.034
+      ],
+      "over": 0,
+      "under": 109,
+      "median_rel_error": 0.3935,
+      "caught_by": {
+        "lower_bound": 79,
+        "zero_floor": 30
+      },
+      "first_missed": []
+    },
+    "T14": {
+      "error": "Prior use of the sum insured ignored",
+      "applies": 70,
+      "no_change": 60,
+      "n": 10,
+      "caught": 10,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.2775
+      ],
+      "over": 10,
+      "under": 0,
+      "median_rel_error": 0.4813,
+      "caught_by": {
+        "upper_bound": 10
+      },
+      "first_missed": []
+    },
+    "T15": {
+      "error": "Cumulative bonus ignored",
+      "applies": 140,
+      "no_change": 131,
+      "n": 9,
+      "caught": 9,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.2991
+      ],
+      "over": 0,
+      "under": 9,
+      "median_rel_error": 0.2,
+      "caught_by": {
+        "lower_bound": 9
+      },
+      "first_missed": []
+    },
+    "T16": {
+      "error": "Stage order: co-payment before deductible",
+      "applies": 270,
+      "no_change": 214,
+      "n": 56,
+      "caught": 56,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0642
+      ],
+      "over": 0,
+      "under": 56,
+      "median_rel_error": 0.0628,
+      "caught_by": {
+        "zero_floor": 4,
+        "lower_bound": 52
+      },
+      "first_missed": []
+    },
+    "T17": {
+      "error": "Stage order: sum-insured cap before co-payment",
+      "applies": 270,
+      "no_change": 258,
+      "n": 12,
+      "caught": 12,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.2425
+      ],
+      "over": 0,
+      "under": 12,
+      "median_rel_error": 0.1,
+      "caught_by": {
+        "lower_bound": 12
+      },
+      "first_missed": []
+    },
+    "T18": {
+      "error": "Stage order: deductible before sub-limit",
+      "applies": 270,
+      "no_change": 241,
+      "n": 29,
+      "caught": 29,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.117
+      ],
+      "over": 29,
+      "under": 0,
+      "median_rel_error": 0.9214,
+      "caught_by": {
+        "upper_bound": 29
+      },
+      "first_missed": []
+    },
+    "T19": {
+      "error": "One payable bill line missed (seeded)",
+      "applies": 300,
+      "no_change": 112,
+      "n": 188,
+      "caught": 188,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.02
+      ],
+      "over": 0,
+      "under": 188,
+      "median_rel_error": 0.0192,
+      "caught_by": {
+        "lower_bound": 188
+      },
+      "first_missed": []
+    },
+    "T20": {
+      "error": "One payable bill line counted twice (seeded)",
+      "applies": 300,
+      "no_change": 111,
+      "n": 189,
+      "caught": 189,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0199
+      ],
+      "over": 189,
+      "under": 0,
+      "median_rel_error": 0.0179,
+      "caught_by": {
+        "elementary": 14,
+        "upper_bound": 175
+      },
+      "first_missed": []
+    },
+    "T21": {
+      "error": "Stage order: sum-insured cap before deductible and co-payment (the engine's order before 28 Nov 2026)",
+      "applies": 270,
+      "no_change": 252,
+      "n": 18,
+      "caught": 18,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.1759
+      ],
+      "over": 0,
+      "under": 18,
+      "median_rel_error": 0.115,
+      "caught_by": {
+        "lower_bound": 18
+      },
+      "first_missed": []
+    }
+  },
+  "scalar_perturbations": [
+    {
+      "perturbation_pct": -100,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": -50,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": -10,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": -1,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": 1,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": 10,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": 50,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    },
+    {
+      "perturbation_pct": 100,
+      "n": 246,
+      "caught": 246,
+      "missed": 0,
+      "miss_rate": 0.0,
+      "miss_rate_wilson_95": [
+        0.0,
+        0.0154
+      ]
+    }
+  ],
+  "interval": {
+    "n": 246,
+    "width_share_of_bill_median": 0.0,
+    "pinned_within_rs1": 246,
+    "truth_minus_p_lo_share_of_bill_median": 0.0,
+    "truth_within_rs1_of_p_lo": 246
+  },
+  "_provenance": {
+    "script": "scripts\\gate_error_types.py",
+    "argv": [
+      "--version",
+      "2",
+      "--out",
+      "results/gate_error_types_v2_wording.json"
+    ],
+    "git": {
+      "commit": "3bb4d9c8cd7f",
+      "dirty": true,
+      "branch": "lead/av3"
+    },
+    "seed": 20261128,
+    "utc": "2026-11-28T15:57:41+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "reports\\review\\RB_gate_error_types_design.md": {
+        "exists": true,
+        "bytes": 4865,
+        "sha256": "6d05c2a546001537"
+      },
+      "reports\\review\\RB_gate_v2_design.md": {
+        "exists": true,
+        "bytes": 4563,
+        "sha256": "72935f44e87bcdac"
+      },
+      "src\\bima\\eval\\gate.py": {
+        "exists": true,
+        "bytes": 27547,
+        "sha256": "a39d9526e0d17e39"
+      },
+      "src\\bima\\engine\\claims.py": {
+        "exists": true,
+        "bytes": 29698,
+        "sha256": "310926cb9121d64b"
+      },
+      "src\\bima\\engine\\disease_synonyms.py": {
+        "exists": true,
+        "bytes": 21757,
+        "sha256": "284293a57c3e9743"
+      }
+    }
+  }
+}

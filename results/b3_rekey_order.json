@@ -1,0 +1,1205 @@
+{
+  "owner_decision_28_nov": "Every policy uses the insurers' wording order (deductible and co-payment on the admissible amount, then the sum-insured cap). Make it keys_v3 beside v1 and v2 (all kept), re-score every stored run on it at no cost, and use v3 for the paper's main numbers with v1 and v2 in the appendix.",
+  "synthetic": true,
+  "semantics": "frozen keys (ambulance as before L8(b)); only the stage order and the disease match change",
+  "readings": {
+    "v1": "cap first; literal keyword match (the frozen key; superseded 28 Nov 2026)",
+    "v2_wait": "cap first; waiting-period list by cited disease group, sub-limits literal (superseded by v3 on 28 Nov 2026)",
+    "v2_both": "cap first; waiting periods and sub-limits by cited disease group",
+    "v3": "wording order (deductible, then co-payment, then the sum-insured cap); waiting-period list by cited disease group, sub-limits literal (the main key from 28 Nov 2026)",
+    "v3_both": "wording order; waiting periods and sub-limits by cited disease group"
+  },
+  "main_reading": "v3",
+  "sets": {
+    "b3_dev": {
+      "cases": 60,
+      "moved": {
+        "v3": 5,
+        "v3_both": 5
+      },
+      "moved_ids": {
+        "v3": [
+          "B3-20261112-00100",
+          "B3-20261112-00108",
+          "B3-20261112-00113",
+          "B3-20261112-00114",
+          "B3-20261112-00137"
+        ],
+        "v3_both": [
+          "B3-20261112-00100",
+          "B3-20261112-00108",
+          "B3-20261112-00113",
+          "B3-20261112-00114",
+          "B3-20261112-00137"
+        ]
+      },
+      "by_cause_v3": {
+        "deductible": [
+          "B3-20261112-00137"
+        ],
+        "co_pay": [
+          "B3-20261112-00100",
+          "B3-20261112-00108",
+          "B3-20261112-00113"
+        ],
+        "both": [
+          "B3-20261112-00114"
+        ]
+      },
+      "difference_v3_minus_v2_wait": {
+        "min": "808.53",
+        "max": "60502.21",
+        "sum": "168483.74"
+      },
+      "v3_never_below_v2_wait": true,
+      "rd_sensitivity": {
+        "moved_by_reading": {
+          "v1": 5,
+          "v2_wait": 5,
+          "v2_both": 5
+        },
+        "same_ids_as_v3": true,
+        "same_ids_as_v3_both": true,
+        "same_amounts_v3": true,
+        "same_amounts_v3_both": true
+      },
+      "claims": [
+        {
+          "claim_id": "B3-20261112-00100",
+          "stratum": "hard",
+          "v1": "96300.00",
+          "v2_wait": "96300.00",
+          "v3": "97108.53",
+          "v2_both": "96300.00",
+          "v3_both": "97108.53",
+          "difference_v3_minus_v2_wait": "808.53",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "107898.37"
+        },
+        {
+          "claim_id": "B3-20261112-00108",
+          "stratum": "hard",
+          "v1": "267200.00",
+          "v2_wait": "267200.00",
+          "v3": "327702.21",
+          "v2_both": "267200.00",
+          "v3_both": "327702.21",
+          "difference_v3_minus_v2_wait": "60502.21",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "409627.76"
+        },
+        {
+          "claim_id": "B3-20261112-00113",
+          "stratum": "hard",
+          "v1": "192800.00",
+          "v2_wait": "192800.00",
+          "v3": "241000.00",
+          "v2_both": "192800.00",
+          "v3_both": "241000.00",
+          "difference_v3_minus_v2_wait": "48200.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "337855.00"
+        },
+        {
+          "claim_id": "B3-20261112-00114",
+          "stratum": "hard",
+          "v1": "4000.00",
+          "v2_wait": "4000.00",
+          "v3": "51228.00",
+          "v2_both": "4000.00",
+          "v3_both": "51228.00",
+          "difference_v3_minus_v2_wait": "47228.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "114035.00"
+        },
+        {
+          "claim_id": "B3-20261112-00137",
+          "stratum": "hard",
+          "v1": "61000.00",
+          "v2_wait": "61000.00",
+          "v3": "72745.00",
+          "v2_both": "61000.00",
+          "v3_both": "72745.00",
+          "difference_v3_minus_v2_wait": "11745.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "97745.00"
+        }
+      ]
+    },
+    "b3_test": {
+      "cases": 300,
+      "moved": {
+        "v3": 18,
+        "v3_both": 18
+      },
+      "moved_ids": {
+        "v3": [
+          "B3-20261111-00038",
+          "B3-20261111-00180",
+          "B3-20261111-00212",
+          "B3-20261111-00231",
+          "B3-20261111-00285",
+          "B3-20261111-00315",
+          "B3-20261111-00318",
+          "B3-20261111-00322",
+          "B3-20261111-00345",
+          "B3-20261111-00364",
+          "B3-20261111-00440",
+          "B3-20261111-00532",
+          "B3-20261111-00670",
+          "B3-20261111-00704",
+          "B3-20261111-00740",
+          "B3-20261111-00778",
+          "B3-20261111-00817",
+          "B3-20261111-00847"
+        ],
+        "v3_both": [
+          "B3-20261111-00038",
+          "B3-20261111-00180",
+          "B3-20261111-00212",
+          "B3-20261111-00231",
+          "B3-20261111-00285",
+          "B3-20261111-00315",
+          "B3-20261111-00318",
+          "B3-20261111-00322",
+          "B3-20261111-00345",
+          "B3-20261111-00364",
+          "B3-20261111-00440",
+          "B3-20261111-00532",
+          "B3-20261111-00670",
+          "B3-20261111-00704",
+          "B3-20261111-00740",
+          "B3-20261111-00778",
+          "B3-20261111-00817",
+          "B3-20261111-00847"
+        ]
+      },
+      "by_cause_v3": {
+        "deductible": [
+          "B3-20261111-00038",
+          "B3-20261111-00322",
+          "B3-20261111-00364",
+          "B3-20261111-00704",
+          "B3-20261111-00740"
+        ],
+        "co_pay": [
+          "B3-20261111-00180",
+          "B3-20261111-00212",
+          "B3-20261111-00231",
+          "B3-20261111-00285",
+          "B3-20261111-00315",
+          "B3-20261111-00318",
+          "B3-20261111-00440",
+          "B3-20261111-00532",
+          "B3-20261111-00778",
+          "B3-20261111-00847"
+        ],
+        "both": [
+          "B3-20261111-00345",
+          "B3-20261111-00670",
+          "B3-20261111-00817"
+        ]
+      },
+      "difference_v3_minus_v2_wait": {
+        "min": "3900.00",
+        "max": "100000.00",
+        "sum": "506671.75"
+      },
+      "v3_never_below_v2_wait": true,
+      "rd_sensitivity": {
+        "moved_by_reading": {
+          "v1": 18,
+          "v2_wait": 18,
+          "v2_both": 18
+        },
+        "same_ids_as_v3": true,
+        "same_ids_as_v3_both": true,
+        "same_amounts_v3": true,
+        "same_amounts_v3_both": true
+      },
+      "claims": [
+        {
+          "claim_id": "B3-20261111-00038",
+          "stratum": "medium",
+          "v1": "183000.00",
+          "v2_wait": "183000.00",
+          "v3": "199330.00",
+          "v2_both": "183000.00",
+          "v3_both": "199330.00",
+          "difference_v3_minus_v2_wait": "16330.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "224330.00"
+        },
+        {
+          "claim_id": "B3-20261111-00231",
+          "stratum": "medium",
+          "v1": "86400.00",
+          "v2_wait": "86400.00",
+          "v3": "96000.00",
+          "v2_both": "86400.00",
+          "v3_both": "96000.00",
+          "difference_v3_minus_v2_wait": "9600.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "171625.00"
+        },
+        {
+          "claim_id": "B3-20261111-00285",
+          "stratum": "medium",
+          "v1": "102600.00",
+          "v2_wait": "102600.00",
+          "v3": "114000.00",
+          "v2_both": "102600.00",
+          "v3_both": "114000.00",
+          "difference_v3_minus_v2_wait": "11400.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "171865.00"
+        },
+        {
+          "claim_id": "B3-20261111-00315",
+          "stratum": "medium",
+          "v1": "149600.00",
+          "v2_wait": "149600.00",
+          "v3": "187000.00",
+          "v2_both": "149600.00",
+          "v3_both": "187000.00",
+          "difference_v3_minus_v2_wait": "37400.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "449715.00"
+        },
+        {
+          "claim_id": "B3-20261111-00180",
+          "stratum": "hard",
+          "v1": "208800.00",
+          "v2_wait": "208800.00",
+          "v3": "228804.75",
+          "v2_both": "208800.00",
+          "v3_both": "228804.75",
+          "difference_v3_minus_v2_wait": "20004.75",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "254227.50"
+        },
+        {
+          "claim_id": "B3-20261111-00212",
+          "stratum": "hard",
+          "v1": "49600.00",
+          "v2_wait": "49600.00",
+          "v3": "62000.00",
+          "v2_both": "49600.00",
+          "v3_both": "62000.00",
+          "difference_v3_minus_v2_wait": "12400.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "111147.50"
+        },
+        {
+          "claim_id": "B3-20261111-00318",
+          "stratum": "hard",
+          "v1": "63200.00",
+          "v2_wait": "63200.00",
+          "v3": "79000.00",
+          "v2_both": "63200.00",
+          "v3_both": "79000.00",
+          "difference_v3_minus_v2_wait": "15800.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "122034.00"
+        },
+        {
+          "claim_id": "B3-20261111-00322",
+          "stratum": "hard",
+          "v1": "350000.00",
+          "v2_wait": "350000.00",
+          "v3": "406045.00",
+          "v2_both": "350000.00",
+          "v3_both": "406045.00",
+          "difference_v3_minus_v2_wait": "56045.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "506045.00"
+        },
+        {
+          "claim_id": "B3-20261111-00345",
+          "stratum": "hard",
+          "v1": "427500.00",
+          "v2_wait": "427500.00",
+          "v3": "445689.00",
+          "v2_both": "427500.00",
+          "v3_both": "445689.00",
+          "difference_v3_minus_v2_wait": "18189.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "520210.00"
+        },
+        {
+          "claim_id": "B3-20261111-00364",
+          "stratum": "hard",
+          "v1": "293000.00",
+          "v2_wait": "293000.00",
+          "v3": "343000.00",
+          "v2_both": "293000.00",
+          "v3_both": "343000.00",
+          "difference_v3_minus_v2_wait": "50000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "542200.00"
+        },
+        {
+          "claim_id": "B3-20261111-00440",
+          "stratum": "hard",
+          "v1": "247200.00",
+          "v2_wait": "247200.00",
+          "v3": "286624.00",
+          "v2_both": "247200.00",
+          "v3_both": "286624.00",
+          "difference_v3_minus_v2_wait": "39424.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "358280.00"
+        },
+        {
+          "claim_id": "B3-20261111-00532",
+          "stratum": "hard",
+          "v1": "96300.00",
+          "v2_wait": "96300.00",
+          "v3": "103270.50",
+          "v2_both": "96300.00",
+          "v3_both": "103270.50",
+          "difference_v3_minus_v2_wait": "6970.50",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "114745.00"
+        },
+        {
+          "claim_id": "B3-20261111-00670",
+          "stratum": "hard",
+          "v1": "224000.00",
+          "v2_wait": "224000.00",
+          "v3": "269280.00",
+          "v2_both": "224000.00",
+          "v3_both": "269280.00",
+          "difference_v3_minus_v2_wait": "45280.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "386600.00"
+        },
+        {
+          "claim_id": "B3-20261111-00704",
+          "stratum": "hard",
+          "v1": "51000.00",
+          "v2_wait": "51000.00",
+          "v3": "76000.00",
+          "v2_both": "51000.00",
+          "v3_both": "76000.00",
+          "difference_v3_minus_v2_wait": "25000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "185040.00"
+        },
+        {
+          "claim_id": "B3-20261111-00740",
+          "stratum": "hard",
+          "v1": "230000.00",
+          "v2_wait": "230000.00",
+          "v3": "330000.00",
+          "v2_both": "230000.00",
+          "v3_both": "330000.00",
+          "difference_v3_minus_v2_wait": "100000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "452165.00"
+        },
+        {
+          "claim_id": "B3-20261111-00778",
+          "stratum": "hard",
+          "v1": "35100.00",
+          "v2_wait": "35100.00",
+          "v3": "39000.00",
+          "v2_both": "35100.00",
+          "v3_both": "39000.00",
+          "difference_v3_minus_v2_wait": "3900.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "95650.00"
+        },
+        {
+          "claim_id": "B3-20261111-00817",
+          "stratum": "hard",
+          "v1": "427500.00",
+          "v2_wait": "427500.00",
+          "v3": "455728.50",
+          "v2_both": "427500.00",
+          "v3_both": "455728.50",
+          "difference_v3_minus_v2_wait": "28228.50",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "531365.00"
+        },
+        {
+          "claim_id": "B3-20261111-00847",
+          "stratum": "hard",
+          "v1": "96300.00",
+          "v2_wait": "96300.00",
+          "v3": "107000.00",
+          "v2_both": "96300.00",
+          "v3_both": "107000.00",
+          "difference_v3_minus_v2_wait": "10700.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "181615.00"
+        }
+      ]
+    },
+    "b3_hard": {
+      "cases": 100,
+      "moved": {
+        "v3": 20,
+        "v3_both": 20
+      },
+      "moved_ids": {
+        "v3": [
+          "B3-20261113-00891",
+          "B3-20261113-01140",
+          "B3-20261113-01283",
+          "B3-20261113-01671",
+          "B3-20261113-01756",
+          "B3-20261113-01893",
+          "B3-20261113-02846",
+          "B3-20261113-03213",
+          "B3-20261113-03313",
+          "B3-20261113-03741",
+          "B3-20261113-03892",
+          "B3-20261113-04453",
+          "B3-20261113-04528",
+          "B3-20261113-04688",
+          "B3-20261113-04881",
+          "B3-20261113-04920",
+          "B3-20261113-05436",
+          "B3-20261113-05677",
+          "B3-20261113-06185",
+          "B3-20261113-06388"
+        ],
+        "v3_both": [
+          "B3-20261113-00891",
+          "B3-20261113-01140",
+          "B3-20261113-01283",
+          "B3-20261113-01671",
+          "B3-20261113-01756",
+          "B3-20261113-01893",
+          "B3-20261113-02846",
+          "B3-20261113-03213",
+          "B3-20261113-03313",
+          "B3-20261113-03741",
+          "B3-20261113-03892",
+          "B3-20261113-04453",
+          "B3-20261113-04528",
+          "B3-20261113-04688",
+          "B3-20261113-04881",
+          "B3-20261113-04920",
+          "B3-20261113-05436",
+          "B3-20261113-05677",
+          "B3-20261113-06185",
+          "B3-20261113-06388"
+        ]
+      },
+      "by_cause_v3": {
+        "deductible": [
+          "B3-20261113-01893",
+          "B3-20261113-03213",
+          "B3-20261113-03892"
+        ],
+        "co_pay": [
+          "B3-20261113-00891",
+          "B3-20261113-02846",
+          "B3-20261113-04920",
+          "B3-20261113-05677",
+          "B3-20261113-06185"
+        ],
+        "both": [
+          "B3-20261113-01140",
+          "B3-20261113-01283",
+          "B3-20261113-01671",
+          "B3-20261113-01756",
+          "B3-20261113-03313",
+          "B3-20261113-03741",
+          "B3-20261113-04453",
+          "B3-20261113-04528",
+          "B3-20261113-04688",
+          "B3-20261113-04881",
+          "B3-20261113-05436",
+          "B3-20261113-06388"
+        ]
+      },
+      "difference_v3_minus_v2_wait": {
+        "min": "54.00",
+        "max": "102800.00",
+        "sum": "883257.02"
+      },
+      "v3_never_below_v2_wait": true,
+      "rd_sensitivity": {
+        "moved_by_reading": {
+          "v1": 20,
+          "v2_wait": 20,
+          "v2_both": 20
+        },
+        "same_ids_as_v3": true,
+        "same_ids_as_v3_both": true,
+        "same_amounts_v3": true,
+        "same_amounts_v3_both": true
+      },
+      "claims": [
+        {
+          "claim_id": "B3-20261113-00891",
+          "stratum": "hard",
+          "v1": "31200.00",
+          "v2_wait": "31200.00",
+          "v3": "39000.00",
+          "v2_both": "31200.00",
+          "v3_both": "39000.00",
+          "difference_v3_minus_v2_wait": "7800.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "150000.00"
+        },
+        {
+          "claim_id": "B3-20261113-01140",
+          "stratum": "hard",
+          "v1": "375300.00",
+          "v2_wait": "375300.00",
+          "v3": "375354.00",
+          "v2_both": "375300.00",
+          "v3_both": "375354.00",
+          "difference_v3_minus_v2_wait": "54.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "517060.00"
+        },
+        {
+          "claim_id": "B3-20261113-01283",
+          "stratum": "hard",
+          "v1": "25200.00",
+          "v2_wait": "25200.00",
+          "v3": "128000.00",
+          "v2_both": "25200.00",
+          "v3_both": "128000.00",
+          "difference_v3_minus_v2_wait": "102800.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "416910.00"
+        },
+        {
+          "claim_id": "B3-20261113-01671",
+          "stratum": "hard",
+          "v1": "220000.00",
+          "v2_wait": "220000.00",
+          "v3": "295935.00",
+          "v2_both": "220000.00",
+          "v3_both": "295935.00",
+          "difference_v3_minus_v2_wait": "75935.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "394918.75"
+        },
+        {
+          "claim_id": "B3-20261113-01756",
+          "stratum": "hard",
+          "v1": "53600.00",
+          "v2_wait": "53600.00",
+          "v3": "76544.02",
+          "v2_both": "53600.00",
+          "v3_both": "76544.02",
+          "difference_v3_minus_v2_wait": "22944.02",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "120680.03"
+        },
+        {
+          "claim_id": "B3-20261113-01893",
+          "stratum": "hard",
+          "v1": "278000.00",
+          "v2_wait": "278000.00",
+          "v3": "328000.00",
+          "v2_both": "278000.00",
+          "v3_both": "328000.00",
+          "difference_v3_minus_v2_wait": "50000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "500000.00"
+        },
+        {
+          "claim_id": "B3-20261113-02846",
+          "stratum": "hard",
+          "v1": "130500.00",
+          "v2_wait": "130500.00",
+          "v3": "145000.00",
+          "v2_both": "130500.00",
+          "v3_both": "145000.00",
+          "difference_v3_minus_v2_wait": "14500.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "371610.00"
+        },
+        {
+          "claim_id": "B3-20261113-03213",
+          "stratum": "hard",
+          "v1": "34000.00",
+          "v2_wait": "34000.00",
+          "v3": "134000.00",
+          "v2_both": "34000.00",
+          "v3_both": "134000.00",
+          "difference_v3_minus_v2_wait": "100000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "373015.00"
+        },
+        {
+          "claim_id": "B3-20261113-03313",
+          "stratum": "hard",
+          "v1": "405000.00",
+          "v2_wait": "405000.00",
+          "v3": "453987.00",
+          "v2_both": "405000.00",
+          "v3_both": "453987.00",
+          "difference_v3_minus_v2_wait": "48987.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "554430.00"
+        },
+        {
+          "claim_id": "B3-20261113-03741",
+          "stratum": "hard",
+          "v1": "34200.00",
+          "v2_wait": "34200.00",
+          "v3": "63000.00",
+          "v2_both": "34200.00",
+          "v3_both": "63000.00",
+          "difference_v3_minus_v2_wait": "28800.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "245414.00"
+        },
+        {
+          "claim_id": "B3-20261113-03892",
+          "stratum": "hard",
+          "v1": "81000.00",
+          "v2_wait": "81000.00",
+          "v3": "102996.00",
+          "v2_both": "81000.00",
+          "v3_both": "102996.00",
+          "difference_v3_minus_v2_wait": "21996.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "152996.00"
+        },
+        {
+          "claim_id": "B3-20261113-04453",
+          "stratum": "hard",
+          "v1": "60300.00",
+          "v2_wait": "60300.00",
+          "v3": "81139.50",
+          "v2_both": "60300.00",
+          "v3_both": "81139.50",
+          "difference_v3_minus_v2_wait": "20839.50",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "115155.00"
+        },
+        {
+          "claim_id": "B3-20261113-04528",
+          "stratum": "hard",
+          "v1": "247500.00",
+          "v2_wait": "247500.00",
+          "v3": "300000.00",
+          "v2_both": "247500.00",
+          "v3_both": "300000.00",
+          "difference_v3_minus_v2_wait": "52500.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "374760.00"
+        },
+        {
+          "claim_id": "B3-20261113-04688",
+          "stratum": "hard",
+          "v1": "360000.00",
+          "v2_wait": "360000.00",
+          "v3": "384152.00",
+          "v2_both": "360000.00",
+          "v3_both": "384152.00",
+          "difference_v3_minus_v2_wait": "24152.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "530190.00"
+        },
+        {
+          "claim_id": "B3-20261113-04881",
+          "stratum": "hard",
+          "v1": "36000.00",
+          "v2_wait": "36000.00",
+          "v3": "65000.00",
+          "v2_both": "36000.00",
+          "v3_both": "65000.00",
+          "difference_v3_minus_v2_wait": "29000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "215980.63"
+        },
+        {
+          "claim_id": "B3-20261113-04920",
+          "stratum": "hard",
+          "v1": "413100.00",
+          "v2_wait": "413100.00",
+          "v3": "450000.00",
+          "v2_both": "413100.00",
+          "v3_both": "450000.00",
+          "difference_v3_minus_v2_wait": "36900.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "500000.00"
+        },
+        {
+          "claim_id": "B3-20261113-05436",
+          "stratum": "hard",
+          "v1": "29700.00",
+          "v2_wait": "29700.00",
+          "v3": "90000.00",
+          "v2_both": "29700.00",
+          "v3_both": "90000.00",
+          "difference_v3_minus_v2_wait": "60300.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "200000.00"
+        },
+        {
+          "claim_id": "B3-20261113-05677",
+          "stratum": "hard",
+          "v1": "244800.00",
+          "v2_wait": "244800.00",
+          "v3": "306000.00",
+          "v2_both": "244800.00",
+          "v3_both": "306000.00",
+          "difference_v3_minus_v2_wait": "61200.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "459997.50"
+        },
+        {
+          "claim_id": "B3-20261113-06185",
+          "stratum": "hard",
+          "v1": "270000.00",
+          "v2_wait": "270000.00",
+          "v3": "300000.00",
+          "v2_both": "270000.00",
+          "v3_both": "300000.00",
+          "difference_v3_minus_v2_wait": "30000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "425865.00"
+        },
+        {
+          "claim_id": "B3-20261113-06388",
+          "stratum": "hard",
+          "v1": "252900.00",
+          "v2_wait": "252900.00",
+          "v3": "347449.50",
+          "v2_both": "252900.00",
+          "v3_both": "347449.50",
+          "difference_v3_minus_v2_wait": "94549.50",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "486055.00"
+        }
+      ]
+    },
+    "b7_cases": {
+      "cases": 200,
+      "moved": {
+        "v3": 5,
+        "v3_both": 5
+      },
+      "moved_ids": {
+        "v3": [
+          "B7-20261120-00020",
+          "B7-20261120-00124",
+          "B7-20261120-00151",
+          "B7-20261120-00158",
+          "B7-20261120-00170"
+        ],
+        "v3_both": [
+          "B7-20261120-00020",
+          "B7-20261120-00124",
+          "B7-20261120-00151",
+          "B7-20261120-00158",
+          "B7-20261120-00170"
+        ]
+      },
+      "by_cause_v3": {
+        "deductible": [
+          "B7-20261120-00158"
+        ],
+        "co_pay": [
+          "B7-20261120-00020",
+          "B7-20261120-00124",
+          "B7-20261120-00151"
+        ],
+        "both": [
+          "B7-20261120-00170"
+        ]
+      },
+      "difference_v3_minus_v2_wait": {
+        "min": "729.00",
+        "max": "60000.00",
+        "sum": "121325.00"
+      },
+      "v3_never_below_v2_wait": true,
+      "rd_sensitivity": {
+        "moved_by_reading": {
+          "v1": 5,
+          "v2_wait": 5,
+          "v2_both": 5
+        },
+        "same_ids_as_v3": true,
+        "same_ids_as_v3_both": true,
+        "same_amounts_v3": true,
+        "same_amounts_v3_both": true
+      },
+      "claims": [
+        {
+          "claim_id": "B7-20261120-00020",
+          "stratum": "medium",
+          "v1": "265500.00",
+          "v2_wait": "265500.00",
+          "v3": "266229.00",
+          "v2_both": "265500.00",
+          "v3_both": "266229.00",
+          "difference_v3_minus_v2_wait": "729.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "295810.00"
+        },
+        {
+          "claim_id": "B7-20261120-00124",
+          "stratum": "medium",
+          "v1": "240000.00",
+          "v2_wait": "240000.00",
+          "v3": "300000.00",
+          "v2_both": "240000.00",
+          "v3_both": "300000.00",
+          "difference_v3_minus_v2_wait": "60000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "380880.00"
+        },
+        {
+          "claim_id": "B7-20261120-00151",
+          "stratum": "hard",
+          "v1": "172800.00",
+          "v2_wait": "172800.00",
+          "v3": "192000.00",
+          "v2_both": "172800.00",
+          "v3_both": "192000.00",
+          "difference_v3_minus_v2_wait": "19200.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "co_pay",
+          "admissible": "500000.00"
+        },
+        {
+          "claim_id": "B7-20261120-00158",
+          "stratum": "hard",
+          "v1": "100000.00",
+          "v2_wait": "100000.00",
+          "v3": "125000.00",
+          "v2_both": "100000.00",
+          "v3_both": "125000.00",
+          "difference_v3_minus_v2_wait": "25000.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "deductible",
+          "admissible": "297223.75"
+        },
+        {
+          "claim_id": "B7-20261120-00170",
+          "stratum": "medium",
+          "v1": "0.00",
+          "v2_wait": "0.00",
+          "v3": "16396.00",
+          "v2_both": "0.00",
+          "v3_both": "16396.00",
+          "difference_v3_minus_v2_wait": "16396.00",
+          "moves_in": [
+            "v3",
+            "v3_both"
+          ],
+          "cause": "both",
+          "admissible": "120495.00"
+        }
+      ]
+    }
+  },
+  "locks": {
+    "b3_dev": {
+      "file": "data/benchmarks/b3/dev.json",
+      "sha256": "b4b7100cfa3404f11b6654c48ac18b3a35208e3a48c8e91d966a8b840b44270e",
+      "locked_in": "results/b3_sets.json",
+      "matches_lock": true
+    },
+    "b3_test": {
+      "file": "data/benchmarks/b3/test.json",
+      "sha256": "9208db34f26c436e99992dfe49cc1a52c1f47cd8a817fedc1303c6bea77e66a4",
+      "locked_in": "results/b3_sets.json",
+      "matches_lock": true
+    },
+    "b3_hard": {
+      "file": "data/benchmarks/b3/hard.json",
+      "sha256": "837da3cecf665fbc2bded288ad1e7fc0c37ba0ba4d8e4b186b0714f01d995b0a",
+      "locked_in": "results/b3_sets.json",
+      "matches_lock": true
+    },
+    "b7_cases": {
+      "file": "data/benchmarks/b7/cases.json",
+      "sha256": "be2ee13d902e2fbffd1ad3a92a3fd19a25320665add1a6f58874c6ad61295aa0",
+      "locked_in": "results/b7_benchmark.json",
+      "matches_lock": true
+    }
+  },
+  "keys_v2_reproduced": {
+    "b3_dev": {
+      "claims": 60,
+      "v1_v2_wait_v2_both_equal": true,
+      "v1_equals_locked_payable": true
+    },
+    "b3_test": {
+      "claims": 300,
+      "v1_v2_wait_v2_both_equal": true,
+      "v1_equals_locked_payable": true
+    },
+    "b3_hard": {
+      "claims": 100,
+      "v1_v2_wait_v2_both_equal": true,
+      "v1_equals_locked_payable": true
+    },
+    "b7_cases": {
+      "claims": 200,
+      "v1_v2_wait_v2_both_equal": true,
+      "v1_equals_locked_payable": true
+    }
+  },
+  "keys_v3": {
+    "b3": {
+      "file": "data/benchmarks/b3/keys_v3.json",
+      "sha256": "4390a99b31411d39225be820ac978afb225660c034838b103878337042d0c4f0"
+    },
+    "b7": {
+      "file": "data/benchmarks/b7/keys_v3.json",
+      "sha256": "b811cf8761ab6eeb400a4f7b608de8a0e61ac4b24402bb19fa542d365d7dd7e4"
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\b3_rekey_order.py",
+    "argv": [],
+    "git": {
+      "commit": "4532f1f0a2e2",
+      "dirty": true,
+      "branch": "lead/av3"
+    },
+    "seed": null,
+    "utc": "2026-11-28T16:00:00+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\dev.json": {
+        "exists": true,
+        "bytes": 923828,
+        "sha256": "b4b7100cfa3404f1"
+      },
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "data\\benchmarks\\b3\\hard.json": {
+        "exists": true,
+        "bytes": 1601872,
+        "sha256": "837da3cecf665fbc"
+      },
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "data\\benchmarks\\b3\\keys_v2.json": {
+        "exists": true,
+        "bytes": 50417,
+        "sha256": "27cde50b2621498c"
+      },
+      "data\\benchmarks\\b7\\keys_v2.json": {
+        "exists": true,
+        "bytes": 22676,
+        "sha256": "7c6c9448a013503e"
+      },
+      "results\\review_rd.json": {
+        "exists": true,
+        "bytes": 136161,
+        "sha256": "9779f228836982b5"
+      }
+    }
+  }
+}
