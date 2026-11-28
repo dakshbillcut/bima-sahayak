@@ -66,6 +66,30 @@ SEED = 11
 COST_PER_CALL = {"anthropic": 0.00431, "google": 0.00040, "openai": 0.00013}
 
 
+def append_rows(path: Path, label: str, rows) -> None:
+    """Append one cell's scored rows the moment the cell finishes.
+
+    Silent bug 22: runners wrote results only at the end, and A1 never wrote
+    per-claim rows at all, so an interruption lost every finished cell.
+    """
+    with path.open("a", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps({"arm": label, **r.__dict__}, default=str) + "\n")
+
+
+def unsent_warning(label: str, rows, budget) -> str | None:
+    """A warning when calls in this cell were stopped by ``--budget``, else None.
+
+    Silent bug 23: a call stopped by the budget was never sent, but
+    summarise() counts it as unparsed, which reads as a model failure.
+    """
+    unsent = sum(1 for r in rows if (r.error or "").startswith("stopped: budget"))
+    if not unsent:
+        return None
+    return (f"  WARNING {label}: {unsent} of {len(rows)} calls NOT SENT "
+            f"(--budget {budget} reached); its rates are not results")
+
+
 def main() -> None:
     import warnings
     warnings.filterwarnings("ignore")
@@ -206,23 +230,16 @@ def main() -> None:
                     label = (f"{method}@{provider}" if variants == 1 and offset == 0
                              else f"{method}@{provider}#v{variant}")
                     all_results[label] = rows
-                    with rows_path.open("a", encoding="utf-8") as fh:
-                        for r in rows:
-                            fh.write(json.dumps({"arm": label, **r.__dict__},
-                                                default=str) + "\n")
+                    append_rows(rows_path, label, rows)
                     s = summarise(label, rows)
                     spent = sum(r.cost_usd for r in rows)
                     print(f"  {label:<32} {s.exact_rate:>5.0%} exact  "
                           f"unparsed {s.parse_failure_rate:>4.0%}  "
                           f"${spent:.3f}  {elapsed / 60:.1f} min  "
                           f"({len(prompts) / max(elapsed, 1e-9):.1f} calls/s)")
-                    # A call stopped by --budget was never sent; summarise()
-                    # counts it as unparsed, which reads as a model failure.
-                    unsent = sum(1 for r in rows
-                                 if (r.error or "").startswith("stopped: budget"))
-                    if unsent:
-                        print(f"  WARNING {label}: {unsent} of {len(rows)} calls NOT SENT "
-                              f"(--budget {args.budget} reached); its rates are not results")
+                    warning = unsent_warning(label, rows, args.budget)
+                    if warning:
+                        print(warning)
             run_usage.merge(client.usage)
 
     wall = (time.perf_counter() - started) / 60
