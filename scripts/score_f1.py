@@ -73,11 +73,12 @@ A4_IN = ROOT / "results" / "a4_claims_eval_text_postexcl02.json"
 A4_OUT = ROOT / "results" / "a4_wrongful_f1.json"
 
 
-def run_a4() -> dict:
+def run_a4(a4_in: Path = A4_IN, a4_out: Path = A4_OUT) -> dict:
     a4 = _load_script("eval_a4_claims")
-    data = json.loads(A4_IN.read_text(encoding="utf-8"))
+    data = json.loads(a4_in.read_text(encoding="utf-8"))
     out = {"synthetic": "bills, people and settlement letters are synthetic",
-           "source": str(A4_IN.relative_to(ROOT)), "reading": "text", "splits": {}}
+           "source": str(a4_in.relative_to(ROOT)).replace("\\", "/"), "reading": "text",
+           "splits": {}}
     for split in ("test", "dev"):
         rows = [r for r in data["rows"] if r["split"] == split and r["reading"] == "text"]
         letters = [r for r in rows if r["items"]]
@@ -91,7 +92,7 @@ def run_a4() -> dict:
         assert m["tp"] == s["wrongful_detection_recall"]["k"], (split, m, s)
         assert m["tp"] + m["fn"] == s["wrongful_detection_recall"]["n"]
         assert m["tp"] + m["fp"] == s["wrongful_detection_precision"]["n"]
-    write_json(A4_OUT, out, script=__file__, seed=a4.SEED, inputs=[A4_IN])
+    write_json(a4_out, out, script=__file__, seed=a4.SEED, inputs=[a4_in])
     t = out["splits"]["test"]["by_category"]["micro"]
     print(f"A4 test: TP {t['tp']} FP {t['fp']} FN {t['fn']}  F1 {t['f1']} {t['f1_ci']}")
     return out
@@ -338,10 +339,16 @@ def run_lifespec() -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=("a4", "b7", "b7wrongful", "lifespec"))
-    ap.add_argument("--out", help="b7wrongful only: output path (default results/b7_wrongful_f1.json)")
+    ap.add_argument("--out", help="b7wrongful and a4: output path (default "
+                    "results/b7_wrongful_f1.json, results/a4_wrongful_f1.json)")
+    ap.add_argument("--in", dest="inp", help="a4 only: the A4 run to score (default "
+                    "results/a4_claims_eval_text_postexcl02.json)")
     args = ap.parse_args()
     if args.what == "b7wrongful":
         run_b7_wrongful(ROOT / args.out if args.out else B7W_OUT)
+        return
+    if args.what == "a4":
+        run_a4(ROOT / args.inp if args.inp else A4_IN, ROOT / args.out if args.out else A4_OUT)
         return
     {"a4": run_a4, "b7": run_b7, "lifespec": run_lifespec}[args.what]()
 

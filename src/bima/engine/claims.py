@@ -19,6 +19,9 @@ is stated once, here, and tested.
     3.  room rent cap            excess room charge itself
     4.  proportionate deduction  scale associated heads by eligible/charged
     5.  sub-limits               per-procedure caps
+                                 (waiting-period lists and sub-limit names are
+                                 matched by cited disease group: see
+                                 ``engine.disease_synonyms``)
     6.  sum insured cap          net of prior utilisation in the policy year
     7.  deductible               flat amount borne by the insured
     8.  co-pay                   percentage of what remains
@@ -39,6 +42,7 @@ from ..schemas.claim import (
 )
 from ..schemas.policy_spec import LimitBasis, PolicySpec
 from .ambulance import ruling as ambulance_ruling
+from .disease_synonyms import condition_match
 from .exclusions import clause_of, find_exclusions, line_exclusion_code
 
 TWO_DP = Decimal("0.01")
@@ -150,11 +154,14 @@ def check_admissibility(spec: PolicySpec, claim: ClaimInput) -> list[str]:
                 f"months of the PED waiting period elapsed"
             )
         elif wp.kind == "specific_disease" and months < wp.months and not claim.is_accident:
-            diag = (claim.diagnosis or "").lower()
-            if any(cond.lower() in diag for cond in wp.applies_to):
+            hit = next((m for cond in wp.applies_to
+                        if (m := condition_match(cond, claim.diagnosis, "waiting_period"))), None)
+            if hit is not None:
                 grounds.append(
                     f"Excl02: '{claim.diagnosis}' is within the "
                     f"{wp.months}-month specified-disease waiting period"
+                    + ("" if hit.literal else
+                       f" (listed '{hit.word}': {hit.citation})")
                 )
         elif wp.kind == "maternity" and months < wp.months:
             diag = (claim.diagnosis or "").lower()
@@ -344,9 +351,9 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
 
     # ---- 5. sub-limits ----------------------------------------------------
     si_value = _sum_insured(spec)
-    diag = (claim.diagnosis or "").lower()
     for sub in spec.sub_limits.value:
-        if sub.name.lower() not in diag:
+        hit = condition_match(sub.name, claim.diagnosis, "sub_limit")
+        if hit is None:
             continue
         cap = sub.limit.resolve(si_value, trail.total)
         if cap is None and si_value is None and sub.limit.basis is LimitBasis.PCT_SUM_INSURED:
@@ -357,7 +364,8 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
         if cap is not None and trail.total > cap:
             trail.deduct(
                 f"sub_limit:{sub.name}", f"Sub-limit ({sub.name})", trail.total - cap,
-                f"Capped at {cap:,.2f} under the {sub.name} sub-limit",
+                f"Capped at {cap:,.2f} under the {sub.name} sub-limit"
+                + ("" if hit.literal else f" (diagnosis in its disease group: {hit.citation})"),
             )
 
     admissible = trail.total

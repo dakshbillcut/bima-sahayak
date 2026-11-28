@@ -61,8 +61,8 @@ def cell(rows: list[dict]) -> dict:
             "cost_usd": round(sum(r["cost"] for r in rows), 4)}
 
 
-def main() -> None:
-    runs = load()
+def exclusions() -> tuple[set, set]:
+    """The answer-key-audit flags (calculus, accident) and the ambulance-rule cases."""
     flagged = set()
     audit = ROOT / "results" / "b3_answer_key_audit.json"
     if audit.exists():
@@ -75,6 +75,11 @@ def main() -> None:
     if impact.exists():
         amb = json.loads(impact.read_text(encoding="utf-8"))["ambulance_rule_ambiguous"]
         ambulance = set(amb["b3_test"]) | set(amb["b3_hard"])
+    return flagged, ambulance
+
+
+def analyse(runs: dict[str, list[dict]], flagged: set, ambulance: set) -> tuple[dict, list[dict]]:
+    """Every table of the analysis from the scored rows (``exact`` per row)."""
     both = flagged | ambulance
     test_labels = [k for k in runs if k != "stress"]
     test = [r for k in test_labels for r in runs[k]]
@@ -158,6 +163,11 @@ def main() -> None:
     for row, corr in zip(info, benjamini_hochberg(pvals, labels), strict=True):
         out["mcnemar"].append({**row, "p_raw": round(corr.p_raw, 6), "p_bh": round(corr.p_adj, 6),
                                "significant_bh": corr.significant, "family_size": len(pvals)})
+    _effort(out, test, ambulance, both)
+    return out, fig
+
+
+def _effort(out: dict, test: list[dict], ambulance: set, both: set) -> None:
     direct = [r for r in test if r["method"] == "llm_direct" and r["run"] == 0]
     eff = defaultdict(list)
     for r in direct:
@@ -172,6 +182,12 @@ def main() -> None:
         out["m2" if effort in ("default", "low") else "m3"].setdefault(model, {})[effort] = entry
         if effort in ("default", "low"):
             out["m3"].setdefault(model, {})[effort] = entry
+
+
+def main() -> None:
+    flagged, ambulance = exclusions()
+    impact = ROOT / "results" / "engine_rule_impact.json"
+    out, fig = analyse(load(), flagged, ambulance)
     fig_path = ROOT / "results" / "figures" / "b3_ladder.csv"
     fig_path.parent.mkdir(parents=True, exist_ok=True)
     with fig_path.open("w", encoding="utf-8", newline="") as fh:

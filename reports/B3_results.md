@@ -4,7 +4,9 @@ Track B, 12 November 2026. Design: `reports/B3_design.md` (fixed before any
 call, with two amendments: the owner's scope, and the measured-cost
 reservations). Data: `data/benchmarks/b3/` (frozen). Analysis:
 `python scripts/analyse_b3.py` → `results/b3_analysis.json`,
-`results/figures/b3_ladder.csv`. **All claims are synthetic.**
+`results/figures/b3_ladder.csv`. **All claims are synthetic.** Every score in the tables
+before the "Medical match" section is against the frozen keys (v1), **superseded 28 Nov 2026** by
+the medical match (owner decision); both are given there.
 
 ## The plain answers
 
@@ -209,6 +211,89 @@ What changes in the plain answers: Opus 5.5 gains most (structured 0.963 → 0.9
 0.953 → 0.974, PAL 0.983 → 0.996 on test; 0.93-0.94 → 0.977-0.989 on stress), so part of its
 gap to Fable 5.2 sits on these claims; Sonnet 5.5 barely moves. No ranking of models changes
 enough to alter answers 1 to 5, and the McNemar tests above are on all 300 claims.
+
+## Medical match of the waiting-period list and sub-limits (owner decision, 28 Nov 2026)
+
+Owner: "Match the waiting-period disease list (and sub-limits) medically, using a fixed, cited
+synonym table, no LLM. Re-key the 5 test claims, keep the old keys and scores as superseded, and
+report both." The engine now matches a listed condition or sub-limit name by a fixed table of
+ICD-10 (WHO 2019) disease groups, each term cited to its code and verbatim WHO title or inclusion
+term (`src/bima/engine/disease_synonyms.py`; checked against the WHO browser on 28 Nov,
+`data/reference/icd10_who2019_extract.json`); the literal keyword still matches. On the generator's
+15 diagnoses the only new pairing is **Cholelithiasis under "calculus"** (K80).
+
+**Keys.** The locked sets are untouched (`data/benchmarks/b3/{dev,test,hard}.json`, SHA-256 as in
+`results/b3_sets.json`); the v2 keys sit beside them in `data/benchmarks/b3/keys_v2.json`
+(`python scripts/b3_rekey_medical.py`). Only the match changes: with frozen ambulance semantics the
+superseded keyword mode reproduces all 460 frozen B3 keys first. Claims that move:
+
+| Set | Waiting period only re-keyed (v2_wait) | Both re-keyed (v2_both), extra |
+|---|---|---|
+| dev (60) | 1: 00031 → 0.00 | +1: 00010 128,983.50 → 63,000.00 (sub-limit) |
+| test (300) | **5, all to 0.00: 00059, 00093, 00097, 00365, 00597** (the 5 the owner named) | +3: 00003 112,900.00 → 45,000.00, 00275 87,484.90 → 45,000.00, 00352 130,540.50 → 22,500.00 |
+| hard (100) | 2: 01247, 05148 → 0.00 | +1: 02083 49,985.03 → 0.00 |
+
+**Three readings** (`python scripts/rescore_b3_medical.py` → `results/b3_rescore_medical.json`;
+offline, no call). v1 (the frozen keys, **superseded**) reproduces `results/b3_analysis.json` and all
+ten `results/b3_<label>.json` exactly. **v2_wait is the fair reading**: the sheet's waiting-period
+line never stated a keyword test. **v2_both must be read with care**: the sheets the models saw said
+a sub-limit "applies when the diagnosis mentions" its word, so v2_both marks wrong a model that
+followed its sheet on the 3 test and 1 hard sub-limit-only claims. The sheet now says both lines
+match by cited disease group (`describe_policy`), for any future run.
+
+Test set, all 300, run 0, default effort: exact rate (count), Wilson 95% for v2.
+
+| Model | Method | v1 (superseded) | v2_wait | v2_both |
+|---|---|---|---|---|
+| fable-5-2 | pal | 0.990 (297) | **0.993** (298) [0.976, 0.9982] | 0.983 (295) [0.9616, 0.9929] |
+| fable-5-2 | llm_direct | 0.987 (296) | **0.997** (299) [0.9814, 0.9994] | 0.987 (296) [0.9662, 0.9948] |
+| opus-5-5 | pal | 0.983 (295) | **0.980** (294) [0.9571, 0.9908] | 0.970 (291) [0.944, 0.9841] |
+| sonnet-5-5 | llm_structured | 0.980 (294) | **0.977** (293) [0.9526, 0.9887] | 0.967 (290) [0.9397, 0.9818] |
+| sonnet-5-5 | llm_direct | 0.973 (292) | **0.977** (293) [0.9526, 0.9887] | 0.967 (290) [0.9397, 0.9818] |
+| opus-5-5 | llm_cot | 0.970 (291) | **0.973** (292) [0.9483, 0.9864] | 0.963 (289) [0.9355, 0.9794] |
+| sonnet-5-5 | llm_cot | 0.967 (290) | **0.977** (293) [0.9526, 0.9887] | 0.967 (290) [0.9397, 0.9818] |
+| opus-5-5 | llm_structured | 0.963 (289) | **0.960** (288) [0.9314, 0.977] | 0.950 (285) [0.9192, 0.9695] |
+| opus-5-5 | llm_direct | 0.953 (286) | **0.957** (287) [0.9273, 0.9745] | 0.947 (284) [0.9151, 0.9669] |
+| sonnet-5-5 | pal | 0.923 (277) | **0.927** (278) [0.8915, 0.9511] | 0.920 (276) [0.8837, 0.9457] |
+| sonnet-4-6 | llm_structured | 0.847 (254) | **0.857** (257) [0.8125, 0.8918] | 0.847 (254) [0.8015, 0.883] |
+| sonnet-4-6 | llm_direct | 0.787 (236) | **0.797** (239) [0.7475, 0.8383] | 0.793 (238) [0.7439, 0.8353] |
+| haiku-5-5 | llm_structured | 0.767 (230) | **0.750** (225) [0.698, 0.7956] | 0.743 (223) [0.691, 0.7895] |
+| sonnet-4-6 | llm_cot | 0.763 (229) | **0.770** (231) [0.7191, 0.814] | 0.767 (230) [0.7156, 0.811] |
+| sonnet-4-6 | pal | 0.730 (219) | **0.740** (222) [0.6876, 0.7864] | 0.737 (221) [0.6841, 0.7833] |
+| haiku-4-5 | pal | 0.717 (215) | **0.700** (210) [0.6459, 0.7491] | 0.707 (212) [0.6528, 0.7553] |
+| haiku-4-5 | llm_cot | 0.700 (210) | **0.687** (206) [0.6321, 0.7365] | 0.687 (206) [0.6321, 0.7365] |
+| haiku-5-5 | llm_direct | 0.653 (196) | **0.643** (193) [0.5876, 0.6954] | 0.640 (192) [0.5842, 0.6922] |
+| haiku-5-5 | pal | 0.613 (184) | **0.610** (183) [0.5537, 0.6635] | 0.607 (182) [0.5504, 0.6603] |
+| haiku-5-5 | llm_cot | 0.577 (173) | **0.580** (174) [0.5235, 0.6345] | 0.577 (173) [0.5201, 0.6313] |
+| haiku-4-5 | llm_structured | 0.170 (51) | **0.167** (50) [0.1288, 0.213] | 0.163 (49) [0.1258, 0.2094] |
+| haiku-4-5 | llm_direct | 0.080 (24) | **0.080** (24) [0.0543, 0.1163] | 0.080 (24) [0.0543, 0.1163] |
+
+Stress set (100) and pass^3 on the hard stratum (100 claims, runs 0-2), v1 / v2_wait / v2_both:
+
+| Model | Method | Stress exact | pass^3 hard |
+|---|---|---|---|
+| haiku-4-5 | llm_cot | 0.72 / 0.71 / 0.72 | 0.64 / **0.64** / 0.64 |
+| haiku-4-5 | llm_direct | 0.03 / 0.03 / 0.03 | 0.05 / **0.05** / 0.05 |
+| haiku-4-5 | llm_structured | 0.05 / 0.05 / 0.05 | 0.06 / **0.06** / 0.06 |
+| haiku-4-5 | pal | 0.72 / 0.70 / 0.70 | 0.65 / **0.64** / 0.64 |
+| opus-5-5 | llm_cot | 0.93 / 0.95 / 0.94 | 0.98 / **0.99** / 0.98 |
+| opus-5-5 | llm_direct | 0.94 / 0.94 / 0.93 | 0.95 / **0.96** / 0.95 |
+| opus-5-5 | llm_structured | 0.94 / 0.94 / 0.93 | 0.97 / **0.97** / 0.96 |
+| opus-5-5 | pal | 0.93 / 0.95 / 0.94 | 0.99 / **1.00** / 0.99 |
+| sonnet-5-5 | llm_cot | 0.99 / 0.99 / 0.98 | 0.97 / **0.98** / 0.98 |
+| sonnet-5-5 | llm_direct | 0.96 / 0.98 / 0.97 | 0.92 / **0.93** / 0.93 |
+| sonnet-5-5 | llm_structured | 0.99 / 0.97 / 0.96 | 0.97 / **0.98** / 0.97 |
+| sonnet-5-5 | pal | 0.98 / 0.98 / 0.97 | 0.91 / **0.92** / 0.92 |
+
+What changes in the plain answers: on v2_wait, **Fable 5.2 direct reaches 0.997 (299/300)** and five
+arms score 1.00 on the hard stratum (Fable direct and PAL, Opus PAL, Sonnet 5.5 direct and
+structured); **Opus 5.5 PAL's pass^3 on hard is 1.000** (100/100, [0.963, 1.0]); the stress set
+still has no 100% arm, so answer 1 holds for the stress set only. Older and smaller models lose a
+little (Haiku 4.5 PAL 0.717 → 0.700, Haiku 5.5 structured 0.767 → 0.750): they paid the claims the
+medical reading repudiates. On the moved claims the 22 arms split on the waiting period (00597:
+16 repudiated, 3 frozen key; 00365: 1 and 19) and mostly followed the sheet's word rule on the
+sub-limit (00003: 0 medical, 17 frozen key), `answers_on_moved_claims`. McNemar pairs significant
+after BH: 43 of 50 (v1), 45 (v2_wait), 45 (v2_both).
 
 ## What was run, and what was not (owner's option 2, ~$99)
 

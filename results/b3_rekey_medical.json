@@ -1,0 +1,613 @@
+{
+  "owner_decision_28_nov": "Match the waiting-period disease list (and sub-limits) medically, using a fixed, cited synonym table, no LLM. Re-key the 5 test claims, keep the old keys and scores as superseded, and report both.",
+  "synthetic": true,
+  "semantics": "frozen keys (ambulance as before L8(b)); only the match changes",
+  "readings": {
+    "v1": "frozen key (literal keyword; superseded 28 Nov 2026)",
+    "v2_wait": "waiting-period list by cited disease group; sub-limits literal",
+    "v2_both": "waiting periods and sub-limits by cited disease group"
+  },
+  "sets": {
+    "b3_dev": {
+      "cases": 60,
+      "v1_reproduced_in_keyword_mode": 60,
+      "moved": {
+        "v2_wait": 1,
+        "v2_both": 2
+      },
+      "moved_ids": {
+        "v2_wait": [
+          "B3-20261112-00031"
+        ],
+        "v2_both": [
+          "B3-20261112-00010",
+          "B3-20261112-00031"
+        ]
+      },
+      "by_cause": {
+        "wait_only": [],
+        "sub_only": [
+          "B3-20261112-00010"
+        ],
+        "either": [
+          "B3-20261112-00031"
+        ]
+      },
+      "to_repudiation": [
+        "B3-20261112-00031"
+      ],
+      "claims": [
+        {
+          "claim_id": "B3-20261112-00010",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 60,
+          "v1": "128983.50",
+          "v2_wait": "128983.50",
+          "v2_sub_alone": "63000.00",
+          "v2_both": "63000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "128983.50",
+          "today_engine_medical": "63000.00"
+        },
+        {
+          "claim_id": "B3-20261112-00031",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 4,
+          "v1": "117870.00",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "50000.00",
+          "v2_both": "0.00",
+          "moved_by": "either",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "117870.00",
+          "today_engine_medical": "0.00"
+        }
+      ]
+    },
+    "b3_test": {
+      "cases": 300,
+      "v1_reproduced_in_keyword_mode": 300,
+      "moved": {
+        "v2_wait": 5,
+        "v2_both": 8
+      },
+      "moved_ids": {
+        "v2_wait": [
+          "B3-20261111-00059",
+          "B3-20261111-00093",
+          "B3-20261111-00097",
+          "B3-20261111-00365",
+          "B3-20261111-00597"
+        ],
+        "v2_both": [
+          "B3-20261111-00003",
+          "B3-20261111-00059",
+          "B3-20261111-00093",
+          "B3-20261111-00097",
+          "B3-20261111-00275",
+          "B3-20261111-00365",
+          "B3-20261111-00352",
+          "B3-20261111-00597"
+        ]
+      },
+      "by_cause": {
+        "wait_only": [
+          "B3-20261111-00059",
+          "B3-20261111-00093",
+          "B3-20261111-00097",
+          "B3-20261111-00597"
+        ],
+        "sub_only": [
+          "B3-20261111-00003",
+          "B3-20261111-00275",
+          "B3-20261111-00352"
+        ],
+        "either": [
+          "B3-20261111-00365"
+        ]
+      },
+      "to_repudiation": [
+        "B3-20261111-00059",
+        "B3-20261111-00093",
+        "B3-20261111-00097",
+        "B3-20261111-00365",
+        "B3-20261111-00597"
+      ],
+      "claims": [
+        {
+          "claim_id": "B3-20261111-00003",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 41,
+          "v1": "112900.00",
+          "v2_wait": "112900.00",
+          "v2_sub_alone": "45000.00",
+          "v2_both": "45000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "112900.00",
+          "today_engine_medical": "45000.00"
+        },
+        {
+          "claim_id": "B3-20261111-00059",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 6,
+          "v1": "291020.00",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "291020.00",
+          "v2_both": "0.00",
+          "moved_by": "wait_only",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "288920.00",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B3-20261111-00093",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 8,
+          "v1": "119760.00",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "119760.00",
+          "v2_both": "0.00",
+          "moved_by": "wait_only",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "117060.00",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B3-20261111-00097",
+          "stratum": "medium",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 1,
+          "v1": "138730.00",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "138730.00",
+          "v2_both": "0.00",
+          "moved_by": "wait_only",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "136430.00",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B3-20261111-00275",
+          "stratum": "medium",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 71,
+          "v1": "87484.90",
+          "v2_wait": "87484.90",
+          "v2_sub_alone": "45000.00",
+          "v2_both": "45000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "87484.90",
+          "today_engine_medical": "45000.00"
+        },
+        {
+          "claim_id": "B3-20261111-00365",
+          "stratum": "medium",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 12,
+          "v1": "151720.00",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "45000.00",
+          "v2_both": "0.00",
+          "moved_by": "either",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "148620.00",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B3-20261111-00352",
+          "stratum": "hard",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 67,
+          "v1": "130540.50",
+          "v2_wait": "130540.50",
+          "v2_sub_alone": "22500.00",
+          "v2_both": "22500.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "127660.50",
+          "today_engine_medical": "22500.00"
+        },
+        {
+          "claim_id": "B3-20261111-00597",
+          "stratum": "hard",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 22,
+          "v1": "134493.06",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "134493.06",
+          "v2_both": "0.00",
+          "moved_by": "wait_only",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "134493.06",
+          "today_engine_medical": "0.00"
+        }
+      ]
+    },
+    "b3_hard": {
+      "cases": 100,
+      "v1_reproduced_in_keyword_mode": 100,
+      "moved": {
+        "v2_wait": 2,
+        "v2_both": 3
+      },
+      "moved_ids": {
+        "v2_wait": [
+          "B3-20261113-01247",
+          "B3-20261113-05148"
+        ],
+        "v2_both": [
+          "B3-20261113-01247",
+          "B3-20261113-02083",
+          "B3-20261113-05148"
+        ]
+      },
+      "by_cause": {
+        "wait_only": [
+          "B3-20261113-01247",
+          "B3-20261113-05148"
+        ],
+        "sub_only": [
+          "B3-20261113-02083"
+        ],
+        "either": []
+      },
+      "to_repudiation": [
+        "B3-20261113-01247",
+        "B3-20261113-02083",
+        "B3-20261113-05148"
+      ],
+      "claims": [
+        {
+          "claim_id": "B3-20261113-01247",
+          "stratum": "hard",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 10,
+          "v1": "53055.00",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "53055.00",
+          "v2_both": "0.00",
+          "moved_by": "wait_only",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "53055.00",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B3-20261113-02083",
+          "stratum": "hard",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 68,
+          "v1": "49985.03",
+          "v2_wait": "49985.03",
+          "v2_sub_alone": "0.00",
+          "v2_both": "0.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "49985.03",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B3-20261113-05148",
+          "stratum": "hard",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 16,
+          "v1": "32502.56",
+          "v2_wait": "0.00",
+          "v2_sub_alone": "32502.56",
+          "v2_both": "0.00",
+          "moved_by": "wait_only",
+          "moves_in": [
+            "v2_wait",
+            "v2_both"
+          ],
+          "today_engine_keyword": "32502.56",
+          "today_engine_medical": "0.00"
+        }
+      ]
+    },
+    "b7_cases": {
+      "cases": 200,
+      "v1_reproduced_in_keyword_mode": 200,
+      "moved": {
+        "v2_wait": 0,
+        "v2_both": 7
+      },
+      "moved_ids": {
+        "v2_wait": [],
+        "v2_both": [
+          "B7-20261120-00034",
+          "B7-20261120-00145",
+          "B7-20261120-00179",
+          "B7-20261120-00201",
+          "B7-20261120-00212",
+          "B7-20261120-00221",
+          "B7-20261120-00254"
+        ]
+      },
+      "by_cause": {
+        "wait_only": [],
+        "sub_only": [
+          "B7-20261120-00034",
+          "B7-20261120-00145",
+          "B7-20261120-00179",
+          "B7-20261120-00201",
+          "B7-20261120-00212",
+          "B7-20261120-00221",
+          "B7-20261120-00254"
+        ],
+        "either": []
+      },
+      "to_repudiation": [
+        "B7-20261120-00034"
+      ],
+      "claims": [
+        {
+          "claim_id": "B7-20261120-00034",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 59,
+          "v1": "43315.00",
+          "v2_wait": "43315.00",
+          "v2_sub_alone": "0.00",
+          "v2_both": "0.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "43315.00",
+          "today_engine_medical": "0.00"
+        },
+        {
+          "claim_id": "B7-20261120-00145",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 58,
+          "v1": "163500.00",
+          "v2_wait": "163500.00",
+          "v2_sub_alone": "50000.00",
+          "v2_both": "50000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "163500.00",
+          "today_engine_medical": "50000.00"
+        },
+        {
+          "claim_id": "B7-20261120-00179",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 41,
+          "v1": "129385.00",
+          "v2_wait": "129385.00",
+          "v2_sub_alone": "70000.00",
+          "v2_both": "70000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "129385.00",
+          "today_engine_medical": "70000.00"
+        },
+        {
+          "claim_id": "B7-20261120-00201",
+          "stratum": "medium",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 50,
+          "v1": "83612.50",
+          "v2_wait": "83612.50",
+          "v2_sub_alone": "20000.00",
+          "v2_both": "20000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "83612.50",
+          "today_engine_medical": "20000.00"
+        },
+        {
+          "claim_id": "B7-20261120-00212",
+          "stratum": "medium",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 31,
+          "v1": "93078.00",
+          "v2_wait": "93078.00",
+          "v2_sub_alone": "40500.00",
+          "v2_both": "40500.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "91728.00",
+          "today_engine_medical": "40500.00"
+        },
+        {
+          "claim_id": "B7-20261120-00221",
+          "stratum": "medium",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 37,
+          "v1": "186286.73",
+          "v2_wait": "186286.73",
+          "v2_sub_alone": "45000.00",
+          "v2_both": "45000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "186286.73",
+          "today_engine_medical": "45000.00"
+        },
+        {
+          "claim_id": "B7-20261120-00254",
+          "stratum": "easy",
+          "diagnosis": "Cholelithiasis",
+          "months_served": 36,
+          "v1": "380475.00",
+          "v2_wait": "380475.00",
+          "v2_sub_alone": "50000.00",
+          "v2_both": "50000.00",
+          "moved_by": "sub_only",
+          "moves_in": [
+            "v2_both"
+          ],
+          "today_engine_keyword": "377775.00",
+          "today_engine_medical": "50000.00"
+        }
+      ]
+    }
+  },
+  "locks": {
+    "b3_dev": {
+      "file": "data/benchmarks/b3/dev.json",
+      "sha256": "b4b7100cfa3404f11b6654c48ac18b3a35208e3a48c8e91d966a8b840b44270e",
+      "locked_in": "results/b3_sets.json",
+      "matches_lock": true
+    },
+    "b3_test": {
+      "file": "data/benchmarks/b3/test.json",
+      "sha256": "9208db34f26c436e99992dfe49cc1a52c1f47cd8a817fedc1303c6bea77e66a4",
+      "locked_in": "results/b3_sets.json",
+      "matches_lock": true
+    },
+    "b3_hard": {
+      "file": "data/benchmarks/b3/hard.json",
+      "sha256": "837da3cecf665fbc2bded288ad1e7fc0c37ba0ba4d8e4b186b0714f01d995b0a",
+      "locked_in": "results/b3_sets.json",
+      "matches_lock": true
+    },
+    "b7_cases": {
+      "file": "data/benchmarks/b7/cases.json",
+      "sha256": "be2ee13d902e2fbffd1ad3a92a3fd19a25320665add1a6f58874c6ad61295aa0",
+      "locked_in": "results/b7_benchmark.json",
+      "matches_lock": true
+    }
+  },
+  "keys_v2": {
+    "b3": {
+      "file": "data/benchmarks/b3/keys_v2.json",
+      "sha256": "27cde50b2621498cfb2b56a2e3904c587c725a9ac2d5d3fc684a386f5b32788e"
+    },
+    "b7": {
+      "file": "data/benchmarks/b7/keys_v2.json",
+      "sha256": "7c6c9448a013503e1db845622d8c8557611a67c3d38022c39b59b903f9e97cf5"
+    }
+  },
+  "draft_comparison": {
+    "b3_dev": {
+      "draft_wait_only": 1,
+      "draft_both": 2,
+      "now_v2_wait": 1,
+      "now_v2_both": 2,
+      "same_ids_both": true
+    },
+    "b3_test": {
+      "draft_wait_only": 5,
+      "draft_both": 8,
+      "now_v2_wait": 5,
+      "now_v2_both": 8,
+      "same_ids_both": true
+    },
+    "b3_hard": {
+      "draft_wait_only": 2,
+      "draft_both": 3,
+      "now_v2_wait": 2,
+      "now_v2_both": 3,
+      "same_ids_both": true
+    },
+    "b7_cases": {
+      "draft_wait_only": 0,
+      "draft_both": 7,
+      "now_v2_wait": 0,
+      "now_v2_both": 7,
+      "same_ids_both": true
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\b3_rekey_medical.py",
+    "argv": [],
+    "git": {
+      "commit": "a9d78672e1ea",
+      "dirty": true,
+      "branch": "lead/medmatch"
+    },
+    "seed": null,
+    "utc": "2026-11-28T00:38:44+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\dev.json": {
+        "exists": true,
+        "bytes": 923828,
+        "sha256": "b4b7100cfa3404f1"
+      },
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "data\\benchmarks\\b3\\hard.json": {
+        "exists": true,
+        "bytes": 1601872,
+        "sha256": "837da3cecf665fbc"
+      },
+      "data\\benchmarks\\b7\\cases.json": {
+        "exists": true,
+        "bytes": 2541487,
+        "sha256": "be2ee13d902e2fbf"
+      },
+      "results\\b3_waitlist_medical_impact.json": {
+        "exists": true,
+        "bytes": 19407,
+        "sha256": "3d1cb2c8969817a4"
+      }
+    }
+  }
+}

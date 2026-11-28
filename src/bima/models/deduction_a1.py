@@ -32,6 +32,7 @@ from dataclasses import asdict, dataclass, field
 from decimal import Decimal, InvalidOperation
 
 from ..engine.claims import adjudicate
+from ..engine.disease_synonyms import sheet_note
 from ..schemas.claim import ClaimInput
 from ..schemas.policy_spec import PolicySpec
 from .llm import LlmClient
@@ -103,15 +104,29 @@ def describe_policy(spec: PolicySpec) -> str:
         lim = sub.limit
         cap = (f"{lim.percent}% of sum insured" if lim.basis.value == "pct_sum_insured"
                else f"Rs {lim.amount:,.0f}" if lim.basis.value == "absolute" else "no limit")
+        note = sheet_note(sub.name)
+        match = (f"applies when the diagnosis contains '{sub.name}' or is in its cited disease "
+                 f"group, not only by the literal word: {note.split(': ', 1)[1]}" if note else
+                 f"applies when the diagnosis contains '{sub.name}'; it names no ICD-10 "
+                 f"disease group")
         lines.append(f"Sub-limit for {sub.name}: {cap} per hospitalisation, on the amount "
-                     f"admissible after room-rent and proportionate deductions (applies when "
-                     f"the diagnosis mentions '{sub.name}')")
+                     f"admissible after room-rent and proportionate deductions ({match})")
 
     waits = spec.waiting_periods.value
     if waits:
         lines.append("Waiting periods: " + "; ".join(
             f"{w.kind} {w.months} months"
             + (f" ({', '.join(w.applies_to)})" if w.applies_to else "") for w in waits))
+        listed = list(dict.fromkeys(c for w in waits for c in w.applies_to))
+        notes = [n for n in map(sheet_note, listed) if n]
+        if listed:
+            lines.append(
+                "Specified-disease list: a listed condition applies when the diagnosis contains "
+                "the listed word or is in its cited disease group (ICD-10, WHO 2019), not only "
+                "by the literal word"
+                + (": " + "; ".join(notes) if notes else "")
+                + ("; other listed words match the diagnosis literally" if len(notes) < len(listed)
+                   else ""))
     excl = spec.exclusions.value if spec.exclusions is not None else []
     if excl:
         lines.append("Exclusions listed in the policy: " + "; ".join(

@@ -1,0 +1,1090 @@
+{
+ "source": "ICD-10 Version:2019 (WHO), https://icd.who.int/browse10/2019/en",
+ "checked": "2026-11-28",
+ "rule": "a listed word covers a diagnosis when the word is a substring of it (case-insensitive), or when the diagnosis contains a term of one of the word's groups on word boundaries, case-insensitive, spaces and hyphens interchangeable, with an optional plural 's' or 'es'",
+ "groups": {
+  "biliary_calculus": {
+   "label": "gallstones (calculus of gallbladder or bile duct)",
+   "codes": [
+    [
+     "K80",
+     "Cholelithiasis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "cholelithiasis",
+     "code": "K80",
+     "evidence": "Cholelithiasis",
+     "kind": "title"
+    },
+    {
+     "term": "cholecystolithiasis",
+     "code": "K80.2",
+     "evidence": "Cholecystolithiasis",
+     "kind": "inclusion"
+    },
+    {
+     "term": "choledocholithiasis",
+     "code": "K80.5",
+     "evidence": "Choledocholithiasis",
+     "kind": "inclusion"
+    },
+    {
+     "term": "gallstone",
+     "code": "K80.2",
+     "evidence": "Gallstone (impacted) of:",
+     "kind": "inclusion"
+    },
+    {
+     "term": "calculus of gallbladder",
+     "code": "K80.2",
+     "evidence": "Calculus of gallbladder without cholecystitis",
+     "kind": "title"
+    },
+    {
+     "term": "calculus of bile duct",
+     "code": "K80.5",
+     "evidence": "Calculus of bile duct without cholangitis or cholecystitis",
+     "kind": "title"
+    }
+   ]
+  },
+  "urinary_calculus": {
+   "label": "urinary tract stones",
+   "codes": [
+    [
+     "N20",
+     "Calculus of kidney and ureter"
+    ],
+    [
+     "N21",
+     "Calculus of lower urinary tract"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "urolithiasis",
+     "code": "N20-N23",
+     "evidence": "Urolithiasis",
+     "kind": "title"
+    },
+    {
+     "term": "nephrolithiasis",
+     "code": "N20.0",
+     "evidence": "Nephrolithiasis NOS",
+     "kind": "inclusion"
+    },
+    {
+     "term": "renal calculus",
+     "code": "N20.0",
+     "evidence": "Renal calculus or stone",
+     "kind": "inclusion"
+    },
+    {
+     "term": "renal stone",
+     "code": "N20.0",
+     "evidence": "Renal calculus or stone",
+     "kind": "derived"
+    },
+    {
+     "term": "stone in kidney",
+     "code": "N20.0",
+     "evidence": "Stone in kidney",
+     "kind": "inclusion"
+    },
+    {
+     "term": "kidney stone",
+     "code": "N20.0",
+     "evidence": "Stone in kidney",
+     "kind": "derived"
+    },
+    {
+     "term": "staghorn calculus",
+     "code": "N20.0",
+     "evidence": "Staghorn calculus",
+     "kind": "inclusion"
+    },
+    {
+     "term": "calculus of kidney",
+     "code": "N20.0",
+     "evidence": "Calculus of kidney",
+     "kind": "title"
+    },
+    {
+     "term": "calculous pyelonephritis",
+     "code": "N20",
+     "evidence": "calculous pyelonephritis",
+     "kind": "inclusion"
+    },
+    {
+     "term": "calculus of ureter",
+     "code": "N20.1",
+     "evidence": "Calculus of ureter",
+     "kind": "title"
+    },
+    {
+     "term": "ureteric stone",
+     "code": "N20.1",
+     "evidence": "Ureteric stone",
+     "kind": "inclusion"
+    },
+    {
+     "term": "urinary calculus",
+     "code": "N20.9",
+     "evidence": "Urinary calculus, unspecified",
+     "kind": "title"
+    },
+    {
+     "term": "calculus in bladder",
+     "code": "N21.0",
+     "evidence": "Calculus in bladder",
+     "kind": "title"
+    },
+    {
+     "term": "bladder stone",
+     "code": "N21.0",
+     "evidence": "Urinary bladder stone",
+     "kind": "inclusion"
+    },
+    {
+     "term": "calculus in urethra",
+     "code": "N21.1",
+     "evidence": "Calculus in urethra",
+     "kind": "title"
+    }
+   ]
+  },
+  "gallbladder": {
+   "label": "diseases of the gallbladder",
+   "codes": [
+    [
+     "K81",
+     "Cholecystitis"
+    ],
+    [
+     "K82",
+     "Other diseases of gallbladder"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "gallbladder",
+     "code": "K82",
+     "evidence": "Other diseases of gallbladder",
+     "kind": "title"
+    },
+    {
+     "term": "cholecystitis",
+     "code": "K81",
+     "evidence": "Cholecystitis",
+     "kind": "title"
+    }
+   ]
+  },
+  "biliary_tract": {
+   "label": "diseases of the biliary tract",
+   "codes": [
+    [
+     "K83",
+     "Other diseases of biliary tract"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "cholangitis",
+     "code": "K83.0",
+     "evidence": "Cholangitis",
+     "kind": "title"
+    }
+   ]
+  },
+  "cataract": {
+   "label": "cataract",
+   "codes": [
+    [
+     "H25",
+     "Senile cataract"
+    ],
+    [
+     "H26",
+     "Other cataract"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "cataract",
+     "code": "H26.9",
+     "evidence": "Cataract, unspecified",
+     "kind": "title"
+    }
+   ]
+  },
+  "hernia": {
+   "label": "abdominal hernia",
+   "codes": [
+    [
+     "K40-K46",
+     "Hernia"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "hernia",
+     "code": "K40-K46",
+     "evidence": "Hernia",
+     "kind": "title"
+    },
+    {
+     "term": "bubonocele",
+     "code": "K40",
+     "evidence": "bubonocele",
+     "kind": "inclusion"
+    },
+    {
+     "term": "epiplocele",
+     "code": "K46",
+     "evidence": "epiplocele",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "haemorrhoids": {
+   "label": "haemorrhoids",
+   "codes": [
+    [
+     "K64",
+     "Haemorrhoids and perianal venous thrombosis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "haemorrhoid",
+     "code": "K64.9",
+     "evidence": "Haemorrhoids, unspecified",
+     "kind": "title"
+    },
+    {
+     "term": "hemorrhoid",
+     "code": "K64.9",
+     "evidence": "Haemorrhoids, unspecified",
+     "kind": "spelling"
+    },
+    {
+     "term": "piles",
+     "code": "K64",
+     "evidence": "piles",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "uterine_leiomyoma": {
+   "label": "uterine fibroids",
+   "codes": [
+    [
+     "D25",
+     "Leiomyoma of uterus"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "leiomyoma of uterus",
+     "code": "D25",
+     "evidence": "Leiomyoma of uterus",
+     "kind": "title"
+    },
+    {
+     "term": "fibromyoma of uterus",
+     "code": "D25",
+     "evidence": "fibromyoma of uterus",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "arthrosis": {
+   "label": "osteoarthritis (arthrosis)",
+   "codes": [
+    [
+     "M15-M19",
+     "Arthrosis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "arthrosis",
+     "code": "M15-M19",
+     "evidence": "Arthrosis",
+     "kind": "title"
+    },
+    {
+     "term": "osteoarthrosis",
+     "code": "M15-M19",
+     "evidence": "In this block the term osteoarthritis is used as a synonym for arthrosis or osteoarthrosis. The term primary has been used with its customary clinical meaning of no underlying or determining condition identified.",
+     "kind": "note"
+    },
+    {
+     "term": "polyarthrosis",
+     "code": "M15",
+     "evidence": "Polyarthrosis",
+     "kind": "title"
+    },
+    {
+     "term": "coxarthrosis",
+     "code": "M16",
+     "evidence": "Coxarthrosis [arthrosis of hip]",
+     "kind": "title"
+    },
+    {
+     "term": "gonarthrosis",
+     "code": "M17",
+     "evidence": "Gonarthrosis [arthrosis of knee]",
+     "kind": "title"
+    }
+   ]
+  },
+  "knee_arthrosis": {
+   "label": "arthrosis of knee",
+   "codes": [
+    [
+     "M17",
+     "Gonarthrosis [arthrosis of knee]"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "gonarthrosis",
+     "code": "M17",
+     "evidence": "Gonarthrosis [arthrosis of knee]",
+     "kind": "title"
+    }
+   ]
+  },
+  "coronary": {
+   "label": "coronary artery disease",
+   "codes": [
+    [
+     "I25.1",
+     "Atherosclerotic heart disease"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "atherosclerotic heart disease",
+     "code": "I25.1",
+     "evidence": "Atherosclerotic heart disease",
+     "kind": "title"
+    }
+   ]
+  },
+  "caesarean": {
+   "label": "delivery by caesarean section",
+   "codes": [
+    [
+     "O82",
+     "Single delivery by caesarean section"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "caesarean",
+     "code": "O82",
+     "evidence": "Single delivery by caesarean section",
+     "kind": "title"
+    },
+    {
+     "term": "cesarean",
+     "code": "O82",
+     "evidence": "Single delivery by caesarean section",
+     "kind": "spelling"
+    }
+   ]
+  },
+  "glaucoma": {
+   "label": "glaucoma",
+   "codes": [
+    [
+     "H40",
+     "Glaucoma"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "glaucoma",
+     "code": "H40",
+     "evidence": "Glaucoma",
+     "kind": "title"
+    }
+   ]
+  },
+  "hydrocele": {
+   "label": "hydrocele",
+   "codes": [
+    [
+     "N43",
+     "Hydrocele and spermatocele"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "hydrocele",
+     "code": "N43.3",
+     "evidence": "Hydrocele, unspecified",
+     "kind": "title"
+    }
+   ]
+  },
+  "endometriosis": {
+   "label": "endometriosis",
+   "codes": [
+    [
+     "N80",
+     "Endometriosis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "endometriosis",
+     "code": "N80",
+     "evidence": "Endometriosis",
+     "kind": "title"
+    },
+    {
+     "term": "adenomyosis",
+     "code": "N80.0",
+     "evidence": "Adenomyosis",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "polycystic_ovary": {
+   "label": "polycystic ovarian syndrome",
+   "codes": [
+    [
+     "E28.2",
+     "Polycystic ovarian syndrome"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "polycystic ovarian syndrome",
+     "code": "E28.2",
+     "evidence": "Polycystic ovarian syndrome",
+     "kind": "title"
+    },
+    {
+     "term": "sclerocystic ovary syndrome",
+     "code": "E28.2",
+     "evidence": "Sclerocystic ovary syndrome",
+     "kind": "inclusion"
+    },
+    {
+     "term": "stein-leventhal syndrome",
+     "code": "E28.2",
+     "evidence": "Stein-Leventhal syndrome",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "prostate": {
+   "label": "hyperplasia of prostate",
+   "codes": [
+    [
+     "N40",
+     "Hyperplasia of prostate"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "hyperplasia of prostate",
+     "code": "N40",
+     "evidence": "Hyperplasia of prostate",
+     "kind": "title"
+    }
+   ]
+  },
+  "anal_fistula": {
+   "label": "fistula of anal and rectal regions",
+   "codes": [
+    [
+     "K60.3",
+     "Anal fistula"
+    ],
+    [
+     "K60.4",
+     "Rectal fistula"
+    ],
+    [
+     "K60.5",
+     "Anorectal fistula"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "fistula",
+     "code": "K60.3",
+     "evidence": "Anal fistula",
+     "kind": "title"
+    }
+   ]
+  },
+  "anal_fissure": {
+   "label": "anal fissure",
+   "codes": [
+    [
+     "K60.0",
+     "Acute anal fissure"
+    ],
+    [
+     "K60.1",
+     "Chronic anal fissure"
+    ],
+    [
+     "K60.2",
+     "Anal fissure, unspecified"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "fissure",
+     "code": "K60.2",
+     "evidence": "Anal fissure, unspecified",
+     "kind": "title"
+    }
+   ]
+  },
+  "sinusitis": {
+   "label": "sinusitis",
+   "codes": [
+    [
+     "J01",
+     "Acute sinusitis"
+    ],
+    [
+     "J32",
+     "Chronic sinusitis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "sinusitis",
+     "code": "J32",
+     "evidence": "Chronic sinusitis",
+     "kind": "title"
+    }
+   ]
+  },
+  "tonsil": {
+   "label": "diseases of the tonsils",
+   "codes": [
+    [
+     "J35",
+     "Chronic diseases of tonsils and adenoids"
+    ],
+    [
+     "J36",
+     "Peritonsillar abscess"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "tonsillitis",
+     "code": "J35.0",
+     "evidence": "Chronic tonsillitis",
+     "kind": "title"
+    },
+    {
+     "term": "peritonsillar abscess",
+     "code": "J36",
+     "evidence": "Peritonsillar abscess",
+     "kind": "title"
+    },
+    {
+     "term": "quinsy",
+     "code": "J36",
+     "evidence": "Quinsy",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "adenoid": {
+   "label": "hypertrophy of adenoids",
+   "codes": [
+    [
+     "J35.2",
+     "Hypertrophy of adenoids"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "hypertrophy of adenoids",
+     "code": "J35.2",
+     "evidence": "Hypertrophy of adenoids",
+     "kind": "title"
+    }
+   ]
+  },
+  "varicose_veins": {
+   "label": "varicose veins of lower extremities",
+   "codes": [
+    [
+     "I83",
+     "Varicose veins of lower extremities"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "varicose veins",
+     "code": "I83",
+     "evidence": "Varicose veins of lower extremities",
+     "kind": "title"
+    }
+   ]
+  },
+  "gout": {
+   "label": "gout",
+   "codes": [
+    [
+     "M10",
+     "Gout"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "gout",
+     "code": "M10",
+     "evidence": "Gout",
+     "kind": "title"
+    }
+   ]
+  },
+  "rheumatoid": {
+   "label": "rheumatoid arthritis",
+   "codes": [
+    [
+     "M05",
+     "Seropositive rheumatoid arthritis"
+    ],
+    [
+     "M06",
+     "Other rheumatoid arthritis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "rheumatoid arthritis",
+     "code": "M06",
+     "evidence": "Other rheumatoid arthritis",
+     "kind": "title"
+    }
+   ]
+  },
+  "spondylosis": {
+   "label": "spondylosis",
+   "codes": [
+    [
+     "M47",
+     "Spondylosis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "spondylosis",
+     "code": "M47",
+     "evidence": "Spondylosis",
+     "kind": "title"
+    },
+    {
+     "term": "osteoarthritis of spine",
+     "code": "M47",
+     "evidence": "arthrosis or osteoarthritis of spine",
+     "kind": "inclusion"
+    },
+    {
+     "term": "degeneration of facet joints",
+     "code": "M47",
+     "evidence": "degeneration of facet joints",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "spondylitis": {
+   "label": "ankylosing spondylitis",
+   "codes": [
+    [
+     "M45",
+     "Ankylosing spondylitis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "ankylosing spondylitis",
+     "code": "M45",
+     "evidence": "Ankylosing spondylitis",
+     "kind": "title"
+    }
+   ]
+  },
+  "disc_disorder": {
+   "label": "intervertebral disc disorders",
+   "codes": [
+    [
+     "M50",
+     "Cervical disc disorders"
+    ],
+    [
+     "M51",
+     "Other intervertebral disc disorders"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "cervical disc disorder",
+     "code": "M50",
+     "evidence": "Cervical disc disorders",
+     "kind": "title"
+    },
+    {
+     "term": "intervertebral disc disorder",
+     "code": "M51",
+     "evidence": "Other intervertebral disc disorders",
+     "kind": "title"
+    },
+    {
+     "term": "intervertebral disc displacement",
+     "code": "M51.2",
+     "evidence": "Other specified intervertebral disc displacement",
+     "kind": "title"
+    }
+   ]
+  },
+  "nasal_septum": {
+   "label": "deviated nasal septum",
+   "codes": [
+    [
+     "J34.2",
+     "Deviated nasal septum"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "deviated nasal septum",
+     "code": "J34.2",
+     "evidence": "Deviated nasal septum",
+     "kind": "title"
+    }
+   ]
+  },
+  "pancreatitis": {
+   "label": "pancreatitis",
+   "codes": [
+    [
+     "K85",
+     "Acute pancreatitis"
+    ],
+    [
+     "K86.0",
+     "Alcohol-induced chronic pancreatitis"
+    ],
+    [
+     "K86.1",
+     "Other chronic pancreatitis"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "pancreatitis",
+     "code": "K85",
+     "evidence": "Acute pancreatitis",
+     "kind": "title"
+    }
+   ]
+  },
+  "thyroid": {
+   "label": "disorders of thyroid gland",
+   "codes": [
+    [
+     "E00-E07",
+     "Disorders of thyroid gland"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "goitre",
+     "code": "E04",
+     "evidence": "Other nontoxic goitre",
+     "kind": "title"
+    },
+    {
+     "term": "goiter",
+     "code": "E04",
+     "evidence": "Other nontoxic goitre",
+     "kind": "spelling"
+    },
+    {
+     "term": "thyrotoxicosis",
+     "code": "E05",
+     "evidence": "Thyrotoxicosis [hyperthyroidism]",
+     "kind": "title"
+    },
+    {
+     "term": "graves disease",
+     "code": "E05.0",
+     "evidence": "Graves disease",
+     "kind": "inclusion"
+    },
+    {
+     "term": "myxoedema",
+     "code": "E03.9",
+     "evidence": "Myxoedema NOS",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "lipoma": {
+   "label": "benign lipomatous neoplasm",
+   "codes": [
+    [
+     "D17",
+     "Benign lipomatous neoplasm"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "lipoma",
+     "code": "D17.9",
+     "evidence": "Lipoma NOS",
+     "kind": "inclusion"
+    },
+    {
+     "term": "benign lipomatous neoplasm",
+     "code": "D17",
+     "evidence": "Benign lipomatous neoplasm",
+     "kind": "title"
+    }
+   ]
+  },
+  "retina": {
+   "label": "disorders of the retina",
+   "codes": [
+    [
+     "H30-H36",
+     "Disorders of choroid and retina"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "retinopathy",
+     "code": "H35.0",
+     "evidence": "Retinopathy:",
+     "kind": "inclusion"
+    },
+    {
+     "term": "retinoschisis",
+     "code": "H33.1",
+     "evidence": "Retinoschisis and retinal cysts",
+     "kind": "title"
+    },
+    {
+     "term": "retinitis pigmentosa",
+     "code": "H35.5",
+     "evidence": "Retinitis pigmentosa",
+     "kind": "inclusion"
+    },
+    {
+     "term": "central serous chorioretinopathy",
+     "code": "H35.7",
+     "evidence": "Central serous chorioretinopathy",
+     "kind": "inclusion"
+    }
+   ]
+  },
+  "mastoid": {
+   "label": "mastoiditis",
+   "codes": [
+    [
+     "H70",
+     "Mastoiditis and related conditions"
+    ]
+   ],
+   "terms": [
+    {
+     "term": "mastoiditis",
+     "code": "H70.9",
+     "evidence": "Mastoiditis, unspecified",
+     "kind": "title"
+    }
+   ]
+  }
+ },
+ "word_groups": {
+  "calculus": [
+   "biliary_calculus",
+   "urinary_calculus"
+  ],
+  "cataract": [
+   "cataract"
+  ],
+  "hernia": [
+   "hernia"
+  ],
+  "haemorrhoids": [
+   "haemorrhoids"
+  ],
+  "fibroid": [
+   "uterine_leiomyoma"
+  ],
+  "osteoarthritis": [
+   "arthrosis"
+  ],
+  "knee": [
+   "knee_arthrosis"
+  ],
+  "coronary": [
+   "coronary"
+  ],
+  "caesarean": [
+   "caesarean"
+  ],
+  "glaucoma": [
+   "glaucoma"
+  ],
+  "hydrocele": [
+   "hydrocele"
+  ],
+  "myoma": [
+   "uterine_leiomyoma"
+  ],
+  "endometriosis": [
+   "endometriosis"
+  ],
+  "polycystic ovar": [
+   "polycystic_ovary"
+  ],
+  "pcod": [
+   "polycystic_ovary"
+  ],
+  "prostat": [
+   "prostate"
+  ],
+  "haemorrhoid": [
+   "haemorrhoids"
+  ],
+  "hemorrhoid": [
+   "haemorrhoids"
+  ],
+  "piles": [
+   "haemorrhoids"
+  ],
+  "fistula": [
+   "anal_fistula"
+  ],
+  "fissure": [
+   "anal_fissure"
+  ],
+  "sinusitis": [
+   "sinusitis"
+  ],
+  "tonsil": [
+   "tonsil"
+  ],
+  "adenoid": [
+   "adenoid"
+  ],
+  "gall bladder": [
+   "gallbladder",
+   "biliary_calculus"
+  ],
+  "gallstone": [
+   "biliary_calculus"
+  ],
+  "cholecyst": [
+   "gallbladder",
+   "biliary_calculus"
+  ],
+  "biliary": [
+   "biliary_tract",
+   "biliary_calculus"
+  ],
+  "kidney stone": [
+   "urinary_calculus"
+  ],
+  "renal calcul": [
+   "urinary_calculus"
+  ],
+  "urinary calcul": [
+   "urinary_calculus"
+  ],
+  "ureteric calcul": [
+   "urinary_calculus"
+  ],
+  "urolithiasis": [
+   "urinary_calculus"
+  ],
+  "varicose": [
+   "varicose_veins"
+  ],
+  "gout": [
+   "gout"
+  ],
+  "rheumatoid": [
+   "rheumatoid"
+  ],
+  "spondylosis": [
+   "spondylosis"
+  ],
+  "spondylitis": [
+   "spondylitis"
+  ],
+  "intervertebral disc": [
+   "disc_disorder"
+  ],
+  "nasal septum": [
+   "nasal_septum"
+  ],
+  "pancreatitis": [
+   "pancreatitis"
+  ],
+  "thyroid": [
+   "thyroid"
+  ],
+  "lipoma": [
+   "lipoma"
+  ],
+  "retina": [
+   "retina"
+  ],
+  "mastoid": [
+   "mastoid"
+  ]
+ },
+ "keyword_only": {
+  "hysterectomy": "a procedure (ICD-10 classifies diseases, not operations)",
+  "joint replacement": "a procedure",
+  "arthroplasty": "a procedure",
+  "septoplasty": "a procedure",
+  "curettage": "a procedure",
+  "tympanoplasty": "a procedure",
+  "tonsillectomy": "a procedure (sub-limit name)",
+  "knee replacement": "a procedure (sub-limit name)",
+  "hip replacement": "a procedure (sub-limit name)",
+  "disc prolapse": "ICD-10 files a prolapsed disc as a displacement (M51.2) only through its alphabetical index, which was not checked; left literal"
+ },
+ "left_out": {
+  "phacoemulsification": "a procedure, not an ICD-10 diagnosis term (draft table, 28 Nov)",
+  "lens opacity": "not found in the WHO ICD-10 H25-H28 titles or inclusions",
+  "lenticular opacity": "not found in the WHO ICD-10 H25-H28 titles or inclusions",
+  "hernioplasty": "a procedure",
+  "herniorrhaphy": "a procedure",
+  "herniotomy": "a procedure",
+  "enterocele": "K46 includes it, but vaginal enterocele is N81.5 (genital prolapse), so the word alone would catch a non-hernia",
+  "myoma": "as a term: not a WHO ICD-10 D25 title or inclusion (it is kept as a listed word)",
+  "fibroid": "as a term: not a WHO ICD-10 D25 title or inclusion (kept as the listed word)",
+  "degenerative joint disease": "not found in the WHO ICD-10 M15-M19 titles or inclusions",
+  "sialolithiasis": "salivary stones (K11.5): not in the listed 'calculus' groups (K80, N20-N21)",
+  "ureterolithiasis": "not found in the WHO ICD-10 N20 titles or inclusions",
+  "varix": "I83.9 includes it for the lower limb or an unspecified site, but oesophageal varices are I85, so the word alone would catch a non-I83 disease",
+  "phlebectasia": "as varix",
+  "myocardial infarction": "I21: ICD-10 does not title or include it under 'coronary'",
+  "pcos": "an abbreviation; not in the WHO ICD-10 E28.2 entry"
+ }
+}

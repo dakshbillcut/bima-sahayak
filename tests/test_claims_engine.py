@@ -13,6 +13,7 @@ from decimal import Decimal
 import pytest
 
 from bima.engine.claims import adjudicate, r2
+from bima.engine.disease_synonyms import matching
 from bima.schemas.build import absent, sourced
 from bima.schemas.claim import ChargeHead, ClaimInput, ClaimLine, Outcome
 from bima.schemas.policy_spec import (
@@ -422,6 +423,50 @@ def test_specific_disease_waiting_period_matches_on_diagnosis():
 
     unbarred = make_claim(lines, diagnosis="Appendicitis", **kw)
     assert adjudicate(spec, unbarred).outcome is Outcome.PAYABLE
+
+
+def test_specific_disease_list_matches_by_cited_disease_group():
+    """Owner decision 28 Nov 2026: gallstones fall under a listed 'calculus'
+    (ICD-10 K80 Cholelithiasis), as the C3 adjudicators read B3-...-00093."""
+    spec = make_spec(
+        waiting_periods=[WaitingPeriod(
+            kind="specific_disease", months=24,
+            applies_to=["cataract", "hernia", "calculus"], exclusion_code="Excl02")],
+        proportionate=None,
+    )
+    lines = [line("Laparoscopic cholecystectomy", ChargeHead.PROCEDURE, "90000")]
+    kw = dict(policy_inception=date(2024, 1, 1), admission_date=date(2024, 9, 1),
+              discharge_date=date(2024, 9, 3))
+    claim = make_claim(lines, diagnosis="Cholelithiasis", **kw)
+    result = adjudicate(spec, claim)
+    assert result.outcome is Outcome.REPUDIATED
+    assert "Excl02" in result.repudiation_grounds[0]
+    assert "K80 Cholelithiasis (ICD-10 WHO 2019)" in result.repudiation_grounds[0]
+    # The literal keyword still matches, and its ground text is unchanged.
+    literal = adjudicate(spec, make_claim(lines, diagnosis="Renal calculus", **kw))
+    assert literal.repudiation_grounds[0] == ("Excl02: 'Renal calculus' is within the "
+                                              "24-month specified-disease waiting period")
+    # The superseded reading, kept only to reproduce earlier results.
+    with matching(waiting_period=False, sub_limit=False):
+        assert adjudicate(spec, claim).outcome is Outcome.PAYABLE
+
+
+def test_sub_limit_matches_by_cited_disease_group():
+    spec = make_spec(
+        proportionate=None,
+        sub_limits=[SubLimit(
+            name="calculus",
+            limit=Limit(basis=LimitBasis.ABSOLUTE, amount=Decimal("50000"), per="hospitalisation"),
+        )],
+    )
+    claim = make_claim([line("Laparoscopic cholecystectomy", ChargeHead.PROCEDURE, "90000")],
+                       diagnosis="Cholelithiasis")
+    result = adjudicate(spec, claim)
+    assert result.payable_amount == Decimal("50000.00")
+    step = next(s for s in result.steps if s.rule_id.startswith("sub_limit:"))
+    assert "K80 Cholelithiasis" in step.explanation
+    with matching(waiting_period=True, sub_limit=False):
+        assert adjudicate(spec, claim).payable_amount == Decimal("90000.00")
 
 
 @pytest.mark.parametrize(

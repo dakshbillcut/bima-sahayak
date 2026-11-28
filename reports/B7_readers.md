@@ -233,3 +233,35 @@ need re-pricing before any new end-to-end B7 score.
 Files: `results/b7_line_f1.json`, `results/b7_wrongful_f1.json`;
 `python scripts/score_f1.py b7` and `b7wrongful` (procedure for the `8a87c21`
 tree in the script).
+
+## Addendum, 28 Nov 2026: the medical match of waiting periods and sub-limits (owner decision)
+
+Owner: "Match the waiting-period disease list (and sub-limits) medically, using a fixed, cited
+synonym table, no LLM." The engine now applies a sub-limit named "calculus" to a diagnosis of
+Cholelithiasis (ICD-10 K80; `src/bima/engine/disease_synonyms.py`). Re-scored offline from the
+stored readings (`runs/b7/`, every file matching `runs/b7/SHA256SUMS`), $0, with frozen ambulance
+semantics so that only the match changes: `python scripts/rescore_b7_medical.py` →
+`results/b7_rescore_medical.json`. Every bill and letter is synthetic.
+
+In B7 the engine sits on both sides (reference = engine on the true lines; reader = engine on the
+lines read), and no reader saw a policy sheet, so there is no "followed its sheet" caveat here.
+**v1 (keyword, superseded)** reproduces `results/b7_rescore_after_wordjoin_all.json` exactly, stored
+and current heads, payable exact and wrongful TP / FP / FN. **v2_wait moves nothing** (no B7 claim
+has gallstones inside a waiting period). **v2_both**: 7 of 200 keys move, all by a calculus
+sub-limit (`data/benchmarks/b7/keys_v2.json`).
+
+| Arm | Payable exact, current heads: v1 → v2_both | Stored heads | Wrongful-deduction F1, current: v1 → v2_both (TP / FP / FN) |
+|---|---|---|---|
+| OCR + rules | 444 → 448 | 232 → 242 | 0.600 → 0.595 (114 / 59 → 62 / 93) |
+| OCR + Haiku 5.5 | 476 → 479 | 469 → 472 | 0.659 → 0.653 (114 / 25 → 28 / 93) |
+| OCR + Flash-Lite | 472 → 475 | 465 → 468 | 0.655 → 0.650 (114 / 27 → 30 / 93) |
+| Haiku 5.5 vision | 462 → 466 | 462 → 466 | 0.700 → 0.694 (128 / 31 → 34 / 79) |
+| Flash-Lite vision | 471 → 474 | 471 → 474 | 0.723 → 0.717 (128 / 21 → 24 / 77) |
+| Sonnet 5.5 vision (poor, of 200) | 161 → 162 | 161 → 162 | 0.759 → 0.752 (44 / 3 → 4 / 25) |
+
+No reading that was exact becomes wrong; most of the gain is one case (`B7-20261120-00034`) whose
+sub-limit caps it at 0.00, so any reading of it is exact. The wrongful-deduction F1 falls a little
+for every arm alike (+3 false flags), because letters v2 were priced by the keyword engine: 7 of
+200 letters now disagree with the reference. They are not re-priced here; re-price letters v2 before
+any new end-to-end B7 score (already noted in the 28 Nov F1 addendum). The recommendation is
+unchanged.

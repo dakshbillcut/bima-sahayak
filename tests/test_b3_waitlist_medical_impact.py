@@ -12,6 +12,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from bima.engine.claims import adjudicate
+from bima.engine.disease_synonyms import matching
 from bima.schemas.claim import ClaimInput
 from bima.schemas.policy_spec import PolicySpec
 
@@ -55,11 +56,16 @@ def test_00093_by_hand_both_readings():
 
 
 def test_medical_spec_is_a_copy_and_the_engine_is_unchanged():
+    # Since 28 Nov 2026 (owner decision) the engine itself matches medically;
+    # this script's draft count is reproduced in the superseded keyword mode.
     c = _case("B3-20261111-00093")
     spec, claim = PolicySpec.model_validate(c["spec"]), ClaimInput.model_validate(c["claim"])
     before = [list(w.applies_to) for w in spec.waiting_periods.value]
     med = mod.medical_spec(spec, claim, wait=True, sub=False)
     assert [list(w.applies_to) for w in spec.waiting_periods.value] == before
-    assert adjudicate(spec, claim).payable_amount == Decimal("117060.00")   # L8b engine, keyword
-    assert adjudicate(med, claim).payable_amount == 0
-    assert adjudicate(med, claim).outcome.value == "repudiated"
+    with matching(waiting_period=False, sub_limit=False):
+        assert adjudicate(spec, claim).payable_amount == Decimal("117060.00")  # L8b, keyword
+        assert adjudicate(med, claim).payable_amount == 0
+        assert adjudicate(med, claim).outcome.value == "repudiated"
+    # The engine's own medical reading agrees with the draft's on this claim.
+    assert adjudicate(spec, claim).payable_amount == 0

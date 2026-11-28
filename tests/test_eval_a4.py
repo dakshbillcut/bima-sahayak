@@ -105,3 +105,30 @@ def test_it_notices_an_audit_that_cries_wolf(monkeypatch):
     s = summary()
     assert s["wrongful_detection_precision"]["rate"] < 0.8
     assert s["correct_deductions_called_not_supported"]["k"] > 0
+
+
+def test_the_truth_reads_listed_conditions_medically():
+    """Owner decision 28 Nov 2026: a listed condition covers its cited ICD-10
+    disease group. The truth calculator matches on its own (word boundary,
+    optional plural, literal substring kept), reading the published table."""
+    assert ev.listed_covers("gallstone", "Cholelithiasis")
+    assert ev.listed_covers("calculus", "Renal calculus")          # literal, as before
+    assert ev.listed_covers("haemorrhoids", "Bleeding piles")
+    assert ev.listed_covers("kidney stone", "Kidney stones")
+    assert not ev.listed_covers("calculus", "Cholelithiasisx")     # word boundary
+    assert not ev.listed_covers("hysterectomy", "Fibroid uterus")  # a procedure: literal only
+    assert not ev.listed_covers("", "Cataract")
+
+
+def test_c098_known_answer_star_net_plus_gallstones_in_the_wait():
+    """C098: Star Net Plus lists 'gallstone' in its 24-month specified-disease
+    wait; the claim is Cholelithiasis inside it, so the truth repudiates, 0.00."""
+    case = next(c for c in ev.make_cases(random.Random(ev.SEED)) if c["id"] == "C098")
+    assert case["sj"]["uin"] == "SHAHLGP21267V022021"
+    assert case["t"]["diagnosis"] == "Cholelithiasis"
+    wait = next(w for w in case["sj"]["waiting_periods"]["value"] if w["kind"] == "specific_disease")
+    assert wait["months"] == 24 and "gallstone" in wait["applies_to"]
+    assert ev.months_between(case["t"]["inception"], case["t"]["admission"]) < 24
+    assert case["truth"]["repudiated"] == "specified disease"
+    assert case["truth"]["pays"] == Decimal("0")
+    assert case["letter"] is None
