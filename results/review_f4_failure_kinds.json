@@ -1,0 +1,251 @@
+{
+  "question": "Were the A4 claim-reader corrections drawn only from development-set failures?",
+  "git": {
+    "untuned_run_commit": "bce03dc (dirty tree; 'A4: bill reader with deskew, claim endpoints, and the claim pack')",
+    "split_and_fixes_commit": "bb0d1cd ('A4 evaluation harness, and six reader and category fixes it found on dev'): adds scripts/eval_a4_claims.py (the 1-60 dev / 61-200 test split), results/a4_claims_eval_v0_untuned.json and the corrections, in one commit",
+    "split_committed_before_first_test_scoring": false
+  },
+  "untuned": {
+    "item_failures": [
+      {
+        "split": "dev",
+        "kind": "W_copay_rate",
+        "label": "wrongful",
+        "verdict": "consistent",
+        "n": 4
+      },
+      {
+        "split": "dev",
+        "kind": "W_deductible_no_basis",
+        "label": "wrongful",
+        "verdict": "unclear",
+        "n": 3
+      },
+      {
+        "split": "dev",
+        "kind": "W_np_medical_line",
+        "label": "wrongful",
+        "verdict": "consistent",
+        "n": 1
+      },
+      {
+        "split": "dev",
+        "kind": "W_np_medical_line",
+        "label": "wrongful",
+        "verdict": "unclear",
+        "n": 1
+      },
+      {
+        "split": "dev",
+        "kind": "non_payable_item",
+        "label": "correct",
+        "verdict": "not_supported",
+        "n": 1
+      },
+      {
+        "split": "test",
+        "kind": "W_copay_rate",
+        "label": "wrongful",
+        "verdict": "consistent",
+        "n": 13
+      },
+      {
+        "split": "test",
+        "kind": "W_deductible_no_basis",
+        "label": "wrongful",
+        "verdict": "unclear",
+        "n": 7
+      },
+      {
+        "split": "test",
+        "kind": "W_np_medical_line",
+        "label": "wrongful",
+        "verdict": "unclear",
+        "n": 6
+      },
+      {
+        "split": "test",
+        "kind": "W_prop_exempt_heads",
+        "label": "wrongful",
+        "verdict": "consistent",
+        "n": 1
+      },
+      {
+        "split": "test",
+        "kind": "non_payable_item",
+        "label": "correct",
+        "verdict": "not_supported",
+        "n": 1
+      }
+    ],
+    "bill_failures": [
+      {
+        "split": "dev",
+        "failure": "not_reconciled",
+        "n": 60
+      },
+      {
+        "split": "dev",
+        "failure": "payout_wrong",
+        "n": 46
+      },
+      {
+        "split": "test",
+        "failure": "not_reconciled",
+        "n": 140
+      },
+      {
+        "split": "test",
+        "failure": "payout_wrong",
+        "n": 114
+      }
+    ],
+    "failure_kinds_test_only": [
+      "W_prop_exempt_heads|wrongful|consistent"
+    ],
+    "failure_kinds_dev_only": [
+      "W_np_medical_line|wrongful|consistent"
+    ],
+    "failure_kinds_both": [
+      "W_copay_rate|wrongful|consistent",
+      "W_deductible_no_basis|wrongful|unclear",
+      "W_np_medical_line|wrongful|unclear",
+      "non_payable_item|correct|not_supported"
+    ]
+  },
+  "after_corrections": {
+    "item_failures": [
+      {
+        "split": "test",
+        "kind": "W_np_medical_line",
+        "label": "wrongful",
+        "verdict": "consistent",
+        "n": 1
+      }
+    ],
+    "bill_failures": [],
+    "failure_kinds_test_only": [
+      "W_np_medical_line|wrongful|consistent"
+    ],
+    "failure_kinds_dev_only": [],
+    "failure_kinds_both": []
+  },
+  "injected_items_by_kind_and_split": {
+    "non_payable_item": {
+      "dev": 113,
+      "test": 264
+    },
+    "deductible": {
+      "dev": 20,
+      "test": 23
+    },
+    "W_np_medical_line": {
+      "dev": 9,
+      "test": 29
+    },
+    "U_customary": {
+      "dev": 7,
+      "test": 21
+    },
+    "co_pay": {
+      "dev": 16,
+      "test": 32
+    },
+    "room": {
+      "dev": 9,
+      "test": 17
+    },
+    "W_deductible_no_basis": {
+      "dev": 3,
+      "test": 18
+    },
+    "non_payable_lump": {
+      "dev": 24,
+      "test": 60
+    },
+    "W_prop_no_basis": {
+      "dev": 8,
+      "test": 20
+    },
+    "W_room_overstated": {
+      "dev": 3,
+      "test": 8
+    },
+    "sum_insured": {
+      "dev": 5,
+      "test": 13
+    },
+    "W_room_no_basis": {
+      "dev": 11,
+      "test": 15
+    },
+    "U_documents": {
+      "dev": 5,
+      "test": 12
+    },
+    "W_copay_rate": {
+      "dev": 6,
+      "test": 33
+    },
+    "proportionate": {
+      "dev": 2,
+      "test": 4
+    },
+    "sub_limit": {
+      "dev": 0,
+      "test": 1
+    },
+    "W_prop_exempt_heads": {
+      "dev": 0,
+      "test": 1
+    }
+  },
+  "untuned_provenance": {
+    "commit": "bce03dca91e8",
+    "dirty": true,
+    "branch": "slice/A4-claim-understander",
+    "utc": "2026-11-11T13:30:42+00:00"
+  },
+  "after_provenance": {
+    "commit": "7847a637a796",
+    "dirty": true,
+    "branch": "slice/A4-claim-understander",
+    "utc": "2026-11-11T18:18:37+00:00"
+  },
+  "synthetic": "bills, settlement letters and people are synthetic",
+  "_provenance": {
+    "script": "scripts\\review_f4_failure_kinds.py",
+    "argv": [],
+    "git": {
+      "commit": "e6e86f6f760c",
+      "dirty": true,
+      "branch": "lead/rf"
+    },
+    "seed": null,
+    "utc": "2026-11-28T01:47:01+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "results\\a4_claims_eval_v0_untuned.json": {
+        "exists": true,
+        "bytes": 337985,
+        "sha256": "a10a633abc13e7da"
+      },
+      "results\\a4_claims_eval.json": {
+        "exists": true,
+        "bytes": 469841,
+        "sha256": "152a590fb2a10b02"
+      }
+    }
+  }
+}
