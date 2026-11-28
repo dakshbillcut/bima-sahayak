@@ -53,10 +53,10 @@ def test_examiner_case_on_an_indemnity_spec_keeps_the_original_order_and_warns()
 
 
 def test_super_top_up_applies_the_deductible_before_the_sum_insured_cap():
+    """12 - 5 = 7 is inside the 10 lakh cover, so the cap never binds."""
     r = adjudicate(topup_spec("super_top_up"), bill(12 * L))
     assert r.payable_amount == Decimal("700000.00")
-    order = [s.rule_id for s in r.steps]
-    assert order.index("deductible") < order.index("sum_insured_cap")
+    assert [s.rule_id for s in r.steps] == ["deductible"]
     assert not [w for w in r.warnings if "order" in w]
 
 
