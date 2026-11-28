@@ -1,0 +1,1464 @@
+{
+  "synthetic": true,
+  "amendment": "B (reports/A1_v3_prereg.md section 5b; recorded after the v3 score, 395fb73)",
+  "reading": "a typed bill is the total, room included: room = days x room rent, treatment = bill - room (tools.run_scenario(bill_total=...))",
+  "admission_date": "2026-11-27",
+  "city_tier": "tier1",
+  "source_items": "data/benchmarks/a1_v3/a1_explainer_questions.json",
+  "source_items_sha256_of_items": "67a5f4afaea943a19c0803af29a9b64b88fff18ad08f23cf6a95e719c63e0a8f",
+  "source_file_sha256": "fb1b3023995fc447986172f379ba7042e79051acabf0e167ab584b0c82d01c82",
+  "n": 75,
+  "n_changed": 75,
+  "n_ask": 1,
+  "engine": {
+    "v3sx002": {
+      "old": {
+        "bill": "282000",
+        "policy_pays": "282000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "240000",
+        "policy_pays": "240000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "42000",
+        "treatment": "198000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx005": {
+      "old": {
+        "bill": "153000",
+        "policy_pays": "76500",
+        "you_pay": "76500",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "125000",
+        "policy_pays": "62500",
+        "you_pay": "62500",
+        "repudiated": false,
+        "room_total": "28000",
+        "treatment": "97000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx007": {
+      "old": {
+        "bill": "114000",
+        "policy_pays": "114000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "24000",
+        "treatment": "66000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx008": {
+      "old": {
+        "bill": "474000",
+        "policy_pays": "474000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "24000",
+        "treatment": "426000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx011": {
+      "old": {
+        "bill": "376000",
+        "policy_pays": "376000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "56000",
+        "treatment": "264000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx014": {
+      "old": {
+        "bill": "84000",
+        "policy_pays": "84000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "60000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "24000",
+        "treatment": "36000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx017": {
+      "old": {
+        "bill": "236000",
+        "policy_pays": "201000",
+        "you_pay": "35000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "145000",
+        "you_pay": "35000",
+        "repudiated": false,
+        "room_total": "56000",
+        "treatment": "124000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx019": {
+      "old": {
+        "bill": "198000",
+        "policy_pays": "189000",
+        "you_pay": "9000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "171000",
+        "you_pay": "9000",
+        "repudiated": false,
+        "room_total": "18000",
+        "treatment": "162000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx022": {
+      "old": {
+        "bill": "337500",
+        "policy_pays": "337500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "17500",
+        "treatment": "302500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx023": {
+      "old": {
+        "bill": "332000",
+        "policy_pays": "300000",
+        "you_pay": "32000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "300000",
+        "you_pay": "20000",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "308000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx024": {
+      "old": {
+        "bill": "252500",
+        "policy_pays": "252500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "240000",
+        "policy_pays": "240000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12500",
+        "treatment": "227500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx029": {
+      "old": {
+        "bill": "280000",
+        "policy_pays": "255000",
+        "you_pay": "25000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "240000",
+        "policy_pays": "215000",
+        "you_pay": "25000",
+        "repudiated": false,
+        "room_total": "40000",
+        "treatment": "200000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx031": {
+      "old": {
+        "bill": "102000",
+        "policy_pays": "88000",
+        "you_pay": "14000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "46000",
+        "you_pay": "14000",
+        "repudiated": false,
+        "room_total": "42000",
+        "treatment": "18000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx032": {
+      "old": {
+        "bill": "332500",
+        "policy_pays": "332500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12500",
+        "treatment": "307500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx033": {
+      "old": {
+        "bill": "130000",
+        "policy_pays": "130000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "125000",
+        "policy_pays": "125000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "5000",
+        "treatment": "120000",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx034": {
+      "old": {
+        "bill": "222000",
+        "policy_pays": "201000",
+        "you_pay": "21000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "159000",
+        "you_pay": "21000",
+        "repudiated": false,
+        "room_total": "42000",
+        "treatment": "138000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx036": {
+      "old": {
+        "bill": "192000",
+        "policy_pays": "192000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "168000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx038": {
+      "old": {
+        "bill": "162000",
+        "policy_pays": "162000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "72000",
+        "treatment": "18000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx042": {
+      "old": {
+        "bill": "72500",
+        "policy_pays": "72500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "60000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12500",
+        "treatment": "47500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx045": {
+      "old": {
+        "bill": "144000",
+        "policy_pays": "144000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "54000",
+        "treatment": "36000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx046": {
+      "old": {
+        "bill": "57500",
+        "policy_pays": "57500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "35000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "22500",
+        "treatment": "12500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx053": {
+      "old": {
+        "bill": "234000",
+        "policy_pays": "234000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "54000",
+        "treatment": "126000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx054": {
+      "old": {
+        "bill": "63000",
+        "policy_pays": "44100",
+        "you_pay": "18900",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "24500",
+        "you_pay": "10500",
+        "repudiated": false,
+        "room_total": "28000",
+        "treatment": "7000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx055": {
+      "old": {
+        "bill": "80000",
+        "policy_pays": "80000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "60000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "20000",
+        "treatment": "40000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx056": {
+      "old": {
+        "bill": "332000",
+        "policy_pays": "332000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "308000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx057": {
+      "old": {
+        "bill": "234000",
+        "policy_pays": "234000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "54000",
+        "treatment": "126000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx059": {
+      "old": {
+        "bill": "102000",
+        "policy_pays": "102000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "78000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx060": {
+      "old": {
+        "bill": "222000",
+        "policy_pays": "201000",
+        "you_pay": "21000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "159000",
+        "you_pay": "21000",
+        "repudiated": false,
+        "room_total": "42000",
+        "treatment": "138000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx061": {
+      "old": {
+        "bill": "197500",
+        "policy_pays": "197500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "17500",
+        "treatment": "162500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx062": {
+      "old": {
+        "bill": "208000",
+        "policy_pays": "197600",
+        "you_pay": "10400",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "171000",
+        "you_pay": "9000",
+        "repudiated": false,
+        "room_total": "28000",
+        "treatment": "152000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx066": {
+      "old": {
+        "bill": "236000",
+        "policy_pays": "201000",
+        "you_pay": "35000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "145000",
+        "you_pay": "35000",
+        "repudiated": false,
+        "room_total": "56000",
+        "treatment": "124000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx069": {
+      "old": {
+        "bill": "97500",
+        "policy_pays": "97500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "7500",
+        "treatment": "82500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx070": {
+      "old": {
+        "bill": "52500",
+        "policy_pays": "52500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "35000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "17500",
+        "treatment": "17500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx071": {
+      "old": {
+        "bill": "332500",
+        "policy_pays": "332500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12500",
+        "treatment": "307500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx073": {
+      "old": {
+        "bill": "47000",
+        "policy_pays": "47000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "35000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "23000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx074": {
+      "old": {
+        "bill": "185000",
+        "policy_pays": "185000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "5000",
+        "treatment": "175000",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx075": {
+      "old": {
+        "bill": "107500",
+        "policy_pays": "107500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "17500",
+        "treatment": "72500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx079": {
+      "old": {
+        "bill": "202500",
+        "policy_pays": "202500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "22500",
+        "treatment": "157500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx084": {
+      "old": {
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "60000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "30000",
+        "treatment": "30000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx085": {
+      "old": {
+        "bill": "65000",
+        "policy_pays": "65000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "60000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "5000",
+        "treatment": "55000",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx086": {
+      "old": {
+        "bill": "472500",
+        "policy_pays": "472500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "22500",
+        "treatment": "427500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx087": {
+      "old": {
+        "bill": "133000",
+        "policy_pays": "133000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "125000",
+        "policy_pays": "125000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "8000",
+        "treatment": "117000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx089": {
+      "old": {
+        "bill": "102500",
+        "policy_pays": "102500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12500",
+        "treatment": "77500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx091": {
+      "old": {
+        "bill": "112500",
+        "policy_pays": "112500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "22500",
+        "treatment": "67500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx092": {
+      "old": {
+        "bill": "216000",
+        "policy_pays": "216000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "36000",
+        "treatment": "144000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx096": {
+      "old": {
+        "bill": "188000",
+        "policy_pays": "188000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "8000",
+        "treatment": "172000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx097": {
+      "old": {
+        "bill": "470000",
+        "policy_pays": "470000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "20000",
+        "treatment": "430000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx100": {
+      "old": {
+        "bill": "118000",
+        "policy_pays": "111000",
+        "you_pay": "7000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "83000",
+        "you_pay": "7000",
+        "repudiated": false,
+        "room_total": "28000",
+        "treatment": "62000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx101": {
+      "old": {
+        "bill": "76000",
+        "policy_pays": "76000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "60000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "16000",
+        "treatment": "44000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx102": {
+      "old": {
+        "bill": "110000",
+        "policy_pays": "110000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "20000",
+        "treatment": "70000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx103": {
+      "old": {
+        "bill": "102000",
+        "policy_pays": "102000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "78000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx104": {
+      "old": {
+        "bill": "76000",
+        "policy_pays": "66000",
+        "you_pay": "10000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "60000",
+        "policy_pays": "50000",
+        "you_pay": "10000",
+        "repudiated": false,
+        "room_total": "16000",
+        "treatment": "44000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx105": {
+      "old": {
+        "bill": "144000",
+        "policy_pays": "136800",
+        "you_pay": "7200",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "85500",
+        "you_pay": "4500",
+        "repudiated": false,
+        "room_total": "54000",
+        "treatment": "36000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx106": {
+      "old": {
+        "bill": "356000",
+        "policy_pays": "356000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "36000",
+        "treatment": "284000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx108": {
+      "old": {
+        "bill": "185000",
+        "policy_pays": "185000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "180000",
+        "policy_pays": "180000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "5000",
+        "treatment": "175000",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx109": {
+      "old": {
+        "bill": "137000",
+        "policy_pays": "137000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "125000",
+        "policy_pays": "125000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "113000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx110": {
+      "old": {
+        "bill": "108000",
+        "policy_pays": "108000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "18000",
+        "treatment": "72000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx112": {
+      "old": {
+        "bill": "42500",
+        "policy_pays": "42500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "35000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "7500",
+        "treatment": "27500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx116": {
+      "old": {
+        "bill": "112500",
+        "policy_pays": "112500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "22500",
+        "treatment": "67500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx120": {
+      "old": {
+        "bill": "262500",
+        "policy_pays": "262500",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "240000",
+        "policy_pays": "240000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "22500",
+        "treatment": "217500",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx124": {
+      "old": {
+        "bill": "490000",
+        "policy_pays": "490000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "40000",
+        "treatment": "410000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx128": {
+      "old": {
+        "bill": "328000",
+        "policy_pays": "328000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "8000",
+        "treatment": "312000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx129": {
+      "old": {
+        "bill": "462000",
+        "policy_pays": "395000",
+        "you_pay": "67000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "395000",
+        "you_pay": "55000",
+        "repudiated": false,
+        "room_total": "12000",
+        "treatment": "438000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx132": {
+      "old": {
+        "bill": "51000",
+        "policy_pays": "41000",
+        "you_pay": "10000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "25000",
+        "you_pay": "10000",
+        "repudiated": false,
+        "room_total": "16000",
+        "treatment": "19000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx133": {
+      "old": {
+        "bill": "108000",
+        "policy_pays": "108000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "18000",
+        "treatment": "72000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx138": {
+      "old": {
+        "bill": "55000",
+        "policy_pays": "55000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "35000",
+        "policy_pays": "35000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "20000",
+        "treatment": "15000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx139": {
+      "old": {
+        "bill": "145000",
+        "policy_pays": "145000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "125000",
+        "policy_pays": "125000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "20000",
+        "treatment": "105000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx140": {
+      "old": {
+        "bill": "480000",
+        "policy_pays": "480000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "30000",
+        "treatment": "420000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx141": {
+      "old": {
+        "bill": "77000",
+        "policy_pays": "77000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": true,
+        "room_exceeds_bill": true,
+        "need": "bill_total: the room for the days comes to the whole bill or more; the bill is the total, room included"
+      }
+    },
+    "v3sx142": {
+      "old": {
+        "bill": "106000",
+        "policy_pays": "106000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "90000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "16000",
+        "treatment": "74000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx143": {
+      "old": {
+        "bill": "455000",
+        "policy_pays": "455000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "5000",
+        "treatment": "445000",
+        "room_rate": "2500",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx144": {
+      "old": {
+        "bill": "468000",
+        "policy_pays": "468000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "450000",
+        "policy_pays": "450000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "18000",
+        "treatment": "432000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx145": {
+      "old": {
+        "bill": "374000",
+        "policy_pays": "374000",
+        "you_pay": "0",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "320000",
+        "policy_pays": "320000",
+        "you_pay": "0",
+        "repudiated": false,
+        "room_total": "54000",
+        "treatment": "266000",
+        "room_rate": "6000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx147": {
+      "old": {
+        "bill": "146000",
+        "policy_pays": "111000",
+        "you_pay": "35000",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "55000",
+        "you_pay": "35000",
+        "repudiated": false,
+        "room_total": "56000",
+        "treatment": "34000",
+        "room_rate": "8000",
+        "room_rate_assumed": false
+      }
+    },
+    "v3sx148": {
+      "old": {
+        "bill": "126000",
+        "policy_pays": "88200",
+        "you_pay": "37800",
+        "repudiated": false
+      },
+      "new": {
+        "ask": false,
+        "bill": "90000",
+        "policy_pays": "63000",
+        "you_pay": "27000",
+        "repudiated": false,
+        "room_total": "36000",
+        "treatment": "54000",
+        "room_rate": "4000",
+        "room_rate_assumed": false
+      }
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\a1_v3_amendment_b.py",
+    "argv": [],
+    "git": {
+      "commit": "b325edce4093",
+      "dirty": false,
+      "branch": "lead/bill"
+    },
+    "seed": null,
+    "utc": "2026-11-28T00:34:24+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\a1_v3\\a1_explainer_questions.json": {
+        "exists": true,
+        "bytes": 210020,
+        "sha256": "fb1b3023995fc447"
+      }
+    }
+  }
+}
