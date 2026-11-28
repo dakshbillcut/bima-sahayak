@@ -3,8 +3,8 @@
   "outcome": "partially_payable",
   "gross": 601800.0,
   "admissible": 560181.84,
-  "payable": 427500.0,
-  "total_deducted": 174300.0,
+  "payable": 481663.66,
+  "total_deducted": 120136.34,
   "steps": [
     {
       "label": "Non-payable items",
@@ -31,25 +31,17 @@
       "because": "Associated charges scaled by 0.9091 (entitled rate / charged rate) across doctor, investigation, nursing, ot; exempt: consumables, implant, pharmacy"
     },
     {
-      "label": "Sum insured cap",
-      "amount": 60181.84,
-      "running_total": 500000.0,
-      "clause_id": "CIS.3",
-      "rule": "sum_insured_cap",
-      "because": "Balance sum insured 500,000.00 (base 500,000.00, bonus 0%, already utilised 0.00)"
-    },
-    {
       "label": "Deductible",
       "amount": 25000.0,
-      "running_total": 475000.0,
+      "running_total": 535181.84,
       "clause_id": "CIS.4",
       "rule": "deductible",
       "because": "Policy deductible of 25,000.00 borne by the insured"
     },
     {
       "label": "Co-pay (10%)",
-      "amount": 47500.0,
-      "running_total": 427500.0,
+      "amount": 53518.18,
+      "running_total": 481663.66,
       "clause_id": "CIS.6",
       "rule": "co_pay",
       "because": "10% co-payment applied on the balance (always)"
@@ -58,7 +50,7 @@
   "repudiation_grounds": [],
   "warnings": [
     "Whether the hospital follows differential billing by room category was not given. If it charges the same for these services in every room category, the Rs 26,818.16 proportionate deduction should not apply and the policy would pay up to that much more. Wordings that carry IRDAI's June 2020 norm say: \"Proportionate deduction shall not be applied in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category\" (e.g. Oriental ART & Surrogacy Policy, clause 5.13). Check your policy's proportionate deduction clause.",
-    "The sum-insured cap was applied before the deductible and co-payment, the engine's fixed order for an ordinary policy. Policy wordings that state an assessment order, and top-up products, apply them first and deduct the result from the sum insured; in that order this claim would pay Rs 481,663.66. Check your policy's claim-assessment clause."
+    "The deductible and co-payment were applied before the sum-insured cap, the order that policy wordings stating an assessment order use. If your policy caps the claim at the sum insured first, this claim would pay Rs 427,500.00. Check your policy's claim-assessment clause."
   ],
   "lines": [
     {
@@ -139,18 +131,18 @@
       "reason": "IRDAI Annexure I List I: not payable"
     }
   ],
-  "explain": "Claim DEMO-0001: partially_payable\n  Gross billed                601,800.00\n  Non-payable items            -4,800.00   ->   597,000.00 [IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)]\n  Room rent excess            -10,000.00   ->   587,000.00 [CIS.5]\n  Proportionate deduction      -26,818.16   ->   560,181.84 [4.3]\n  Sum insured cap             -60,181.84   ->   500,000.00 [CIS.3]\n  Deductible                  -25,000.00   ->   475,000.00 [CIS.4]\n  Co-pay (10%)                -47,500.00   ->   427,500.00 [CIS.6]\n  Payable                     427,500.00",
+  "explain": "Claim DEMO-0001: partially_payable\n  Gross billed                601,800.00\n  Non-payable items            -4,800.00   ->   597,000.00 [IRDAI/HLT/REG/CIR/193/07/2020 Annexure I (2020; superseded 2024, no list in the 2024 circular)]\n  Room rent excess            -10,000.00   ->   587,000.00 [CIS.5]\n  Proportionate deduction      -26,818.16   ->   560,181.84 [4.3]\n  Deductible                  -25,000.00   ->   535,181.84 [CIS.4]\n  Co-pay (10%)                -53,518.18   ->   481,663.66 [CIS.6]\n  Payable                     481,663.66",
   "eligible_room_per_day": 5000.0,
   "room_charged_per_day": 11000.0,
   "length_of_stay_days": 10,
   "gate": {
-    "checked": 427500.0,
+    "checked": 481663.66,
     "is_engine_answer": true,
     "flagged": false,
     "violations": [],
-    "p_lo": 427499.5,
-    "p_hi": 427500.5,
-    "relative_width": 1.661681621801263e-06,
+    "p_lo": 481663.13636363635,
+    "p_hi": 500000.5,
+    "relative_width": 0.03047086014683223,
     "engine_answer_flagged": false,
     "repudiated": false,
     "grounds": []
