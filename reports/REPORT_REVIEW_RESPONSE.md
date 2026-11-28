@@ -981,6 +981,32 @@ after RJ's are terms only other agents changed. One row is the assembler's (one 
 
 ## 6. Blocked items
 
+**Left for the lead (final assembler, 28 Nov, stopped at the lead's deadline).** Done on `lead/final`: figures
+redrawn on the owner's split (`scripts/make_report_figures.py` default `--keys v2_wait --beside v3 --stage-keys v3`;
+Figure 7.4 v2_wait bars with v3 markers, Figure 5.2 wording order, Figure 7.5 unchanged because
+`results/gate_interval_position_v3.json` gives the same counts as `_v1icu.json`; tests added); records rows of
+OWNER_AV3, OWNER_AREG, OWNER_AMISC, RENC, AFIG and AHF's leftovers applied to HEADLINE (section "Owner answers of 28
+Nov 2026 applied", with a per-row table of which reading is main), PAPER_FACTS §20e, LIMITATIONS (Track A 19 to 21,
+Track B 36, updates), PROGRESS, TASKS, FEATURES, REPORT_FOR_REVIEW (L3). **Not done in this file:** (1) §1 log
+statuses and evidence for the affected IDs (A1, A2, A3, C3, C4, D1, D2, D3, E2, I1, I4, I5, J-cite, J-cur/J-num,
+O1a, O1c-2, X1, X7 and the 28 Nov rows); (2) §2: superseding P01, P03, P33, P34, P49, P57 to P63, P67, P70, P71, P73,
+P84, P88, P91, P92, P94, P99 to P101 and adding AV3-1..17 (adapted to the split: 7.2 and C3 lead with v2_wait, v3 and
+the 282 beside; engine, gate, 7.5 on v3), AREG's three edits and [29], AMISC's P58/P63/P84/P62/P102, RENC's text
+(fill "[RENC result]" in P40 and P95 from `reports/review/RENC.md`), converting every NEW line to Indian grouping
+and dropping RJ's J-num conversions, deleting reference [1] with every later citation number falling by one
+(final numbers in PAPER_FACTS §20e), and the Figure 7.4 caption ("bars: medical match with the cap first, the rules
+the models were given; markers: wording order"); then re-check every OLD string against `report_pages_7-23.txt`;
+(3) §3 evidence rows for the new result files (OWNER_AV3 "New evidence", AREG, AMISC, RENC tables; paid spend
+stays $10.38); (4) §4 viva Q1 (independence wording, AMISC), Q4 (wording order and super top-ups, AV3), Q3, Q5
+(latency not measured, pilot medians, AMISC) and RENC; (5) §5 terminology rows (AV3, AREG, AMISC; Indian format
+chosen by the owner, superseding rows 53 and 54); (6) the statuses below (RESOLVED / CLOSED BY OWNER / OPEN):
+resolved 4, 5, 6, 7 (Hub part), 8 (text; [TAG]), 9, 10 (circular), 11, 13, 14; closed by owner 2, 12 and the non-author
+reader in 1; open: Amey's statement, pages 1 to 6 / LaTeX, [TAG], N3, Insurance Products Regulations 2024 and Health
+MC annexure (not supplied), clause-7 default (AREG recommends no), B7 letters re-priced in the wording order,
+"[RSLM result]", "[TESTS]", the harness now has 31 entries (AV3 added bug 31), so P65/P78/P80/P96's "thirty" needs
+the lead's full `verify_silent_bugs.py` run.
+
+
 What is needed from the owner (or Amey), de-duplicated across the eleven files and ordered by how much each
 strengthens the viva. Time estimates are the agents'.
 
