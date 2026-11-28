@@ -165,3 +165,10 @@ def test_sheet_note_names_codes_and_terms():
     assert note.startswith("calculus: ICD-10 K80 Cholelithiasis; N20 Calculus of kidney")
     assert "cholelithiasis" in note and "nephrolithiasis" in note
     assert ds.sheet_note("hysterectomy") is None
+
+
+def test_the_published_table_file_is_the_module_table():
+    """``data/reference/disease_synonyms_table.json`` is the table as data, for
+    checkers that must not import the engine (the A4 reference calculator)."""
+    path = ROOT / "data" / "reference" / "disease_synonyms_table.json"
+    assert json.loads(path.read_text(encoding="utf-8")) == ds.table_data()

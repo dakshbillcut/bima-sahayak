@@ -47,6 +47,7 @@ import io
 import json
 import os
 import random
+import re
 import sys
 import time
 from datetime import date
@@ -72,6 +73,13 @@ PARTIAL = ROOT / "results" / "a4_claims_rows.partial.jsonl"
 D = Decimal
 DEFAULT_EXEMPT = {"pharmacy", "consumables", "implant", "ambulance"}
 MATERNITY = ("maternity", "delivery", "caesarean", "cesarean", "childbirth")
+#: The owner's rule of 28 Nov 2026 ("Match the waiting-period disease list (and
+#: sub-limits) medically, using a fixed, cited synonym table, no LLM"), read as
+#: data: the published table is the rule's specification, as a wording is a
+#: policy's. The matching below is this script's own (``listed_covers``); it
+#: calls nothing in the engine.
+SYNONYM_TABLE = json.loads((ROOT / "data" / "reference" / "disease_synonyms_table.json")
+                           .read_text(encoding="utf-8"))
 
 #: How insurers word each kind of deduction. Written before any run and not
 #: edited after the test set was first scored.
@@ -142,6 +150,26 @@ def _limit(lim, si, total=None):
     return None
 
 
+def listed_covers(word: str, diagnosis: str) -> bool:
+    """Does a listed condition (a waiting-period word or a sub-limit name) cover
+    the diagnosis? The literal word as a substring, as before 28 Nov 2026; or a
+    term of one of the word's cited groups, on word boundaries, either case,
+    space or hyphen between words, an optional plural."""
+    diag, w = (diagnosis or "").lower(), (word or "").lower()
+    if not w:
+        return False
+    if w in diag:
+        return True
+    for gid in SYNONYM_TABLE["word_groups"].get(w.strip(), []):
+        for term in SYNONYM_TABLE["groups"][gid]["terms"]:
+            words = re.split(r"[\s\-]+", term["term"].lower().strip())
+            pattern = (r"(?<![a-z0-9])" + r"[\s\-]+".join(re.escape(x) for x in words if x)
+                       + r"(?:es|s)?(?![a-z0-9])")
+            if re.search(pattern, diag):
+                return True
+    return False
+
+
 def settle(sj: dict, t: dict) -> dict:
     """The true settlement: ``{"pays", "repudiated", "steps": [(category, amount)]}``.
 
@@ -158,7 +186,7 @@ def settle(sj: dict, t: dict) -> dict:
         if wp["kind"] == "ped" and t["ped"]:
             return {"pays": D(0), "repudiated": "pre-existing waiting period", "steps": []}
         if wp["kind"] == "specific_disease" and not t["accident"] and any(
-                c.lower() in diag for c in wp.get("applies_to") or []):
+                listed_covers(c, diag) for c in wp.get("applies_to") or []):
             return {"pays": D(0), "repudiated": "specified disease", "steps": []}
         if wp["kind"] == "maternity" and any(k in diag for k in MATERNITY[:5]):
             return {"pays": D(0), "repudiated": "maternity waiting period", "steps": []}
@@ -196,7 +224,7 @@ def settle(sj: dict, t: dict) -> dict:
             steps.append(("proportionate", cut))
 
     for sub in sj["sub_limits"]["value"] or []:
-        if sub["name"].lower() in diag:
+        if listed_covers(sub["name"], diag):
             lim = _limit(sub["limit"], si, total)
             if lim is not None and total > lim:
                 steps.append(("sub_limit", r2(total - lim)))

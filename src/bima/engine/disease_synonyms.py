@@ -419,3 +419,21 @@ def sheet_note(word: str) -> str | None:
     codes = "; ".join(g.citation for g in groups)
     terms = ", ".join(dict.fromkeys(t.term for g in groups for t in g.terms))
     return f"{word}: ICD-10 {codes} ({terms})"
+
+
+def table_data() -> dict:
+    """The table as plain data, as published in
+    ``data/reference/disease_synonyms_table.json`` (``scripts/export_disease_synonyms.py``)
+    for checkers that must not import the engine."""
+    return {
+        "source": ICD10_SOURCE, "checked": CHECKED,
+        "rule": ("a listed word covers a diagnosis when the word is a substring of it "
+                 "(case-insensitive), or when the diagnosis contains a term of one of the "
+                 "word's groups on word boundaries, case-insensitive, spaces and hyphens "
+                 "interchangeable, with an optional plural 's' or 'es'"),
+        "groups": {gid: {"label": g.label, "codes": [list(c) for c in g.codes],
+                         "terms": [{"term": t.term, "code": t.code, "evidence": t.evidence,
+                                    "kind": t.kind} for t in g.terms]}
+                   for gid, g in GROUPS.items()},
+        "word_groups": {w: list(gs) for w, gs in WORD_GROUPS.items()},
+        "keyword_only": dict(KEYWORD_ONLY), "left_out": dict(LEFT_OUT)}
