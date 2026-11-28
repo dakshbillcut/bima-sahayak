@@ -1,22 +1,22 @@
 {
   "generated_by": "scripts/extract_prompts.py",
-  "head": "1dba8c1ae285",
+  "head": "8cd7e74a055d",
   "entries": [
     {
       "id": "a1_settlement_methods",
       "title": "Settlement arithmetic: direct, chain of thought, structured JSON, PAL, with paraphrases v0-v4",
       "file": "a1_settlement_methods.prompt.txt",
       "source": "src/bima/models/deduction_a1.py",
-      "source_last_commit": "79e9022 2026-11-11",
+      "source_last_commit": "a9d7867 2026-11-28",
       "symbols": {
-        "SYSTEM": "L154-168",
-        "PROMPT_VARIANTS": "L220-389",
-        "describe_policy": "L48-119",
-        "describe_claim": "L122-151",
-        "prompt_for": "L590-596",
-        "max_tokens_for": "L599-603"
+        "SYSTEM": "L169-183",
+        "PROMPT_VARIANTS": "L235-404",
+        "describe_policy": "L49-134",
+        "describe_claim": "L137-166",
+        "prompt_for": "L605-611",
+        "max_tokens_for": "L614-618"
       },
-      "body_sha256": "2724afa9ea32cb4c35528bd5d0f98fde4e8c429806b58a14e74689127ee9330a",
+      "body_sha256": "41bbd13366056a0bf6408efb3ce67e0c9d4bc2b41deec269175506527053b7e4",
       "runs": [
         "A1 (Phase 3/5, OpenRouter)",
         "R5 paraphrase study (variants v1-v4)",
@@ -27,15 +27,15 @@
         "B4 generator drafts"
       ],
       "run_checks": [
-        "results/b3_main.json: run at 3c730646c9a7 (commit found in bima-trackB): identical",
-        "results/b3_m2_low.json: run at eb81d3dee338 (dirty tree): identical",
-        "results/b3_m3_medium.json: run at 84f55fef61c8 (dirty tree): identical",
-        "results/b3_m3_high.json: run at 7f86eaab00c7 (dirty tree): identical",
-        "results/b3_hard_repeats.json: run at f5f01a4bbe39 (dirty tree) (commit found in bima-trackB): identical",
-        "results/b3_stress.json: run at a9f34a9ab98d (dirty tree) (commit found in bima-trackB): identical",
-        "results/b3_others.json: run at 275a11019416: identical",
-        "results/b3_others_sonnet46.json: run at 84f55fef61c8 (dirty tree): identical",
-        "results/b3_reserve_fable52.json: run at 3b15a9f46b53 (dirty tree): identical",
+        "results/b3_main.json: run at 3c730646c9a7 (commit found in Minor Project_DakshAmey): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_m2_low.json: run at eb81d3dee338 (dirty tree): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_m3_medium.json: run at 84f55fef61c8 (dirty tree): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_m3_high.json: run at 7f86eaab00c7 (dirty tree): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_hard_repeats.json: run at f5f01a4bbe39 (dirty tree) (commit found in Minor Project_DakshAmey): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_stress.json: run at a9f34a9ab98d (dirty tree) (commit found in Minor Project_DakshAmey): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_others.json: run at 275a11019416: changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_others_sonnet46.json: run at 84f55fef61c8 (dirty tree): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
+        "results/b3_reserve_fable52.json: run at 3b15a9f46b53 (dirty tree): changed since: describe_policy; identical: SYSTEM, PROMPT_VARIANTS, describe_claim, prompt_for, max_tokens_for",
         "results/holdout_v2.json: run at ca960091a7b9: changed since: describe_policy, describe_claim; identical: SYSTEM, PROMPT_VARIANTS, prompt_for, max_tokens_for",
         "results/model_ladder_m1.json: run at a5f9d8c4160f (dirty tree): changed since: describe_policy, describe_claim; identical: SYSTEM, PROMPT_VARIANTS, prompt_for, max_tokens_for",
         "results/pilot_claude_models.json: run at 4e6911cc1121 (dirty tree): changed since: describe_policy, describe_claim; identical: SYSTEM, PROMPT_VARIANTS, prompt_for, max_tokens_for"
