@@ -36,6 +36,7 @@ import importlib.util
 import json
 import sys
 import time
+import urllib.error
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
@@ -173,7 +174,13 @@ def main() -> None:
     if "id" not in state:
         rid = ledger.reserve(TASK, round(hi, 4), model=MODEL, track="lead",
                              purpose=f"B3 review {label}: {len(reqs)} batch requests")
-        state = {"id": ad.submit_batch(reqs), "reservation": rid, "requests": len(reqs),
+        try:
+            batch_id = ad.submit_batch(reqs)
+        except urllib.error.HTTPError as e:    # refused before any work: nothing was billed
+            ledger.cancel(rid, note=f"batch submit refused: HTTP {e.code}")
+            sys.exit(f"batch submit refused, reservation cancelled: HTTP {e.code} "
+                     f"{e.read().decode(errors='replace')[:500]}")
+        state = {"id": batch_id, "reservation": rid, "requests": len(reqs),
                  "estimate_usd": [round(lo, 4), round(hi, 4)], "estimate_rule": rule}
         state_path.write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"submitted {state['id']}", flush=True)
