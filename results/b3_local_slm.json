@@ -1,0 +1,3474 @@
+{
+  "design": "reports/review/RSLM_design.md",
+  "synthetic": true,
+  "api_cost_usd": 0.0,
+  "electricity": "not measured",
+  "prompt_commit": "0f1b94f6a71906ec1cd6fa339456bcd3bc92f539",
+  "models": {
+    "qwen7": {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "default_batch": 8,
+      "quantisation": "bitsandbytes 4-bit NF4, double quant, bf16 compute",
+      "ran": true
+    },
+    "mistral7": {
+      "id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "default_batch": 8,
+      "quantisation": "bitsandbytes 4-bit NF4, double quant, bf16 compute",
+      "ran": true
+    },
+    "phi35mini": {
+      "id": "microsoft/Phi-3.5-mini-instruct",
+      "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "default_batch": 4,
+      "quantisation": "bitsandbytes 4-bit NF4, double quant, bf16 compute",
+      "ran": true
+    },
+    "phi35mini_bf16": {
+      "id": "microsoft/Phi-3.5-mini-instruct",
+      "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "default_batch": 1,
+      "quantisation": "none (bf16), exploratory, dev only",
+      "ran": false
+    }
+  },
+  "test": {
+    "mistral7": {
+      "llm_direct": {
+        "timing": {
+          "rows": 300,
+          "seconds_per_claim": 2.18,
+          "batch_sizes": [
+            4,
+            8
+          ],
+          "peak_gib": 6.77,
+          "tokens_in_mean": 1289.7,
+          "tokens_out_mean": 13.8,
+          "stop": {
+            "eos": 300,
+            "fence": 0,
+            "length": 0
+          },
+          "parse_errors": 0,
+          "prompt_module_sha256": [
+            "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+          ]
+        },
+        "v1": {
+          "all": {
+            "n": 300,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0126
+            ],
+            "catastrophic": 261,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 77745.42,
+            "visible_out": 4131,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 59093.87
+          },
+          "easy": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 86,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 84104.63,
+            "visible_out": 1202,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 87,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 57673.9,
+            "visible_out": 1602,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 91457.72,
+            "visible_out": 1327,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0143
+            ],
+            "catastrophic": 233,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 82473.46,
+            "visible_out": 3806,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_wait": {
+          "all": {
+            "n": 300,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0126
+            ],
+            "catastrophic": 262,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 79891.96,
+            "visible_out": 4131,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 60307.01
+          },
+          "easy": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 87,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 86294.83,
+            "visible_out": 1202,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 87,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 60578.4,
+            "visible_out": 1602,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 92802.65,
+            "visible_out": 1327,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0143
+            ],
+            "catastrophic": 233,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 82982.9,
+            "visible_out": 3806,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_both": {
+          "all": {
+            "n": 300,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0126
+            ],
+            "catastrophic": 263,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 80420.57,
+            "visible_out": 4131,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 60685.0
+          },
+          "easy": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 86782.03,
+            "visible_out": 1202,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 87,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 61003.24,
+            "visible_out": 1602,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 93476.44,
+            "visible_out": 1327,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.0143
+            ],
+            "catastrophic": 234,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 83328.38,
+            "visible_out": 3806,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        }
+      },
+      "pal": {
+        "timing": {
+          "rows": 300,
+          "seconds_per_claim": 27.85,
+          "batch_sizes": [
+            4,
+            8
+          ],
+          "peak_gib": 8.65,
+          "tokens_in_mean": 1312.7,
+          "tokens_out_mean": 1076.8,
+          "stop": {
+            "eos": 0,
+            "fence": 300,
+            "length": 0
+          },
+          "parse_errors": 257,
+          "prompt_module_sha256": [
+            "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+          ]
+        },
+        "v1": {
+          "all": {
+            "n": 300,
+            "exact": 3,
+            "rate": 0.01,
+            "ci": [
+              0.0034,
+              0.029
+            ],
+            "catastrophic": 292,
+            "unparsed": 257,
+            "errors_api": 0,
+            "mae_rupees": 167547.99,
+            "visible_out": 323053,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 59652.0
+          },
+          "easy": {
+            "n": 100,
+            "exact": 2,
+            "rate": 0.02,
+            "ci": [
+              0.0055,
+              0.07
+            ],
+            "catastrophic": 95,
+            "unparsed": 84,
+            "errors_api": 0,
+            "mae_rupees": 160866.68,
+            "visible_out": 100273,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 1,
+            "rate": 0.01,
+            "ci": [
+              0.0018,
+              0.0545
+            ],
+            "catastrophic": 98,
+            "unparsed": 85,
+            "errors_api": 0,
+            "mae_rupees": 207168.52,
+            "visible_out": 104505,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 99,
+            "unparsed": 88,
+            "errors_api": 0,
+            "mae_rupees": 126930.74,
+            "visible_out": 118275,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 2,
+            "rate": 0.0076,
+            "ci": [
+              0.0021,
+              0.0272
+            ],
+            "catastrophic": 259,
+            "unparsed": 228,
+            "errors_api": 0,
+            "mae_rupees": 191269.74,
+            "visible_out": 284019,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_wait": {
+          "all": {
+            "n": 300,
+            "exact": 3,
+            "rate": 0.01,
+            "ci": [
+              0.0034,
+              0.029
+            ],
+            "catastrophic": 292,
+            "unparsed": 257,
+            "errors_api": 0,
+            "mae_rupees": 167547.99,
+            "visible_out": 323053,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 59652.0
+          },
+          "easy": {
+            "n": 100,
+            "exact": 2,
+            "rate": 0.02,
+            "ci": [
+              0.0055,
+              0.07
+            ],
+            "catastrophic": 95,
+            "unparsed": 84,
+            "errors_api": 0,
+            "mae_rupees": 160866.68,
+            "visible_out": 100273,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 1,
+            "rate": 0.01,
+            "ci": [
+              0.0018,
+              0.0545
+            ],
+            "catastrophic": 98,
+            "unparsed": 85,
+            "errors_api": 0,
+            "mae_rupees": 207168.52,
+            "visible_out": 104505,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 99,
+            "unparsed": 88,
+            "errors_api": 0,
+            "mae_rupees": 126930.74,
+            "visible_out": 118275,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 2,
+            "rate": 0.0076,
+            "ci": [
+              0.0021,
+              0.0272
+            ],
+            "catastrophic": 259,
+            "unparsed": 228,
+            "errors_api": 0,
+            "mae_rupees": 191269.74,
+            "visible_out": 284019,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_both": {
+          "all": {
+            "n": 300,
+            "exact": 3,
+            "rate": 0.01,
+            "ci": [
+              0.0034,
+              0.029
+            ],
+            "catastrophic": 292,
+            "unparsed": 257,
+            "errors_api": 0,
+            "mae_rupees": 167547.99,
+            "visible_out": 323053,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 59652.0
+          },
+          "easy": {
+            "n": 100,
+            "exact": 2,
+            "rate": 0.02,
+            "ci": [
+              0.0055,
+              0.07
+            ],
+            "catastrophic": 95,
+            "unparsed": 84,
+            "errors_api": 0,
+            "mae_rupees": 160866.68,
+            "visible_out": 100273,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 1,
+            "rate": 0.01,
+            "ci": [
+              0.0018,
+              0.0545
+            ],
+            "catastrophic": 98,
+            "unparsed": 85,
+            "errors_api": 0,
+            "mae_rupees": 207168.52,
+            "visible_out": 104505,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 99,
+            "unparsed": 88,
+            "errors_api": 0,
+            "mae_rupees": 126930.74,
+            "visible_out": 118275,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 2,
+            "rate": 0.0076,
+            "ci": [
+              0.0021,
+              0.0272
+            ],
+            "catastrophic": 259,
+            "unparsed": 228,
+            "errors_api": 0,
+            "mae_rupees": 191269.74,
+            "visible_out": 284019,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "phi35mini": {
+      "llm_direct": {
+        "timing": {
+          "rows": 300,
+          "seconds_per_claim": 1.88,
+          "batch_sizes": [
+            4
+          ],
+          "peak_gib": 5.55,
+          "tokens_in_mean": 1320.8,
+          "tokens_out_mean": 31.4,
+          "stop": {
+            "eos": 299,
+            "fence": 0,
+            "length": 1
+          },
+          "parse_errors": 0,
+          "prompt_module_sha256": [
+            "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+          ]
+        },
+        "v1": {
+          "all": {
+            "n": 300,
+            "exact": 1,
+            "rate": 0.0033,
+            "ci": [
+              0.0006,
+              0.0186
+            ],
+            "catastrophic": 255,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 254194.22,
+            "visible_out": 9412,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 65887.25
+          },
+          "easy": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 76,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 367913.63,
+            "visible_out": 3197,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 1,
+            "rate": 0.01,
+            "ci": [
+              0.0018,
+              0.0545
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 200278.38,
+            "visible_out": 2972,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 91,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 194390.64,
+            "visible_out": 3243,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 1,
+            "rate": 0.0038,
+            "ci": [
+              0.0007,
+              0.0211
+            ],
+            "catastrophic": 229,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 262666.47,
+            "visible_out": 8661,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_wait": {
+          "all": {
+            "n": 300,
+            "exact": 1,
+            "rate": 0.0033,
+            "ci": [
+              0.0006,
+              0.0186
+            ],
+            "catastrophic": 256,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 256979.96,
+            "visible_out": 9412,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 67715.65
+          },
+          "easy": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 77,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 372021.43,
+            "visible_out": 3197,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 1,
+            "rate": 0.01,
+            "ci": [
+              0.0018,
+              0.0545
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 203182.88,
+            "visible_out": 2972,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 91,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 195735.57,
+            "visible_out": 3243,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 1,
+            "rate": 0.0038,
+            "ci": [
+              0.0007,
+              0.0211
+            ],
+            "catastrophic": 229,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 263175.91,
+            "visible_out": 8661,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_both": {
+          "all": {
+            "n": 300,
+            "exact": 1,
+            "rate": 0.0033,
+            "ci": [
+              0.0006,
+              0.0186
+            ],
+            "catastrophic": 257,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 257650.78,
+            "visible_out": 9412,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 69427.4
+          },
+          "easy": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 78,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 372528.63,
+            "visible_out": 3197,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 1,
+            "rate": 0.01,
+            "ci": [
+              0.0018,
+              0.0545
+            ],
+            "catastrophic": 88,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 203607.73,
+            "visible_out": 2972,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 0,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.037
+            ],
+            "catastrophic": 91,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 196815.98,
+            "visible_out": 3243,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 1,
+            "rate": 0.0038,
+            "ci": [
+              0.0007,
+              0.0211
+            ],
+            "catastrophic": 230,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 263528.96,
+            "visible_out": 8661,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        }
+      },
+      "pal": {
+        "timing": {
+          "rows": 268,
+          "seconds_per_claim": 37.32,
+          "batch_sizes": [
+            4
+          ],
+          "peak_gib": 8.31,
+          "tokens_in_mean": 1317.8,
+          "tokens_out_mean": 711.0,
+          "stop": {
+            "eos": 0,
+            "fence": 264,
+            "length": 4
+          },
+          "parse_errors": 161,
+          "prompt_module_sha256": [
+            "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+          ]
+        },
+        "v1": {
+          "all": {
+            "n": 268,
+            "exact": 5,
+            "rate": 0.0187,
+            "ci": [
+              0.008,
+              0.0429
+            ],
+            "catastrophic": 246,
+            "unparsed": 161,
+            "errors_api": 0,
+            "mae_rupees": 3212820720.7,
+            "visible_out": 190548,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 76760.0
+          },
+          "easy": {
+            "n": 94,
+            "exact": 1,
+            "rate": 0.0106,
+            "ci": [
+              0.0019,
+              0.0578
+            ],
+            "catastrophic": 86,
+            "unparsed": 51,
+            "errors_api": 0,
+            "mae_rupees": 6540930188.14,
+            "visible_out": 69297,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 88,
+            "exact": 1,
+            "rate": 0.0114,
+            "ci": [
+              0.002,
+              0.0616
+            ],
+            "catastrophic": 83,
+            "unparsed": 60,
+            "errors_api": 0,
+            "mae_rupees": 210167.49,
+            "visible_out": 62121,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 86,
+            "exact": 3,
+            "rate": 0.0349,
+            "ci": [
+              0.0119,
+              0.0976
+            ],
+            "catastrophic": 77,
+            "unparsed": 50,
+            "errors_api": 0,
+            "mae_rupees": 1736275953.76,
+            "visible_out": 59130,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 238,
+            "exact": 5,
+            "rate": 0.021,
+            "ci": [
+              0.009,
+              0.0482
+            ],
+            "catastrophic": 217,
+            "unparsed": 140,
+            "errors_api": 0,
+            "mae_rupees": 3507845025.69,
+            "visible_out": 164729,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_wait": {
+          "all": {
+            "n": 268,
+            "exact": 5,
+            "rate": 0.0187,
+            "ci": [
+              0.008,
+              0.0429
+            ],
+            "catastrophic": 246,
+            "unparsed": 161,
+            "errors_api": 0,
+            "mae_rupees": 3212822318.64,
+            "visible_out": 190548,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 78794.0
+          },
+          "easy": {
+            "n": 94,
+            "exact": 1,
+            "rate": 0.0106,
+            "ci": [
+              0.0019,
+              0.0578
+            ],
+            "catastrophic": 86,
+            "unparsed": 51,
+            "errors_api": 0,
+            "mae_rupees": 6540934164.41,
+            "visible_out": 69297,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 88,
+            "exact": 1,
+            "rate": 0.0114,
+            "ci": [
+              0.002,
+              0.0616
+            ],
+            "catastrophic": 83,
+            "unparsed": 60,
+            "errors_api": 0,
+            "mae_rupees": 210167.49,
+            "visible_out": 62121,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 86,
+            "exact": 3,
+            "rate": 0.0349,
+            "ci": [
+              0.0119,
+              0.0976
+            ],
+            "catastrophic": 77,
+            "unparsed": 50,
+            "errors_api": 0,
+            "mae_rupees": 1736275953.76,
+            "visible_out": 59130,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 238,
+            "exact": 5,
+            "rate": 0.021,
+            "ci": [
+              0.009,
+              0.0482
+            ],
+            "catastrophic": 217,
+            "unparsed": 140,
+            "errors_api": 0,
+            "mae_rupees": 3507845025.69,
+            "visible_out": 164729,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_both": {
+          "all": {
+            "n": 268,
+            "exact": 5,
+            "rate": 0.0187,
+            "ci": [
+              0.008,
+              0.0429
+            ],
+            "catastrophic": 246,
+            "unparsed": 161,
+            "errors_api": 0,
+            "mae_rupees": 3212822715.7,
+            "visible_out": 190548,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 78794.0
+          },
+          "easy": {
+            "n": 94,
+            "exact": 1,
+            "rate": 0.0106,
+            "ci": [
+              0.0019,
+              0.0578
+            ],
+            "catastrophic": 86,
+            "unparsed": 51,
+            "errors_api": 0,
+            "mae_rupees": 6540934164.41,
+            "visible_out": 69297,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 88,
+            "exact": 1,
+            "rate": 0.0114,
+            "ci": [
+              0.002,
+              0.0616
+            ],
+            "catastrophic": 83,
+            "unparsed": 60,
+            "errors_api": 0,
+            "mae_rupees": 211684.81,
+            "visible_out": 62121,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 86,
+            "exact": 3,
+            "rate": 0.0349,
+            "ci": [
+              0.0119,
+              0.0976
+            ],
+            "catastrophic": 77,
+            "unparsed": 50,
+            "errors_api": 0,
+            "mae_rupees": 1736275953.76,
+            "visible_out": 59130,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 238,
+            "exact": 5,
+            "rate": 0.021,
+            "ci": [
+              0.009,
+              0.0482
+            ],
+            "catastrophic": 217,
+            "unparsed": 140,
+            "errors_api": 0,
+            "mae_rupees": 3507845459.21,
+            "visible_out": 164729,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "qwen7": {
+      "llm_direct": {
+        "timing": {
+          "rows": 300,
+          "seconds_per_claim": 1.18,
+          "batch_sizes": [
+            4,
+            8
+          ],
+          "peak_gib": 7.32,
+          "tokens_in_mean": 1179.8,
+          "tokens_out_mean": 5.7,
+          "stop": {
+            "eos": 300,
+            "fence": 0,
+            "length": 0
+          },
+          "parse_errors": 0,
+          "prompt_module_sha256": [
+            "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+          ]
+        },
+        "v1": {
+          "all": {
+            "n": 300,
+            "exact": 10,
+            "rate": 0.0333,
+            "ci": [
+              0.0182,
+              0.0603
+            ],
+            "catastrophic": 247,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 67534.92,
+            "visible_out": 1717,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 45858.5
+          },
+          "easy": {
+            "n": 100,
+            "exact": 5,
+            "rate": 0.05,
+            "ci": [
+              0.0215,
+              0.1118
+            ],
+            "catastrophic": 81,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 74293.83,
+            "visible_out": 552,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 3,
+            "rate": 0.03,
+            "ci": [
+              0.0103,
+              0.0845
+            ],
+            "catastrophic": 82,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 56421.58,
+            "visible_out": 581,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 2,
+            "rate": 0.02,
+            "ci": [
+              0.0055,
+              0.07
+            ],
+            "catastrophic": 84,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 71889.36,
+            "visible_out": 584,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 10,
+            "rate": 0.0379,
+            "ci": [
+              0.0207,
+              0.0683
+            ],
+            "catastrophic": 221,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 69344.77,
+            "visible_out": 1510,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_wait": {
+          "all": {
+            "n": 300,
+            "exact": 10,
+            "rate": 0.0333,
+            "ci": [
+              0.0182,
+              0.0603
+            ],
+            "catastrophic": 249,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 69870.18,
+            "visible_out": 1717,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 50110.26
+          },
+          "easy": {
+            "n": 100,
+            "exact": 5,
+            "rate": 0.05,
+            "ci": [
+              0.0215,
+              0.1118
+            ],
+            "catastrophic": 81,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 77236.03,
+            "visible_out": 552,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 3,
+            "rate": 0.03,
+            "ci": [
+              0.0103,
+              0.0845
+            ],
+            "catastrophic": 83,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 59326.08,
+            "visible_out": 581,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 2,
+            "rate": 0.02,
+            "ci": [
+              0.0055,
+              0.07
+            ],
+            "catastrophic": 85,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 73048.43,
+            "visible_out": 584,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 10,
+            "rate": 0.0379,
+            "ci": [
+              0.0207,
+              0.0683
+            ],
+            "catastrophic": 222,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 69783.81,
+            "visible_out": 1510,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_both": {
+          "all": {
+            "n": 300,
+            "exact": 10,
+            "rate": 0.0333,
+            "ci": [
+              0.0182,
+              0.0603
+            ],
+            "catastrophic": 251,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 70485.33,
+            "visible_out": 1717,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 52441.77
+          },
+          "easy": {
+            "n": 100,
+            "exact": 5,
+            "rate": 0.05,
+            "ci": [
+              0.0215,
+              0.1118
+            ],
+            "catastrophic": 82,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 77737.03,
+            "visible_out": 552,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 3,
+            "rate": 0.03,
+            "ci": [
+              0.0103,
+              0.0845
+            ],
+            "catastrophic": 83,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 59750.92,
+            "visible_out": 581,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 2,
+            "rate": 0.02,
+            "ci": [
+              0.0055,
+              0.07
+            ],
+            "catastrophic": 86,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 73968.02,
+            "visible_out": 584,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 10,
+            "rate": 0.0379,
+            "ci": [
+              0.0207,
+              0.0683
+            ],
+            "catastrophic": 223,
+            "unparsed": 0,
+            "errors_api": 0,
+            "mae_rupees": 70134.51,
+            "visible_out": 1510,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        }
+      },
+      "pal": {
+        "timing": {
+          "rows": 300,
+          "seconds_per_claim": 30.38,
+          "batch_sizes": [
+            4,
+            8
+          ],
+          "peak_gib": 7.35,
+          "tokens_in_mean": 1201.8,
+          "tokens_out_mean": 677.1,
+          "stop": {
+            "eos": 0,
+            "fence": 300,
+            "length": 0
+          },
+          "parse_errors": 132,
+          "prompt_module_sha256": [
+            "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+          ]
+        },
+        "v1": {
+          "all": {
+            "n": 300,
+            "exact": 38,
+            "rate": 0.1267,
+            "ci": [
+              0.0937,
+              0.1691
+            ],
+            "catastrophic": 233,
+            "unparsed": 132,
+            "errors_api": 0,
+            "mae_rupees": 67404.07,
+            "visible_out": 203119,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 23780.24
+          },
+          "easy": {
+            "n": 100,
+            "exact": 13,
+            "rate": 0.13,
+            "ci": [
+              0.0776,
+              0.2098
+            ],
+            "catastrophic": 72,
+            "unparsed": 34,
+            "errors_api": 0,
+            "mae_rupees": 80453.02,
+            "visible_out": 65999,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 11,
+            "rate": 0.11,
+            "ci": [
+              0.0625,
+              0.1863
+            ],
+            "catastrophic": 81,
+            "unparsed": 49,
+            "errors_api": 0,
+            "mae_rupees": 73211.7,
+            "visible_out": 67952,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 14,
+            "rate": 0.14,
+            "ci": [
+              0.0853,
+              0.2214
+            ],
+            "catastrophic": 80,
+            "unparsed": 49,
+            "errors_api": 0,
+            "mae_rupees": 44709.56,
+            "visible_out": 69168,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 36,
+            "rate": 0.1364,
+            "ci": [
+              0.1002,
+              0.183
+            ],
+            "catastrophic": 207,
+            "unparsed": 115,
+            "errors_api": 0,
+            "mae_rupees": 69432.31,
+            "visible_out": 177187,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_wait": {
+          "all": {
+            "n": 300,
+            "exact": 38,
+            "rate": 0.1267,
+            "ci": [
+              0.0937,
+              0.1691
+            ],
+            "catastrophic": 234,
+            "unparsed": 132,
+            "errors_api": 0,
+            "mae_rupees": 70069.21,
+            "visible_out": 203119,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 24190.0
+          },
+          "easy": {
+            "n": 100,
+            "exact": 13,
+            "rate": 0.13,
+            "ci": [
+              0.0776,
+              0.2098
+            ],
+            "catastrophic": 73,
+            "unparsed": 34,
+            "errors_api": 0,
+            "mae_rupees": 83097.26,
+            "visible_out": 65999,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 11,
+            "rate": 0.11,
+            "ci": [
+              0.0625,
+              0.1863
+            ],
+            "catastrophic": 81,
+            "unparsed": 49,
+            "errors_api": 0,
+            "mae_rupees": 75931.89,
+            "visible_out": 67952,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 14,
+            "rate": 0.14,
+            "ci": [
+              0.0853,
+              0.2214
+            ],
+            "catastrophic": 80,
+            "unparsed": 49,
+            "errors_api": 0,
+            "mae_rupees": 47346.68,
+            "visible_out": 69168,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 36,
+            "rate": 0.1364,
+            "ci": [
+              0.1002,
+              0.183
+            ],
+            "catastrophic": 207,
+            "unparsed": 115,
+            "errors_api": 0,
+            "mae_rupees": 70334.95,
+            "visible_out": 177187,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "v2_both": {
+          "all": {
+            "n": 300,
+            "exact": 38,
+            "rate": 0.1267,
+            "ci": [
+              0.0937,
+              0.1691
+            ],
+            "catastrophic": 234,
+            "unparsed": 132,
+            "errors_api": 0,
+            "mae_rupees": 70069.21,
+            "visible_out": 203119,
+            "thinking": 0,
+            "cost_usd": 0.0,
+            "median_abs_err_rupees": 24190.0
+          },
+          "easy": {
+            "n": 100,
+            "exact": 13,
+            "rate": 0.13,
+            "ci": [
+              0.0776,
+              0.2098
+            ],
+            "catastrophic": 73,
+            "unparsed": 34,
+            "errors_api": 0,
+            "mae_rupees": 83097.26,
+            "visible_out": 65999,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "medium": {
+            "n": 100,
+            "exact": 11,
+            "rate": 0.11,
+            "ci": [
+              0.0625,
+              0.1863
+            ],
+            "catastrophic": 81,
+            "unparsed": 49,
+            "errors_api": 0,
+            "mae_rupees": 75931.89,
+            "visible_out": 67952,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "hard": {
+            "n": 100,
+            "exact": 14,
+            "rate": 0.14,
+            "ci": [
+              0.0853,
+              0.2214
+            ],
+            "catastrophic": 80,
+            "unparsed": 49,
+            "errors_api": 0,
+            "mae_rupees": 47346.68,
+            "visible_out": 69168,
+            "thinking": 0,
+            "cost_usd": 0.0
+          },
+          "all_excl_ambulance": {
+            "n": 264,
+            "exact": 36,
+            "rate": 0.1364,
+            "ci": [
+              0.1002,
+              0.183
+            ],
+            "catastrophic": 207,
+            "unparsed": 115,
+            "errors_api": 0,
+            "mae_rupees": 70334.95,
+            "visible_out": 177187,
+            "thinking": 0,
+            "cost_usd": 0.0
+          }
+        }
+      }
+    }
+  },
+  "dev_smoke": {
+    "dev_l12": {
+      "mistral7": {
+        "llm_direct": {
+          "timing": {
+            "rows": 12,
+            "seconds_per_claim": 2.06,
+            "batch_sizes": [
+              1
+            ],
+            "peak_gib": 4.28,
+            "tokens_in_mean": 1274.6,
+            "tokens_out_mean": 9.2,
+            "stop": {
+              "eos": 12,
+              "fence": 0,
+              "length": 0
+            },
+            "parse_errors": 0,
+            "prompt_module_sha256": [
+              "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+            ]
+          },
+          "v1": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 73709.29,
+              "visible_out": 111,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 58509.25
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 58272.07,
+              "visible_out": 38,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 74261.41,
+              "visible_out": 39,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 88594.38,
+              "visible_out": 34,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 73709.29,
+              "visible_out": 111,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_wait": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 73709.29,
+              "visible_out": 111,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 58509.25
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 58272.07,
+              "visible_out": 38,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 74261.41,
+              "visible_out": 39,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 88594.38,
+              "visible_out": 34,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 73709.29,
+              "visible_out": 111,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_both": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 73709.29,
+              "visible_out": 111,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 58509.25
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 58272.07,
+              "visible_out": 38,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 74261.41,
+              "visible_out": 39,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 88594.38,
+              "visible_out": 34,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 73709.29,
+              "visible_out": 111,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        "pal": {
+          "timing": {
+            "rows": 12,
+            "seconds_per_claim": 85.67,
+            "batch_sizes": [
+              1
+            ],
+            "peak_gib": 4.28,
+            "tokens_in_mean": 1297.6,
+            "tokens_out_mean": 1144.0,
+            "stop": {
+              "eos": 0,
+              "fence": 12,
+              "length": 0
+            },
+            "parse_errors": 10,
+            "prompt_module_sha256": [
+              "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+            ]
+          },
+          "v1": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 12,
+              "unparsed": 10,
+              "errors_api": 0,
+              "mae_rupees": 1047004.82,
+              "visible_out": 13728,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 1047004.82
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 476073.64,
+              "visible_out": 4641,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 1617936.0,
+              "visible_out": 4600,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 4,
+              "errors_api": 0,
+              "mae_rupees": null,
+              "visible_out": 4487,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 12,
+              "unparsed": 10,
+              "errors_api": 0,
+              "mae_rupees": 1047004.82,
+              "visible_out": 13728,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_wait": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 12,
+              "unparsed": 10,
+              "errors_api": 0,
+              "mae_rupees": 1047004.82,
+              "visible_out": 13728,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 1047004.82
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 476073.64,
+              "visible_out": 4641,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 1617936.0,
+              "visible_out": 4600,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 4,
+              "errors_api": 0,
+              "mae_rupees": null,
+              "visible_out": 4487,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 12,
+              "unparsed": 10,
+              "errors_api": 0,
+              "mae_rupees": 1047004.82,
+              "visible_out": 13728,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_both": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 12,
+              "unparsed": 10,
+              "errors_api": 0,
+              "mae_rupees": 1047004.82,
+              "visible_out": 13728,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 1047004.82
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 476073.64,
+              "visible_out": 4641,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 1617936.0,
+              "visible_out": 4600,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 4,
+              "errors_api": 0,
+              "mae_rupees": null,
+              "visible_out": 4487,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 12,
+              "unparsed": 10,
+              "errors_api": 0,
+              "mae_rupees": 1047004.82,
+              "visible_out": 13728,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      },
+      "phi35mini": {
+        "llm_direct": {
+          "timing": {
+            "rows": 12,
+            "seconds_per_claim": 2.23,
+            "batch_sizes": [
+              1
+            ],
+            "peak_gib": 2.83,
+            "tokens_in_mean": 1305.4,
+            "tokens_out_mean": 27.3,
+            "stop": {
+              "eos": 12,
+              "fence": 0,
+              "length": 0
+            },
+            "parse_errors": 0,
+            "prompt_module_sha256": [
+              "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+            ]
+          },
+          "v1": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 204897.33,
+              "visible_out": 328,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 83599.15
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 222282.08,
+              "visible_out": 40,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 280995.16,
+              "visible_out": 44,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 111414.75,
+              "visible_out": 244,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 204897.33,
+              "visible_out": 328,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_wait": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 204897.33,
+              "visible_out": 328,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 83599.15
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 222282.08,
+              "visible_out": 40,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 280995.16,
+              "visible_out": 44,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 111414.75,
+              "visible_out": 244,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 204897.33,
+              "visible_out": 328,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_both": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 204897.33,
+              "visible_out": 328,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 83599.15
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 222282.08,
+              "visible_out": 40,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 280995.16,
+              "visible_out": 44,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 111414.75,
+              "visible_out": 244,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 204897.33,
+              "visible_out": 328,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        "pal": {
+          "timing": {
+            "rows": 12,
+            "seconds_per_claim": 35.18,
+            "batch_sizes": [
+              1
+            ],
+            "peak_gib": 2.87,
+            "tokens_in_mean": 1327.4,
+            "tokens_out_mean": 513.2,
+            "stop": {
+              "eos": 0,
+              "fence": 12,
+              "length": 0
+            },
+            "parse_errors": 8,
+            "prompt_module_sha256": [
+              "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+            ]
+          },
+          "v1": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 8,
+              "errors_api": 0,
+              "mae_rupees": 625274.43,
+              "visible_out": 6159,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 58478.0
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 6660.0,
+              "visible_out": 2023,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 2,
+              "errors_api": 0,
+              "mae_rupees": 1207235.85,
+              "visible_out": 2054,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 79966.0,
+              "visible_out": 2082,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 8,
+              "errors_api": 0,
+              "mae_rupees": 625274.43,
+              "visible_out": 6159,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_wait": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 8,
+              "errors_api": 0,
+              "mae_rupees": 625274.43,
+              "visible_out": 6159,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 58478.0
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 6660.0,
+              "visible_out": 2023,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 2,
+              "errors_api": 0,
+              "mae_rupees": 1207235.85,
+              "visible_out": 2054,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 79966.0,
+              "visible_out": 2082,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 8,
+              "errors_api": 0,
+              "mae_rupees": 625274.43,
+              "visible_out": 6159,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_both": {
+            "all": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 8,
+              "errors_api": 0,
+              "mae_rupees": 625274.43,
+              "visible_out": 6159,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 58478.0
+            },
+            "easy": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 6660.0,
+              "visible_out": 2023,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 2,
+              "errors_api": 0,
+              "mae_rupees": 1207235.85,
+              "visible_out": 2054,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 79966.0,
+              "visible_out": 2082,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.2425
+              ],
+              "catastrophic": 11,
+              "unparsed": 8,
+              "errors_api": 0,
+              "mae_rupees": 625274.43,
+              "visible_out": 6159,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      },
+      "qwen7": {
+        "llm_direct": {
+          "timing": {
+            "rows": 12,
+            "seconds_per_claim": 1.72,
+            "batch_sizes": [
+              1
+            ],
+            "peak_gib": 5.53,
+            "tokens_in_mean": 1169.1,
+            "tokens_out_mean": 5.6,
+            "stop": {
+              "eos": 12,
+              "fence": 0,
+              "length": 0
+            },
+            "parse_errors": 0,
+            "prompt_module_sha256": [
+              "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+            ]
+          },
+          "v1": {
+            "all": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 110776.68,
+              "visible_out": 67,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 62401.38
+            },
+            "easy": {
+              "n": 4,
+              "exact": 1,
+              "rate": 0.25,
+              "ci": [
+                0.0456,
+                0.6994
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 129897.07,
+              "visible_out": 17,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 93270.16,
+              "visible_out": 23,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 109162.81,
+              "visible_out": 27,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 110776.68,
+              "visible_out": 67,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_wait": {
+            "all": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 110776.68,
+              "visible_out": 67,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 62401.38
+            },
+            "easy": {
+              "n": 4,
+              "exact": 1,
+              "rate": 0.25,
+              "ci": [
+                0.0456,
+                0.6994
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 129897.07,
+              "visible_out": 17,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 93270.16,
+              "visible_out": 23,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 109162.81,
+              "visible_out": 27,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 110776.68,
+              "visible_out": 67,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_both": {
+            "all": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 110776.68,
+              "visible_out": 67,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 62401.38
+            },
+            "easy": {
+              "n": 4,
+              "exact": 1,
+              "rate": 0.25,
+              "ci": [
+                0.0456,
+                0.6994
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 129897.07,
+              "visible_out": 17,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 93270.16,
+              "visible_out": 23,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 109162.81,
+              "visible_out": 27,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 10,
+              "unparsed": 0,
+              "errors_api": 0,
+              "mae_rupees": 110776.68,
+              "visible_out": 67,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        "pal": {
+          "timing": {
+            "rows": 12,
+            "seconds_per_claim": 46.2,
+            "batch_sizes": [
+              1
+            ],
+            "peak_gib": 5.53,
+            "tokens_in_mean": 1191.1,
+            "tokens_out_mean": 617.8,
+            "stop": {
+              "eos": 0,
+              "fence": 12,
+              "length": 0
+            },
+            "parse_errors": 6,
+            "prompt_module_sha256": [
+              "7c7520b11a1d307a3fe94375534f504ba0ffda1e7ff63d2372da2847729c466d"
+            ]
+          },
+          "v1": {
+            "all": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 9,
+              "unparsed": 6,
+              "errors_api": 0,
+              "mae_rupees": 27178.17,
+              "visible_out": 7414,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 18044.0
+            },
+            "easy": {
+              "n": 4,
+              "exact": 1,
+              "rate": 0.25,
+              "ci": [
+                0.0456,
+                0.6994
+              ],
+              "catastrophic": 2,
+              "unparsed": 2,
+              "errors_api": 0,
+              "mae_rupees": 1944.0,
+              "visible_out": 2202,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 32200.0,
+              "visible_out": 2350,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 1,
+              "errors_api": 0,
+              "mae_rupees": 42327.0,
+              "visible_out": 2862,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 9,
+              "unparsed": 6,
+              "errors_api": 0,
+              "mae_rupees": 27178.17,
+              "visible_out": 7414,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_wait": {
+            "all": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 9,
+              "unparsed": 6,
+              "errors_api": 0,
+              "mae_rupees": 27178.17,
+              "visible_out": 7414,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 18044.0
+            },
+            "easy": {
+              "n": 4,
+              "exact": 1,
+              "rate": 0.25,
+              "ci": [
+                0.0456,
+                0.6994
+              ],
+              "catastrophic": 2,
+              "unparsed": 2,
+              "errors_api": 0,
+              "mae_rupees": 1944.0,
+              "visible_out": 2202,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 32200.0,
+              "visible_out": 2350,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 1,
+              "errors_api": 0,
+              "mae_rupees": 42327.0,
+              "visible_out": 2862,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 9,
+              "unparsed": 6,
+              "errors_api": 0,
+              "mae_rupees": 27178.17,
+              "visible_out": 7414,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          },
+          "v2_both": {
+            "all": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 9,
+              "unparsed": 6,
+              "errors_api": 0,
+              "mae_rupees": 27178.17,
+              "visible_out": 7414,
+              "thinking": 0,
+              "cost_usd": 0.0,
+              "median_abs_err_rupees": 18044.0
+            },
+            "easy": {
+              "n": 4,
+              "exact": 1,
+              "rate": 0.25,
+              "ci": [
+                0.0456,
+                0.6994
+              ],
+              "catastrophic": 2,
+              "unparsed": 2,
+              "errors_api": 0,
+              "mae_rupees": 1944.0,
+              "visible_out": 2202,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "medium": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 4,
+              "unparsed": 3,
+              "errors_api": 0,
+              "mae_rupees": 32200.0,
+              "visible_out": 2350,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "hard": {
+              "n": 4,
+              "exact": 0,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.4899
+              ],
+              "catastrophic": 3,
+              "unparsed": 1,
+              "errors_api": 0,
+              "mae_rupees": 42327.0,
+              "visible_out": 2862,
+              "thinking": 0,
+              "cost_usd": 0.0
+            },
+            "all_excl_ambulance": {
+              "n": 12,
+              "exact": 1,
+              "rate": 0.0833,
+              "ci": [
+                0.0149,
+                0.3539
+              ],
+              "catastrophic": 9,
+              "unparsed": 6,
+              "errors_api": 0,
+              "mae_rupees": 27178.17,
+              "visible_out": 7414,
+              "thinking": 0,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "mcnemar_pal_v_direct": {
+    "mistral7 v1": {
+      "model": "mistral7",
+      "reading": "v1",
+      "n": 300,
+      "pal_right_direct_wrong": 3,
+      "pal_wrong_direct_right": 0,
+      "p_raw": 0.25,
+      "p_bh": 0.25,
+      "significant_bh": false,
+      "family_size": 6
+    },
+    "mistral7 v2_wait": {
+      "model": "mistral7",
+      "reading": "v2_wait",
+      "n": 300,
+      "pal_right_direct_wrong": 3,
+      "pal_wrong_direct_right": 0,
+      "p_raw": 0.25,
+      "p_bh": 0.25,
+      "significant_bh": false,
+      "family_size": 6
+    },
+    "phi35mini v1": {
+      "model": "phi35mini",
+      "reading": "v1",
+      "n": 268,
+      "pal_right_direct_wrong": 5,
+      "pal_wrong_direct_right": 1,
+      "p_raw": 0.21875,
+      "p_bh": 0.25,
+      "significant_bh": false,
+      "family_size": 6
+    },
+    "phi35mini v2_wait": {
+      "model": "phi35mini",
+      "reading": "v2_wait",
+      "n": 268,
+      "pal_right_direct_wrong": 5,
+      "pal_wrong_direct_right": 1,
+      "p_raw": 0.21875,
+      "p_bh": 0.25,
+      "significant_bh": false,
+      "family_size": 6
+    },
+    "qwen7 v1": {
+      "model": "qwen7",
+      "reading": "v1",
+      "n": 300,
+      "pal_right_direct_wrong": 36,
+      "pal_wrong_direct_right": 8,
+      "p_raw": 4.7e-05,
+      "p_bh": 0.000141,
+      "significant_bh": true,
+      "family_size": 6
+    },
+    "qwen7 v2_wait": {
+      "model": "qwen7",
+      "reading": "v2_wait",
+      "n": 300,
+      "pal_right_direct_wrong": 36,
+      "pal_wrong_direct_right": 8,
+      "p_raw": 4.7e-05,
+      "p_bh": 0.000141,
+      "significant_bh": true,
+      "family_size": 6
+    }
+  },
+  "_provenance": {
+    "script": "scripts\\run_b3_local.py",
+    "argv": [
+      "score"
+    ],
+    "git": {
+      "commit": "109874e4ecbd",
+      "dirty": true,
+      "branch": "lead/rslm"
+    },
+    "seed": 0,
+    "utc": "2026-11-28T17:07:17+00:00",
+    "versions": {
+      "python": "3.11.16",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.14.0+cu126",
+      "transformers": "5.16.1",
+      "pydantic": "2.13.5",
+      "duckdb": "1.5.5",
+      "lightgbm": "4.7.0"
+    },
+    "inputs": {
+      "data\\benchmarks\\b3\\test.json": {
+        "exists": true,
+        "bytes": 4604965,
+        "sha256": "9208db34f26c436e"
+      },
+      "data\\benchmarks\\b3\\dev.json": {
+        "exists": true,
+        "bytes": 923828,
+        "sha256": "b4b7100cfa3404f1"
+      },
+      "data\\benchmarks\\b3\\keys_v2.json": {
+        "exists": true,
+        "bytes": 50417,
+        "sha256": "27cde50b2621498c"
+      },
+      "results\\engine_rule_impact.json": {
+        "exists": true,
+        "bytes": 31413,
+        "sha256": "89af72bd92f6034f"
+      },
+      "runs\\b3_local_slm\\mistral7\\dev_l12_llm_direct.jsonl": {
+        "exists": true,
+        "bytes": 7225,
+        "sha256": "e493fdaab3dbb7bc"
+      },
+      "runs\\b3_local_slm\\mistral7\\dev_l12_pal.jsonl": {
+        "exists": true,
+        "bytes": 47721,
+        "sha256": "aac00cd0cffdc5bd"
+      },
+      "runs\\b3_local_slm\\mistral7\\test_llm_direct.jsonl": {
+        "exists": true,
+        "bytes": 182843,
+        "sha256": "55942e92aa99bbd5"
+      },
+      "runs\\b3_local_slm\\mistral7\\test_pal.jsonl": {
+        "exists": true,
+        "bytes": 1123954,
+        "sha256": "0380d128abe9030f"
+      },
+      "runs\\b3_local_slm\\phi35mini\\dev_l12_llm_direct.jsonl": {
+        "exists": true,
+        "bytes": 7461,
+        "sha256": "a8c38a2436f61c38"
+      },
+      "runs\\b3_local_slm\\phi35mini\\dev_l12_pal.jsonl": {
+        "exists": true,
+        "bytes": 24759,
+        "sha256": "31a78b68cbde286f"
+      },
+      "runs\\b3_local_slm\\phi35mini\\test_llm_direct.jsonl": {
+        "exists": true,
+        "bytes": 192750,
+        "sha256": "026fc8d904510ac1"
+      },
+      "runs\\b3_local_slm\\phi35mini\\test_pal.jsonl": {
+        "exists": true,
+        "bytes": 724339,
+        "sha256": "6eb11b6e07d7af95"
+      },
+      "runs\\b3_local_slm\\qwen7\\dev_l12_llm_direct.jsonl": {
+        "exists": true,
+        "bytes": 7025,
+        "sha256": "98ae1e7efa428624"
+      },
+      "runs\\b3_local_slm\\qwen7\\dev_l12_pal.jsonl": {
+        "exists": true,
+        "bytes": 31928,
+        "sha256": "2fa65878c3dffbea"
+      },
+      "runs\\b3_local_slm\\qwen7\\test_llm_direct.jsonl": {
+        "exists": true,
+        "bytes": 176122,
+        "sha256": "8c4505de82375760"
+      },
+      "runs\\b3_local_slm\\qwen7\\test_pal.jsonl": {
+        "exists": true,
+        "bytes": 827504,
+        "sha256": "c0c954827c4e004c"
+      }
+    }
+  }
+}

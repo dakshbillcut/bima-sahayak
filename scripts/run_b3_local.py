@@ -21,6 +21,7 @@ import functools
 import hashlib
 import importlib.util
 import json
+import statistics
 import subprocess
 import sys
 import time
@@ -54,7 +55,12 @@ MODELS = {
     "qwen7": ("Qwen/Qwen2.5-7B-Instruct", "a09a35458c702b33eeacc393d103063234e8bc28", 8),
     "mistral7": ("mistralai/Mistral-7B-Instruct-v0.3", "c170c708c41dac9275d15a8fff4eca08d52bab71", 8),
     "phi35mini": ("microsoft/Phi-3.5-mini-instruct", "2fe192450127e6a83f7441aef6e3ca586c338b77", 4),
+    # Exploratory, not in the design: Phi-3.5-mini unquantised (bf16), dev only, to check whether
+    # the stray digits in its 4-bit PAL identifiers ("total00_payable") come from quantisation.
+    "phi35mini_bf16": ("microsoft/Phi-3.5-mini-instruct",
+                       "2fe192450127e6a83f7441aef6e3ca586c338b77", 1),
 }
+UNQUANTISED = {"phi35mini_bf16"}
 
 
 @functools.cache
@@ -121,6 +127,8 @@ def _load_model(key: str):
         tok.pad_token = tok.eos_token
     q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16)
+    if key in UNQUANTISED:
+        q = None
     model = AutoModelForCausalLM.from_pretrained(rid, revision=rev, quantization_config=q,
                                                  device_map={"": 0}, dtype=torch.bfloat16)
     model.eval()
@@ -272,7 +280,8 @@ def score(_a) -> None:
                  "mcnemar_pal_v_direct": {}}
     for k, (rid, rev, b) in MODELS.items():
         res["models"][k] = {"id": rid, "revision": rev, "default_batch": b,
-                            "quantisation": "bitsandbytes 4-bit NF4, double quant, bf16 compute",
+                            "quantisation": ("none (bf16), exploratory, dev only" if k in UNQUANTISED
+                                             else "bitsandbytes 4-bit NF4, double quant, bf16 compute"),
                             "ran": any(f.parent.name == k for f in files)}
     for f in files:
         raw = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()]
@@ -294,6 +303,10 @@ def score(_a) -> None:
                              for s in STRATA}
             cell[reading]["all_excl_ambulance"] = an.cell(
                 [r for r in rows if r["claim_id"] not in ambulance])
+            errs = sorted(r["abs_err"] for r in rows if r["abs_err"] is not None)
+            # descriptive only (not in the design): MAE is dominated by a few absurd answers
+            cell[reading]["all"]["median_abs_err_rupees"] = (
+                round(statistics.median(errs), 2) if errs else None)
         bucket = res["test"] if setname == "test" else res["dev_smoke"].setdefault(setname, {})
         bucket.setdefault(key, {})[method] = cell
     labels, pvals, info = [], [], []
@@ -335,6 +348,8 @@ def main() -> None:
     sub.add_parser("score")
     a = ap.parse_args()
     if a.cmd == "generate":
+        if a.set == "test" and a.model in UNQUANTISED:
+            sys.exit("the unquantised check is dev only")
         if a.set == "test" and a.limit:
             sys.exit("test is run whole")
         generate(a)
