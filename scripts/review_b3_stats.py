@@ -27,7 +27,10 @@ Per reading, on the test set (run 0, default effort):
 5. the claims each of the four top arms got wrong, with the answer-key-audit
    and ambulance flags.
 
-Output: ``results/review_b3_stats.json``. Synthetic claims throughout.
+Output: ``results/review_b3_stats.json``. ``--v3`` scores the version-3 keys
+too (``data/benchmarks/b3/keys_v3.json``, the wording order; readings v1 to
+v3_both) and writes ``results/review_b3_stats_v3.json``. Synthetic claims
+throughout.
 """
 from __future__ import annotations
 
@@ -97,6 +100,12 @@ def arm_table(base: list[dict]) -> dict:
 
 
 def main() -> None:
+    global KEYS, OUT, READINGS
+    if "--v3" in sys.argv[1:]:
+        # The version-3 keys (wording order, owner 28 Nov 2026) beside v1 and v2.
+        KEYS = ROOT / "data" / "benchmarks" / "b3" / "keys_v3.json"
+        OUT = ROOT / "results" / "review_b3_stats_v3.json"
+        READINGS = ("v1", "v2_wait", "v2_both", "v3", "v3_both")
     rs = _module("rescore_b3_medical")
     stamp = json.loads(STAMP.read_text(encoding="utf-8"))
     kv2 = json.loads(KEYS.read_text(encoding="utf-8"))
