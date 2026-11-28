@@ -228,6 +228,71 @@ REVERTS = [
         '        grounds = Counter(g for r in rows for g in (r.get("denial_grounds") or []))',
         "tests/test_scorecard_awards.py -k json_string",
     ),
+    (
+        "22. Runners wrote results only at the end; A1 never wrote per-claim rows, "
+        "so an interruption lost every finished cell",
+        "scripts/run_a1_scaled.py",
+        '    with path.open("a", encoding="utf-8") as fh:\n'
+        "        for r in rows:\n"
+        '            fh.write(json.dumps({"arm": label, **r.__dict__}, default=str) + "\\n")',
+        "    return None  # the bug: rows held in memory and written only at the end",
+        "tests/test_a1_runner_rows.py",
+    ),
+    (
+        "23. Calls stopped by a run's --budget were scored as unparsed "
+        "(R5 PAL v4: 39% exact, 54% unparsed)",
+        "scripts/run_a1_scaled.py",
+        '    unsent = sum(1 for r in rows if (r.error or "").startswith("stopped: budget"))',
+        "    unsent = 0  # the bug: budget-stopped calls pass as unparsed",
+        "tests/test_a1_runner_unsent.py",
+    ),
+    (
+        "24. Two disclosure blocks on one page shared a period label, so year-to-date "
+        "and quarter figures could not be told apart",
+        "src/bima/scorecard/disclosures.py",
+        '            if v["form"] == form and v["line"] == "Health" and v.get("unit") == "count"\n'
+        '            and v.get("period_basis") != "ambiguous"}',
+        '            if v["form"] == form and v["line"] == "Health" and v.get("unit") == "count"}',
+        "tests/test_scorecard_disclosures.py -k ambiguous",
+    ),
+    (
+        "25. The scorecard said cashless approval time is 'not published by IRDAI or "
+        "insurers'; no source says so",
+        "scripts/build_scorecard.py",
+        '            "status": "not found in the NL forms or other disclosures read; no official "\n'
+        '                      "statement found that it is unpublished",',
+        '            "status": "not published by IRDAI or insurers",',
+        "tests/test_scorecard_gaps.py -k cashless",
+    ),
+    (
+        "26. dedupe_awards.py read a missing stamp as a fresh parse and moved its own "
+        "output over the kept original awards (14 Oct)",
+        "scripts/dedupe_awards.py",
+        '        sys.exit(f"{kept.name} exists but {STAMP.name} does not: cannot tell whether "\n'
+        "                 f\"{name} is a fresh parse or this script's output. "
+        'Refusing to move anything.")',
+        "        current.replace(kept)  # the bug: no stamp read as a fresh parse\n"
+        "        return kept",
+        "tests/test_dedupe_awards.py -k missing_stamp",
+    ),
+    (
+        "27. An A3 prompted arm cut short by its budget share was scored on the examples "
+        "it reached (165 of 351: 0.704, full arm 0.828)",
+        "scripts/analyse_a3_v2.py",
+        '            if r["n"] == n_test:\n'
+        '                prompted[r["arm"]] = r',
+        "            if True:  # the bug: an arm cut short by its budget counts\n"
+        '                prompted[r["arm"]] = r',
+        "tests/test_a3_v2_complete_arms.py",
+    ),
+    (
+        "29. Backspace bytes in TRAVEL_TERMS: 'travel' and 'trip' never matched, so "
+        "3 travel documents parsed as health specs",
+        "src/bima/parsing/wording_spec.py",
+        'TRAVEL_TERMS = re.compile(r"(?i)\\btravel|\\btrip\\b|overseas|passport|baggage")',
+        'TRAVEL_TERMS = re.compile(r"(?i)\x08travel|\x08trip\x08|overseas|passport|baggage")',
+        "tests/test_no_control_bytes.py -k wording_spec",
+    ),
 ]
 
 
