@@ -56,6 +56,7 @@ from ..schemas.claim import (
     Outcome,
 )
 from ..schemas.policy_spec import LimitBasis, PolicySpec
+from ..schemas.provenance import Evidence, Sourced
 from .ambulance import ruling as ambulance_ruling
 from .disease_synonyms import condition_match
 from .exclusions import clause_of, find_exclusions, line_exclusion_code
@@ -95,19 +96,62 @@ NON_PAYABLE_SOURCE = {
 }
 
 
-#: The differential-billing carve-out, as the policy wordings in the corpus
-#: carry it (19 of the 130 parsed documents, 17 of the 110 standalone
-#: hospitalisation products; ``results/review_rd.json``). IRDAI's own text of
-#: the June 2020 norm (IRDAI/HLT/REG/CIR/151/06/2020) is not held on disk and
-#: is listed as superseded in Annexure-6 of the 2024 Master Circular, so the
-#: quote is the wording's, and what binds a claim is the policy's own wording.
+#: IRDAI's June 2020 norms on proportionate deductions, "Modified Guidelines
+#: on Product filing in Health Insurance Business-Norms on Proportionate
+#: Deductions", IRDAI/HLT/REG/CIR/151/06/2020, 11 June 2020 (2 pages; held
+#: since 28 Nov 2026 as data/manual/irdai/regulations/Norms_on_Proportionate_
+#: Deductions_IRDAI-HLT-REG-CIR-151-06-2020.pdf, SHA-256 8b786b22...e938ec).
+#: Quoted verbatim; clauses 4 to 7 are on page 1, clause 8 on page 2
+#: (``tests/test_proportionate_norms_151.py`` checks each quote against the
+#: PDF). Clause 8 applies them to products filed from 1 October 2020 and to
+#: renewals from 1 April 2021. The 2024 Master Circular on Health Insurance
+#: Business lists the circular as superseded (Annexure-6, item 19) and its
+#: texts held do not restate it, so the engine applies the policy record and
+#: states what these clauses would change (``docs/REGULATORY_FINDINGS.md`` 5).
+IRDAI_151 = "IRDAI/HLT/REG/CIR/151/06/2020"
+IRDAI_151_CLAUSE_4 = (
+    "The following expenses are not allowed to be part of the definition of "
+    "'associate medical expenses'. a. Cost of pharmacy and consumables; b. Cost "
+    "of implants and medical devices c. Cost of diagnostics")
+IRDAI_151_CLAUSE_6 = (
+    "Insurers shall ensure that proportionate deductions are not applied in "
+    "respect of the hospitals which do not follow differential billing or for "
+    "those expenses in respect of which differential billing is not adopted "
+    "based on the room category. This shall be clearly specified in the policy "
+    "terms and conditions.")
+IRDAI_151_CLAUSE_7 = (
+    "Insurers are not permitted to apply proportionate deduction for 'ICU "
+    "charges' as different categories of ICU are not there.")
+IRDAI_151_STATUS = (
+    "The norm covers products filed from 1 October 2020 and renewals from "
+    "1 April 2021 (clause 8, p. 2); the 2024 Master Circular on Health "
+    "Insurance Business lists the circular as superseded.")
+
+#: The differential-billing carve-out (review D3): IRDAI's clause 6, which 19
+#: of the 130 parsed documents (17 of the 110 standalone hospitalisation
+#: products) carry in their own wording (``results/review_rd.json``).
 DIFFERENTIAL_BILLING_NORM = (
-    "Wordings that carry IRDAI's June 2020 norm say: \"Proportionate deduction "
-    "shall not be applied in respect of the hospitals which do not follow "
-    "differential billing or for those expenses in respect of which "
-    "differential billing is not adopted based on the room category\" (e.g. "
-    "Oriental ART & Surrogacy Policy, clause 5.13). Check your policy's "
-    "proportionate deduction clause.")
+    f"IRDAI's June 2020 norm says: \"{IRDAI_151_CLAUSE_6}\" ({IRDAI_151}, "
+    f"clause 6, p. 1). Wordings that carry it include the Oriental ART & "
+    f"Surrogacy Policy (clause 5.13, p. 16). {IRDAI_151_STATUS} Check your "
+    f"policy's proportionate deduction clause.")
+
+
+def _with_room_rule(spec: PolicySpec, field_name: str, value, clause: str,
+                    quote: str) -> PolicySpec:
+    """The same policy with one room-rent field set from an IRDAI clause, for
+    the alternative figure a warning states. Never the engine's answer."""
+    room = spec.room_rent.model_copy(update={field_name: Sourced(
+        value=value, confidence=1.0, extractor="alternative reading (warning only)",
+        evidence=[Evidence(doc_id=f"irdai:{IRDAI_151}", page=1, clause_id=clause,
+                           quote=quote)])})
+    return spec.model_copy(update={"room_rent": room})
+
+
+def _icu_rule(spec: PolicySpec) -> bool | None:
+    """The wording's answer to clause 7, or None when the record is silent."""
+    field = getattr(spec.room_rent, "proportionate_deduction_on_icu_stay", None)
+    return None if field is None or field.is_missing else bool(field.value)
 
 
 def _co_pay_applies(spec: PolicySpec, claim: ClaimInput) -> bool:
@@ -365,14 +409,9 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
 
     if room_ratio is not None and prop_applies:
         exempt_field = spec.room_rent.proportionate_deduction_excluded_heads
-        if exempt_field is None or exempt_field.is_missing:
+        default_heads = exempt_field is None or exempt_field.is_missing
+        if default_heads:
             exempt = ChargeHead.default_proportionate_exempt()
-            warnings.append(
-                "policy does not state which heads are exempt from proportionate "
-                "deduction; applied the common default (pharmacy, consumables, "
-                "implants, ambulance). This assumption is worth checking, it is "
-                "frequently the disputed point in ombudsman awards."
-            )
         else:
             exempt = set()
             for name in exempt_field.value or []:
@@ -394,7 +433,42 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
         base = sum((allowed_amount.get(id(ln), ln.amount) for ln in scalable), Decimal(0))
         prop_cut = r2(base * (Decimal(1) - room_ratio))
         p_clause, p_page = _first_evidence(prop)
-        if claim.hospital_differential_billing is False:
+        # IRDAI 151/06/2020 clause 7: the ICU charge itself is never scaled
+        # (excluded above). Whether an ICU stay above its cap scales the
+        # associated heads follows the wording; a silent record keeps the
+        # deduction (as every stored key does) and states the other figure.
+        icu_rule = _icu_rule(spec) if claim.icu_days > 0 else None
+        skipped = (icu_rule is False
+                   or claim.hospital_differential_billing is False)
+        if default_heads:
+            note = ""
+            if not skipped and any(ln.head is ChargeHead.INVESTIGATION for ln in scalable):
+                alt = adjudicate(_with_room_rule(
+                    spec, "proportionate_deduction_excluded_heads",
+                    sorted(h.value for h in exempt | {ChargeHead.INVESTIGATION}),
+                    "clause 4", IRDAI_151_CLAUSE_4), claim).payable_amount
+                note = (f" With diagnostics spared as well, this claim would pay "
+                        f"Rs {alt:,.2f}.")
+            warnings.append(
+                f"The policy record does not say which heads are exempt from "
+                f"proportionate deduction, so the engine spared pharmacy, "
+                f"consumables, implants and ambulance. IRDAI's June 2020 norm "
+                f"says: \"{IRDAI_151_CLAUSE_4}\" ({IRDAI_151}, clause 4, p. 1)."
+                f"{note} {IRDAI_151_STATUS} What binds the claim is the "
+                f"policy's own definition of associated medical expenses; check "
+                f"it, as this is often the disputed point in ombudsman awards.")
+        if icu_rule is False:
+            if prop_cut > 0:
+                _, i_page = _first_evidence(
+                    spec.room_rent.proportionate_deduction_on_icu_stay)
+                where = f" (p. {i_page})" if i_page else ""
+                warnings.append(
+                    f"The policy says proportionate deduction does not apply to "
+                    f"ICU charges{where}, as IRDAI's norm requires (\""
+                    f"{IRDAI_151_CLAUSE_7}\", {IRDAI_151}, clause 7, p. 1), so "
+                    f"none was applied to this ICU stay (it would have been "
+                    f"Rs {prop_cut:,.2f}); the ICU excess is still deducted.")
+        elif claim.hospital_differential_billing is False:
             if prop_cut > 0:
                 warnings.append(
                     f"The hospital does not follow differential billing by room "
@@ -419,6 +493,18 @@ def adjudicate(spec: PolicySpec, claim: ClaimInput) -> Adjudication:
                     f"services in every room category, the Rs {prop_cut:,.2f} "
                     f"proportionate deduction should not apply and the policy "
                     f"would pay up to that much more. {DIFFERENTIAL_BILLING_NORM}")
+            if claim.icu_days > 0 and icu_rule is None and prop_cut > 0:
+                alt = adjudicate(_with_room_rule(
+                    spec, "proportionate_deduction_on_icu_stay", False,
+                    "clause 7", IRDAI_151_CLAUSE_7), claim).payable_amount
+                warnings.append(
+                    f"This is an ICU stay. IRDAI's June 2020 norm says: \""
+                    f"{IRDAI_151_CLAUSE_7}\" ({IRDAI_151}, clause 7, p. 1). The "
+                    f"policy record does not say whether its proportionate "
+                    f"deduction applies to an ICU stay, so the engine applied it "
+                    f"(Rs {prop_cut:,.2f}); without it this claim would pay "
+                    f"Rs {alt:,.2f}. {IRDAI_151_STATUS} Check your policy's "
+                    f"room-rent clause for ICU.")
 
     # ---- 5. sub-limits ----------------------------------------------------
     si_value = _sum_insured(spec)
