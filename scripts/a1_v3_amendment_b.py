@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import a1_step5_scoring as sc  # noqa: E402
+import make_a1_step5_sets as s5  # noqa: E402
 from bima.assistant import conversation as conv  # noqa: E402
 from bima.assistant import tools  # noqa: E402
 from bima.assistant.scenario import is_scenario, read_inputs  # noqa: E402
@@ -124,8 +125,11 @@ def why_missed(x: dict, eng: dict) -> str:
 
 
 def main() -> None:
-    sha = file_sha(ITEMS)
     data = json.loads(ITEMS.read_text(encoding="utf-8"))
+    # The pre-registered hash is of the items (make_a1_step5_sets.sha256), as
+    # tests/test_a1_v3_sets.py checks it; the file bytes are recorded too.
+    sha = s5.sha256(data["items"])
+    assert sha == data["sha256_of_items"] == LOCKED_SHA, sha
     items = [x for x in data["items"] if x["set"] == "scenario" and x.get("complete")]
     assert len(items) == 75, len(items)
 
@@ -140,7 +144,7 @@ def main() -> None:
                    "treatment = bill - room (tools.run_scenario(bill_total=...))",
         "admission_date": TODAY.isoformat(), "city_tier": "tier1",
         "source_items": str(ITEMS.relative_to(ROOT)).replace("\\", "/"),
-        "source_items_sha256": sha,
+        "source_items_sha256_of_items": sha, "source_file_sha256": file_sha(ITEMS),
         "n": len(items), "n_changed": n_changed, "n_ask": n_ask,
         "engine": {x["id"]: {"old": x["scenario"]["engine"], "new": engines[x["id"]]}
                    for x in items},
