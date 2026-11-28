@@ -10,8 +10,11 @@ The top-up order is the one the corpus's own top-up wordings state, e.g.
 Niva Bupa Health Recharge (doc be42ae78d6ae4433, p. 21): "The Deductible ...
 shall be applied to the aggregate of all claims ... The claim amount assessed
 above would be deducted from the amount / sub-limit ... and Sum Insured".
-An ordinary indemnity product keeps the engine's original order (unchanged,
-so no B3/B7 key moves) but warns when the order changes the answer.
+An ordinary indemnity product kept the engine's original order until the
+owner's decision of 28 Nov 2026 made the wording order the default for every
+policy (``tests/test_engine_stage_order.py``). The ordinary-policy tests below
+therefore pin ``order=CAP_FIRST``, the old order they were written for, which
+stays reachable to reproduce the version-1 and version-2 keys.
 """
 from __future__ import annotations
 
@@ -20,7 +23,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from bima.engine.claims import adjudicate
+from bima.engine.claims import CAP_FIRST, adjudicate
 from bima.schemas.build import sourced
 from bima.schemas.claim import ChargeHead
 from bima.schemas.policy_spec import CoPay
@@ -44,12 +47,17 @@ def bill(amount: Decimal, **kw):
 
 def test_examiner_case_on_an_indemnity_spec_keeps_the_original_order_and_warns():
     """Unchanged arithmetic (pinned): Rs 5,00,000. The warning states Rs 700,000."""
-    r = adjudicate(topup_spec(None), bill(12 * L))
+    r = adjudicate(topup_spec(None), bill(12 * L), order=CAP_FIRST)
     assert r.payable_amount == Decimal("500000.00")
     order = [s.rule_id for s in r.steps]
     assert order.index("sum_insured_cap") < order.index("deductible")
     warn = [w for w in r.warnings if "order" in w and "700,000" in w]
     assert warn, r.warnings
+
+
+def test_a_typed_top_up_keeps_the_wording_order_under_cap_first():
+    r = adjudicate(topup_spec("super_top_up"), bill(12 * L), order=CAP_FIRST)
+    assert r.payable_amount == Decimal("700000.00")
 
 
 def test_super_top_up_applies_the_deductible_before_the_sum_insured_cap():
@@ -120,13 +128,13 @@ def test_indemnity_order_warning_covers_a_co_pay_when_the_cap_binds():
     """No deductible, 20% co-pay, bill 6 lakh on a 5 lakh cover: the engine
     pays 5 x 0.8 = 4 lakh; co-pay first, then the cap, pays min(4.8, 5) = 4.8."""
     spec = make_spec(sum_insured=5 * L, co_pay=CoPay(percent=Decimal("20")), proportionate=None)
-    r = adjudicate(spec, bill(6 * L))
+    r = adjudicate(spec, bill(6 * L), order=CAP_FIRST)
     assert r.payable_amount == Decimal("400000.00")
     assert [w for w in r.warnings if "order" in w and "480,000" in w], r.warnings
 
 
 def test_explicit_indemnity_type_behaves_as_before():
-    r = adjudicate(topup_spec("indemnity"), bill(12 * L))
+    r = adjudicate(topup_spec("indemnity"), bill(12 * L), order=CAP_FIRST)
     assert r.payable_amount == Decimal("500000.00")
 
 
