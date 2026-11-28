@@ -173,7 +173,8 @@ only when a test shows it is gone.
     claims (HEADLINE N-B3-12; the fair reading is N-B3-11); (c) **C3 claim
     `B3-20261111-00003`** moves 112,900.00 → 45,000.00 under the medical
     sub-limit while the two people confirmed the keyword reading their sheet
-    stated: a new disagreement for them to settle (N-C3-1d); (d) B7's letters v2
+    stated: listed for the owner and Amey to confirm, both notes already giving
+    45,000.00 as the medical figure (N-C3-1d); (d) B7's letters v2
     were priced by the keyword engine and are not re-priced (7 of 200 now
     disagree with the reference; N-B7-7).
 

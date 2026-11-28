@@ -253,7 +253,10 @@ def v2_scores(ids: list[str], forms: dict, names: list[str], adjudication: dict 
                 differ.append({"claim_id": i, "adjudicated": f"{ans[i]:.2f}",
                                "verdict": notes.get(i, {}).get("verdict"),
                                "engine_v1": keys[i]["v1"], f"engine_{reading}": keys[i][reading],
-                               "notes_state_v2_figure": {n: fig in t for n, t in per.items()}})
+                               "notes_state_v2_figure": {n: fig in t for n, t in per.items()},
+                               "status": ("listed for the owner and Amey to confirm (listed by the "
+                                          "lead, 28 Nov 2026); the recorded verdict stands until "
+                                          "they do")})
             cell["engine_v_adjudicated"] = {
                 "n": len(ans), "agree": len(agree), "ci": ci(len(agree), len(ans)), "differ": differ}
             cell["engine_v_adjudicated_without_flagged"] = {
@@ -296,9 +299,11 @@ def render_v2(v2: dict, names: list[str]) -> list[str]:
                 f"- {r}: `{d['claim_id']}`: adjudicated {d['adjudicated']} ({d['verdict']}, the "
                 f"keyword reading the sheet stated) v. the engine's {d[f'engine_{r}']} (v1 "
                 f"{d['engine_v1']}). The adjudicated verdict is kept as recorded. Each note's "
-                f"figure under the medical reading: {said}. **A new disagreement for the two "
-                "people to settle**: whether the claim, re-read under the medical sub-limit, is "
-                f"{d[f'engine_{r}']}.")
+                f"figure under the medical reading: {said}. **Listed for the owner and Amey to "
+                "confirm**: whether the claim, re-read under the medical sub-limit, is "
+                f"{d[f'engine_{r}']}"
+                + (" (both notes already give that figure)" if d["notes_state_v2_figure"]
+                   and all(d["notes_state_v2_figure"].values()) else "") + ".")
     return out
 
 

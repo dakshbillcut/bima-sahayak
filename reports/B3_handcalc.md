@@ -22,7 +22,7 @@ Owner: "Match the waiting-period disease list (and sub-limits) medically, using 
 | v2_wait: waiting-period list by cited disease group (sub-limits literal) | `B3-20261111-00093` 119760.00 → 0.00 | 39 / 40 [0.8712, 0.9956] | 39 / 40 [0.8712, 0.9956] | **40 / 40** [0.9124, 1.0] | 36 / 36 [0.9036, 1.0] |
 | v2_both: waiting periods and sub-limits by cited disease group (the engine now) | `B3-20261111-00003` 112900.00 → 45000.00, `B3-20261111-00093` 119760.00 → 0.00 | 38 / 40 [0.835, 0.9862] | 38 / 40 [0.835, 0.9862] | **39 / 40** [0.8712, 0.9956] | 35 / 36 [0.8583, 0.9951] |
 
-- v2_both: `B3-20261111-00003`: adjudicated 112900.00 (confirm, the keyword reading the sheet stated) v. the engine's 45000.00 (v1 112900.00). The adjudicated verdict is kept as recorded. Each note's figure under the medical reading: Daksh states it, Amey states it. **A new disagreement for the two people to settle**: whether the claim, re-read under the medical sub-limit, is 45000.00.
+- v2_both: `B3-20261111-00003`: adjudicated 112900.00 (confirm, the keyword reading the sheet stated) v. the engine's 45000.00 (v1 112900.00). The adjudicated verdict is kept as recorded. Each note's figure under the medical reading: Daksh states it, Amey states it. **Listed for the owner and Amey to confirm**: whether the claim, re-read under the medical sub-limit, is 45000.00 (both notes already give that figure).
 
 ## Person v. person disagreements (to settle together)
 
