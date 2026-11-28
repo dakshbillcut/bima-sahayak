@@ -123,7 +123,9 @@ def _engine(spec, bill, si, days, room=None, lang="en"):
 def test_a_question_with_the_inputs_runs_the_engine(question, lang, bill, si, days, room):
     spec = _spec()
     a = explain.answer(spec, question, today=TODAY)
-    want = _engine(spec, bill, si, days, room, lang)
+    # The typed bill is the total, room included (owner decision 28 Nov): the
+    # known answer is the form given that total.
+    want = _total(spec, bill, si, days, room, lang)
     assert a.route == "scenario" and a.lang == lang
     assert a.lock["passed"], a.lock
     run = [c for c in a.tool_calls if c["tool"] == "run_scenario"]
@@ -172,7 +174,7 @@ def test_the_ask_route_returns_the_engine_result_for_a_typed_scenario():
                              "today": TODAY.isoformat()})
     assert status == 200, body
     assert body["answer"]["route"] == "scenario"
-    assert body["result"] == _engine(_spec(), 120000, 500000, 3)["result"]
+    assert body["result"] == _total(_spec(), 120000, 500000, 3)["result"]
     status, body = dispatch("POST", "/api/assistant/ask",
                             {"policy": {"doc_id": CARE_HEART},
                              "question": "What is the room rent limit?"})
@@ -184,7 +186,7 @@ def test_the_template_turn_gives_the_engine_answer_with_a_policy_selected():
     r = conv.turn({"message": q, "_spec": _spec()}, today=TODAY)
     assert r["intent"] == "explain" and r["answer"]["route"] == "scenario"
     assert r["reply"]["source"] == "template" and r["reply"]["lock"]["passed"]
-    opt = _engine(_spec(), 120000, 500000, 3)["result"]["options"][0]
+    opt = _total(_spec(), 120000, 500000, 3)["result"]["options"][0]
     assert conv.inr(opt["you_pay"]) in r["reply"]["text"]
     assert any(c["tool"] == "run_scenario" for c in r["tool_calls"])
     r = conv.turn({"message": "What would I pay for a 4-day stay at ₹8,000 a day?",
