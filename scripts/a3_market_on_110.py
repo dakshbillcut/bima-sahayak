@@ -1,13 +1,14 @@
 """A3 market flags restated on the 110 standalone hospitalisation specs (L6).
 
-N-A3T-1 and the Terms to watch screen compare each policy with the 123
-in-patient specs of docs/TERM_FLAGS.md §1 (a file-name filter,
-``bima.terms.market.load_population``). Owner decision L6 restates coverage
+N-A3T-1 and, until 28 Nov, the Terms to watch screen compared each policy with
+the 123 in-patient specs of docs/TERM_FLAGS.md §1 (a file-name filter,
+``bima.terms.market._is_inpatient``). Owner decision L6 restates coverage
 figures on the 110 specs that results/spec_product_lines.json files under
 ``category == "hospitalisation"``. This script computes the market flags on
 both populations with the same rule (``Market.from_specs``, worse than >= 75%
-of the policies that state the term) and writes them side by side. It does not
-change the screen's population.
+of the policies that state the term) and writes them side by side. Since the
+owner's decision of 28 Nov the screen itself uses the 110
+(``bima.terms.market.population_files``); the 123 are kept here for comparison.
 
     python scripts/a3_market_on_110.py
 """

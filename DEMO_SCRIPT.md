@@ -300,7 +300,7 @@ figure is a measurement, not a test (`scripts/eval_a1_voice.py`).
 
 Open **Terms to watch**, click **Use the worked example** (Star Net Plus).
 
-> Three things. First, terms worse than most of the 123 in-patient policies we
+> Three things. First, terms worse than most of the 110 standalone hospitalisation policies we
 > have that state the same term: for this policy, none is in the worst
 > quarter, and it says so rather than inventing a warning. Second, clauses a
 > trained model thinks can be read against you. Two of us labelled 300
