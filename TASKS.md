@@ -35,23 +35,35 @@ they still say IN PROGRESS, this table is the current state.
 | C3 judgement notes (28 Nov) | `031223a`, lead/c3rec (`c3d1ae2`) | 4 confirm, 1 differ (00093); engine v. adjudicated 39/40, 36/36 without the ambulance-rule claims (N-C3-1c); waiting-period keyword finding computed, not applied (N-C3-2) |
 | B6 re-run on the adjudicated gold (28 Nov) | lead/b6adj (`c3afbef`) | retrained classifier macro-F1 0.347, micro 0.346; pre-labels 0.384, Sonnet 5.5 zero-shot 0.393; no flag supported, A3 unchanged (N-B6-8b, N-B6-11b, N-B6-12b) |
 | A1 fixes and the v3 test (28 Nov) | lead/a1fix, lead/a1-sex, lead/a1-scen, lead/a1-v3sets, `48f892a`, `395fb73` | v2: Haiku 5.5 fails P3, P4, P7 (N-A1-16); sex fill and scenario route; v3 (pre-registered, amendment A): passes P1–P5, P7, P10, fails P6 0.523, P8 0.444, P9 0.894; template stays the default (N-A1-21..27); $1.30 |
+| Examiner review (28 Nov) | lead/s1, lead/ra, lead/rawards, lead/rb, lead/rc, lead/rd, lead/rf, lead/rj, lead/rpaid; lead/assemble | 88-row response log, 101 paper-edit blocks, viva sheet, records (`reports/REPORT_REVIEW_RESPONSE.md`); Fable 5.2 CoT $10.38 |
 
 ### Open
 
 | Item | Owner of the work | Note |
 |---|---|---|
-| 2.6 A8 part 2: clean-unpack check of `dist/bima-laptop.zip`; the final tag | lead | — |
+| 2.6 A8 part 2: clean-unpack check of `dist/bima-laptop.zip`; the final tag | lead | clean-unpack check done (S1, 28 Nov; N-A8-1); final tag open |
 | ~~A1 v3 audit~~ **done 28 Nov** (`reports/A1_advisor.md` 6.8, `results/a1_v3_audit.json`) | lead | the drop is the explainer's keyword router (109 of 250 v3 wordings reach the field), not the gold (6/142 template, 15/358 Haiku wrong rows); verdict stands. **Next:** route by field (or widen the keywords), fix "ped" inside "capped", read every input of a typed scenario; then a fresh v4 set with `drop_doubtful=True`, pre-registered |
 | A1 next set (v4) | lead | scenario detection for "what's my share" and "out of my pocket"; Hindi के before कवर for the sum insured; "₹X room" with no "a day" as the room rent (found on v3 by amendment B's template run; **do not fix on the v3 items**). Then route explainer questions by field, fix "ped" in "capped", and build v4 with `drop_doubtful=True`, pre-registered |
 | ~~Owner decision: typed "bill"~~ **decided and built 28 Nov** | owner / lead | the total, room included (`lead/bill`; amendment B, prereg §5b, recorded after the v3 score) |
 | ~~Owner decision: waiting-period list~~ **decided and built 28 Nov** | owner / lead | matched medically with the cited ICD-10 table, sub-limits too (`lead/medmatch`; N-B3-11..13, N-B7-7, N-C3-1d, E5b) |
-| Confirm C3 00003 under the medical sub-limit | owner and Amey, 2-5 min | payable 45,000.00, the figure both notes already give for this reading (`reports/B3_handcalc.md`) |
-| Re-price B7 letters v2 on today's engine | lead | 7 letters were priced by the keyword engine; deduction F1 -0.006 until then (N-B7-7) |
+| ~~Confirm C3 00003 under the medical sub-limit~~ | owner and Amey, 2-5 min | Done 28 Nov: confirmed at 45,000.00 per the owner (N-C3-1e). Left: Amey to check the one rule (2 min) |
+| ~~Re-price B7 letters v2 on today's engine~~ | lead | Done 28 Nov (S1; N-B7-8) |
 | Rewrite pushed history to drop the Claude trailers | lead, after the final report (owner, 28 Nov) | force-push of `main`; every clone then needs a reset |
-| A3 market flags on the 110 (L6) | lead | population is still the 123 in-patient specs (N-A3T-1) |
-| L9 text | lead | `docs/REGULATORY_FINDINGS.md` §5 and `reports/A0b_engine_rules.md` still say only the 2016 guideline is held; the 2020 one is supplied (`PFG_2020_NOTE.md`: no rule); decision unchanged |
-| B7 letters v2 re-pricing | lead, before any new end-to-end B7 score | N-B7-6 |
+| A3 market flags on the 110 (L6) | lead | Restated (S1; `results/a3_market_flags_110.json`); switching the screen's population to the 110 is open (lead decision; `tests/test_terms_market.py` pins 123) |
+| ~~L9 text~~ | lead | Done (S1, `77f6167`) |
+| ~~B7 letters v2 re-pricing~~ | lead, before any new end-to-end B7 score | Done 28 Nov (S1; N-B7-8) |
 | A7 minimum-cover check | owner supplies the IRDAI Insurance Products Regulations 2024 PDF (5 min) | red flag "Cover v. regulatory minimum" stays "not checked" until then |
+| Examiner review: owner items | owner | `reports/REPORT_REVIEW_RESPONSE.md` section 6 (Amey's statement and the one rule; API credit; pages 1 to 6; title; figure sources; Fig 1.1 sources; repository availability; datasheet wording; three references; circular 151/06/2020; the 4 Care "unclear" documents) |
+| Examiner review: final suite and full revert harness | lead | restate "[TESTS]" and confirm 30/30 (`python scripts/verify_silent_bugs.py`) in the paper text (P65, P96) and HEADLINE N-RA-7 |
+| Examiner review: RSLM and RENC results | lead/rslm, lead/renc | fill [RSLM result] and [RENC result] in the response (P40, P95, O1c-1, O1c-2) |
+| Fable 5.2 structured JSON on B3, timed latency sub-run | lead, after the owner adds API credit | `python scripts/run_b3_review.py --method llm_structured --measured-from review_fable52_llm_cot` (estimate $8.92), then `python scripts/b3_review_grid.py`; latency sub-run $2.25, runner not written (RP) |
+| Owner: decide whether the wording order (deductible and co-pay before the cap) should become the default for all policies | owner | if yes, B3/B7 keys_v3 (18/300 test keys move) (RD) |
+| Parser: read spared heads from the associated-medical-expenses definition | lead | 30 products (RD) |
+| Optional: consumables-cover input | lead | 28 parsed documents offer one (RD) |
+| Non-payable matcher vocabulary | owner decision, then lead | "MRD charges" (List I "Medical records"), "N-95 mask" ("Mask"), "Respirometer" ("Spirometre"), "Food charges" are not matched; any change must be versioned: the B7 bill generator samples from this table (RAW) |
+| Engine rules the awards show missing | lead | waiting period on an enhanced sum insured; initial waiting period tested on onset date; sub-limits scoped by treatment (surgery versus chemotherapy); reasonable-and-customary limits (out of scope by design, say so) (RAW) |
+| Corpus: re-segment multi-award records | lead | GIC Mediclaim books (8/80 in the sample) (RAW) |
+| Datasheet "rate-limited" wording | owner decides (it is also the Hugging Face card) | replace with what the code did (RF) |
 | Owner's optional items | owner | REPORT_FOR_REVIEW, combined report, item 8 |
 
 ---

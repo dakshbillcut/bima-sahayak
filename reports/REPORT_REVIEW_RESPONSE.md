@@ -998,3 +998,30 @@ strengthens the viva. Time estimates are the agents'.
 14. **Decision: the non-payable matcher vocabulary** (A2; RAW). "MRD charges", "N-95 mask", "Respirometer" and "Food charges" are not matched; a fix touches the B7 bill generator's table and must be versioned.
 
 For the lead (not the owner): one full `python scripts/verify_silent_bugs.py` on main for the 30/30 claim (E3, X7, P65, P96); the full suite for "[TESTS]"; `runs/b7/SHA256SUMS` and `runs/b3_review/` copied to main before the B7 and B3 scripts run there (S1, RP); whether the A3 screen's market switches to the 110 (S1). For RSLM and RENC: their results fill the placeholders in P40, P95, O1c-1, O1c-2 and the viva note above.
+
+## Records applied (28 Nov, `lead/assemble`)
+
+The agents' record rows were applied as written, with these id changes: RC and RP both proposed N-B3-14 to N-B3-17;
+RP keeps them (Fable 5.2 CoT, McNemar 55 pairs, Fable 5.2 PAL v. direct, PAL v. direct with BH) and RC's rows are
+N-B3-18 to N-B3-21 (engine cost and latency, with the current file's 0.082 / 0.247 ms; cost per claim; cost and
+benefit; PAL effect with cost multiple). RB's new "G8" is G13 (G8 is the silent-bug row); RB's G9 and G10 are kept
+as superseded pre-fix rows beside G9b and G10b. Superseded rows are kept, with the reason in the supersession table.
+
+- `reports/HEADLINE_NUMBERS.md`: E2a, E2b, G9, G9b, G10, G10b, G11, G12, G13, N-B3-14 to N-B3-21, N-B7-8, N-C3-1e;
+  new section "Examiner review (28 Nov 2026)" with the addendum §1b cost-and-benefit table (Fable 5.2 CoT row
+  included), A2-awards, N-RD-1 to N-RD-5, N-RA-1 to N-RA-8, R-F4, R-I3, R-I4, N-A8-1; notes added to E3, G2, G3, G7,
+  G8b, W8, B4-1, B4-2, N-B7-7, N-B8-1, N-C3-1d, N-A3T-1; eight supersession rows.
+- `docs/PAPER_FACTS.md`: A3 Terms row (110), C3 medical row (40/40), B3/B7 re-keyed row (letters re-priced); §7
+  (transport and model IDs, every model run, B4 drafts); §9 (engine latency); §12 (gate study set); §19 (house
+  style); new §20d (A2 awards, D1 to D5 numbers, new references, the 5.6 BM25 correction).
+- `docs/LIMITATIONS.md`: Track A My claim item 5 (151/06/2020 still not on disk) and item 14 (c), (d); new items 15
+  to 18 (RD); Track B item 25 (A3 on the 110); new items 29 to 35 (RAW, RF, RC, RP); P2 (fixed), new P2b, P3 (gate
+  v2 note), new P3b.
+- `PROGRESS.md`: one "28 Nov: examiner review" entry; open items 2, 4, 5, 8 marked done (S1); "Open after this"
+  updated.
+- `TASKS.md`: Done row for the review; Open rows updated (A8 part 2, C3 00003, B7 re-pricing, A3 on the 110, L9) and
+  new rows (owner items, final suite and harness, RSLM and RENC, Fable 5.2 structured and latency, wording-order
+  decision, parser spared heads, consumables input, matcher vocabulary, missing engine rules, corpus re-segmentation,
+  datasheet wording).
+- `REPORT_FOR_REVIEW.md`: new "Report L2: 28 November 2026 (examiner review)"; combined report item 8 entry 1 updated
+  (00003 confirmed, letters re-priced, Amey's rule open).

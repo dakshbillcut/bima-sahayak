@@ -115,6 +115,20 @@ adjudication, B6 on the adjudicated gold and the A1 v2 and v3 tests are filled i
 
 ---
 
+### Report L2: 28 November 2026 (examiner review)
+
+The full response is `reports/REPORT_REVIEW_RESPONSE.md` (response log, paper changes, new evidence, viva answers,
+terminology, blocked items); each agent's file is in `reports/review/`. One line per agent, as each wrote it:
+
+* E10 → `reports/review/model_ids_table.md`; A4 → the N-RA-4 correction (Opus 5.5 PAL without the 11 flagged claims is 286/289 = 0.990). (RA)
+* A2 (RAW): engine run on 80 sampled real health awards under a committed design; 11 recomputable; engine = insurer 5/11, = Ombudsman 5/11; paper text for Sections 3, 7.2, 8 and 9 in reports/review/RAW.md.
+* B1 to B4, E6, X1, H6, H10 answered in `reports/review/RB.md`; new runs `results/gate_error_types.json`, `results/gate_interval_position.json` (no API, $0). The 704/704 underpayment result holds only on the one-template corpus; Figure 7.5's ≥ +50% bar must become +50% 161/176 and +100% 171/176. (RB)
+* RF (examiner review): F1-F9, H1-3, H5, H11-16, I1-I5, X2, X4, X5, X11, 1c text; evidence `a93f1c7`; $0.
+* J (terminology and writing): 89 exact OLD → NEW edits in `reports/review/RJ.md` (86-row terminology table). The Declaration and Acknowledgement pages are not in the supplied PDF; the owner applies E84 to E86 from the examiner's quotes. (RJ)
+* D1 to D5 (RD): no source for the stage order (a modelling choice); typed top-ups now deductible-first (examiner's case Rs 700,000); differential billing is a claim input (demo Rs 212,850 with "no"); Fig 7.2 variant Rs 148,275 / Rs 20,975; Annexure I has 146 items, consumables rider not handled; no key or headline moved (`results/review_rd.json`).
+* C1 to C4, O1b, X14, H4, H7 to H9 (RC) and O1a, G2 (RP, Fable 5.2 CoT $10.38; structured arm refused for lack of API credit).
+* RSLM and RENC (addendum §1c items 1 and 2): running; placeholders in the response.
+
 ### Combined report: the whole project, 28 November 2026
 
 #### 1. Merges and branches (report-back 1)
@@ -240,7 +254,7 @@ exceeded.**
 
 #### 8. What needs the owner, with the time each takes (report-back 8)
 
-1. *Done 28 Nov:* **C3/C4 adjudication with Amey** (34 of 36 C4 labels settled, N-C4-6; C3 4 confirm, 1 differ, N-C3-1c). The decisions it raised were taken on 28 Nov and are built: (i) a typed "bill" is the total, room included; (ii) waiting-period lists and sub-limits are matched medically with a cited ICD-10 table (N-B3-11..13, N-B7-7, N-C3-1d, E5b); (iii) the pushed history is rewritten after the final report. **Still open, 2-5 min:** the owner and Amey confirm C3 00003 at 45,000.00 under the medical sub-limit.
+1. *Done 28 Nov:* **C3/C4 adjudication with Amey** (34 of 36 C4 labels settled, N-C4-6; C3 4 confirm, 1 differ, N-C3-1c). The decisions it raised were taken on 28 Nov and are built: (i) a typed "bill" is the total, room included; (ii) waiting-period lists and sub-limits are matched medically with a cited ICD-10 table (N-B3-11..13, N-B7-7, N-C3-1d, E5b); (iii) the pushed history is rewritten after the final report. *Done 28 Nov:* C3 00003 confirmed at 45,000.00 under the medical sub-limit (owner; N-C3-1e); B7 letters v2 re-priced (N-B7-8). **Still open, 2 min:** Amey checks the one rule (the sheet's disease keywords mean the disease, not the literal word; it decides 00093 and 00003).
 2. Optional: read the 27 regenerated letters (N-C7-4; only deterministic checks so far), **about 80 min**.
 3. Optional: hand downloads for the scorecard (Care, Star and the others listed in `reports/W1_scorecard.md`), **about 20 min**.
 4. Optional: real benefit illustrations for A7 (none obtained; N-A7-2), **about 30 min**.

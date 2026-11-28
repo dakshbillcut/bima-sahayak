@@ -31,13 +31,13 @@ The lead owns `main` in `Desktop/bima-sahayak`. Subagents work in worktrees `Des
 **Open items** (the owner's are in REPORT_FOR_REVIEW, combined report item 8):
 
 1. *Done 28 Nov:* A1 step 5 merged (`11518e6`, N-A1-1..15); every A1 placeholder filled; `scripts/spend_reconciliation.py` re-run (S5, $315.27); paper rebuilt.
-2. A8 part 2: clean-unpack check of `dist/bima-laptop.zip` and the final tag (part 1 merged, `d1793cf`).
+2. *Done 28 Nov (S1):* clean unpack of `dist/bima-laptop.zip` in a fresh venv with only the demo requirements; two crashes fixed with tests (doctor: httpx; appeal letter: pymupdf); zip 432 files, sha256 `64ae81e1...` (built at `09e4c8d`). The final tag remains. (Was: A8 part 2: clean-unpack check and the final tag.)
 3. *Done 28 Nov (later; see below):* C3/C4 adjudication by the owner and Amey (30 clauses; 5 C3 judgement notes). Then run `python scripts/run_b6_human_eval.py` on the adjudicated gold and replace the interim-gold rows (N-C4-3, N-B6-8..12).
-4. A3 market flags still compare against the 123 in-patient specs, not the 110 of L6 (HEADLINE N-A3T-1; `tests/test_terms_market.py` pins 123).
-5. `docs/REGULATORY_FINDINGS.md` §5 and `reports/A0b_engine_rules.md` (L9) still say only the 2016 guideline is on disk. The 2020 one is supplied and `PFG_2020_NOTE.md` finds no rule, so the decision (range kept) stands; the text needs a line.
+4. *Done 28 Nov (S1):* A3 market flags restated on the 110: 16 / 110 (24 flags) v. 18 / 123 (27) (`results/a3_market_flags_110.json`); the screen still uses the 123. *(Was: A3 market flags still compare against the 123 in-patient specs, not the 110 of L6 (HEADLINE N-A3T-1; `tests/test_terms_market.py` pins 123).)*
+5. *Done 28 Nov (S1):* the 2020 guideline line written into REGULATORY_FINDINGS §5 and A0b §5 (no 'proportionate' in 194/07/2020; CIS row p. 44, definition item 39 p. 107 quoted). *(Was: `docs/REGULATORY_FINDINGS.md` §5 and `reports/A0b_engine_rules.md` (L9) still say only the 2016 guideline is on disk. The 2020 one is supplied and `PFG_2020_NOTE.md` finds no rule, so the decision (range kept) stands; the text needs a line.)*
 6. *Done (lead, 28 Nov):* the retrain's run records are at `bima-sahayak/runs/b6_b6_model_v2/`, the voice adapters at `bima-sahayak/models/voice_adapt/{encdec,dec}`, and `bima-trackB` was moved into `bima-sahayak` (`models/a3_v3`, `models/b6`, `runs/trackB_*`) and removed; the model cards give the new paths.
 7. *Done:* N-A1V-2 (scratch re-score) is superseded by N-A1-15, the official re-score with the same 28/30 and 24/30.
-8. B7 letters v2 must be re-priced with today's engine before any new end-to-end B7 score (N-B7-6).
+8. *Done 28 Nov (S1):* letters v2 re-priced with the medical match beside the locked file (`letters_v2_medical.json`); F1 restored (N-B7-8). (Was: B7 letters v2 must be re-priced before any new end-to-end B7 score.)
 9. *Done 28 Nov (later; v2 then v3, see below; the model still fails, now on P6, P8, P9):* A1's model path: the obvious prompt fix for P5 (summarise the fit report when the profile is complete) needs fresh dialogues, because the step-5 set is now spent (`reports/A1_advisor.md` §3).
 
 ### 28 Nov (later): A1 fixes and the v3 test, C3/C4 adjudication, B6 on the adjudicated gold (`lead/records`)
@@ -59,7 +59,37 @@ Commits on `lead/integ` after `109f2ee` (`git log --oneline 109f2ee..395fb73`). 
 * **C3 adjudicated** (`c4b0ec5`, `2a006ef`, `7ae35a6`): 4 confirm, 1 differ (`B3-20261111-00093`: the waiting-period list read as covering cholelithiasis, repudiated, 0.00 v. the engine's 119,760.00). Engine v. the adjudicated answer **39/40** [0.871, 0.996]; **36/36** [0.904, 1.0] without the 4 ambulance-rule claims (N-C3-1c). Finding (`b03c0d4`, `b9e79e3`; `results/b3_waitlist_medical_impact.json`): with the waiting-period list matched medically instead of by keyword, B3 test keys would move on 5/300 (dev 1/60, hard 2/100, B7 0/200), all already carrying the `calculus` audit flag; **not applied**, owner decision (N-C3-2).
 * **Spend:** all time **$317.74** (reconciliation re-run on `lead/integ` `b6b8d31`, `reports/SPEND_RECONCILIATION.md`): $18.00 before the ledger + $269.71 billed + $30.00 estimate + $0.04 open reservations; +$2.47 since S5 ($315.27): `A1_advisor` +$2.44 in the ledger ($17.13 → $19.58; the A1 v2 and v3 runs, whose runners record $0.97 and $1.30) and $0.04 open reservations. `A1_advisor` $19.58 settled + $0.04 reserved of $40.
 
-**Open after this:** the A1 v4 follow-ups (TASKS); the owner and Amey to confirm C3 00003 at 45,000.00 under the medical sub-limit; re-price B7 letters v2; rewriting pushed history to drop the Claude trailers (owner: after the final report). The typed-bill and medical-match decisions are built (above), and the v3 audit is done (A1_advisor 6.8).
+**Open after this:** the A1 v4 follow-ups (TASKS); Amey to check the one rule (disease keywords mean the disease), which decides 00093 and 00003; rewriting pushed history to drop the Claude trailers (owner: after the final report). The typed-bill and medical-match decisions are built (above), and the v3 audit is done (A1_advisor 6.8).
+
+### 28 Nov: examiner review (`reports/REPORT_REVIEW_RESPONSE.md`, `lead/assemble`)
+
+The examiner's findings (A1 to J) and the owner's addendum (O1a to O1c, X1 to X14) were answered by review agents in
+worktrees and merged into `lead/integ`: S1 (RUN_NEXT item 1), RA (A1, A3, A4, E1 to E10, G1 to G3, X3, X6 to X10,
+X12, X13), RAW (A2), RB (B1 to B4, E6, X1, H6, H10, gate fixes P2/P2b, gate v2), RC (C1 to C4, O1b, X14, H4, H7 to
+H9), RD (D1 to D5), RF (F1 to F9, H1 to H3, H5, H11 to H16, I1 to I5, X2, X4, X5, X11, 1c text), RJ (section J),
+RP (O1a, G2; paid). RSLM and RENC (addendum §1c items 1 and 2) are still running; their places are marked
+**[RSLM result]** and **[RENC result]**. The assembler merged the eleven files into one response (88-row log, 101
+paper-edit blocks of which 36 merge two or more agents, viva sheet, terminology table, blocked items) and applied
+the records rows (HEADLINE "Examiner review" section and G9 to G13, N-B3-14 to N-B3-21, N-B7-8, N-C3-1e; PAPER_FACTS
+§7, §9, §12, §19, §20d; LIMITATIONS Track A 15 to 18, Track B 29 to 35, P2, P2b, P3, P3b; TASKS; REPORT_FOR_REVIEW).
+
+* **New results ($10.38 paid, R_review; the rest local):** Fable 5.2 chain-of-thought 0.983 v1 / 0.993 v2_wait
+  (N-B3-14); grid and McNemar families (N-B3-15 to N-B3-17, N-RA-1 to N-RA-3); cost and engine time per claim
+  (N-B3-18 to N-B3-21; engine 0.082 ms); award sample 11/80 recomputable, engine = insurer 5/11 (A2-awards); gate
+  structural errors and the P2/P2b fixes (G9 to G13; v1 false alarms 0/7,220); top-up order and differential billing
+  in the engine (N-RD-1 to N-RD-5, E2a, E2b; no stored key moved); C3 00003 confirmed, 40/40 on both medical readings
+  (N-C3-1e); B7 letters re-priced (N-B7-8); A3 flags on the 110; laptop zip clean unpack (N-A8-1).
+* **Report errors found:** Opus 5.5 PAL without the 11 flagged claims is 99.0%, not 100% (N-RA-4); "+50% and
+  above" caught is 161/176 and 171/176, not all (G2); the demo uses BM25, not RRF (F1); single reader → two
+  annotators (X3); the stage order has no TPA source (D1).
+* **Test count and bug reverts:** RA reported the lead's run on main `2347b72` as 3,432 passed with 23/23 bug
+  reverts; 7 tests and 7 revert entries were added since. The lead restates both after the final suite and one full
+  `python scripts/verify_silent_bugs.py` ("[TESTS]" and "[lead: confirm after the final harness run]" in the
+  paper text).
+* **Open after this:** owner items in REPORT_REVIEW_RESPONSE section 6 (Amey's statement and the one rule; API
+  credit for the Fable 5.2 structured arm and the latency sub-run; pages 1 to 6; title; figure sources; Fig 1.1
+  sources; repository availability; datasheet wording; three references; circular 151/06/2020; wording-order
+  decision; the 4 Care "unclear" documents); RSLM and RENC results; the lead's final suite and harness run.
 
 ### RUNNING jobs
 

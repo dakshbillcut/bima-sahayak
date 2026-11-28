@@ -88,7 +88,11 @@ only when a test shows it is gone.
    `PFG_2020_NOTE.md`); a full-text search finds no "proportionate" and no list
    of exempt heads, and the guideline is itself superseded (Health MC 2024,
    Annexure-6, item 2), so it does not settle L9 either. The earlier line that
-   the 2020 guideline "was not supplied" is superseded.
+   the 2020 guideline "was not supplied" is superseded. *Updated 28 Nov
+   (review RD):* the June 2020 circular's own text (151/06/2020) is still not
+   on disk; the 2024 bodies held do not restate it (28 Nov search: no
+   'associate(d) medical expenses', 'differential billing' or 'proportionate
+   deduction').
 6. ~~**ICU charges are paid as billed.** ICU days are not checked against the
    ICU limit, and a bill with room lines at more than one rate uses the
    highest for every room day.~~ *Superseded 27 Nov (lead/product):* the ICU
@@ -170,13 +174,27 @@ only when a test shows it is gone.
     terms were left out with reasons, `LEFT_OUT`); (b) **models were scored on
     sheets that stated the sub-limit as a word test**, so the "both re-keyed"
     B3 scores mark wrong a model that followed its sheet on 3 test and 1 hard
-    claims (HEADLINE N-B3-12; the fair reading is N-B3-11); (c) **C3 claim
-    `B3-20261111-00003`** moves 112,900.00 → 45,000.00 under the medical
-    sub-limit while the two people confirmed the keyword reading their sheet
-    stated: listed for the owner and Amey to confirm, both notes already giving
-    45,000.00 as the medical figure (N-C3-1d); (d) B7's letters v2
-    were priced by the keyword engine and are not re-priced (7 of 200 now
-    disagree with the reference; N-B7-7).
+    claims (HEADLINE N-B3-12; the fair reading is N-B3-11); (c) C3 claim `B3-20261111-00003` moves 112,900.00 → 45,000.00 under the
+    medical sub-limit; the owner confirmed 45,000.00 for that reading (both
+    notes give it; N-C3-1e), while the two people's page verdict for the
+    keyword reading their sheet stated stays 112,900.00; Amey is to check the
+    rule; (d) B7's letters v2 were re-priced with the medical match beside the
+    locked file (N-B7-8). *(Was, before 28 Nov review: 00003 listed for the
+    owner and Amey to confirm; letters v2 not re-priced, N-B7-7.)*
+
+15. **The stage order is a modelling choice** (review RD, 28 Nov). Typed
+    top-ups take the deductible and co-pay before the cap; other policies keep
+    cap-first and are warned. 30 of 30 readable wording order clauses are
+    deductible-first, so cap-first may under-pay ordinary policies whose cap
+    binds (18 of 300 B3 test claims would move).
+16. **Differential billing is a claim input** (default unknown: deduction kept,
+    amount stated) (review RD).
+17. **No input for a consumables / claim-shield cover** (List I, or I-IV): the
+    engine deducts those lines regardless; 28 parsed documents offer such a
+    cover (review RD).
+18. **Parser: spared heads not read** for any of the 30 standalone products
+    whose wording defines associated medical expenses; two deductible misreads
+    (Care Supreme Enhance wording, Care CIS overseas note) (review RD).
 
 ### The appeal writer (A5)
 
@@ -543,6 +561,16 @@ names the file where the evidence is.
    saved, the run used the pre-dedup corpus, and the code of the day is not
    recoverable.
 
+29. **8 of 80 sampled health award records merge several awards** (one holds
+    104), so the K0 health count (3,254) counts records, not awards.
+    Re-segmentation not done (review RAW, 28 Nov).
+30. **The CIO book probe** (`src/bima/acquisition/cio_probe.py`) ran 6 parallel
+    requests with no delay and no CIO robots entry was recorded;
+    `docs/AWARD_CORPUS_DATASHEET.md` "robots.txt checked first, rate-limited"
+    is not supported by the repository (today robots.txt is 404) (review RF).
+31. **The shipped BM25 index carries per-award term counts including name
+    tokens** (R-I3) (review RF).
+
 ### Synthetic claims (A1, B3, B4, B7)
 
 9. **Synthetic, one layout family, no handwriting, hard-coded price bands with
@@ -572,6 +600,22 @@ names the file where the evidence is.
     (its truth already corrects the mask by name, so its results would not
     move); the frozen holdout 55/150; holdout v2 103/300; R7 21/60; the
     seed-11 basket 70/200.
+
+32. **Real Ombudsman awards cannot serve as a reference set for the engine**
+    (review RAW, 28 Nov): 11 of 80 sampled health awards state enough to
+    recompute one deduction; none states a UIN; most concern 2005 to 2014
+    public-sector Mediclaim versions not in the library; and Ombudsman figures
+    include discretion (ex gratia, tariff ceilings). Engine agreement on the
+    11: insurer 5, Ombudsman 5 (reports/A2_awards_engine_check.md).
+33. **Language-model latency was not measured** (review RC). The B3 runs used
+    the asynchronous Message Batches API, which records no per-request timing,
+    so the latency comparison in Table 7.1b is the engine's measured time
+    against 'not recorded'. Costs are batch prices (half the standard price)
+    computed from token counts and the price table in
+    `bima.llm.anthropic_direct`, not from an invoice.
+34. **Fable 5.2 structured JSON was not run on B3** (API credit exhausted on
+    28 Nov; estimate $8.92 to $11.49). LLM seconds per claim are not recorded
+    for B3 (Message Batches) (review RP).
 
 ### Models and statistics
 
@@ -614,6 +658,9 @@ names the file where the evidence is.
     shared ledger (to 25 Sep) is a reading of the old ledger, and the B4
     judge's 100 calls were never in a run's counter.
 
+35. **The A4 dev/test split was not committed before the first test scoring**
+    (R-F4) (review RF).
+
 ### Engineering items kept as limitations (from `PARKING_LOT.md`, 28 Nov)
 
 Lettered, not numbered, so other streams' new items above do not collide.
@@ -621,15 +668,14 @@ Lettered, not numbered, so other streams' new items above do not collide.
 P1. **Three metamorphic relations (MR2, MR8, MR11) have no planted-mutant
     test.** The other ten each kill one in `tests/test_metamorphic.py`; a
     relation never shown to fail could be vacuous.
-P2. **The gate's non-zero floor ignores the deductible.** On the frozen
-    benchmark cases it flags the engine's own (correct) payable of 0 in 40 of
-    660 (B3 dev, test, hard and B7), where a deductible larger than the
-    balance takes the payable to 0. G3 (synthetic soundness sweep) is
-    unaffected because the sweep never hits the case.
+P2. **Fixed 28 Nov (`b91aec1`).** The zero-payout check now accepts 0 when the deductible absorbs the smallest possible balance: 0 of 660 benchmark cases flagged (was 40 of 660; 24 of 300 on B3 test). *(Was: the gate's non-zero floor ignored the deductible and flagged the engine's correct payable of 0 in 40 of 660 benchmark cases.)*
+P2b. **Fixed 28 Nov (`742a22d`). v1 missed the ICU excess when proportionate deduction does not apply** (`_room_excess` counted the room head only), so it could flag a correct ICU payout: 1 of 2,000 fresh varied cases, 0 of 660 benchmark cases, none possible on the October corpus. Now 0 of 7,220 controls; known-answer test `test_v1_counts_the_icu_excess_without_proportionate_deduction`.
 P3. **The gate's lower deduction bound leaves out proportionate deduction
     even when the policy fixes it** (it applies and the exempt heads are
     stated), so the 72 room-breach claims keep intervals of median width
-    0.15 of the bill and over-payment inside that band is not caught.
+    0.15 of the bill and over-payment inside that band is not caught. Gate v2
+    (not the product gate) removes this looseness; see G11.
+P3b. **On varied policies the gate misses structural errors inside the uncertain band:** missed sub-limit 54/54, missed proportionate deduction 60/60, co-pay before deductible 48/56 (G10b). D_hi takes the smallest sub-limit in the policy whatever the diagnosis, so the lower end is loose whenever a policy has sub-limits.
 P4. **B4 scaled kept only the first three gate violations per claim**
     (`scripts/run_b4_scaled.py`), which makes two figures in `reports/05`
     irreproducible. B4 has not been re-run.
@@ -703,8 +749,9 @@ kits stay in the repository as future work.
     Since 27 Nov (owner decision L6) V1's scores and coverage figures are on
     the 110 and the 8 non-hospitalisation specs are out of the demo library
     (`reports/L6_library_restated.md`). The 110 is still agent-judged. A3's
-    term-flag market population ("123 in-patient", a file-name filter) and
-    B6's clause counts were not restated.
+    market flags are restated on the 110 in `results/a3_market_flags_110.json`
+    (16 / 110); the screen still uses the 123. B6's clause counts were not
+    restated.
 26. **Hand checks: two people for C3 and C4, one for C1, C2 and C7 (owner's
     statement, 26 Nov 2026, lead prompt L2; replaces the 25 Nov line that the
     owner did every check alone).** "Amey (co-author) did his C3 and C4
