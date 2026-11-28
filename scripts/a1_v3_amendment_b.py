@@ -111,9 +111,11 @@ def score(text: str, question: str, route: str | None, eng: dict, shown) -> dict
     return {"asks": asked, "by_engine": by_engine, "correct": asked or by_engine}
 
 
-def why_missed(x: dict) -> str:
+def why_missed(x: dict, eng: dict) -> str:
     """Why the template did not compute an item whose inputs are all stated."""
     q = x["question"]
+    if eng.get("ask"):
+        return "the room comes to the whole bill or more (asked, as the new rule says)"
     if not is_scenario(q):
         return "not detected as a scenario question (routed to the fields)"
     got, want = read_inputs(q).as_dict(), x["scenario"]["inputs"]
@@ -161,7 +163,7 @@ def main() -> None:
         base = (score(old["text"], q, (old.get("answer") or {}).get("route"),
                       x["scenario"]["engine"], None) if old else None)
         computed = new["route"] == "scenario"
-        miss = None if computed else why_missed(x)
+        miss = None if computed else why_missed(x, eng)
         tallies["computed"] += computed
         tallies["lock_passed"] += new["lock_passed"]
         tallies["by_engine_strict"] += strict["by_engine"]
