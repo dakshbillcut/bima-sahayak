@@ -1,0 +1,397 @@
+{
+ "policy": {
+  "policy_id": "c9baf8e38cb5b530",
+  "insurer": "aditya_birla_health",
+  "product_name": "Activ Health",
+  "uin": "ADIHLIP24102V052324",
+  "source": "library"
+ },
+ "lang": "en",
+ "source": "model",
+ "cached": false,
+ "note": null,
+ "notice": "Explains documents. Not legal or financial advice.",
+ "synthetic_note": "Worked examples use a made-up (synthetic) bill, not a real claim.",
+ "stored": false,
+ "model": "claude-opus-5-5",
+ "prompt_version": "saipol-v7",
+ "cost_usd": 0.022022,
+ "sections": [
+  {
+   "id": "covered",
+   "title": "What's covered",
+   "sentences": [
+    {
+     "text": "The policy covers day care treatment.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "It also covers AYUSH treatment, which means Ayurveda, Yoga, Unani, Siddha and Homeopathy.",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "We could not read from the policy whether it covers treatment at home, costs before a hospital stay (pre-hospitalisation), costs after a hospital stay (post-hospitalisation), or ambulance charges.",
+     "citations": []
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c7.p9",
+     "section": null,
+     "page": 12,
+     "quote": "ion to the same Illness / Injury. (4) Day Care Treatment: What is covered We shall cover the Medical Expenses i"
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c7.p15",
+     "section": null,
+     "page": 15,
+     "quote": "ard to any subsequent Policy Year. (10) Ayush Cover: What is covered We shall cover up to the limits as sp"
+    }
+   ],
+   "not_read": [
+    "Treatment at home",
+    "Pre-hospitalisation",
+    "Post-hospitalisation",
+    "Ambulance"
+   ],
+   "source": "model"
+  },
+  {
+   "id": "sum_insured",
+   "title": "Sum insured and limits",
+   "sentences": [
+    {
+     "text": "We could not read these from the policy's text: sum insured, restoration of sum insured, cumulative bonus.",
+     "citations": []
+    },
+    {
+     "text": "The full terms are in the policy wording and your policy schedule.",
+     "citations": []
+    }
+   ],
+   "citations": [],
+   "not_read": [
+    "Sum insured",
+    "Restoration of sum insured",
+    "Cumulative bonus"
+   ],
+   "source": "template"
+  },
+  {
+   "id": "room_icu",
+   "title": "Room rent and ICU",
+   "sentences": [
+    {
+     "text": "If you stay in a room above your room limit, the policy also cuts other hospital charges in the same proportion, which is called a proportionate deduction.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "These charges are not cut: pharmacy, consumables, implant and investigation.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "Your room limit is shown on your policy schedule.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "The room rent limit and the ICU limit could not be read from the policy text.",
+     "citations": []
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c7.p7",
+     "section": null,
+     "page": 12,
+     "quote": "If the Insured Person is admitted in a room category / limit that is higher than the one that is specified in the Policy Schedule / Product Benefit Table of this Policy, then the Insured Person shall bear a rateable proportion of the Room Rent (and the total Associated Medical Expenses, including surcharge or taxes thereon) in the proportion of the difference between the Room Rent of the entitled room category to the Room Rent actually incurred."
+    }
+   ],
+   "not_read": [
+    "Room rent limit",
+    "ICU limit"
+   ],
+   "source": "model"
+  },
+  {
+   "id": "copay_sublimits",
+   "title": "Co-pay and sub-limits",
+   "sentences": [
+    {
+     "text": "If you get treatment in a costlier zone than the one your policy is for, you pay a co-payment of 10% of the claim yourself.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "We could not read whether this policy has a deductible.",
+     "citations": []
+    },
+    {
+     "text": "We could also not read any sub-limits from the policy text.",
+     "citations": []
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c7.p28",
+     "section": null,
+     "page": 20,
+     "quote": "icable Zone Zone II Zone III Zone III Treatment taken at Zone I Zone II Zone I Co-payment applicable 10% 15% 25"
+    }
+   ],
+   "not_read": [
+    "Deductible",
+    "Sub-limits"
+   ],
+   "source": "model"
+  },
+  {
+   "id": "waiting",
+   "title": "Waiting periods",
+   "sentences": [
+    {
+     "text": "Treatment for certain listed diseases and procedures is not covered until you have had 24 months of continuous cover.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "If you chose the optional maternity cover, maternity expenses are covered only after a waiting period of 48 months.",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "We could not read the initial waiting period or the waiting period for pre-existing diseases from the policy text.",
+     "citations": []
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c9.p39",
+     "section": null,
+     "page": 54,
+     "quote": "listed Conditions, surgeries / treatments shall be excluded until the expiry of 24 months of continuous coverage"
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c9.p27",
+     "section": null,
+     "page": 50,
+     "quote": "What is covered Where Maternity Expenses is opted as an Optional Cover under this Policy, We will cover Maternity Expenses up to the Maternity Sum Insured specified in the Policy Schedule after a waiting period of 48 months"
+    }
+   ],
+   "not_read": [
+    "Initial waiting period",
+    "Pre-existing disease waiting period"
+   ],
+   "source": "model"
+  },
+  {
+   "id": "exclusions",
+   "title": "What's not covered",
+   "sentences": [
+    {
+     "text": "The policy lists 18 standard exclusions set by IRDAI, the insurance regulator, from Excl01 to Excl18.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "Some are waiting periods: Excl01 Pre-Existing Diseases, Excl02 Specified disease/procedure waiting period, and Excl03 30-day waiting period.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "Others are types of care: Excl04 Investigation and Evaluation, Excl05 Rest Cure, rehabilitation and respite care, Excl06 Obesity/Weight Control, Excl07 Change-of-Gender treatments, Excl08 Cosmetic or plastic surgery, and Excl09 Hazardous or Adventure sports.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "The list also has Excl10 Breach of law, Excl11 Excluded Providers, Excl12 Alcoholism, drug or substance abuse, Excl13 Treatments in establishments not covered, and Excl14 Dietary supplements and substances.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "The last ones are Excl15 Refractive Error, Excl16 Unproven Treatments, Excl17 Sterility and Infertility, and Excl18 Maternity.",
+     "citations": [
+      0
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c9.p39",
+     "section": null,
+     "page": 54,
+     "quote": "Pre-Existing Diseases (Code- Excl01) (Not applicable for Section C.IV.32 and Section C.V.34 – Personal Accident Cover (AD, PTD) a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of the number of months of continuous coverage after the date of inception of the first policy with Us, as specified"
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c9.p44",
+     "section": null,
+     "page": 56,
+     "quote": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered."
+    }
+   ],
+   "not_read": [],
+   "source": "model"
+  },
+  {
+   "id": "claims",
+   "title": "How to claim",
+   "sentences": [
+    {
+     "text": "We could not read from the policy how cashless pre-authorisation works, how and when to tell the insurer about an emergency or planned stay, or the rules for sending claim documents.",
+     "citations": []
+    },
+    {
+     "text": "One clause lists papers for some claims, such as a signed claim form, the original prescription from the treating doctor, and the original vaccination bill with its payment receipt.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "For the stem cell preservation benefit, the same clause asks for a copy of the stem cell banking receipt and a note confirming the stem cells were stored successfully.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "The policy also says the insurer may investigate a claim, and it sets time limits for finishing that investigation.",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c12.p25",
+     "section": null,
+     "page": 72,
+     "quote": "(1) Duly filled & signed claim form (2) Original Prescription from treating Medical Practitioner (3) Original Invoice for Vaccination and payment receipt Stem cell preservation benefit: (1) Copy of stem cell banking receipt (2) Procedure note / confirmation of successful preservation of stem cells II."
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c13.p12",
+     "section": null,
+     "page": 77,
+     "quote": "This investigation will be conducted within 15 days of the date of assigning the claim for investigation and not later than 6 months from the date of receipt of claim intimation."
+    }
+   ],
+   "not_read": [
+    "Cashless pre-authorisation",
+    "Telling the insurer (emergency)",
+    "Telling the insurer (planned)",
+    "Submitting claim documents"
+   ],
+   "source": "model"
+  },
+  {
+   "id": "renewal",
+   "title": "Renewal and portability",
+   "sentences": [
+    {
+     "text": "The policy says it will normally be renewed, except where there has been fraud or misrepresentation by the insured person.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "If you ask for changes when you renew, the insurer says it may check and assess those changes before agreeing to them.",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "You can choose to move (port) the policy to another insurer by applying to that insurer, and the whole policy must move along with all covered family members.",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "The text about how long before renewal you must apply to port is cut off on the page, so the full time limit could not be read.",
+     "citations": []
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c12.p1",
+     "section": null,
+     "page": 64,
+     "quote": "Renewal of Policy The policy shall ordinarily be renewable except on grounds of fraud, misrepresentation by the insured person."
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c12.p10",
+     "section": null,
+     "page": 66,
+     "quote": "We reserve Our right to carry out underwriting in relation to acceptance of request for changes on Renewal."
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c9.p66",
+     "section": null,
+     "page": 63,
+     "quote": "Portability The insured person will have the option to port the policy to other insurers by applying to such insurer to port the entire policy along with all the members of the family, if any, at least 45 days b"
+    }
+   ],
+   "not_read": [],
+   "source": "model"
+  },
+  {
+   "id": "top_flags",
+   "title": "The top flags",
+   "sentences": [
+    {
+     "text": "Co-payment (COSTS A LOT): A co-payment of 10% applies if you are treated in a costlier zone than your policy's.",
+     "citations": [
+      0
+     ]
+    },
+    {
+     "text": "Proportionate deduction (COSTS A LOT): If you stay in a room above your room limit, the policy also cuts other hospital charges in the same proportion (proportionate deduction). These charges are not cut: pharmacy, consumables, implant, investigation. Your room limit is on your policy schedule.",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Specified disease waiting period (COSTS SOME): The waiting period for specified diseases and procedures is 24 months.",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "clause_id": "c9baf8e38cb5:c7.p28",
+     "section": null,
+     "page": 20,
+     "quote": "icable Zone Zone II Zone III Zone III Treatment taken at Zone I Zone II Zone I Co-payment applicable 10% 15% 25"
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c7.p7",
+     "section": null,
+     "page": 12,
+     "quote": "If the Insured Person is admitted in a room category / limit that is higher than the one that is specified in the Policy Schedule / Product Benefit Table of this Policy, then the Insured Person shall bear a rateable proportion of the Room Rent (and the total Associated Medical Expenses, including surcharge or taxes thereon) in the proportion of the difference between the Room Rent of the entitled room category to the Room Rent actually incurred."
+    },
+    {
+     "clause_id": "c9baf8e38cb5:c9.p39",
+     "section": null,
+     "page": 54,
+     "quote": "listed Conditions, surgeries / treatments shall be excluded until the expiry of 24 months of continuous coverage"
+    }
+   ],
+   "not_read": [],
+   "source": "engine"
+  }
+ ]
+}

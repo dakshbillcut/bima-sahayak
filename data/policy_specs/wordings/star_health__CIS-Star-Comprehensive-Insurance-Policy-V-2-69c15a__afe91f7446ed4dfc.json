@@ -1,0 +1,621 @@
+{
+ "insurer": "star_health",
+ "product_name": "Star Comprehensive Insurance",
+ "uin": "SHAHLIP26044V092526",
+ "doc_id": "afe91f7446ed4dfc",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "50",
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": "ization treatment for a period exceeding three days II(11) Cumulative Bonus: The Insured Person will be eligible for Cumulative Bonus calculated at 50% or 100% of Basic Sum Insured as per the opted Sum Insured,",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "restoration",
+    "quote": "the Basic Sum Insured II(12) Automatic Restoration of Sum Insured: Automatic Restoration of the Basic Su",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "10",
+   "applies_when": "age_above_60",
+   "age_threshold": 60
+  },
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 13,
+    "clause_id": "co_pay",
+    "quote": "licy | UIN : SHAHLIP26044V092526 | CIS / COMP / V.5 / 2025 12 / 19 ii) \u0007Co-payment (It is a specified amount/ percentage of the admissible claim amount to be paid by policy holder/ insured This policy is subject to co-payment of 10% of each and every claim amount for fresh as well as renewal policies for Insured Persons whose age at the time of entry is 61 years and above. IV(2)(I) iii) \u0007Deductible (It is a specified",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "odern Treatments: Payable up to the specified limits II(4) Pre-Hospitalization: Medical Expenses incurred up to 60 days prior to the date of hospitalization II(5) Post-Hospitaliza",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "d up to 60 days prior to the date of hospitalization II(5) Post-Hospitalization: Medical expenses incurred for a period of 90 days from the date of discharge from the hospital II(6) Road Amb",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "day_care",
+    "quote": "Hospital beyond 24 hrs II(1)(i,ii,iii) Day Care Treatment: All day care procedures requiring less than 24 hours of hospitalization II(2) AYUSH Treatment: Covered up to Sum Insured II(3) Coverage for Mo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "ayush",
+    "quote": "than 24 hours of hospitalization II(2) AYUSH Treatment: Covered up to Sum Insured II(3) Coverage for Mo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "varicose",
+     "joint replacement",
+     "arthroplasty",
+     "intervertebral disc",
+     "disc prolapse",
+     "thyroid",
+     "lipoma"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 10,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 8,
+    "clause_id": "Excl02",
+    "quote": "Specified disease / procedure A. Expenses related to the treatment of the following listed Conditions, surgeries/ treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.8): following listed Conditions, surgeries/ treatments shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident B. In case of enhancement of Sum Insure",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 8,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation Excl 04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care Excl 05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity / Weight Control Excl 06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments Excl 07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery Excl 08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sport Excl 09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers Excl 11 Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "correction of eye sight due to refractive error less than 7.5 dioptres Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness Excl 16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization Excl 17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy and to the extent covered under Section II.14 ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the Policy Period Excl 18 Circumcision (unless necessar",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl 01 Any injuries/conditions which are Pre-existing conditions Sec",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02 Any claim arising out of Accidents that the Insured Person has caused i. intentionally or ii. by committing a crime / involved in it or iii. \u0007as a result of / in a state of drunkenness or addiction (drugs, alcohol) Sec",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 Insured Person engaging in Air Travel unless he/she flies as a fare-paying passenger on an aircraft properly licensed to carry passengers. For the purpose of this exclusion Air Travel means being in or on or boarding an aircraft for the purpose of flying therein or alighting there from Sec",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation Excl 04",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care Excl 05",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl06",
+    "quote": "Obesity / Weight Control Excl 06",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments Excl 07",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery Excl 08",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sport Excl 09",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl10",
+    "quote": "Breach of law Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers Excl 11 Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl13",
+    "quote": "a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl15",
+    "quote": "correction of eye sight due to refractive error less than 7.5 dioptres Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness Excl 16",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization Excl 17",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 5,
+    "clause_id": "Excl18",
+    "quote": "Maternity i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy and to the extent covered under Section II.14 ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the Policy Period Excl 18 Circumcision (unless necessar",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Excl 01 Any injuries/conditions which are Pre-existing conditions Sec",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 7,
+    "clause_id": "Excl02",
+    "quote": "Excl 02 Any claim arising out of Accidents that the Insured Person has caused i. intentionally or ii. by committing a crime / involved in it or iii. \u0007as a result of / in a state of drunkenness or addiction (drugs, alcohol) Sec",
+    "bbox": null
+   },
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 7,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 Insured Person engaging in Air Travel unless he/she flies as a fare-paying passenger on an aircraft properly licensed to carry passengers. For the purpose of this exclusion Air Travel means being in or on or boarding an aircraft for the purpose of flying therein or alighting there from Sec",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "afe91f7446ed4dfc",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "omatic Restoration of the Basic Sum Insured by 100% II(13) Delivery and New Born: Minimum Rs.15,000/- Maximum Rs.1,00,000/- based on the Sum Insured. Ne",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

@@ -1,0 +1,342 @@
+{
+ "insurer": "care_health",
+ "product_name": "Senior Health Advantage",
+ "uin": "CHIHLIP22223V012122",
+ "doc_id": "1e869a85ef88dfcd",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "25",
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": "olicy Year. Available for unrelated or same illness. 4. No Claim Bonus (NCB): Increase in 25% of Sum Insured for every claim free year, maximum up to 10",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "1e869a85ef88dfcd",
+     "page": 8,
+     "clause_id": "icu",
+     "quote": "below table Sr. No Sum Insured Room Category (Non ICU) ICU Category 1 2 3 For <Rs.5L For >=Rs.5L SI=5L-10L Single Private AC Room No Sub limit Twin Sharing Room No Sub-limit No Sub-limit Up to 2% of Sum Insured per day ii. Co-payment (It is a specified amount / percen",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": "Twin Sharing",
+   "evidence": [
+    {
+     "doc_id": "1e869a85ef88dfcd",
+     "page": 3,
+     "clause_id": "room_category",
+     "quote": "TS 1. Room Rent modification: Room Rent/ Room Category limit gets modified to Twin Sharing Room / Single Private Room/ No Sub-limit (as opted). 2. Sub-limit on Advance Te",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "30000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   {
+    "name": "knee replacement",
+    "limit": {
+     "basis": "absolute",
+     "amount": "40000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 7,
+    "clause_id": "cataract",
+    "quote": "ption 1 Sub limit Option 2 Treatment of Cataract - (SI <Rs.5L ) - up to Rs.30,000 per eye; - (SI=Rs.5L- Rs.10L ) – up to",
+    "bbox": null
+   },
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 7,
+    "clause_id": "knee replacement",
+    "quote": "– up to Rs.50,000 Treatment of Total Knee Replacement - (SI-Rs.1L) - Up to Rs.40,000 per knee; - (SI-Rs.2L) - Up to Rs.70,0",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "Sidha , Unani and Homeopathy, covered up to Sum insured. - Pre-hospitalization Medical Expenses and Post-hospitalization Medical Expenses – Pre-hospitalization - treatment prior to admission in hospital) of 60 days, covered up to Sum insured. Post-hospitalization - treatme",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 4,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "hospitalization Medical Expenses – Pre-hospitalization and Post-hospitalization Medical Expenses covered up to 30 days and 60 days respectively, Covered Up to Sum Insured. 19.Co",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "Sum insured. - Day-Care Treatments: All Day Care procedures requiring less than 24 hours of hospitalization (day care), covered up to Sum insured. - Advance Technology",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 2,
+    "clause_id": "ayush",
+    "quote": "t surgery, covered up to Sum Insured. - Ayush Treatment : In-patient Care/ Day Care Treatment taken for Ayurveda, Sidha , Unani and Homeopathy, covered up to Sum insured. - Pre-hospitalizatio",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "1e869a85ef88dfcd",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

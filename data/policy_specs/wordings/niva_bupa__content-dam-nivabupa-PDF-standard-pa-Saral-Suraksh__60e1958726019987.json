@@ -1,0 +1,318 @@
+{
+ "insurer": "niva_bupa",
+ "product_name": "Saral Suraksha Bima",
+ "uin": "NBHPAIP22153V012122",
+ "doc_id": "60e1958726019987",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 6,
+    "clause_id": "ayush",
+    "quote": "hospitalization due to accident, under AYUSH (as defined in IRDAI (Health Insurance) Regulations, 2016) systems of medicine shall be covered without any sub-limits. The following o",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 6,
+    "clause_id": "ambulance",
+    "quote": "road Ambulance subject to a maximum of Rs.2000/- per hospitalization. Note: The expenses",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no standard waiting-period sentence found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation (Code- Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code-Excl14) iii. Expenses incurred for treatment of accidental injuries which does not warrant hospitalization. iv. Any expenses incurred on Domici",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 7,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation (Code- Excl04) a) Expenses related to any admission primarily for diagnostics and evaluation purposes. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment.",
+    "bbox": null
+   },
+   {
+    "doc_id": "60e1958726019987",
+    "page": 7,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code-Excl14) iii. Expenses incurred for treatment of accidental injuries which does not warrant hospitalization. iv. Any expenses incurred on Domici",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": {
+   "value": 3,
+   "unit": "months"
+  },
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 3,
+    "clause_id": "child_entry_age_min",
+    "quote": "(ii) Parents and Parents-in-law. (iii) dependent Children (i.e. natural or legally adopted) between the age 3 months to 25 years. If the child above 18 years of age is",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_max": {
+  "value": {
+   "value": 25,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "60e1958726019987",
+    "page": 3,
+    "clause_id": "child_entry_age_max",
+    "quote": "(ii) Parents and Parents-in-law. (iii) dependent Children (i.e. natural or legally adopted) between the age 3 months to 25 years. If the child above 18 years of age is",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

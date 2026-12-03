@@ -1,0 +1,631 @@
+{
+ "insurer": "star_health",
+ "product_name": "Star Health Premier Insurance",
+ "uin": "SHAHLIP22226V012122",
+ "doc_id": "12a4b013d4e975a8",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 2,
+    "clause_id": "restoration",
+    "quote": "eeding three days II(15) 14. \u0007Automatic Restoration of Sum Insured: There shall be automatic restoration o",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "20",
+   "applies_when": "age_above_65",
+   "age_threshold": 65
+  },
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 8,
+    "clause_id": "co_pay",
+    "quote": "holder / insured) Each and every claim under the Policy shall be subject to a Copayment of 20% applicable to claim amount admissible and payable (Applicable for Insured persons whose age at the time of entry is above 65 years) II(24)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "12a4b013d4e975a8",
+     "page": 5,
+     "clause_id": "proportionate_deduction",
+     "quote": "er is less as provided by the Hospital / Nursing Home If Policy Holder chooses a higher room category above the eligibility defined in policy, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do no",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "12a4b013d4e975a8",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "n to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "on and maximum upto Rs.5,00,000/- per policy year II(8) 7. \u0007Pre-Hospitalization: Medical Expenses incurred up to 60 days prior to hospitalization II(9) 8. \u0007Post-Hospitalization : M",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "s incurred up to 60 days prior to hospitalization II(9) 8. \u0007Post-Hospitalization : Medical Expenses incurred up to 90 days after discharge from the hospital II(10) 9. \u0007Organ Donor Ex",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 2,
+    "clause_id": "ayush",
+    "quote": "enses incurred on hospitalization under AYUSH Treatment II(12) 11. \u0007Bariatric Surgery: Expenses incurred on hospitalization for bariatric surgical procedure and its complications thereof are payable up to the specified limits. II(13) 12.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "joint replacement",
+     "arthroplasty",
+     "intervertebral disc",
+     "disc prolapse",
+     "thyroid",
+     "lipoma"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 5,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases: Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 24 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/Procedure waiting period: Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.4): List of specific diseases/procedures 1. \u0007Treatment of Cataract and diseases of the anterior and posterior chamber of the Eye, Diseases of ENT, Diseases related to Thyroid, Benign diseases of the breast 2. \u0007Subcutaneous Benign Lumps, Sebaceous cyst, Dermoid cyst, Mucous cyst lip / cheek, Carpal Tu",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation Excl 04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation (except to the extent covered under Coverage II-18) and respite care Excl 05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control Excl 06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments Excl 07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery Excl 08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports Excl 09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers Excl 11 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13 11. \u0007",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments Excl 16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility Excl 17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity Excl 18",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Excl 01, Exclusion Code",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02 and Exclusion Code",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03. IV(26) Moratorium Period: After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation Excl 04",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation (except to the extent covered under Coverage II-18) and respite care Excl 05",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control Excl 06",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments Excl 07",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery Excl 08",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports Excl 09",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl10",
+    "quote": "Breach of law Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers Excl 11 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13 11. \u0007",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments Excl 16",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility Excl 17",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity Excl 18",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 13,
+    "clause_id": "Excl01",
+    "quote": "Excl 01, Exclusion Code",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 13,
+    "clause_id": "Excl02",
+    "quote": "Excl 02 and Exclusion Code",
+    "bbox": null
+   },
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 13,
+    "clause_id": "Excl03",
+    "quote": "Excl 03. IV(26) Moratorium Period: After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "12a4b013d4e975a8",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "cl 15 13. Unproven Treatments Excl 16 14. Sterility and Infertility Excl 17 15. Maternity Excl 18 Specific Exclusions 16. Circumcision (unless necessary for treatment of a dise",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

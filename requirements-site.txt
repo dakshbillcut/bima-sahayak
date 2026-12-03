@@ -1,0 +1,25 @@
+# What the LIVE SITE (the Hugging Face Space) installs. CPU only, no torch.
+#
+# The server itself is the standard library (prototype/app.py, run by
+# deploy/serve.py); the paid model calls use urllib (bima.llm.anthropic_direct).
+# Checked on 3 Dec 2026 by installing only this file into a clean venv and
+# running every endpoint (scripts/smoke_hf_space.py).
+
+# ---- the engine, the gate, every screen ----------------------------------
+pydantic==2.13.0          # policy and claim schemas
+uharfbuzz==0.57.0         # Hindi shaping for the appeal-letter PDF
+pdfplumber==0.11.4        # reading an uploaded PDF's text layer (schedule, bill, wording)
+httpx==0.28.1             # imported by bima.models.llm (the appeal letter's response type)
+
+# ---- the two small trained artefacts (Appeal screen) ---------------------
+# models/bm25 (past awards) and models/outcome (win chance), 3.5 MB together.
+# The 420 MB entailment model is NOT shipped: its readings of the offered
+# precedents are precomputed in data/precedents/entailment.json.
+numpy==2.3.4
+rank-bm25==0.2.2
+joblib==1.5.2
+scikit-learn==1.7.2
+lightgbm==4.6.0
+
+# ---- spend-ledger persistence across restarts (deploy/serve.py) -----------
+huggingface_hub==0.36.0

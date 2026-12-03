@@ -1,0 +1,60 @@
+{
+  "about": "The live site's demo flow (3 Dec 2026). Type these messages exactly, one at a time, in a new conversation; with BIMA_SITE_TODAY set to 'today' below, each turn is answered from the warmed cache ($0, instant). Synthetic household; Care Heart is a real parsed wording from the library. Warm with: python scripts/site_warm_cache.py --script data/site_demo/demo_script.json --run",
+  "today": "2026-12-03",
+  "steps": [
+    {
+      "route": "turn",
+      "session": "demo-find",
+      "lang": "en",
+      "messages": [
+        "Hi! I want health insurance for my family. Which policies should we look at?",
+        "Me 34, my wife 32 and our son 5",
+        "10 lakh",
+        "Rooms near us cost about 6000 a day",
+        "No, we are not planning another child",
+        "Private hospitals here charge about 2 times the government rate",
+        "Tell me more about the first policy on the list"
+      ]
+    },
+    {
+      "route": "ask",
+      "session": "demo-ask",
+      "policy": {
+        "doc_id": "c7129fd19a356f30"
+      },
+      "messages": [
+        "Is the room rent capped?",
+        "My mother already has diabetes. When will that be covered?",
+        "On a ₹3 lakh bill for 5 days at ₹6,000 a day with 5 lakh cover, what's my share?",
+        "मोतियाबिंद के ऑपरेशन के लिए कितना इंतज़ार करना होगा?"
+      ]
+    },
+    {
+      "route": "ask",
+      "session": "demo-guard",
+      "policy": {
+        "doc_id": "c7129fd19a356f30"
+      },
+      "messages": [
+        "Which medicine should I take for a fever?"
+      ]
+    },
+    {
+      "route": "call",
+      "path": "/api/site/policy/flags-explained",
+      "payload": {
+        "policy_id": "c9baf8e38cb5b530",
+        "lang": "en",
+        "include_document": true
+      }
+    },
+    {
+      "route": "call",
+      "path": "/api/site/policy/summary",
+      "payload": {
+        "policy_id": "c9baf8e38cb5b530",
+        "lang": "en"
+      }
+    }
+  ]
+}

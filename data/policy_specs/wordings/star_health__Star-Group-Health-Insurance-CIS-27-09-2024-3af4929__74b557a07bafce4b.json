@@ -1,0 +1,567 @@
+{
+ "insurer": "star_health",
+ "product_name": "Star Group Health Insurance",
+ "uin": "SHAHLGP23021V032223",
+ "doc_id": "74b557a07bafce4b",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 7,
+    "clause_id": "ayush",
+    "quote": "any amount in excess of this limit) AYUSH Treatment: Covered up to 25% of the sum insured subject to",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "varicose",
+     "intervertebral disc",
+     "disc prolapse",
+     "thyroid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "Specified disease/procedure waiting period A. Expenses related to the treatment of the following listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage | list (p.4): following listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first policy with us. This exclusion shall not be applicable for claims arising due to an accident. List of specific diseases/procedures Exc",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation Excl 04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care Excl 05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control Excl 06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments Excl 07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery Excl 08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports Excl 09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers Excl 11 Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments Excl 16 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai - 600 004. Phone: 044 - 4788 6666 Email: support@starhealth.in Website:www.starhealth.in |CIN: L66010TN",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility Excl 17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity Excl 18",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 ",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "List of specific diseases/procedures Excl 02 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai - 600 004. Phone: 044 - 4788 6666 Email: support@starhealth.in Website:www.starhealth.in",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Coverage under the policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer Excl 01 8 Financial limits of coverage i. Sub-limit (It is a pre-defined limit and the insurance company will not pay any amount in excess of this limit) AYUSH Treatment: Covered up to 25% of the sum insured subjec",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation Excl 04",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care Excl 05",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control Excl 06",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments Excl 07",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery Excl 08",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports Excl 09",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of law Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers Excl 11 Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 2,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments Excl 16 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai - 600 004. Phone: 044 - 4788 6666 Email: support@starhealth.in Website:www.starhealth.in |CIN: L66010TN",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility Excl 17",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity Excl 18",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 ",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "List of specific diseases/procedures Excl 02 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai - 600 004. Phone: 044 - 4788 6666 Email: support@starhealth.in Website:www.starhealth.in",
+    "bbox": null
+   },
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 7,
+    "clause_id": "Excl01",
+    "quote": "Coverage under the policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer Excl 01 8 Financial limits of coverage i. Sub-limit (It is a pre-defined limit and the insurance company will not pay any amount in excess of this limit) AYUSH Treatment: Covered up to 25% of the sum insured subjec",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "74b557a07bafce4b",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "Page 3 of 15 Sterility and Infertility Excl 17 Maternity Excl 18 Specific Exclusion Circumcision unless necessary for treatment of a disease n",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

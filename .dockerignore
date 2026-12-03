@@ -1,0 +1,9 @@
+# Staged as .dockerignore in dist/hf_space/. The staging folder holds only what
+# the site needs; this keeps stray local files out if someone builds it by hand.
+.env
+.env.*
+**/__pycache__
+**/*.pyc
+.git
+.pytest_cache
+.ruff_cache

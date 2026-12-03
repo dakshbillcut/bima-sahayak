@@ -1,0 +1,339 @@
+{
+ "insurer": "oriental",
+ "product_name": "Oriental ART & Surrogacy Policy",
+ "uin": "OICHLIP24174V012324",
+ "doc_id": "8bb4bb302e23536c",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "8bb4bb302e23536c",
+     "page": 7,
+     "clause_id": "room_rent",
+     "quote": "w: LIMITs / SUB-LIMITS Expenses covered Limits a. Room, Boarding and Nursing Expenses as provided by the Hospital /Nursing Home. Not exceeding 2% of the Sum Insured per day. b. Intensive Care Unit (ICU) expenses as provide",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "5",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "8bb4bb302e23536c",
+     "page": 7,
+     "clause_id": "icu",
+     "quote": "ng Home. Not exceeding 2% of the Sum Insured per day. b. Intensive Care Unit (ICU) expenses as provided by the Hospital/Nursing Home Not exceeding 5% of the Sum Insured per day. c. Surgeon, Anesthetist, Medical Practitioner, C",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": true,
+   "evidence": [
+    {
+     "doc_id": "8bb4bb302e23536c",
+     "page": 5,
+     "clause_id": "proportionate_deduction",
+     "quote": "son while undergoing treatment in a hospital. If the insured person chooses a higher room category above the eligibility defined in the policy, then proportionate deduction will apply on the Associated medical expenses in addition to the difference in room rent. Such Associated medical expenses do n",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "8bb4bb302e23536c",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "on to the difference in room rent. Such Associated medical expenses do not include cost of pharmacy and consumables, cost of implants and medical devices and cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": false,
+   "evidence": [
+    {
+     "doc_id": "8bb4bb302e23536c",
+     "page": 5,
+     "clause_id": "proportionate_icu",
+     "quote": "implants and medical devices and cost of diagnostics. Also, proportionate deduction shall not be applied on ICU charges. Proportionate deduction shall be applied on the f",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "8bb4bb302e23536c",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "8bb4bb302e23536c",
+    "page": 4,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "red is not admitted as a Day Care or inpatient. xxvii. PRE-HOSPITALISATION EXPENSES: means medical expenses incurred during the period upto 30 days prior to the date of admission in the hospital, provided th",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "8bb4bb302e23536c",
+    "page": 4,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "ization is admissible by the Insurance Company. xxviii. POST-HOSPITALISATION EXPENSES: means medical expenses incurred for a period upto 60 days from the date of discharge from the hospital, provided that",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "8bb4bb302e23536c",
+    "page": 8,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing Diseases - code –ExcI 01 a). Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity Weight Control Code – Excl 06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1. Surgery to be conducted is upon the advice of the Doctor. 2. The Surgery / Procedure conducted should be supported by clinical protocols 3. The member has to be 18 years of age or older and 4. Body Mass Index (BMI) a) greater than or equal to 40 b) gr",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "8bb4bb302e23536c",
+    "page": 8,
+    "clause_id": "Excl06",
+    "quote": "Obesity Weight Control Code – Excl 06 Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions: 1. Surgery to be conducted is upon the advice of the Doctor. 2. The Surgery / Procedure conducted should be supported by clinical protocols 3. The member has to be 18 years of age or older and 4. Body Mass Index (BMI) a) greater than or equal to 40 b) gr",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

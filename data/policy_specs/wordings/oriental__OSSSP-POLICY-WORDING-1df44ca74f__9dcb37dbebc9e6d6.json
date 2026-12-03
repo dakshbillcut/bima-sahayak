@@ -1,0 +1,492 @@
+{
+ "insurer": "oriental",
+ "product_name": "OSSSP",
+ "uin": "OICHLIP26035V012526",
+ "doc_id": "9dcb37dbebc9e6d6",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "10",
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 16,
+    "clause_id": "cumulative_bonus",
+    "quote": "ents only) xxviii NCB (Refer to clause 3.1.20) Option 1: Cumulative Bonus Cumulative Bonus: 10% per annum upto 100% of Sum insured Cumulative Bonus: 20",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 13,
+    "clause_id": "restoration",
+    "quote": "sured 100% of the Sum Insured xiv Restoration of the Sum Insured (Refer to clause3.1.17) Upto 3 times",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "deductible clause without a plausible amount: \"illness. Overall liability: The Company's liability is limited to a maximum of f\""
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "9dcb37dbebc9e6d6",
+     "page": 10,
+     "clause_id": "room_rent",
+     "quote": "r basis Individual, Floater, Floater - Floater basis ii Room, Boarding ,and Nursing Expenses as provided by the Hospital/Nursing Home. 1 % of the Sum Insured per day Upto 10 lakhs : - 1% of the Sum Insured per day",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "2",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "9dcb37dbebc9e6d6",
+     "page": 10,
+     "clause_id": "icu",
+     "quote": "Insured per day Actual expenses incurred per day iii Intensive Care Unit(ICU) Expenses as provided by the Hospital/Nursing Home. * 2% of the Sum Insured per day. Upto 10 lakhs: - 2%of the Sum Insured per day",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [
+   {
+    "name": "cataract",
+    "limit": {
+     "basis": "absolute",
+     "amount": "30000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   },
+   {
+    "name": "hysterectomy",
+    "limit": {
+     "basis": "absolute",
+     "amount": "50000",
+     "percent": null,
+     "per": "event"
+    },
+    "applies_to_codes": []
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 11,
+    "clause_id": "cataract",
+    "quote": "Page 11 of 64 vi Cataract Limit Upto 4 Lakhs Sum Insured: Upto ₹ 30,000/- (PER EYE) or actuals whichever is l",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 20,
+    "clause_id": "hysterectomy",
+    "quote": "Cholecystectomy ₹ 30,000 ₹ 40,000 8 Hysterectomy ₹ 40,000 ₹ 50,000 9 Internal congenital diseases, genetic diseases or disorders Per policy period 10% of Sum Insured, subject to a maximum of ₹ 50,000 Per policy period 10% of Sum Insured,",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 6,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "Insured is not admitted as a day care or in-patient. 2.42 PRE-HOSPITALISATION MEDICALEXPENSES means medical expenses incurred during the period up to 30 days for the PREMIUM Plan, 45 days for the ELITE Plan, and 90 da",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 7,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "talization is admissible by the Insurance Company. 2.43 POST-HOSPITALISATION EXPENSES means medical expenses incurred for a period upto60 days for the PREMIUM Plan, 90 days for the ELITE Plan, and 180 d",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 18,
+    "clause_id": "ayush",
+    "quote": "parately to each floater group xxxv AYUSH Coverage Upto 100% of the Sum Insured Upto 100% of",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "3000",
+   "percent": null,
+   "per": "policy_year"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 11,
+    "clause_id": "ambulance",
+    "quote": "road ambulance expenses incurred are payable as per the following limits for Individual and Family plans:  Up to ₹ 3,000 per illness  Up to ₹ 5,000 per Policy Year Subject to an admi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 38,
+    "clause_id": "Excl03",
+    "quote": "within 30days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no IRDAI standard exclusion code cited",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": {
+   "value": null,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 49,
+    "clause_id": "entry_age_min",
+    "quote": "pto ₹500lakhs 5.31 ENTRY AGE: There is no Minimum or Maximum entry age for new policyholders. The premium wil",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_max": {
+  "value": {
+   "value": null,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 49,
+    "clause_id": "entry_age_max",
+    "quote": "pto ₹500lakhs 5.31 ENTRY AGE: There is no Minimum or Maximum entry age for new policyholders. The premium wil",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_min": {
+  "value": {
+   "value": 1,
+   "unit": "days"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 3,
+    "clause_id": "child_entry_age_min",
+    "quote": "d below: A. Legally wedded spouse. B. Dependent Children (i.e. natural or legally adopted) between the ages of day one to 18 years. If the child above 18 years is financi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "child_entry_age_max": {
+  "value": {
+   "value": 18,
+   "unit": "years"
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 3,
+    "clause_id": "child_entry_age_max",
+    "quote": "d below: A. Legally wedded spouse. B. Dependent Children (i.e. natural or legally adopted) between the ages of day one to 18 years. If the child above 18 years is financi",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "sum_insured_options": {
+  "value": {
+   "amounts": [
+    "200000",
+    "300000",
+    "400000",
+    "500000",
+    "600000",
+    "700000",
+    "800000",
+    "900000",
+    "1000000",
+    "1200000",
+    "1500000",
+    "1800000",
+    "2000000",
+    "2500000",
+    "3000000",
+    "4000000",
+    "5000000",
+    "7500000",
+    "10000000",
+    "15000000",
+    "20000000",
+    "25000000",
+    "50000000"
+   ],
+   "min_amount": "200000",
+   "max_amount": "50000000",
+   "is_range": false,
+   "step": null
+  },
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 2, 3, 4, 5, 6, 7, 8, 9 and 10 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 3,4,5,6,7,8,9 and 10 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 3, 5, 7, 10, 12, 15, 18,20, 25,30,40 and 50 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 5,7,10,12,15,18, 20,25,30,40 and 50 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 7, 10, 15, 20, 25, 50, 75, 100, 150, 200, 250, and 500 lakhs",
+    "bbox": null
+   },
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 9,
+    "clause_id": "sum_insured_options",
+    "quote": "Coverage options of ₹ 10, 15, 20, 25, 50, 75, 100, 150, 200, 250, and 500 lakhs",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_cover": {
+  "value": "optional",
+  "evidence": [
+   {
+    "doc_id": "9dcb37dbebc9e6d6",
+    "page": 21,
+    "clause_id": "maternity_cover",
+    "quote": "ENSES AND NEWBORN BABY COVER UNDER ELITE AND ROYAL PLAN A. MATERNITY EXPENSES: The Company shall pay the Medical Expenses incurred as an In-patient for deliver",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

@@ -1,0 +1,31 @@
+{
+  "total_bytes": 442197902,
+  "records": {
+    "entailment": "build_records/entailment.json",
+    "outcome": "build_records/outcome.json",
+    "bm25": "build_records/bm25.json"
+  },
+  "artefacts": [
+    {
+      "name": "outcome",
+      "path": "outcome/model.joblib",
+      "sha256": "c16cc4c4580ec97d841296c1fe2ddbd44cfbffae3666d80d7d3663310621d344",
+      "bytes": 555852,
+      "base_model": null,
+      "trained_on": "B2 health awards, LightGBM (metadata) + isotonic calibration on held-out documents",
+      "created": "2026-10-13T18:52:30.443826+00:00",
+      "git_commit": "ec1423fc6372b2ba279fb93291bdb27082ed082a"
+    },
+    {
+      "name": "bm25",
+      "path": "bm25/index.pkl",
+      "sha256": "78b30d794b4abdc9e0da2b589652c73e58394dfcdcd4faf4530318dc900066b3",
+      "bytes": 2976996,
+      "base_model": null,
+      "trained_on": "health awards with a pleaded ground, exact-text duplicates removed; citation fields only",
+      "created": "2026-10-13T18:53:13.422383+00:00",
+      "git_commit": "ec1423fc6372b2ba279fb93291bdb27082ed082a"
+    }
+  ],
+  "_note": "Hugging Face Space subset: only these artefacts are shipped; the entailment model is not (its readings are precomputed in data/precedents/entailment.json)."
+}

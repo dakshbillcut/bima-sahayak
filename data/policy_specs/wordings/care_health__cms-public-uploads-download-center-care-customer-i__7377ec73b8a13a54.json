@@ -1,0 +1,539 @@
+{
+ "insurer": "care_health",
+ "product_name": "Care",
+ "uin": "CHIHLIP26055V092526",
+ "doc_id": "7377ec73b8a13a54",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 3,
+    "clause_id": "restoration",
+    "quote": "Insured gets exhausted in a Claim. The Recharge of Sum Insured so made, shall be available for same",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": {
+   "amount": "5000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 6,
+    "clause_id": "deductible",
+    "quote": "red towards In-Patient Treatment in an Emergency medical condition while on a foreign land. (Note – A Deductible of Rs. 5,000 is applicable per Claim) r r Up to SI Up to SI Up to SI or Rs. 20 Lacs Up to Rs. 20 Lacs r Up to SI Up to SI Clause 3.2.2 2. Worldwide OPD Cove",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment 10% is an increase or additional co-payment on top of a rate set elsewhere, not the rate on every claim"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": "Single Private Room",
+   "evidence": [
+    {
+     "doc_id": "7377ec73b8a13a54",
+     "page": 12,
+     "clause_id": "room_category",
+     "quote": "Annual Annual Annual Annual Clause 3.2.15 Room Rent Modification Non – ICU: Single Private Room ICU: No Limit Non – ICU: Single Private Room ICU: No Limit Non – ICU",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "Up to Sum Insured Clause 3.1.1(i) & Clause 3.1.1(ii) Pre-Hospitalization Medical Expenses & Post-Hospitalization Medical Expenses – indemnifies up to the Sum Insured, for medical expenses incurred 30 days immediately before hospitalization & 60 days immediately",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "Clause 3.1.1(ii) Pre-Hospitalization Medical Expenses & Post-Hospitalization Medical Expenses – indemnifies up to the Sum Insured, for medical expenses incurred 30 days immediately before hospitalization & 60 days immediately after discharge from hospital, respectively.",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "Hospitalization beyond 24 hours. Day Care Treatment – indemnifies up to the Sum Insured for the",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 4,
+    "clause_id": "ayush",
+    "quote": "lness / Injury during the Policy Year. AYUSH Treatments – indemnifies up to a specified amount towards M",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "maternity",
+    "months": 24,
+    "applies_to": [],
+    "exclusion_code": "Excl18"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 5,
+    "clause_id": "Excl18",
+    "quote": "Maternity Cover – We will pay up to a specified amount, for the Medical Expenses associated with Hospitalization of the Insured Person (aged 18 Years or above) for the delivery of a child, provided that : - The delivery occurs after the completion of a waiting period of 24 months",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation: (Code- Excl04)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care: (Code- Excl05)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control: (Code- Excl06)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: (Code- Excl07)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: (Code- Excl08)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code- Excl09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: (Code- Excl10)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: (Code- Excl11) 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code- Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: (Code- Excl15)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: (Code- Excl16)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: (Code- Excl17)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: (Code Excl18)",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation: (Code- Excl04)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care: (Code- Excl05)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control: (Code- Excl06)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: (Code- Excl07)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: (Code- Excl08)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code- Excl09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: (Code- Excl10)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: (Code- Excl11) 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl13",
+    "quote": "attached to such establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code- Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: (Code- Excl15)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: (Code- Excl16)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: (Code- Excl17)",
+    "bbox": null
+   },
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 13,
+    "clause_id": "Excl18",
+    "quote": "Maternity: (Code Excl18)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "base",
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 5,
+    "clause_id": "maternity_cover",
+    "quote": "e India. r r r r r Up to Sum Insured r r r Clause 3.1.14 Maternity Cover – We will pay up to a specified amount, for the Medical Expenses assoc",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": 24,
+  "evidence": [
+   {
+    "doc_id": "7377ec73b8a13a54",
+    "page": 5,
+    "clause_id": "maternity_waiting_months",
+    "quote": "provided that : - The delivery occurs after the completion of a waiting period of 24 months since the r r r r",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

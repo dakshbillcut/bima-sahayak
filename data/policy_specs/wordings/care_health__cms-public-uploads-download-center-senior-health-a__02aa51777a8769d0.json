@@ -1,0 +1,666 @@
+{
+ "insurer": "care_health",
+ "product_name": "Senior Health Advantage",
+ "uin": "CHIHLIP22223V012122",
+ "doc_id": "02aa51777a8769d0",
+ "source_kind": "wording",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "25",
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 10,
+    "clause_id": "cumulative_bonus",
+    "quote": "cal Expenses', 'Road Ambulance Cover'. 3.1.4 Benefit: No Claim Bonus (NCB): (iii) Recharge amount can be utilized for same illness as well as different Illnesses. At the end of each Policy Year, the Company will enhance the Sum Insured by 25% flat, on a cumulative basis, as a No Claim Bonus for eac",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "co-payment is optional (buyer's choice); not a product term"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "02aa51777a8769d0",
+     "page": 9,
+     "clause_id": "room_rent",
+     "quote": "ates 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum eligible Room Rent of the Insured Person payable by the Company is limited to 1% of the Sum Insured per day of Hospitalization Any amount accrued under “No",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "icu": {
+   "value": {
+    "basis": "pct_sum_insured",
+    "amount": null,
+    "percent": "1",
+    "per": "day"
+   },
+   "evidence": [
+    {
+     "doc_id": "02aa51777a8769d0",
+     "page": 9,
+     "clause_id": "icu",
+     "quote": "as 'No Sub-limit', it means that there is no b) Intensive Care Unit Charges (ICU Charges): iii. If the Policy Schedule states 'up to 1% of the Sum Insured per day' as eligible Room Rent, it means the maximum el",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "room_category": {
+   "value": "Single Private AC Room",
+   "evidence": [
+    {
+     "doc_id": "02aa51777a8769d0",
+     "page": 6,
+     "clause_id": "room_category",
+     "quote": "the Policy Schedule, for which premium is paid by the Policyholder 2.2.27. Single Private AC Room means an air conditioned room in a Hospital where a single patient along with",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": [
+    "pharmacy",
+    "consumables",
+    "implant",
+    "investigation"
+   ],
+   "evidence": [
+    {
+     "doc_id": "02aa51777a8769d0",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "Practitioner; 1. The following expenses shall not be part of 'associate medical expenses': b. Cost of implants and medical devices a. Cost of pharmacy and consumables; (a) Room, boarding, nursing and operation theatre expenses as charged by the Hospital where the Insured Person availed me",
+     "bbox": null
+    },
+    {
+     "doc_id": "02aa51777a8769d0",
+     "page": 5,
+     "clause_id": "associated_medical_expenses_definition",
+     "quote": "Cost of diagnostics",
+     "bbox": null
+    }
+   ],
+   "confidence": 1.0,
+   "extractor": "wording-regex"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 9,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "(I) Under Pre-hospitalization Medical Expenses, for a period of 60days immediately prior to the Insured Person's da",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 9,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "oon Sinuplasty D. Oral chemotherapy (II) Under Post-hospitalization Medical Expenses, for a period of 90 days immediately after the Insured Person's date of",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 8,
+    "clause_id": "day_care",
+    "quote": "the Policy Year. (ii) Benefit: Day Care Treatment: The Company will indemnify the Insured Person for Medical Exp",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 8,
+    "clause_id": "ayush",
+    "quote": "ticing license in respect of such AYUSH Treatments; and (vi) Benefit : Pre-Hospitalization Medical Expenses and Post-Hospitalization Medical Expenses The Company will indemnify the Insured Person (III) The Comp",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "hysterectomy",
+     "fibroid",
+     "myoma",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "sinusitis",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "osteoarthritis",
+     "joint replacement",
+     "arthroplasty",
+     "gout",
+     "nasal septum",
+     "septoplasty",
+     "curettage",
+     "tympanoplasty",
+     "mastoid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 17,
+    "clause_id": "Excl01",
+    "quote": "pre -existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 18,
+    "clause_id": "Excl02",
+    "quote": "listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.18): List of specific diseases/ procedures: 2. Surgical treatments for Benign ear, nose and throat (ENT) d i s o r d e r s a n d s u r g e r i e s (including but not limited to A d e n o i d e c t o m y , M a s t o i d e c t o m y , T o n s i l l e",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 18,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases: Code- Excl01 4.1. Standard Exclusions: (ii) Under Post-hospitalization Medical Expenses, for a period of 60 days immediately after the Insured Person's date of discharge from the Hospital and claim documents to be submitted within 30 days after completion of 60 days from the date of discharge from Hospital. b. In case of enhancement of sum insure",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Specific Waiting Period: Code- Excl02 a. Expenses related to the treatment of a pre -existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first policy with insurer. SENIOR HEALTH ADVANTAGE - UIN: CHIHLIP22223V012122 3. Benign Prostatic Hypertrophy",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30-day waiting period- Code- Excl03 a) E x p e n s e s r e l a t e d t o a n y a d m i s s i o n p r i m a r i l y f o r diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation: (Code- Excl04) b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The referred waiting period is made applicable to the enhanced sum insured in the event of granting higher sum insured subsequently. (b) Permanent Exclus",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments: (Code- Excl07) 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery: (Code- Excl08) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code- Excl14)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error: (Code- Excl15) Note: Refer Annexure – II of the Policy Terms & Conditions for list of excluded hospitals. Expenses for treatment directly arising from or consequent upon any Insured Person committing",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law: (Code- Excl10) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: (Code- Excl17) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers: (Code- Excl11)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports: (Code- Excl09)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments: (Code- Excl16) (i) Any type of contraception, sterilization Expenses related to sterility and infertility. This includes: (ii) Assisted Reproduction services including",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care: (Code- Excl05) treatment are excluded. a) E x p e n s e s r e l a t e d t o a n y admission primarily for enforced bed rest and not for receiving treatment. This also includes:",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control:(Code- Excl06) Expenses related to the surgical treatment of obesity that does not fulfill all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) T h e s u r g e r y / P r o c e d u r e conducted should be supported by clinical protocols 3) The member has to be 18 years of",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity: (Code Excl18) (iv) Reversal of sterilization artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 5. Any expenses incurred on external prosthesis, corrective devices",
+    "is_standard": true,
+    "permanent": true
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 17,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases: Code- Excl01 4.1. Standard Exclusions: (ii) Under Post-hospitalization Medical Expenses, for a period of 60 days immediately after the Insured Person's date of discharge from the Hospital and claim documents to be submitted within 30 days after completion of 60 days from the date of discharge from Hospital. b. In case of enhancement of sum insure",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 17,
+    "clause_id": "Excl02",
+    "quote": "Specific Waiting Period: Code- Excl02 a. Expenses related to the treatment of a pre -existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first policy with insurer. SENIOR HEALTH ADVANTAGE - UIN: CHIHLIP22223V012122 3. Benign Prostatic Hypertrophy",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 18,
+    "clause_id": "Excl03",
+    "quote": "30-day waiting period- Code- Excl03 a) E x p e n s e s r e l a t e d t o a n y a d m i s s i o n p r i m a r i l y f o r diagnostics and evaluation purposes only are excluded. b) Any diagnostic expenses which are not related or not incidental to the current diagnosis and",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 18,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation: (Code- Excl04) b. This exclusion shall not, however, apply if the Insured Person has Continuous Coverage for more than twelve months. c. The referred waiting period is made applicable to the enhanced sum insured in the event of granting higher sum insured subsequently. (b) Permanent Exclus",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments: (Code- Excl07) 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof. (Code- Excl12)",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery: (Code- Excl08) Expenses related to any unproven treatment, services and supplies for or in connection with any treatment. Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness.",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure (Code- Excl14)",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error: (Code- Excl15) Note: Refer Annexure – II of the Policy Terms & Conditions for list of excluded hospitals. Expenses for treatment directly arising from or consequent upon any Insured Person committing",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl10",
+    "quote": "Breach of law: (Code- Excl10) Expenses related to any treatment necessitated due to participation as a professional in hazardous or adventure sports, including but not limited to, para-jumping, rock climbing, mountaineering, rafting, motor racing, horse racing or scuba diving, hand gliding, sky diving, deep-sea diving.",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: (Code- Excl17) Expenses for cosmetic or plastic surgery or any treatment to change appearance unless for reconstruction following an Accident, Burn(s) or Cancer or as part of medically necessary treatment to remove a direct and immediate health risk to the insured. For this to be considered a medical necessity, it must be certified by the",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers: (Code- Excl11)",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports: (Code- Excl09)",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl13",
+    "quote": "establishments or where admission is arranged wholly or partly for domestic reasons. (Code- Excl13)",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments: (Code- Excl16) (i) Any type of contraception, sterilization Expenses related to sterility and infertility. This includes: (ii) Assisted Reproduction services including",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care: (Code- Excl05) treatment are excluded. a) E x p e n s e s r e l a t e d t o a n y admission primarily for enforced bed rest and not for receiving treatment. This also includes:",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 19,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control:(Code- Excl06) Expenses related to the surgical treatment of obesity that does not fulfill all the below conditions: 1) Surgery to be conducted is upon the advice of the Doctor 2) T h e s u r g e r y / P r o c e d u r e conducted should be supported by clinical protocols 3) The member has to be 18 years of",
+    "bbox": null
+   },
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 20,
+    "clause_id": "Excl18",
+    "quote": "Maternity: (Code Excl18) (iv) Reversal of sterilization artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI b. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period. 5. Any expenses incurred on external prosthesis, corrective devices",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "02aa51777a8769d0",
+    "page": 20,
+    "clause_id": "maternity_cover",
+    "quote": "(iii) Gestational Surrogacy 15. Maternity: (Code Excl18) (iv) Reversal of sterilization artificial insemination and advanced",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

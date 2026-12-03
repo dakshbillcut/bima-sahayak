@@ -1,0 +1,555 @@
+{
+ "insurer": "star_health",
+ "product_name": "Group Arogya Sanjeevani",
+ "uin": "SHAHLGP22041V022122",
+ "doc_id": "3610740bdcdccc5c",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "5",
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": "overage for Modern Treatment: Up to specified limit 4.6 Cumulative Bonus: 5% for each free year subject to maximum of 50% of sum insured",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": {
+   "percent": "5",
+   "applies_when": "always",
+   "age_threshold": null
+  },
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 6,
+    "clause_id": "co_pay",
+    "quote": "yholder / insured) Each and every claim under the Policy shall be subject to a co-payment of 5% applicable to claim amount admissible and payable as per the terms and conditions of the Policy. 9.5 iii Deductible (It is a specified amount: up to which an insurance company will not pay any claim and Which will be deducted from total claim amount",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 30,
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "041V022122 Page 2 of 10 Pre-Hospitalization: Medical Expenses incurred up to 30 days prior to the date of hospitalization 4.4 Post–Hospitaliza",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "day_care_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ayush_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "2000",
+   "percent": null,
+   "per": "hospitalisation"
+  },
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 1,
+    "clause_id": "ambulance",
+    "quote": "Road Ambulance: Expenses incurred on Road Ambulance subject to a maximum of Rs.2000/- per hospitalisation 4.1.1(v) Dental T",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation Excl 04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care Excl 05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control Excl 06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments Excl 07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery Excl 08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports Excl 09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers Excl 11 Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai -",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Expenses related to the treatment for correction of eye sight due to refractive error less than 7. 5 dioptres Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness Excl 16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization Excl 17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period Excl 18 War (whether declared or not) and war like occurrence or invasion, acts o",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "30 days for all illnesses (not applicable in case of continuous renewal or accidents) Excl 03",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "List of specific diseases/procedures; 24 Months waiting period 01. Benign ENTdisorders 02. Tonsillectomy 03. Adenoidectomy Excl 02 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Ch",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "Pre-Existing Diseases Excl 01 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai - 600 004. Phone: 044 - 4788 6666 Email: support@starhealth.in Website:www.starhealth.in |CIN: L66010TN",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation Excl 04",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care Excl 05",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control Excl 06",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments Excl 07",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery Excl 08",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports Excl 09",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl10",
+    "quote": "Breach of law Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers Excl 11 Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 2,
+    "clause_id": "Excl13",
+    "quote": "registered as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai -",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Expenses related to the treatment for correction of eye sight due to refractive error less than 7. 5 dioptres Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven treatments are treatments, procedures or supplies that lack significant medical documentation to support their effectiveness Excl 16",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility: Expenses related to sterility and infertility. This includes; a. Any type of contraception, sterilization b. Assisted Reproduction services including artificial insemination and advanced reproductive technologies such as IVF, ZIFT, GIFT, ICSI c. Gestational Surrogacy d. Reversal of sterilization Excl 17",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy ii. Expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period Excl 18 War (whether declared or not) and war like occurrence or invasion, acts o",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 4,
+    "clause_id": "Excl03",
+    "quote": "30 days for all illnesses (not applicable in case of continuous renewal or accidents) Excl 03",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 4,
+    "clause_id": "Excl02",
+    "quote": "List of specific diseases/procedures; 24 Months waiting period 01. Benign ENTdisorders 02. Tonsillectomy 03. Adenoidectomy Excl 02 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Ch",
+    "bbox": null
+   },
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 5,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases Excl 01 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED Registered Office: No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai-600034.Phone:044- 28288800 Corporate Office: No. 148, Acropolis, Dr. Radha Krishnan Salai, Mylapore, Chennai - 600 004. Phone: 044 - 4788 6666 Email: support@starhealth.in Website:www.starhealth.in |CIN: L66010TN",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "3610740bdcdccc5c",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "cident) and lawful medical termination of pregnancy during the policy period Excl 18 War (whether declared or not) and war like occurrence or invasion, acts of for",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

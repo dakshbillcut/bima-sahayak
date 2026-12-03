@@ -1,0 +1,101 @@
+<!--
+  Label Studio config for hospital bill annotation.
+
+  Native PDF is an Enterprise-only feature, so pages are rasterised to PNG
+  with pdftoppm first (see scripts/rasterise_bills.py). One task per page.
+
+  The layout is Rectangle + label + per-region TextArea so an annotator both
+  locates a field and transcribes its value in one pass. Pre-annotation
+  imports as predictions, which the annotator corrects rather than draws.
+-->
+<View>
+  <Header value="Hospital bill — KILE header fields and LIR line items"/>
+  <Text name="instructions" value="Header fields first, then line items top to bottom. One printed row = one line item. Sub-totals are NOT line items. See docs/ANNOTATION_GUIDELINE.md."/>
+
+  <View style="display: flex;">
+    <View style="width: 68%">
+      <Image name="page" value="$image" zoom="true" zoomControl="true" rotateControl="false"/>
+    </View>
+
+    <View style="width: 32%; padding-left: 1em;">
+
+      <Header value="1. Header fields (KILE)"/>
+      <RectangleLabels name="kile" toName="page" strokeWidth="2">
+        <Label value="patient_name"      background="#E45756"/>
+        <Label value="uhid"              background="#F58518"/>
+        <Label value="ipd_no"            background="#EECA3B"/>
+        <Label value="admission_date"    background="#54A24B"/>
+        <Label value="discharge_date"    background="#88D27A"/>
+        <Label value="hospital_name"     background="#4C78A8"/>
+        <Label value="bill_no"           background="#72B7B2"/>
+        <Label value="bill_date"         background="#9D755D"/>
+        <Label value="policy_no"         background="#B279A2"/>
+        <Label value="tpa_name"          background="#FF9DA6"/>
+        <Label value="gross_amount"      background="#000000"/>
+        <Label value="discount"          background="#5A5A5A"/>
+        <Label value="net_payable"       background="#1F1F1F"/>
+        <Label value="advance_paid"      background="#8C8C8C"/>
+        <Label value="non_payable_total" background="#C7C7C7"/>
+      </RectangleLabels>
+
+      <Header value="2. Line items (LIR)"/>
+      <RectangleLabels name="lir" toName="page" strokeWidth="2">
+        <Label value="li_description"  background="#4C78A8"/>
+        <Label value="li_code"         background="#72B7B2"/>
+        <Label value="li_date"         background="#54A24B"/>
+        <Label value="li_qty"          background="#EECA3B"/>
+        <Label value="li_rate"         background="#F58518"/>
+        <Label value="li_amount"       background="#E45756"/>
+      </RectangleLabels>
+
+      <Header value="3. Transcription"/>
+      <TextArea name="transcription" toName="page"
+                editable="true" perRegion="true" required="false"
+                maxSubmissions="1" rows="2"
+                placeholder="Value exactly as printed"/>
+
+      <Header value="4. Row grouping"/>
+      <Text name="grouping_help" value="All cells of one printed row share a line_item_id. Numbering runs top to bottom, left column before right."/>
+      <Number name="line_item_id" toName="page" perRegion="true"
+              min="0" max="999" step="1"/>
+
+      <Header value="5. Department"/>
+      <Choices name="li_department" toName="page" perRegion="true" showInline="false">
+        <Choice value="room"/>
+        <Choice value="icu"/>
+        <Choice value="nursing"/>
+        <Choice value="doctor"/>
+        <Choice value="ot"/>
+        <Choice value="investigation"/>
+        <Choice value="pharmacy"/>
+        <Choice value="consumables"/>
+        <Choice value="implant"/>
+        <Choice value="procedure"/>
+        <Choice value="ambulance"/>
+        <Choice value="other"/>
+      </Choices>
+
+      <Header value="6. Payable?"/>
+      <Text name="payable_help" value="Check data/reference/irdai_non_payable_items.csv. 'unknown' is better than a guess."/>
+      <Choices name="li_payable_flag" toName="page" perRegion="true" showInline="false">
+        <Choice value="payable"/>
+        <Choice value="non_payable_irdai"/>
+        <Choice value="non_payable_policy"/>
+        <Choice value="unknown"/>
+      </Choices>
+
+      <Header value="7. Page-level flags"/>
+      <Choices name="page_flags" toName="page" choice="multiple" showInline="false">
+        <Choice value="unfamiliar_format"/>
+        <Choice value="poor_scan_quality"/>
+        <Choice value="guideline_gap"/>
+        <Choice value="identifying_info_survived_deid"/>
+        <Choice value="totals_do_not_reconcile"/>
+      </Choices>
+      <TextArea name="page_note" toName="page" editable="true"
+                rows="2" maxSubmissions="1"
+                placeholder="Anything the guideline does not cover"/>
+
+    </View>
+  </View>
+</View>

@@ -1,0 +1,614 @@
+{
+ "insurer": "star_health",
+ "product_name": "Young Star Insurance",
+ "uin": "SHAHLIP26043V062526",
+ "doc_id": "f61f51ba13fe8a0e",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "20",
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 2,
+    "clause_id": "cumulative_bonus",
+    "quote": "Person at home, only for the specified conditions II(8) 9. Cumulative Bonus: The Insured Person will be eligible for Cumulative bonus calculated at 20% of basic Sum Insured for each claim free year subject to a",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 2,
+    "clause_id": "restoration",
+    "quote": "sic Sum Insured. II(9) 10. Automatic Restoration of Sum Insured: Automatic restoration of the Basic S",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "rage for Modern treatment: Up to Specified limits II(4) 5. Pre-Hospitalization: Medical Expenses incurred up to 60 days prior to the date of hospitalization II(5) 6. Post-Hospit",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 90,
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "to 60 days prior to the date of hospitalization II(5) 6. Post-Hospitalization: Medical Expenses incurred up to 90 days from the date of discharge from the hospital II(6) 7. Road",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 2,
+    "clause_id": "day_care",
+    "quote": "tal beyond 24 hours II(1)(i,ii,iii) 2. Day Care Treatment: All day care treatments requiring less than 24 hours of hospitalization II(2) 3. AYUSH Treatment : Covered up to Sum Insured II(3) 4. Coverage fo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 2,
+    "clause_id": "ayush",
+    "quote": "24 hours of hospitalization II(2) 3. AYUSH Treatment : Covered up to Sum Insured II(3) 4. Coverage fo",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 12,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 12,
+    "applies_to": [
+     "hernia",
+     "hydrocele",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "thyroid"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Pre-Existing Diseases A. Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 12 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 5,
+    "clause_id": "Excl02",
+    "quote": "listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage | list (p.5): following listed Conditions, surgeries/treatments shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first Policy with us. This exclusion shall not be applicable for claims arising due to an accident B. In case of enhancement of Sum Insured",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first Policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation Excl 04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care Excl 05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control Excl 06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments Excl 07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery Excl 08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports Excl 09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers Excl 11 9. \u0007Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments Excl 16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility Excl 17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity (except to the extent covered under Delivery Section – Gold Plan) Excl 18 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED | CIS Young Star Insurance Policy | UIN : SHAHLIP26043V062526 | CIS / YSI / V.5 / 2025 4 /",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 •",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "List of specific diseases/procedures; i) Diseases of ENT and Thyroid ii) All types of Hydrocele, Hernia, Varicocele, Piles, Fistula, and Fissure in Ano iii) Diseases of Female Reproductive system iv) Calculus diseases of the Gall Bladder, Kidney and Urinary Tract Excl 02 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED | CIS Young Star Insurance Policy | UIN : SHAHLIP26043V",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer Excl 01 8 Financial limits of coverage i. Sub-limit (It is a pre- defined limit and the insurance company will not pay any amount in excess of this limit) The Policy will pay only up to the limits specified hereunder for the following diseases/procedures: Sublimits",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation Excl 04",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care Excl 05",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control Excl 06",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments Excl 07",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery Excl 08",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports Excl 09",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl10",
+    "quote": "Breach of law Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers Excl 11 9. \u0007Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments Excl 16",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility Excl 17",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "Excl18",
+    "quote": "Maternity (except to the extent covered under Delivery Section – Gold Plan) Excl 18 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED | CIS Young Star Insurance Policy | UIN : SHAHLIP26043V062526 | CIS / YSI / V.5 / 2025 4 /",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 •",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 5,
+    "clause_id": "Excl02",
+    "quote": "List of specific diseases/procedures; i) Diseases of ENT and Thyroid ii) All types of Hydrocele, Hernia, Varicocele, Piles, Fistula, and Fissure in Ano iii) Diseases of Female Reproductive system iv) Calculus diseases of the Gall Bladder, Kidney and Urinary Tract Excl 02 STAR HEALTH AND ALLIED INSURANCE COMPANY LIMITED | CIS Young Star Insurance Policy | UIN : SHAHLIP26043V",
+    "bbox": null
+   },
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer Excl 01 8 Financial limits of coverage i. Sub-limit (It is a pre- defined limit and the insurance company will not pay any amount in excess of this limit) The Policy will pay only up to the limits specified hereunder for the following diseases/procedures: Sublimits",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "optional",
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "maternity_cover",
+    "quote": "5 / 2025 3 / 14 Coverage Available only under Gold Plan 16. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section (including pre-natal and post natal expenses) up to Rs.30,000/- per delivery is payable III (1) 17. \u0007Hospital Cash",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": {
+   "basis": "absolute",
+   "amount": "30000",
+   "percent": null,
+   "per": "event"
+  },
+  "evidence": [
+   {
+    "doc_id": "f61f51ba13fe8a0e",
+    "page": 3,
+    "clause_id": "maternity_sub_limit",
+    "quote": "under Gold Plan 16. Delivery Expenses: Expenses for a Delivery including Delivery by Caesarean section (including pre-natal and post natal expenses) up to Rs.30,000/- per delivery is payable III (1)",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}

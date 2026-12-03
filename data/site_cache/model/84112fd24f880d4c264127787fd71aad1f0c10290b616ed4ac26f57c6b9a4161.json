@@ -1,0 +1,53 @@
+{
+ "model": "claude-opus-5-5",
+ "request_sha256": "84112fd24f880d4c264127787fd71aad1f0c10290b616ed4ac26f57c6b9a4161",
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011ChdwQkEQfGQ2XNMAuacTK",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "tool_use",
+    "id": "toolu_01DgNxMZFkJqhCqWncH1MCRQ",
+    "name": "update_profile",
+    "input": {
+     "criterion": "lowest_out_of_pocket"
+    },
+    "caller": {
+     "type": "direct"
+    }
+   },
+   {
+    "type": "tool_use",
+    "id": "toolu_01GQSg89qwZgTRTtGp7LrUdi",
+    "name": "get_fit_report",
+    "input": {},
+    "caller": {
+     "type": "direct"
+    }
+   }
+  ],
+  "container": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 4184,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 4184,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 86,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ }
+}

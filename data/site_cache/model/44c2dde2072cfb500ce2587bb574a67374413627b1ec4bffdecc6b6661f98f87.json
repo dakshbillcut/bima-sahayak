@@ -1,0 +1,47 @@
+{
+ "model": "claude-opus-5-5",
+ "request_sha256": "44c2dde2072cfb500ce2587bb574a67374413627b1ec4bffdecc6b6661f98f87",
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011ChdwPRTWwmbucpZpqFses",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSyQUKEAgUGAI4AUIIdGhpbmtpbmcSDH385gX14lgnUruCuBoMs0W5Nc9lOU1Gk3G5IjClq/MMsgzgipK1Zx720z0GxK308kL6QEPVovJxY6feqgWGKvAPqMKz54S7GTH1JJcq5gScZgFppwnicBVrXECvE4dXqNaVpmXuo6EPBdLlQnRNiElhu8P/4adItPbxxSQiXHSmCp8XwtwX2BfuD4jqf88dBOEHjcG1DmNmUo4D+ARxeFSfsGkLaVEordPj91OL54OwztpkVie1IKy7fQhgQJYUBCZaNHJKrwgeMHBTVrmcXRtafXd2xBhcawNgf8pkGewhcuYiEJq+3p6aoaVzbzuKtjcasDftem4cKdRZ1RmQzkvvTAVNEOAFYlxWb9z3njYATvu3EgjrrvL4iDhWDxNEIZQhHoKRfin6eQNw3U7FG6Vp+flGMBDd7PPx+tEKbN2ftIaXPVY0ubFm2x7dgblGVpGQ/bCfvoYGZH0PkDuMOLopkYIrfTwWezF+NS0wY2vaaHTW/nRbvWSYAr+iX7De30Q5CMoGe/bszZy2+Q+S60S/abP+x53qA0V/mC2NAL0HnNvAS2Vc+4pZX34xli3M5YLt+x4yBEAOtegAt+1FqlUjMYRxkP++9Kx/IzFtJzSXdxS9OFm5oHfenLJE25s9ZHK6lntBBGIThnZY6PAIrh/xvgBUf0NX0ntxNM7xcQJQ0nxUdRIQJH/RH4o5f1fuB4JnF38BfhEkb8vqTW/9qH7ZNXWr+VkA6e/l5TLnZ6py1T5SumvgPl9OTrqOFbWH/40Qbf/IeIEIG8s6UmhsDO2TwBSWZ244OUi8Ytjx2qMdweCq2xqlSsLQ64H8fAJ4LNe99t9Bydo3GPQhYJwC+Qoi2ASNGUy1PuZK1YASRlY4vxNWC5IOTN66mgqzYikkXHGboxLf6hYd9RRUmEXWiVyUKcDohxgB"
+   },
+   {
+    "type": "tool_use",
+    "id": "toolu_01DkKK6XqJcMAwyvE9Fx7wVP",
+    "name": "get_fit_report",
+    "input": {},
+    "caller": {
+     "type": "direct"
+    }
+   }
+  ],
+  "container": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3745,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 3745,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 65,
+   "output_tokens_details": {
+    "thinking_tokens": 35
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ }
+}

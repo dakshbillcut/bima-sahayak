@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bima Sahayak — Claim Adjudication Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F7F9; --surface:#FFFFFF; --sunk:#EFF3F7;
+  --ink:#151A21; --ink-2:#4A5563; --ink-3:#7A8697;
+  --rule:#DBE1E9; --rule-2:#EAEFF4;
+  --accent:#2A4A7F; --accent-soft:#E7EEF8;
+  --ok:#1C6B57; --ok-soft:#E3F0EB;
+  --warn:#8A6114; --warn-soft:#F6EEDC;
+  --stop:#9C3524; --stop-soft:#F7E8E3;
+  --display:"Newsreader",Georgia,serif;
+  --body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1217; --surface:#161B22; --sunk:#11161C;
+    --ink:#E4E9EF; --ink-2:#A6B1BF; --ink-3:#6E7A89;
+    --rule:#262E38; --rule-2:#1C232B;
+    --accent:#8FB0E0; --accent-soft:#1A2739;
+    --ok:#63C0A5; --ok-soft:#12251F;
+    --warn:#D9AD5C; --warn-soft:#241E10;
+    --stop:#E08B78; --stop-soft:#2A1713;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:14px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px 72px}
+header{padding:30px 0 18px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,40px);
+  line-height:1.05;letter-spacing:-.015em;margin:8px 0 0}
+.dek{font-family:var(--display);font-size:16px;font-style:italic;
+  color:var(--ink-2);max-width:62ch;margin:8px 0 0}
+.live{display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  font-family:var(--mono);font-size:11px;color:var(--ok)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+.scenarios{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.scn{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:8px 13px;cursor:pointer;font-family:var(--body);font-size:12.5px;
+  font-weight:500;color:var(--ink-2);text-align:left}
+.scn:hover{border-color:var(--accent);color:var(--accent)}
+.scn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);
+  color:var(--accent)}
+.scn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blurb{margin:10px 0 0;font-size:13px;color:var(--ink-3);max-width:76ch;min-height:2.6em}
+
+.cols{display:grid;grid-template-columns:1fr;gap:24px;margin-top:26px}
+@media(min-width:1000px){.cols{grid-template-columns:380px 1fr;align-items:start}}
+
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:18px 20px;margin-bottom:16px}
+h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 2px}
+h3{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-3);margin:20px 0 10px}
+h3:first-child{margin-top:0}
+
+.field{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--rule-2)}
+.field:last-child{border-bottom:none}
+.field label{font-size:13px;color:var(--ink-2)}
+.field .hint{display:block;font-size:11px;color:var(--ink-3)}
+input[type=number],input[type=text],input[type=date],select{
+  font-family:var(--mono);font-size:12.5px;padding:5px 8px;width:118px;
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);
+  border-radius:3px;text-align:right}
+input[type=text]{text-align:left;width:100%}
+select{text-align:left;width:128px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+input:focus-visible,select:focus-visible,button:focus-visible{
+  outline:2px solid var(--accent);outline-offset:1px}
+
+.bill{width:100%;border-collapse:collapse;font-size:12.5px}
+.bill th{font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;padding:5px 6px;border-bottom:1px solid var(--rule)}
+.bill td{padding:3px 6px;border-bottom:1px solid var(--rule-2)}
+.bill td input[type=text]{font-family:var(--body);font-size:12.5px;padding:4px 8px;width:100%}
+.bill{min-width:720px}
+.bill td input[type=number]{width:94px}
+.bill select{width:112px;font-size:11.5px}
+.del{background:none;border:none;color:var(--ink-3);cursor:pointer;
+  font-size:15px;line-height:1;padding:2px 5px;border-radius:3px}
+.del:hover{color:var(--stop);background:var(--stop-soft)}
+.addrow{margin-top:10px;background:var(--sunk);border:1px solid var(--rule);
+  border-radius:3px;padding:6px 12px;cursor:pointer;font-size:12.5px;
+  color:var(--ink-2);font-family:var(--body)}
+.addrow:hover{border-color:var(--accent);color:var(--accent)}
+
+.headline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:3px;overflow:hidden;margin-bottom:16px}
+.hl{background:var(--surface);padding:13px 15px}
+.hl b{display:block;font-family:var(--mono);font-weight:600;font-size:21px;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.hl span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink-3);
+  letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.hl.pay b{color:var(--ok)}
+.hl.cut b{color:var(--stop)}
+
+.chip{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.stop{background:var(--stop-soft);color:var(--stop)}
+
+/* waterfall */
+.wf{margin:0;padding:0;list-style:none}
+.wf li{padding:11px 0;border-bottom:1px solid var(--rule-2)}
+.wf li:last-child{border-bottom:none}
+.wfhead{display:grid;grid-template-columns:1fr auto auto;gap:12px;
+  align-items:baseline}
+.wflabel{font-weight:600;font-size:13.5px}
+.wfamt{font-family:var(--mono);font-size:13px;color:var(--stop);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.wfrun{font-family:var(--mono);font-size:12px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;white-space:nowrap;min-width:92px;
+  text-align:right}
+.bar{height:5px;background:var(--sunk);border-radius:3px;margin-top:7px;
+  overflow:hidden}
+.bar i{display:block;height:100%;background:var(--stop);opacity:.65}
+.why{margin:7px 0 0;font-size:12px;color:var(--ink-2);max-width:82ch}
+.clause{font-family:var(--mono);font-size:10.5px;color:var(--accent);
+  background:var(--accent-soft);padding:1px 5px;border-radius:2px;
+  margin-left:6px;white-space:nowrap}
+
+.note{border-left:3px solid var(--accent);background:var(--sunk);
+  padding:12px 16px;margin:14px 0;border-radius:0 3px 3px 0}
+.note.stop{border-left-color:var(--stop)}
+.note.ok{border-left-color:var(--ok)}
+.note.warn{border-left-color:var(--warn)}
+.note p{margin:0;font-size:13px}
+.note p+p{margin-top:7px}
+.note .k{display:block;font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+
+/* gate */
+.interval{position:relative;height:46px;margin:16px 0 6px;
+  background:var(--sunk);border-radius:3px;border:1px solid var(--rule)}
+.iband{position:absolute;top:0;bottom:0;background:var(--ok-soft);
+  border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.imark{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--accent)}
+.imark.bad{background:var(--stop)}
+.imark b{position:absolute;top:-19px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:10px;white-space:nowrap;color:inherit}
+.iscale{display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;color:var(--ink-3)}
+.vio{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--stop)}
+.vio li{margin:3px 0}
+
+.tamper{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;
+  margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sub{font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.err{background:var(--stop-soft);border:1px solid var(--stop);color:var(--stop);
+  padding:12px 15px;border-radius:3px;font-family:var(--mono);font-size:11.5px;
+  white-space:pre-wrap;overflow-x:auto}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Deterministic claim adjudication &middot; Indian health insurance</div>
+  <h1>Bima Sahayak</h1>
+  <p class="dek">Why a &#8377;2,61,000 hospital bill becomes a &#8377;1,48,275
+  settlement &mdash; every rupee attributed to the clause that removed it.</p>
+  <div class="live"><span class="dot"></span>
+    <span id="live">running the real engine &mdash;
+    <code>bima.engine.claims.adjudicate</code></span></div>
+
+  <div class="scenarios" id="scenarios"></div>
+  <p class="blurb" id="blurb"></p>
+</header>
+
+<div class="cols">
+
+  <!-- ============ INPUTS ============ -->
+  <div>
+    <div class="card">
+      <h2>Policy</h2>
+      <p class="sub">Shaped like a Customer Information Sheet. Fields a real CIS
+      omits stay <em>unknown</em> rather than zero.</p>
+
+      <h3>Cover</h3>
+      <div class="field">
+        <label for="si">Sum insured <span class="hint">&#8377;</span></label>
+        <input type="number" id="si" step="50000" min="50000">
+      </div>
+      <div class="field">
+        <label for="cap">Room cap <span class="hint" id="caphint">% of sum insured per day</span></label>
+        <input type="number" id="cap" step="0.25" min="0" max="10">
+      </div>
+      <div class="field">
+        <label for="copay">Co-pay <span class="hint">% of the admissible amount</span></label>
+        <input type="number" id="copay" step="5" min="0" max="50">
+      </div>
+      <div class="field">
+        <label for="ded">Deductible <span class="hint">&#8377;, 0 = none</span></label>
+        <input type="number" id="ded" step="5000" min="0">
+      </div>
+
+      <h3>Proportionate deduction</h3>
+      <div class="field">
+        <label for="prop">Clause applies
+          <span class="hint">scales every associated head by the room ratio</span></label>
+        <input type="checkbox" id="prop">
+      </div>
+      <div class="field">
+        <label for="exPharm">Pharmacy excluded from it</label>
+        <input type="checkbox" id="exPharm">
+      </div>
+      <div class="field">
+        <label for="exCons">Consumables excluded</label>
+        <input type="checkbox" id="exCons">
+      </div>
+      <div class="field">
+        <label for="exImp">Implants excluded</label>
+        <input type="checkbox" id="exImp">
+      </div>
+
+      <h3>Admission</h3>
+      <div class="field">
+        <label for="adm">Admitted</label>
+        <input type="date" id="adm">
+      </div>
+      <div class="field">
+        <label for="dis">Discharged</label>
+        <input type="date" id="dis">
+      </div>
+      <div class="field">
+        <label for="roomrate">Room charged <span class="hint">&#8377; per day</span></label>
+        <input type="number" id="roomrate" step="500" min="0">
+      </div>
+      <div class="field">
+        <label for="ped">Declared pre-existing
+          <span class="hint">36-month waiting period applies</span></label>
+        <input type="checkbox" id="ped">
+      </div>
+      <div class="field">
+        <label for="icu">ICU admission</label>
+        <input type="checkbox" id="icu">
+      </div>
+      <div class="field">
+        <label for="dx">Diagnosis</label>
+      </div>
+      <input type="text" id="dx">
+    </div>
+
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <div>
+    <div id="errbox" hidden><div class="err" id="err"></div></div>
+
+    <div class="headline" id="headline"></div>
+
+    <div class="card">
+      <h2>Where the money went</h2>
+      <p class="sub" id="wfintro"></p>
+      <ul class="wf" id="wf"></ul>
+    </div>
+
+    <div class="card">
+      <h2>The verification gate</h2>
+      <p class="sub">Independently of the engine, the gate proves bounds on what
+      the payable <em>must</em> be from the policy and the bill alone &mdash; no model
+      calls. Drag the settlement away from the engine's answer and watch it
+      catch the difference.</p>
+
+      <div class="tamper">
+        <input type="range" id="tamper" min="0" max="200" value="100" step="1">
+        <span class="mono" id="tamperval"></span>
+      </div>
+      <p class="sub" id="tamperhint"></p>
+
+      <div id="gatebox"></div>
+    </div>
+
+    <div class="card">
+      <h2>Audit trail</h2>
+      <p class="sub">Exactly what <code>adjudicate().explain()</code> returns.
+      This is the text a claimant or an ombudsman would be handed.</p>
+      <div class="scroll"><pre class="mono" id="explain" style="font-size:11.5px;margin:10px 0 0"></pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>The bill</h2>
+  <p class="sub">Edit any line. Non-payable status is resolved against the IRDAI
+  Annexure&nbsp;I table from the description text, never hand-declared &mdash; so
+  renaming &ldquo;Gloves (sterile)&rdquo; to &ldquo;Surgical gloves&rdquo; changes
+  whether it is allowed.</p>
+  <div class="scroll">
+    <table class="bill">
+      <thead><tr>
+        <th style="width:48%">Item</th><th style="width:16%">Head</th>
+        <th style="width:18%;text-align:right">Amount &#8377;</th>
+        <th style="width:18%">IRDAI status</th><th></th>
+      </tr></thead>
+      <tbody id="billbody"></tbody>
+    </table>
+  </div>
+  <button class="addrow" id="addrow" type="button">+ Add a line</button>
+</div>
+
+<footer>
+  Engine: <code>bima.engine.claims.adjudicate</code> &middot;
+  Gate: <code>bima.eval.gate.gate</code> &middot;
+  Non-payable list: <code>bima.reference.non_payable</code> (IRDAI Annexure I, in code)<br>
+  Every figure on this page is computed by the project's own code at request
+  time. Nothing is pre-baked.
+</footer>
+</div>
+
+<script>
+const F = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const el = id => document.getElementById(id);
+const HEADS = ["room","doctor","ot","investigation","nursing","pharmacy",
+               "implant","consumables","other"];
+let SCENARIOS = [], current = null, lastEngine = null, tampering = false;
+
+function readForm(){
+  const lines = [...el("billbody").querySelectorAll("tr")].map(tr => ({
+    description: tr.querySelector(".d").value,
+    head: tr.querySelector(".h").value,
+    amount: parseFloat(tr.querySelector(".a").value) || 0,
+  })).filter(l => l.amount > 0);
+  return {
+    policy:{
+      sum_insured: +el("si").value, room_cap_pct: +el("cap").value,
+      copay_pct: +el("copay").value, deductible: +el("ded").value,
+      proportionate: el("prop").checked,
+      exclude_pharmacy: el("exPharm").checked,
+      exclude_consumables: el("exCons").checked,
+      exclude_implant: el("exImp").checked,
+    },
+    claim:{
+      admission_date: el("adm").value, discharge_date: el("dis").value,
+      diagnosis: el("dx").value, is_pre_existing: el("ped").checked,
+      is_icu: el("icu").checked,
+      room_occupied: el("roomrate").value >= el("si").value * el("cap").value/100
+        ? "Deluxe Room" : "Single Private AC Room",
+      room_charged_per_day: +el("roomrate").value, lines,
+    },
+  };
+}
+
+function fillForm(s){
+  el("si").value = s.policy.sum_insured;
+  el("cap").value = s.policy.room_cap_pct;
+  el("copay").value = s.policy.copay_pct;
+  el("ded").value = s.policy.deductible;
+  el("prop").checked = s.policy.proportionate;
+  el("exPharm").checked = s.policy.exclude_pharmacy;
+  el("exCons").checked = s.policy.exclude_consumables;
+  el("exImp").checked = s.policy.exclude_implant;
+  el("adm").value = s.claim.admission_date;
+  el("dis").value = s.claim.discharge_date;
+  el("dx").value = s.claim.diagnosis;
+  el("ped").checked = s.claim.is_pre_existing;
+  el("icu").checked = s.claim.is_icu;
+  el("roomrate").value = s.claim.room_charged_per_day;
+  el("billbody").innerHTML = "";
+  s.claim.lines.forEach(addRow);
+}
+
+function addRow(line){
+  line = line || {description:"New item", head:"other", amount:0};
+  const tr = document.createElement("tr");
+  tr.innerHTML =
+    `<td><input type="text" class="d" value="${line.description.replace(/"/g,"&quot;")}"></td>`
+  + `<td><select class="h">${HEADS.map(h =>
+      `<option value="${h}"${h===line.head?" selected":""}>${h}</option>`).join("")}</select></td>`
+  + `<td style="text-align:right"><input type="number" class="a" step="500" min="0" value="${line.amount}"></td>`
+  + `<td class="np"></td>`
+  + `<td><button class="del" type="button" title="Remove">&times;</button></td>`;
+  tr.querySelector(".del").onclick = () => { tr.remove(); go(); };
+  tr.querySelectorAll("input,select").forEach(i => {
+    i.addEventListener("change", go);
+  });
+  el("billbody").appendChild(tr);
+}
+
+/** Paint the IRDAI column from what the engine actually resolved. */
+function markNonPayable(r){
+  const rows = [...el("billbody").querySelectorAll("tr")];
+  const byDesc = new Map();
+  r.lines.forEach(l => byDesc.set(l.description, l));
+  rows.forEach(tr => {
+    const cell = tr.querySelector(".np");
+    const line = byDesc.get(tr.querySelector(".d").value);
+    if(!line){ cell.innerHTML = ""; return; }
+    cell.innerHTML = line.non_payable
+      ? `<span class="chip stop" title="${(line.reason||"").replace(/"/g,"&quot;")}">not payable</span>`
+      : `<span class="chip ok">payable</span>`;
+  });
+}
+
+function renderHeadline(r){
+  const pct = r.gross ? (r.payable / r.gross * 100) : 0;
+  el("headline").innerHTML = `
+    <div class="hl"><b>${F(r.gross)}</b><span>billed</span></div>
+    <div class="hl cut"><b>${F(r.total_deducted)}</b><span>deducted</span></div>
+    <div class="hl pay"><b>${F(r.payable)}</b><span>payable</span></div>
+    <div class="hl"><b>${pct.toFixed(0)}%</b><span>of the bill recovered</span></div>`;
+}
+
+function renderWaterfall(r){
+  if(r.repudiation_grounds.length){
+    el("wfintro").textContent = "";
+    el("wf").innerHTML = `<li><div class="note stop">
+      <span class="k">Repudiated &mdash; nothing payable</span>
+      <p>${r.repudiation_grounds.map(g=>g.replace(/</g,"&lt;")).join("</p><p>")}</p>
+      </div></li>`;
+    return;
+  }
+  const biggest = r.steps.reduce((m,s) => Math.max(m, s.amount), 0);
+  const top = [...r.steps].sort((a,b)=>b.amount-a.amount)[0];
+  el("wfintro").innerHTML = top
+    ? `The largest single deduction is <strong>${top.label.toLowerCase()}</strong> at
+       <strong>${F(top.amount)}</strong> &mdash;
+       ${(top.amount/r.gross*100).toFixed(1)}% of the bill.`
+    : "Nothing was deducted.";
+  el("wf").innerHTML = r.steps.map(s => `
+    <li>
+      <div class="wfhead">
+        <span class="wflabel">${s.label}${s.clause_id
+          ? `<span class="clause">${s.clause_id}</span>` : ""}</span>
+        <span class="wfamt">&minus;${F(s.amount)}</span>
+        <span class="wfrun">${F(s.running_total)}</span>
+      </div>
+      <div class="bar"><i style="width:${biggest?(s.amount/biggest*100):0}%"></i></div>
+      <p class="why">${(s.because||"").replace(/</g,"&lt;")}</p>
+    </li>`).join("");
+}
+
+function renderGate(r){
+  const g = r.gate, box = el("gatebox");
+  if(g.repudiated){
+    // The gate sets p_lo/p_hi even here, but guards the interval checks behind
+    // `if not grounds`. On a repudiated claim it requires exactly 0, so drawing
+    // the interval as a constraint would misrepresent what was checked.
+    const ok = Math.abs(g.checked) < 0.5;
+    box.innerHTML = `
+      <div class="note ${ok?"ok":"stop"}">
+        <span class="k">Repudiated &mdash; the gate requires exactly &#8377;0</span>
+        <p>${g.grounds.map(x=>x.replace(/</g,"&lt;")).join("; ")}</p>
+        <p>${ok
+          ? "The engine pays 0 and the gate agrees. The two-sided interval is not applied to an inadmissible claim, so it is not shown here."
+          : `You are checking <strong class="mono">${F(g.checked)}</strong> on a claim
+             that is not admissible at all. The gate rejects any non-zero figure:</p>
+             <ul class="vio">${g.violations.map(v=>
+                `<li>${v.replace(/</g,"&lt;")}</li>`).join("")}</ul><p>`}</p>
+      </div>`;
+    return;
+  }
+  if(g.p_lo === null || g.p_hi === null){
+    box.innerHTML = `<div class="note warn"><span class="k">No bound</span>
+      <p>Too little of the policy resolved for the gate to prove an interval.
+      It reports that rather than passing silently.</p></div>`;
+    return;
+  }
+  // scale the bar across [0, gross]
+  const span = r.gross || 1;
+  const lo = Math.max(0, g.p_lo)/span*100, hi = Math.min(span, g.p_hi)/span*100;
+  const at = Math.min(100, Math.max(0, g.checked/span*100));
+  const inside = g.checked >= g.p_lo - 0.5 && g.checked <= g.p_hi + 0.5;
+  const width = g.relative_width === null ? null : (g.relative_width*100);
+
+  box.innerHTML = `
+    <div class="interval">
+      <div class="iband" style="left:${lo}%;width:${Math.max(hi-lo,0.4)}%"></div>
+      <div class="imark ${inside?"":"bad"}" style="left:${at}%;color:${
+        inside?"var(--accent)":"var(--stop)"}"><b>${F(g.checked)}</b></div>
+    </div>
+    <div class="iscale"><span>&#8377;0</span><span>${F(r.gross)} billed</span></div>
+    <p class="sub" style="margin-top:12px">
+      The gate proves the payable must lie in
+      <strong class="mono">[${F(g.p_lo)}, ${F(g.p_hi)}]</strong>${
+        width !== null ? ` &mdash; a window ${width.toFixed(1)}% of the bill wide` : ""}.
+      ${g.is_engine_answer
+        ? "The slider is at the engine's own answer."
+        : `You are checking <strong class="mono">${F(g.checked)}</strong>, which is
+           ${F(Math.abs(g.checked - r.payable))} ${g.checked > r.payable
+             ? "above" : "below"} it.`}
+    </p>
+    ${g.flagged
+      ? `<div class="note stop"><span class="k">Flagged &mdash; ${g.violations.length}
+          condition${g.violations.length>1?"s":""} violated</span>
+         <ul class="vio">${g.violations.map(v=>
+            `<li>${v.replace(/</g,"&lt;")}</li>`).join("")}</ul></div>`
+      : `<div class="note ok"><span class="k">Passes every check</span>
+         <p>${g.is_engine_answer
+           ? "As it must: a gate that flagged the engine's own answer would be a false alarm, and across 560 claims on seven seeds it raises none."
+           : "This settlement is inside the proven interval and satisfies every per-head bound, so the gate cannot rule it out."}</p></div>`}
+    ${!g.is_engine_answer && !g.engine_answer_flagged && g.flagged
+      ? `<p class="sub">The engine's own answer passes the same gate, so the
+         violation is a property of the figure you set, not of the policy.</p>` : ""}`;
+}
+
+async function go(){
+  const payload = readForm();
+  if(tampering && lastEngine){
+    payload.candidate = (+el("tamper").value/100) * lastEngine.payable;
+  }
+  let r;
+  try{
+    const res = await fetch("/api/adjudicate", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(payload)});
+    r = await res.json();
+  }catch(e){
+    el("errbox").hidden = false;
+    el("err").textContent = "Could not reach the local server.\n" + e;
+    return;
+  }
+  if(r.error){
+    el("errbox").hidden = false;
+    el("err").textContent = r.error + "\n\n" + (r.traceback||"");
+    return;
+  }
+  el("errbox").hidden = true;
+  if(!tampering) lastEngine = r;
+  renderHeadline(r);
+  renderWaterfall(r);
+  renderGate(r);
+  markNonPayable(r);
+  el("explain").textContent = r.explain;
+  el("caphint").textContent =
+    `% of SI = ${F(r.eligible_room_per_day)}/day eligible`;
+  const t = +el("tamper").value;
+  el("tamperval").textContent = t === 100
+    ? "engine's answer" : (t>100?"+":"") + (t-100) + "%";
+  el("tamperhint").innerHTML = t === 100
+    ? "Move the slider to test a settlement the engine did not produce."
+    : `Testing a settlement ${t>100?"above":"below"} the engine's &mdash; the
+       kind of error a human adjuster or a language model makes.`;
+}
+
+async function boot(){
+  SCENARIOS = await (await fetch("/api/scenarios")).json();
+  el("scenarios").innerHTML = SCENARIOS.map((s,i) =>
+    `<button class="scn" type="button" data-i="${i}"
+      aria-pressed="${i===0}">${s.name}</button>`).join("");
+  el("scenarios").querySelectorAll(".scn").forEach(b => {
+    b.onclick = () => {
+      el("scenarios").querySelectorAll(".scn").forEach(x =>
+        x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      pick(+b.dataset.i);
+    };
+  });
+  pick(0);
+}
+
+function pick(i){
+  current = SCENARIOS[i];
+  el("blurb").textContent = current.blurb;
+  el("tamper").value = 100; tampering = false;
+  fillForm(current);
+  go();
+}
+
+el("addrow").onclick = () => { addRow(); };
+["si","cap","copay","ded","adm","dis","roomrate","dx"].forEach(id =>
+  el(id).addEventListener("change", () => { tampering=false; el("tamper").value=100; go(); }));
+["prop","exPharm","exCons","exImp","ped","icu"].forEach(id =>
+  el(id).addEventListener("change", () => { tampering=false; el("tamper").value=100; go(); }));
+el("tamper").addEventListener("input", () => { tampering = true; go(); });
+
+boot();
+</script>
+</body>
+</html>

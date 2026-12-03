@@ -1,0 +1,26 @@
+# Render Blueprint for the Bima Sahayak live site (owner's choice, 3 Dec 2026:
+# Render free tier, since Hugging Face Docker Spaces now need PRO).
+# The image is the same one tested as the HF Space package (Dockerfile here);
+# Render sets $PORT and deploy/serve.py binds it. The only secret is the
+# Anthropic key, typed into Render when the Blueprint is applied (sync: false),
+# never stored in this repository.
+services:
+  - type: web
+    name: bima-sahayak
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # The free tier sleeps after 15 minutes idle and every wake is a new
+      # boot; each boot may spend at most this on top of the seeded ledger.
+      # Hard stop across boots: an Anthropic workspace spend limit of $25.
+      - key: BIMA_SITE_BOOT_CAP_USD
+        value: "2"
+      # 512 MB instance: fewer glibc malloc arenas keep the resident size down.
+      - key: MALLOC_ARENA_MAX
+        value: "2"

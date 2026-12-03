@@ -1,0 +1,47 @@
+{
+ "model": "claude-opus-5-5",
+ "request_sha256": "d530f153691f922785acc6d6913a64ced3fa1979401e828b1bb065139db4fa0b",
+ "response": {
+  "model": "claude-opus-5-5",
+  "id": "msg_011Chdr3NyoMauyYxgkNtcak",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+   {
+    "type": "thinking",
+    "thinking": "",
+    "signature": "CAQSggYKEAgUGAI4AUIIdGhpbmtpbmcSDPufSaWLv/pFlc2yIBoM1ejlixMGdAkzE62LIjAxfaz+kJTGuI7bG8OiJDIv9qrKoI3X0OHWI5x6B6p0MVz/93M29rGGlYdgc+k8KYUqnwVgmZ798nQlNlBf03bJLTBldZApDEr9Xbv1h7FWGOZjw3J9Q6vrqX+XG942TKXSWC5ZlU9pRNsxIWRQnnF3vP05jygO7i699nMI5+yGDeCGUu3wnXAoOEoIIgezWZ/WEb/Wg0wjqVOXYW+jexACyzWnak4+bsbMSD7GPmEBeoUaErIC1mPfQfyurOeDRIIeQ+MEJue7MyMwkGdPeZjfRCD3M8MGlUnFqyAeRESynlZaUI9asrWk8DdGSxxRuNQ2c2MAj1jQXERLw2ObUKH7EZC1Vejec9uf94U3i20v0cHSm9M8JNDYTjOSqhaJR52mFnobIzKHnMPfuldNMcBHABcdgMSv0xThqU9MZtTF/V1Gd5cqZNNtjsjHXR/gkP1ntA0CdXzFYJPeNktQlxLK6xfSu3QhWJWzjTC4ycyNopUk1Uad6WtO3583vif71m6EuUYEVj+PT66gOzBKJc+vrEnKUkzrNmxZF+Jw3Ohz6Wap6/8puMOwGHl4tiZLIOT5JYthUS/0wgSxrt2+ucjm9BPh3/1CSY35TUqsbbeTjVb+SvIgn4YfRbGXFqnb1FCOyPTYUWc3enGVWBJfbtA1gynBefXI3iE49mp/GsRw7HLLm+T5Sx728rZ56Fwln6W/ob/oO/SH08RZy3fEAYqdj91H4ly22vZ7WqYzHsZDoazgkuA7W3H7cDpTMOJCVN9XBFpszckvJqX7J4+fWsjeYA1a6p9Ot3q0e1tsVRT4VOIrN8IE2PhNHqjpNTC8r9p2afq3SgGKwAgf8wuWqBxHrfQ5GWFyD1cvgR/4PIH3RvKaDhMu1Vw9YLtNCIXcyfe+5+tEM949z/f2ObgUUxk0SElIRxVpxTkymkbq7sb3oJv6yXPHuM07bjQZjhawq5kCoxgB"
+   },
+   {
+    "type": "tool_use",
+    "id": "toolu_0126d71jnCMqzEHGxJBnBCi1",
+    "name": "get_fit_report",
+    "input": {},
+    "caller": {
+     "type": "direct"
+    }
+   }
+  ],
+  "container": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 3963,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 3963,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 80,
+   "output_tokens_details": {
+    "thinking_tokens": 50
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "diagnostics": null
+ }
+}

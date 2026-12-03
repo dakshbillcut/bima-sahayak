@@ -1,0 +1,614 @@
+{
+ "insurer": "star_health",
+ "product_name": "Smart Health Pro",
+ "uin": "SHAHLIP23172V012223",
+ "doc_id": "31a00d0ec8e49011",
+ "source_kind": "cis",
+ "wording_version": null,
+ "extracted_at": null,
+ "sum_insured": {
+  "value": {
+   "amount": "500000",
+   "currency": "INR"
+  },
+  "evidence": [
+   {
+    "doc_id": "assumption:retail-si-band",
+    "page": 1,
+    "clause_id": null,
+    "quote": "sum insured is chosen by the buyer and printed only on the policy schedule, which is not published; assumed Rs 5,00,000",
+    "bbox": null
+   }
+  ],
+  "confidence": 0.0,
+  "extractor": "assumed:policy-schedule-not-available"
+ },
+ "cumulative_bonus_pct": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "earned bonus is printed on the policy schedule, not the wording"
+ },
+ "cumulative_bonus_rate_pct": {
+  "value": "50",
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "cumulative_bonus",
+    "quote": "ation No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 15. Cumulative Bonus Booster: The insured person will be eligible for Cumulative bonus calculated at 50% of sum insured for each claim free year and maximum up to",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "restoration_available": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 2,
+    "clause_id": "restoration",
+    "quote": "d upto Sum Insured II(14) 13. Automatic Restoration of Sum Insured: There shall be automatic restoration o",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "deductible": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "cover_type": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "co_pay": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "room_rent": {
+  "normal_room": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "icu": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "room_category": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_applies": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_excluded_heads": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "proportionate_deduction_on_icu_stay": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "sub_limits": {
+  "value": [],
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 1,
+    "clause_id": null,
+    "quote": "no per-procedure sub-limit found",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "pre_hospitalisation_days": {
+  "value": 60,
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 2,
+    "clause_id": "pre_hospitalisation_days",
+    "quote": "cation No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 5. Pre-Hospitalization: Medical Expenses incurred up to 60 days prior to hospitalization II(7) 6. Post-Hospitalization: Med",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "post_hospitalisation_days": {
+  "value": 180,
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 2,
+    "clause_id": "post_hospitalisation_days",
+    "quote": "es incurred up to 60 days prior to hospitalization II(7) 6. Post-Hospitalization: Medical Expenses incurred up to 180 days after discharge from the hospital II(8) 7. Domiciliary Hosp",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "day_care_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 1,
+    "clause_id": "day_care",
+    "quote": "spital beyond 24 hours II(1,2,3) 2. All Day Care Procedures are covered II(4) 3. Road Ambulance: Expenses incur",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "ayush_covered": {
+  "value": true,
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 2,
+    "clause_id": "ayush",
+    "quote": "nd Homeopathy systems of medicines in a AYUSH Hospital is payable up to the sum insured II(13) 12. Covera",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "domiciliary_covered": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "ambulance_benefit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "waiting_periods": {
+  "value": [
+   {
+    "kind": "ped",
+    "months": 36,
+    "applies_to": [],
+    "exclusion_code": "Excl01"
+   },
+   {
+    "kind": "specific_disease",
+    "months": 24,
+    "applies_to": [
+     "cataract",
+     "hernia",
+     "hydrocele",
+     "prostat",
+     "haemorrhoid",
+     "hemorrhoid",
+     "piles",
+     "fistula",
+     "fissure",
+     "gall bladder",
+     "gallstone",
+     "cholecyst",
+     "biliary",
+     "kidney stone",
+     "renal calcul",
+     "urinary calcul",
+     "ureteric calcul",
+     "urolithiasis",
+     "varicose",
+     "joint replacement",
+     "arthroplasty",
+     "intervertebral disc",
+     "disc prolapse",
+     "thyroid",
+     "lipoma"
+    ],
+    "exclusion_code": "Excl02"
+   },
+   {
+    "kind": "initial",
+    "months": 1,
+    "applies_to": [],
+    "exclusion_code": "Excl03"
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "Pre-existing diseases A. \u0007Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 5,
+    "clause_id": "Excl02",
+    "quote": "Specific disease / Procedure waiting period A. \u0007Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage | list (p.5): List of specific diseases/procedures. 1. Treatment of Cataract and diseases of the anterior and posterior chamber of the Eye, Diseases of ENT, Diseases related to Thyroid, Benign diseases of the breast 2. Subcutaneous Benign Lumps, Sebaceous cyst, Dermoid cyst, Mucous cyst lip / cheek, Carpal Tunnel",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "within 30 days from the first policy commencement",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "exclusions": {
+  "value": [
+   {
+    "code": "Excl04",
+    "title": "Investigation and Evaluation",
+    "text": "Investigation & Evaluation Excl 04",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl05",
+    "title": "Rest Cure, rehabilitation and respite care",
+    "text": "Rest Cure, rehabilitation and respite care Excl 05",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl06",
+    "title": "Obesity/Weight Control",
+    "text": "Obesity/ Weight Control Excl 06",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl07",
+    "title": "Change-of-Gender treatments",
+    "text": "Change-of-Gender treatments Excl 07",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl08",
+    "title": "Cosmetic or plastic surgery",
+    "text": "Cosmetic or plastic Surgery Excl 08",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl09",
+    "title": "Hazardous or Adventure sports",
+    "text": "Hazardous or Adventure sports Excl 09",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl10",
+    "title": "Breach of law",
+    "text": "Breach of law Excl 10",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl11",
+    "title": "Excluded Providers",
+    "text": "Excluded Providers Excl 11 9. Treatment for",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl12",
+    "title": "Alcoholism, drug or substance abuse",
+    "text": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl13",
+    "title": "Treatments in establishments not covered",
+    "text": "as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl14",
+    "title": "Dietary supplements and substances",
+    "text": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14 4 of 14 CIS Star Health and Allied Insurance Company Limited Smart Health Pro Unique Identification No.: SHAHLIP23172V012223 CIS / SHPRO /",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl15",
+    "title": "Refractive Error",
+    "text": "Refractive Error Excl 15",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl16",
+    "title": "Unproven Treatments",
+    "text": "Unproven Treatments Excl 16",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl17",
+    "title": "Sterility and Infertility",
+    "text": "Sterility and Infertility Excl 17",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl18",
+    "title": "Maternity",
+    "text": "Maternity Excl 18",
+    "is_standard": true,
+    "permanent": true
+   },
+   {
+    "code": "Excl03",
+    "title": "30-day waiting period",
+    "text": "Excl 03 ●",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl02",
+    "title": "Specified disease/procedure waiting period",
+    "text": "Excl 02 6 of 14 CIS Star Health and Allied Insurance Company Limited Smart Health Pro Unique Identification No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 4. All types of treatment for Degenerative disc and Vertebral diseases including Replacement of bones and joints and Degenerative diseases of the Musculo-skeletal system, Prolapse of Intervertebral Disc (other than caused by accident) 5. All",
+    "is_standard": true,
+    "permanent": false
+   },
+   {
+    "code": "Excl01",
+    "title": "Pre-Existing Diseases",
+    "text": "months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer. Excl 01 IV(1) 7 of 14 CIS Star Health and Allied Insurance Company Limited Smart Health Pro Unique Identification No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 8 Financial limits of coverage i. \u0007Sub- limit (It is a pre- defined limit and the insurance company will",
+    "is_standard": true,
+    "permanent": false
+   }
+  ],
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl04",
+    "quote": "Investigation & Evaluation Excl 04",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl05",
+    "quote": "Rest Cure, rehabilitation and respite care Excl 05",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl06",
+    "quote": "Obesity/ Weight Control Excl 06",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl07",
+    "quote": "Change-of-Gender treatments Excl 07",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl08",
+    "quote": "Cosmetic or plastic Surgery Excl 08",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl09",
+    "quote": "Hazardous or Adventure sports Excl 09",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl10",
+    "quote": "Breach of law Excl 10",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl11",
+    "quote": "Excluded Providers Excl 11 9. Treatment for",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl12",
+    "quote": "Alcoholism, drug or substance abuse or any addictive condition and consequences thereof Excl 12",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl13",
+    "quote": "as a nursing home attached to such establishments or where admission is arranged wholly or partly for domestic reasons Excl 13",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 3,
+    "clause_id": "Excl14",
+    "quote": "Dietary supplements and substances that can be purchased without prescription, including but not limited to Vitamins, minerals and organic substances unless prescribed by a medical practitioner as part of hospitalization claim or day care procedure Excl 14 4 of 14 CIS Star Health and Allied Insurance Company Limited Smart Health Pro Unique Identification No.: SHAHLIP23172V012223 CIS / SHPRO /",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 4,
+    "clause_id": "Excl15",
+    "quote": "Refractive Error Excl 15",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 4,
+    "clause_id": "Excl16",
+    "quote": "Unproven Treatments Excl 16",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 4,
+    "clause_id": "Excl17",
+    "quote": "Sterility and Infertility Excl 17",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 4,
+    "clause_id": "Excl18",
+    "quote": "Maternity Excl 18",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 5,
+    "clause_id": "Excl03",
+    "quote": "Excl 03 ●",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 5,
+    "clause_id": "Excl02",
+    "quote": "Excl 02 6 of 14 CIS Star Health and Allied Insurance Company Limited Smart Health Pro Unique Identification No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 4. All types of treatment for Degenerative disc and Vertebral diseases including Replacement of bones and joints and Degenerative diseases of the Musculo-skeletal system, Prolapse of Intervertebral Disc (other than caused by accident) 5. All",
+    "bbox": null
+   },
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 6,
+    "clause_id": "Excl01",
+    "quote": "months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer. Excl 01 IV(1) 7 of 14 CIS Star Health and Allied Insurance Company Limited Smart Health Pro Unique Identification No.: SHAHLIP23172V012223 CIS / SHPRO / V.3 / 2025 8 Financial limits of coverage i. \u0007Sub- limit (It is a pre- defined limit and the insurance company will",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_min": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "child_entry_age_max": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "sum_insured_options": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document (usually on the prospectus or schedule)"
+ },
+ "maternity_cover": {
+  "value": "excluded",
+  "evidence": [
+   {
+    "doc_id": "31a00d0ec8e49011",
+    "page": 4,
+    "clause_id": "maternity_cover",
+    "quote": "cl 15 13. Unproven Treatments Excl 16 14. Sterility and Infertility Excl 17 15. Maternity Excl 18 Specific Exclusions 16. Circumcision (unless necessary for treatment of a disea",
+    "bbox": null
+   }
+  ],
+  "confidence": 1.0,
+  "extractor": "wording-regex"
+ },
+ "maternity_waiting_months": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "maternity_sub_limit": {
+  "value": null,
+  "evidence": [],
+  "confidence": 1.0,
+  "extractor": "not stated in document"
+ },
+ "claims_procedure": {
+  "cashless_preauth_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "emergency_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "planned_intimation_hours": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  },
+  "document_submission_days": {
+   "value": null,
+   "evidence": [],
+   "confidence": 1.0,
+   "extractor": "not stated in document"
+  }
+ },
+ "zone": null
+}
